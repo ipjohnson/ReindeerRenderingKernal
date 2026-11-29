@@ -1,0 +1,70 @@
+namespace SplashTheMusical.Layout.Layered;
+
+/// <summary>
+/// The graph the layered engine lays out: a tree of nodes under <paramref name="Root"/> and the edges between them. The
+/// order of each node's children and of the edges is the model order that breaks ties in every stage.
+/// </summary>
+internal sealed record LayeredInput(LayeredNode Root, IReadOnlyList<LayeredEdge> Edges);
+
+/// <param name="Graph">The options of the graph the node's children form. Set on the root and on every node with children.</param>
+/// <param name="FirstLayer">Whether the node is pinned to the first layer of its graph.</param>
+internal sealed record LayeredNode(
+	string Id,
+	double Width,
+	double Height,
+	IReadOnlyList<LayeredNode> Children,
+	LayeredGraphOptions? Graph = null,
+	bool FirstLayer = false);
+
+/// <param name="Hierarchy">
+/// For a node other than the root, whether its children are laid out in the run of its parent's graph or on their own.
+/// </param>
+/// <param name="SpacingBase">The value the spacings that are not given are taken from.</param>
+/// <param name="Padding">The space between the node's border and its children. 12 on every side when null.</param>
+/// <param name="MinimumSize">The least size of the node.</param>
+/// <param name="Header">The size of the node's label, which sits inside the node above its children.</param>
+internal sealed record LayeredGraphOptions(
+	LayeredDirection Direction,
+	LayeredHierarchy Hierarchy,
+	double SpacingBase,
+	double? NodeNode = null,
+	double? EdgeEdge = null,
+	double? EdgeNodeBetweenLayers = null,
+	LayeredPadding? Padding = null,
+	double PortsSurrounding = 0,
+	(double Width, double Height)? MinimumSize = null,
+	(double Width, double Height)? Header = null);
+
+internal sealed record LayeredPadding(double Top, double Left, double Bottom, double Right)
+{
+	public static readonly LayeredPadding Default = new(12, 12, 12, 12);
+}
+
+/// <param name="Source">The id of the node the edge leaves.</param>
+/// <param name="Target">The id of the node the edge enters.</param>
+internal sealed record LayeredEdge(string Id, string Source, string Target, IReadOnlyList<LayeredLabel> Labels);
+
+/// <param name="Inline">Whether the edge runs through a centre label rather than beside it.</param>
+internal sealed record LayeredLabel(double Width, double Height, LabelPlacement Placement, bool Inline);
+
+/// <summary>The direction the layers follow each other in.</summary>
+internal enum LayeredDirection
+{
+	Down,
+	Up,
+	Right,
+	Left,
+}
+
+internal enum LayeredHierarchy
+{
+	IncludeChildren,
+	SeparateChildren,
+}
+
+internal enum LabelPlacement
+{
+	Center,
+	Head,
+	Tail,
+}

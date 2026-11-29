@@ -31,6 +31,8 @@ the entry applies to, and n/a when it applies to none.
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 815 | 66.4% | 67.1% | 63.0% |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 487 | 69.8% | n/a | 69.8% |
 | S0 | Components | Same component order | components: model order across | 378 | 95.8% | 95.5% | 97.1% |
+| S0 | Components | Same component order | engine: least source first | 378 | 99.5% | 99.4% | 100.0% |
+| E | Whole engine | All four | engine: graphs without edges | 639 | 99.5% | 100.0% | 96.0% |
 
 ## In ELK input
 
@@ -161,6 +163,19 @@ Same component order. The stage is given ELK's boxes. A call passes when the roo
 | components: model order across | all | 98.3% (117 of 119) | 100.0% (18 of 18) | 89.8% (79 of 88) | 95.0% (57 of 60) | 100.0% (42 of 42) | 96.4% (27 of 28) | 95.7% (22 of 23) | 95.8% (362 of 378) |
 |  | flat | 100.0% (83 of 83) | 100.0% (7 of 7) | 89.2% (74 of 83) | 94.9% (56 of 59) | 100.0% (42 of 42) | 94.1% (16 of 17) | 94.4% (17 of 18) | 95.5% (295 of 309) |
 |  | nested | 94.4% (34 of 36) | 100.0% (11 of 11) | 100.0% (5 of 5) | 100.0% (1 of 1) | n/a | 100.0% (11 of 11) | 100.0% (5 of 5) | 97.1% (67 of 69) |
+| engine: least source first | all | 100.0% (119 of 119) | 100.0% (18 of 18) | 100.0% (88 of 88) | 96.7% (58 of 60) | 100.0% (42 of 42) | 100.0% (28 of 28) | 100.0% (23 of 23) | 99.5% (376 of 378) |
+|  | flat | 100.0% (83 of 83) | 100.0% (7 of 7) | 100.0% (83 of 83) | 96.6% (57 of 59) | 100.0% (42 of 42) | 100.0% (17 of 17) | 100.0% (18 of 18) | 99.4% (307 of 309) |
+|  | nested | 100.0% (36 of 36) | 100.0% (11 of 11) | 100.0% (5 of 5) | 100.0% (1 of 1) | n/a | 100.0% (11 of 11) | 100.0% (5 of 5) | 100.0% (69 of 69) |
+
+## E Whole engine
+
+All four. The stage is given nothing. A call passes when the comparer's same layers, same order, boxes and canvas and same bends all pass. The measure applies to the calls the entry lays out.
+
+| Entry | Cases | flowchart | state | class | er | requirement | agentflow | usecase | all |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| engine: graphs without edges | all | 100.0% (203 of 203) | 97.7% (43 of 44) | 100.0% (195 of 195) | 98.5% (65 of 66) | 100.0% (38 of 38) | 98.4% (60 of 61) | 100.0% (32 of 32) | 99.5% (636 of 639) |
+|  | flat | 100.0% (183 of 183) | 100.0% (37 of 37) | 100.0% (178 of 178) | 100.0% (52 of 52) | 100.0% (38 of 38) | 100.0% (51 of 51) | 100.0% (25 of 25) | 100.0% (564 of 564) |
+|  | nested | 100.0% (20 of 20) | 85.7% (6 of 7) | 100.0% (17 of 17) | 92.9% (13 of 14) | n/a | 90.0% (9 of 10) | 100.0% (7 of 7) | 96.0% (72 of 75) |
 
 ## Rules read from the recordings
 
