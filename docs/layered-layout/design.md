@@ -174,8 +174,9 @@ the run's count by type.
 | usecase | 112 | 101 |
 | **Total** | 2,304 | 1,704 (74.0%) |
 
-The first rollout step turns the spikes into `ElkStageComparer` and a committed `docs/layered-layout/stages.md`, which
-a test keeps current, as `baseline.md` is kept.
+`ElkStageComparer` in `tests/SplashTheMusical.Conformance` holds these measures, one per stage, and
+[stages.md](stages.md) gives every measure by type, flat and nested. `ElkStageComparerTests` keeps it current, as
+`baseline.md` is kept. The spikes are its first entries, and each rollout step adds its engine stage's rows.
 
 ## Stages
 
@@ -476,10 +477,10 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
 
 ## Where the spikes are
 
-- **Code.** `tests/SplashTheMusical.Conformance/ElkStageSpikes.cs`, run by `ElkStageSpikeTests.RunsWhenAsked`, which
-  does nothing unless `STM_ELK_SPIKES_DIR` is set. `mise run elk-spikes` runs it and writes
-  `.artifacts/elk-spikes/report.md`, with each spike's share by type, flat and nested, and the histograms this design
-  quotes. It reads only the committed recordings and runs in about 15 seconds. Nothing under `src` uses it.
+- **Code.** `tests/SplashTheMusical.Conformance/ElkStageSpikes.cs`, whose `Entries` are scored by the measures of
+  `ElkStageComparer.cs`. `mise run stages` writes [stages.md](stages.md), with each spike's share by type, flat and
+  nested, and the histograms this design quotes. It reads only the committed recordings. Nothing under `src` uses it.
+  `ElkStageComparerTests` fails when a spike's shares differ from the [appendix](#appendix-spike-shares-by-type).
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
   `components.txt`, `self-loop.txt`, `layer-alignment.txt` and `ports.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
@@ -526,7 +527,7 @@ Each needs the owner's decision. The recommendation comes first.
 
 ## Appendix: spike shares by type
 
-From `mise run elk-spikes` on the committed recordings of mermaid 12.3.0. Each cell is the share of the type's cases
+From `mise run stages` on the committed recordings of mermaid 12.3.0. Each cell is the share of the type's cases
 the spike's measure applies to.
 
 | Spike | flowchart | state | class | er | requirement | agentflow | usecase | all |
