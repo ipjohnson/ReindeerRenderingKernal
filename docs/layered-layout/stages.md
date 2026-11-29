@@ -1,6 +1,6 @@
 # Layered layout stages
 
-Each stage of [the design](design.md) scored alone on the 2,304 corpus cases with an `.elk.txt` recording of
+Each stage of [the design](design.md) scored alone on the 2,305 corpus cases with an `.elk.txt` recording of
 mermaid.js 12.3.0, 487 of them nested. `ElkStageComparer` in `tests/SplashTheMusical.Conformance` holds the
 measures of the design's section "How a stage is measured". Each measure gives the stage what the stages before it
 would give, taken from ELK's recorded result, and scores the stage's output on one measure. `mise run stages` writes
@@ -18,17 +18,17 @@ the entry applies to, and n/a when it applies to none.
 | In | ELK input | Same input | FlowchartElk input | 1,826 | 98.2% | 98.0% | 99.2% |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | 93 | 95.7% | 97.8% | 93.8% |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | 93 | 93.5% | 95.6% | 91.7% |
-| S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 1,653 | 89.4% | 99.4% | 58.5% |
-| S2 | Layering | Same layers | layers: network simplex | 1,653 | 85.2% | 95.0% | 55.1% |
-| S2 | Layering | Same layers | layers: longest path | 1,653 | 76.6% | 84.3% | 52.8% |
+| S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 1,654 | 89.4% | 99.4% | 58.5% |
+| S2 | Layering | Same layers | layers: network simplex | 1,654 | 85.2% | 95.0% | 55.1% |
+| S2 | Layering | Same layers | layers: longest path | 1,654 | 76.6% | 84.3% | 52.8% |
 | S3 | Ordering | Same order | order: barycenter sweeps | 844 | 89.5% | 94.4% | 76.8% |
 | S3 | Ordering | Same order | order: model order | 844 | 86.3% | 91.9% | 71.7% |
 | S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 844 | 79.7% | 90.0% | 53.6% |
-| S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 1,617 | 81.4% | 85.2% | 68.7% |
-| S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 1,969 | 47.3% | 55.2% | 0.0% |
-| S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 1,653 | 82.9% | 85.6% | 74.7% |
+| S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 1,618 | 81.5% | 85.2% | 68.7% |
+| S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 1,970 | 47.3% | 55.1% | 0.0% |
+| S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 1,654 | 82.9% | 85.6% | 74.7% |
 | S7 | Self loops | Same self-loop bends | self loops: 2 bends | 43 | 83.7% | 100.0% | 46.2% |
-| S8 | Labels | Label boxes | labels: centre of the middle segment | 815 | 66.4% | 67.1% | 63.0% |
+| S8 | Labels | Label boxes | labels: centre of the middle segment | 816 | 66.4% | 67.1% | 63.0% |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 487 | 69.8% | n/a | 69.8% |
 | S0 | Components | Same component order | components: model order across | 378 | 95.8% | 95.5% | 97.1% |
 | S0 | Components | Same component order | engine: least source first | 378 | 99.5% | 99.4% | 100.0% |
@@ -68,14 +68,14 @@ Same layers. The stage is given ELK's orientation of every edge whose ends are i
 
 | Entry | Cases | flowchart | state | class | er | requirement | agentflow | usecase | all |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| layers: network simplex, a label takes a layer | all | 89.3% (533 of 597) | 65.1% (157 of 241) | 98.9% (181 of 183) | 97.5% (275 of 282) | 100.0% (141 of 141) | 91.5% (118 of 129) | 90.0% (72 of 80) | 89.4% (1477 of 1653) |
-|  | flat | 99.1% (456 of 460) | 99.1% (112 of 113) | 100.0% (159 of 159) | 98.8% (255 of 258) | 100.0% (141 of 141) | 100.0% (65 of 65) | 100.0% (52 of 52) | 99.4% (1240 of 1248) |
+| layers: network simplex, a label takes a layer | all | 89.3% (534 of 598) | 65.1% (157 of 241) | 98.9% (181 of 183) | 97.5% (275 of 282) | 100.0% (141 of 141) | 91.5% (118 of 129) | 90.0% (72 of 80) | 89.4% (1478 of 1654) |
+|  | flat | 99.1% (457 of 461) | 99.1% (112 of 113) | 100.0% (159 of 159) | 98.8% (255 of 258) | 100.0% (141 of 141) | 100.0% (65 of 65) | 100.0% (52 of 52) | 99.4% (1241 of 1249) |
 |  | nested | 56.2% (77 of 137) | 35.2% (45 of 128) | 91.7% (22 of 24) | 83.3% (20 of 24) | n/a | 82.8% (53 of 64) | 71.4% (20 of 28) | 58.5% (237 of 405) |
-| layers: network simplex | all | 87.6% (523 of 597) | 59.8% (144 of 241) | 83.1% (152 of 183) | 97.5% (275 of 282) | 100.0% (141 of 141) | 89.9% (116 of 129) | 72.5% (58 of 80) | 85.2% (1409 of 1653) |
-|  | flat | 97.0% (446 of 460) | 92.0% (104 of 113) | 81.8% (130 of 159) | 98.8% (255 of 258) | 100.0% (141 of 141) | 96.9% (63 of 65) | 90.4% (47 of 52) | 95.0% (1186 of 1248) |
+| layers: network simplex | all | 87.6% (524 of 598) | 59.8% (144 of 241) | 83.1% (152 of 183) | 97.5% (275 of 282) | 100.0% (141 of 141) | 89.9% (116 of 129) | 72.5% (58 of 80) | 85.2% (1410 of 1654) |
+|  | flat | 97.0% (447 of 461) | 92.0% (104 of 113) | 81.8% (130 of 159) | 98.8% (255 of 258) | 100.0% (141 of 141) | 96.9% (63 of 65) | 90.4% (47 of 52) | 95.0% (1187 of 1249) |
 |  | nested | 56.2% (77 of 137) | 31.3% (40 of 128) | 91.7% (22 of 24) | 83.3% (20 of 24) | n/a | 82.8% (53 of 64) | 39.3% (11 of 28) | 55.1% (223 of 405) |
-| layers: longest path | all | 81.9% (489 of 597) | 59.8% (144 of 241) | 66.7% (122 of 183) | 78.7% (222 of 282) | 95.0% (134 of 141) | 78.3% (101 of 129) | 67.5% (54 of 80) | 76.6% (1266 of 1653) |
-|  | flat | 92.2% (424 of 460) | 89.4% (101 of 113) | 62.9% (100 of 159) | 78.3% (202 of 258) | 95.0% (134 of 141) | 73.8% (48 of 65) | 82.7% (43 of 52) | 84.3% (1052 of 1248) |
+| layers: longest path | all | 81.9% (490 of 598) | 59.8% (144 of 241) | 66.7% (122 of 183) | 78.7% (222 of 282) | 95.0% (134 of 141) | 78.3% (101 of 129) | 67.5% (54 of 80) | 76.6% (1267 of 1654) |
+|  | flat | 92.2% (425 of 461) | 89.4% (101 of 113) | 62.9% (100 of 159) | 78.3% (202 of 258) | 95.0% (134 of 141) | 73.8% (48 of 65) | 82.7% (43 of 52) | 84.3% (1053 of 1249) |
 |  | nested | 47.4% (65 of 137) | 33.6% (43 of 128) | 91.7% (22 of 24) | 83.3% (20 of 24) | n/a | 82.8% (53 of 64) | 39.3% (11 of 28) | 52.8% (214 of 405) |
 
 ## S3 Ordering
@@ -100,8 +100,8 @@ Same route ends. The stage is given ELK's node boxes and layers. A call passes w
 
 | Entry | Cases | flowchart | state | class | er | requirement | agentflow | usecase | all |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ports: (w − 20) / (k + 1) apart | all | 90.2% (522 of 579) | 15.3% (36 of 236) | 96.7% (177 of 183) | 96.0% (263 of 274) | 100.0% (141 of 141) | 100.0% (124 of 124) | 67.5% (54 of 80) | 81.4% (1317 of 1617) |
-|  | flat | 89.3% (409 of 458) | 7.1% (8 of 113) | 96.2% (153 of 159) | 96.1% (248 of 258) | 100.0% (141 of 141) | 100.0% (65 of 65) | 73.1% (38 of 52) | 85.2% (1062 of 1246) |
+| ports: (w − 20) / (k + 1) apart | all | 90.2% (523 of 580) | 15.3% (36 of 236) | 96.7% (177 of 183) | 96.0% (263 of 274) | 100.0% (141 of 141) | 100.0% (124 of 124) | 67.5% (54 of 80) | 81.5% (1318 of 1618) |
+|  | flat | 89.3% (410 of 459) | 7.1% (8 of 113) | 96.2% (153 of 159) | 96.1% (248 of 258) | 100.0% (141 of 141) | 100.0% (65 of 65) | 73.1% (38 of 52) | 85.2% (1063 of 1247) |
 |  | nested | 93.4% (113 of 121) | 22.8% (28 of 123) | 100.0% (24 of 24) | 93.8% (15 of 16) | n/a | 100.0% (59 of 59) | 57.1% (16 of 28) | 68.7% (255 of 371) |
 
 ## S5 Node placement
@@ -110,8 +110,8 @@ Boxes and canvas. The stage is given ELK's layers and order. A call passes when 
 
 | Entry | Cases | flowchart | state | class | er | requirement | agentflow | usecase | all |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| placement: dagre's Brandes–Köpf, ELK spacing | all | 59.8% (417 of 697) | 18.0% (32 of 178) | 69.4% (238 of 343) | 16.1% (53 of 330) | 23.0% (37 of 161) | 59.7% (105 of 176) | 59.5% (50 of 84) | 47.3% (932 of 1969) |
-|  | flat | 67.8% (417 of 615) | 24.6% (32 of 130) | 78.5% (238 of 303) | 17.7% (53 of 299) | 23.0% (37 of 161) | 92.1% (105 of 114) | 74.6% (50 of 67) | 55.2% (932 of 1689) |
+| placement: dagre's Brandes–Köpf, ELK spacing | all | 59.7% (417 of 698) | 18.0% (32 of 178) | 69.4% (238 of 343) | 16.1% (53 of 330) | 23.0% (37 of 161) | 59.7% (105 of 176) | 59.5% (50 of 84) | 47.3% (932 of 1970) |
+|  | flat | 67.7% (417 of 616) | 24.6% (32 of 130) | 78.5% (238 of 303) | 17.7% (53 of 299) | 23.0% (37 of 161) | 92.1% (105 of 114) | 74.6% (50 of 67) | 55.1% (932 of 1690) |
 |  | nested | 0.0% (0 of 82) | 0.0% (0 of 48) | 0.0% (0 of 40) | 0.0% (0 of 31) | n/a | 0.0% (0 of 62) | 0.0% (0 of 17) | 0.0% (0 of 280) |
 
 ## S6 Edge routing
@@ -120,8 +120,8 @@ Same bends. The stage is given ELK's node boxes and route ends. A call passes wh
 
 | Entry | Cases | flowchart | state | class | er | requirement | agentflow | usecase | all |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| routing: Z routes between ELK's ends | all | 81.3% (486 of 598) | 65.4% (157 of 240) | 94.1% (174 of 185) | 87.2% (245 of 281) | 87.9% (124 of 141) | 89.8% (115 of 128) | 86.3% (69 of 80) | 82.9% (1370 of 1653) |
-|  | flat | 83.6% (383 of 458) | 64.6% (73 of 113) | 93.7% (149 of 159) | 87.2% (225 of 258) | 87.9% (124 of 141) | 100.0% (65 of 65) | 90.4% (47 of 52) | 85.6% (1066 of 1246) |
+| routing: Z routes between ELK's ends | all | 81.3% (487 of 599) | 65.4% (157 of 240) | 94.1% (174 of 185) | 87.2% (245 of 281) | 87.9% (124 of 141) | 89.8% (115 of 128) | 86.3% (69 of 80) | 82.9% (1371 of 1654) |
+|  | flat | 83.7% (384 of 459) | 64.6% (73 of 113) | 93.7% (149 of 159) | 87.2% (225 of 258) | 87.9% (124 of 141) | 100.0% (65 of 65) | 90.4% (47 of 52) | 85.6% (1067 of 1247) |
 |  | nested | 73.6% (103 of 140) | 66.1% (84 of 127) | 96.2% (25 of 26) | 87.0% (20 of 23) | n/a | 79.4% (50 of 63) | 78.6% (22 of 28) | 74.7% (304 of 407) |
 
 ## S7 Self loops
@@ -140,8 +140,8 @@ Label boxes. The stage is given ELK's routes. A call passes when every sized cen
 
 | Entry | Cases | flowchart | state | class | er | requirement | agentflow | usecase | all |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| labels: centre of the middle segment | all | 54.4% (92 of 169) | 54.8% (46 of 84) | 59.0% (62 of 105) | 72.2% (200 of 277) | 87.2% (123 of 141) | 30.8% (4 of 13) | 53.8% (14 of 26) | 66.4% (541 of 815) |
-|  | flat | 53.6% (74 of 138) | 47.4% (18 of 38) | 54.7% (47 of 86) | 70.1% (178 of 254) | 87.2% (123 of 141) | 50.0% (4 of 8) | 83.3% (10 of 12) | 67.1% (454 of 677) |
+| labels: centre of the middle segment | all | 54.7% (93 of 170) | 54.8% (46 of 84) | 59.0% (62 of 105) | 72.2% (200 of 277) | 87.2% (123 of 141) | 30.8% (4 of 13) | 53.8% (14 of 26) | 66.4% (542 of 816) |
+|  | flat | 54.0% (75 of 139) | 47.4% (18 of 38) | 54.7% (47 of 86) | 70.1% (178 of 254) | 87.2% (123 of 141) | 50.0% (4 of 8) | 83.3% (10 of 12) | 67.1% (455 of 678) |
 |  | nested | 58.1% (18 of 31) | 60.9% (28 of 46) | 78.9% (15 of 19) | 95.7% (22 of 23) | n/a | 0.0% (0 of 5) | 28.6% (4 of 14) | 63.0% (87 of 138) |
 
 ## S9 Nested graphs
@@ -237,9 +237,9 @@ gives the eight most common values.
 
 | Value | Count |
 |---|---:|
-| 0 | 2878 |
+| 0 | 2883 |
 | 2 | 2035 |
 | 4 | 715 |
 | 6 | 14 |
 | 8 | 4 |
-| **total** | 5646 |
+| **total** | 5651 |
