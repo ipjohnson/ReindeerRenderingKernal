@@ -416,8 +416,8 @@ as `FlowchartElk`. The glue is mermaid's MIT code, and the port follows it funct
   `addVertices`, `addEdgesToElkGraph` with `terminalElkLabels`, `configureSubgraphNodes`,
   `configureCrossHierarchyEdges`, `setIncludeChildrenPolicy`, `reverseSubgraphFeedbackEdges` from
   `subgraphFeedbackEdges.ts`, `orderEdgesByNesting` from `nestedEdgeOrder.ts`, and `applyCyclicEntryConstraint`. Group
-  labels are measured unwrapped, as `measureLayout` asks. A test compares the input STM builds with the input lines of
-  every recording, as `RequirementElkInputTests` compares sizes today.
+  labels are measured unwrapped, as `measureLayout` asks. `ElkInputTests` compares the input STM builds with the input
+  lines of every recording but the hand-drawn ones, and [stages.md](stages.md) gives the share by type.
 - **Nodes.** `applyElkLayoutResult` and `applyElkNodePositions`, with `evenGroupFrames`, and `orderNodesForElkPaint`.
 - **Edges.** `applyElkEdgeLayout`. A route is the first section's start, bends and end, offset to the root by
   `calcOffset`, and reversed back for an edge `reverseSubgraphFeedbackEdges` turned. `alignDegenerateNodeToAnchor` moves
@@ -445,7 +445,7 @@ says.
 | Step | Pull request | Target |
 |---:|---|---|
 | 1 | `ElkStageComparer` and `docs/layered-layout/stages.md`: the measures of this design as tests, with the spikes as their first entries, and a test that fails when the file is out of date | The file lists every measure for all 7 types. Its spike rows equal this design's shares |
-| 2 | `FlowchartElk` input: mermaid's `buildElkGraphFromLayoutData` for the five types, compared with every recording's input | The input STM builds equals the recorded input lines for fc 95%, st 90%, cl 95%, er 95%, rq 95% of the recordings. Differences are listed under their issue, as `requirement-elk-inputs.txt` lists them |
+| 2 | `FlowchartElk` input: mermaid's `buildElkGraphFromLayoutData` for the five types, compared with every recording's input | The input STM builds equals the recorded input lines for fc 95%, st 90%, cl 95%, er 95%, rq 95% of the recordings. Differences are listed under their issue in `Fixtures/elk-inputs.txt` |
 | 3 | Engine skeleton: `LayeredInput`, `LayeredLayout`, `LayeredEngine.Run`, S0 components, and placement of graphs without edges | S0 at 98% overall. "All four" on 95% of the 639 cases without edges, fc, st, cl, er and rq each 90% |
 | 4 | S1 cycle breaking and S2 layering on flat graphs | S1 98% overall. S2 on flat graphs: fc 99%, st 98%, cl 99%, er 98%, rq 99% |
 | 5 | S3 ordering on flat graphs | Flat graphs: fc 95%, st 95%, cl 94%, er 90%, rq 90% |

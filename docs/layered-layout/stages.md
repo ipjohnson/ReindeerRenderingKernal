@@ -15,6 +15,7 @@ the entry applies to, and n/a when it applies to none.
 
 | # | Stage | Measure | Entry | Cases | Share | Flat | Nested |
 |---|---|---|---|---:|---:|---:|---:|
+| In | ELK input | Same input | FlowchartElk input | 1,826 | 96.5% | 96.6% | 96.1% |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | 93 | 95.7% | 97.8% | 93.8% |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | 93 | 93.5% | 95.6% | 91.7% |
 | S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 1,653 | 89.4% | 99.4% | 58.5% |
@@ -30,6 +31,21 @@ the entry applies to, and n/a when it applies to none.
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 815 | 66.4% | 67.1% | 63.0% |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 487 | 69.8% | n/a | 69.8% |
 | S0 | Components | Same component order | components: model order across | 378 | 95.8% | 95.5% | 97.1% |
+
+## In ELK input
+
+Same input. `FlowchartElk` builds the graph mermaid.js gives ELK, from the module's layout data, and `ElkInputComparer`
+compares it with the recording's input lines: each node with its parent and size, each option of a node and an edge
+label in key order, each label with its text and size, and each edge with its ends, in the recorded order. Sizes
+compare within 0.01. A case passes when its input is the same. The 172 hand-drawn recordings of the five types
+are left out, because mermaid.js sizes their nodes from roughjs's random strokes. `Fixtures/elk-inputs.txt` lists
+each case that differs under its issue. Agentflow and usecase have no module yet.
+
+| Entry | Cases | flowchart | state | class | er | requirement | agentflow | usecase | all |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| FlowchartElk input | all | 97.9% (738 of 754) | 94.3% (263 of 279) | 98.5% (327 of 332) | 91.8% (281 of 306) | 98.7% (153 of 155) | n/a | n/a | 96.5% (1762 of 1826) |
+|  | flat | 98.3% (591 of 601) | 94.6% (141 of 149) | 98.3% (288 of 293) | 90.8% (246 of 271) | 98.7% (153 of 155) | n/a | n/a | 96.6% (1419 of 1469) |
+|  | nested | 96.1% (147 of 153) | 93.8% (122 of 130) | 100.0% (39 of 39) | 100.0% (35 of 35) | n/a | n/a | n/a | 96.1% (343 of 357) |
 
 ## S1 Cycle breaking
 
