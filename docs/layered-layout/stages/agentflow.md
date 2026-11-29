@@ -22,6 +22,8 @@ writes this file. The type has no module, so the input match does not apply.
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 30.8% (4 of 13) | 50.0% (4 of 8) | 0.0% (0 of 5) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 93.5% (72 of 77) | n/a | 93.5% (72 of 77) |
 | S0 | Components | Same component order | components: model order across | 96.4% (27 of 28) | 94.1% (16 of 17) | 100.0% (11 of 11) |
+| S0 | Components | Same component order | engine: least source first | 100.0% (28 of 28) | 100.0% (17 of 17) | 100.0% (11 of 11) |
+| E | Whole engine | All four | engine: graphs without edges | 98.4% (60 of 61) | 100.0% (51 of 51) | 90.0% (9 of 10) |
 
 ## Rules read from the recordings
 

@@ -60,3 +60,7 @@ Cluster boxes. The stage is given ELK's boxes of each cluster's children. A call
 ## S0 Components
 
 Same component order. The stage is given ELK's boxes. A call passes when the root's connected components follow each other across the layout direction in ELK's order. The measure applies to the calls whose root has two components or more.
+
+## E Whole engine
+
+All four. The stage is given nothing. A call passes when the comparer's same layers, same order, boxes and canvas and same bends all pass. The measure applies to the calls the entry lays out.
