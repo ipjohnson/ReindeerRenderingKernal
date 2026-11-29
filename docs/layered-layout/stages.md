@@ -43,8 +43,8 @@ each case that differs under its issue. Agentflow and usecase have no module yet
 
 | Entry | Cases | flowchart | state | class | er | requirement | agentflow | usecase | all |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| FlowchartElk input | all | 98.7% (744 of 754) | 98.9% (276 of 279) | 99.4% (330 of 332) | 95.1% (291 of 306) | 98.7% (153 of 155) | n/a | n/a | 98.2% (1794 of 1826) |
-|  | flat | 98.8% (594 of 601) | 98.0% (146 of 149) | 99.3% (291 of 293) | 94.5% (256 of 271) | 98.7% (153 of 155) | n/a | n/a | 98.0% (1440 of 1469) |
+| FlowchartElk input | all | 98.7% (745 of 755) | 98.9% (276 of 279) | 99.4% (330 of 332) | 95.1% (291 of 306) | 98.7% (153 of 155) | n/a | n/a | 98.2% (1795 of 1827) |
+|  | flat | 98.8% (595 of 602) | 98.0% (146 of 149) | 99.3% (291 of 293) | 94.5% (256 of 271) | 98.7% (153 of 155) | n/a | n/a | 98.0% (1441 of 1470) |
 |  | nested | 98.0% (150 of 153) | 100.0% (130 of 130) | 100.0% (39 of 39) | 100.0% (35 of 35) | n/a | n/a | n/a | 99.2% (354 of 357) |
 
 ## S1 Cycle breaking
