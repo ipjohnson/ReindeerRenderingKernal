@@ -174,8 +174,9 @@ the run's count by type.
 | usecase | 112 | 101 |
 | **Total** | 2,304 | 1,704 (74.0%) |
 
-The first rollout step turns the spikes into `ElkStageComparer` and a committed `docs/layered-layout/stages.md`, which
-a test keeps current, as `baseline.md` is kept.
+`ElkStageComparer` in `tests/SplashTheMusical.Conformance` holds these measures, one per stage, and
+[stages.md](stages.md) gives every measure by type, flat and nested. `ElkStageComparerTests` keeps it current, as
+`baseline.md` is kept. The spikes are its first entries, and each rollout step adds its engine stage's rows.
 
 ## Stages
 
@@ -476,10 +477,10 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
 
 ## Where the spikes are
 
-- **Code.** `tests/SplashTheMusical.Conformance/ElkStageSpikes.cs`, run by `ElkStageSpikeTests.RunsWhenAsked`, which
-  does nothing unless `STM_ELK_SPIKES_DIR` is set. `mise run elk-spikes` runs it and writes
-  `.artifacts/elk-spikes/report.md`, with each spike's share by type, flat and nested, and the histograms this design
-  quotes. It reads only the committed recordings and runs in about 15 seconds. Nothing under `src` uses it.
+- **Code.** `tests/SplashTheMusical.Conformance/ElkStageSpikes.cs`, whose `Entries` are scored by the measures of
+  `ElkStageComparer.cs`. `mise run stages` writes [stages.md](stages.md), with each spike's share by type, flat and
+  nested, and the histograms this design quotes. It reads only the committed recordings. Nothing under `src` uses it.
+  `ElkStageComparerTests` fails when a spike's shares differ from the [appendix](#appendix-spike-shares-by-type).
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
   `components.txt`, `self-loop.txt`, `layer-alignment.txt` and `ports.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
@@ -526,23 +527,23 @@ Each needs the owner's decision. The recommendation comes first.
 
 ## Appendix: spike shares by type
 
-From `mise run elk-spikes` on the committed recordings of mermaid 12.3.0. Each cell is the share of the type's cases
+From `mise run stages` on the committed recordings of mermaid 12.3.0. Each cell is the share of the type's cases
 the spike's measure applies to.
 
 | Spike | flowchart | state | class | er | requirement | agentflow | usecase | all |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | S1 cycles: depth first, sources first | 89.5% (17 of 19) | 98.4% (62 of 63) | 100.0% (1 of 1) | 100.0% (7 of 7) | n/a | 66.7% (2 of 3) | n/a | 95.7% (89 of 93) |
 | S1 cycles: depth first, model order | 84.2% (16 of 19) | 96.8% (61 of 63) | 100.0% (1 of 1) | 100.0% (7 of 7) | n/a | 66.7% (2 of 3) | n/a | 93.5% (87 of 93) |
-| S2 layers: network simplex, a label takes a layer | 89.3% (533 of 597) | 65.1% (157 of 241) | 98.9% (181 of 183) | 97.5% (275 of 282) | 100.0% (141 of 141) | 91.5% (118 of 129) | 90.0% (72 of 80) | 89.4% (1477 of 1653) |
-| S2 layers: network simplex | 87.6% (523 of 597) | 59.8% (144 of 241) | 83.1% (152 of 183) | 97.5% (275 of 282) | 100.0% (141 of 141) | 89.9% (116 of 129) | 72.5% (58 of 80) | 85.2% (1409 of 1653) |
-| S2 layers: longest path | 81.9% (489 of 597) | 59.8% (144 of 241) | 66.7% (122 of 183) | 78.7% (222 of 282) | 95.0% (134 of 141) | 78.3% (101 of 129) | 67.5% (54 of 80) | 76.6% (1266 of 1653) |
+| S2 layers: network simplex, a label takes a layer | 89.3% (534 of 598) | 65.1% (157 of 241) | 98.9% (181 of 183) | 97.5% (275 of 282) | 100.0% (141 of 141) | 91.5% (118 of 129) | 90.0% (72 of 80) | 89.4% (1478 of 1654) |
+| S2 layers: network simplex | 87.6% (524 of 598) | 59.8% (144 of 241) | 83.1% (152 of 183) | 97.5% (275 of 282) | 100.0% (141 of 141) | 89.9% (116 of 129) | 72.5% (58 of 80) | 85.2% (1410 of 1654) |
+| S2 layers: longest path | 81.9% (490 of 598) | 59.8% (144 of 241) | 66.7% (122 of 183) | 78.7% (222 of 282) | 95.0% (134 of 141) | 78.3% (101 of 129) | 67.5% (54 of 80) | 76.6% (1267 of 1654) |
 | S3 order: barycenter sweeps | 85.1% (257 of 302) | 94.0% (94 of 100) | 95.2% (138 of 145) | 90.1% (118 of 131) | 90.0% (54 of 60) | 87.0% (40 of 46) | 90.0% (54 of 60) | 89.5% (755 of 844) |
 | S3 order: model order | 85.1% (257 of 302) | 93.0% (93 of 100) | 93.1% (135 of 145) | 87.8% (115 of 131) | 76.7% (46 of 60) | 87.0% (40 of 46) | 70.0% (42 of 60) | 86.3% (728 of 844) |
 | S3 order: barycenter sweeps, edge order first | 79.1% (239 of 302) | 55.0% (55 of 100) | 95.2% (138 of 145) | 77.1% (101 of 131) | 81.7% (49 of 60) | 84.8% (39 of 46) | 86.7% (52 of 60) | 79.7% (673 of 844) |
-| S4 ports: (w − 20) / (k + 1) apart | 90.2% (522 of 579) | 15.3% (36 of 236) | 96.7% (177 of 183) | 96.0% (263 of 274) | 100.0% (141 of 141) | 100.0% (124 of 124) | 67.5% (54 of 80) | 81.4% (1317 of 1617) |
-| S5 placement: dagre's Brandes–Köpf, ELK spacing | 59.8% (417 of 697) | 18.0% (32 of 178) | 69.4% (238 of 343) | 16.1% (53 of 330) | 23.0% (37 of 161) | 59.7% (105 of 176) | 59.5% (50 of 84) | 47.3% (932 of 1969) |
-| S6 routing: Z routes between ELK's ends | 81.3% (486 of 598) | 65.4% (157 of 240) | 94.1% (174 of 185) | 87.2% (245 of 281) | 87.9% (124 of 141) | 89.8% (115 of 128) | 86.3% (69 of 80) | 82.9% (1370 of 1653) |
+| S4 ports: (w − 20) / (k + 1) apart | 90.2% (523 of 580) | 15.3% (36 of 236) | 96.7% (177 of 183) | 96.0% (263 of 274) | 100.0% (141 of 141) | 100.0% (124 of 124) | 67.5% (54 of 80) | 81.5% (1318 of 1618) |
+| S5 placement: dagre's Brandes–Köpf, ELK spacing | 59.7% (417 of 698) | 18.0% (32 of 178) | 69.4% (238 of 343) | 16.1% (53 of 330) | 23.0% (37 of 161) | 59.7% (105 of 176) | 59.5% (50 of 84) | 47.3% (932 of 1970) |
+| S6 routing: Z routes between ELK's ends | 81.3% (487 of 599) | 65.4% (157 of 240) | 94.1% (174 of 185) | 87.2% (245 of 281) | 87.9% (124 of 141) | 89.8% (115 of 128) | 86.3% (69 of 80) | 82.9% (1371 of 1654) |
 | S7 self loops: 2 bends | 80.0% (4 of 5) | 75.0% (6 of 8) | 100.0% (4 of 4) | 100.0% (19 of 19) | n/a | 33.3% (2 of 6) | 100.0% (1 of 1) | 83.7% (36 of 43) |
-| S8 labels: centre of the middle segment | 54.4% (92 of 169) | 54.8% (46 of 84) | 59.0% (62 of 105) | 72.2% (200 of 277) | 87.2% (123 of 141) | 30.8% (4 of 13) | 53.8% (14 of 26) | 66.4% (541 of 815) |
+| S8 labels: centre of the middle segment | 54.7% (93 of 170) | 54.8% (46 of 84) | 59.0% (62 of 105) | 72.2% (200 of 277) | 87.2% (123 of 141) | 30.8% (4 of 13) | 53.8% (14 of 26) | 66.4% (542 of 816) |
 | S9 nested: children's box and padding | 50.9% (82 of 161) | 59.0% (79 of 134) | 93.0% (40 of 43) | 100.0% (37 of 37) | n/a | 93.5% (72 of 77) | 85.7% (30 of 35) | 69.8% (340 of 487) |
 | S0 components: model order across | 98.3% (117 of 119) | 100.0% (18 of 18) | 89.8% (79 of 88) | 95.0% (57 of 60) | 100.0% (42 of 42) | 96.4% (27 of 28) | 95.7% (22 of 23) | 95.8% (362 of 378) |
