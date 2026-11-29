@@ -17,6 +17,7 @@ writes this file. The input match leaves out the type's 5 hand-drawn recordings.
 | S3 | Ordering | Same order | order: barycenter sweeps | 94.0% (94 of 100) | 97.2% (35 of 36) | 92.2% (59 of 64) |
 | S3 | Ordering | Same order | order: model order | 93.0% (93 of 100) | 94.4% (34 of 36) | 92.2% (59 of 64) |
 | S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 55.0% (55 of 100) | 97.2% (35 of 36) | 31.3% (20 of 64) |
+| S3 | Ordering | Same order | engine: barycenter sweeps down and up, model order ties | 94.0% (94 of 100) | 97.2% (35 of 36) | 92.2% (59 of 64) |
 | S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 15.3% (36 of 236) | 7.1% (8 of 113) | 22.8% (28 of 123) |
 | S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 18.0% (32 of 178) | 24.6% (32 of 130) | 0.0% (0 of 48) |
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 65.4% (157 of 240) | 64.6% (73 of 113) | 66.1% (84 of 127) |

@@ -17,6 +17,7 @@ writes this file. The type has no module, so the input match does not apply.
 | S3 | Ordering | Same order | order: barycenter sweeps | 87.0% (40 of 46) | 100.0% (26 of 26) | 70.0% (14 of 20) |
 | S3 | Ordering | Same order | order: model order | 87.0% (40 of 46) | 100.0% (26 of 26) | 70.0% (14 of 20) |
 | S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 84.8% (39 of 46) | 100.0% (26 of 26) | 65.0% (13 of 20) |
+| S3 | Ordering | Same order | engine: barycenter sweeps down and up, model order ties | 87.0% (40 of 46) | 100.0% (26 of 26) | 70.0% (14 of 20) |
 | S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 100.0% (124 of 124) | 100.0% (65 of 65) | 100.0% (59 of 59) |
 | S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 59.7% (105 of 176) | 92.1% (105 of 114) | 0.0% (0 of 62) |
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 89.8% (115 of 128) | 100.0% (65 of 65) | 79.4% (50 of 63) |

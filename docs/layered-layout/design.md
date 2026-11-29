@@ -149,7 +149,8 @@ the stage measures hold the earlier stages still.
 
 `LayeredGraph.Build` numbers the nodes in the input's pre-order, which is their model order, and refuses the graphs
 `LayeredEngine.Run` refuses. Step 3 wrote `ConnectedComponents` (S0) and `EdgeFreePlacement`, so `Run` lays out a graph
-without edges and refuses one with an edge until the stages it needs are written. `ElkLayeredInput` in
+without edges and refuses one with an edge until the stages it needs are written. Step 5 wrote `Ordering` (S3), which
+adds the dummies of long edges to `LayeredGraph.Dummies` and the order of each layer to `LayeredGraph.Layers`. `ElkLayeredInput` in
 `tests/SplashTheMusical.Conformance` builds the input from a recording's option strings, and `ElkEngineEntries` scores
 the engine's stages in each type's file of [stages](stages/README.md). Its measure "E Whole engine" is the comparer's "All four" on the calls the
 engine lays out.
@@ -284,6 +285,28 @@ The spikes' current share for each type is in that type's file of [stages](stage
 - **Spike.** 89.5% (755 of 844). Model order alone reaches 86.3%. Flat graphs reach 94.4%, nested ones 76.8%.
 - **Floor and alternative.** 85%. Below it, the stage becomes the weighted median with transposition of Gansner et al.
   (1993), section 3.
+- **Rules from the recordings.** Step 5 tuned the spike's sweeps on the flat recordings. Three rules raise it. Equal
+  barycenters go in model order, the leaves in pre-order and then the dummies in edge order, rather than in the
+  current order. All 8 sweeps run, and the last order with the fewest crossings is kept rather than the first. That
+  makes the last sweep an up sweep, which is how ELK orders `sw_element` before `sys_req` in the six neo-look cases of
+  `requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-*` and `Car`
+  before `Truck` in `class/mermaider-spec-class-complex-class-hierarchy`. A second run starts with an up sweep, and its
+  order wins only with fewer crossings, which fixes one more flowchart case. The parity of the sweep count matters, not
+  its size: every even count from 2 to 20 scores the same on flat graphs. Each component of S0 is ordered alone, and
+  the components follow each other in each layer in S0's order. `Ordering` is the stage. On flat graphs it reaches
+  fc 96.2%, st 97.2%, cl 94.1%, er 90.8% and rq 100%, against the spike's 95.7%, 97.2%, 94.1%, 90.8% and 90.0%.
+- **What did worse.** Starting with an up sweep alone lost two flat cases. Ordering all components in one run, which
+  fits `class/docs-classDiagram-001`, where ELK puts the lone `note0` between two nodes of another component, lost
+  24. A probe of two components shows ELK puts them in shared layers, since `c` of `c → d` sits at the bottom of the
+  first layer beside a taller node, yet their orders mostly follow each other. Offsetting each edge's barycenter by its
+  port's place on the node it comes from, in edge order, fits layouts 1 and 2 of `order-tie.txt`. It gained 5 cases in
+  class, ER and flowchart but lost 9 in requirement, 574 flat cases against 579. Ranking those ports by the position
+  of the edge's other end did worse, at 571. The engine misses layouts 1 and 3 of `order-tie.txt`, where ELK orders
+  two nodes of equal barycenter against model order. The option reference gives the layered algorithm `thoroughness` 7,
+  "how much effort should be spent", and `randomSeed` 1, the seed of its pseudo-random number generators, so ELK's
+  ties may follow from random choices no rule of the recordings gives. The reference also says greedy switch is off by default under `INCLUDE_CHILDREN`, which
+  every root sets, so no greedy switch pass follows. The flat misses left are 8 flowchart, 1 state, 7 class and 11 ER
+  cases.
 
 ### S4 Ports
 
@@ -545,8 +568,11 @@ the option pages for `layered.cycleBreaking.strategy`, `layered.layering.strateg
 `spacing.nodeNode`, `layered.spacing.nodeNodeBetweenLayers`, `spacing.edgeEdge`,
 `layered.spacing.edgeNodeBetweenLayers`, `spacing.portsSurrounding`, `separateConnectedComponents`,
 `hierarchyHandling`, `edgeLabels.placement`, `edgeLabels.inline`, `layered.mergeEdges`, `layered.mergeHierarchyEdges`,
-`layered.edgeRouting.selfLoopDistribution`, `layered.wrapping.strategy`, `padding`, `nodeSize.constraints` and
-`nodeSize.minimum`. The pages give no description per value, so the rules of each stage come from the recordings and
+`layered.edgeRouting.selfLoopDistribution`, `layered.wrapping.strategy`, `padding`, `nodeSize.constraints`,
+`nodeSize.minimum`, and for step 5 `layered.crossingMinimization.greedySwitch.type`,
+`layered.crossingMinimization.greedySwitch.activationThreshold`,
+`layered.crossingMinimization.greedySwitchHierarchical.type`, `layered.thoroughness`, `randomSeed`,
+`layered.considerModelOrder.crossingCounterNodeInfluence` and `layered.considerModelOrder.crossingCounterPortInfluence`. The pages give no description per value, so the rules of each stage come from the recordings and
 the probe. mermaid's code is read at `mermaid@12.3.0`: `rendering-util/layout-algorithms/elk/render.ts`,
 `algorithms.ts`, `rendering-util/render.ts`, `rendering-util/rendering-elements/edges.js` and
 `diagrams/flowchart/flowRenderer-v3-unified.ts`. No ELK source and no file under `node_modules/elkjs` was read.
