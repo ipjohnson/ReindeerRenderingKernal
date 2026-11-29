@@ -7,11 +7,13 @@ writes this file. The input match leaves out the type's 5 hand-drawn recordings.
 | # | Stage | Measure | Entry | All | Flat | Nested |
 |---|---|---|---|---:|---:|---:|
 | In | ELK input | Same input | FlowchartElk input | 98.9% (276 of 279) | 98.0% (146 of 149) | 100.0% (130 of 130) |
-| S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | 98.4% (62 of 63) | 100.0% (17 of 17) | 97.8% (45 of 46) |
-| S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | 96.8% (61 of 63) | 100.0% (17 of 17) | 95.7% (44 of 46) |
+| S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | 100.0% (62 of 62) | 100.0% (17 of 17) | 100.0% (45 of 45) |
+| S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | 98.4% (61 of 62) | 100.0% (17 of 17) | 97.8% (44 of 45) |
+| S1 | Cycle breaking | Same reversed edges | engine: depth first, sources first | 100.0% (62 of 62) | 100.0% (17 of 17) | 100.0% (45 of 45) |
 | S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 65.1% (157 of 241) | 99.1% (112 of 113) | 35.2% (45 of 128) |
 | S2 | Layering | Same layers | layers: network simplex | 59.8% (144 of 241) | 92.0% (104 of 113) | 31.3% (40 of 128) |
 | S2 | Layering | Same layers | layers: longest path | 59.8% (144 of 241) | 89.4% (101 of 113) | 33.6% (43 of 128) |
+| S2 | Layering | Same layers | engine: network simplex, a centre label takes a layer, balanced | 65.6% (158 of 241) | 100.0% (113 of 113) | 35.2% (45 of 128) |
 | S3 | Ordering | Same order | order: barycenter sweeps | 94.0% (94 of 100) | 97.2% (35 of 36) | 92.2% (59 of 64) |
 | S3 | Ordering | Same order | order: model order | 93.0% (93 of 100) | 94.4% (34 of 36) | 92.2% (59 of 64) |
 | S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 55.0% (55 of 100) | 97.2% (35 of 36) | 31.3% (20 of 64) |

@@ -9,9 +9,11 @@ writes this file. The type has no module, so the input match does not apply.
 | In | ELK input | Same input | FlowchartElk input | n/a | n/a | n/a |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | n/a | n/a | n/a |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | n/a | n/a | n/a |
+| S1 | Cycle breaking | Same reversed edges | engine: depth first, sources first | n/a | n/a | n/a |
 | S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 90.0% (72 of 80) | 100.0% (52 of 52) | 71.4% (20 of 28) |
 | S2 | Layering | Same layers | layers: network simplex | 72.5% (58 of 80) | 90.4% (47 of 52) | 39.3% (11 of 28) |
 | S2 | Layering | Same layers | layers: longest path | 67.5% (54 of 80) | 82.7% (43 of 52) | 39.3% (11 of 28) |
+| S2 | Layering | Same layers | engine: network simplex, a centre label takes a layer, balanced | 90.0% (72 of 80) | 100.0% (52 of 52) | 71.4% (20 of 28) |
 | S3 | Ordering | Same order | order: barycenter sweeps | 90.0% (54 of 60) | 100.0% (36 of 36) | 75.0% (18 of 24) |
 | S3 | Ordering | Same order | order: model order | 70.0% (42 of 60) | 97.2% (35 of 36) | 29.2% (7 of 24) |
 | S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 86.7% (52 of 60) | 88.9% (32 of 36) | 83.3% (20 of 24) |

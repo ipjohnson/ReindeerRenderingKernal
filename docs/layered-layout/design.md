@@ -224,6 +224,17 @@ The spikes' current share for each type is in that type's file of [stages](stage
 - **Floor and alternative.** 90%. Below it, the stage becomes the greedy heuristic of Eades, Lin and Smyth, "A fast and
   effective heuristic for the feedback arc set problem", Information Processing Letters 47, 1993, with model order
   ties.
+- **Rules from the recordings.** Step 4 found two of the spike's misses were the measure's. A container with
+  `SeparateChildren` and its own direction is laid out along that direction, and the measure read its layers along the
+  root's. In `flowchart/parser-flow-direction-002` the subgraph is laid out `UP` in a root laid out `DOWN`, and in
+  `state/e2e-state-diagram-v2-nightly-check-v2-should-handle-different-rendering-directions-in-composite-states` a
+  state is laid out `LEFT` in a root laid out `RIGHT`. The measure now reads an edge along the direction of the
+  innermost graph laid out on its own that holds both its ends, and applies to 91 cases where it applied to 93. The
+  spike reaches 97.8% (89 of 91) on it. A third miss is the layer constraint: an edge into a node pinned to the first
+  layer from one that is not is reversed before the search, as in
+  `flowchart/e2e-flowchart-visual-check-should-keep-the-true-entry-on-top-when-a-back-edge-feeds-it-79`.
+  `CycleBreaking` is the stage, and reaches 98.9% (90 of 91). Its one miss, `agentflow/parser-diagnostics-001`, has
+  edges from a node to the container that holds it, which the first leaf of S9's stand-in turns into a cycle.
 
 ### S2 Layering
 
@@ -242,6 +253,16 @@ The spikes' current share for each type is in that type's file of [stages](stage
   flattens clusters. It reaches 99.4% of flat graphs and 58.5% of nested ones. S9 adds the nested part.
 - **Floor and alternative.** 85% overall and 97% flat. Below it, the stage becomes longest path with the promotion of
   Nikolov and Tarassov, "Graph layering by promotion of nodes", Discrete Applied Mathematics 154(5), 2006.
+- **Rule from the recordings.** Network simplex leaves a node free between its neighbours when its incoming and
+  outgoing edges are as many, and ELK does not leave it where the dagre port does. Step 4 adds the balance step that
+  ends the ranking of Gansner et al. (1993), section 2: each such node, in model order, moves to the feasible layer that
+  holds the fewest leaves, and keeps its layer on a tie. In `state/mermaider-spec-state-order-workflow`, `Cancelled`
+  moves from the layer of `Refunded` to the layer of the label between `Confirmed` and `Shipped`. The rule fixes that
+  case, `er/mermaider-db-erd-21-navigation` and `er/mermaider-db-erd-25-release-notes`, and changes no other flat
+  case. Counting the dummies of long edges and labels too fixes `flowchart/mermaider-spec-flowchart-complex-decision-flow`
+  and `er/mermaider-db-erd-05-building-blocks` but breaks four others. `Layering` is the stage. On flat graphs it
+  reaches fc 99.1%, st 100%, cl 100%, er 99.6% and rq 100%. An edge to a container ends on the container's first leaf,
+  as in the spike, until S9.
 
 ### S3 Ordering
 

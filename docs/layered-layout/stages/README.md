@@ -23,7 +23,7 @@ differs under its issue. The measure applies to flowchart, state, class, er, req
 
 ## S1 Cycle breaking
 
-Same reversed edges. The stage is given the leaves and the edges between them in input order. A call passes when the stage reverses an edge whose ends ELK put in different layers if and only if ELK put its target in the earlier layer. The measure applies to the calls where ELK or the stage reverses an edge.
+Same reversed edges. The stage is given the leaves and the edges between them in input order. A call passes when the stage reverses an edge whose ends ELK put in different layers if and only if ELK put its target in the earlier layer, read along the direction of the innermost graph laid out on its own that holds both ends. The measure applies to the calls where ELK or the stage reverses an edge.
 
 ## S2 Layering
 

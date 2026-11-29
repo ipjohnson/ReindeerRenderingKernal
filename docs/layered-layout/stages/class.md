@@ -9,9 +9,11 @@ writes this file. The input match leaves out the type's 50 hand-drawn recordings
 | In | ELK input | Same input | FlowchartElk input | 99.4% (330 of 332) | 99.3% (291 of 293) | 100.0% (39 of 39) |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | 100.0% (1 of 1) | 100.0% (1 of 1) | n/a |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | 100.0% (1 of 1) | 100.0% (1 of 1) | n/a |
+| S1 | Cycle breaking | Same reversed edges | engine: depth first, sources first | 100.0% (1 of 1) | 100.0% (1 of 1) | n/a |
 | S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 98.9% (181 of 183) | 100.0% (159 of 159) | 91.7% (22 of 24) |
 | S2 | Layering | Same layers | layers: network simplex | 83.1% (152 of 183) | 81.8% (130 of 159) | 91.7% (22 of 24) |
 | S2 | Layering | Same layers | layers: longest path | 66.7% (122 of 183) | 62.9% (100 of 159) | 91.7% (22 of 24) |
+| S2 | Layering | Same layers | engine: network simplex, a centre label takes a layer, balanced | 98.9% (181 of 183) | 100.0% (159 of 159) | 91.7% (22 of 24) |
 | S3 | Ordering | Same order | order: barycenter sweeps | 95.2% (138 of 145) | 94.1% (112 of 119) | 100.0% (26 of 26) |
 | S3 | Ordering | Same order | order: model order | 93.1% (135 of 145) | 91.6% (109 of 119) | 100.0% (26 of 26) |
 | S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 95.2% (138 of 145) | 94.1% (112 of 119) | 100.0% (26 of 26) |
