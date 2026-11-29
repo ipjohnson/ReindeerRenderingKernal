@@ -15,7 +15,7 @@ the entry applies to, and n/a when it applies to none.
 
 | # | Stage | Measure | Entry | Cases | Share | Flat | Nested |
 |---|---|---|---|---:|---:|---:|---:|
-| In | ELK input | Same input | FlowchartElk input | 1,826 | 98.2% | 98.0% | 99.2% |
+| In | ELK input | Same input | FlowchartElk input | 1,827 | 98.2% | 98.0% | 99.2% |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | 93 | 95.7% | 97.8% | 93.8% |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | 93 | 93.5% | 95.6% | 91.7% |
 | S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 1,654 | 89.4% | 99.4% | 58.5% |
