@@ -147,6 +147,13 @@ Each stage is a static class with one entry point that reads and writes a `Layer
 nodes, dummy nodes, layers and orders. A stage's test can build the graph a stage expects from a recording, which is how
 the stage measures hold the earlier stages still.
 
+`LayeredGraph.Build` numbers the nodes in the input's pre-order, which is their model order, and refuses the graphs
+`LayeredEngine.Run` refuses. Step 3 wrote `ConnectedComponents` (S0) and `EdgeFreePlacement`, so `Run` lays out a graph
+without edges and refuses one with an edge until the stages it needs are written. `ElkLayeredInput` in
+`tests/SplashTheMusical.Conformance` builds the input from a recording's option strings, and `ElkEngineEntries` scores
+the engine's stages in each type's file of [stages](stages/README.md). Its measure "E Whole engine" is the comparer's "All four" on the calls the
+engine lays out.
+
 ## How a stage is measured
 
 `ElkLayoutComparer` reads ELK's layers and order from the recorded coordinates. A stage measure gives the stage the
@@ -377,6 +384,22 @@ The spikes' current share for each type is in that type's file of [stages](stage
   order. It applies to the 378 disconnected cases.
 - **Spike.** 95.8% (362 of 378). Class misses 9 of its 88 cases, the most of any type.
 - **Floor and alternative.** 90%. Below it, the components are packed in rows by size.
+- **Rule from the recordings.** Step 3 found that a component's place is not its first node's. It is the least model
+  index of its leaves that no edge enters, or of all its leaves when each has an incoming edge. In
+  `class/parser-classdiagram-090`, the component `Class09 → Class1 → Class02` comes last although `Class1` is the
+  first node, because its only source, `Class09`, is the last. The rule reaches 99.5% (376 of 378). The two misses are
+  the large ER cases `er/mermaider-db-erd-19-docset` and `er/mermaider-db-erd-20-content`. `ConnectedComponents` is the
+  stage.
+- **Graphs without edges.** 639 recorded cases have no edge. In each, the children of the root, or of a container laid
+  out on its own, are components of one node each. They form one layer in component order, `SpacingBase` apart across
+  the layout direction, each centred on the layer along it, 12 from the canvas's edge. The children of an
+  `IncludeChildren` container follow the same rule in model order, `NodeNode` apart. A container's box is its children's
+  box grown by its padding, by its header's height and 5 above the children when the header is higher than 0, and to its
+  `MinimumSize` width around the children. `EdgeFreePlacement` is the stage. It passes "All four" on 636 of the 639
+  cases (99.5%): all 564 flat ones and 72 of the 75 nested ones. The three misses are the agentflow container with
+  `elk.rectpacking`, `er/parser-subgraph-016`, where ELK puts a container between two leaves that come before it, and
+  the state regions of `state/e2e-state-diagram-v2-nightly-check-should-align-dividers-correctly`, which ELK stacks
+  along the direction.
 
 ### The whole engine
 

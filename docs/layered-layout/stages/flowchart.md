@@ -22,6 +22,8 @@ writes this file. The input match leaves out the type's 50 hand-drawn recordings
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 54.7% (93 of 170) | 54.0% (75 of 139) | 58.1% (18 of 31) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 50.9% (82 of 161) | n/a | 50.9% (82 of 161) |
 | S0 | Components | Same component order | components: model order across | 98.3% (117 of 119) | 100.0% (83 of 83) | 94.4% (34 of 36) |
+| S0 | Components | Same component order | engine: least source first | 100.0% (119 of 119) | 100.0% (83 of 83) | 100.0% (36 of 36) |
+| E | Whole engine | All four | engine: graphs without edges | 100.0% (203 of 203) | 100.0% (183 of 183) | 100.0% (20 of 20) |
 
 ## Rules read from the recordings
 
