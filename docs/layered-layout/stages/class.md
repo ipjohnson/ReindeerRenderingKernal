@@ -19,9 +19,11 @@ writes this file. The input match leaves out the type's 50 hand-drawn recordings
 | S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 95.2% (138 of 145) | 94.1% (112 of 119) | 100.0% (26 of 26) |
 | S3 | Ordering | Same order | engine: barycenter sweeps down and up, model order ties | 94.5% (137 of 145) | 94.1% (112 of 119) | 96.2% (25 of 26) |
 | S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 96.7% (177 of 183) | 96.2% (153 of 159) | 100.0% (24 of 24) |
+| S4 | Ports | Same route ends | engine: ends spread on a side in the order of their other ends | 100.0% (183 of 183) | 100.0% (159 of 159) | 100.0% (24 of 24) |
 | S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 69.4% (238 of 343) | 78.5% (238 of 303) | 0.0% (0 of 40) |
 | S5 | Node placement | Boxes and canvas | engine: balanced Brandes–Köpf on ports, a track per jog | 86.3% (328 of 380) | 97.3% (328 of 337) | 0.0% (0 of 43) |
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 94.1% (174 of 185) | 93.7% (149 of 159) | 96.2% (25 of 26) |
+| S6 | Edge routing | Same bends | engine: orthogonal, a track per overlapping jog | 98.9% (183 of 185) | 100.0% (159 of 159) | 92.3% (24 of 26) |
 | S7 | Self loops | Same self-loop bends | self loops: 2 bends | 100.0% (4 of 4) | 100.0% (4 of 4) | n/a |
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 59.0% (62 of 105) | 54.7% (47 of 86) | 78.9% (15 of 19) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 93.0% (40 of 43) | n/a | 93.0% (40 of 43) |
