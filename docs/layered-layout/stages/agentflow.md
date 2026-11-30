@@ -24,8 +24,10 @@ writes this file. The type has no module, so the input match does not apply.
 | S5 | Node placement | Boxes and canvas | engine: balanced Brandes–Köpf on ports, a track per jog | 59.1% (114 of 193) | 98.3% (114 of 116) | 0.0% (0 of 77) |
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 89.8% (115 of 128) | 100.0% (65 of 65) | 79.4% (50 of 63) |
 | S6 | Edge routing | Same bends | engine: orthogonal, a track per overlapping jog | 93.0% (119 of 128) | 100.0% (65 of 65) | 85.7% (54 of 63) |
-| S7 | Self loops | Same self-loop bends | self loops: 2 bends | 33.3% (2 of 6) | 100.0% (2 of 2) | 0.0% (0 of 4) |
+| S7 | Self loops | Same self-loop bends | self loops: 2 bends | 100.0% (2 of 2) | 100.0% (2 of 2) | n/a |
+| S7 | Self loops | Same self-loop bends | engine: before the node, nested in model order | 100.0% (2 of 2) | 100.0% (2 of 2) | n/a |
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 30.8% (4 of 13) | 50.0% (4 of 8) | 0.0% (0 of 5) |
+| S8 | Labels | Label boxes | engine: centre label on its dummy, end labels at the ports | 100.0% (13 of 13) | 100.0% (8 of 8) | 100.0% (5 of 5) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 93.5% (72 of 77) | n/a | 93.5% (72 of 77) |
 | S0 | Components | Same component order | components: model order across | 96.4% (27 of 28) | 94.1% (16 of 17) | 100.0% (11 of 11) |
 | S0 | Components | Same component order | engine: least source first | 100.0% (28 of 28) | 100.0% (17 of 17) | 100.0% (11 of 11) |

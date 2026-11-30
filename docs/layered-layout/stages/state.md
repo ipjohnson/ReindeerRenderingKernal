@@ -25,7 +25,9 @@ writes this file. The input match leaves out the type's 5 hand-drawn recordings.
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 65.4% (157 of 240) | 64.6% (73 of 113) | 66.1% (84 of 127) |
 | S6 | Edge routing | Same bends | engine: orthogonal, a track per overlapping jog | 77.1% (185 of 240) | 100.0% (113 of 113) | 56.7% (72 of 127) |
 | S7 | Self loops | Same self-loop bends | self loops: 2 bends | 75.0% (6 of 8) | 100.0% (3 of 3) | 60.0% (3 of 5) |
+| S7 | Self loops | Same self-loop bends | engine: before the node, nested in model order | 75.0% (6 of 8) | 100.0% (3 of 3) | 60.0% (3 of 5) |
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 54.8% (46 of 84) | 47.4% (18 of 38) | 60.9% (28 of 46) |
+| S8 | Labels | Label boxes | engine: centre label on its dummy, end labels at the ports | 88.1% (74 of 84) | 100.0% (38 of 38) | 78.3% (36 of 46) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 59.0% (79 of 134) | n/a | 59.0% (79 of 134) |
 | S0 | Components | Same component order | components: model order across | 100.0% (18 of 18) | 100.0% (7 of 7) | 100.0% (11 of 11) |
 | S0 | Components | Same component order | engine: least source first | 100.0% (18 of 18) | 100.0% (7 of 7) | 100.0% (11 of 11) |

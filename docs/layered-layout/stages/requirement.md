@@ -25,7 +25,9 @@ writes this file. The input match leaves out the type's 24 hand-drawn recordings
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 87.9% (124 of 141) | 87.9% (124 of 141) | n/a |
 | S6 | Edge routing | Same bends | engine: orthogonal, a track per overlapping jog | 100.0% (141 of 141) | 100.0% (141 of 141) | n/a |
 | S7 | Self loops | Same self-loop bends | self loops: 2 bends | n/a | n/a | n/a |
+| S7 | Self loops | Same self-loop bends | engine: before the node, nested in model order | n/a | n/a | n/a |
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 87.2% (123 of 141) | 87.2% (123 of 141) | n/a |
+| S8 | Labels | Label boxes | engine: centre label on its dummy, end labels at the ports | 100.0% (141 of 141) | 100.0% (141 of 141) | n/a |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | n/a | n/a | n/a |
 | S0 | Components | Same component order | components: model order across | 100.0% (42 of 42) | 100.0% (42 of 42) | n/a |
 | S0 | Components | Same component order | engine: least source first | 100.0% (42 of 42) | 100.0% (42 of 42) | n/a |
