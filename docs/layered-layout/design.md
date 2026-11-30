@@ -136,10 +136,12 @@ internal sealed record LayeredRoute(
 	IReadOnlyList<LayeredBox> Labels);               // in the container's coordinates
 ```
 
-`LayeredEngine.Run(LayeredInput)` returns a `LayeredLayout` or throws `LayeredException` on a graph it refuses. A
-refused graph is one with an edge to a node that is not in the graph, or with a cycle of containment. It is
-deterministic, holds no state and allocates only per call. It is held to the dagre port's limit:
-`ResourceLimits.Default.RenderDeadline` for 5,000 nodes.
+`LayeredEngine.Run(LayeredInput, DagreScratch?)` returns a `LayeredLayout` or throws `LayeredException` on a graph it
+refuses. A refused graph is one with an edge to a node that is not in the graph, or with a cycle of containment. It is
+deterministic and holds no state. Its caller may pass a `DagreScratch`, whose buffers the engine reuses from one call
+to the next, and the result is the same with and without one. [Cost](#cost) records the decision. It is held to the
+dagre port's limit: `ResourceLimits.Default.RenderDeadline` for 5,000 nodes, and to the dagre port's time and bytes on
+every graph both lay out.
 
 ### Stage interfaces
 
@@ -151,7 +153,9 @@ the stage measures hold the earlier stages still.
 `LayeredEngine.Run` refuses. Step 3 wrote `ConnectedComponents` (S0) and `EdgeFreePlacement`, so `Run` lays out a graph
 without edges and refuses one with an edge until the stages it needs are written. Step 5 wrote `Ordering` (S3), which
 adds the dummies of long edges to `LayeredGraph.Dummies` and the order of each layer to `LayeredGraph.Layers`. Step 6
-wrote `Placement` (S5), which sets the box of every node and the canvas from them. `ElkLayeredInput` in
+wrote `Placement` (S5), which sets the box of every node and the canvas from them. Step 7 wrote `Ports` (S4), which
+`Placement` reads the edges' ends from, and `Routing` (S6), which routes the edges on the `Placement.Geometry`
+`Placement.Run` returns. `ElkLayeredInput` in
 `tests/SplashTheMusical.Conformance` builds the input from a recording's option strings, and `ElkEngineEntries` scores
 the engine's stages in each type's file of [stages](stages/README.md). Its measure "E Whole engine" is the comparer's "All four" on the calls the
 engine lays out.
@@ -325,6 +329,20 @@ The spikes' current share for each type is in that type's file of [stages](stage
   probes them first to learn the rule their ends follow.
 - **Floor and alternative.** 80%. Below it, the ends are ordered by the barycenter of the other ends' positions rather
   than their order.
+- **Rules from the recordings.** Step 6 found the rule for sides shorter than 20, which the spike missed on most state
+  cases: the gap is negative, so the ends go back from half of it in the opposite order, and a lone end sits 10 from
+  the side's start, as on the start and end circles of `state/docs-stateDiagram-001`. Step 7 moved the rule out of
+  `Placement` into `Ports`, which `Placement.Vertices` calls, and found one more: a link that ends on the dummy of a
+  centre label keeps offset 0 there, as on an edge's dummy, because the edge runs through the label's centre. With the
+  short-side rule, a label narrower than 20 had moved the edge off its run, as the label 10 wide of
+  `er/docs-entityRelationshipDiagram-007` and layout 1 of `routing.txt` show. The engine's entry takes ELK's layers and
+  order as the S5 entry does, ELK's box of each node, and orders a side's ends by the places of their other ends in
+  ELK's order, a dummy by where ELK's route crosses its layer. On flat graphs it reaches 100% of each of the five
+  types, against the spike's fc 89.3%, st 7.1%, cl 96.2%, er 96.1% and rq 100%. From Schulze, Spönemann and von
+  Hanxleden (2014) it follows section 2, the port constraint levels, for ports whose side is fixed by the edge's
+  direction and whose order on the side is free, and section 3, crossing minimization with port constraints, for
+  ordering them by their other ends. The spacing of the ends on a side comes from the probe, not the paper. Usecase
+  stays at 73.1%, because it sets `elk.portAlignment.default`, which the [scope](#scope) leaves out.
 
 ### S5 Node placement
 
@@ -376,8 +394,8 @@ The spikes' current share for each type is in that type's file of [stages](stage
     when its edges only leave it, at the near side when they only enter it, and in the middle otherwise, as in
     `layer-alignment.txt` and layout 1 of `port-alignment.txt`. A gap is 40, or `2 × edgeNodeBetweenLayers + (t − 1) ×
     edgeEdge` for t tracks of jogging edges when that is more. Two jogs whose runs overlap take two tracks, in the order
-    that crosses fewer of the other's ends, after Sander (2003). An order that lays a vertical run within `edgeEdge` of
-    the other's counts first, and when both orders do, one jog is split round the other and takes a third track, as
+    that crosses fewer of the other's ends, after Sander (2003). An order that lays a vertical run within half of
+    `edgeEdge` of the other's counts first, which step 7 found, where step 6 had taken all of `edgeEdge`, and when both orders do, one jog is split round the other and takes a third track, as
     `L_E_F_0` of `flowchart/parser-flow-node-data-007` is. Counting the split only then gains 12 flowchart cases.
     Splitting whenever both orders cross loses 18 state cases.
   - A head or a tail label grows the gap on its node's side by its size along the direction and 4, less what the node
@@ -404,6 +422,31 @@ The spikes' current share for each type is in that type's file of [stages](stage
   with 4: it jogs twice in one gap, on two tracks.
 - **Floor and alternative.** 80%. Below it, the stage routes long edges as one straight run through their dummies'
   positions and adds the tracks of Sander's method only where two segments overlap.
+- **Rules from the recordings.** Step 7 wrote `Routing`. `Placement` returns a `Placement.Geometry`, where each
+  vertex is and the gap between each two layers, and `Routing` routes each link of an edge between neighbouring
+  layers: straight on when its ends line up, else across on a track of the gap. The tracks are `Routing.Tracks`, which
+  `Placement` also counts to size the gap. A gap of t tracks holds them `edgeEdge` apart and centred, so one track sits
+  in the middle and three tracks of a gap of 80 sit at 20, 40 and 60, as in layout 4 of `routing.txt`. The engine's
+  entry takes ELK's node boxes and route ends, ELK's layers and order as the S5 entry does, and each dummy where ELK's
+  route crosses its layer. Three rules took it from fc 96.3%, st 92.9%, er 93.0% to the shares below.
+  - An edge runs straight through a centre label narrower than 20, as S4's rules give.
+  - Two jogs lie along each other when their runs are closer than half of `edgeEdge`, not all of it. In
+    `state/e2e-state-diagram-v2-nightly-check-basic-states-neo-look-neo-theme`, `edge7` and `edge2` would run 17.4
+    and 7.7 apart, and ELK routes each on one track. Only when both orders lay runs along each other is a jog split
+    round the other, and the jog from the later vertex of the layer is the one split, whatever the edge order. Layouts
+    4 and 5 of `routing.txt` and layout 3 of `order-tie.txt` show it. The split piece runs across to the middle of its
+    two ends, on the tracks before and after the other jog. `flowchart/mermaider-flowchart-chained` is the one
+    recording that splits the other jog, and nothing in its graph tells it apart from layout 5.
+  - Of two overlapping jogs, the one whose order crosses fewer of the other's ends takes the earlier track. That
+    predicts ELK's order on all 460 such pairs of the flat recordings whose counts differ. On a tie, the jog of the
+    later vertex of the layer goes first, which fits 60 of the 79 tied pairs, as `edge5` before `edge1` in
+    `state/docs-stateDiagram-001`.
+  - `Routing` reaches fc 99.6%, st 100%, cl 100%, er 100% and rq 100% on flat graphs. The two flowchart misses are
+    `mermaider-flowchart-chained` and an icon case where the layers the measure reads from ELK's boxes put a jog's
+    track on its node's border. Routed on the S5 entry's own placement, 98.3% of the 3,384 routes between layers of
+    the flat cases whose boxes pass S5 match ELK's points within 0.5 along the layout direction. The routes that do
+    not are mostly long edges whose dummies S5 puts elsewhere across the layout direction than ELK, which S5's
+    measure does not score, and fan-outs of three or more edges whose tied jogs overlap by a few units.
 
 ### S7 Self loops
 
@@ -543,6 +586,106 @@ as `FlowchartElk`. The glue is mermaid's MIT code, and the port follows it funct
 
 The renderers draw the result through `FlowchartRenderer` as they draw dagre's. Only the points and the curve differ.
 
+## Cost
+
+The stage measures hold the engine to ELK's layouts. This section holds it to what it costs, because steps 12 and 13
+move five diagram types from the dagre port to the engine at the default config, and a host must not wait longer or
+allocate more for it.
+
+### The budget
+
+On every graph both lay out, the engine allocates no more bytes than the dagre port, exactly, and takes no longer. Each
+graph is held under JIT and native AOT, with new buffers and with a reused `DagreScratch`. Time is judged as the
+Mermaider budget judges the parse rows: the paired program times both engines in 300 alternating rounds of 5 ms in one
+process per row, and the row is over when the median ratio of the engine's time to the port's is over 1. Bytes are
+counted once both have warmed up, with `GC.GetAllocatedBytesForCurrentThread`.
+
+The graphs are those of `LayoutCases` in `tests/SplashTheMusical.Benchmarks.Layouts`: the seeded graphs of
+`DagreGraphs.Flowchart` of 2, 3, 4, 5, 10, 100 and 1,000 nodes, their nodes without their edges, and the calls mermaid.js
+made to dagre and to ELK for `flowchart-small`, `flowchart-medium` and `flowchart-large` of the benchmark set. A graph
+the engine refuses has no row. It gets one without a code change when the stages it needs land, because the check asks
+the engine which graphs it lays out.
+
+A row that is over goes in `docs/benchmarks/layered-over-budget.txt` with its limit, the engine's exact bytes or its time
+ratio, and why it is over. The check holds a listed row to its limit, and fails once the row is within the budget while
+it is still listed, so the list says only what is true.
+
+### Where it is checked
+
+`mise run layered-budget` runs the check, and `LayeredBudgetTests` holds its rules. CI's `layered-budget` job counts the
+bytes on every pull request, on Linux. Bytes are exact on any runner. CI's `benchmarks` job, which runs on main, weekly
+and on a pull request labelled `benchmarks`, also judges the time on its macOS runner, beside the parse budget.
+
+`mise run bench-layered` writes [layered.md](../benchmarks/layered.md): the engine's whole layout beside the dagre
+port's on each graph, and each stage of `LayeredStages` alone with a reused scratch, so a later step sees which stage
+costs what. It is BenchmarkDotNet's measurement and informs. The check does not read it.
+
+**Each rollout step reports its stage's row.** A step that adds a stage adds it to `LayeredStages`, runs `mise run
+bench-layered` and `mise run layered-budget`, and shows its stage's rows and any row of a graph the engine now lays out in
+its pull request. A step that puts a row over the budget lists it with its reason, or brings it under.
+
+When the budget was set, after step 6 of the rollout, the engine laid out only graphs without edges. On those it allocated 3,184 to
+71,080 bytes per layout under JIT with a reused scratch, against the dagre port's 3,832 to 101,880, and it took 10% to
+30% of the port's time. No row was over, so the list was empty.
+
+The stages written so far already allocate more than the dagre port's whole layout on graphs with edges, before S4, S6,
+S7, S8 and S9 add theirs. With a reused scratch under AOT, build, S1, S2, S3, S5 and the output of [layered.md](../benchmarks/layered.md)
+add up to:
+
+| Graph | Nodes | Edges | Stages so far | dagre port, whole layout | Ratio |
+|---|---:|---:|---:|---:|---:|
+| `graph-3` | 3 | 2 | 35,680 | 9,168 | 3.9 |
+| `flowchart-small` | 3 | 2 | 34,448 | 9,785 | 3.5 |
+| `flowchart-large` | 17 | 15 | 170,712 | 68,616 | 2.5 |
+| `graph-100` | 100 | 130 | 1,306,677 | 434,768 | 3.0 |
+
+S5 and S3 are most of it: `Placement` makes its vertex arrays, `BrandesKopf`'s four alignments and its block graph's
+dictionaries on each call, and `Ordering` copies the layers after each sweep. These rows join the budget when the engine
+first lays out a graph with edges. The step that does so moves those arrays into `DagreScratch.Layered`, as
+`PositionScratch` and `OrderScratch` hold the dagre port's, or lists the rows with their reasons.
+
+### The engine reuses the caller's scratch
+
+The engine holds no state. Its caller may pass a `DagreScratch`, the layout project's scratch type that a render's
+pooled `RenderScratch` already owns, and the engine reuses its buffers from one call to the next.
+`LayeredGraph.Build` takes its node index, its visited set, its stack and its edge id set from `DagreScratch.Layered`,
+which is made when an engine layout first asks, and `Layering` takes its network simplex graph from the scratch as the
+dagre port's rank phase does. A graph built with a scratch is valid until the next layout starts with the same instance.
+`Release`, `Clear` and `Size` cover the engine's part, so `MermaidBufferPool`'s limits hold for it.
+`LayeredScratchTests` requires the same values to the bit with new buffers and with a scratch shared by every case.
+
+A stage that adds working arrays takes them from `DagreScratch.Layered` when they show in its row. The node and edge
+objects of `LayeredGraph` stay per call, because a reused object would need each later stage to reset every field it
+adds.
+
+Cost to reverse: low. The scratch is internal and the engine takes it as an optional argument. A scratch type of the
+engine's own would add one field to the core's `RenderScratch`. [Render performance](../render-performance.md#decisions-on-the-buffer-pool)
+records the decision beside the pool's.
+
+### Proposal: handles for the input and output
+
+`LayeredGraph.Build` keeps a string-keyed index from node id to node, to find each edge's ends, and
+`LayeredGraph.ToLayout` returns two string-keyed dictionaries, made on each call. The core's glue, `FlowchartElk`,
+builds the input from its own nodes and edges in order, so it can keep the handle of each, its place in the input's
+pre-order and in the edge list, as `FlowchartDagre` keeps the dagre port's handles. With handles an edge names its ends
+by number, so the engine needs no index, and the output is an array of boxes by node and an array of routes by edge.
+
+`dotnet run --project tests/SplashTheMusical.Benchmarks -c Release -- layered-handles` measures the saving, in bytes
+per layout under JIT, without a scratch:
+
+| Graph | Nodes | Edges | Index | Output dictionaries | Output arrays | Saving |
+|---|---:|---:|---:|---:|---:|---:|
+| `graph-3` | 3 | 2 | 528 | 824 | 224 | 1,128 |
+| `flowchart-small` | 3 | 2 | 528 | 824 | 224 | 1,128 |
+| `flowchart-large` | 17 | 15 | 2,144 | 2,048 | 776 | 3,416 |
+| `graph-100` | 100 | 130 | 10,256 | 9,608 | 4,352 | 15,512 |
+| `graph-1000` | 1,000 | 1,305 | 102,280 | 94,888 | 42,552 | 154,616 |
+
+On `nodes-3` without a scratch the engine allocates 4,808 bytes, and the arrays would save 928 of them, 19%. The
+lookups by string go with the index. The proposal is to make the change in step 12, when `FlowchartElk` first reads the
+output, so that the stage steps, which write against `IndexOf` and the dictionaries in their tests, are not disturbed.
+Until then the string keys stay. A reused scratch already saves the index's buffer, though not its hashing.
+
 ## Rollout
 
 Each row is one pull request, in order. A row's targets are measured as the stage measures above, on the cases they
@@ -590,7 +733,8 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   share, flat and nested, and the histograms of the type's recordings. It reads only the committed recordings. Nothing under `src` uses it.
   `ElkStageComparerTests` fails when the [appendix](#appendix-spikes) does not list `ElkStageSpikes.Entries`.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
-  `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt` and, from step 6, `port-alignment.txt`. `mise run elk-probe <file>` prints ELK's
+  `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt`, from step 6 `port-alignment.txt` and from
+  step 7 `routing.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
 - **Pinned check.** `--keep-layers --keep-order --place-from-result --check` of `elk-probe.mjs` on every recording.
   `.artifacts/elk-spikes/pinned-check.txt` holds the result of each case. It is not committed, and the counts are in

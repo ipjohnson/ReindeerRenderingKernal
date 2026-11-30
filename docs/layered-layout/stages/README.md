@@ -35,7 +35,7 @@ Same order. The stage is given ELK's layers. A call passes when the leaves of ea
 
 ## S4 Ports
 
-Same route ends. The stage is given ELK's node boxes and layers. A call passes when every end on a leaf of a route between leaves of different layers is within 0.5 of ELK's across the layout direction. The measure applies to the calls with such a route.
+Same route ends. The stage is given ELK's node boxes and layers, and for an engine entry ELK's order. A call passes when every end on a leaf of a route between leaves of different layers is within 0.5 of ELK's across the layout direction. The measure applies to the calls with such a route.
 
 ## S5 Node placement
 
@@ -43,7 +43,7 @@ Boxes and canvas. The stage is given ELK's layers and order. A call passes when 
 
 ## S6 Edge routing
 
-Same bends. The stage is given ELK's node boxes and route ends. A call passes when every route that is not a self loop has as many bends as ELK's. The measure applies to the calls with such a route.
+Same bends. The stage is given ELK's node boxes and route ends, and for an engine entry ELK's layers and order and where ELK's routes cross each layer. A call passes when every route that is not a self loop has as many bends as ELK's. The measure applies to the calls with such a route.
 
 ## S7 Self loops
 
