@@ -1,12 +1,12 @@
 # Layered layout stages: requirement
 
-Each stage of [the design](../design.md) scored alone on the 179 requirement cases with an `.elk.txt` recording of
+Each stage of [the design](../design.md) scored alone on the 180 requirement cases with an `.elk.txt` recording of
 mermaid.js 12.3.0, 0 of them nested. [README.md](README.md) gives each measure. `mise run stages`
 writes this file. The input match leaves out the type's 24 hand-drawn recordings.
 
 | # | Stage | Measure | Entry | All | Flat | Nested |
 |---|---|---|---|---:|---:|---:|
-| In | ELK input | Same input | FlowchartElk input | 98.7% (153 of 155) | 98.7% (153 of 155) | n/a |
+| In | ELK input | Same input | FlowchartElk input | 98.7% (154 of 156) | 98.7% (154 of 156) | n/a |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | n/a | n/a | n/a |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | n/a | n/a | n/a |
 | S1 | Cycle breaking | Same reversed edges | engine: depth first, sources first | n/a | n/a | n/a |
@@ -29,7 +29,7 @@ writes this file. The input match leaves out the type's 24 hand-drawn recordings
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | n/a | n/a | n/a |
 | S0 | Components | Same component order | components: model order across | 100.0% (42 of 42) | 100.0% (42 of 42) | n/a |
 | S0 | Components | Same component order | engine: least source first | 100.0% (42 of 42) | 100.0% (42 of 42) | n/a |
-| E | Whole engine | All four | engine: graphs without edges | 100.0% (38 of 38) | 100.0% (38 of 38) | n/a |
+| E | Whole engine | All four | engine: graphs without edges | 100.0% (39 of 39) | 100.0% (39 of 39) | n/a |
 
 ## Rules read from the recordings
 
