@@ -42,8 +42,8 @@ ends on its first leaf. The edge label's size is the edge's.
 
 ## Mermaider's Sugiyama
 
-The `Sugiyama` package 0.17.0, built from `src/Sugiyama` of mermaider at commit
-[`d35b8836`](https://github.com/ipjohnson/mermaider/commit/d35b8836d585efb13f8caa17b082510e17626502). It is a package
+The `Sugiyama` package 0.18.0, built from `src/Sugiyama` of mermaider at commit
+[`e228887c`](https://github.com/ipjohnson/mermaider/commit/e228887cbe5d48f8e5297cf824a927ef95abce88). It is a package
 reference of `tests/SplashTheMusical.Conformance` only. Each type gets the entry point and options Mermaider's layout
 engine for it passes: `SugiyamaLayout.Compute` with the ER options for ER, and `HierarchicalLayout.Compute` with the
 class, requirement, state or flowchart options for the rest. Clusters are subgraphs, and an edge that ends on a cluster
