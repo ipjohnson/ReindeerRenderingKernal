@@ -504,8 +504,8 @@ The spikes' current share for each type is in that type's file of [stages](stage
 - **Floor and alternative.** 60%. Below it, the label is placed on the longest segment of its route in the label's
   layer.
 - **Rules from the recordings.** Step 8 wrote `Labels`. Its entry takes ELK's routes, and ELK's layers, order and node
-  boxes as the S6 entry does. It reaches fc 96.6%, st 88.1%, cl 100%, er 99.6% and rq 100%, 97.9% (808 of 825) of all
-  types and every one of the 685 flat cases. These rules give ELK's box within 0.5 for every centre, head, tail and
+  boxes as the S6 entry does. It reaches fc 96.6%, st 88.1%, cl 100%, er 99.6% and rq 100%, 97.9% (809 of 826) of all
+  types and every one of the 686 flat cases. These rules give ELK's box within 0.5 for every centre, head, tail and
   loop label of the flat recordings but one, which the stacking rule below then also fits.
   - The label's dummy is the middle one of the edge's dummies, the earlier of the two middle ones when they are even,
     counted from the end the edge leaves in the layering. That holds for all 102 flat edges with two dummies or more,
@@ -525,7 +525,7 @@ The spikes' current share for each type is in that type's file of [stages](stage
   - A label without a size gets the empty box at 0, 0, as ELK gives it.
   - The 17 misses are nested. There the layers the measure reads from ELK's boxes do not match the layers ELK placed
     the label in, because clusters and their borders share them, so they wait for S9. These rules also raise S5 on flat
-    graphs from 97.0% (1,766 of 1,820) to 97.5% (1,774).
+    graphs from 97.1% (1,798 of 1,852) to 97.5% (1,806).
 
 ### S9 Nested graphs
 
