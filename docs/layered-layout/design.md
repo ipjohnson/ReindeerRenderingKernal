@@ -545,6 +545,90 @@ as `FlowchartElk`. The glue is mermaid's MIT code, and the port follows it funct
 
 The renderers draw the result through `FlowchartRenderer` as they draw dagre's. Only the points and the curve differ.
 
+## Cost
+
+The stage measures hold the engine to ELK's layouts. This section holds it to what it costs, because steps 12 and 13
+move five diagram types from the dagre port to the engine at the default config, and a host must not wait longer or
+allocate more for it.
+
+### The budget
+
+On every graph both lay out, the engine allocates no more bytes than the dagre port, exactly, and takes no longer. Each
+graph is held under JIT and native AOT, with new buffers and with a reused `DagreScratch`. Time is judged as the
+Mermaider budget judges the parse rows: the paired program times both engines in 300 alternating rounds of 5 ms in one
+process per row, and the row is over when the median ratio of the engine's time to the port's is over 1. Bytes are
+counted once both have warmed up, with `GC.GetAllocatedBytesForCurrentThread`.
+
+The graphs are those of `LayoutCases` in `tests/SplashTheMusical.Benchmarks.Layouts`: the seeded graphs of
+`DagreGraphs.Flowchart` of 2, 3, 4, 5, 10, 100 and 1,000 nodes, their nodes without their edges, and the calls mermaid.js
+made to dagre and to ELK for `flowchart-small`, `flowchart-medium` and `flowchart-large` of the benchmark set. A graph
+the engine refuses has no row. It gets one without a code change when the stages it needs land, because the check asks
+the engine which graphs it lays out.
+
+A row that is over goes in `docs/benchmarks/layered-over-budget.txt` with its limit, the engine's exact bytes or its time
+ratio, and why it is over. The check holds a listed row to its limit, and fails once the row is within the budget while
+it is still listed, so the list says only what is true.
+
+### Where it is checked
+
+`mise run layered-budget` runs the check, and `LayeredBudgetTests` holds its rules. CI's `layered-budget` job counts the
+bytes on every pull request, on Linux. Bytes are exact on any runner. CI's `benchmarks` job, which runs on main, weekly
+and on a pull request labelled `benchmarks`, also judges the time on its macOS runner, beside the parse budget.
+
+`mise run bench-layered` writes [layered.md](../benchmarks/layered.md): the engine's whole layout beside the dagre
+port's on each graph, and each stage of `LayeredStages` alone with a reused scratch, so a later step sees which stage
+costs what. It is BenchmarkDotNet's measurement and informs. The check does not read it.
+
+**Each rollout step reports its stage's row.** A step that adds a stage adds it to `LayeredStages`, runs `mise run
+bench-layered` and `mise run layered-budget`, and shows its stage's rows and any row of a graph the engine now lays out in
+its pull request. A step that puts a row over the budget lists it with its reason, or brings it under.
+
+When the budget was set, after step 6 of the rollout, the engine laid out only graphs without edges. On those it allocated 3,184 to
+71,080 bytes per layout under JIT with a reused scratch, against the dagre port's 3,832 to 101,880, and it took 10% to
+30% of the port's time. No row was over, so the list was empty.
+
+### The engine reuses the caller's scratch
+
+The engine holds no state. Its caller may pass a `DagreScratch`, the layout project's scratch type that a render's
+pooled `RenderScratch` already owns, and the engine reuses its buffers from one call to the next.
+`LayeredGraph.Build` takes its node index, its visited set, its stack and its edge id set from `DagreScratch.Layered`,
+which is made when an engine layout first asks, and `Layering` takes its network simplex graph from the scratch as the
+dagre port's rank phase does. A graph built with a scratch is valid until the next layout starts with the same instance.
+`Release`, `Clear` and `Size` cover the engine's part, so `MermaidBufferPool`'s limits hold for it.
+`LayeredScratchTests` requires the same values to the bit with new buffers and with a scratch shared by every case.
+
+A stage that adds working arrays takes them from `DagreScratch.Layered` when they show in its row. The node and edge
+objects of `LayeredGraph` stay per call, because a reused object would need each later stage to reset every field it
+adds.
+
+Cost to reverse: low. The scratch is internal and the engine takes it as an optional argument. A scratch type of the
+engine's own would add one field to the core's `RenderScratch`. [Render performance](../render-performance.md#decisions-on-the-buffer-pool)
+records the decision beside the pool's.
+
+### Proposal: handles for the input and output
+
+`LayeredGraph.Build` keeps a string-keyed index from node id to node, to find each edge's ends, and
+`LayeredGraph.ToLayout` returns two string-keyed dictionaries, made on each call. The core's glue, `FlowchartElk`,
+builds the input from its own nodes and edges in order, so it can keep the handle of each, its place in the input's
+pre-order and in the edge list, as `FlowchartDagre` keeps the dagre port's handles. With handles an edge names its ends
+by number, so the engine needs no index, and the output is an array of boxes by node and an array of routes by edge.
+
+`dotnet run --project tests/SplashTheMusical.Benchmarks -c Release -- layered-handles` measures the saving, in bytes
+per layout under JIT, without a scratch:
+
+| Graph | Nodes | Edges | Index | Output dictionaries | Output arrays | Saving |
+|---|---:|---:|---:|---:|---:|---:|
+| `graph-3` | 3 | 2 | 528 | 824 | 224 | 1,128 |
+| `flowchart-small` | 3 | 2 | 528 | 824 | 224 | 1,128 |
+| `flowchart-large` | 17 | 15 | 2,144 | 2,048 | 776 | 3,416 |
+| `graph-100` | 100 | 130 | 10,256 | 9,608 | 4,352 | 15,512 |
+| `graph-1000` | 1,000 | 1,305 | 102,280 | 94,888 | 42,552 | 154,616 |
+
+On `nodes-3` without a scratch the engine allocates 4,808 bytes, and the arrays would save 928 of them, 19%. The
+lookups by string go with the index. The proposal is to make the change in step 12, when `FlowchartElk` first reads the
+output, so that the stage steps, which write against `IndexOf` and the dictionaries in their tests, are not disturbed.
+Until then the string keys stay. A reused scratch already saves the index's buffer, though not its hashing.
+
 ## Rollout
 
 Each row is one pull request, in order. A row's targets are measured as the stage measures above, on the cases they
