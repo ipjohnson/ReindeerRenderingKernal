@@ -587,6 +587,22 @@ When the budget was set, after step 6 of the rollout, the engine laid out only g
 71,080 bytes per layout under JIT with a reused scratch, against the dagre port's 3,832 to 101,880, and it took 10% to
 30% of the port's time. No row was over, so the list was empty.
 
+The stages written so far already allocate more than the dagre port's whole layout on graphs with edges, before S4, S6,
+S7, S8 and S9 add theirs. With a reused scratch under AOT, build, S1, S2, S3, S5 and the output of [layered.md](../benchmarks/layered.md)
+add up to:
+
+| Graph | Nodes | Edges | Stages so far | dagre port, whole layout | Ratio |
+|---|---:|---:|---:|---:|---:|
+| `graph-3` | 3 | 2 | 35,680 | 9,168 | 3.9 |
+| `flowchart-small` | 3 | 2 | 34,448 | 9,785 | 3.5 |
+| `flowchart-large` | 17 | 15 | 170,712 | 68,616 | 2.5 |
+| `graph-100` | 100 | 130 | 1,306,677 | 434,768 | 3.0 |
+
+S5 and S3 are most of it: `Placement` makes its vertex arrays, `BrandesKopf`'s four alignments and its block graph's
+dictionaries on each call, and `Ordering` copies the layers after each sweep. These rows join the budget when the engine
+first lays out a graph with edges. The step that does so moves those arrays into `DagreScratch.Layered`, as
+`PositionScratch` and `OrderScratch` hold the dagre port's, or lists the rows with their reasons.
+
 ### The engine reuses the caller's scratch
 
 The engine holds no state. Its caller may pass a `DagreScratch`, the layout project's scratch type that a render's
