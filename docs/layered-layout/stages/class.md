@@ -6,7 +6,7 @@ writes this file. The input match leaves out the type's 50 hand-drawn recordings
 
 | # | Stage | Measure | Entry | All | Flat | Nested |
 |---|---|---|---|---:|---:|---:|
-| In | ELK input | Same input | FlowchartElk input | 92.1% (340 of 369) | 92.6% (301 of 325) | 88.6% (39 of 44) |
+| In | ELK input | Same input | FlowchartElk input | 92.4% (341 of 369) | 92.6% (301 of 325) | 90.9% (40 of 44) |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | 100.0% (1 of 1) | 100.0% (1 of 1) | n/a |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | 100.0% (1 of 1) | 100.0% (1 of 1) | n/a |
 | S1 | Cycle breaking | Same reversed edges | engine: depth first, sources first | 100.0% (1 of 1) | 100.0% (1 of 1) | n/a |
