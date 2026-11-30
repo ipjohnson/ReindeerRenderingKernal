@@ -136,10 +136,12 @@ internal sealed record LayeredRoute(
 	IReadOnlyList<LayeredBox> Labels);               // in the container's coordinates
 ```
 
-`LayeredEngine.Run(LayeredInput)` returns a `LayeredLayout` or throws `LayeredException` on a graph it refuses. A
-refused graph is one with an edge to a node that is not in the graph, or with a cycle of containment. It is
-deterministic, holds no state and allocates only per call. It is held to the dagre port's limit:
-`ResourceLimits.Default.RenderDeadline` for 5,000 nodes.
+`LayeredEngine.Run(LayeredInput, DagreScratch?)` returns a `LayeredLayout` or throws `LayeredException` on a graph it
+refuses. A refused graph is one with an edge to a node that is not in the graph, or with a cycle of containment. It is
+deterministic and holds no state. Its caller may pass a `DagreScratch`, whose buffers the engine reuses from one call
+to the next, and the result is the same with and without one. [Cost](#cost) records the decision. It is held to the
+dagre port's limit: `ResourceLimits.Default.RenderDeadline` for 5,000 nodes, and to the dagre port's time and bytes on
+every graph both lay out.
 
 ### Stage interfaces
 
