@@ -1,7 +1,7 @@
 # What the recorded cases ask of ELK
 
-The graphs mermaid.js 12.3.0 gives ELK in the 2,337 corpus cases that have an `.elk.txt` file, with
-2,337 ELK calls between them. `mise run elk-survey` writes this file from those files alone, and
+The graphs mermaid.js 12.3.0 gives ELK in the 2,370 corpus cases that have an `.elk.txt` file, with
+2,370 ELK calls between them. `mise run elk-survey` writes this file from those files alone, and
 `ElkSurveyTests` in `tests/SplashTheMusical.Conformance` fails when it is out of date. The section "ELK files" of
 [the oracle README](../../tools/oracle/README.md) describes the recordings. The survey scopes the layered layout
 engine of ipjohnson/SplashTheMusical#25 under [the clean-room rules](clean-room.md).
@@ -14,13 +14,13 @@ call adds the nodes and edges of its calls.
 | Type | Cases | ELK calls |
 |---|---:|---:|
 | agentflow | 194 | 194 |
-| class | 382 | 382 |
+| class | 415 | 415 |
 | er | 349 | 349 |
 | flowchart | 837 | 837 |
 | requirement | 179 | 179 |
 | state | 284 | 284 |
 | usecase | 112 | 112 |
-| **Total** | 2,337 | 2,337 |
+| **Total** | 2,370 | 2,370 |
 
 ## Algorithms
 
@@ -30,7 +30,7 @@ is counted under "not set".
 | Algorithm | Cases, root | Cases, container |
 |---|---:|---:|
 | `elk.box` | 1 | 1 |
-| `elk.layered` | 2,335 | 136 |
+| `elk.layered` | 2,368 | 136 |
 | `elk.rectpacking` | 1 | 1 |
 
 ## Layout options
@@ -43,38 +43,38 @@ No case sets a key of `properties`.
 | Owner | Key | Value | Cases | Owners | agentflow | class | er | flowchart | requirement | state | usecase |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | root | `elk.algorithm` | `elk.box` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| root | `elk.algorithm` | `elk.layered` | 2,335 | 2,335 | 194 | 382 | 349 | 835 | 179 | 284 | 112 |
+| root | `elk.algorithm` | `elk.layered` | 2,368 | 2,368 | 194 | 415 | 349 | 835 | 179 | 284 | 112 |
 | root | `elk.algorithm` | `elk.rectpacking` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | root | `elk.aspectRatio` | `1.6` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | root | `elk.contentAlignment` | `H_CENTER V_TOP` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| root | `elk.direction` | `DOWN` | 1,957 | 1,957 | 183 | 366 | 334 | 640 | 151 | 280 | 3 |
+| root | `elk.direction` | `DOWN` | 1,990 | 1,990 | 183 | 399 | 334 | 640 | 151 | 280 | 3 |
 | root | `elk.direction` | `LEFT` | 25 | 25 | 0 | 5 | 3 | 7 | 9 | 0 | 1 |
 | root | `elk.direction` | `RIGHT` | 332 | 332 | 11 | 8 | 9 | 183 | 10 | 4 | 107 |
 | root | `elk.direction` | `UP` | 23 | 23 | 0 | 3 | 3 | 7 | 9 | 0 | 1 |
 | root | `elk.expandNodes` | `true` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| root | `elk.hierarchyHandling` | `INCLUDE_CHILDREN` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.considerModelOrder.strategy` | `NODES_AND_EDGES` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.crossingMinimization.forceNodeModelOrder` | `false` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.cycleBreaking.strategy` | `DEPTH_FIRST` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.edgeRouting.selfLoopDistribution` | `EQUALLY` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.layering.coffmanGraham.layerBound` | `4` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.layering.strategy` | `NETWORK_SIMPLEX` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.mergeEdges` | `false` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.mergeHierarchyEdges` | `true` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.nodePlacement.bk.fixedAlignment` | `BALANCED` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.nodePlacement.strategy` | `BRANDES_KOEPF` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.unnecessaryBendpoints` | `true` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.wrapping.multiEdge.improveCuts` | `true` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
-| root | `elk.layered.wrapping.multiEdge.improveWrappedEdges` | `true` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.hierarchyHandling` | `INCLUDE_CHILDREN` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.considerModelOrder.strategy` | `NODES_AND_EDGES` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.crossingMinimization.forceNodeModelOrder` | `false` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.cycleBreaking.strategy` | `DEPTH_FIRST` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.edgeRouting.selfLoopDistribution` | `EQUALLY` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.layering.coffmanGraham.layerBound` | `4` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.layering.strategy` | `NETWORK_SIMPLEX` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.mergeEdges` | `false` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.mergeHierarchyEdges` | `true` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.nodePlacement.bk.fixedAlignment` | `BALANCED` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.nodePlacement.strategy` | `BRANDES_KOEPF` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.unnecessaryBendpoints` | `true` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.wrapping.multiEdge.improveCuts` | `true` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.layered.wrapping.multiEdge.improveWrappedEdges` | `true` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
 | root | `elk.padding` | `[top=15,left=15,bottom=15,right=15]` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | root | `elk.rectpacking.packing.compaction.iterations` | `10` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | root | `elk.rectpacking.packing.compaction.rowHeightReevaluation` | `true` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | root | `elk.rectpacking.trybox` | `true` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | root | `elk.rectpacking.whiteSpaceElimination.strategy` | `EQUAL_BETWEEN_STRUCTURES` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | root | `elk.rectpacking.widthApproximation.strategy` | `SCANLINE` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| root | `elk.spacing.portsSurrounding` | `[top=12,left=12,bottom=12,right=12]` | 2,337 | 2,337 | 194 | 382 | 349 | 837 | 179 | 284 | 112 |
+| root | `elk.spacing.portsSurrounding` | `[top=12,left=12,bottom=12,right=12]` | 2,370 | 2,370 | 194 | 415 | 349 | 837 | 179 | 284 | 112 |
 | root | `spacing.baseValue` | `15` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| root | `spacing.baseValue` | `40` | 2,336 | 2,336 | 194 | 382 | 349 | 836 | 179 | 284 | 112 |
+| root | `spacing.baseValue` | `40` | 2,369 | 2,369 | 194 | 415 | 349 | 836 | 179 | 284 | 112 |
 | root | `spacing.nodeNode` | `15` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | container | `elk.algorithm` | `elk.box` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | container | `elk.algorithm` | `elk.layered` | 136 | 367 | 0 | 0 | 6 | 22 | 0 | 108 | 0 |
@@ -89,13 +89,13 @@ No case sets a key of `properties`.
 | container | `elk.expandNodes` | `true` | 2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
 | container | `elk.hierarchyHandling` | `INCLUDE_CHILDREN` | 210 | 391 | 33 | 19 | 9 | 86 | 0 | 40 | 23 |
 | container | `elk.hierarchyHandling` | `SEPARATE_CHILDREN` | 124 | 345 | 1 | 0 | 3 | 18 | 0 | 102 | 0 |
-| container | `elk.layered.cycleBreaking.strategy` | `DEPTH_FIRST` | 489 | 1,006 | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
-| container | `elk.layered.mergeEdges` | `false` | 489 | 1,006 | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
-| container | `elk.layered.nodePlacement.bk.fixedAlignment` | `BALANCED` | 489 | 1,006 | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
-| container | `elk.layered.nodePlacement.networkSimplex.nodeFlexibility` | `PORT_POSITION` | 489 | 1,006 | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
-| container | `elk.layered.nodePlacement.strategy` | `BRANDES_KOEPF` | 489 | 1,006 | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
-| container | `elk.layered.spacing.edgeNodeBetweenLayers` | `30` | 489 | 1,006 | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
-| container | `elk.padding` | `[top=24,left=24,bottom=24,right=24]` | 487 | 1,004 | 76 | 43 | 37 | 162 | 0 | 134 | 35 |
+| container | `elk.layered.cycleBreaking.strategy` | `DEPTH_FIRST` | 490 | 1,007 | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
+| container | `elk.layered.mergeEdges` | `false` | 490 | 1,007 | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
+| container | `elk.layered.nodePlacement.bk.fixedAlignment` | `BALANCED` | 490 | 1,007 | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
+| container | `elk.layered.nodePlacement.networkSimplex.nodeFlexibility` | `PORT_POSITION` | 490 | 1,007 | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
+| container | `elk.layered.nodePlacement.strategy` | `BRANDES_KOEPF` | 490 | 1,007 | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
+| container | `elk.layered.spacing.edgeNodeBetweenLayers` | `30` | 490 | 1,007 | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
+| container | `elk.padding` | `[top=24,left=24,bottom=24,right=24]` | 488 | 1,005 | 76 | 44 | 37 | 162 | 0 | 134 | 35 |
 | container | `elk.padding` | `[top=29,left=10,bottom=10,right=10]` | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | container | `elk.padding` | `[top=34,left=15,bottom=15,right=15]` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | container | `elk.rectpacking.packing.compaction.iterations` | `10` | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -103,20 +103,20 @@ No case sets a key of `properties`.
 | container | `elk.rectpacking.trybox` | `true` | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | container | `elk.rectpacking.whiteSpaceElimination.strategy` | `EQUAL_BETWEEN_STRUCTURES` | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | container | `elk.rectpacking.widthApproximation.strategy` | `SCANLINE` | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| container | `elk.spacing.edgeEdge` | `20` | 489 | 1,006 | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
-| container | `elk.spacing.portsSurrounding` | `[top=12,left=12,bottom=12,right=12]` | 489 | 1,006 | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
-| container | `nodeLabels.placement` | `[H_CENTER V_TOP, INSIDE]` | 489 | 1,006 | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
-| container | `nodeSize.constraints` | `[MINIMUM_SIZE, NODE_LABELS]` | 463 | 861 | 77 | 43 | 37 | 163 | 0 | 108 | 35 |
-| container | `nodeSize.minimum` | 225 distinct values | 463 | 861 | 77 | 43 | 37 | 163 | 0 | 108 | 35 |
+| container | `elk.spacing.edgeEdge` | `20` | 490 | 1,007 | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
+| container | `elk.spacing.portsSurrounding` | `[top=12,left=12,bottom=12,right=12]` | 490 | 1,007 | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
+| container | `nodeLabels.placement` | `[H_CENTER V_TOP, INSIDE]` | 490 | 1,007 | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
+| container | `nodeSize.constraints` | `[MINIMUM_SIZE, NODE_LABELS]` | 464 | 862 | 77 | 44 | 37 | 163 | 0 | 108 | 35 |
+| container | `nodeSize.minimum` | 225 distinct values | 464 | 862 | 77 | 44 | 37 | 163 | 0 | 108 | 35 |
 | container | `spacing.baseValue` | `15` | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| container | `spacing.baseValue` | `24` | 488 | 1,005 | 76 | 43 | 37 | 163 | 0 | 134 | 35 |
+| container | `spacing.baseValue` | `24` | 489 | 1,006 | 76 | 44 | 37 | 163 | 0 | 134 | 35 |
 | container | `spacing.nodeNode` | `15` | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| container | `spacing.nodeNode` | `50` | 488 | 1,005 | 76 | 43 | 37 | 163 | 0 | 134 | 35 |
+| container | `spacing.nodeNode` | `50` | 489 | 1,006 | 76 | 44 | 37 | 163 | 0 | 134 | 35 |
 | node | `elk.hierarchyHandling` | `INCLUDE_CHILDREN` | 210 | 645 | 33 | 19 | 9 | 86 | 0 | 40 | 23 |
 | node | `elk.layered.layering.layerConstraint` | `FIRST` | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | node | `elk.portAlignment.default` | `CENTER` | 94 | 173 | 0 | 0 | 0 | 0 | 0 | 0 | 94 |
-| edge-label | `edgeLabels.inline` | `true` | 1,678 | 5,728 | 133 | 187 | 283 | 614 | 141 | 240 | 80 |
-| edge-label | `edgeLabels.placement` | `CENTER` | 1,678 | 5,728 | 133 | 187 | 283 | 614 | 141 | 240 | 80 |
+| edge-label | `edgeLabels.inline` | `true` | 1,681 | 5,731 | 133 | 190 | 283 | 614 | 141 | 240 | 80 |
+| edge-label | `edgeLabels.placement` | `CENTER` | 1,681 | 5,731 | 133 | 190 | 283 | 614 | 141 | 240 | 80 |
 | edge-label | `edgeLabels.placement` | `HEAD` | 36 | 77 | 0 | 36 | 0 | 0 | 0 | 0 | 0 |
 | edge-label | `edgeLabels.placement` | `TAIL` | 34 | 71 | 0 | 34 | 0 | 0 | 0 | 0 | 0 |
 
@@ -137,18 +137,18 @@ its nodes, with a port taken as its node.
 
 | Feature | Cases | Share | Count | agentflow | class | er | flowchart | requirement | state | usecase |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Nested graphs | 489 | 20.9% | 1,006 containers | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
+| Nested graphs | 490 | 20.7% | 1,007 containers | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
 | Nesting depth 3 or more | 139 | 5.9% |  | 15 | 20 | 10 | 33 | 0 | 61 | 0 |
 | Ports | 0 | 0.0% | 0 ports | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Self loops | 38 | 1.6% | 51 edges | 2 | 4 | 19 | 4 | 0 | 8 | 1 |
-| Edge labels | 836 | 35.8% | 2,253 edges | 13 | 109 | 279 | 182 | 141 | 85 | 27 |
-| Node labels | 489 | 20.9% | 1,006 labels | 77 | 43 | 37 | 163 | 0 | 134 | 35 |
+| Edge labels | 837 | 35.3% | 2,254 edges | 13 | 110 | 279 | 182 | 141 | 85 | 27 |
+| Node labels | 490 | 20.7% | 1,007 labels | 77 | 44 | 37 | 163 | 0 | 134 | 35 |
 | Parallel edges | 38 | 1.6% | 75 edges | 0 | 4 | 11 | 3 | 3 | 11 | 6 |
 | Reverse pairs | 70 | 3.0% | 123 pairs | 2 | 1 | 0 | 10 | 0 | 57 | 0 |
-| Cycles | 90 | 3.9% |  | 2 | 1 | 7 | 18 | 0 | 62 | 0 |
-| Disconnected components | 381 | 16.3% |  | 28 | 88 | 60 | 122 | 42 | 18 | 23 |
+| Cycles | 90 | 3.8% |  | 2 | 1 | 7 | 18 | 0 | 62 | 0 |
+| Disconnected components | 381 | 16.1% |  | 28 | 88 | 60 | 122 | 42 | 18 | 23 |
 | Hyperedges, more than one source or target | 0 | 0.0% | 0 edges | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Hierarchy-crossing edges | 210 | 9.0% | 445 edges | 33 | 19 | 9 | 86 | 0 | 40 | 23 |
+| Hierarchy-crossing edges | 210 | 8.9% | 445 edges | 33 | 19 | 9 | 86 | 0 | 40 | 23 |
 | Edges that end on a container | 153 | 6.5% | 349 edges | 17 | 0 | 11 | 43 | 0 | 82 | 0 |
 | Edges held by a container | 0 | 0.0% | 0 edges | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -157,8 +157,8 @@ The cases by nesting depth, where 1 is a graph without containers and 0 a graph 
 | Depth | Cases | agentflow | class | er | flowchart | requirement | state | usecase |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 28 | 1 | 2 | 0 | 11 | 1 | 9 | 4 |
-| 1 | 1,820 | 116 | 337 | 312 | 663 | 178 | 141 | 73 |
-| 2 | 350 | 62 | 23 | 27 | 130 | 0 | 73 | 35 |
+| 1 | 1,852 | 116 | 369 | 312 | 663 | 178 | 141 | 73 |
+| 2 | 351 | 62 | 24 | 27 | 130 | 0 | 73 | 35 |
 | 3 | 106 | 13 | 7 | 10 | 29 | 0 | 47 | 0 |
 | 4 | 30 | 2 | 11 | 0 | 3 | 0 | 14 | 0 |
 | 5 | 3 | 0 | 2 | 0 | 1 | 0 | 0 | 0 |
@@ -168,7 +168,7 @@ The cases by number of components.
 | Components | Cases | agentflow | class | er | flowchart | requirement | state | usecase |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 28 | 1 | 2 | 0 | 11 | 1 | 9 | 4 |
-| 1 to 5 | 2,280 | 193 | 370 | 348 | 821 | 166 | 275 | 107 |
+| 1 to 5 | 2,313 | 193 | 403 | 348 | 821 | 166 | 275 | 107 |
 | 6 to 10 | 27 | 0 | 8 | 1 | 5 | 12 | 0 | 1 |
 | 11 to 20 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 
@@ -182,18 +182,18 @@ percentile are nearest-rank.
 | Type | Cases | Min | Median | 90th percentile | Max | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | agentflow | 194 | 0 | 3 | 6 | 15 | 645 |
-| class | 382 | 0 | 2 | 6 | 21 | 1,157 |
+| class | 415 | 0 | 2 | 6 | 21 | 1,194 |
 | er | 349 | 1 | 3 | 7 | 29 | 1,252 |
 | flowchart | 837 | 0 | 3 | 8 | 53 | 3,294 |
 | requirement | 179 | 0 | 2 | 6 | 14 | 528 |
 | state | 284 | 0 | 5 | 14 | 21 | 1,760 |
 | usecase | 112 | 0 | 4 | 8 | 9 | 439 |
-| **All** | 2,337 | 0 | 3 | 8 | 53 | 9,075 |
+| **All** | 2,370 | 0 | 3 | 8 | 53 | 9,112 |
 
 | Nodes | Cases | agentflow | class | er | flowchart | requirement | state | usecase |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 28 | 1 | 2 | 0 | 11 | 1 | 9 | 4 |
-| 1 to 5 | 1,823 | 169 | 324 | 300 | 641 | 159 | 143 | 87 |
+| 1 to 5 | 1,856 | 169 | 357 | 300 | 641 | 159 | 143 | 87 |
 | 6 to 10 | 364 | 18 | 40 | 37 | 145 | 13 | 90 | 21 |
 | 11 to 20 | 113 | 6 | 15 | 10 | 35 | 6 | 41 | 0 |
 | 21 to 50 | 8 | 0 | 1 | 2 | 4 | 0 | 1 | 0 |
@@ -204,18 +204,18 @@ percentile are nearest-rank.
 | Type | Cases | Min | Median | 90th percentile | Max | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | agentflow | 194 | 0 | 1 | 4 | 10 | 298 |
-| class | 382 | 0 | 0 | 3 | 23 | 488 |
+| class | 415 | 0 | 0 | 3 | 23 | 491 |
 | er | 349 | 0 | 1 | 6 | 25 | 829 |
 | flowchart | 837 | 0 | 1 | 7 | 46 | 2,341 |
 | requirement | 179 | 0 | 1 | 5 | 8 | 266 |
 | state | 284 | 0 | 4 | 10 | 22 | 1,260 |
 | usecase | 112 | 0 | 2 | 6 | 7 | 246 |
-| **All** | 2,337 | 0 | 1 | 7 | 46 | 5,728 |
+| **All** | 2,370 | 0 | 1 | 7 | 46 | 5,731 |
 
 | Edges | Cases | agentflow | class | er | flowchart | requirement | state | usecase |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 659 | 61 | 195 | 66 | 223 | 38 | 44 | 32 |
-| 1 to 5 | 1,363 | 119 | 173 | 247 | 494 | 128 | 135 | 67 |
+| 0 | 689 | 61 | 225 | 66 | 223 | 38 | 44 | 32 |
+| 1 to 5 | 1,366 | 119 | 176 | 247 | 494 | 128 | 135 | 67 |
 | 6 to 10 | 249 | 14 | 9 | 25 | 90 | 13 | 85 | 13 |
 | 11 to 20 | 55 | 0 | 4 | 7 | 25 | 0 | 19 | 0 |
 | 21 to 50 | 11 | 0 | 1 | 4 | 5 | 0 | 1 | 0 |

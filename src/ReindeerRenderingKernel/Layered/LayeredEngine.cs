@@ -1,3 +1,5 @@
+using SplashTheMusical.Layout.Dagre;
+
 namespace SplashTheMusical.Layout.Layered;
 
 /// <summary>
@@ -11,14 +13,19 @@ namespace SplashTheMusical.Layout.Layered;
 internal static class LayeredEngine
 {
 	/// <summary>
-	/// Lays out <paramref name="input"/>. Deterministic, and holds no state between calls.
+	/// Lays out <paramref name="input"/>. Deterministic, and holds no state between calls. The result is the same with
+	/// and without <paramref name="scratch"/>.
 	/// </summary>
+	/// <param name="scratch">
+	/// The caller's buffers, which the engine reuses, as the dagre port does, or null for new ones. One instance serves
+	/// one layout at a time.
+	/// </param>
 	/// <exception cref="LayeredException">
 	/// The graph is one <see cref="LayeredGraph.Build"/> refuses, or it has an edge, which no stage lays out yet.
 	/// </exception>
-	public static LayeredLayout Run(LayeredInput input)
+	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null)
 	{
-		var graph = LayeredGraph.Build(input);
+		var graph = LayeredGraph.Build(input, scratch);
 		if (graph.Edges.Count > 0)
 		{
 			throw new LayeredException($"The engine does not lay out edges yet, and the graph has {graph.Edges.Count}.");
