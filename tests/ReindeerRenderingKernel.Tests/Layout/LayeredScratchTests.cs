@@ -1,0 +1,115 @@
+using System.Globalization;
+using System.Text;
+using SplashTheMusical.Benchmarks;
+using SplashTheMusical.Layout.Dagre;
+using SplashTheMusical.Layout.Layered;
+
+namespace SplashTheMusical.Tests.Layout;
+
+/// <summary>
+/// The layered engine with a caller's <see cref="DagreScratch"/>: the same values to the bit as with new buffers, on
+/// every graph of <see cref="LayoutCases"/> up to 100 nodes, through every stage that exists.
+/// </summary>
+public class LayeredScratchTests
+{
+	private static readonly string[] Cases = [.. LayoutCases.Names.Where(n => n is not "graph-1000")];
+
+	[Test]
+	public void GivesTheSameValuesWithNewBuffersAndWithAScratchEveryCaseShares()
+	{
+		var shared = new DagreScratch();
+		var problems = new List<string>();
+		foreach (var pass in new[] { 1, 2 })
+		{
+			foreach (var name in Cases)
+			{
+				foreach (var input in LayoutCases.Get(name).Layered)
+				{
+					var expected = Dump(input, null);
+					var actual = Dump(input, shared);
+					if (actual != expected)
+					{
+						problems.Add($"{name}, pass {pass}:\n{expected}\n---\n{actual}");
+					}
+				}
+			}
+		}
+
+		Verify(!problems.Any(), $"{string.Join('\n', problems)}");
+	}
+
+	[Test]
+	public void LaysOutAGraphWithoutEdgesTheSameWithAndWithoutAScratch()
+	{
+		var scratch = new DagreScratch();
+		foreach (var size in LayoutCases.EdgelessSizes)
+		{
+			var input = LayoutCases.Get("nodes-" + size.ToString(CultureInfo.InvariantCulture)).Layered[0];
+			var expected = LayeredEngine.Run(input);
+			var actual = LayeredEngine.Run(input, scratch);
+			Verify(() => actual.Nodes.SequenceEqual(expected.Nodes));
+		}
+	}
+
+	[Test]
+	public void ReleaseEmptiesTheEnginesCollectionsAndClearLetsThemGo()
+	{
+		var scratch = new DagreScratch();
+		_ = LayeredEngine.Run(LayoutCases.Get("nodes-100").Layered[0], scratch);
+		var used = scratch.Size;
+
+		Verify(() => scratch.Layered!.Index.Count == 101);
+		Verify(() => !scratch.HoldsNoGraph);
+		scratch.Release();
+		Verify(() => scratch.HoldsNoGraph);
+		Verify(() => scratch.Size == used);
+		scratch.Clear();
+		Verify(() => scratch.Size < used);
+	}
+
+	[Test]
+	public void AnInstanceThatKeepsNothingHasNoCollectionsForTheEngine()
+	{
+		Verify(() => DagreScratch.Unpooled().Layered == null);
+	}
+
+	/// <summary>Every value the stages write, from the build through placement and the output.</summary>
+	private static string Dump(LayeredInput input, DagreScratch? scratch)
+	{
+		var graph = LayeredGraph.Build(input, scratch);
+		var text = new StringBuilder();
+		if (graph.Edges.Count > 0)
+		{
+			CycleBreaking.Run(graph);
+			Layering.Run(graph);
+			Ordering.Run(graph);
+			Placement.Run(graph);
+		}
+		else
+		{
+			EdgeFreePlacement.Run(graph);
+		}
+
+		foreach (var node in graph.Nodes)
+		{
+			text.Append(CultureInfo.InvariantCulture, $"{node.Id} {node.Layer} {node.Order} {node.X:R} {node.Y:R} {node.Width:R} {node.Height:R}\n");
+		}
+
+		foreach (var edge in graph.Edges)
+		{
+			text.Append(CultureInfo.InvariantCulture, $"{edge.Id} {edge.Reversed} {string.Join(',', edge.Dummies)}\n");
+		}
+
+		foreach (var layer in graph.Layers)
+		{
+			text.Append(string.Join(',', layer)).Append('\n');
+		}
+
+		foreach (var (id, box) in graph.ToLayout().Nodes)
+		{
+			text.Append(CultureInfo.InvariantCulture, $"{id} {box}\n");
+		}
+
+		return text.ToString();
+	}
+}

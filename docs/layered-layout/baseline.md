@@ -1,7 +1,7 @@
 # Layered layout baseline
 
 How close the dagre port and Mermaider's `Sugiyama` engine come to the layouts ELK gives mermaid.js 12.3.0, on the
-2,338 corpus cases with an `.elk.txt` recording. Each engine lays out the graph mermaid.js gave ELK, and
+2,371 corpus cases with an `.elk.txt` recording. Each engine lays out the graph mermaid.js gave ELK, and
 `ElkLayoutComparer` in `tests/SplashTheMusical.Conformance` scores its layout against the one ELK returned.
 `mise run baseline` writes this file, and `ElkBaselineTests` fails when it is out of date.
 
@@ -14,7 +14,7 @@ ELK gives no layers, so they are read from its coordinates, and from an engine's
 direction, a layer is a maximal run of leaf nodes whose extents overlap. A layer's order is its leaves' order across
 the layout direction, by their centres. A case passes a measure when every ELK call it records does.
 
-1,666 of the 2,338 cases have more than one layer in ELK's layout. The coordinates are
+1,669 of the 2,371 cases have more than one layer in ELK's layout. The coordinates are
 the canvas's, so the boxes measure also holds an engine to ELK's padding around the drawing.
 
 - **Same layers**: every leaf node is in the layer ELK put it in.
@@ -32,13 +32,13 @@ ends on its first leaf. The edge label's size is the edge's.
 | Type | Cases | Same layers | Same order | Boxes and canvas | Same bends | All four |
 |---|---:|---:|---:|---:|---:|---:|
 | agentflow | 194 | 92.8% (180 of 194) | 98.5% (191 of 194) | 19.6% (38 of 194) | 80.4% (156 of 194) | 19.1% (37 of 194) |
-| class | 382 | 91.6% (350 of 382) | 98.2% (375 of 382) | 23.0% (88 of 382) | 81.2% (310 of 382) | 20.9% (80 of 382) |
+| class | 415 | 92.3% (383 of 415) | 98.3% (408 of 415) | 21.2% (88 of 415) | 82.7% (343 of 415) | 19.3% (80 of 415) |
 | er | 349 | 97.7% (341 of 349) | 96.0% (335 of 349) | 24.4% (85 of 349) | 71.1% (248 of 349) | 23.8% (83 of 349) |
 | flowchart | 837 | 91.2% (763 of 837) | 94.4% (790 of 837) | 18.8% (157 of 837) | 67.9% (568 of 837) | 16.1% (135 of 837) |
 | requirement | 180 | 100.0% (180 of 180) | 90.6% (163 of 180) | 12.2% (22 of 180) | 90.0% (162 of 180) | 12.2% (22 of 180) |
 | state | 284 | 67.3% (191 of 284) | 93.7% (266 of 284) | 1.1% (3 of 284) | 45.1% (128 of 284) | 1.1% (3 of 284) |
 | usecase | 112 | 83.0% (93 of 112) | 92.0% (103 of 112) | 13.4% (15 of 112) | 58.9% (66 of 112) | 7.1% (8 of 112) |
-| **Total** | 2,338 | 89.7% (2,098 of 2,338) | 95.1% (2,223 of 2,338) | 17.5% (408 of 2,338) | 70.1% (1,638 of 2,338) | 15.7% (368 of 2,338) |
+| **Total** | 2,371 | 89.9% (2,131 of 2,371) | 95.1% (2,256 of 2,371) | 17.2% (408 of 2,371) | 70.5% (1,671 of 2,371) | 15.5% (368 of 2,371) |
 
 ## Mermaider's Sugiyama
 
@@ -52,17 +52,17 @@ ends on its first leaf with the cluster as its group.
 | Type | Cases | Same layers | Same order | Boxes and canvas | Same bends | All four |
 |---|---:|---:|---:|---:|---:|---:|
 | agentflow | 194 | 92.3% (179 of 194) | 94.3% (183 of 194) | 30.4% (59 of 194) | 87.1% (169 of 194) | 29.9% (58 of 194) |
-| class | 382 | 90.1% (344 of 382) | 91.6% (350 of 382) | 0.0% (0 of 382) | 92.7% (354 of 382) | 0.0% (0 of 382) |
+| class | 415 | 90.8% (377 of 415) | 92.3% (383 of 415) | 0.0% (0 of 415) | 93.3% (387 of 415) | 0.0% (0 of 415) |
 | er | 349 | 98.0% (342 of 349) | 92.8% (324 of 349) | 15.2% (53 of 349) | 83.4% (291 of 349) | 14.6% (51 of 349) |
 | flowchart | 837 | 93.0% (778 of 837) | 93.2% (780 of 837) | 19.5% (163 of 837) | 82.9% (694 of 837) | 19.0% (159 of 837) |
 | requirement | 180 | 96.7% (174 of 180) | 87.2% (157 of 180) | 0.0% (0 of 180) | 95.0% (171 of 180) | 0.0% (0 of 180) |
 | state | 284 | 74.3% (211 of 284) | 97.9% (278 of 284) | 1.4% (4 of 284) | 66.9% (190 of 284) | 1.4% (4 of 284) |
 | usecase | 112 | 82.1% (92 of 112) | 80.4% (90 of 112) | 11.6% (13 of 112) | 77.7% (87 of 112) | 10.7% (12 of 112) |
-| **Total** | 2,338 | 90.7% (2,120 of 2,338) | 92.5% (2,162 of 2,338) | 12.5% (292 of 2,338) | 83.7% (1,956 of 2,338) | 12.1% (284 of 2,338) |
+| **Total** | 2,371 | 90.8% (2,153 of 2,371) | 92.6% (2,195 of 2,371) | 12.3% (292 of 2,371) | 83.9% (1,989 of 2,371) | 12.0% (284 of 2,371) |
 
 ## Sugiyama against the dagre port
 
-Of all recorded cases, `Sugiyama` passes same layers (2,120 cases against 2,098) and same bends (1,956 cases against 1,638) more often than the dagre port, and same order (2,162 cases against 2,223), boxes and canvas (292 cases against 408) and all four (284 cases against 368) less often.
+Of all recorded cases, `Sugiyama` passes same layers (2,153 cases against 2,131) and same bends (1,989 cases against 1,671) more often than the dagre port, and same order (2,195 cases against 2,256), boxes and canvas (292 cases against 408) and all four (284 cases against 368) less often.
 
 The cases `Sugiyama` passes minus the cases the dagre port passes:
 
