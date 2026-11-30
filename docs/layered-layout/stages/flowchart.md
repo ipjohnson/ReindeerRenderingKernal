@@ -20,6 +20,7 @@ writes this file. The input match leaves out the type's 50 hand-drawn recordings
 | S3 | Ordering | Same order | engine: barycenter sweeps down and up, model order ties | 85.1% (257 of 302) | 96.2% (202 of 210) | 59.8% (55 of 92) |
 | S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 90.2% (523 of 580) | 89.3% (410 of 459) | 93.4% (113 of 121) |
 | S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 59.7% (417 of 698) | 67.7% (417 of 616) | 0.0% (0 of 82) |
+| S5 | Node placement | Boxes and canvas | engine: balanced Brandes–Köpf on ports, a track per jog | 76.8% (612 of 797) | 96.2% (612 of 636) | 0.0% (0 of 161) |
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 81.3% (487 of 599) | 83.7% (384 of 459) | 73.6% (103 of 140) |
 | S7 | Self loops | Same self-loop bends | self loops: 2 bends | 80.0% (4 of 5) | 100.0% (2 of 2) | 66.7% (2 of 3) |
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 54.7% (93 of 170) | 54.0% (75 of 139) | 58.1% (18 of 31) |

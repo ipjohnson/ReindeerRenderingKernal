@@ -4,8 +4,9 @@ namespace SplashTheMusical.Layout.Layered;
 /// The layered layout engine of <c>docs/layered-layout/design.md</c>, which reproduces the layouts mermaid.js gets from
 /// ELK's layered algorithm. Each stage is a static class whose entry point reads and writes a
 /// <see cref="LayeredGraph"/>: <see cref="ConnectedComponents"/> (S0), <see cref="CycleBreaking"/> (S1),
-/// <see cref="Layering"/> (S2), <see cref="Ordering"/> (S3) and <see cref="EdgeFreePlacement"/> so far. The rollout
-/// steps of the design add the stages a graph with edges needs after its order.
+/// <see cref="Layering"/> (S2), <see cref="Ordering"/> (S3), <see cref="Placement"/> (S5) and
+/// <see cref="EdgeFreePlacement"/> so far. The rollout steps of the design add the stages a graph with edges needs to be
+/// routed.
 /// </summary>
 internal static class LayeredEngine
 {

@@ -150,7 +150,8 @@ the stage measures hold the earlier stages still.
 `LayeredGraph.Build` numbers the nodes in the input's pre-order, which is their model order, and refuses the graphs
 `LayeredEngine.Run` refuses. Step 3 wrote `ConnectedComponents` (S0) and `EdgeFreePlacement`, so `Run` lays out a graph
 without edges and refuses one with an edge until the stages it needs are written. Step 5 wrote `Ordering` (S3), which
-adds the dummies of long edges to `LayeredGraph.Dummies` and the order of each layer to `LayeredGraph.Layers`. `ElkLayeredInput` in
+adds the dummies of long edges to `LayeredGraph.Dummies` and the order of each layer to `LayeredGraph.Layers`. Step 6
+wrote `Placement` (S5), which sets the box of every node and the canvas from them. `ElkLayeredInput` in
 `tests/SplashTheMusical.Conformance` builds the input from a recording's option strings, and `ElkEngineEntries` scores
 the engine's stages in each type's file of [stages](stages/README.md). Its measure "E Whole engine" is the comparer's "All four" on the calls the
 engine lays out.
@@ -348,6 +349,44 @@ The spikes' current share for each type is in that type's file of [stages](stage
 - **Floor and alternative.** 40% overall and 50% flat. The spike is near the floor because it is dagre's placement and
   not the planned one. The step's first build replaces it. Below the floor, the stage becomes network simplex
   placement, from Gansner et al. (1993), section 4.
+- **Rules from the recordings.** Step 6 wrote `Placement`. Its measure takes ELK's layers of the leaves and of the
+  sized centre labels together, because a centre label has a layer of its own, as in
+  `requirement/docs-requirementDiagram-001`, and orders each layer as ELK did, a dummy by where ELK's route crosses
+  the layer. These rules took it from fc 71.4%, st 24.8%, cl 70.9%, er 16.7% and rq 12.4% on flat graphs to the
+  shares below.
+  - Across the layout direction, Brandes–Köpf aligns the ends of an edge, not the centres of its nodes. The ends follow
+    S4's rule, and on a side shorter than 20 its gap is negative: in `state/docs-stateDiagram-001` the two ends on the
+    end circle sit 8 and 6 from its left, in the order of their other ends. A lone end on such a side sits 10 from its
+    start, as on the start circle of `state/docs-stateDiagram-010`. Layout 2 of `port-alignment.txt` shows the alignment: `b` sits over the second of
+    `e`'s two ends.
+  - The balanced result is the paper's: the four alignments aligned to the narrowest, then the average of the two
+    medians. Neighbours are 40 apart, a node and an edge's dummy 20, and two dummies 20, a centre label's dummy
+    counting as a dummy beside a dummy and as a node beside a node. The centre labels of
+    `er/e2e-er-diagram-visual-check-er-diagram-with-all-relationship-types-neo-look-neo-theme` are 20 apart, and the
+    label of layout 3 of `label-layer.txt` is 40 from `b`.
+  - The components share the layers and are placed in one run, not side by side. In `er/parser-erdiagram-044` the lone
+    entity follows `CUSTOMER` by 40 in the first layer, though the other component is wider in its last layer, and in
+    the class case `e2e-class-diagram-nightly-check-7-should-render-a-simple-class-diagram-with-generic-class` the
+    component `Class08 → C2` sits at the bottom of the first layer that `Class01` makes 156 long. One run reaches more
+    of every type than placing the components side by side: fc 93.9% against 92.3%, cl 95.3% against 92.6%, er 87.2%
+    against 83.7%.
+  - A self loop takes 20 before its node across the layout direction, and its label's width and 4 more when it has a
+    sized label, as in `er/parser-erdiagram-004`.
+  - Along the layout direction a layer is as long as its longest vertex. A shorter node sits at the layer's far side
+    when its edges only leave it, at the near side when they only enter it, and in the middle otherwise, as in
+    `layer-alignment.txt` and layout 1 of `port-alignment.txt`. A gap is 40, or `2 × edgeNodeBetweenLayers + (t − 1) ×
+    edgeEdge` for t tracks of jogging edges when that is more. Two jogs whose runs overlap take two tracks, in the order
+    that crosses fewer of the other's ends, after Sander (2003). An order that lays a vertical run within `edgeEdge` of
+    the other's counts first, and when both orders do, one jog is split round the other and takes a third track, as
+    `L_E_F_0` of `flowchart/parser-flow-node-data-007` is. Counting the split only then gains 12 flowchart cases.
+    Splitting whenever both orders cross loses 18 state cases.
+  - A head or a tail label grows the gap on its node's side by its size along the direction and 4, less what the node
+    leaves free of its layer, as in `class/parser-classdiagram-036`.
+  - `Placement` reaches fc 96.2%, st 95.0%, cl 97.3%, er 96.2% and rq 100% on flat graphs, 97.0% of the 1,793 flat
+    cases of all types. Nested cases fail until S9 places the clusters. Among the 54 flat misses, 3 ER cases have a
+    centre label whose text is a space and whose size is 0 × 0, which ELK gives a layer and the layering does not, and 2
+    flowchart cases ask for `elk.box` or `elk.rectpacking`. The other 49 were not traced one by one: 32 miss on a
+    node's box and 17 on the canvas.
 
 ### S6 Edge routing
 
@@ -551,7 +590,7 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   share, flat and nested, and the histograms of the type's recordings. It reads only the committed recordings. Nothing under `src` uses it.
   `ElkStageComparerTests` fails when the [appendix](#appendix-spikes) does not list `ElkStageSpikes.Entries`.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
-  `components.txt`, `self-loop.txt`, `layer-alignment.txt` and `ports.txt`. `mise run elk-probe <file>` prints ELK's
+  `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt` and, from step 6, `port-alignment.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
 - **Pinned check.** `--keep-layers --keep-order --place-from-result --check` of `elk-probe.mjs` on every recording.
   `.artifacts/elk-spikes/pinned-check.txt` holds the result of each case. It is not committed, and the counts are in
