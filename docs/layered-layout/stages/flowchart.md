@@ -1,33 +1,33 @@
 # Layered layout stages: flowchart
 
-Each stage of [the design](../design.md) scored alone on the 805 flowchart cases with an `.elk.txt` recording of
-mermaid.js 12.3.0, 161 of them nested. [README.md](README.md) gives each measure. `mise run stages`
+Each stage of [the design](../design.md) scored alone on the 837 flowchart cases with an `.elk.txt` recording of
+mermaid.js 12.3.0, 163 of them nested. [README.md](README.md) gives each measure. `mise run stages`
 writes this file. The input match leaves out the type's 50 hand-drawn recordings.
 
 | # | Stage | Measure | Entry | All | Flat | Nested |
 |---|---|---|---|---:|---:|---:|
-| In | ELK input | Same input | FlowchartElk input | 98.7% (745 of 755) | 98.8% (595 of 602) | 98.0% (150 of 153) |
+| In | ELK input | Same input | FlowchartElk input | 97.3% (766 of 787) | 97.3% (615 of 632) | 97.4% (151 of 155) |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, sources first | 94.4% (17 of 18) | 94.4% (17 of 18) | n/a |
 | S1 | Cycle breaking | Same reversed edges | cycles: depth first, model order | 88.9% (16 of 18) | 88.9% (16 of 18) | n/a |
 | S1 | Cycle breaking | Same reversed edges | engine: depth first, sources first | 100.0% (18 of 18) | 100.0% (18 of 18) | n/a |
-| S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 89.3% (534 of 598) | 99.1% (457 of 461) | 56.2% (77 of 137) |
-| S2 | Layering | Same layers | layers: network simplex | 87.6% (524 of 598) | 97.0% (447 of 461) | 56.2% (77 of 137) |
-| S2 | Layering | Same layers | layers: longest path | 81.9% (490 of 598) | 92.2% (425 of 461) | 47.4% (65 of 137) |
-| S2 | Layering | Same layers | engine: network simplex, a centre label takes a layer, balanced | 89.3% (534 of 598) | 99.1% (457 of 461) | 56.2% (77 of 137) |
-| S3 | Ordering | Same order | order: barycenter sweeps | 85.1% (257 of 302) | 95.7% (201 of 210) | 60.9% (56 of 92) |
-| S3 | Ordering | Same order | order: model order | 85.1% (257 of 302) | 96.2% (202 of 210) | 59.8% (55 of 92) |
-| S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 79.1% (239 of 302) | 94.8% (199 of 210) | 43.5% (40 of 92) |
-| S3 | Ordering | Same order | engine: barycenter sweeps down and up, model order ties | 85.1% (257 of 302) | 96.2% (202 of 210) | 59.8% (55 of 92) |
-| S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 90.2% (523 of 580) | 89.3% (410 of 459) | 93.4% (113 of 121) |
-| S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 59.7% (417 of 698) | 67.7% (417 of 616) | 0.0% (0 of 82) |
-| S5 | Node placement | Boxes and canvas | engine: balanced Brandes–Köpf on ports, a track per jog | 76.8% (612 of 797) | 96.2% (612 of 636) | 0.0% (0 of 161) |
-| S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 81.3% (487 of 599) | 83.7% (384 of 459) | 73.6% (103 of 140) |
+| S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 89.3% (545 of 610) | 99.2% (467 of 471) | 56.1% (78 of 139) |
+| S2 | Layering | Same layers | layers: network simplex | 87.7% (535 of 610) | 97.0% (457 of 471) | 56.1% (78 of 139) |
+| S2 | Layering | Same layers | layers: longest path | 82.0% (500 of 610) | 92.1% (434 of 471) | 47.5% (66 of 139) |
+| S2 | Layering | Same layers | engine: network simplex, a centre label takes a layer, balanced | 89.3% (545 of 610) | 99.2% (467 of 471) | 56.1% (78 of 139) |
+| S3 | Ordering | Same order | order: barycenter sweeps | 85.2% (259 of 304) | 95.8% (203 of 212) | 60.9% (56 of 92) |
+| S3 | Ordering | Same order | order: model order | 85.2% (259 of 304) | 96.2% (204 of 212) | 59.8% (55 of 92) |
+| S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 79.3% (241 of 304) | 94.8% (201 of 212) | 43.5% (40 of 92) |
+| S3 | Ordering | Same order | engine: barycenter sweeps down and up, model order ties | 85.2% (259 of 304) | 96.2% (204 of 212) | 59.8% (55 of 92) |
+| S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 90.4% (535 of 592) | 89.6% (420 of 469) | 93.5% (115 of 123) |
+| S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 60.2% (437 of 726) | 68.0% (437 of 643) | 0.0% (0 of 83) |
+| S5 | Node placement | Boxes and canvas | engine: balanced Brandes–Köpf on ports, a track per jog | 77.4% (639 of 826) | 96.4% (639 of 663) | 0.0% (0 of 163) |
+| S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 81.7% (499 of 611) | 84.0% (394 of 469) | 73.9% (105 of 142) |
 | S7 | Self loops | Same self-loop bends | self loops: 2 bends | 80.0% (4 of 5) | 100.0% (2 of 2) | 66.7% (2 of 3) |
-| S8 | Labels | Label boxes | labels: centre of the middle segment | 54.7% (93 of 170) | 54.0% (75 of 139) | 58.1% (18 of 31) |
-| S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 50.9% (82 of 161) | n/a | 50.9% (82 of 161) |
-| S0 | Components | Same component order | components: model order across | 98.3% (117 of 119) | 100.0% (83 of 83) | 94.4% (34 of 36) |
-| S0 | Components | Same component order | engine: least source first | 100.0% (119 of 119) | 100.0% (83 of 83) | 100.0% (36 of 36) |
-| E | Whole engine | All four | engine: graphs without edges | 100.0% (203 of 203) | 100.0% (183 of 183) | 100.0% (20 of 20) |
+| S8 | Labels | Label boxes | labels: centre of the middle segment | 57.0% (102 of 179) | 56.2% (82 of 146) | 60.6% (20 of 33) |
+| S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 51.5% (84 of 163) | n/a | 51.5% (84 of 163) |
+| S0 | Components | Same component order | components: model order across | 98.4% (120 of 122) | 100.0% (85 of 85) | 94.6% (35 of 37) |
+| S0 | Components | Same component order | engine: least source first | 100.0% (122 of 122) | 100.0% (85 of 85) | 100.0% (37 of 37) |
+| E | Whole engine | All four | engine: graphs without edges | 100.0% (223 of 223) | 100.0% (203 of 203) | 100.0% (20 of 20) |
 
 ## Rules read from the recordings
 
@@ -38,21 +38,21 @@ gives the eight most common values.
 
 | Value | Count |
 |---|---:|
-| 40 | 418 |
-| 101 | 111 |
+| 40 | 423 |
+| 101 | 113 |
 | 60 | 90 |
 | 80 | 27 |
-| 100 | 22 |
-| 122 | 4 |
+| 100 | 24 |
+| 122 | 6 |
 | 15 | 4 |
 | 120 | 3 |
-| **total** | 685 |
+| **total** | 697 |
 
 ### Gap between neighbours in a layer, flat graphs laid out down
 
 | Value | Count |
 |---|---:|
-| 40 | 355 |
+| 40 | 357 |
 | 232 | 3 |
 | 54 | 3 |
 | 109.25 | 2 |
@@ -60,13 +60,13 @@ gives the eight most common values.
 | 40.43 | 2 |
 | 40.89 | 2 |
 | 41 | 2 |
-| **total** | 436 |
+| **total** | 438 |
 
 ### Least x and y of a leaf, flat graphs laid out down
 
 | Value | Count |
 |---|---:|
-| 12 12 | 472 |
+| 12 12 | 499 |
 | 33 12 | 4 |
 | 36 12 | 4 |
 | 54 12 | 4 |
@@ -74,7 +74,7 @@ gives the eight most common values.
 | 15 15 | 2 |
 | 16 12 | 2 |
 | 18.5 12 | 2 |
-| **total** | 498 |
+| **total** | 525 |
 
 ### Bends of a self loop
 
@@ -88,9 +88,9 @@ gives the eight most common values.
 
 | Value | Count |
 |---|---:|
+| 0 | 1031 |
 | 2 | 1020 |
-| 0 | 1017 |
 | 4 | 255 |
 | 6 | 12 |
 | 8 | 4 |
-| **total** | 2308 |
+| **total** | 2322 |
