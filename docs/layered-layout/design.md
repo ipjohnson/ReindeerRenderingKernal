@@ -30,7 +30,8 @@ per row of [the rollout table](#rollout) is filed under #25 after that.
 
 ## Scope
 
-The survey, [corpus-survey.md](corpus-survey.md), counts what the 2,304 recordings ask of ELK. Every root sets the same
+The survey, which `mise run elk-survey` writes, counted what the 2,304 recordings of this design's time asked of ELK.
+Every root sets the same
 block of layered options. The options that vary are the direction, the container options of a subgraph, a node's
 layer constraint and an edge label's placement. The library takes only the options that vary as inputs. The rest are
 fixed behaviour.
@@ -159,7 +160,7 @@ wrote `Placement` (S5), which sets the box of every node and the canvas from the
 `Labels` (S8), which places every label of the other edges from the geometry's `Spans`, the stretch each layer takes
 with its nodes' head and tail labels. `ElkLayeredInput` in
 `tests/SplashTheMusical.Conformance` builds the input from a recording's option strings, and `ElkEngineEntries` scores
-the engine's stages in each type's file of [stages](stages/README.md). Its measure "E Whole engine" is the comparer's "All four" on the calls the
+the engine's stages in each type's file of `mise run stages`. Its measure "E Whole engine" is the comparer's "All four" on the calls the
 engine lays out.
 
 ## How a stage is measured
@@ -190,12 +191,12 @@ the run's count by type.
 | **Total** | 2,304 | 1,704 (74.0%) |
 
 `ElkStageComparer` in `tests/SplashTheMusical.Conformance` holds these measures, one per stage, and
-[stages](stages/README.md) gives every measure, flat and nested, in one file per type. `ElkStageComparerTests` keeps
-them current, as `baseline.md` is kept. The spikes are its first entries, and each rollout step adds its engine stage's rows.
+`mise run stages` writes every measure, flat and nested, in one file per type to `.artifacts/layered-layout/stages`.
+The spikes are its first entries, and each rollout step adds its engine stage's rows.
 
 ## Stages
 
-Each share is of the cases the measure applies to, counted as in `baseline.md`: a case passes when every ELK call it
+Each share is of the cases the measure applies to, counted as `mise run baseline` counts them: a case passes when every ELK call it
 records does. "Floor" is the share below which the approach is replaced by the named alternative. A stage whose
 build stays under its floor after its rollout step's tuning is not shipped. The next step replaces its algorithm
 instead. "Target" is the share the stage's rollout step must reach.
@@ -213,7 +214,7 @@ instead. "Target" is the share the stage's rollout step must reach.
 | S9 | Nested graphs | One layering of a hierarchy with contiguous clusters, a run per separate child | Cluster boxes | 487 | 69.8% | 65% | 90% |
 | S0 | Components | Each component alone, packed across the direction in model order | Same component order | 378 | 95.8% | 90% | 98% |
 
-The spikes' current share for each type is in that type's file of [stages](stages/README.md).
+The spikes' current share for each type is in that type's file of `mise run stages`.
 
 ### S1 Cycle breaking
 
@@ -578,7 +579,8 @@ The spikes' current share for each type is in that type's file of [stages](stage
 ### The whole engine
 
 The engine's assembled measure is the comparer's "All four", with no stage held still. The dagre port reaches 15.8% of
-the recordings on it and Mermaider's `Sugiyama` reaches 12.1%, from [baseline.md](baseline.md). The last engine step
+the recordings on it and Mermaider's `Sugiyama` reaches 12.1%, in the baseline `mise run baseline` wrote when this design was written. The last
+engine step
 must reach 85%.
 
 ## How a module chooses the dagre port or the engine
@@ -614,7 +616,7 @@ as `FlowchartElk`. The glue is mermaid's MIT code, and the port follows it funct
   `configureCrossHierarchyEdges`, `setIncludeChildrenPolicy`, `reverseSubgraphFeedbackEdges` from
   `subgraphFeedbackEdges.ts`, `orderEdgesByNesting` from `nestedEdgeOrder.ts`, and `applyCyclicEntryConstraint`. Group
   labels are measured unwrapped, as `measureLayout` asks. `ElkInputTests` compares the input STM builds with the input
-  lines of every recording but the hand-drawn ones, and [stages](stages/README.md) gives the share by type. Step 2 reached
+  lines of every recording but the hand-drawn ones, and `mise run stages` gives the share by type. Step 2 reached
   fc 98.7%, st 98.9%, cl 99.4%, er 95.1% and rq 98.7%. A label's text is the db's, which `encodeEntities` and
   `sanitizeText` give it, and an edge label's line breaks are line feeds, as `buildEdgeData` makes them.
 - **Nodes.** `applyElkLayoutResult` and `applyElkNodePositions`, with `evenGroupFrames`, and `orderNodesForElkPaint`.
@@ -743,7 +745,7 @@ says.
 
 | Step | Pull request | Target |
 |---:|---|---|
-| 1 | `ElkStageComparer` and `docs/layered-layout/stages`: the measures of this design as tests, with the spikes as their first entries, and a test that fails when a file is out of date | The files list every measure for all 7 types |
+| 1 | `ElkStageComparer` and the stage files of `mise run stages`: the measures of this design as tests, with the spikes as their first entries | The files list every measure for all 7 types |
 | 2 | `FlowchartElk` input: mermaid's `buildElkGraphFromLayoutData` for the five types, compared with every recording's input | The input STM builds equals the recorded input lines for fc 95%, st 90%, cl 95%, er 95%, rq 95% of the recordings. Differences are listed under their issue in `Fixtures/elk-inputs.txt` |
 | 3 | Engine skeleton: `LayeredInput`, `LayeredLayout`, `LayeredEngine.Run`, S0 components, and placement of graphs without edges | S0 at 98% overall. "All four" on 95% of the 639 cases without edges, fc, st, cl, er and rq each 90% |
 | 4 | S1 cycle breaking and S2 layering on flat graphs | S1 98% overall. S2 on flat graphs: fc 99%, st 98%, cl 99%, er 98%, rq 99% |
@@ -777,7 +779,7 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
 ## Where the spikes are
 
 - **Code.** `tests/SplashTheMusical.Conformance/ElkStageSpikes.cs`, whose `Entries` are scored by the measures of
-  `ElkStageComparer.cs`. `mise run stages` writes [stages](stages/README.md), one file per type with each spike's
+  `ElkStageComparer.cs`. `mise run stages` writes `.artifacts/layered-layout/stages`, one file per type with each spike's
   share, flat and nested, and the histograms of the type's recordings. It reads only the committed recordings. Nothing under `src` uses it.
   `ElkStageComparerTests` fails when the [appendix](#appendix-spikes) does not list `ElkStageSpikes.Entries`.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
@@ -793,7 +795,7 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   removes containers too, moving their children to the parent, so a container stays only when the difference needs it.
   `--engine dagre` scores the dagre port with the comparer. `--engine layered` scores each stage of the engine through
   `ElkEngineEntries` on an `ElkStageCase` of ELK's result, so the stages before it are held still as in
-  [stages](stages/README.md), and names a find by the first stage that fails. `--engine S5` scores one stage. Rollout
+  `mise run stages`, and names a find by the first stage that fails. `--engine S5` scores one stage. Rollout
   steps 9 and 10 start from the nested finds.
 - **Pinned check.** `--keep-layers --keep-order --place-from-result --check` of `elk-probe.mjs` on every recording.
   `.artifacts/elk-spikes/pinned-check.txt` holds the result of each case. It is not committed, and the counts are in
@@ -841,7 +843,7 @@ Each needs the owner's decision. The recommendation comes first.
 
 ## Appendix: spikes
 
-The spikes of `ElkStageSpikes.Entries`, in order. Their shares are in each type's file of [stages](stages/README.md),
+The spikes of `ElkStageSpikes.Entries`, in order. Their shares are in each type's file of `mise run stages`,
 and `mise run stage-totals` adds the types up.
 
 | Stage | Spike |
