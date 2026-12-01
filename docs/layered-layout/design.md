@@ -322,6 +322,19 @@ The spikes' current share for each type is in that type's file of `mise run stag
   ties may follow from random choices no rule of the recordings gives. The reference also says greedy switch is off by default under `INCLUDE_CHILDREN`, which
   every root sets, so no greedy switch pass follows. The flat misses left are 8 flowchart, 1 state, 7 class and 11 ER
   cases.
+- **Rules from step 13.** Drawn whole, the four other types showed ties broken the other way. A down sweep now breaks a
+  tie first by putting a vertex without neighbours in the layer before ahead, then by the model order of the first edge
+  that joins each vertex to the layer before, then by model order. An up sweep keeps the layer's order on a tie. The
+  edge order fits layouts 1 and 2 of `order-tie.txt`, where ELK orders `c b` and `b c` by the edges whatever the nodes'
+  order, and `state/mermaider-spec-state-v1-syntax`, where a long edge's dummy goes before a node whose edge comes
+  later. The up sweep's kept order fits
+  `er/e2e-er-diagram-visual-check-complex-er-diagram-with-multiple-relationships-*`, where vertex numbers put
+  `CUSTOMER --> ORDER`'s dummy before the label dummy of `DELIVERY-ADDRESS --> ORDER`. The lone vertex fits
+  `er/mermaider-db-erd-11-link-graph`. Drawn from the engine, the five types' L3 passes rose from 1,600 to 1,656. The
+  rules lose `class/mermaider-spec-class-complex-class-hierarchy`, where ELK puts a dummy before a lone node, and the
+  order of `sw_element` and `sys_req` in the requirement cases above, which fail L3 for other causes. Edge order on up
+  sweeps too did worse, at 1,599, as did keeping the layer's order on both sweeps, at 1,631, and putting dummies before
+  lone vertices and lone vertices before leaves, at 1,628. Every type stays at or above step 5's target on flat graphs.
 
 ### S4 Ports
 
@@ -741,9 +754,9 @@ one core helper, `GraphLayoutChoice`:
 | `elk` with a `config.elk` value outside the [scope](#scope) | The dagre port | A warning that names the value |
 
 Each module gets a second layout class next to its `*Layout`: `FlowchartElk` holds the glue, as `FlowchartDagre` holds
-mermaid's dagre glue, and state, class, ER and requirement call it as they call `FlowchartDagre` today. Until step 13
-they follow only the first row of the table, through `GraphLayoutChoice.HostEngine`, and the dagre port lays out every
-other name without a warning, as before.
+mermaid's dagre glue, and state, class, ER and requirement call it as they call `FlowchartDagre` today. Their shared
+layout step, `GraphDrawing.Draw`, asks `GraphLayoutChoice.HostEngine` for the first row of the table before the others,
+as `FlowchartModule.Layout` does.
 
 ### A host's engine
 
@@ -861,10 +874,40 @@ cluster's border, as in `flowchart/e2e-flowchart-nightly-check-redux-color-subgr
 where the gap between two clusters inside a cluster of base value 24 is 44 and at the root 60. It gains 5 cases at L3
 and loses none in any type.
 
-State, class, ER and requirement build the same `ElkGraph` and paint through the same renderer, so step 13 needs a
-`LayoutFromElk` in each layout, with its own viewport and title code, and a renderer for the terminal labels that class
-and ER relations carry. A state's `roundedWithTitle`, `divider` and `noteGroup` frames already paint through
-`InsertCluster`.
+Step 13 put state, class, ER and requirement on the engine. They build the same `ElkGraph` and paint through the same
+renderer, so `GraphDrawing.Draw` gives each type's layout step the choice flowchart makes and keeps its viewport and
+title code. The renderer now draws terminal labels, such as a class relation's cardinalities, as `g.edgeTerminals`:
+at the centre the ELK output gives, as `terminalLabelTranslate` does, or by `calcTerminalLabelPosition` under dagre.
+The step also changed S3's tie rules, which its section records, and two renderer causes of L4 misses: the class
+colour slots now select the `rect` and `line`s `ClassBox` draws where mermaid.js draws paths, and a linked class has
+no `data-look`, as mermaid.js moves it to the `a` STM leaves out. The ELK cases, drawn from the engine:
+
+| Type | ELK cases | L3 | L3 target | L3 from ELK's result | L4 | L4 target |
+|---|---:|---:|---:|---:|---:|---:|
+| flowchart | 837 | 80.4% (673) | 85% | 92.1% (771) | 78.6% (658) | 75% |
+| state | 324 | 62.7% (203) | 75% | 75.6% (245) | 78.4% (254) | 50% |
+| class | 419 | 80.0% (335) | 85% | 85.3% (354 of 415) | 74.5% (312) | 50% |
+| er | 362 | 81.2% (294) | 85% | 87.8% (318) | 67.7% (245) | 70% |
+| requirement | 180 | 83.9% (151) | 85% | 89.4% (161) | 53.3% (96) | 50% |
+| **Total** | 2,122 | 78.0% (1,656) | 80% | | 73.8% (1,565) | 60% |
+
+The corpus has grown since the targets were set, from 1,998 ELK cases to 2,122. L3 misses every type's target and the
+total's. L4 meets the total's and every type's but ER's. The L3 ceiling, drawn from ELK's own result, is under
+state's target, because 76 state cases are in the ledger for causes outside layout, under their own issues and
+`by-design`. The hand-drawn look, which the plan holds to L2, is about 29 class, 32 ER and 17 requirement misses,
+because STM has no port of rough.js. The engine's own misses group as:
+
+- Port spacing on a node's side, where the order matches ELK's and a node sits 1 to 2 px off, as in the 8
+  `state/mermaider-spec-state-v1-syntax` cases, whose `Still` has three ends on its bottom side.
+- Dense graphs whose sweeps cycle between orders with one crossing each where ELK reaches none, as in
+  `requirement/e2e-requirement-pr-check-sample`, and the up sweeps of
+  `state/e2e-state-diagram-v2-nightly-check-basic-states-*`.
+- The order of the requirement neo-look cases and `class/mermaider-spec-class-complex-class-hierarchy`, which the
+  step's tie rules lose.
+
+One class case that is not an ELK case,
+`class/e2e-class-diagram-nightly-check-dagre-dagre-should-render-classes-with-different-text-labels`, goes from L4 pass
+to fail, because mermaid.js fills its coloured boxes white.
 
 ## Cost
 
