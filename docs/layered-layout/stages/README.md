@@ -27,11 +27,11 @@ Same reversed edges. The stage is given the leaves and the edges between them in
 
 ## S2 Layering
 
-Same layers. The stage is given ELK's orientation of every edge whose ends are in different layers, and the node sizes. A call passes when every leaf is in ELK's layer. The measure applies to the calls with more than one layer.
+Same layers. The stage is given ELK's orientation of every edge whose ends are in different layers, and the node sizes. In a nested graph each edge between two children of a container takes ELK's orientation of their boxes along the container's direction, and the engine's layers are read from its sketch of the boxes. A call passes when every leaf is in ELK's layer. The measure applies to the calls with more than one layer.
 
 ## S3 Ordering
 
-Same order. The stage is given ELK's layers. A call passes when the leaves of each layer are in ELK's order. The measure applies to the calls where a layer holds two leaves or more.
+Same order. The stage is given ELK's layers. In a nested graph each container's children take the layers ELK's boxes give them along its direction, and the engine's order is read across its sketch of the boxes. A call passes when the leaves of each layer are in ELK's order. The measure applies to the calls where a layer holds two leaves or more.
 
 ## S4 Ports
 

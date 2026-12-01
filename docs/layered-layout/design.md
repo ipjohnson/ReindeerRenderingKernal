@@ -157,7 +157,10 @@ wrote `Placement` (S5), which sets the box of every node and the canvas from the
 `Placement` reads the edges' ends from, and `Routing` (S6), which routes the edges on the `Placement.Geometry`
 `Placement.Run` returns. Step 8 wrote `SelfLoops` (S7), which routes the self loops on the same geometry, and
 `Labels` (S8), which places every label of the other edges from the geometry's `Spans`, the stretch each layer takes
-with its nodes' head and tail labels. `ElkLayeredInput` in
+with its nodes' head and tail labels. Step 9 wrote `Hierarchy` (S9), which lays out a nested graph as a `Hierarchy.Run`
+per node with children: `Runs`, `BreakCycles`, `Layer` and `Order` are S1 to S3 on each run, through the generic cores
+`CycleBreaking.Reverse`, `Layering.RankPart` and `Ordering.Sweep`, and `Sketch` places the nodes until S5 does.
+`ElkLayeredInput` in
 `tests/SplashTheMusical.Conformance` builds the input from a recording's option strings, and `ElkEngineEntries` scores
 the engine's stages in each type's file of [stages](stages/README.md). Its measure "E Whole engine" is the comparer's "All four" on the calls the
 engine lays out.
@@ -546,6 +549,46 @@ The spikes' current share for each type is in that type's file of [stages](stage
   40 and 82 state cases.
 - **Floor and alternative.** 65%. Below it, every container is laid out on its own first, as `SeparateChildren` is,
   and its border points are fixed before its parent's run.
+- **Rules from the recordings and the probe.** Step 9 found that ELK does not layer an `IncludeChildren` cluster in
+  one run with its parent. The probe file `clusters.txt` shows it. `Hierarchy` is the stage. It lays out each node
+  with children as a run of its own, the alternative above, and the rules below took the nested shares of S2 from fc
+  56.1%, st 34.2%, cl 91.7% and er 83.3% to fc 99.3%, st 99.4%, cl 100% and er 100%.
+  - A cluster is one node of its parent's layers. In layouts 1 and 2 the leaf beside a cluster takes the cluster's
+    layer, not the layer of the cluster's first leaf.
+  - An edge that crosses a cluster's border enters its run through a port. The port of an edge that enters sits in a
+    layer of its own before the run's first layer, and the port of an edge that leaves in one after its last, so a
+    port pulls the nodes it joins to the border. In layout 7 the node `V`, whose only edge leaves the cluster, shares
+    the last layer with the end of a path of three. The nodes no port joins start at layer 0, as `I` and `P` do in
+    layout 10. The network simplex of S2 ranks each run, the ports as two vertices every child follows or precedes by
+    an edge of weight 0. An edge that ends on a cluster ends on it in the parent's run and enters the cluster's run
+    through a port.
+  - The edges that cross a border from one node share one port, as the option reference says of
+    `mergeHierarchyEdges`. In `flowchart/mermaider-spec-flowchart-nested-subgraphs` the two edges from `LB` into
+    `Outer` share one, so `Inner2` and `Inner1` tie and keep their model order.
+  - In a run, a vertex's barycenter takes the place of each edge's port on a cluster, not the cluster's centre. The
+    ports of a side are in the order of their ends inside, then the edges that end on the cluster itself. In
+    `flowchart/e2e-flowchart-pr-check-3-layout-elk-subgraphs` `Backend` comes before `Auth` because its edge leaves
+    `Frontend` first, and in `flowchart/parser-subgraph-038` and `flowchart/parser-subgraph-040`, one graph in two
+    model orders, `a`, whose edge enters `B`, comes before `b`, whose edge ends on `B`. The runs are ordered from the
+    root down twice, so the second pass knows the order inside each cluster.
+  - The components of a `SeparateChildren` container are each laid out alone, top-aligned, and packed in rows the
+    base value apart. A row takes components while its width stays within 1.6 times the root of their total area, or
+    the widest. Layout 13 and a probe of 2 to 9 boxes 100 square, packed 2, 2 + 1, 2 + 2, 3 + 2, 3 + 3 and 4 + 4 + 1,
+    show it, as do the regions of `state/docs-stateDiagram-017`. In `state/parser-statediagram-colorindex-001`,
+    `Kernel` is a component of its own, so it does not push `Firmware` down. These rules took state's nested layering
+    from 58.2% to 99.4%. Every state miss before them had a separate container, which step 10 was to take up.
+  - The cluster's box is its children's box grown by its padding, by its header's height and 5 above the children, and
+    to its minimum width, as for graphs without edges. Given ELK's boxes of the children it reaches fc 97.5%, st 86.0%,
+    cl 100% and er 100%. Most of the state misses are separate containers whose regions ELK packs.
+  - S2 and S3 read a nested graph's layers and order from `Hierarchy.Sketch`, a first placement that stands in for S5
+    until step 11: each run's layers the base value apart, each node at the side of its layer its edges face, and each
+    layer's vertices side by side and centred.
+  - Ordering reaches fc 73.9% and st 92.2% of nested cases, from 59.8% and 92.2%. The flowchart misses are mostly ties
+    inside a cluster. There ELK does not break a tie in model order. Three sinks of one node come `t3 t1 t2` and three
+    sources of one node `n3 n2 n1`, layouts 14 and 15, and a probe of 2 to 12 sinks gives one fixed order for each
+    count, each new node put somewhere into the order before. The four sources of `flowchart/mermaider-db-flow-04-composing`
+    come `R3 R1 R2 R4`, as four sinks do in the probe. No seeded shuffle of `java.util.Random` or random key per node
+    tried gives those orders. As under S3, the option reference's `randomSeed` may be where they come from.
 
 ### S0 Components
 
@@ -782,7 +825,7 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   `ElkStageComparerTests` fails when the [appendix](#appendix-spikes) does not list `ElkStageSpikes.Entries`.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
   `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt`, from step 6 `port-alignment.txt` and from
-  step 7 `routing.txt` and from step 8 `labels.txt`. `mise run elk-probe <file>` prints ELK's
+  step 7 `routing.txt`, from step 8 `labels.txt` and from step 9 `clusters.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
 - **Pinned check.** `--keep-layers --keep-order --place-from-result --check` of `elk-probe.mjs` on every recording.
   `.artifacts/elk-spikes/pinned-check.txt` holds the result of each case. It is not committed, and the counts are in

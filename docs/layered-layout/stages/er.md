@@ -13,11 +13,11 @@ writes this file. The input match leaves out the type's 43 hand-drawn recordings
 | S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 97.6% (283 of 290) | 98.9% (263 of 266) | 83.3% (20 of 24) |
 | S2 | Layering | Same layers | layers: network simplex | 97.6% (283 of 290) | 98.9% (263 of 266) | 83.3% (20 of 24) |
 | S2 | Layering | Same layers | layers: longest path | 79.0% (229 of 290) | 78.6% (209 of 266) | 83.3% (20 of 24) |
-| S2 | Layering | Same layers | engine: network simplex, a centre label takes a layer, balanced | 98.3% (285 of 290) | 99.6% (265 of 266) | 83.3% (20 of 24) |
+| S2 | Layering | Same layers | engine: network simplex, a centre label takes a layer, balanced | 99.7% (289 of 290) | 99.6% (265 of 266) | 100.0% (24 of 24) |
 | S3 | Ordering | Same order | order: barycenter sweeps | 90.2% (119 of 132) | 90.9% (110 of 121) | 81.8% (9 of 11) |
 | S3 | Ordering | Same order | order: model order | 87.9% (116 of 132) | 88.4% (107 of 121) | 81.8% (9 of 11) |
 | S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 77.3% (102 of 132) | 77.7% (94 of 121) | 72.7% (8 of 11) |
-| S3 | Ordering | Same order | engine: barycenter sweeps down and up, model order ties | 90.2% (119 of 132) | 90.9% (110 of 121) | 81.8% (9 of 11) |
+| S3 | Ordering | Same order | engine: barycenter sweeps down and up, model order ties | 90.9% (120 of 132) | 90.9% (110 of 121) | 90.9% (10 of 11) |
 | S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 96.1% (271 of 282) | 96.2% (256 of 266) | 93.8% (15 of 16) |
 | S4 | Ports | Same route ends | engine: ends spread on a side in the order of their other ends | 99.6% (281 of 282) | 100.0% (266 of 266) | 93.8% (15 of 16) |
 | S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 16.7% (57 of 342) | 18.3% (57 of 311) | 0.0% (0 of 31) |
@@ -29,6 +29,7 @@ writes this file. The input match leaves out the type's 43 hand-drawn recordings
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 73.0% (208 of 285) | 71.0% (186 of 262) | 95.7% (22 of 23) |
 | S8 | Labels | Label boxes | engine: centre label on its dummy, end labels at the ports | 99.6% (284 of 285) | 100.0% (262 of 262) | 95.7% (22 of 23) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 100.0% (37 of 37) | n/a | 100.0% (37 of 37) |
+| S9 | Nested graphs | Cluster boxes | engine: children's box grown by padding, header and minimum size | 100.0% (37 of 37) | n/a | 100.0% (37 of 37) |
 | S0 | Components | Same component order | components: model order across | 95.1% (58 of 61) | 95.0% (57 of 60) | 100.0% (1 of 1) |
 | S0 | Components | Same component order | engine: least source first | 96.7% (59 of 61) | 96.7% (58 of 60) | 100.0% (1 of 1) |
 | E | Whole engine | All four | engine: graphs without edges | 98.6% (70 of 71) | 100.0% (57 of 57) | 92.9% (13 of 14) |

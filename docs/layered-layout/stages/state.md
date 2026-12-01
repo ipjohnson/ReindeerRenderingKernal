@@ -13,7 +13,7 @@ writes this file. The input match leaves out the type's 5 hand-drawn recordings.
 | S2 | Layering | Same layers | layers: network simplex, a label takes a layer | 61.4% (167 of 272) | 99.1% (113 of 114) | 34.2% (54 of 158) |
 | S2 | Layering | Same layers | layers: network simplex | 56.6% (154 of 272) | 92.1% (105 of 114) | 31.0% (49 of 158) |
 | S2 | Layering | Same layers | layers: longest path | 56.6% (154 of 272) | 89.5% (102 of 114) | 32.9% (52 of 158) |
-| S2 | Layering | Same layers | engine: network simplex, a centre label takes a layer, balanced | 61.8% (168 of 272) | 100.0% (114 of 114) | 34.2% (54 of 158) |
+| S2 | Layering | Same layers | engine: network simplex, a centre label takes a layer, balanced | 99.6% (271 of 272) | 100.0% (114 of 114) | 99.4% (157 of 158) |
 | S3 | Ordering | Same order | order: barycenter sweeps | 94.0% (94 of 100) | 97.2% (35 of 36) | 92.2% (59 of 64) |
 | S3 | Ordering | Same order | order: model order | 93.0% (93 of 100) | 94.4% (34 of 36) | 92.2% (59 of 64) |
 | S3 | Ordering | Same order | order: barycenter sweeps, edge order first | 55.0% (55 of 100) | 97.2% (35 of 36) | 31.3% (20 of 64) |
@@ -29,6 +29,7 @@ writes this file. The input match leaves out the type's 5 hand-drawn recordings.
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 54.1% (46 of 85) | 46.2% (18 of 39) | 60.9% (28 of 46) |
 | S8 | Labels | Label boxes | engine: centre label on its dummy, end labels at the ports | 88.2% (75 of 85) | 100.0% (39 of 39) | 78.3% (36 of 46) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 62.2% (102 of 164) | n/a | 62.2% (102 of 164) |
+| S9 | Nested graphs | Cluster boxes | engine: children's box grown by padding, header and minimum size | 86.0% (141 of 164) | n/a | 86.0% (141 of 164) |
 | S0 | Components | Same component order | components: model order across | 100.0% (18 of 18) | 100.0% (7 of 7) | 100.0% (11 of 11) |
 | S0 | Components | Same component order | engine: least source first | 100.0% (18 of 18) | 100.0% (7 of 7) | 100.0% (11 of 11) |
 | E | Whole engine | All four | engine: graphs without edges | 81.3% (52 of 64) | 100.0% (46 of 46) | 33.3% (6 of 18) |
