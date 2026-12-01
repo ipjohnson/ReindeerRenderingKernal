@@ -800,6 +800,11 @@ reverse:
 
 `HostLayoutEngineTests` holds them with `GridLayoutEngine`, an engine of the tests that places nodes on a grid.
 
+The package `SplashTheMusical.Layout.Sugiyama` is the first engine of this kind that STM ships. `SugiyamaLayoutEngine`
+answers to `sugiyama` and maps the graph to `HierarchicalLayout.Compute` of Mermaider's `Sugiyama` package. Its README
+lists what the mapping drops: a group's own direction, the `SameRank` pairs, room for head and tail labels, and the
+padding and title height of each group apart from the largest.
+
 ## How ELK routes are drawn
 
 STM ports mermaid's ELK glue, `packages/mermaid/src/rendering-util/layout-algorithms/elk/render.ts` at `mermaid@12.3.0`,
