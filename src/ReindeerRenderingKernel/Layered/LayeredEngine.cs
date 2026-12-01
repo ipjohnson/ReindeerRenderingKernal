@@ -8,9 +8,12 @@ namespace SplashTheMusical.Layout.Layered;
 /// <see cref="LayeredGraph"/>: <see cref="ConnectedComponents"/> (S0), <see cref="CycleBreaking"/> (S1),
 /// <see cref="Layering"/> (S2), <see cref="Ordering"/> (S3), <see cref="Ports"/> (S4), <see cref="Placement"/> (S5),
 /// <see cref="Routing"/> (S6), <see cref="SelfLoops"/> (S7), <see cref="Labels"/> (S8), <see cref="Hierarchy"/> and
-/// <see cref="SeparateRuns"/> (S9), and <see cref="EdgeFreePlacement"/>. It lays out a graph without edges, and a graph
-/// with edges whose containers are all <see cref="LayeredHierarchy.SeparateChildren"/>. Rollout step 11 assembles the
-/// rest: flat graphs and graphs with <see cref="LayeredHierarchy.IncludeChildren"/> containers.
+/// <see cref="SeparateRuns"/> (S9), and <see cref="EdgeFreePlacement"/>. A graph without edges goes to
+/// <see cref="EdgeFreePlacement"/>, a flat graph through S1 to S8, and a nested graph whose every edge stays in one
+/// container's run, as <see cref="SeparateRuns.Fits"/> says, to <see cref="SeparateRuns"/>. The few graphs left, with an
+/// edge across the border of a <see cref="LayeredHierarchy.SeparateChildren"/> container or from a container to a node
+/// inside it, go through S1 to S8 as if flat, with each edge on the leaves <see cref="LayeredGraph.LeafOf"/> gives:
+/// 7 of the recorded calls, which ELK lays out otherwise.
 /// </summary>
 internal static class LayeredEngine
 {
@@ -22,10 +25,7 @@ internal static class LayeredEngine
 	/// The caller's buffers, which the engine reuses, as the dagre port does, or null for new ones. One instance serves
 	/// one layout at a time.
 	/// </param>
-	/// <exception cref="LayeredException">
-	/// The graph is one <see cref="LayeredGraph.Build"/> refuses, or it has an edge and <see cref="SeparateRuns.Applies"/> does
-	/// not hold for it.
-	/// </exception>
+	/// <exception cref="LayeredException">The graph is one <see cref="LayeredGraph.Build"/> refuses.</exception>
 	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null)
 	{
 		var graph = LayeredGraph.Build(input, scratch);
@@ -33,13 +33,13 @@ internal static class LayeredEngine
 		{
 			EdgeFreePlacement.Run(graph);
 		}
-		else if (SeparateRuns.Applies(graph))
+		else if (Hierarchy.IsNested(graph) && SeparateRuns.Fits(graph))
 		{
 			SeparateRuns.Run(graph);
 		}
 		else
 		{
-			throw new LayeredException($"So far the engine lays out edges only in a graph with a container laid out on its own, where no edge crosses such a container's border, and the graph has {graph.Edges.Count} edges.");
+			SeparateRuns.Flat(graph);
 		}
 
 		return graph.ToLayout();

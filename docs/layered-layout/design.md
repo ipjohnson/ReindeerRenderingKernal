@@ -162,7 +162,9 @@ with its nodes' head and tail labels. Step 9 wrote `Hierarchy` (S9), which lays 
 per node with children: `Runs`, `BreakCycles`, `Layer` and `Order` are S1 to S3 on each run, through the generic cores
 `CycleBreaking.Reverse`, `Layering.RankPart` and `Ordering.Sweep`, and `Sketch` places the nodes until S5 does. Step 10
 wrote `SeparateRuns` (S9), which lays out each container of a graph with a `SeparateChildren` container as a flat run
-through S1 to S8, so `Run` lays out such a graph with edges.
+through S1 to S8, so `Run` lays out such a graph with edges. Step 11 assembled `Run`: a graph without edges goes to
+`EdgeFreePlacement`, a nested graph that `SeparateRuns.Fits` to `SeparateRuns`, and any other graph through
+`SeparateRuns.Flat`, S1 to S8. `Run` now refuses only what `LayeredGraph.Build` refuses.
 `ElkLayeredInput` in
 `tests/SplashTheMusical.Conformance` builds the input from a recording's option strings, and `ElkEngineEntries` scores
 the engine's stages in each type's file of `mise run stages`. Its measure "E Whole engine" is the comparer's "All four" on the calls the
@@ -447,6 +449,12 @@ The spikes' current share for each type is in that type's file of `mise run stag
     4 and 5 of `routing.txt` and layout 3 of `order-tie.txt` show it. The split piece runs across to the middle of its
     two ends, on the tracks before and after the other jog. `flowchart/mermaider-flowchart-chained` is the one
     recording that splits the other jog, and nothing in its graph tells it apart from layout 5.
+  - Step 11 found that two jogs whose runs do not overlap still take two tracks when one's run to its end and the
+    other's run from its start would lie along each other, closer than half of `edgeEdge`. In the shape-themes
+    flowcharts, such as `flowchart/e2e-flowchart-nightly-check-shape-themes-07-connect-all-shapes-with-each-other`,
+    `n00`'s jog to `n22` ends 9.5 before its jog to `n33` starts, and ELK puts the jog to `n33` on the first track and
+    the one to `n22` on the second. Two jogs that leave one node in opposite directions keep one track, as `a`'s do in
+    `flowchart/docs-flowchart-083`, whose starts are 8.4 apart.
   - Of two overlapping jogs, the one whose order crosses fewer of the other's ends takes the earlier track. That
     predicts ELK's order on all 460 such pairs of the flat recordings whose counts differ. On a tie, the jog of the
     later vertex of the layer goes first, which fits 60 of the 79 tied pairs, as `edge5` before `edge1` in
@@ -615,8 +623,8 @@ The spikes' current share for each type is in that type's file of `mise run stag
     its own in model order, its components in shared layers and its children `nodeNode` apart when it has no edges, as
     in `flowchart/e2e-flowchart-visual-check-3258-should-render-subgraphs-with-large-nodespacing-and-rankspacing`. An
     edge into it ends on it in the parent's run and goes on along its last segment to the node inside, as the edge to
-    the note of `state/e2e-state-diagram-nightly-check-default-theme` does. A graph whose containers all include their
-    children waits for step 11, because these runs match ELK on only 146 of its 301 recorded calls with edges.
+    the note of `state/e2e-state-diagram-nightly-check-default-theme` does. Step 11 lays out a graph whose containers
+    all include their children with these runs too, under the rules of step 11 below.
   - The S9 measure takes the engine's box of each cluster of a graph `SeparateRuns` lays out, moved so that its
     children start where ELK's do, because a container also holds the routes and labels of its run. Jogs and labels
     beside the children make `Configuring` of `state/parser-statediagram-015` wider than its children. That took S9
@@ -626,6 +634,23 @@ The spikes' current share for each type is in that type's file of `mise run stag
     `state/parser-statediagram-014` and its v2, where ELK's route holds a jog less than 0.1 long. The other 9 were not traced
     one by one. Four miss on the order of a layer: the two fork cases, where ELK puts `State3` before `State2`,
     `state/e2e-state-diagram-v2-nightly-check-should-render-edge-labels-correctly` and `flowchart/docs-flowchart-103`.
+- **Rules from step 11.** `LayeredEngine.Run` sends a nested graph to `SeparateRuns` whenever `SeparateRuns.Fits`
+  holds, that is when no edge crosses the border of a `SeparateChildren` container or reaches a container's child from
+  inside it, whatever its containers' hierarchy. That is 425 of the 432 recorded nested calls with edges. The other 7
+  go through S1 to S8 as if flat, with each edge on the leaves `LayeredGraph.LeafOf` gives, and none of them matches
+  ELK. Three rules of an `IncludeChildren` container came from the recordings where the edges from outside run on into
+  it. With the S6 rule of step 11, they took the nested calls that fit from 59.5% (253 of 425) to 70.1% (298) "All four":
+  - The edge meets the container across from the centre of the node inside, not at an end `Ports` spreads over the
+    side, and runs straight on to that node, as in `flowchart/e2e-conf-and-directives-pr-check-no-config-use-default`.
+    `SeparateRuns` fixes the end with `LayeredGraphEdge.SourceOffset` or `TargetOffset`, and `Ports` keeps it.
+  - The node inside sits against the side of its layer the edge comes from, as a node whose only edges come from the
+    layer before does in a flat graph. `B` and `C` of the same case, 36 and 45 high, both start at the top of their
+    layer. `LayeredGraphNode.EnteredFromOutside` and `LeftToOutside` carry it into the container's run.
+  - The container keeps its own `edgeNodeBetweenLayers`, 30, from the gap such an edge crosses, where the root keeps
+    20, so the gap is 50 with or without a jog. The case above and the collapsed subgraphs of
+    `flowchart/e2e-flowchart-nightly-check-redux-color-subgraphs-03-should-render-collapsed-subgraph-containers` show it.
+    An edge that ends on the container's border does not move it: the gap from `Active` to `SomethingElse` in
+    `state/e2e-state-diagram-nightly-check-default-theme` stays 40. `LayeredGraphNode.TrackSpacing` carries it.
 
 ### S0 Components
 
@@ -654,6 +679,11 @@ The spikes' current share for each type is in that type's file of `mise run stag
   `elk.rectpacking`, `er/parser-subgraph-016`, where ELK puts a container between two leaves that come before it, and
   the state regions of `state/e2e-state-diagram-v2-nightly-check-should-align-dividers-correctly`, which ELK stacks
   along the direction.
+- **Step 11.** The children of a `SeparateChildren` container other than the root are packed in rows by
+  `Hierarchy.Pack`, as `SeparateRuns` packs a separate container's components, each at the start of its row. ELK stacks
+  the empty divider of a state's concurrent regions above the region in `state/fuzz-0064da32fd6cb3d4` and 10 more fuzz
+  cases, because the two do not fit one row. That took state's graphs without edges from 81.3% to 100%, and the
+  dividers case above with them.
 
 ### The whole engine
 
@@ -661,6 +691,35 @@ The engine's assembled measure is the comparer's "All four", with no stage held 
 the recordings on it and Mermaider's `Sugiyama` reaches 12.1%, in the baseline `mise run baseline` wrote when this design was written. The last
 engine step
 must reach 85%.
+
+Step 11 assembled the stages in `LayeredEngine.Run`, as [S9's rules of step 11](#s9-nested-graphs) say, and
+`mise run baseline` scores the engine beside the two others on every recording. On the 2,424 recordings of mermaid
+12.3.0 at that step, the share of each that passes "All four":
+
+| Type | Cases | dagre port | `Sugiyama` | Layered engine |
+|---|---:|---:|---:|---:|
+| flowchart | 837 | 16.1% (135) | 19.0% (159) | 85.5% (716) |
+| state | 324 | 0.9% (3) | 1.5% (5) | 78.4% (254) |
+| class | 415 | 19.3% (80) | 0.0% (0) | 96.6% (401) |
+| er | 362 | 22.9% (83) | 14.1% (51) | 90.9% (329) |
+| requirement | 180 | 12.2% (22) | 0.0% (0) | 90.6% (163) |
+| agentflow | 194 | 19.1% (37) | 29.9% (58) | 91.2% (177) |
+| usecase | 112 | 7.1% (8) | 10.7% (12) | 78.6% (88) |
+| **Total** | 2,424 | 15.2% (368) | 11.8% (285) | 87.8% (2,128) |
+
+The baseline counts the 3 flowchart cases and the 1 agentflow case of `elk.box` and `elk.rectpacking`, which the scope
+leaves out. `ElkEngineEntries.Assembled`, which `ElkEngineEntriesTests` holds to the step's targets, leaves them out:
+fc 85.9% (716 of 834), st 78.4%, cl 96.6%, er 90.9%, rq 90.6%, and 88.1% (1,863 of 2,115) over the five types. Flat
+calls reach 91.8% and nested ones 73.7%. `engine-failures.md`, which `mise run baseline` writes beside the baseline,
+names the first difference of each case the engine fails. The largest groups left are the shape-themes flowcharts,
+whose long edges' dummies Brandes–Köpf places elsewhere than ELK, the nested calls whose ordering across a cluster's
+border ELK does otherwise, such as the `C G` order of the theme flowcharts of `flowchart/e2e-flowchart-visual-check-*-theme-*`,
+and orders of the full engine that cross less than ELK's, as the eleven requirement cases where ELK keeps `test_req`
+before `test_entity`.
+
+Running the stages together showed three interactions the held measures could not: the tracks of jogs whose runs do
+not overlap (S6), the packing of a separate container without edges (S0), and the ends, sides and spacing of an
+`IncludeChildren` container that `SeparateRuns` lays out as one node (S9).
 
 ## How a module chooses the dagre port or the engine
 
@@ -793,6 +852,12 @@ S5 and S3 are most of it: `Placement` makes its vertex arrays, `BrandesKopf`'s f
 dictionaries on each call, and `Ordering` copies the layers after each sweep. These rows join the budget when the engine
 first lays out a graph with edges. The step that does so moves those arrays into `DagreScratch.Layered`, as
 `PositionScratch` and `OrderScratch` hold the dagre port's, or lists the rows with their reasons.
+
+Step 11 is that step, and it lists the rows. With new buffers the engine allocates less than the dagre port on every
+graph of `LayoutCases`. With a reused scratch it allocates more on every graph with edges, the 10 `graph-N` and
+`flowchart-*` rows under each of JIT and AOT: 30,096 bytes against 6,304 on `graph-2` and 197,024 against 68,616 on
+`flowchart-large` under AOT. `docs/benchmarks/layered-over-budget.txt` holds the 20 rows at their bytes, until the
+stages' arrays move into `DagreScratch.Layered` before step 12 puts flowchart on the engine.
 
 ### The engine reuses the caller's scratch
 
