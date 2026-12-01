@@ -160,7 +160,9 @@ wrote `Placement` (S5), which sets the box of every node and the canvas from the
 `Labels` (S8), which places every label of the other edges from the geometry's `Spans`, the stretch each layer takes
 with its nodes' head and tail labels. Step 9 wrote `Hierarchy` (S9), which lays out a nested graph as a `Hierarchy.Run`
 per node with children: `Runs`, `BreakCycles`, `Layer` and `Order` are S1 to S3 on each run, through the generic cores
-`CycleBreaking.Reverse`, `Layering.RankPart` and `Ordering.Sweep`, and `Sketch` places the nodes until S5 does.
+`CycleBreaking.Reverse`, `Layering.RankPart` and `Ordering.Sweep`, and `Sketch` places the nodes until S5 does. Step 10
+wrote `SeparateRuns` (S9), which lays out each container of a graph with a `SeparateChildren` container as a flat run
+through S1 to S8, so `Run` lays out such a graph with edges.
 `ElkLayeredInput` in
 `tests/SplashTheMusical.Conformance` builds the input from a recording's option strings, and `ElkEngineEntries` scores
 the engine's stages in each type's file of `mise run stages`. Its measure "E Whole engine" is the comparer's "All four" on the calls the
@@ -349,6 +351,8 @@ The spikes' current share for each type is in that type's file of `mise run stag
   direction and whose order on the side is free, and section 3, crossing minimization with port constraints, for
   ordering them by their other ends. The spacing of the ends on a side comes from the probe, not the paper. Usecase
   stays at 73.1%, because it sets `elk.portAlignment.default`, which the [scope](#scope) leaves out.
+  Step 10 found that the 20 is twice `portsSurrounding` less a tenth of the base value, so a side in a container whose
+  base is 24 takes 21.6, as layouts 7 to 11 of `separate.txt` show. The flat recordings all have a base of 40.
 
 ### S5 Node placement
 
@@ -590,6 +594,38 @@ The spikes' current share for each type is in that type's file of `mise run stag
     count, each new node put somewhere into the order before. The four sources of `flowchart/mermaider-db-flow-04-composing`
     come `R3 R1 R2 R4`, as four sinks do in the probe. No seeded shuffle of `java.util.Random` or random key per node
     tried gives those orders. As under S3, the option reference's `randomSeed` may be where they come from.
+- **Rules from step 10.** `SeparateRuns` lays out a graph with a `SeparateChildren` container whose edges each join two
+  children of one node. Each container is a run of its own, deepest first, after Sander (1996), and the run goes through
+  S1 to S8 as a flat graph. The container is then one node of its parent's run, and an edge that ends on it ends on that
+  node, as in `state/docs-stateDiagram-011`. The measure "E Whole engine" scores it on the 124 calls of flowchart, state
+  and ER with an edge and a separate container, less the flowchart case that asks for `elk.rectpacking`. It reaches
+  86.3% (107 of 124): fc 94.1% (16 of 17), st 84.8% (89 of 105) and er 100% (2 of 2). These rules took it from 63.7%.
+  - A separate container is laid out in its own direction and spacing. Its components are each laid out alone and packed
+    in rows by `Hierarchy.Pack`, which spaces a row's components by their count, so that an empty divider 0 wide is
+    still the base value before the region after it, as in `state/fuzz-0d9d473878ae5176`.
+  - A separate container does not have the root's `considerModelOrder.strategy`, so ties there do not go in model
+    order. Parallel edges between two nodes go in the reverse of their edge order, in S3 and in S4, in every layout of
+    the probe file `separate.txt` and in `state/parser-statediagram-015`. Layout 3 sets the option on the container and
+    gets edge order back. Sinks and sources of one node come in the orders step 9 found inside clusters, `t3 t1 t2` for
+    three sinks in layout 12, which the engine does not reproduce.
+  - A side's ends are spread by an inset of twice `portsSurrounding` less a tenth of the base value: 20 at the root and
+    21.6 in a container whose base is 24, as layouts 7 to 11 show for widths 60, 136 and 200, and 0 without
+    `portsSurrounding`. A lone end on a short side sits half of it from the side's start, 10.8 on a state's start circle.
+  - An `IncludeChildren` container beside a separate one, such as the group of a state's note, is laid out as a run of
+    its own in model order, its components in shared layers and its children `nodeNode` apart when it has no edges, as
+    in `flowchart/e2e-flowchart-visual-check-3258-should-render-subgraphs-with-large-nodespacing-and-rankspacing`. An
+    edge into it ends on it in the parent's run and goes on along its last segment to the node inside, as the edge to
+    the note of `state/e2e-state-diagram-nightly-check-default-theme` does. A graph whose containers all include their
+    children waits for step 11, because these runs match ELK on only 146 of its 301 recorded calls with edges.
+  - The S9 measure takes the engine's box of each cluster of a graph `SeparateRuns` lays out, moved so that its
+    children start where ELK's do, because a container also holds the routes and labels of its run. Jogs and labels
+    beside the children make `Configuring` of `state/parser-statediagram-015` wider than its children. That took S9
+    to st 100% and kept fc at 97.5%.
+  - Of the 17 misses, 6 are Brandes–Köpf placements of the root's run that differ from ELK's: the four redux themes of
+    `state/e2e-state-diagram-v2-nightly-check-redux-theme`, and `state/parser-statediagram-019` and its v2. Two are
+    `state/parser-statediagram-014` and its v2, where ELK's route holds a jog less than 0.1 long. The other 9 were not traced
+    one by one. Four miss on the order of a layer: the two fork cases, where ELK puts `State3` before `State2`,
+    `state/e2e-state-diagram-v2-nightly-check-should-render-edge-labels-correctly` and `flowchart/docs-flowchart-103`.
 
 ### S0 Components
 
@@ -848,7 +884,7 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   `ElkStageComparerTests` fails when the [appendix](#appendix-spikes) does not list `ElkStageSpikes.Entries`.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
   `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt`, from step 6 `port-alignment.txt` and from
-  step 7 `routing.txt`, from step 8 `labels.txt` and from step 9 `clusters.txt`. `mise run elk-probe <file>` prints ELK's
+  step 7 `routing.txt`, from step 8 `labels.txt`, from step 9 `clusters.txt` and from step 10 `separate.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
 - **Differential run.** `mise run elk-diff [graphs] [seed] --engine <target> --nested <share>` sends seeded random
   graphs to the probe and shrinks each one ELK and the target differ on to the smallest that still differs, in
