@@ -47,7 +47,7 @@ Same bends. The stage is given ELK's node boxes and route ends, and for an engin
 
 ## S7 Self loops
 
-Same self-loop bends. The stage is given ELK's node boxes. A call passes when every self loop has as many bends as ELK's. The measure applies to the calls with a routed self loop.
+Same self-loop bends. The stage is given ELK's node boxes. A call passes when every self loop, an edge given the same node as its source and target, has as many bends as ELK's. The measure applies to the calls with a routed self loop.
 
 ## S8 Labels
 

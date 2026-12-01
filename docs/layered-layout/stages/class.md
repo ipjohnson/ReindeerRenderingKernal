@@ -21,11 +21,13 @@ writes this file. The input match leaves out the type's 50 hand-drawn recordings
 | S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 96.8% (180 of 186) | 96.3% (156 of 162) | 100.0% (24 of 24) |
 | S4 | Ports | Same route ends | engine: ends spread on a side in the order of their other ends | 100.0% (186 of 186) | 100.0% (162 of 162) | 100.0% (24 of 24) |
 | S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 71.5% (269 of 376) | 80.3% (269 of 335) | 0.0% (0 of 41) |
-| S5 | Node placement | Boxes and canvas | engine: balanced Brandes–Köpf on ports, a track per jog | 87.2% (360 of 413) | 97.6% (360 of 369) | 0.0% (0 of 44) |
+| S5 | Node placement | Boxes and canvas | engine: balanced Brandes–Köpf on ports, a track per jog | 88.1% (364 of 413) | 98.6% (364 of 369) | 0.0% (0 of 44) |
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 94.1% (177 of 188) | 93.8% (152 of 162) | 96.2% (25 of 26) |
 | S6 | Edge routing | Same bends | engine: orthogonal, a track per overlapping jog | 98.9% (186 of 188) | 100.0% (162 of 162) | 92.3% (24 of 26) |
 | S7 | Self loops | Same self-loop bends | self loops: 2 bends | 100.0% (4 of 4) | 100.0% (4 of 4) | n/a |
+| S7 | Self loops | Same self-loop bends | engine: before the node, nested in model order | 100.0% (4 of 4) | 100.0% (4 of 4) | n/a |
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 59.4% (63 of 106) | 55.2% (48 of 87) | 78.9% (15 of 19) |
+| S8 | Labels | Label boxes | engine: centre label on its dummy, end labels at the ports | 100.0% (106 of 106) | 100.0% (87 of 87) | 100.0% (19 of 19) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 93.2% (41 of 44) | n/a | 93.2% (41 of 44) |
 | S0 | Components | Same component order | components: model order across | 89.8% (79 of 88) | 89.2% (74 of 83) | 100.0% (5 of 5) |
 | S0 | Components | Same component order | engine: least source first | 100.0% (88 of 88) | 100.0% (83 of 83) | 100.0% (5 of 5) |

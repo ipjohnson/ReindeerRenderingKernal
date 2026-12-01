@@ -25,7 +25,9 @@ writes this file. The type has no module, so the input match does not apply.
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 86.3% (69 of 80) | 90.4% (47 of 52) | 78.6% (22 of 28) |
 | S6 | Edge routing | Same bends | engine: orthogonal, a track per overlapping jog | 98.8% (79 of 80) | 100.0% (52 of 52) | 96.4% (27 of 28) |
 | S7 | Self loops | Same self-loop bends | self loops: 2 bends | 100.0% (1 of 1) | n/a | 100.0% (1 of 1) |
+| S7 | Self loops | Same self-loop bends | engine: before the node, nested in model order | 100.0% (1 of 1) | n/a | 100.0% (1 of 1) |
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 53.8% (14 of 26) | 83.3% (10 of 12) | 28.6% (4 of 14) |
+| S8 | Labels | Label boxes | engine: centre label on its dummy, end labels at the ports | 100.0% (26 of 26) | 100.0% (12 of 12) | 100.0% (14 of 14) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 85.7% (30 of 35) | n/a | 85.7% (30 of 35) |
 | S0 | Components | Same component order | components: model order across | 95.7% (22 of 23) | 94.4% (17 of 18) | 100.0% (5 of 5) |
 | S0 | Components | Same component order | engine: least source first | 100.0% (23 of 23) | 100.0% (18 of 18) | 100.0% (5 of 5) |

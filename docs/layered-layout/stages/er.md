@@ -21,11 +21,13 @@ writes this file. The input match leaves out the type's 43 hand-drawn recordings
 | S4 | Ports | Same route ends | ports: (w − 20) / (k + 1) apart | 96.1% (271 of 282) | 96.2% (256 of 266) | 93.8% (15 of 16) |
 | S4 | Ports | Same route ends | engine: ends spread on a side in the order of their other ends | 99.6% (281 of 282) | 100.0% (266 of 266) | 93.8% (15 of 16) |
 | S5 | Node placement | Boxes and canvas | placement: dagre's Brandes–Köpf, ELK spacing | 16.7% (57 of 342) | 18.3% (57 of 311) | 0.0% (0 of 31) |
-| S5 | Node placement | Boxes and canvas | engine: balanced Brandes–Köpf on ports, a track per jog | 86.4% (312 of 361) | 96.3% (312 of 324) | 0.0% (0 of 37) |
+| S5 | Node placement | Boxes and canvas | engine: balanced Brandes–Köpf on ports, a track per jog | 87.0% (314 of 361) | 96.9% (314 of 324) | 0.0% (0 of 37) |
 | S6 | Edge routing | Same bends | routing: Z routes between ELK's ends | 87.5% (253 of 289) | 87.6% (233 of 266) | 87.0% (20 of 23) |
 | S6 | Edge routing | Same bends | engine: orthogonal, a track per overlapping jog | 99.0% (286 of 289) | 100.0% (266 of 266) | 87.0% (20 of 23) |
 | S7 | Self loops | Same self-loop bends | self loops: 2 bends | 100.0% (19 of 19) | 100.0% (19 of 19) | n/a |
+| S7 | Self loops | Same self-loop bends | engine: before the node, nested in model order | 100.0% (19 of 19) | 100.0% (19 of 19) | n/a |
 | S8 | Labels | Label boxes | labels: centre of the middle segment | 73.0% (208 of 285) | 71.0% (186 of 262) | 95.7% (22 of 23) |
+| S8 | Labels | Label boxes | engine: centre label on its dummy, end labels at the ports | 99.6% (284 of 285) | 100.0% (262 of 262) | 95.7% (22 of 23) |
 | S9 | Nested graphs | Cluster boxes | nested: children's box and padding | 100.0% (37 of 37) | n/a | 100.0% (37 of 37) |
 | S0 | Components | Same component order | components: model order across | 95.1% (58 of 61) | 95.0% (57 of 60) | 100.0% (1 of 1) |
 | S0 | Components | Same component order | engine: least source first | 96.7% (59 of 61) | 96.7% (58 of 60) | 100.0% (1 of 1) |
