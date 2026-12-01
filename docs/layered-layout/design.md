@@ -786,6 +786,17 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt`, from step 6 `port-alignment.txt` and from
   step 7 `routing.txt` and from step 8 `labels.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
+- **Differential run.** `mise run elk-diff [graphs] [seed] --engine <target> --nested <share>` sends seeded random
+  graphs to the probe and shrinks each one ELK and the target differ on to the smallest that still differs, in
+  `.artifacts/elk-diff`. A share of the graphs, half by default, gets one to three containers up to three deep, with the
+  options `FlowchartElk` gives a subgraph: `elk.padding`, `nodeSize.minimum`, and one container in two with a direction
+  of its own and `SEPARATE_CHILDREN`. Their edges run inside a container, cross a border or end on a container, and the
+  ends of a cross-border edge include their children as mermaid's `configureCrossHierarchyEdges` sets. The shrinker
+  removes containers too, moving their children to the parent, so a container stays only when the difference needs it.
+  `--engine dagre` scores the dagre port with the comparer. `--engine layered` scores each stage of the engine through
+  `ElkEngineEntries` on an `ElkStageCase` of ELK's result, so the stages before it are held still as in
+  `mise run stages`, and names a find by the first stage that fails. `--engine S5` scores one stage. Rollout
+  steps 9 and 10 start from the nested finds.
 - **Pinned check.** `--keep-layers --keep-order --place-from-result --check` of `elk-probe.mjs` on every recording.
   `.artifacts/elk-spikes/pinned-check.txt` holds the result of each case. It is not committed, and the counts are in
   [How a stage is measured](#how-a-stage-is-measured).
