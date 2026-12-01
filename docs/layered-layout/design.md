@@ -856,8 +856,12 @@ first lays out a graph with edges. The step that does so moves those arrays into
 Step 11 is that step, and it lists the rows. With new buffers the engine allocates less than the dagre port on every
 graph of `LayoutCases`. With a reused scratch it allocates more on every graph with edges, the 10 `graph-N` and
 `flowchart-*` rows under each of JIT and AOT: 30,096 bytes against 6,304 on `graph-2` and 197,024 against 68,616 on
-`flowchart-large` under AOT. `docs/benchmarks/layered-over-budget.txt` holds the 20 rows at their bytes, until the
-stages' arrays move into `DagreScratch.Layered` before step 12 puts flowchart on the engine.
+`flowchart-large` under AOT. With a reused scratch the engine is also slower than the dagre port on the smallest of
+them: `graph-2` and `graph-3` under both jobs, and `graph-4` and `flowchart-small` under AOT, by 1.076 to 1.324 of the
+port's time. On `flowchart-large` it takes 0.53 of the port's time and on `graph-1000` 0.78. `docs/benchmarks/layered-over-budget.txt`
+holds the 20 byte rows and the 6 time rows, until the stages' arrays move into `DagreScratch.Layered` before step 12
+puts flowchart on the engine. [layered.md](../benchmarks/layered.md) has the engine's `layout` row on every graph of
+`LayoutCases`, among them the corpus's `flowchart-small`, `flowchart-medium` and `flowchart-large`.
 
 ### The engine reuses the caller's scratch
 
