@@ -782,7 +782,8 @@ Before rollout step 11 lays out graphs with edges, each stage's row of `LayeredS
 flat graph with edges adds up build, S1, S2, S3, S5, S6, S7, S8 and the output. S5 runs S4, so S4's row is shown and
 not added, and S0's row is not added because S3 runs it. `dotnet run --project tests/SplashTheMusical.Benchmarks.Paired
 -c Release -- stages` prints each stage's exact bytes with a reused scratch and their sum, and the same program
-published with native AOT gives the AOT rows. With a reused scratch under AOT, in bytes per layout:
+published with native AOT gives the AOT rows. A nested graph also takes S9, so its sum here adds S9's row to the flat
+stages'. With a reused scratch under AOT, in bytes per layout:
 
 | Graph | Nodes | Edges | Stages before | Stages after | dagre port, whole layout | Ratio after |
 |---|---:|---:|---:|---:|---:|---:|
@@ -794,8 +795,8 @@ published with native AOT gives the AOT rows. With a reused scratch under AOT, i
 | `graph-100` | 100 | 130 | 1,392,384 | 216,504 | 434,760 | 0.50 |
 | `graph-1000` | 1,000 | 1,305 | 20,194,016 | 5,495,504 | 8,536,560 | 0.64 |
 | `flowchart-small` | 3 | 2 | 37,928 | 5,056 | 9,784 | 0.52 |
-| `flowchart-medium` | 4 | 2 | 39,480 | 5,368 | 18,544 | 0.29 |
-| `flowchart-large` | 17 | 15 | 179,088 | 23,088 | 68,616 | 0.34 |
+| `flowchart-medium`, nested | 4 | 2 | 118,384 | 39,696 | 18,544 | 2.14, over |
+| `flowchart-large`, nested | 17 | 15 | 380,360 | 116,848 | 68,616 | 1.70, over |
 
 By stage, before and after, under AOT:
 
@@ -810,6 +811,26 @@ By stage, before and after, under AOT:
 | `flowchart-large` before | 4,936 | 1,536 | 20,712 | 38,864 | 15,664 | 98,576 | 8,552 | 152 | 3,712 | 201,272 | 2,048 |
 | `flowchart-large` after | 4,944 | 0 | 11,080 | 256 | 0 | 1,400 | 1,888 | 32 | 1,440 | 93,760 | 2,048 |
 
+Until step 11 the paired program cannot time a graph with edges, so the estimate of time is the mean ns per call of
+each stage's BenchmarkDotNet row in [layered.md](../benchmarks/layered.md), with a reused scratch under JIT, added up as
+the bytes are, beside the dagre port's whole layout:
+
+| Graph | Stages, ns | S9, ns | dagre port, ns | Ratio | Ratio with S9 |
+|---|---:|---:|---:|---:|---:|
+| `graph-2` | 2,078 | | 3,880 | 0.54 | |
+| `graph-3` | 3,575 | | 8,158 | 0.44 | |
+| `graph-4` | 6,997 | | 16,187 | 0.43 | |
+| `graph-5` | 19,272 | | 22,369 | 0.86 | |
+| `graph-10` | 18,009 | | 42,525 | 0.42 | |
+| `graph-100` | 240,327 | | 779,278 | 0.31 | |
+| `graph-1000` | 10,757,850 | | 15,184,683 | 0.71 | |
+| `flowchart-small` | 3,391 | | 33,721 | 0.10 | |
+| `flowchart-medium`, nested | 3,629 | 11,153 | 16,567 | 0.22 | 0.89 |
+| `flowchart-large`, nested | 21,466 | 47,009 | 95,973 | 0.22 | 0.71 |
+
+`graph-5` comes closest, where S3 takes 8,574 ns of the 19,272. These are rows of one BenchmarkDotNet run each, so the
+paired program's `layout` mode judges the time once step 11 lays these graphs out.
+
 The stages take their working arrays, lists and the links of `Placement.Vertices` from `DagreScratch.Layered`, as the
 next section says. What is left is what a layout returns or keeps per call: the nodes, edges and dummies of
 `LayeredGraph`, the route and label boxes of each edge, the `Placement.Geometry`, and in S2 the dagre port's network
@@ -817,9 +838,9 @@ simplex, which makes a `LayoutNode`, `LayoutEdge` and tree objects per call as t
 sorts the array index keys of the engine's numbered rank nodes on the stack or in an array it keeps, where it made one
 per snapshot. S1 and S3 allocate nothing with a reused scratch once the graph is built.
 
-S9 is not yet within the budget. `Hierarchy` makes its runs, their edges and dictionaries, and the lists of each run's
-sweep on each call: 34,328 bytes on `flowchart-medium` against the port's 18,544, and 93,760 on `flowchart-large` against
-68,616. The engine refuses those two cases until step 11, so they have no row the budget measures, and a row of
+The two nested graphs are not yet within the budget, because of S9. `Hierarchy` makes its runs, their edges and
+dictionaries, and the lists of each run's sweep on each call: 34,328 bytes on `flowchart-medium` and 93,760 on
+`flowchart-large`, which alone are over the port's 18,544 and nearly all of its 68,616. The engine refuses those two cases until step 11, so they have no row the budget measures, and a row of
 [layered-over-budget.txt](../benchmarks/layered-over-budget.txt) for a case the engine refuses fails the check. Step 11,
 which assembles S9 for graphs with `IncludeChildren` containers, takes `Hierarchy`'s collections from the scratch as
 this step did for the flat stages, or lists those rows with S9 as their reason.
