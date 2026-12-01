@@ -7,8 +7,8 @@ namespace SplashTheMusical.Layout.Layered;
 /// ELK's layered algorithm. Each stage is a static class whose entry point reads and writes a
 /// <see cref="LayeredGraph"/>: <see cref="ConnectedComponents"/> (S0), <see cref="CycleBreaking"/> (S1),
 /// <see cref="Layering"/> (S2), <see cref="Ordering"/> (S3), <see cref="Ports"/> (S4), <see cref="Placement"/> (S5),
-/// <see cref="Routing"/> (S6) and <see cref="EdgeFreePlacement"/> so far. The rollout steps of the design add the stages
-/// a graph with edges still needs: self loops, labels and nested graphs.
+/// <see cref="Routing"/> (S6), <see cref="SelfLoops"/> (S7), <see cref="Labels"/> (S8) and <see cref="EdgeFreePlacement"/> so far.
+/// The rollout steps of the design add the stages a graph with edges still needs: nested graphs and their assembly.
 /// </summary>
 internal static class LayeredEngine
 {

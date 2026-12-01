@@ -156,7 +156,9 @@ without edges and refuses one with an edge until the stages it needs are written
 adds the dummies of long edges to `LayeredGraph.Dummies` and the order of each layer to `LayeredGraph.Layers`. Step 6
 wrote `Placement` (S5), which sets the box of every node and the canvas from them. Step 7 wrote `Ports` (S4), which
 `Placement` reads the edges' ends from, and `Routing` (S6), which routes the edges on the `Placement.Geometry`
-`Placement.Run` returns. `ElkLayeredInput` in
+`Placement.Run` returns. Step 8 wrote `SelfLoops` (S7), which routes the self loops on the same geometry, and
+`Labels` (S8), which places every label of the other edges from the geometry's `Spans`, the stretch each layer takes
+with its nodes' head and tail labels. `ElkLayeredInput` in
 `tests/SplashTheMusical.Conformance` builds the input from a recording's option strings, and `ElkEngineEntries` scores
 the engine's stages in each type's file of `mise run stages`. Its measure "E Whole engine" is the comparer's "All four" on the calls the
 engine lays out.
@@ -462,6 +464,29 @@ The spikes' current share for each type is in that type's file of `mise run stag
   none and 2 have 4.
 - **Floor and alternative.** 80%. Below it, the loops of a nested graph are routed after its container's border is
   fixed, on the side the probe shows for each case that misses.
+- **Rules from the recordings.** Step 8 found that 5 of the spike's 43 cases were the measure's. `ElkInputGraph` ends
+  an edge to a container on the container's first leaf, so an edge from a container to that leaf counted as a self
+  loop. The measure now takes only an edge given the same node as its source and its target, and applies to 38 cases,
+  on which the spike reaches 94.7% (36 of 38). `SelfLoops` is the stage, and also reaches 94.7%: 100% of the 30 flat
+  cases and 6 of the 8 nested ones. It routes every loop with 2 bends on the side before its node, which is the left in
+  a graph laid out down or up and the top in one laid out right or left, and routes the loops of a container from the
+  container's box. These rules give ELK's points within 0.5 on all 34 loops of the flat recordings.
+  - The 2k ends of a node's k loops are spread (s − 24) / (2k + 1) apart on the side of length s, the first loop's two
+    in the middle and the last loop's outermost. Each loop starts at the end with the lesser coordinate. In layout 2 of
+    `self-loop.txt` the two loops of a node 40 high end at 27.2, 30.4, 33.6 and 36.8 from its top's 12. The 24 is twice
+    `portsSurrounding`, where an edge between layers takes 20.
+  - A loop runs out half of the spacing base of the graph that holds its node, 20 at the root and 12 in a container
+    whose base value is 24, as `D1` and `D` of `flowchart/e2e-flowchart-visual-check-should-render-self-loops` show.
+    Each further loop runs out that far beyond the one before and its labels.
+  - A loop's sized labels sit outside it, each ending 4 from it, one after another along the side in the order of the
+    edge's labels, the stack centred on the node, as the four loops of
+    `state/mermaider-compat-state-multiple-self-loops` and the centre, tail and head labels of
+    `class/mermaider-i86-self-relation` are. When the stack is longer than the node, the node's layer grows by half the
+    difference on each side, as in layout 3 of `labels.txt`.
+  - The 2 misses are one graph recorded twice, `state/parser-statediagram-v2-028` and
+    `state/e2e-state-diagram-v2-pr-check-v2-a-compound-state-should-be-able-to-link-to-itself`, where ELK takes the loop
+    of the container `Active` from its bottom round its right side to its top, with 4 bends. One graph does not give the
+    rule, so S9 takes it up with the container's border points.
 
 ### S8 Labels
 
@@ -479,6 +504,29 @@ The spikes' current share for each type is in that type's file of `mise run stag
   label's layer, so it misses when the run through the label's layer is not the middle segment.
 - **Floor and alternative.** 60%. Below it, the label is placed on the longest segment of its route in the label's
   layer.
+- **Rules from the recordings.** Step 8 wrote `Labels`. Its entry takes ELK's routes, and ELK's layers, order and node
+  boxes as the S6 entry does. It reaches fc 96.6%, st 88.1%, cl 100%, er 99.6% and rq 100%, 97.9% (809 of 826) of all
+  types and every one of the 686 flat cases. These rules give ELK's box within 0.5 for every centre, head, tail and
+  loop label of the flat recordings but one, which the stacking rule below then also fits.
+  - The label's dummy is the middle one of the edge's dummies, the earlier of the two middle ones when they are even,
+    counted from the end the edge leaves in the layering. That holds for all 102 flat edges with two dummies or more,
+    reversed or not, and layout 1 of `labels.txt` shows it.
+  - Along the layout direction the label is centred on its layer with the head and tail labels of the layer's nodes. In
+    `class/docs-classDiagram-023` the layer of `Ticket` and `Course` starts with their head labels at 153.5 and ends at
+    267, and the label of `Galaxy` to `Star` is centred at 210.25. In a nested graph the layer also holds each cluster
+    whose leaves all lie in it, as in `state/mermaider-state-notes`. `Placement` centres the label's dummy the same way.
+  - Across it the label starts ⌈w⌉ / 2 before the edge's run in a graph laid out down or up, and (⌈h⌉ + 1) / 2 before it
+    in one laid out right or left. That is exact for all 1,784 centre labels of the flat recordings.
+  - A head or a tail label starts 5 after its end of the route across the layout direction, and sits 4 from the node
+    along it, on the route's side, as in `class/parser-classdiagram-036`. A label that would overlap an earlier one of
+    the same side of the node, in edge order, sits beyond it. In
+    `class/e2e-class-diagram-pr-check-2-should-render-a-simple-class-diagrams-with-cardinality-3` the two head labels on
+    `C2` end 7 apart, and the second sits 28.5 further out. `Placement` sizes the layer's room for the stack, as layout 4
+    of `labels.txt` shows.
+  - A label without a size gets the empty box at 0, 0, as ELK gives it.
+  - The 17 misses are nested. There the layers the measure reads from ELK's boxes do not match the layers ELK placed
+    the label in, because clusters and their borders share them, so they wait for S9. These rules also raise S5 on flat
+    graphs from 97.1% (1,798 of 1,852) to 97.5% (1,806).
 
 ### S9 Nested graphs
 
@@ -736,7 +784,7 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   `ElkStageComparerTests` fails when the [appendix](#appendix-spikes) does not list `ElkStageSpikes.Entries`.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
   `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt`, from step 6 `port-alignment.txt` and from
-  step 7 `routing.txt`. `mise run elk-probe <file>` prints ELK's
+  step 7 `routing.txt` and from step 8 `labels.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
 - **Pinned check.** `--keep-layers --keep-order --place-from-result --check` of `elk-probe.mjs` on every recording.
   `.artifacts/elk-spikes/pinned-check.txt` holds the result of each case. It is not committed, and the counts are in
