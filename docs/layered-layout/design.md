@@ -679,6 +679,27 @@ as `FlowchartElk`. The glue is mermaid's MIT code, and the port follows it funct
 
 The renderers draw the result through `FlowchartRenderer` as they draw dagre's. Only the points and the curve differ.
 
+The output side is `FlowchartElk.Draw` in `src/SplashTheMusical/Diagrams/Flowchart/FlowchartElkOutput.cs`, and the
+line jumps are `LineJumps` in `src/SplashTheMusical.Layout/Paths`. `Draw` reads a `LayeredLayout`: each node's box
+relative to its parent, and each edge's first section with its labels' boxes in the order of the edge's labels. An edge
+with no points has no sections. It paints through the dagre renderer's `InsertCluster`, `NodeDrawing` and
+`SkipIntersectEdge`. `FlowchartModule.LayoutFromElk` takes the function that lays out the `ElkGraph`, and nothing in
+production calls it until step 12. A terminal label's centre is kept in `FlowEdge.TerminalLabelCenters`, because no
+renderer of STM draws terminal labels yet.
+
+`ElkDrawingTests` in `tests/SplashTheMusical.Conformance` draws every flowchart recording from ELK's recorded result
+through `Draw`, which is the ceiling step 12 reaches with an engine that reproduces ELK. When the glue was written, 771
+of the 837 recordings (92.1%) passed L0 to L3 and 750 (89.6%) passed L4, against 164 (19.6%) and 124 (14.8%) with the
+dagre port. Every miss is a renderer bug or a cause outside layout: the hand-drawn look, which the plan holds to L2;
+cases whose ELK input differs under its issue; L1 bugs of the parser; and SVG labels, icons and themed shapes that the
+dagre port draws the same way. `STM_ELK_SVG_DIR` writes the SVGs, which `raster.mjs` scores with `STM_RASTER_CASES`
+set to the recordings.
+
+State, class, ER and requirement build the same `ElkGraph` and paint through the same renderer, so step 13 needs a
+`LayoutFromElk` in each layout, with its own viewport and title code, and a renderer for the terminal labels that class
+and ER relations carry. A state's `roundedWithTitle`, `divider` and `noteGroup` frames already paint through
+`InsertCluster`.
+
 ## Cost
 
 The stage measures hold the engine to ELK's layouts. This section holds it to what it costs, because steps 12 and 13
