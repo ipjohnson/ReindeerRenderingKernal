@@ -778,8 +778,8 @@ The output side is `FlowchartElk.Draw` in `src/SplashTheMusical/Diagrams/Flowcha
 line jumps are `LineJumps` in `src/SplashTheMusical.Layout/Paths`. `Draw` reads a `LayeredLayout`: each node's box
 relative to its parent, and each edge's first section with its labels' boxes in the order of the edge's labels. An edge
 with no points has no sections. It paints through the dagre renderer's `InsertCluster`, `NodeDrawing` and
-`SkipIntersectEdge`. `FlowchartModule.LayoutFromElk` takes the function that lays out the `ElkGraph`, and nothing in
-production calls it until step 12. A terminal label's centre is kept in `FlowEdge.TerminalLabelCenters`, because no
+`SkipIntersectEdge`. `FlowchartModule.LayoutFromElk` takes the function that lays out the `ElkGraph`, and from step 12
+`FlowchartModule.Layout` gives it the engine. A terminal label's centre is kept in `FlowEdge.TerminalLabelCenters`, because no
 renderer of STM draws terminal labels yet.
 
 `ElkDrawingTests` in `tests/SplashTheMusical.Conformance` draws every flowchart recording from ELK's recorded result
@@ -789,6 +789,34 @@ dagre port. Every miss is a renderer bug or a cause outside layout: the hand-dra
 cases whose ELK input differs under its issue; L1 bugs of the parser; and SVG labels, icons and themed shapes that the
 dagre port draws the same way. `STM_ELK_SVG_DIR` writes the SVGs, which `raster.mjs` scores with `STM_RASTER_CASES`
 set to the recordings.
+
+Step 12 put flowchart on the engine. `GraphLayoutChoice` picks it as [the section above](#how-a-module-chooses-the-dagre-port-or-the-engine)
+says, `FlowchartElk.EngineInput` reads the `ElkGraph`'s option strings into a `LayeredInput` as `ElkLayeredInput` does
+in the tests, and `LayeredEngine.Run` takes the render's `LayoutCheck`, which every stage ticks. A graph whose
+subgraphs hold each other goes to the dagre port, which refuses it as graphlib does, because the glue climbs the
+parents without end. `ElkDrawingTests` draws every recording through `FlowchartModule.Layout` too. Drawn from the
+engine's layout, 648 of the 837 recordings (77.4%) pass L0 to L3 and 627 (74.9%) pass L4, against the step's targets of
+85% and 75%. The targets assumed that the engine's 85.5% on "All four" would carry through, but the glue's own misses,
+8% at L3, fall mostly on other cases, so the two compound. Of the 189 L3 misses, 66 also miss from ELK's own result.
+The engine's misses, in `engine-failures.md`, group as:
+
+- 36 shape-themes cases, 9 graphs in 4 themes each, where ELK orders the dummies of long edges otherwise. On
+  `flowchart/e2e-flowchart-nightly-check-shape-themes-08-connect-all-shapes-with-each-other` ELK's order crosses once
+  and the engine's twice, and a transposition pass after the sweeps, after Gansner et al. (1993), section 3, reaches
+  another order with one crossing. ELK's ties here likely come from its random restarts.
+- About 20 nested cases where an edge leaves an `IncludeChildren` cluster. `SeparateRuns` gives the edge no dummy in
+  the cluster's layers, so it runs through a sibling, where ELK widens the cluster for it, as in
+  `flowchart/mermaider-compat-flowchart-subgraph-edges-out`.
+- The 8 theme flowcharts `flowchart/e2e-flowchart-visual-check-*-theme-*`, where ELK puts `G` before `C`. Counting
+  neighbour positions from 1, so that a vertex without neighbours sorts before an equal barycenter, does not fix them
+  and loses 8 cases elsewhere.
+- 8 hand-drawn cases, whose node sizes come from roughjs's random strokes, which the plan holds to L2, and about 30
+  orders and layers of single cases.
+
+One rule of S5 came from the step: a gap without jogs is the layer spacing and 10 on each side where an edge crosses a
+cluster's border, as in `flowchart/e2e-flowchart-nightly-check-redux-color-subgraphs-02-should-render-nested-subgraph-containers`,
+where the gap between two clusters inside a cluster of base value 24 is 44 and at the root 60. It gains 5 cases at L3
+and loses none in any type.
 
 State, class, ER and requirement build the same `ElkGraph` and paint through the same renderer, so step 13 needs a
 `LayoutFromElk` in each layout, with its own viewport and title code, and a renderer for the terminal labels that class

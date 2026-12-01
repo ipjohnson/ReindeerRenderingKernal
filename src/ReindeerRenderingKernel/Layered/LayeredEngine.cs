@@ -25,23 +25,36 @@ internal static class LayeredEngine
 	/// The caller's buffers, which the engine reuses, as the dagre port does, or null for new ones. One instance serves
 	/// one layout at a time.
 	/// </param>
+	/// <param name="check">
+	/// Ticked in the stages' loops, as the dagre port ticks it, so that its callback can stop the layout by throwing.
+	/// Null for none.
+	/// </param>
 	/// <exception cref="LayeredException">The graph is one <see cref="LayeredGraph.Build"/> refuses.</exception>
-	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null)
+	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null, LayoutCheck? check = null)
 	{
 		var graph = LayeredGraph.Build(input, scratch);
-		if (graph.Edges.Count == 0)
+		var buffers = graph.Buffers;
+		buffers.Check = check ?? LayoutCheck.None;
+		try
 		{
-			EdgeFreePlacement.Run(graph);
-		}
-		else if (Hierarchy.IsNested(graph) && SeparateRuns.Fits(graph))
-		{
-			SeparateRuns.Run(graph);
-		}
-		else
-		{
-			SeparateRuns.Flat(graph);
-		}
+			if (graph.Edges.Count == 0)
+			{
+				EdgeFreePlacement.Run(graph);
+			}
+			else if (Hierarchy.IsNested(graph) && SeparateRuns.Fits(graph))
+			{
+				SeparateRuns.Run(graph);
+			}
+			else
+			{
+				SeparateRuns.Flat(graph);
+			}
 
-		return graph.ToLayout();
+			return graph.ToLayout();
+		}
+		finally
+		{
+			buffers.Check = LayoutCheck.None;
+		}
 	}
 }
