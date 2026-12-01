@@ -73,7 +73,7 @@ public class LayeredScratchTests
 		Verify(() => DagreScratch.Unpooled().Layered == null);
 	}
 
-	/// <summary>Every value the stages write, from the build through placement and the output.</summary>
+	/// <summary>Every value the stages write, from the build through S8 and the output.</summary>
 	private static string Dump(LayeredInput input, DagreScratch? scratch)
 	{
 		var graph = LayeredGraph.Build(input, scratch);
@@ -83,7 +83,10 @@ public class LayeredScratchTests
 			CycleBreaking.Run(graph);
 			Layering.Run(graph);
 			Ordering.Run(graph);
-			Placement.Run(graph);
+			var geometry = Placement.Run(graph);
+			Routing.Run(graph, geometry);
+			SelfLoops.Run(graph, geometry);
+			Labels.Run(graph, geometry);
 		}
 		else
 		{
@@ -97,7 +100,13 @@ public class LayeredScratchTests
 
 		foreach (var edge in graph.Edges)
 		{
-			text.Append(CultureInfo.InvariantCulture, $"{edge.Id} {edge.Reversed} {string.Join(',', edge.Dummies)}\n");
+			text.Append(CultureInfo.InvariantCulture, $"{edge.Id} {edge.Reversed} {string.Join(',', edge.Dummies)}");
+			if (edge.Route is { } route)
+			{
+				text.Append(CultureInfo.InvariantCulture, $" {string.Join(' ', route.Points.Select(p => $"{p.X:R},{p.Y:R}"))} | {string.Join(' ', route.Labels)}");
+			}
+
+			text.Append('\n');
 		}
 
 		foreach (var layer in graph.Layers)
