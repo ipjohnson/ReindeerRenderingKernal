@@ -729,10 +729,11 @@ mermaid.js's flowchart renderer, `flowRenderer-v3-unified.ts`, sets `layoutAlgor
 `elk.rectpacking`. A name that is not registered falls back to `dagre` with a warning. `elk` is ELK layered.
 
 STM's flowchart, state, class, ER and requirement modules read the resolved `layout` once in their layout step, through
-one core helper, `GraphLayoutChoice.For(config)`:
+one core helper, `GraphLayoutChoice`:
 
 | `layout` | Engine | Diagnostics |
 |---|---|---|
+| a name a host's registered `ILayoutEngine` answers to, `dagre` and `elk` included | The host's engine, through `FlowchartElk.LayOutWith` | none |
 | `elk`, the default | The layered engine, through the ELK glue | none |
 | `dagre` | The dagre port, through `FlowchartDagre` as today | none |
 | any other ELK name, `swimlane` or `cose-bilkent` | The dagre port | A warning that STM lays out the name with dagre |
@@ -740,9 +741,51 @@ one core helper, `GraphLayoutChoice.For(config)`:
 | `elk` with a `config.elk` value outside the [scope](#scope) | The dagre port | A warning that names the value |
 
 Each module gets a second layout class next to its `*Layout`: `FlowchartElk` holds the glue, as `FlowchartDagre` holds
-mermaid's dagre glue, and state, class, ER and requirement call it as they call `FlowchartDagre` today. `ILayoutEngine`
-stays as it is. Its `LayoutGraph` has no clusters, labels or sections, so the engine does not implement it. An
-[open question](#open-questions) asks whether it should.
+mermaid's dagre glue, and state, class, ER and requirement call it as they call `FlowchartDagre` today. Until step 13
+they follow only the first row of the table, through `GraphLayoutChoice.HostEngine`, and the dagre port lays out every
+other name without a warning, as before.
+
+### A host's engine
+
+The layered engine does not implement `ILayoutEngine`, and the built-in engines are not reached through it. A host's
+engine is. These are the decisions, made on 2026-11-29 as defaults the owner asked for, each with what it costs to
+reverse:
+
+1. **The built-in engines keep their own glue.** `elk` and `dagre` go through `FlowchartElk` and `FlowchartDagre`
+   with no conversion through `LayoutGraph`, so with no host engine every corpus SVG is byte for byte what it was and
+   no `render` or `layout` row of `mise run bench` grows. The only work added to their path is one name lookup in an
+   empty list. Reversing it would add a conversion each way to every render.
+2. **`GraphLayoutChoice` has one more outcome.** A registered engine that answers to the resolved `layout` lays the
+   diagram out, before every other row of the table, so an engine registered as `dagre` or `elk` replaces the
+   built-in. A `flowchart-elk` diagram, whose detector sets `elk`, goes to an engine named `elk`. Reversing the
+   replacement is one name check in `GraphLayoutChoice.HostEngine`.
+3. **`LayoutGraph` is widened.** It carries what the dagre glue and the engine's `LayeredInput` carry and what
+   Mermaider's `Sugiyama` takes in `LayoutGraph`, `LayoutNode`, `LayoutEdge`, `LayoutSubgraph` and `LayoutOptions`:
+   `LayoutGroup`s with their members, title size, padding, direction and the box the engine gives each; each edge's
+   `LayoutLabel`s, centre, head and tail, with their sizes going in and their centres coming out; its route in
+   `Points`, its `MinLength`, whether it is `Invisible`, and the group whose border it ends on in `SourceGroup` and
+   `TargetGroup`; the `Direction`, `NodeSpacing` and `RankSpacing`; the `SameRank` pairs, which STM fills from the
+   entry nodes `elk.keepEntryNodeOnTop` puts on the first rank; and a node's `Outline`, sampled from its shape's
+   intersect at 24 angles, or null for a box. It broke the public API of the alpha packages once. Narrowing it again
+   breaks it again for every host engine.
+4. **One piece of core code serves the five types.** `FlowchartElk.LayOutWith` builds the graph from the `ElkGraph`
+   that `FlowchartElk.Input` makes from the measured nodes and edges, the graph mermaid.js gives ELK layered, calls the
+   engine, turns its absolute coordinates into a `LayeredLayout` and draws it with `FlowchartElk.DrawPlaced`.
+   `DrawPlaced` is `Draw` without the changes mermaid's ELK renderer makes to ELK's result, its frames, anchors,
+   terminals and labels, and without its line jumps, so the drawing is where the engine put it. An edge keeps its own
+   curve. Route points inside an end's box are left out before the output step adds the ends' centres and clips at their
+   outlines, so a route may run between centres or between borders. Reversing it would need a builder per type.
+5. **The site config makes an engine the default.** `layout` in `MermaidOptions.SiteConfig` names it for every diagram,
+   and `LockedKeys` with `layout` stops a diagram changing it. The style cache keys its entries by the resolved config,
+   which holds `layout`, so two engines of one `Mermaid` never share a cached layout value, as
+   `HostLayoutEngineTests.TwoEnginesOfOneInstanceNeverShareALayout` shows.
+6. **The limits hold.** `MaxNodesAfterLayout` counts the graph's nodes and groups and the root before the call. The
+   engine's token is the render's, linked to a source that is cancelled at `RenderDeadline`, and a cancellation by the
+   deadline becomes `MermaidResourceLimitException`. The deadline is checked again after the call. An engine that
+   writes a value that is not finite, or adds or removes nodes, groups or edges, is refused with
+   `InvalidOperationException` naming it. Reversing any of these opens the render to an engine that ignores them.
+
+`HostLayoutEngineTests` holds them with `GridLayoutEngine`, an engine of the tests that places nodes on a grid.
 
 ## How ELK routes are drawn
 
@@ -1077,8 +1120,9 @@ Each needs the owner's decision. The recommendation comes first.
    dagre`, which would make the target depend on renderer work outside #25.
 2. **What `layout` names other than `elk` and `dagre` do.** Recommended: the dagre port with a warning, as mermaid's
    tiny build does for ELK. The other choice is to refuse the diagram, which mermaid.js does not do.
-3. **Whether the engine implements `ILayoutEngine`.** Recommended: no, for now. `LayoutGraph` lacks clusters, labels and
-   routes, so it would need a breaking change to the public API. A host engine can come later with a richer graph.
+3. **Whether the engine implements `ILayoutEngine`.** Settled on 2026-11-29: no. `LayoutGraph` was widened instead, so
+   a host's engine gets groups, labels, routes, spacing and outlines, and the built-in engines keep their own glue at
+   their own cost. [A host's engine](#a-hosts-engine) records the decisions.
 4. **Agentflow and usecase.** Their modules do not exist yet. Recommended: score the engine on their 306 recordings in
    every step, as this design does, and switch them to the engine when their modules land, outside #25.
 5. **The probe's pins.** They reproduce 74.0% of the recordings. Recommended: leave them, because the stage measures
