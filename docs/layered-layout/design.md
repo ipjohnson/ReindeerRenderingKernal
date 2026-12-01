@@ -778,21 +778,51 @@ When the budget was set, after step 6 of the rollout, the engine laid out only g
 71,080 bytes per layout under JIT with a reused scratch, against the dagre port's 3,832 to 101,880, and it took 10% to
 30% of the port's time. No row was over, so the list was empty.
 
-The stages written so far already allocate more than the dagre port's whole layout on graphs with edges, before S4, S6,
-S7, S8 and S9 add theirs. With a reused scratch under AOT, build, S1, S2, S3, S5 and the output of [layered.md](../benchmarks/layered.md)
-add up to:
+Before rollout step 11 lays out graphs with edges, each stage's row of `LayeredStages` is the estimate. A layout of a
+flat graph with edges adds up build, S1, S2, S3, S5, S6, S7, S8 and the output. S5 runs S4, so S4's row is shown and
+not added, and S0's row is not added because S3 runs it. `dotnet run --project tests/SplashTheMusical.Benchmarks.Paired
+-c Release -- stages` prints each stage's exact bytes with a reused scratch and their sum, and the same program
+published with native AOT gives the AOT rows. With a reused scratch under AOT, in bytes per layout:
 
-| Graph | Nodes | Edges | Stages so far | dagre port, whole layout | Ratio |
-|---|---:|---:|---:|---:|---:|
-| `graph-3` | 3 | 2 | 35,680 | 9,168 | 3.9 |
-| `flowchart-small` | 3 | 2 | 34,448 | 9,785 | 3.5 |
-| `flowchart-large` | 17 | 15 | 170,712 | 68,616 | 2.5 |
-| `graph-100` | 100 | 130 | 1,306,677 | 434,768 | 3.0 |
+| Graph | Nodes | Edges | Stages before | Stages after | dagre port, whole layout | Ratio after |
+|---|---:|---:|---:|---:|---:|---:|
+| `graph-2` | 2 | 1 | 29,592 | 3,752 | 6,304 | 0.60 |
+| `graph-3` | 3 | 2 | 38,992 | 5,088 | 9,168 | 0.55 |
+| `graph-4` | 4 | 3 | 48,072 | 6,632 | 12,016 | 0.55 |
+| `graph-5` | 5 | 5 | 61,824 | 8,600 | 17,608 | 0.49 |
+| `graph-10` | 10 | 11 | 131,728 | 16,560 | 44,520 | 0.37 |
+| `graph-100` | 100 | 130 | 1,392,384 | 216,504 | 434,760 | 0.50 |
+| `graph-1000` | 1,000 | 1,305 | 20,194,016 | 5,495,504 | 8,536,560 | 0.64 |
+| `flowchart-small` | 3 | 2 | 37,928 | 5,056 | 9,784 | 0.52 |
+| `flowchart-medium` | 4 | 2 | 39,480 | 5,368 | 18,544 | 0.29 |
+| `flowchart-large` | 17 | 15 | 179,088 | 23,088 | 68,616 | 0.34 |
 
-S5 and S3 are most of it: `Placement` makes its vertex arrays, `BrandesKopf`'s four alignments and its block graph's
-dictionaries on each call, and `Ordering` copies the layers after each sweep. These rows join the budget when the engine
-first lays out a graph with edges. The step that does so moves those arrays into `DagreScratch.Layered`, as
-`PositionScratch` and `OrderScratch` hold the dagre port's, or lists the rows with their reasons.
+By stage, before and after, under AOT:
+
+| Graph | build | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | output |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `graph-3` before | 1,056 | 472 | 4,720 | 11,944 | 2,280 | 18,048 | 1,120 | 152 | 656 | | 824 |
+| `graph-3` after | 1,064 | 0 | 2,280 | 0 | 0 | 440 | 256 | 32 | 192 | | 824 |
+| `graph-100` before | 30,248 | 8,208 | 261,296 | 231,968 | 117,704 | 757,112 | 63,968 | 152 | 29,824 | | 9,608 |
+| `graph-100` after | 30,256 | 0 | 136,808 | 2,464 | 0 | 8,792 | 16,064 | 32 | 12,480 | | 9,608 |
+| `graph-1000` before | 291,496 | 80,152 | 9,664,744 | 1,936,368 | 1,201,528 | 7,221,144 | 629,336 | 152 | 275,736 | | 94,888 |
+| `graph-1000` after | 291,504 | 0 | 4,724,400 | 19,584 | 0 | 77,672 | 162,144 | 32 | 125,280 | | 94,888 |
+| `flowchart-large` before | 4,936 | 1,536 | 20,712 | 38,864 | 15,664 | 98,576 | 8,552 | 152 | 3,712 | 201,272 | 2,048 |
+| `flowchart-large` after | 4,944 | 0 | 11,080 | 256 | 0 | 1,400 | 1,888 | 32 | 1,440 | 93,760 | 2,048 |
+
+The stages take their working arrays, lists and the links of `Placement.Vertices` from `DagreScratch.Layered`, as the
+next section says. What is left is what a layout returns or keeps per call: the nodes, edges and dummies of
+`LayeredGraph`, the route and label boxes of each edge, the `Placement.Geometry`, and in S2 the dagre port's network
+simplex, which makes a `LayoutNode`, `LayoutEdge` and tree objects per call as the port's own rank phase does. `KeyOrder`
+sorts the array index keys of the engine's numbered rank nodes on the stack or in an array it keeps, where it made one
+per snapshot. S1 and S3 allocate nothing with a reused scratch once the graph is built.
+
+S9 is not yet within the budget. `Hierarchy` makes its runs, their edges and dictionaries, and the lists of each run's
+sweep on each call: 34,328 bytes on `flowchart-medium` against the port's 18,544, and 93,760 on `flowchart-large` against
+68,616. The engine refuses those two cases until step 11, so they have no row the budget measures, and a row of
+[layered-over-budget.txt](../benchmarks/layered-over-budget.txt) for a case the engine refuses fails the check. Step 11,
+which assembles S9 for graphs with `IncludeChildren` containers, takes `Hierarchy`'s collections from the scratch as
+this step did for the flat stages, or lists those rows with S9 as their reason.
 
 ### The engine reuses the caller's scratch
 
@@ -804,9 +834,13 @@ dagre port's rank phase does. A graph built with a scratch is valid until the ne
 `Release`, `Clear` and `Size` cover the engine's part, so `MermaidBufferPool`'s limits hold for it.
 `LayeredScratchTests` requires the same values to the bit with new buffers and with a scratch shared by every case.
 
-A stage that adds working arrays takes them from `DagreScratch.Layered` when they show in its row. The node and edge
-objects of `LayeredGraph` stay per call, because a reused object would need each later stage to reset every field it
-adds.
+A stage that adds working arrays takes them from `DagreScratch.Layered` when they show in its row, through
+`LayeredGraph.Buffers`, which is the graph's own `LayeredScratch` when the caller passes none. Each stage owns its
+fields, an array may be longer than the graph needs, and a stage reads only the part it asked for. A stage is done with
+its fields when it returns, except the arrays `Placement.Geometry` holds, which S6 to S8 read. A helper that other code
+calls and keeps the result of, such as `ConnectedComponents.Run(graph, container)`, still returns new collections.
+`LayeredScratch.Release` empties what holds a layout's objects. The node and edge objects of `LayeredGraph` stay per
+call, because a reused object would need each later stage to reset every field it adds.
 
 Cost to reverse: low. The scratch is internal and the engine takes it as an optional argument. A scratch type of the
 engine's own would add one field to the core's `RenderScratch`. [Render performance](../render-performance.md#decisions-on-the-buffer-pool)
