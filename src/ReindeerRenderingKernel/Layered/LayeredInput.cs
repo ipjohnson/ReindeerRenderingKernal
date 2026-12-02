@@ -42,7 +42,7 @@ internal sealed record LayeredPadding(double Top, double Left, double Bottom, do
 
 /// <param name="Source">The id of the node the edge leaves.</param>
 /// <param name="Target">The id of the node the edge enters.</param>
-internal sealed record LayeredEdge(string Id, string Source, string Target, IReadOnlyList<LayeredLabel> Labels);
+internal sealed record LayeredEdge(string Id, string Source, string Target, LayeredLabel[] Labels);
 
 /// <param name="Inline">Whether the edge runs through a centre label rather than beside it.</param>
 internal sealed record LayeredLabel(double Width, double Height, LabelPlacement Placement, bool Inline);
