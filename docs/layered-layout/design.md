@@ -430,6 +430,49 @@ The spikes' current share for each type is in that type's file of `mise run stag
     centre label whose text is a space and whose size is 0 × 0, which ELK gives a layer and the layering does not, and 2
     flowchart cases ask for `elk.box` or `elk.rectpacking`. The other 49 were not traced one by one: 32 miss on a
     node's box and 17 on the canvas.
+- **Rules from the step that placed nested graphs.** The measure now lays out a nested graph that `SeparateRuns.Fits`
+  through `SeparateRuns`, with each container's run given ELK's layers and order in the run's own direction, as a flat
+  graph's are. Before, a nested case scored 0. With the rules below the measure reaches fc 96.2% (795 of 826) and st
+  93.0% (292 of 314), from 78.8% and 45.2%, and nested fc 88.3% and st 91.5%. The target was 98%. The cases left are
+  listed under #422, and `ElkEngineEntriesTests` holds the shares reached.
+  - An edge that crosses the border of an `IncludeChildren` container runs through the container's run to a port, as
+    step 9 found for S2: before the run's first layer for an edge that enters, after its last for one that leaves. The
+    port has no size, its layer no length and no gap, and S5 places it as an edge's dummy, so the edge takes a dummy
+    beside the nodes it passes inside. In `flowchart/mermaider-compat-flowchart-subgraph-edges-out` the edge from
+    `sub1` to `sub4` passes `sub2` inside `S1`, which makes `S1` 244 wide, not 200. The port's place fixes the edge's
+    end on the container in the parent's run, and the route joins the pieces of each run. Layouts 3 to 9 of
+    `clusters.txt` and the layouts of `crossing-ports.txt` show the ports.
+  - Edges from one node to containers inside another container keep the containers' model order, as if they shared a
+    port: `Inner2` stays before `Inner1` in `flowchart/mermaider-spec-flowchart-nested-subgraphs`. Edges to leaves keep
+    their edge order, as in `flowchart/e2e-flowchart-visual-check-53-handle-nested-subgraphs-with-edges-in-and-out`.
+  - On a side of a container with such a fixed end, the ends `Ports` would spread sit after the last fixed end, half the
+    container's base value apart: 12 at a base of 24 and 20 at a base of 40, in layouts 1, 4 and 5 of
+    `crossing-ports.txt`. Layout 2, with two such ends, does not follow it. Two edges to one container are ordered by
+    their fixed ends there when both end on leaves inside, as the edges from `B` into `section` of
+    `flowchart/e2e-flowchart-visual-check-default-theme-new-syntax` are, and keep their edge order when they end on
+    containers, as in `flowchart/mermaider-spec-flowchart-nested-subgraphs`.
+  - A container keeps 10 free beside its layer on a side where an edge runs on inside it, whatever its own and its
+    run's `edgeNodeBetweenLayers`: in `flowchart/parser-subgraph-038` both are 30 and `B` still starts 70 after the
+    nodes above it. On the side the edge enters, the 10 is added to the gap before the layer, as in
+    `state/parser-state-parser-014`. On the side it leaves, it counts as part of the node: the layer is as long as its
+    longest node with its 10, and each node aligns to a far side the layer's largest 10 before the layer's end. In
+    `state/e2e-state-diagram-pr-check-should-render-a-state-with-a-note-together-with-another-state` the note's group,
+    123 long in a layer 207 long, ends 10 before the far side, and in `state/parser-statediagram-023` the start
+    circle ends where the group beside it does.
+  - A container whose header is wider than its box keeps half the difference free on its left and on its right in
+    its parent's run. In `state/parser-state-parser-014` the note's group is 198 wide under a header 325.34 wide, and
+    sits 63.67 from the canvas's edge and from `State2`'s node spacing. `LayeredGraphNode.LabelMargin` carries it.
+  - Most of the misses left are Brandes–Köpf compactions that differ from ELK's. ELK's default
+    `nodePlacement.bk.edgeStraightening` is `IMPROVE_STRAIGHTNESS`, which the option reference says straightens more
+    edges inside each of the four alignments. Rüegg, Schulze, Carstens and von Hanxleden, "Size- and Port-Aware
+    Horizontal Node Coordinate Assignment" (GD 2015), section 4, Algorithms 1 to 3, describe it: a compaction that
+    uses each node's inner shift and size, and a threshold and a queue that straighten one more edge per block. The
+    engine compacts as the dagre port does. In `state/parser-statediagram-016` ELK runs both labelled edges between
+    `Idle` and `Configuring` straight into `Configuring`, which no single alignment of the original algorithm gives.
+    The four redux themes of `state/e2e-state-diagram-v2-nightly-check-redux-theme`, the four
+    `state/e2e-state-diagram-v2-nightly-check-basic-states-neo-look-*` cases and the four shape-themes flowcharts
+    place long edges' dummies elsewhere than ELK. `flowchart/e2e-flowchart-visual-check-66-more-nested-subgraph-cases-tb`
+    and `-69-...-lr`, one graph in two directions with the same ends, differ only in what ELK aligns.
 
 ### S6 Edge routing
 
@@ -636,7 +679,8 @@ The spikes' current share for each type is in that type's file of `mise run stag
     its own in model order, its components in shared layers and its children `nodeNode` apart when it has no edges, as
     in `flowchart/e2e-flowchart-visual-check-3258-should-render-subgraphs-with-large-nodespacing-and-rankspacing`. An
     edge into it ends on it in the parent's run and goes on along its last segment to the node inside, as the edge to
-    the note of `state/e2e-state-diagram-nightly-check-default-theme` does. Step 11 lays out a graph whose containers
+    the note of `state/e2e-state-diagram-nightly-check-default-theme` does. The rules of S5 for nested graphs replace
+    this with a port of the container's run. Step 11 lays out a graph whose containers
     all include their children with these runs too, under the rules of step 11 below.
   - The S9 measure takes the engine's box of each cluster of a graph `SeparateRuns` lays out, moved so that its
     children start where ELK's do, because a container also holds the routes and labels of its run. Jogs and labels
@@ -663,7 +707,9 @@ The spikes' current share for each type is in that type's file of `mise run stag
     20, so the gap is 50 with or without a jog. The case above and the collapsed subgraphs of
     `flowchart/e2e-flowchart-nightly-check-redux-color-subgraphs-03-should-render-collapsed-subgraph-containers` show it.
     An edge that ends on the container's border does not move it: the gap from `Active` to `SomethingElse` in
-    `state/e2e-state-diagram-nightly-check-default-theme` stays 40. `LayeredGraphNode.TrackSpacing` carries it.
+    `state/e2e-state-diagram-nightly-check-default-theme` stays 40. `LayeredGraphNode.TrackSpacing` carries it. The
+    rules of S5 for nested graphs replace this with a constant 10 beside the container, which counts as part of it on
+    the side the edge leaves.
 
 ### S0 Components
 
@@ -1122,7 +1168,8 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   `ElkStageComparerTests` fails when the [appendix](#appendix-spikes) does not list `ElkStageSpikes.Entries`.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
   `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt`, from step 6 `port-alignment.txt` and from
-  step 7 `routing.txt`, from step 8 `labels.txt`, from step 9 `clusters.txt` and from step 10 `separate.txt`. `mise run elk-probe <file>` prints ELK's
+  step 7 `routing.txt`, from step 8 `labels.txt`, from step 9 `clusters.txt`, from step 10 `separate.txt` and from
+  the step that placed nested graphs in S5 `crossing-ports.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
 - **Differential run.** `mise run elk-diff [graphs] [seed] --engine <target> --nested <share>` sends seeded random
   graphs to the probe and shrinks each one ELK and the target differ on to the smallest that still differs, in
@@ -1154,7 +1201,9 @@ the option pages for `layered.cycleBreaking.strategy`, `layered.layering.strateg
 `nodeSize.minimum`, and for step 5 `layered.crossingMinimization.greedySwitch.type`,
 `layered.crossingMinimization.greedySwitch.activationThreshold`,
 `layered.crossingMinimization.greedySwitchHierarchical.type`, `layered.thoroughness`, `randomSeed`,
-`layered.considerModelOrder.crossingCounterNodeInfluence` and `layered.considerModelOrder.crossingCounterPortInfluence`. The pages give no description per value, so the rules of each stage come from the recordings and
+`layered.considerModelOrder.crossingCounterNodeInfluence` and `layered.considerModelOrder.crossingCounterPortInfluence`,
+and for the step that placed nested graphs in S5 `layered.nodePlacement.bk.edgeStraightening` and
+`layered.nodePlacement.favorStraightEdges`. The pages give no description per value, so the rules of each stage come from the recordings and
 the probe. mermaid's code is read at `mermaid@12.3.0`: `rendering-util/layout-algorithms/elk/render.ts`,
 `algorithms.ts`, `rendering-util/render.ts`, `rendering-util/rendering-elements/edges.js` and
 `diagrams/flowchart/flowRenderer-v3-unified.ts`. No ELK source and no file under `node_modules/elkjs` was read.
