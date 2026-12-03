@@ -430,11 +430,29 @@ The spikes' current share for each type is in that type's file of `mise run stag
     centre label whose text is a space and whose size is 0 × 0, which ELK gives a layer and the layering does not, and 2
     flowchart cases ask for `elk.box` or `elk.rectpacking`. The other 49 were not traced one by one: 32 miss on a
     node's box and 17 on the canvas.
-- **Rules from the step that placed nested graphs.** The measure now lays out a nested graph that `SeparateRuns.Fits`
-  through `SeparateRuns`, with each container's run given ELK's layers and order in the run's own direction, as a flat
-  graph's are. Before, a nested case scored 0. With the rules below the measure reaches fc 96.2% (795 of 826) and st
-  93.0% (292 of 314), from 78.8% and 45.2%, and nested fc 88.3% and st 91.5%. The target was 98%. The cases left are
-  listed under #422, and `ElkEngineEntriesTests` holds the shares reached.
+- **Rules from the step on ER, requirement, agentflow and usecase.** The S5 entry placed a nested graph with the flat
+  stages and passed none. It now places one as the engine does, through `SeparateRuns`, with each run's layers and
+  order taken from ELK's boxes of the run's children, and the children of a run without edges in ELK's order. It
+  leaves out the calls of `elk.box` and `elk.rectpacking`, as the scope does. Two rules came from the recordings.
+  - An edge from a node to a container that holds it, as `a --> myFlow` in
+    `agentflow/parser-agentflow-flow-self-reference-001`, leaves the container's box as it is without the edge. The node
+    sits at the far side of its layer, as for an edge to the next layer, and the edge runs straight on from it to the
+    container's far border, in the container's coordinates: from 347,171 to 347,195 in
+    `agentflow/parser-agentflow-flow-self-reference-003`. `SeparateRuns.LeavesToHolder` finds such an edge, and the
+    four self-reference recordings get ELK's canvas. Before, the engine laid these graphs out as if flat.
+  - A centre label whose text is white space takes a layer though its size is 0 × 0, and one whose text is empty does
+    not, as the labels `" "`, `"  "` and `""` of
+    `er/e2e-er-diagram-visual-check-an-er-diagram-with-blank-or-empty-labels-elk-layout` show. `LayeredLabel.Blank`
+    carries it, and the three ER cases above pass.
+  - The entry reaches er 98.3% (355 of 361), rq 100% (178 of 178), agentflow 95.3% (183 of 192) and usecase 91.7% (99
+    of 108), flat and nested. `Fixtures/elk-placement.txt` lists the 24 misses under #428. Most need one of two
+    features S5 does not hold: ELK routes an edge across the border of an `IncludeChildren` container through the
+    container's own layers, and the container grows to hold its dummies, where `SeparateRuns` ends the edge on the
+    border. Usecase sets `elk.portAlignment.default`, which the [scope](#scope) leaves out.
+- **Rules from the step that placed nested graphs.** This step placed nested flowcharts and state diagrams in the
+  measure as the step above does, and added the rules below. With them the measure reaches fc 96.7% (796 of 823) and
+  st 93.0% (292 of 314), from 78.8% and 45.2%, and nested fc 89.5% and st 91.5%. The target was 98%. The cases left
+  are listed under #422, and `ElkEngineEntriesTests` holds the shares reached.
   - An edge that crosses the border of an `IncludeChildren` container runs through the container's run to a port, as
     step 9 found for S2: before the run's first layer for an edge that enters, after its last for one that leaves. The
     port has no size, its layer no length and no gap, and S5 places it as an edge's dummy, so the edge takes a dummy
@@ -473,6 +491,19 @@ The spikes' current share for each type is in that type's file of `mise run stag
     `state/e2e-state-diagram-v2-nightly-check-basic-states-neo-look-*` cases and the four shape-themes flowcharts
     place long edges' dummies elsewhere than ELK. `flowchart/e2e-flowchart-visual-check-66-more-nested-subgraph-cases-tb`
     and `-69-...-lr`, one graph in two directions with the same ends, differ only in what ELK aligns.
+  - The measure holds the ports of a container's run too. Each takes the layer `SeparateRuns.PortLayers` gives it, and
+    the order of where ELK's route crosses the container's border: in `agentflow/parser-agentflow-global-003` the edge
+    from `A` enters `f` to the right of the edge from `X`, though it comes first. The children of a
+    `SeparateChildren` container without edges keep their model order, because the container packs them in rows. Sorting
+    them by ELK's boxes, as the step above does for other runs without edges, put the regions of 21 concurrent state
+    cases out of order, such as `state/e2e-state-diagram-pr-check-should-render-concurrency-states`.
+  - With the ports, the five `agentflow/e2e-agentflow-visual-check-15-support-triage` cases and three usecase cases
+    that `Fixtures/elk-placement.txt` listed for edges across a border pass, as does `er/docs-entityRelationshipDiagram-019`.
+    The measure reaches er 98.6% (356 of 361), rq 100%, agentflow 97.9% (188 of 192) and usecase 86.1% (93 of 108).
+    Nine usecase cases miss where they passed before, all with two edges that enter a system boundary to one use case
+    with `elk.portAlignment.default CENTER`, as in `usecase/e2e-usecase-pr-check-themed-elements-default-theme`. ELK
+    runs both straight into `Login`, and Brandes–Köpf lines up only one of the two ports with its end. The fixture lists
+    them with the other `portAlignment` misses under #428.
 
 ### S6 Edge routing
 

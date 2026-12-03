@@ -45,7 +45,11 @@ internal sealed record LayeredPadding(double Top, double Left, double Bottom, do
 internal sealed record LayeredEdge(string Id, string Source, string Target, LayeredLabel[] Labels);
 
 /// <param name="Inline">Whether the edge runs through a centre label rather than beside it.</param>
-internal sealed record LayeredLabel(double Width, double Height, LabelPlacement Placement, bool Inline);
+/// <param name="Blank">
+/// Whether the label's text is white space and not empty. ELK lays such a centre label out though its size is 0, and
+/// leaves out one whose text is empty.
+/// </param>
+internal sealed record LayeredLabel(double Width, double Height, LabelPlacement Placement, bool Inline, bool Blank = false);
 
 /// <summary>The direction the layers follow each other in.</summary>
 internal enum LayeredDirection
