@@ -387,7 +387,7 @@ The spikes' current share for each type is in that type's file of `mise run stag
   `requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-*` cases two
   orders have no crossing: the reversed run finds `sys_req` before `sw_element`, and ELK gives `sw_element` first at 6
   of the 9 seeds. The requirement sample has the same structure, and there ELK keeps the lone `test_entity` second.
-  `tests/SplashTheMusical.Conformance/Fixtures/elk-order.txt` lists the 47 cases left under their cause, and
+  `tests/SplashTheMusical.Conformance/Fixtures/elk-order.txt` lists the 47 cases left under #418 by cause, and
   `ElkEngineEntriesTests` fails on an unlisted difference, on a listed case that gets ELK's order, and on a type
   under the share above.
 
