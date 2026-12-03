@@ -10,10 +10,11 @@ namespace SplashTheMusical.Layout.Layered;
 /// <see cref="Routing"/> (S6), <see cref="SelfLoops"/> (S7), <see cref="Labels"/> (S8), <see cref="Hierarchy"/> and
 /// <see cref="SeparateRuns"/> (S9), and <see cref="EdgeFreePlacement"/>. A graph without edges goes to
 /// <see cref="EdgeFreePlacement"/>, a flat graph through S1 to S8, and a nested graph whose every edge stays in one
-/// container's run, as <see cref="SeparateRuns.Fits"/> says, to <see cref="SeparateRuns"/>. The few graphs left, with an
-/// edge across the border of a <see cref="LayeredHierarchy.SeparateChildren"/> container or from a container to a node
-/// inside it, go through S1 to S8 as if flat, with each edge on the leaves <see cref="LayeredGraph.LeafOf"/> gives:
-/// 7 of the recorded calls, which ELK lays out otherwise.
+/// container's run or runs from a node to a container that holds it, as <see cref="SeparateRuns.Fits"/> says, to
+/// <see cref="SeparateRuns"/>. The few graphs left, with an edge across the border of a
+/// <see cref="LayeredHierarchy.SeparateChildren"/> container or from a container to a node inside it, go through S1 to
+/// S8 as if flat, with each edge on the leaves <see cref="LayeredGraph.LeafOf"/> gives: 2 of the recorded calls, which
+/// ELK lays out otherwise.
 /// </summary>
 internal static class LayeredEngine
 {

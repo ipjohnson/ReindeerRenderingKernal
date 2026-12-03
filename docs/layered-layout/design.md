@@ -430,6 +430,25 @@ The spikes' current share for each type is in that type's file of `mise run stag
     centre label whose text is a space and whose size is 0 × 0, which ELK gives a layer and the layering does not, and 2
     flowchart cases ask for `elk.box` or `elk.rectpacking`. The other 49 were not traced one by one: 32 miss on a
     node's box and 17 on the canvas.
+- **Rules from the step on ER, requirement, agentflow and usecase.** The S5 entry placed a nested graph with the flat
+  stages and passed none. It now places one as the engine does, through `SeparateRuns`, with each run's layers and
+  order taken from ELK's boxes of the run's children, and the children of a run without edges in ELK's order. It
+  leaves out the calls of `elk.box` and `elk.rectpacking`, as the scope does. Two rules came from the recordings.
+  - An edge from a node to a container that holds it, as `a --> myFlow` in
+    `agentflow/parser-agentflow-flow-self-reference-001`, leaves the container's box as it is without the edge. The node
+    sits at the far side of its layer, as for an edge to the next layer, and the edge runs straight on from it to the
+    container's far border, in the container's coordinates: from 347,171 to 347,195 in
+    `agentflow/parser-agentflow-flow-self-reference-003`. `SeparateRuns.LeavesToHolder` finds such an edge, and the
+    four self-reference recordings get ELK's canvas. Before, the engine laid these graphs out as if flat.
+  - A centre label whose text is white space takes a layer though its size is 0 × 0, and one whose text is empty does
+    not, as the labels `" "`, `"  "` and `""` of
+    `er/e2e-er-diagram-visual-check-an-er-diagram-with-blank-or-empty-labels-elk-layout` show. `LayeredLabel.Blank`
+    carries it, and the three ER cases above pass.
+  - The entry reaches er 98.3% (355 of 361), rq 100% (178 of 178), agentflow 95.3% (183 of 192) and usecase 91.7% (99
+    of 108), flat and nested. `Fixtures/elk-placement.txt` lists the 24 misses under #428. Most need one of two
+    features S5 does not hold: ELK routes an edge across the border of an `IncludeChildren` container through the
+    container's own layers, and the container grows to hold its dummies, where `SeparateRuns` ends the edge on the
+    border. Usecase sets `elk.portAlignment.default`, which the [scope](#scope) leaves out.
 
 ### S6 Edge routing
 
