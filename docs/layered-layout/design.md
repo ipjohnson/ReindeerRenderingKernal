@@ -342,6 +342,54 @@ The spikes' current share for each type is in that type's file of `mise run stag
   order of `sw_element` and `sys_req` in the requirement cases above, which fail L3 for other causes. Edge order on up
   sweeps too did worse, at 1,599, as did keeping the layer's order on both sweeps, at 1,631, and putting dummies before
   lone vertices and lone vertices before leaves, at 1,628. Every type stays at or above step 5's target on flat graphs.
+- **Rules from step 14.** Step 14 scores the whole engine, with no stage held still, on the "Same order" of
+  `mise run baseline`, which was 96.7% overall and 84.8% for usecase. Of the 79 cases it failed, 49 have an order
+  that ELK changes with `randomSeed`: `elk-probe --option randomSeed=N` gives another order at one of the seeds 2 to 9.
+  In 30 of them seed 1, which mermaid.js uses, gives an order at most 3 of the 9 seeds give. In
+  `flowchart/parser-subgraph-037` and the eight flowchart theme cases such as
+  `flowchart/e2e-flowchart-visual-check-default-theme-new-syntax`, both orders have no crossing and ELK flips them
+  with the seed's parity. So the step's 99% per type is out of reach for flowchart and ER, and the owner chose to fix
+  the cases most seeds agree on. Four rules were added.
+  - *Fixed ends as ports.* An edge that runs on into an `IncludeChildren` container ends on the container in the
+    parent's run, with `TargetOffset` or `SourceOffset`. Its link adds to the barycenter the place of its end among the
+    distinct offsets of that side of the container, ranked as ports, with the container's own edges on one more port
+    after them, as `Hierarchy.PortPlaces` places a cluster's ports. It fixes the nine themed usecase cases such as
+    `usecase/e2e-usecase-pr-check-themed-elements-default-theme`, `usecase/mermaider-usecase-ordering`,
+    `usecase/docs-usecase-023`, `flowchart/parser-subgraph-038`, `flowchart/parser-subgraph-039`,
+    `flowchart/parser-flow-direction-004`, `flowchart/e2e-flowchart-pr-check-52-handle-nested-subgraphs-in-several-levels`
+    and `flowchart/e2e-flowchart-visual-check-3-a-link-with-correct-arrowhead-to-a-subgraph`. The offsets' own
+    values, rather than ranks, lose `flowchart/mermaider-db-flow-01-system`, where the engine's placement inside
+    `Authoring` lines `DocSet` up with `OpenApi`. Ranks lose it too, as ELK centres `DocSet` between `OpenApi` and
+    `Changelog`. Putting a container's own edges before the fixed ends when they come first in edge order fits
+    `flowchart/e2e-flowchart-visual-check-5059-should-render-when-subgraph-contains-only-subgraphs-has-link-to-outside-and-itself-is-part-of-a-link`
+    but loses the four cases of `parser-subgraph-038`'s kind, 813 flowchart cases against 816.
+  - *The children of a container without edges.* `SeparateRuns` lays out the children of an `IncludeChildren`
+    container without edges of its own with no sweep, and ELK orders them with the parent's layers. They go in the
+    order a down sweep gives them with the outside ends in model order: the children no edge enters first, then by
+    the barycenter of their edges' outside ends, and the edges that leave the container when none enters. It fixes
+    `usecase/parser-usecase-011`, `-012` and `-019`, `usecase/e2e-usecase-nightly-check-02-system-boundaries`,
+    `flowchart/mermaider-compat-flowchart-styled-subgraphs`, `flowchart/mermaider-db-flow-03-isolated` and
+    `flowchart/e2e-flowchart-visual-check-subgraph-titles-wider-than-children`. Counting the edges of both sides lost
+    the themed usecase cases, where `Login` also has an edge out to `Checkout`.
+  - *A lone vertex keeps its slot on an up sweep.* A vertex without a neighbour below stays in its slot and the others
+    are sorted into the rest. In `usecase/e2e-usecase-nightly-check-04-labels-and-notes` ELK leaves `note-0` after
+    `Literal` and `Quoted` on the last up sweep.
+  - *A run with reversed ties.* When the down-first run ends with crossings, a second down-first run breaks the down
+    sweeps' ties of edge order the other way, and wins with fewer crossings. The up-first run then wins only with fewer
+    crossings than both. In `requirement/e2e-requirement-pr-check-sample` and its seven other not-so-simple cases, ELK
+    puts `contains` before `traces`, both from `test_req`, and has no crossing. The up-first run also reaches no
+    crossing, with `test_entity` before `test_req`, which is why it now comes last. It also fixes
+    `er/mermaider-db-erd-02-shared-vocab`. Reversing the vertex numbers too found ELK's mirror image in the neo-look
+    requirement cases.
+
+  The engine reaches agentflow 99.5%, class 99.3%, ER 96.7%, flowchart 97.5%, requirement 96.7%, state 99.1% and
+  usecase 99.1%, 98.1% overall, and no type loses a case on another measure of the baseline. In the six neo-look
+  `requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-*` cases two
+  orders have no crossing: the reversed run finds `sys_req` before `sw_element`, and ELK gives `sw_element` first at 6
+  of the 9 seeds. The requirement sample has the same structure, and there ELK keeps the lone `test_entity` second.
+  `tests/SplashTheMusical.Conformance/Fixtures/elk-order.txt` lists the 47 cases left under their cause, and
+  `ElkEngineEntriesTests` fails on an unlisted difference, on a listed case that gets ELK's order, and on a type
+  under the share above.
 
 ### S4 Ports
 
@@ -1193,6 +1241,7 @@ says.
 | 11 | The assembled engine: "All four" with no stage held still | fc 85%, st 75%, cl 90%, er 85%, rq 90%. Overall 85% |
 | 12 | `FlowchartElk` output and drawing: the glue of [How ELK routes are drawn](#how-elk-routes-are-drawn), `GraphLayoutChoice`, flowchart on the engine | Flowchart's ELK cases: L3 85%, L4 75% |
 | 13 | State, class, ER and requirement on the engine. Remove their `bug #25` ledger entries that pass | L3: st 75%, cl 85%, er 85%, rq 85%. L4: st 50%, cl 50%, er 70%, rq 50% |
+| 14 | S3 gives ELK's order on the whole engine: "Same order" of `mise run baseline` | 99% for every type where ELK's order does not change with `randomSeed`. Reached: ag 99.5%, cl 99.3%, er 96.7%, fc 97.5%, rq 96.7%, st 99.1%, uc 99.1%. The rest are listed in `Fixtures/elk-order.txt` |
 
 When step 13 is done, the 1,998 cases of the five types that mermaid.js draws with ELK at default config pass L3 at
 80% or more (1,599 cases) and L4 at 60% or more (1,199 cases). The per-type targets of steps 12 and 13 sum to 83.6% at
