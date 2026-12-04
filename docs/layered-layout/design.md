@@ -69,7 +69,7 @@ The option reference pages that back the "Fixed" and "Ignored" rows are listed u
 |---|---:|---|
 | `elk.box` at the root or on a container | 2 flowchart | Not a layered layout. ELK returns no edge sections, and mermaid draws straight lines |
 | `elk.rectpacking` at the root or on a container, with its `aspectRatio`, `contentAlignment`, `expandNodes`, padding 15 and rectpacking options | 1 flowchart, 1 agentflow | Not a layered layout |
-| `elk.portAlignment.default` `CENTER`, on usecase nodes | 32 usecase | None of the five types sets it. With the option removed, the probe's layout differs from the recording in 32 of the 94 usecase cases that set it. It is built when usecase moves to the engine |
+| `elk.portAlignment.default` `CENTER`, on usecase nodes | 32 usecase | None of the five types sets it. With the option removed, the probe's layout differs from the recording in 32 of the 94 usecase cases that set it. Usecase moved to the engine without it, and its 29 cases that fail L3 with the engine are `bug #428` in its ledger |
 | Ports | 0 | No case gives a port. The engine makes the implicit ports ELK makes, as the [ports stage](#s4-ports) describes |
 | Hyperedges, an edge with more than one source or target | 0 | None recorded |
 | Edges held by a container | 0 | None recorded. Every edge is in the root's `edges` |
@@ -1175,7 +1175,7 @@ Until then the string keys stay. A reused scratch already saves the index's buff
 
 Each row is one pull request, in order. A row's targets are measured as the stage measures above, on the cases they
 apply to, and by type for flowchart (fc), state (st), class (cl), ER (er) and requirement (rq). Agentflow and usecase
-are scored too, and switch when their modules exist. A row that misses its floor replaces its approach, as the stage
+are scored too, and switch when their modules exist, as usecase has. A row that misses its floor replaces its approach, as the stage
 says.
 
 | Step | Pull request | Target |
@@ -1271,8 +1271,9 @@ Each needs the owner's decision. The recommendation comes first.
 3. **Whether the engine implements `ILayoutEngine`.** Settled on 2026-11-29: no. `LayoutGraph` was widened instead, so
    a host's engine gets groups, labels, routes, spacing and outlines, and the built-in engines keep their own glue at
    their own cost. [A host's engine](#a-hosts-engine) records the decisions.
-4. **Agentflow and usecase.** Their modules do not exist yet. Recommended: score the engine on their 306 recordings in
-   every step, as this design does, and switch them to the engine when their modules land, outside #25.
+4. **Agentflow and usecase.** Their modules did not exist yet. Recommended: score the engine on their 306 recordings in
+   every step, as this design does, and switch them to the engine when their modules land, outside #25. Usecase lays
+   out with the engine since its renderer landed.
 5. **The probe's pins.** They reproduce 74.0% of the recordings. Recommended: leave them, because the stage measures
    take their held-still inputs from the recordings. The other choice is a step that finds why the pinned runs add a
    layer, so the pins hold for every recording.
