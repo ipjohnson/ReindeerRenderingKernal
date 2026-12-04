@@ -279,6 +279,13 @@ The spikes' current share for each type is in that type's file of `mise run stag
   and `er/mermaider-db-erd-05-building-blocks` but breaks four others. `Layering` is the stage. On flat graphs it
   reaches fc 99.1%, st 100%, cl 100%, er 99.6% and rq 100%. An edge to a container ends on the container's first leaf,
   as in the spike, until S9.
+- **Tried in the step "S6 bends and S2 layers".** The whole engine puts every leaf in ELK's layer on all but 9 of the
+  recordings, which `Fixtures/elk-layers-and-bends.txt` lists under #436. In
+  `flowchart/mermaider-spec-flowchart-complex-decision-flow` ELK puts `C` in `D`'s layer, which fits a balance that
+  counts the centre labels of the layer after `D` as nodes. Counting centre labels as nodes of the ranking, moved by
+  the balance or not, with ties kept, broken to the lowest, the highest or the nearest layer, fixed no more cases than
+  it broke. Ties to the highest layer fix the two `full-of-circles` flowcharts and break
+  `er/mermaider-db-erd-21-navigation` and `state/mermaider-spec-state-order-workflow`. The rule stays as step 4 left it.
 
 ### S3 Ordering
 
@@ -430,6 +437,19 @@ The spikes' current share for each type is in that type's file of `mise run stag
     centre label whose text is a space and whose size is 0 × 0, which ELK gives a layer and the layering does not, and 2
     flowchart cases ask for `elk.box` or `elk.rectpacking`. The other 49 were not traced one by one: 32 miss on a
     node's box and 17 on the canvas.
+- **Rule from the step "S6 bends and S2 layers".** After each alignment's compaction, a block of one vertex moves, in
+  the blocks' topological order, to the closest place where one of its links to the layer the alignment comes from
+  runs straight, when its neighbours in its layer leave room. This is the edge straightening of Rüegg, Schulze,
+  Carstens and von Hanxleden, "Size- and Port-Aware Horizontal Node Coordinate Assignment", Graph Drawing 2015, LNCS
+  9411, section 4, and the option reference's `elk.layered.nodePlacement.bk.edgeStraightening`, whose default is
+  `IMPROVE_STRAIGHTNESS`. In the shape-themes flowcharts, such as
+  `flowchart/e2e-flowchart-nightly-check-shape-themes-01-connect-all-shapes-with-each-other`, the down-leftward
+  alignment aligns `n11` with its leftmost child, so the first dummy of `n11`'s edge to `n33` is a block of its own,
+  and the median of the four alignments put it 7 from `n11`'s end. ELK runs the edge straight down. The rule took the
+  whole engine's same bends from fc 763 to 783, cl 409 to 410 and st 300 to 302 of the recordings, and its boxes and
+  canvas from st 282 to 284, and changed no other case. Moving every block to its nearest straight link fixes none of the shape-themes cases and loses flowchart and ER cases.
+  Straightening a lone block's nearest link on either side fixes none of them either, because the dummy of `n11`'s
+  edge then straightens towards `n33`.
 - **Rules from the step on ER, requirement, agentflow and usecase.** The S5 entry placed a nested graph with the flat
   stages and passed none. It now places one as the engine does, through `SeparateRuns`, with each run's layers and
   order taken from ELK's boxes of the run's children, and the children of a run without edges in ELK's order. It
