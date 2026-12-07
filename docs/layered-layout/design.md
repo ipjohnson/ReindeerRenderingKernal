@@ -367,10 +367,12 @@ The spikes' current share for each type is in that type's file of `mise run stag
     container without edges of its own with no sweep, and ELK orders them with the parent's layers. They go in the
     order a down sweep gives them with the outside ends in model order: the children no edge enters first, then by
     the barycenter of their edges' outside ends, and the edges that leave the container when none enters. It fixes
-    `usecase/parser-usecase-011`, `-012` and `-019`, `usecase/e2e-usecase-nightly-check-02-system-boundaries`,
-    `flowchart/mermaider-compat-flowchart-styled-subgraphs`, `flowchart/mermaider-db-flow-03-isolated` and
-    `flowchart/e2e-flowchart-visual-check-subgraph-titles-wider-than-children`. Counting the edges of both sides lost
-    the themed usecase cases, where `Login` also has an edge out to `Checkout`.
+    `flowchart/e2e-flowchart-visual-check-3-a-link-with-correct-arrowhead-to-a-subgraph` and
+    `flowchart/e2e-flowchart-visual-check-subgraph-titles-wider-than-children`. It also fixed
+    `usecase/parser-usecase-011`, `-012` and `-019`, `flowchart/mermaider-compat-flowchart-styled-subgraphs` and
+    `flowchart/mermaider-db-flow-03-isolated` before #426 placed nested graphs in S5, and these now differ in their
+    layers under #452. Counting the edges of both sides lost the themed usecase cases, where `Login` also has an edge
+    out to `Checkout`.
   - *A lone vertex keeps its slot on an up sweep.* A vertex without a neighbour below stays in its slot and the others
     are sorted into the rest. In `usecase/e2e-usecase-nightly-check-04-labels-and-notes` ELK leaves `note-0` after
     `Literal` and `Quoted` on the last up sweep.
@@ -382,14 +384,37 @@ The spikes' current share for each type is in that type's file of `mise run stag
     `er/mermaider-db-erd-02-shared-vocab`. Reversing the vertex numbers too found ELK's mirror image in the neo-look
     requirement cases.
 
-  The engine reaches agentflow 99.5%, class 99.3%, ER 96.7%, flowchart 97.5%, requirement 96.7%, state 99.1% and
-  usecase 99.1%, 98.1% overall, and no type loses a case on another measure of the baseline. In the six neo-look
+  These four rules were closed with step 14 at 98.1%, and #425 picked them up again after #426 and the usecase layout
+  had changed the engine: on that main they reach 2,376 of the 2,426 recordings, 97.9%. Two more rules reach 98%.
+  - *A container's run with ports is one component.* The children of an `IncludeChildren` container's run are joined
+    by the ports of the edges from outside, as ELK orders them with the nodes outside. Ordered as components, the
+    children of `usecase/docs-usecase-023`'s container `ordering`, which have no edge between them but
+    `Checkout --> Payment`, followed their first ports, and `Checkout` came before `Browse`. Holding the port layers in
+    their start order as well wins 4 flowchart box cases but loses the order of 11 usecase cases, the themed ones
+    among them.
+  - *Up sweeps break ties against model order without model order.* In a `SeparateChildren` container, ties of an up
+    sweep go in the reverse of model order. In the container `TV` of
+    `state/e2e-state-diagram-pr-check-should-render-forks-in-composit-states` and its v2 copy, ELK puts `State3`
+    before `State2` between a fork and a join. The probe file `separate-ties.txt` gives two or three branches that
+    join again, and two or three sources of one node, last first, and keeps two sinks of one node in model order, at
+    seeds 1 to 9 alike, as the rule does. Its layouts of three sinks and of four branches give `t3 t1 t2` and
+    `t4 t1 t2 t3`, which the rule does not.
+
+  Ordering the ports of a container's run by the model order of their outside ends, rather than by the first edge of
+  each, fits the way ELK gives `Returns` before `Process` in `usecase/e2e-usecase-nightly-check-02-system-boundaries`
+  as a flat barycenter would, but loses the five `agentflow/e2e-agentflow-visual-check-15-support-triage` cases and
+  `flowchart/e2e-flowchart-pr-check-3-layout-elk-subgraphs`, and does not fix that case, where `Process` and `Returns`
+  then tie.
+
+  The engine reaches agentflow 99.5%, class 99.3%, ER 96.7%, flowchart 97.5%, requirement 96.7%, state 99.7% and
+  usecase 97.3%, 2,379 of 2,426 or 98.1% overall. In the six neo-look
   `requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-*` cases two
   orders have no crossing: the reversed run finds `sys_req` before `sw_element`, and ELK gives `sw_element` first at 6
   of the 9 seeds. The requirement sample has the same structure, and there ELK keeps the lone `test_entity` second.
-  `tests/SplashTheMusical.Conformance/Fixtures/elk-order.txt` lists the 47 cases left under #418 by cause, and
-  `ElkEngineEntriesTests` fails on an unlisted difference, on a listed case that gets ELK's order, and on a type
-  under the share above.
+  `tests/SplashTheMusical.Conformance/Fixtures/elk-order.txt` lists the 47 cases left by cause: 36 whose order ELK
+  changes with `randomSeed` and 7 that no rule gives yet under #418, and 4 whose layers differ first under #425.
+  `ElkEngineEntriesTests` fails on an unlisted difference, on a listed case that gets ELK's order, on a type under
+  its share, and when the share of all recordings is under 98%.
 
 ### S4 Ports
 
@@ -1241,7 +1266,7 @@ says.
 | 11 | The assembled engine: "All four" with no stage held still | fc 85%, st 75%, cl 90%, er 85%, rq 90%. Overall 85% |
 | 12 | `FlowchartElk` output and drawing: the glue of [How ELK routes are drawn](#how-elk-routes-are-drawn), `GraphLayoutChoice`, flowchart on the engine | Flowchart's ELK cases: L3 85%, L4 75% |
 | 13 | State, class, ER and requirement on the engine. Remove their `bug #25` ledger entries that pass | L3: st 75%, cl 85%, er 85%, rq 85%. L4: st 50%, cl 50%, er 70%, rq 50% |
-| 14 | S3 gives ELK's order on the whole engine: "Same order" of `mise run baseline` | 99% for every type where ELK's order does not change with `randomSeed`. Reached: ag 99.5%, cl 99.3%, er 96.7%, fc 97.5%, rq 96.7%, st 99.1%, uc 99.1%. The rest are listed in `Fixtures/elk-order.txt` |
+| 14 | S3 gives ELK's order on the whole engine: "Same order" of `mise run baseline` | 98% over every recording, by #425. Reached: ag 99.5%, cl 99.3%, er 96.7%, fc 97.5%, rq 96.7%, st 99.7%, uc 97.3%, 98.1% overall. The rest are listed in `Fixtures/elk-order.txt` |
 
 When step 13 is done, the 1,998 cases of the five types that mermaid.js draws with ELK at default config pass L3 at
 80% or more (1,599 cases) and L4 at 60% or more (1,199 cases). The per-type targets of steps 12 and 13 sum to 83.6% at
@@ -1269,7 +1294,8 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
   `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt`, from step 6 `port-alignment.txt` and from
   step 7 `routing.txt`, from step 8 `labels.txt`, from step 9 `clusters.txt`, from step 10 `separate.txt` and from
-  the step that placed nested graphs in S5 `crossing-ports.txt`. `mise run elk-probe <file>` prints ELK's
+  the step that placed nested graphs in S5 `crossing-ports.txt`, and from #425 `separate-ties.txt`.
+  `mise run elk-probe <file>` prints ELK's
   layout of each.
 - **Differential run.** `mise run elk-diff [graphs] [seed] --engine <target> --nested <share>` sends seeded random
   graphs to the probe and shrinks each one ELK and the target differ on to the smallest that still differs, in
