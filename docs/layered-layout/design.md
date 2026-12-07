@@ -462,7 +462,9 @@ The spikes' current share for each type is in that type's file of `mise run stag
   the middle.
 - **Sources.** Brandes and Köpf, "Fast and Simple Horizontal Coordinate Assignment", Graph Drawing 2001, LNCS 2265, and
   Brandes, Walter and Zink, "Erratum: Fast and Simple Horizontal Coordinate Assignment", arXiv 2008.01252, 2020. The
-  dagre port's `BrandesKopf`, from dagre-d3-es (MIT), which the spike ran. The option reference for
+  dagre port's `BrandesKopf`, from dagre-d3-es (MIT), which the spike ran. From the step of #422, Rüegg, Schulze,
+  Carstens and von Hanxleden, "Size- and Port-Aware Horizontal Node Coordinate Assignment", Graph Drawing 2015, LNCS
+  9411, section 4, Algorithms 1 to 3. The option reference for
   `elk.layered.nodePlacement.strategy`, `bk.fixedAlignment`, `spacing.nodeNode` and
   `layered.spacing.nodeNodeBetweenLayers`.
 - **Measure.** Boxes and canvas, with ELK's layers and order given.
@@ -524,7 +526,7 @@ The spikes' current share for each type is in that type's file of `mise run stag
   whole engine's same bends from fc 763 to 783, cl 409 to 410 and st 300 to 302 of the recordings, and its boxes and
   canvas from st 282 to 284, and changed no other case. Moving every block to its nearest straight link fixes none of the shape-themes cases and loses flowchart and ER cases.
   Straightening a lone block's nearest link on either side fixes none of them either, because the dummy of `n11`'s
-  edge then straightens towards `n33`.
+  edge then straightens towards `n33`. The step of #422 below replaced this rule with the paper's whole compaction.
 - **Rules from the step on ER, requirement, agentflow and usecase.** The S5 entry placed a nested graph with the flat
   stages and passed none. It now places one as the engine does, through `SeparateRuns`, with each run's layers and
   order taken from ELK's boxes of the run's children, and the children of a run without edges in ELK's order. It
@@ -631,6 +633,41 @@ The spikes' current share for each type is in that type's file of `mise run stag
     port of `Support`'s edge to `Process` towards `Returns`' port, where ELK leaves it beside the other port into
     `Process`, and with them side by side the track rule of S6 splits the two jogs, closer than half of `admin`'s
     `edgeEdge` of 20, that ELK puts on one track. Layout 5, without that `edgeEdge`, gets ELK's box of `S1`.
+- **Rules from the step of #422, size-aware compaction and edge straightening.** Each alignment's compaction is now
+  section 4 of Rüegg, Schulze, Carstens and von Hanxleden, "Size- and Port-Aware Horizontal Node Coordinate
+  Assignment" (GD 2015, LNCS 9411), in `Placement.BrandesKopf.Compactor`, where the dagre port's block graph compaction
+  and `Straighten` were before. `PlaceFree` still places the free ports of the step above, after the compaction.
+  - Algorithm 1's inner shift is each vertex's offset in its block, measured from the root's centre rather than the
+    block's left border, so the ports of the links inside a block line up. Algorithm 2 places each block as close after
+    the blocks before its vertices as each pair of neighbours' own sizes and separation allow, so blocks of different
+    widths flow into each other. A neighbour in another class gives that class a shift.
+  - The class shifts follow the erratum of Brandes, Walter and Zink, "Erratum: Fast and Simple Horizontal Coordinate
+    Assignment" (arXiv 2008.01252, 2020): a class's shift counts the shifts of the classes it is moved against, resolved
+    in a topological order of the classes. Algorithm 2 as printed keeps the least separation alone, which can overlap
+    two classes. No recording and none of 400 random graphs of `mise run elk-diff` tells the two apart.
+  - Algorithm 3's threshold: at a block's root, the place where its first link to the layer the alignment comes from
+    runs straight, when the other end's block is placed, is a lower bound of the block's place; at its last vertex, the
+    same for its first link to the next layer, when the root gave none. A link whose other end is not placed is queued,
+    and after the class shifts `post_process` moves its block towards running it straight as far as the vertices
+    beside the block's vertices allow. The threshold at the last vertex covers the rule above for a block of one vertex
+    with no link to the layer its alignment comes from.
+  - Three rules the paper leaves open came from the recordings. The roots are placed in the layers' order from the first
+    layer, whichever way the alignment runs: from the alignment's first layer, the four
+    `state/e2e-state-diagram-v2-nightly-check-basic-states-neo-look-*` cases, `flowchart/mermaider-agentdriver-mcp-1`
+    and `er/mermaider-db-erd-25-release-notes` miss. A block counts as placed for a threshold once its placement has
+    finished, not from its start, which places `flowchart/mermaider-agentdriver-work-1`. And `post_process` does not
+    move a block that has a vertex at the end of its layer on the side it would move to: moving it outward misses the
+    neo-look cases, `flowchart/mermaider-rfc-build-flow` and `flowchart/mermaider-agentdriver-mcp-1`. Picking a link by
+    its port's place instead of edge order changes no case.
+  - The measure reaches fc 98.1% (809 of 825), st 98.1% (308 of 314), cl 99.5% (411 of 413), er 100% (361 of 361), rq
+    100%, agentflow 99.5% (191 of 192) and usecase 96.3% (104 of 108), from fc 96.7%, st 93.6%, cl 99.3%, er 98.6%,
+    agentflow 98.4% and usecase 95.4% with the step above. In the measure, no case that passed misses but the
+    shape-themes flowcharts 10, 20, 30 and 40, whose start node is 2 × 2 and sits 1 left of ELK's, and
+    `usecase/e2e-usecase-nightly-check-02-system-boundaries`, which the step above placed. There the balanced result
+    puts the dummy of the edge from `Order` to `Process` at 177.7, between its port at 179 and its end at 176.4, where
+    ELK keeps it at 179, so the edge jogs twice, takes another track, and `admin` is 40 wider than ELK's. Of 400 random
+    flat graphs of `mise run elk-diff 400 7 --engine S5 --nested 0`, 19 differ from ELK, from 30 before this step. The
+    cases left are listed under #422.
 
 ### S6 Edge routing
 
