@@ -8,13 +8,18 @@ internal sealed record LayeredInput(LayeredNode Root, IReadOnlyList<LayeredEdge>
 
 /// <param name="Graph">The options of the graph the node's children form. Set on the root and on every node with children.</param>
 /// <param name="FirstLayer">Whether the node is pinned to the first layer of its graph.</param>
+/// <param name="CenterPorts">
+/// Whether the edge ends on each side of the node sit round the side's centre, as <c>elk.portAlignment.default</c>
+/// <c>CENTER</c> puts them, rather than spread over the side.
+/// </param>
 internal sealed record LayeredNode(
 	string Id,
 	double Width,
 	double Height,
 	IReadOnlyList<LayeredNode> Children,
 	LayeredGraphOptions? Graph = null,
-	bool FirstLayer = false);
+	bool FirstLayer = false,
+	bool CenterPorts = false);
 
 /// <param name="Hierarchy">
 /// For a node other than the root, whether its children are laid out in the run of its parent's graph or on their own.

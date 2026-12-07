@@ -17,8 +17,9 @@ per row of [the rollout table](#rollout) is filed under #25 after that.
 - **Nested graphs are where the work is.** Nested cases are 487 of 2,304 (21.1%). Layering reaches 99.4% on flat graphs
   and 58.5% on nested ones, and ordering 94.4% against 76.8%. Two rollout steps go to them.
 - **The scope leaves out 4 cases of the five types' and agentflow's recordings**: the 3 flowchart cases and the 1
-  agentflow case that ask for `elk.box` or `elk.rectpacking`. It also leaves out `elk.portAlignment.default`, which
-  only usecase sets and which changes 32 of its layouts. No recorded case uses ports or hyperedges.
+  agentflow case that ask for `elk.box` or `elk.rectpacking`. It left out `elk.portAlignment.default`, which only
+  usecase sets and which changes 32 of its layouts, until #428 added its `CENTER` value to S4. No recorded case uses
+  ports or hyperedges.
 - **The finished engine is held to L3 on 80% and L4 on 60%** of the 1,998 flowchart, state, class, ER and requirement
   cases that mermaid.js draws with ELK at default config. Today they pass at 26.7% (533) and 13.9% (278). The cases
   mermaid.js draws with `layout: dagre`, where STM already has an exact port, pass L4 at 82.6% (109 of 132). That is
@@ -58,6 +59,7 @@ fixed behaviour.
 | `nodeSize.constraints`, `nodeSize.minimum` | `[MINIMUM_SIZE, NODE_LABELS]` and the title's width | 461 | `MinimumSize` per container |
 | `nodeLabels.placement` | `[H_CENTER V_TOP, INSIDE]` | 487 | `Header` per container: the label box at the top |
 | `elk.layered.layering.layerConstraint` | `FIRST` on one node | 1 | `FirstLayer` per node |
+| `elk.portAlignment.default` | `CENTER` on usecase use cases | 94 usecase | `CenterPorts` per node, from #428. None of the five types sets it. With the option removed, the probe's layout differs from the recording in 32 of the 94 usecase cases that set it |
 | `edgeLabels.placement`, `edgeLabels.inline` | `CENTER` inline, `HEAD`, `TAIL` | 1,665 | `LabelPlacement` per edge label |
 | `elk.layered.layering.coffmanGraham.layerBound`, `wrapping.multiEdge.*`, `nodePlacement.networkSimplex.nodeFlexibility` | one value each | 2,304 | Ignored. The option reference ties each to a strategy the corpus does not use, and wrapping is off by default |
 
@@ -69,14 +71,12 @@ The option reference pages that back the "Fixed" and "Ignored" rows are listed u
 |---|---:|---|
 | `elk.box` at the root or on a container | 2 flowchart | Not a layered layout. ELK returns no edge sections, and mermaid draws straight lines |
 | `elk.rectpacking` at the root or on a container, with its `aspectRatio`, `contentAlignment`, `expandNodes`, padding 15 and rectpacking options | 1 flowchart, 1 agentflow | Not a layered layout |
-| `elk.portAlignment.default` `CENTER`, on usecase nodes | 32 usecase | None of the five types sets it. With the option removed, the probe's layout differs from the recording in 32 of the 94 usecase cases that set it. Usecase moved to the engine without it, and its 29 cases that fail L3 with the engine are `bug #428` in its ledger |
 | Ports | 0 | No case gives a port. The engine makes the implicit ports ELK makes, as the [ports stage](#s4-ports) describes |
 | Hyperedges, an edge with more than one source or target | 0 | None recorded |
 | Edges held by a container | 0 | None recorded. Every edge is in the root's `edges` |
 | `config.elk` values other than the default preset | 0 | Every recording has the default preset. A config that sets another value falls back to the dagre port with a warning |
 
-The 4 cases of the two other algorithms are 0.2% of the recordings, and the port alignment affects 32 more, all
-usecase. Every other graph feature of the survey is in scope: nested graphs
+The 4 cases of the two other algorithms are 0.2% of the recordings. Every other graph feature of the survey is in scope: nested graphs
 (487 cases), nesting depth 3 or more (139), self loops (38), edge labels (826), parallel edges (38), reverse pairs
 (70), cycles (90), disconnected components (378), hierarchy-crossing edges (210) and edges that end on a container
 (153).
@@ -375,6 +375,12 @@ The spikes' current share for each type is in that type's file of `mise run stag
   stays at 73.1%, because it sets `elk.portAlignment.default`, which the [scope](#scope) leaves out.
   Step 10 found that the 20 is twice `portsSurrounding` less a tenth of the base value, so a side in a container whose
   base is 24 takes 21.6, as layouts 7 to 11 of `separate.txt` show. The flat recordings all have a base of 40.
+  #428 added `elk.portAlignment.default` `CENTER`, which usecase sets on its use cases and `LayeredNode.CenterPorts`
+  carries. The probe file `port-center.txt` gives the rule: the ends of a side sit half the base value apart round its
+  centre, 20 at a base of 40 and 12 at 24, and when that does not fit inside the inset they run evenly from half the
+  inset to the side's length less half of it. Three ends on `Start` in
+  `usecase/e2e-usecase-nightly-check-05-association-markers`, a side 58 long, sit at 10, 29 and 48, where the spread
+  rule gave 19.5, 29 and 38.5, and a lone end on a side shorter than the inset sits at half the inset.
 
 ### S5 Node placement
 
@@ -593,6 +599,14 @@ The spikes' current share for each type is in that type's file of `mise run stag
     ELK keeps it at 179, so the edge jogs twice, takes another track, and `admin` is 40 wider than ELK's. Of 400 random
     flat graphs of `mise run elk-diff 400 7 --engine S5 --nested 0`, 19 differ from ELK, from 30 before this step. The
     cases left are listed under #422.
+- **Rules from #428's `CENTER` step.** S4 centres the ends of a `CENTER` node, as the S4 section says. Half the base
+  value is also the space between a run's ports, so in
+  `usecase/e2e-usecase-pr-check-themed-elements-default-theme` the edges from `Normal` and `note-0` cross into the
+  boundary 12 apart, straight onto `Login`'s centred ends. With the rule and the compaction above,
+  `usecase/docs-usecase-012` and `usecase/e2e-usecase-nightly-check-05-association-markers` get ELK's boxes, canvas and
+  bends, and the measure reaches usecase 98.1% (106 of 108). `Fixtures/elk-placement.txt` lists
+  `usecase/parser-usecase-019` under placement the rules do not give yet: ELK runs one edge from each actor straight
+  onto the boundary's fixed ends, and the engine runs neither straight.
 
 ### S6 Edge routing
 
@@ -1288,8 +1302,8 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   `ElkStageComparerTests` fails when the [appendix](#appendix-spikes) does not list `ElkStageSpikes.Entries`.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
   `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt`, from step 6 `port-alignment.txt` and from
-  step 7 `routing.txt`, from step 8 `labels.txt`, from step 9 `clusters.txt`, from step 10 `separate.txt` and from
-  the step that placed nested graphs in S5 `crossing-ports.txt`. `mise run elk-probe <file>` prints ELK's
+  step 7 `routing.txt`, from step 8 `labels.txt`, from step 9 `clusters.txt`, from step 10 `separate.txt`, from
+  the step that placed nested graphs in S5 `crossing-ports.txt` and from #428 `port-center.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
 - **Differential run.** `mise run elk-diff [graphs] [seed] --engine <target> --nested <share>` sends seeded random
   graphs to the probe and shrinks each one ELK and the target differ on to the smallest that still differs, in
