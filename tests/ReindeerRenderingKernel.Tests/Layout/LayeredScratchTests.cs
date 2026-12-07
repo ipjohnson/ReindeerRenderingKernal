@@ -35,7 +35,7 @@ public class LayeredScratchTests
 			}
 		}
 
-		Verify(!problems.Any(), $"{string.Join('\n', problems)}");
+		problems.Should().BeEmpty($"{string.Join('\n', problems)}");
 	}
 
 	[Test]
@@ -47,7 +47,7 @@ public class LayeredScratchTests
 			var input = LayoutCases.Get("nodes-" + size.ToString(CultureInfo.InvariantCulture)).Layered[0];
 			var expected = LayeredEngine.Run(input);
 			var actual = LayeredEngine.Run(input, scratch);
-			Verify(() => actual.Nodes.SequenceEqual(expected.Nodes));
+			actual.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
 		}
 	}
 
@@ -58,19 +58,19 @@ public class LayeredScratchTests
 		_ = LayeredEngine.Run(LayoutCases.Get("nodes-100").Layered[0], scratch);
 		var used = scratch.Size;
 
-		Verify(() => scratch.Layered!.Index.Count == 101);
-		Verify(() => !scratch.HoldsNoGraph);
+		scratch.Layered!.Index.Count.Should().Be(101);
+		scratch.HoldsNoGraph.Should().BeFalse();
 		scratch.Release();
-		Verify(() => scratch.HoldsNoGraph);
-		Verify(() => scratch.Size == used);
+		scratch.HoldsNoGraph.Should().BeTrue();
+		scratch.Size.Should().Be(used);
 		scratch.Clear();
-		Verify(() => scratch.Size < used);
+		scratch.Size.Should().BeLessThan(used);
 	}
 
 	[Test]
 	public void AnInstanceThatKeepsNothingHasNoCollectionsForTheEngine()
 	{
-		Verify(() => DagreScratch.Unpooled().Layered == null);
+		DagreScratch.Unpooled().Layered.Should().BeNull();
 	}
 
 	/// <summary>Every value the stages write, from the build through S8 and the output.</summary>
