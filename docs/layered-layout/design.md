@@ -526,10 +526,42 @@ The spikes' current share for each type is in that type's file of `mise run stag
     with `elk.portAlignment.default CENTER`, as in `usecase/e2e-usecase-pr-check-themed-elements-default-theme`. ELK
     runs both straight into `Login`, and Brandes–Köpf lines up only one of the two ports with its end. The fixture lists
     them with the other `portAlignment` misses under #428.
+- **Rules from the step that routed edges across an including container's border (#428, #452).** The probe file
+  `free-ports.txt` holds the graphs four of these rules came from. Its containers set mermaid's
+  `elk.layered.nodePlacement.bk.fixedAlignment BALANCED`: without it ELK places a container's run with one alignment, the
+  option reference's default `NONE`, and layout 3 gives another end.
+  - A block of one vertex with no link to the layer its alignment comes from straightens a link to the other side, as
+    `Placement.BrandesKopf.Straighten` does with the links it has. In `agentflow/e2e-agentflow-visual-check-15-support-triage`
+    the port where `severity`'s edge to `escalate` leaves `triage` has no link below it, and ELK runs the edge straight
+    down from `severity`, so the three edges out of `triage` share one track. The step "S6 bends and S2 layers" had
+    straightened only towards the alignment's side, which moved that port 15 aside and opened a second track. Layout 4
+    shows it.
+  - Two ports of a container's run are half its base value apart, whatever its `edgeEdge`: 12 in `admin` of
+    `usecase/e2e-usecase-nightly-check-02-system-boundaries`, whose `edgeEdge` is 20, and 20 at a base of 40 in probes of
+    `agentflow/docs-agentflow-002` with an `edgeEdge` of 5 or 20. In `usecase/docs-usecase-002` and layout 6 both ports
+    then follow their ends on the use case, 12.13 apart, and the edges run straight.
+  - The gap beside a layer of ports has no length unless edges jog there. Then it holds their tracks as any gap does. In
+    `system-boundaries` the two edges into `Process` jog 30 past `admin`'s ports and `Process` starts 60 past them, as
+    in layout 5.
+  - An edge that ends on an including container whose run has ports only on the other side meets the container at a
+    port of the run that no edge inside joins. In each alignment `Placement.BrandesKopf.PlaceFree` puts such ports at the
+    left of the block of the next layer's first vertex in the alignment's direction, half the base value apart, and the
+    container keeps its `portsSurrounding` free before them. In `agentflow/docs-agentflow-002` the edge from `writer`
+    meets `reviewer` at the left of `ok`, which makes `reviewer` 231 wide, not 219. Layouts 1 to 3 and 18 probes of that
+    case, with two and three such edges, a node beside `check`, the edge out of `check` instead of `ok`, other widths and
+    spacings and the direction right, all get ELK's boxes. The end of the edge from `one` to `two` in
+    `flowchart/docs-flowchart-101` lands where ELK's does too. Without ports on the other side the end is spread over the
+    side as before, and with ports on its side it follows them, as `Ports.AfterFixed` says.
+  - The S5 measure reaches agentflow 98.4% (189 of 192) and usecase 95.4% (103 of 108), from 95.3% and 86.1%, and changes
+    no case of another type. The whole engine's same bends rise from 2,318 to 2,331 of 2,426 recordings. `admin` of
+    `system-boundaries` is still 20 wider than ELK's, within the measure: the dagre port's compaction moves the lone
+    port of `Support`'s edge to `Process` towards `Returns`' port, where ELK leaves it beside the other port into
+    `Process`, and with them side by side the track rule of S6 splits the two jogs, closer than half of `admin`'s
+    `edgeEdge` of 20, that ELK puts on one track. Layout 5, without that `edgeEdge`, gets ELK's box of `S1`.
 - **Rules from the step of #422, size-aware compaction and edge straightening.** Each alignment's compaction is now
   section 4 of Rüegg, Schulze, Carstens and von Hanxleden, "Size- and Port-Aware Horizontal Node Coordinate
   Assignment" (GD 2015, LNCS 9411), in `Placement.BrandesKopf.Compactor`, where the dagre port's block graph compaction
-  and the straightening of a block of one vertex were before.
+  and `Straighten` were before. `PlaceFree` still places the free ports of the step above, after the compaction.
   - Algorithm 1's inner shift is each vertex's offset in its block, measured from the root's centre rather than the
     block's left border, so the ports of the links inside a block line up. Algorithm 2 places each block as close after
     the blocks before its vertices as each pair of neighbours' own sizes and separation allow, so blocks of different
@@ -542,7 +574,8 @@ The spikes' current share for each type is in that type's file of `mise run stag
     runs straight, when the other end's block is placed, is a lower bound of the block's place; at its last vertex, the
     same for its first link to the next layer, when the root gave none. A link whose other end is not placed is queued,
     and after the class shifts `post_process` moves its block towards running it straight as far as the vertices
-    beside the block's vertices allow.
+    beside the block's vertices allow. The threshold at the last vertex covers the rule above for a block of one vertex
+    with no link to the layer its alignment comes from.
   - Three rules the paper leaves open came from the recordings. The roots are placed in the layers' order from the first
     layer, whichever way the alignment runs: from the alignment's first layer, the four
     `state/e2e-state-diagram-v2-nightly-check-basic-states-neo-look-*` cases, `flowchart/mermaider-agentdriver-mcp-1`
@@ -552,11 +585,14 @@ The spikes' current share for each type is in that type's file of `mise run stag
     neo-look cases, `flowchart/mermaider-rfc-build-flow` and `flowchart/mermaider-agentdriver-mcp-1`. Picking a link by
     its port's place instead of edge order changes no case.
   - The measure reaches fc 98.1% (809 of 825), st 98.1% (308 of 314), cl 99.5% (411 of 413), er 100% (361 of 361), rq
-    100%, agentflow 99.0% (190 of 192) and usecase 96.3% (104 of 108), from fc 96.7%, st 93.6%, cl 99.3%, er 98.6%,
-    agentflow 95.3% and usecase 86.1%. No case that passed misses but the shape-themes flowcharts 10, 20, 30 and 40,
-    whose start node is 2 × 2 and sits 1 left of ELK's. The whole engine's bends match ELK's in 19 more recordings and
-    in none fewer. Of 400 random flat graphs of `mise run elk-diff 400 7 --engine S5 --nested 0`, 19 differ from ELK,
-    from 30. The cases left are listed under #422.
+    100%, agentflow 99.5% (191 of 192) and usecase 96.3% (104 of 108), from fc 96.7%, st 93.6%, cl 99.3%, er 98.6%,
+    agentflow 98.4% and usecase 95.4% with the step above. In the measure, no case that passed misses but the
+    shape-themes flowcharts 10, 20, 30 and 40, whose start node is 2 × 2 and sits 1 left of ELK's, and
+    `usecase/e2e-usecase-nightly-check-02-system-boundaries`, which the step above placed. There the balanced result
+    puts the dummy of the edge from `Order` to `Process` at 177.7, between its port at 179 and its end at 176.4, where
+    ELK keeps it at 179, so the edge jogs twice, takes another track, and `admin` is 40 wider than ELK's. Of 400 random
+    flat graphs of `mise run elk-diff 400 7 --engine S5 --nested 0`, 19 differ from ELK, from 30 before this step. The
+    cases left are listed under #422.
 
 ### S6 Edge routing
 
