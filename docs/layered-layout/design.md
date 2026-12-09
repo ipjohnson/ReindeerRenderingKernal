@@ -919,6 +919,96 @@ The spikes' current share for each type is in that type's file of `mise run stag
     `state/e2e-state-diagram-nightly-check-default-theme` stays 40. `LayeredGraphNode.TrackSpacing` carries it. The
     rules of S5 for nested graphs replace this with a constant 10 beside the container, which counts as part of it on
     the side the edge leaves.
+- **Crossings of nested graphs, from the spike of the order of a container's ports.** `mise run layout-quality`
+  writes `.artifacts/layered-layout/quality.md` from `LayoutQuality` in the conformance tests: for every recording,
+  third-party cases included, the edge crossings, edge length, bends and canvas area of ELK's layout and the engine's.
+  A crossing is a pair of different edges whose routes have two segments that cross at a point inside both, each
+  segment's ends more than 0.5 from the other's line, so shared trunks and touching ends do not count. On the 656
+  nested recordings at the time of the spike, the engine drew more crossings than ELK on 37, as many on 612 and fewer on
+  7: 301 against 123, or 178 extra. Third-party nested recordings held most of them, 230 against 85. Edge length was
+  667.8 thousand pixels against ELK's 630.5, and area 215.1 million square pixels against 211.2. The 2,404 flat
+  recordings drew 293 crossings against 243.
+  - Where they arise. `quality.md` puts each crossing in the run of the innermost cluster whose box holds its point.
+    Between two edges that end on or inside one container of a run, at the same end, the engine drew 240 crossings
+    against ELK's 37, 203 extra. Inside a container's border, between an edge that crosses it and the edges inside,
+    it drew 9 against 45, 36 fewer. Between containers and leaves in a run otherwise it drew 8 extra, between the
+    children of one container 1 and between the root's leaves 2. By case, the 31 recordings whose layers differ from
+    ELK's first hold 61 of the 178.
+  - Why. `SeparateRuns` lays out each container's run before its parent's. The run's ports sit in a first and last
+    layer of their own that its sweeps order as freely as any other, so the ports follow the children inside. The
+    parent's run then meets the container as one vertex. `Ordering.Offsets` gives each link the place of its port in
+    a barycenter, but the bilayer count that picks the kept order does not see the ports, so two links into one
+    container never count as crossing, and the parent cannot change the ports' order. ELK orders the ports by the
+    outside and pays for it inside the border, where it has 45 crossings to the engine's 9.
+  - The spike `NestedOrderSpikes` lays out each recording again through an internal seam of `SeparateRuns.Run` and
+    `Ordering.Run`, `Ordering.PortOrder`, whose default is the engine's own order. `mise run layout-quality
+    --experiments` writes `.artifacts/layered-layout/nested-order.md`. The ranks of B to I are, for each port, where its
+    edge runs outside the container in the layout before: across the layout direction, the last place the route held
+    before it turned towards the port. That is the place of the link's other vertex in the parent's run's neighbouring
+    layer.
+
+| Approach | More crossings than ELK | Equal | Fewer | Extra crossings | Length | Area | Kept matches | New | Time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Today's engine | 37 | 612 | 7 | +178 | 667.8 | 215.1 | 495 of 495 | 0 | 1.0 |
+| A. Ports ranked by the model order of their outside ends, kept | 40 | 609 | 7 | +223 | 680.0 | 216.8 | 484 | 3 | 1.0 |
+| B. Ports ranked by their outside ends in today's layout and kept, one more pass | 25 | 621 | 10 | +55 | 656.2 | 214.1 | 495 | 2 | 1.8 |
+| C. B repeated up to 6 times while crossings fall, the last pass kept | 25 | 621 | 10 | +53 | 656.3 | 214.0 | 495 | 2 | 1.7 |
+| D. C with the pass of fewest crossings of the whole layout kept | 25 | 621 | 10 | +52 | 654.6 | 214.0 | 495 | 2 | 1.7 |
+| E. B with the ranks as the ports' start order only, not kept | 32 | 617 | 7 | +149 | 661.4 | 214.7 | 495 | 0 | 1.5 |
+| F. B for each container only where the whole layout's crossings fall | 24 | 622 | 10 | +52 | 655.8 | 214.1 | 495 | 2 | 3.8 |
+| G. Today's ports, each run's kept order picked by crossings counted at the ports | 36 | 613 | 7 | +143 | 661.3 | 214.4 | 495 | 0 | 0.7 |
+| H. B and G | 24 | 622 | 10 | +45 | 653.1 | 213.7 | 495 | 2 | 1.6 |
+| I. H repeated as D repeats B | 24 | 622 | 10 | +45 | 653.5 | 213.7 | 495 | 2 | 1.7 |
+
+The rows are the 656 nested recordings. Length is in thousands of pixels and area in millions of square pixels. Kept
+matches are the 495 recordings that match ELK on all four measures today and still do, and new those that match only
+with the approach. Time is the time of laying out the nested calls one after another, as a multiple of today's 87 to
+102 ms in one run each, and includes the spike's own count of the whole layout's crossings. On the 2,404 flat
+recordings every approach draws what the engine draws today, because a flat graph has no ports.
+
+- **What did worse.** A, the model order of the outside ends, which `SeparateRuns.ByOutsideEnds` uses for a container
+  without edges of its own, is worse than today: 16 recordings gain crossings and 11 that match ELK today stop
+  matching, among them the agentflow cases of every container kind and `usecase/docs-usecase-023`. Model order does not
+  stand for the parent's order. E shows that the ports must keep the outside order through the sweeps: as a start
+  order only, the sweeps of the container's run put them back after the children, and it keeps 149 extra. G alone
+  changes little: it only picks among the orders the parent's sweeps produce, and the ports still follow the children
+  inside. More passes, C and D, and a choice per container, F, gain at most 3 crossings over B at up to twice B's time.
+- **What helped.** B removes 123 of the 178 extra crossings with one more pass, makes no recording worse than today and
+  makes 27 better. H, B with G's count in both passes, removes 133 and makes 29 better and none worse. Fixing the
+  ports moves crossings inside the border, 34 more than ELK there under B, and G's count lets the parent's run avoid
+  most of them, 8 under H. Both keep all 495 matches and add two,
+  `flowchart/e2e-flowchart-visual-check-56-handle-nested-subgraphs-with-outgoing-links-3` and
+  `flowchart/ms-microsoft-entra-pocadvisor-3`. Same order goes from 583 to 582 recordings under H, and the one that
+  loses it did not match ELK before. H draws fewer crossings than B on 9 recordings and more on one,
+  `flowchart/ms-microsoft-hve-core-7`, 20 against 9, because G's count changes the first pass's order and with it the
+  second pass's ranks. Of the 45 extra crossings left under H, 23 are in recordings whose layers differ from ELK's
+  first, such as `flowchart/ms-microsoft-scope-8` and `flowchart/ms-azure-kars-1`, which S2 and not ordering decides.
+- **Not tried.** Forster (2002) orders an `IncludeChildren` container's children in one sweep with its surroundings,
+  each cluster kept contiguous, as this section first proposed. It needs one layering of the whole hierarchy, and step 9
+  found that ELK layers each cluster in a run of its own, which took the nested shares of S2 to 99% and more, as the
+  rules above say. H reaches the same aim, the ports in the order of the outside, without giving that up. A step before
+  this spike tried thirty random restarts of `Ordering.Sweep` and a transposition with one equal swap of look ahead: on
+  nested recordings they took the extra crossings from 116 to 92, by a text search for `subgraph` rather than this
+  measure's split, so more search in one run does not reach the ports.
+- **Recommendation: build H.** In `SeparateRuns.Run`, after the bottom-up pass, when some container's run has two ports
+  whose order differs from the order of their links' other vertices in the parent's run, lay out every run again,
+  bottom up, with each container's `In` and `Out` ports ranked by the place of that vertex in the parent's run and
+  kept through the sweeps, as `Ordering.PortOrder` does in the spike. `Ordering`'s count of the kept order counts each
+  link at its port's place on a node with fixed ends, as `Ordering.Offsets` ranks the ports, with the accumulator tree
+  of Barth, Jünger and Mutzel (2004) over a slot per port rather than the spike's count pair by pair. It touches
+  `SeparateRuns.cs` and `Ordering.cs`, tests in `tests/SplashTheMusical.Tests/Layout`, this section, and the
+  `Fixtures/elk-*.txt` entries, ledgers and `corpus/l4` outcomes of the recordings it changes. Its size is m, about
+  300 to 500 changed lines, the most of them tests. The trigger keeps the second pass to graphs with such ports and
+  must be scored against H's numbers, which run the second pass on every nested graph.
+- **Gain.** Against the goal of matching ELK's picture the gain is small: two more nested recordings match, 497 of 656,
+  and none is lost. The nested misses left are mostly boxes (68), order (57) and layers (31), which H does not address.
+  Against the goal of a layout no worse than ELK's, it is the change to build: the extra crossings of nested recordings
+  fall from 178 to 45, the recordings with more crossings than ELK from 37 to 24, the excess edge length over ELK from
+  37.3 to 22.6 thousand pixels and the excess area from 3.9 to 2.5 million square pixels, for at most one more layout of
+  a nested graph. On the named cases it takes `flowchart/ms-microsoft-hve-core-7` from 34 crossings to 20 against ELK's
+  11, `flowchart/ms-azure-samples-durable-task-extension-for-agent-framework-1` from 19 to 9 against 1, and
+  `flowchart/ms-azure-samples-chat-with-your-data-solution-accelerator-1` from 35 to 19 against 15. B alone, about half
+  the size, removes 123 of the 178.
 
 ### S0 Components
 
@@ -1393,6 +1483,11 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
   `ElkEngineEntries` on an `ElkStageCase` of ELK's result, so the stages before it are held still as in
   `mise run stages`, and names a find by the first stage that fails. `--engine S5` scores one stage. Rollout
   steps 9 and 10 start from the nested finds.
+- **Layout quality.** `mise run layout-quality` writes `.artifacts/layered-layout/quality.md` from `LayoutQuality.cs`:
+  the edge crossings, edge length, bends and canvas area of ELK's layout and the engine's on every recording, third-party
+  cases included, for flat and nested graphs, with the nested crossings by kind. `--experiments` also writes
+  `nested-order.md` from `NestedOrderSpikes.cs`, the experiments of S9 on the order of a container's ports, through the
+  seam `Ordering.PortOrder` of `SeparateRuns.Run` and `Ordering.Run`, which the engine leaves null.
 - **Pinned check.** `--keep-layers --keep-order --place-from-result --check` of `elk-probe.mjs` on every recording.
   `.artifacts/elk-spikes/pinned-check.txt` holds the result of each case. It is not committed, and the counts are in
   [How a stage is measured](#how-a-stage-is-measured).
