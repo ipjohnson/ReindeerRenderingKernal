@@ -2,11 +2,24 @@ using SplashTheMusical.Transpile;
 
 if (args.Length < 2)
 {
-	Console.Error.WriteLine("usage: SplashTheMusical.Transpile <output folder> <folder of C# sources>...");
+	Console.Error.WriteLine("usage: SplashTheMusical.Transpile <output folder> <unit>[:<used unit>,...]=<folder>[,<folder>...] ...");
 	return 2;
 }
 
-var result = Transpiler.Run([.. args.Skip(1).SelectMany(Transpiler.Sources)]);
+var units = new List<Unit>();
+foreach (var argument in args.Skip(1))
+{
+	if (argument.Split('=') is not [var head, var folders])
+	{
+		Console.Error.WriteLine($"{argument} is not <unit>[:<used unit>,...]=<folder>[,<folder>...].");
+		return 2;
+	}
+
+	var names = head.Split(':');
+	units.Add(new Unit(names[0], names.Length > 1 ? names[1].Split(',') : [], [.. folders.Split(',').SelectMany(Transpiler.Sources)]));
+}
+
+var result = Transpiler.Run(units);
 foreach (var problem in result.Problems)
 	Console.Error.WriteLine(problem);
 if (result.Problems.Count > 0)

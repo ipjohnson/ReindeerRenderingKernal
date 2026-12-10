@@ -1,18 +1,19 @@
 using System.Diagnostics;
 using SplashTheMusical.Common;
-using SplashTheMusical.Tests.Transpile.Samples;
+using SplashTheMusical.Tests.Transpile.Probe;
 using SplashTheMusical.Transpile;
 
 namespace SplashTheMusical.Tests.Transpile;
 
 /// <summary>
 /// Holds the transpiler of docs/transpile/subset.md: the subset's sources lower without a problem, a construct outside
-/// the subset is refused with its line and rule, and the TypeScript, Dart and Java it writes give .NET's results.
+/// the subset is refused with its line and rule, and the TypeScript, Dart and Java it writes give .NET's results. The
+/// sources are three units, one over the other, as STM's are.
 /// </summary>
 public sealed class TranspileTests
 {
 	private const string TypeScriptMain = """
-		import { TranspileProbe } from './stm.ts';
+		import { TranspileProbe } from './probe.ts';
 
 		for (let i = 0; i < TranspileProbe.Count; i++) {
 			console.log(`${i} ${TranspileProbe.run(i)}`);
@@ -21,7 +22,7 @@ public sealed class TranspileTests
 		""";
 
 	private const string DartMain = """
-		import 'stm.dart';
+		import 'probe.dart';
 
 		void main() {
 		  for (var i = 0; i < TranspileProbe.Count; i++) {
@@ -34,6 +35,9 @@ public sealed class TranspileTests
 	// The last line holds the transpiled JavaRandom to the JDK's own java.util.Random.
 	private const string JavaMain = """
 		package stm;
+
+		import stm.layout.JavaRandom;
+		import stm.probe.TranspileProbe;
 
 		public final class Main {
 			public static void main(String[] args) {
@@ -73,9 +77,46 @@ public sealed class TranspileTests
 		var result = Subset();
 
 		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-		result.Files.Keys.Should().Contain("ts/stm.ts");
-		result.Files.Keys.Should().Contain("dart/stm.dart");
-		result.Files.Keys.Should().Contain("java/stm/JavaRandom.java");
+		foreach (var unit in new[] { "layout", "samples", "probe" })
+		{
+			result.Files.Keys.Should().Contain($"ts/{unit}.ts");
+			result.Files.Keys.Should().Contain($"dart/{unit}.dart");
+		}
+
+		result.Files.Keys.Should().Contain("java/stm/layout/JavaRandom.java");
+		result.Files.Keys.Should().Contain("java/stm/samples/SpanText.java");
+		result.Files.Keys.Should().Contain("java/stm/probe/TranspileProbe.java");
+	}
+
+	[Test]
+	public void AUnitTakesTypesOnlyFromTheUnitsItUses()
+	{
+		var below = new SourceFile("Below.cs", "internal static class Below\n{\n\tpublic static int One() => 1;\n}\n");
+		var above = new SourceFile("Above.cs", "internal static class Above\n{\n\tpublic static int Two() => Below.One() + 1;\n}\n");
+
+		var refused = Transpiler.Run([new Unit("below", [], [below]), new Unit("above", [], [above])]);
+		var allowed = Transpiler.Run([new Unit("below", [], [below]), new Unit("above", ["below"], [above])]);
+		var circular = Transpiler.Run([new Unit("below", ["above"], [below]), new Unit("above", ["below"], [above])]);
+
+		Single(refused.Problems).Should().Be(new Problem("Above.cs", 3, "unit", "Below is in the unit below, which the unit above does not use."));
+		allowed.Problems.Should().BeEmpty($"{string.Join('\n', allowed.Problems)}");
+		allowed.Files["ts/above.ts"].Should().Contain("import { Below } from './below.ts';");
+		allowed.Files["dart/above.dart"].Should().Contain("import 'below.dart';");
+		allowed.Files["java/stm/above/Above.java"].Should().Contain("import stm.below.Below;");
+		circular.Problems.Select(problem => problem.Rule).Should().Equal(["unit", "unit"]);
+		circular.Files.Should().BeEmpty();
+	}
+
+	[Test]
+	public void ATypeNameIsItsOwnInAllTheUnits()
+	{
+		var first = new SourceFile("First.cs", "namespace One;\n\ninternal static class Twice\n{\n}\n");
+		var second = new SourceFile("Second.cs", "namespace Two;\n\ninternal static class Twice\n{\n}\n");
+
+		var result = Transpiler.Run([new Unit("first", [], [first]), new Unit("second", [], [second])]);
+
+		Single(result.Problems).Rule.Should().Be("type");
+		result.Files.Should().BeEmpty();
 	}
 
 	[Test]
@@ -167,7 +208,7 @@ public sealed class TranspileTests
 		var java = JavaTool("java");
 		Skip.Unless(Runs(javac, "-version") && Runs(java, "-version"), "This needs a JDK on the path or in JAVA_HOME.");
 		var folder = Emit("java", Path.Combine("stm", "Main.java"), JavaMain);
-		var sources = Directory.GetFiles(Path.Combine(folder, "stm"), "*.java");
+		var sources = Directory.GetFiles(Path.Combine(folder, "stm"), "*.java", SearchOption.AllDirectories);
 
 		Run(folder, javac, ["-Xlint:all", "-Werror", "-d", "classes", .. sources]);
 		var lines = Run(folder, java, "-cp", "classes", "stm.Main");
@@ -178,10 +219,12 @@ public sealed class TranspileTests
 	private static TranspileResult Subset()
 	{
 		var repository = Repository();
+		var tests = Path.Combine(repository, "tests", "SplashTheMusical.Tests", "Transpile");
 		return Transpiler.Run(
 		[
-			.. Transpiler.Sources(Path.Combine(repository, "src", "SplashTheMusical.Common")),
-			.. Transpiler.Sources(Path.Combine(repository, "tests", "SplashTheMusical.Tests", "Transpile", "Samples")),
+			new Unit("layout", [], Transpiler.Sources(Path.Combine(repository, "src", "SplashTheMusical.Common"))),
+			new Unit("samples", ["layout"], Transpiler.Sources(Path.Combine(tests, "Samples"))),
+			new Unit("probe", ["layout", "samples"], Transpiler.Sources(Path.Combine(tests, "Probe"))),
 		]);
 	}
 

@@ -7,10 +7,12 @@ namespace SplashTheMusical.Transpile;
 /// </summary>
 internal sealed class TypeScriptEmitter : Emitter
 {
-	protected override void Header()
+	protected override void Header(Module module)
 	{
 		Line("// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.");
 		Line("import { Stack, chars, emptyF64, emptyI32, emptyU16 } from './stm_runtime.ts';");
+		foreach (var import in module.Imports)
+			Line($"import {{ {string.Join(", ", import.Types.Select(type => import.Delegates.Contains(type) ? "type " + type : type))} }} from './{import.Unit}.ts';");
 	}
 
 	protected override string TypeName(IrType type) => type.Kind switch

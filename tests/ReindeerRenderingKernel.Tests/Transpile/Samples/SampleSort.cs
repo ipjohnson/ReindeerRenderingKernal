@@ -1,3 +1,5 @@
+using SplashTheMusical.Common;
+
 namespace SplashTheMusical.Tests.Transpile.Samples;
 
 internal delegate int IntComparison(int left, int right);
@@ -16,6 +18,18 @@ internal static class SampleSort
 	}
 
 	public static int CompareByLastDigit(int left, int right) => left % 10 - right % 10;
+
+	/// <summary>Fisher and Yates' shuffle, drawn from a type of the unit below this one.</summary>
+	public static void Shuffle(Span<int> items, JavaRandom random)
+	{
+		for (var i = items.Length - 1; i > 0; i--)
+		{
+			var other = random.NextIntBounded(i + 1);
+			var held = items[i];
+			items[i] = items[other];
+			items[other] = held;
+		}
+	}
 
 	private static void Merge(Span<int> items, int middle, Span<int> scratch, IntComparison compare)
 	{

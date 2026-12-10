@@ -49,9 +49,9 @@ internal sealed partial class Lowerer
 				return new Triple(new Name(name + "_a", IrType.ArrayOf(element)), new Name(name + "_o", IrType.Int), new Name(name + "_n", IrType.Int));
 			case IFieldSymbol { IsStatic: false } field:
 				var target = Receiver(syntax);
-				var owner = field.ContainingType.Name;
+				var owner = Owner(field.ContainingType, syntax);
 				return new Triple(
-					new FieldRef(target, owner, field.Name + "_a", IrType.ArrayOf(element)), new FieldRef(target, owner, field.Name + "_o", IrType.Int),
+					new FieldRef(target, owner, ArrayField(field.Name), IrType.ArrayOf(element)), new FieldRef(target, owner, field.Name + "_o", IrType.Int),
 					new FieldRef(target, owner, field.Name + "_n", IrType.Int));
 			case IMethodSymbol { Name: "Slice" } method when IsSpan(method.ContainingType)
 				&& syntax is InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax access, ArgumentList.Arguments: { Count: 1 or 2 } arguments }:
@@ -132,7 +132,7 @@ internal sealed partial class Lowerer
 			Expr array = root.Kind switch
 			{
 				RootKind.Parameter => SpanOf(invocation.ArgumentList.Arguments[root.Index].Expression).Array,
-				RootKind.Field => new FieldRef(Receiver(invocation.Expression), method.ContainingType.Name, root.Field + "_a", arrayType),
+				RootKind.Field => new FieldRef(Receiver(invocation.Expression), Owner(method.ContainingType, syntax), ArrayField(root.Field!), arrayType),
 				_ => new Intrinsic(IntrinsicKind.EmptyArray, [], arrayType),
 			};
 			return (CallOf(invocation, method, IrType.Packed), array);
@@ -144,9 +144,9 @@ internal sealed partial class Lowerer
 			var root = RootOf(property);
 			var target = property.IsStatic ? null : Receiver(syntax);
 			Expr array = root.Kind == RootKind.Field
-				? new FieldRef(target, property.ContainingType.Name, root.Field + "_a", arrayType)
+				? new FieldRef(target, Owner(property.ContainingType, syntax), ArrayField(root.Field!), arrayType)
 				: new Intrinsic(IntrinsicKind.EmptyArray, [], arrayType);
-			return (new Call(target, property.ContainingType.Name, property.Name, [], true, IrType.Packed), array);
+			return (new Call(target, Owner(property.ContainingType, syntax), property.Name, [], true, IrType.Packed), array);
 		}
 
 		return null;
@@ -277,7 +277,7 @@ internal sealed partial class Lowerer
 				return LowerInvocation(invocation);
 			case ObjectCreationExpressionSyntax { Initializer: null, ArgumentList: { } arguments } creation
 				when _model.GetSymbolInfo(creation).Symbol is IMethodSymbol constructor && IsSource(constructor.ContainingType):
-				return new New(constructor.ContainingType.Name, Arguments(arguments, constructor), TypeOf(creation));
+				return new New(Owner(constructor.ContainingType, creation), Arguments(arguments, constructor), TypeOf(creation));
 			case ArrayCreationExpressionSyntax { Initializer: null, Type.RankSpecifiers: [{ Sizes: [{ } size] }] } creation:
 				return new NewArray(LowerValue(size), TypeOf(creation));
 			case BinaryExpressionSyntax binary:
@@ -325,13 +325,13 @@ internal sealed partial class Lowerer
 			case IParameterSymbol { Type: var type }:
 				return new Name(Rename(symbol.Name), Map(type, syntax));
 			case IFieldSymbol field when IsSource(field):
-				return new FieldRef(field.IsStatic ? null : Receiver(syntax), field.ContainingType.Name, field.Name, Map(field.Type, syntax));
+				return new FieldRef(field.IsStatic ? null : Receiver(syntax), Owner(field.ContainingType, syntax), field.Name, Map(field.Type, syntax));
 			case IPropertySymbol property when IsSource(property):
 				if (IsSpan(property.Type))
 					break;
-				return new Call(property.IsStatic ? null : Receiver(syntax), property.ContainingType.Name, property.Name, [], true, Map(property.Type, syntax));
+				return new Call(property.IsStatic ? null : Receiver(syntax), Owner(property.ContainingType, syntax), property.Name, [], true, Map(property.Type, syntax));
 			case IMethodSymbol { IsStatic: true } method when IsSource(method):
-				return new MethodReference(method.ContainingType.Name, method.Name, Map(_model.GetTypeInfo(syntax).ConvertedType, syntax));
+				return new MethodReference(Owner(method.ContainingType, syntax), method.Name, Map(_model.GetTypeInfo(syntax).ConvertedType, syntax));
 		}
 
 		if (symbol is IPropertySymbol)
@@ -401,7 +401,7 @@ internal sealed partial class Lowerer
 	};
 
 	private Call CallOf(InvocationExpressionSyntax invocation, IMethodSymbol method, IrType type) =>
-		new(method.IsStatic ? null : Receiver(invocation.Expression), method.ContainingType.Name, method.Name, Arguments(invocation.ArgumentList, method), false, type);
+		new(method.IsStatic ? null : Receiver(invocation.Expression), Owner(method.ContainingType, invocation), method.Name, Arguments(invocation.ArgumentList, method), false, type);
 
 	private List<Expr> Arguments(ArgumentListSyntax list, IMethodSymbol method)
 	{

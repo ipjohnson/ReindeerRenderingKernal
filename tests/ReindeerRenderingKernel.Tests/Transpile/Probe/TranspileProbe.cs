@@ -1,10 +1,12 @@
 using SplashTheMusical.Common;
+using SplashTheMusical.Tests.Transpile.Samples;
 
-namespace SplashTheMusical.Tests.Transpile.Samples;
+namespace SplashTheMusical.Tests.Transpile.Probe;
 
 /// <summary>
 /// What the transpiler's tests run in .NET and in each target: every probe gives one <c>int</c>, and a target passes
-/// when it gives .NET's.
+/// when it gives .NET's. It is the top unit of the tests' three, over the samples and over Common, as the core is over
+/// the engine and the layout project.
 /// </summary>
 internal static class TranspileProbe
 {
@@ -115,7 +117,8 @@ internal static class TranspileProbe
 		Span<int> items = stackalloc int[64];
 		Span<int> scratch = stackalloc int[64];
 		for (var i = 0; i < items.Length; i++)
-			items[i] = random.NextIntBounded(1000);
+			items[i] = i * 37 % 1000;
+		SampleSort.Shuffle(items, random);
 		SampleSort.Sort(items, scratch, SampleSort.CompareByLastDigit);
 		var sum = 0;
 		for (var i = 0; i < items.Length; i++)

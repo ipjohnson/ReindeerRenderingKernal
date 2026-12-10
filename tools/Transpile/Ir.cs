@@ -175,7 +175,14 @@ internal sealed record ClassDecl(
 
 internal sealed record DelegateDecl(string Identifier, IReadOnlyList<Parameter> Parameters, IrType ReturnType);
 
-internal sealed record Module(IReadOnlyList<ClassDecl> Classes, IReadOnlyList<DelegateDecl> Delegates);
+/// <summary>
+/// The types one unit takes from another unit it uses. <see cref="Delegates"/> are those of them that are delegates,
+/// which TypeScript imports as types only.
+/// </summary>
+internal sealed record Import(string Unit, IReadOnlyList<string> Types, IReadOnlyList<string> Delegates);
+
+/// <summary>What one unit declares. Each target writes a unit as one module, library or package.</summary>
+internal sealed record Module(string Unit, IReadOnlyList<ClassDecl> Classes, IReadOnlyList<DelegateDecl> Delegates, IReadOnlyList<Import> Imports);
 
 /// <summary>A construct the transpiler does not lower, with the place and the rule of docs/transpile/subset.md.</summary>
 public sealed record Problem(string File, int Line, string Rule, string Text)

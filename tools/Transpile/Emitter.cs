@@ -14,7 +14,7 @@ internal abstract class Emitter
 
 	public string Emit(Module module)
 	{
-		Header();
+		Header(module);
 		foreach (var declaration in module.Delegates)
 		{
 			Line();
@@ -30,7 +30,7 @@ internal abstract class Emitter
 		return _text.ToString();
 	}
 
-	protected abstract void Header();
+	protected abstract void Header(Module module);
 
 	protected abstract void Delegate(DelegateDecl declaration);
 

@@ -7,7 +7,7 @@ namespace SplashTheMusical.Transpile;
 /// </summary>
 internal sealed class DartEmitter : Emitter
 {
-	protected override void Header()
+	protected override void Header(Module module)
 	{
 		Line("// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.");
 		Line("// ignore_for_file: non_constant_identifier_names, unused_import, unused_local_variable, unnecessary_this, constant_identifier_names");
@@ -15,6 +15,8 @@ internal sealed class DartEmitter : Emitter
 		Line("import 'dart:typed_data';");
 		Line();
 		Line("import 'stm_runtime.dart';");
+		foreach (var import in module.Imports)
+			Line($"import '{import.Unit}.dart';");
 	}
 
 	protected override string TypeName(IrType type) => type.Kind switch

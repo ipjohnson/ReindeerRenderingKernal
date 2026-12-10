@@ -2,14 +2,22 @@ namespace SplashTheMusical.Transpile;
 
 /// <summary>
 /// Writes Java. Its int wraps and its char is a UTF-16 unit, as C#'s are, so arithmetic is written as it stands. A
-/// packed span is a long, and <c>stackalloc</c> is a new array, which the JVM's allocator makes cheap.
+/// packed span is a long, and <c>stackalloc</c> is a new array, which the JVM's allocator makes cheap. A unit is a
+/// package, so what C# leaves internal is public here.
 /// </summary>
 internal sealed class JavaEmitter : Emitter
 {
-	protected override void Header()
+	protected override void Header(Module module)
 	{
 		Line("// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.");
-		Line("package stm;");
+		Line($"package stm.{module.Unit};");
+		Line();
+		Line("import stm.runtime.StmRuntime;");
+		foreach (var import in module.Imports)
+		{
+			foreach (var type in import.Types)
+				Line($"import stm.{import.Unit}.{type};");
+		}
 	}
 
 	protected override string TypeName(IrType type) => type.Kind switch
@@ -36,17 +44,17 @@ internal sealed class JavaEmitter : Emitter
 	protected override void Delegate(DelegateDecl declaration)
 	{
 		Line("@FunctionalInterface");
-		Open($"interface {declaration.Identifier}");
+		Open($"public interface {declaration.Identifier}");
 		Line($"{TypeName(declaration.ReturnType)} invoke({Parameters(declaration.Parameters)});");
 		Close();
 	}
 
 	protected override void Class(ClassDecl declaration)
 	{
-		Open($"final class {declaration.Identifier}");
+		Open($"public final class {declaration.Identifier}");
 		foreach (var field in declaration.Fields)
 		{
-			var modifiers = (field.IsPrivate ? "private " : "") + (field.IsStatic ? "static " : "") + (field.IsStatic && field.IsReadOnly ? "final " : "");
+			var modifiers = (field.IsPrivate ? "private " : "public ") + (field.IsStatic ? "static " : "") + (field.IsStatic && field.IsReadOnly ? "final " : "");
 			var value = field.Initializer is null ? "" : " = " + Expression(field.Initializer);
 			Line($"{modifiers}{TypeName(field.Type)} {field.Identifier}{value};");
 		}
@@ -60,14 +68,14 @@ internal sealed class JavaEmitter : Emitter
 		else if (declaration.Constructor is { } constructor)
 		{
 			Line();
-			Open($"{declaration.Identifier}({Parameters(constructor.Parameters)})");
+			Open($"public {declaration.Identifier}({Parameters(constructor.Parameters)})");
 			Statements(constructor.Body);
 			Close();
 		}
 
 		foreach (var method in declaration.Methods)
 		{
-			var modifiers = (method.IsPrivate ? "private " : "") + (method.IsStatic ? "static " : "");
+			var modifiers = (method.IsPrivate ? "private " : "public ") + (method.IsStatic ? "static " : "");
 			Line();
 			Open($"{modifiers}{TypeName(method.ReturnType)} {Camel(method.Identifier)}({Parameters(method.Parameters)})");
 			Statements(method.Body);

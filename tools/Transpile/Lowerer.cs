@@ -8,7 +8,7 @@ namespace SplashTheMusical.Transpile;
 /// The front end: reads C# with Roslyn's semantic model and lowers it to the tree of Ir.cs. A construct it has no
 /// lowering for becomes a <see cref="Problem"/>, so what it accepts is the subset of docs/transpile/subset.md.
 /// </summary>
-internal sealed partial class Lowerer(CSharpCompilation compilation, List<Problem> problems)
+internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyList<Unit> units, List<Problem> problems)
 {
 	private static readonly Literal Zero = new(0, IrType.Int);
 
@@ -21,6 +21,11 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, List<Proble
 	];
 
 	private readonly Dictionary<ISymbol, Root> _roots = new(SymbolEqualityComparer.Default);
+	private readonly Dictionary<string, string> _unitOfPath = units.SelectMany(unit => unit.Sources.Select(source => (source.Path, unit.Name)))
+		.ToDictionary(pair => pair.Path, pair => pair.Name, StringComparer.Ordinal);
+	private readonly Dictionary<string, SortedSet<(string Unit, string Type, bool IsDelegate)>> _imports =
+		units.ToDictionary(unit => unit.Name, _ => new SortedSet<(string, string, bool)>());
+	private Unit _unit = null!;
 	private SemanticModel _model = null!;
 	private INamedTypeSymbol _type = null!;
 	private bool _returnsSpan;
@@ -40,11 +45,14 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, List<Proble
 
 	private readonly record struct Triple(Expr Array, Expr Offset, Expr Count);
 
-	public Module Lower()
+	public List<Module> Lower() => [.. units.Select(LowerUnit)];
+
+	private Module LowerUnit(Unit unit)
 	{
+		_unit = unit;
 		var classes = new List<ClassDecl>();
 		var delegates = new List<DelegateDecl>();
-		foreach (var tree in compilation.SyntaxTrees)
+		foreach (var tree in compilation.SyntaxTrees.Where(tree => _unitOfPath.GetValueOrDefault(tree.FilePath) == unit.Name))
 		{
 			_model = compilation.GetSemanticModel(tree);
 			foreach (var node in tree.GetRoot().DescendantNodes())
@@ -69,7 +77,21 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, List<Proble
 			}
 		}
 
-		return new Module(classes, delegates);
+		var imports = _imports[unit.Name].GroupBy(import => import.Unit)
+			.Select(group => new Import(group.Key, [.. group.Select(import => import.Type)], [.. group.Where(import => import.IsDelegate).Select(import => import.Type)]));
+		return new Module(unit.Name, classes, delegates, [.. imports]);
+	}
+
+	/// <summary>The name of a type of the sources, which the unit being lowered takes from the type's unit.</summary>
+	private string Owner(INamedTypeSymbol type, SyntaxNode at)
+	{
+		var path = type.DeclaringSyntaxReferences.FirstOrDefault()?.SyntaxTree.FilePath;
+		if (path is null || !_unitOfPath.TryGetValue(path, out var owner) || owner == _unit.Name)
+			return type.Name;
+		if (!_unit.Uses.Contains(owner))
+			Report(at, "unit", $"{type.Name} is in the unit {owner}, which the unit {_unit.Name} does not use.");
+		_imports[_unit.Name].Add((owner, type.Name, type.TypeKind == TypeKind.Delegate));
+		return type.Name;
 	}
 
 	private void Report(SyntaxNode node, string rule, string text)
@@ -79,6 +101,12 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, List<Proble
 	}
 
 	private static string Rename(string name) => Reserved.Contains(name) ? name + "_" : name;
+
+	/// <summary>
+	/// The array of a span field. Another type reads it to rebuild a span this type returns, so it has no leading
+	/// underscore, which makes a name private to its library in Dart.
+	/// </summary>
+	private static string ArrayField(string field) => field.TrimStart('_') + "_a";
 
 	private string Fresh(string suffix) => $"t{++_temporaries}_{suffix}";
 
@@ -115,9 +143,9 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, List<Proble
 		if (type is IArrayTypeSymbol { Rank: 1 } array && Primitive(array.ElementType) is Kind.Int or Kind.Double or Kind.Char or Kind.Bool)
 			return IrType.ArrayOf(Primitive(array.ElementType));
 		if (type is INamedTypeSymbol { TypeKind: TypeKind.Delegate } function && IsSource(function))
-			return new IrType(Kind.Delegate, Name: function.Name);
+			return new IrType(Kind.Delegate, Name: Owner(function, at));
 		if (type is INamedTypeSymbol { TypeKind: TypeKind.Class or TypeKind.Struct } named && IsSource(named))
-			return new IrType(Kind.Object, Name: named.Name);
+			return new IrType(Kind.Object, Name: Owner(named, at));
 		if (IsSpan(type))
 			Report(at, "span", "A span is a local, a parameter, a field of a ref struct or a return value.");
 		else
@@ -146,6 +174,8 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, List<Proble
 			return null;
 		}
 
+		if (type.Modifiers.Any(SyntaxKind.PartialKeyword))
+			Report(type, "type", "A partial type is allowed by the subset and not merged yet.");
 		if (type.BaseList is not null)
 			Report(type.BaseList, "type", "Inheritance and interfaces have no lowering.");
 		if (type.TypeParameterList is not null)
@@ -206,7 +236,7 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, List<Proble
 					Report(initializer, "span", "A span field is assigned in the constructor.");
 
 				// The array is not private, because a caller reads it to rebuild a span this type returns.
-				fields.Add(new FieldDecl(field.Name + "_a", IrType.ArrayOf(element), false, field.IsReadOnly, false, null));
+				fields.Add(new FieldDecl(ArrayField(field.Name), IrType.ArrayOf(element), false, field.IsReadOnly, false, null));
 				fields.Add(new FieldDecl(field.Name + "_o", IrType.Int, false, field.IsReadOnly, isPrivate, null));
 				fields.Add(new FieldDecl(field.Name + "_n", IrType.Int, false, field.IsReadOnly, isPrivate, null));
 				continue;
