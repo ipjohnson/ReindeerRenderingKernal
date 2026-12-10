@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>The layered graph layout engine of SplashTheMusical, derived from the layered algorithm of the Eclipse Layout Kernel (ELK).</Description>
+    <PackageTags>graph;layout;layered;elk;aot</PackageTags>
+    <!-- The engine keeps the namespace SplashTheMusical.Layout.Layered it had in SplashTheMusical.Layout. -->
+    <RootNamespace>SplashTheMusical.Layout</RootNamespace>
+    <!-- ELK's licence, in place of the MIT of Directory.Build.props. docs/layered-layout/elk-port.md gives the rules. -->
+    <PackageLicenseExpression>EPL-2.0 OR GPL-3.0-or-later</PackageLicenseExpression>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SplashTheMusical" />
+    <InternalsVisibleTo Include="SplashTheMusical.Tests" />
+    <InternalsVisibleTo Include="SplashTheMusical.Conformance" />
+    <InternalsVisibleTo Include="SplashTheMusical.Benchmarks" />
+    <InternalsVisibleTo Include="SplashTheMusical.Benchmarks.Layouts" />
+    <InternalsVisibleTo Include="SplashTheMusical.Benchmarks.Paired" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The package's own README, in place of the repository's that Directory.Build.props packs. -->
+    <None Remove="$(MSBuildThisFileDirectory)../../README.md" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="LICENSE.md" Pack="true" PackagePath="/" />
+    <None Include="NOTICE.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The engine ranks with the dagre port's network simplex. -->
+    <ProjectReference Include="../SplashTheMusical.Layout/SplashTheMusical.Layout.csproj" />
+  </ItemGroup>
+</Project>

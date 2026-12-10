@@ -87,7 +87,7 @@ The 4 cases of the two other algorithms are 0.2% of the recordings. Every other 
 
 ## The library
 
-The engine is `src/SplashTheMusical.Layout/Layered`, namespace `SplashTheMusical.Layout.Layered`. Like the dagre port,
+The engine is `src/ReindeerRenderingKernel/Layered`, namespace `SplashTheMusical.Layout.Layered`. Like the dagre port,
 its types are internal and the core reaches them through `InternalsVisibleTo`. It does not reference the core and
 knows nothing of Mermaid. It takes no option strings. The core's ELK glue reads mermaid's option strings and builds the
 typed input.
