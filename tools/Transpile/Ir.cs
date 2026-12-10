@@ -1,0 +1,184 @@
+namespace SplashTheMusical.Transpile;
+
+/// <summary>
+/// The tree the front end lowers C# into and the three emitters print. A span is already three values here, an array,
+/// an offset and a length, so no emitter knows what a span is.
+/// </summary>
+internal enum Kind
+{
+	Void,
+	Bool,
+	Int,
+	Double,
+	Char,
+	String,
+
+	/// <summary>A returned span: its offset and its length in one number. docs/transpile/subset.md gives the packing.</summary>
+	Packed,
+	Array,
+	Object,
+	Delegate,
+}
+
+internal readonly record struct IrType(Kind Kind, Kind Element = Kind.Void, string? Name = null)
+{
+	public static readonly IrType Void = new(Kind.Void);
+	public static readonly IrType Bool = new(Kind.Bool);
+	public static readonly IrType Int = new(Kind.Int);
+	public static readonly IrType Double = new(Kind.Double);
+	public static readonly IrType Char = new(Kind.Char);
+	public static readonly IrType String = new(Kind.String);
+	public static readonly IrType Packed = new(Kind.Packed);
+
+	public static IrType ArrayOf(Kind element) => new(Kind.Array, element);
+}
+
+internal enum BinaryOp
+{
+	Add,
+	Subtract,
+	Multiply,
+	Divide,
+	Remainder,
+	ShiftLeft,
+	ShiftRight,
+	BitAnd,
+	BitOr,
+	BitXor,
+	And,
+	Or,
+	Equal,
+	NotEqual,
+	Less,
+	LessOrEqual,
+	Greater,
+	GreaterOrEqual,
+}
+
+internal enum UnaryOp
+{
+	Negate,
+	Not,
+	BitNot,
+}
+
+internal enum Conversion
+{
+	IntToDouble,
+	DoubleToInt,
+	IntToChar,
+}
+
+internal enum IntrinsicKind
+{
+	Floor,
+	Sqrt,
+	Abs,
+	Min,
+	Max,
+
+	/// <summary>The UTF-16 units of a string as an array, which is one copy.</summary>
+	Chars,
+	EmptyArray,
+	Pack,
+	PackedOffset,
+	PackedLength,
+}
+
+internal abstract record Expr(IrType Type);
+
+internal sealed record Literal(object Value, IrType Type) : Expr(Type);
+
+internal sealed record Name(string Identifier, IrType Type) : Expr(Type);
+
+internal sealed record ThisRef(IrType Type) : Expr(Type);
+
+/// <summary>A field. A static one has no <see cref="Target"/>.</summary>
+internal sealed record FieldRef(Expr? Target, string Owner, string Field, IrType Type) : Expr(Type);
+
+/// <summary><see cref="Wrap"/> is int arithmetic inside <c>unchecked</c>, which a target must wrap to 32 bits.</summary>
+internal sealed record Binary(BinaryOp Op, Expr Left, Expr Right, bool Wrap, IrType Type) : Expr(Type);
+
+internal sealed record Unary(UnaryOp Op, Expr Operand, bool Wrap, IrType Type) : Expr(Type);
+
+internal sealed record Step(Expr Target, bool Increment, bool Prefix, IrType Type) : Expr(Type);
+
+internal sealed record Assign(Expr Target, Expr Value, IrType Type) : Expr(Type);
+
+internal sealed record CompoundAssign(BinaryOp Op, Expr Target, Expr Value, IrType Type) : Expr(Type);
+
+internal sealed record Conditional(Expr Test, Expr WhenTrue, Expr WhenFalse, IrType Type) : Expr(Type);
+
+/// <summary>A call of a method or of a getter. A static one has no <see cref="Target"/>.</summary>
+internal sealed record Call(Expr? Target, string Owner, string Method, IReadOnlyList<Expr> Arguments, bool IsGetter, IrType Type) : Expr(Type);
+
+internal sealed record Invoke(Expr Delegate, IReadOnlyList<Expr> Arguments, IrType Type) : Expr(Type);
+
+internal sealed record MethodReference(string Owner, string Method, IrType Type) : Expr(Type);
+
+internal sealed record New(string Owner, IReadOnlyList<Expr> Arguments, IrType Type) : Expr(Type);
+
+internal sealed record NewArray(Expr Count, IrType Type) : Expr(Type);
+
+internal sealed record Element(Expr Array, Expr Index, IrType Type) : Expr(Type);
+
+/// <summary>The length of an array or of a string.</summary>
+internal sealed record Length(Expr Operand) : Expr(IrType.Int);
+
+internal sealed record CharAt(Expr Text, Expr Index) : Expr(IrType.Char);
+
+internal sealed record Convert(Conversion Conversion, Expr Operand, IrType Type) : Expr(Type);
+
+internal sealed record Intrinsic(IntrinsicKind Function, IReadOnlyList<Expr> Arguments, IrType Type) : Expr(Type);
+
+internal abstract record Stmt;
+
+internal sealed record Declare(string Identifier, IrType Type, Expr? Value) : Stmt;
+
+internal sealed record Evaluate(Expr Expression) : Stmt;
+
+internal sealed record IfElse(Expr Test, Stmt Then, Stmt? Else) : Stmt;
+
+internal sealed record WhileLoop(Expr Test, Stmt Body) : Stmt;
+
+internal sealed record DoLoop(Stmt Body, Expr Test) : Stmt;
+
+internal sealed record ForLoop(IReadOnlyList<Declare> Declarations, IReadOnlyList<Expr> Initializers, Expr? Test, IReadOnlyList<Expr> Incrementors, Stmt Body) : Stmt;
+
+internal sealed record ReturnValue(Expr? Value) : Stmt;
+
+internal sealed record BreakLoop : Stmt;
+
+internal sealed record ContinueLoop : Stmt;
+
+internal sealed record Block(IReadOnlyList<Stmt> Statements) : Stmt;
+
+internal sealed record Throw(string Message) : Stmt;
+
+/// <summary>
+/// <c>stackalloc</c>: the span <see cref="Identifier"/> of <see cref="Count"/> zeroed elements, which lives for
+/// <see cref="Body"/>, the rest of the block that declares it.
+/// </summary>
+internal sealed record StackAllocate(string Identifier, Kind Element, Expr Count, IReadOnlyList<Stmt> Body) : Stmt;
+
+internal sealed record Parameter(string Identifier, IrType Type);
+
+internal sealed record FieldDecl(string Identifier, IrType Type, bool IsStatic, bool IsReadOnly, bool IsPrivate, Expr? Initializer);
+
+internal sealed record MethodDecl(
+	string Identifier, IReadOnlyList<Parameter> Parameters, IrType ReturnType, bool IsStatic, bool IsPrivate, bool IsGetter, IReadOnlyList<Stmt> Body);
+
+internal sealed record ConstructorDecl(IReadOnlyList<Parameter> Parameters, IReadOnlyList<Stmt> Body);
+
+internal sealed record ClassDecl(
+	string Identifier, bool IsStatic, IReadOnlyList<FieldDecl> Fields, ConstructorDecl? Constructor, IReadOnlyList<MethodDecl> Methods);
+
+internal sealed record DelegateDecl(string Identifier, IReadOnlyList<Parameter> Parameters, IrType ReturnType);
+
+internal sealed record Module(IReadOnlyList<ClassDecl> Classes, IReadOnlyList<DelegateDecl> Delegates);
+
+/// <summary>A construct the transpiler does not lower, with the place and the rule of docs/transpile/subset.md.</summary>
+public sealed record Problem(string File, int Line, string Rule, string Text)
+{
+	public override string ToString() => $"{File}:{Line}: {Rule}: {Text}";
+}

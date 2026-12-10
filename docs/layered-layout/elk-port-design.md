@@ -475,8 +475,11 @@ hierarchical ports, and each of those is in the corpus. The tests of each row ad
 
 ## The C# subset
 
-The engine is the single source of a later TypeScript and Dart engine, so it uses only what all three express the same
-way.
+The engine is the single source of a later TypeScript, Dart and Java engine. Since 2026-12-10
+[the transpiled subset](../transpile/subset.md) holds the rule for every transpiled project: a construct is allowed when
+it has a lowering to each target, not when all of them express it the same way. `Span`, `stackalloc`, `ref struct` and
+`foreach` over a span are allowed by it. The list below was written before that rule. Where it is stricter than that
+document, the document holds, and row 1 writes the engine's rules from it.
 
 - Numbers are `double` and `int`. No `long`, `float`, `decimal`, unsigned or smaller integer type, and no `int`
   arithmetic that relies on overflow. `JavaRandom` holds its state in two `double` halves, as GWT does.
