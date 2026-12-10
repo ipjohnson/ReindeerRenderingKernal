@@ -1,9 +1,13 @@
 # Design of the layered layout engine
 
+On 2026-12-10 the owner decided that the engine is ported from ELK, into the package `ReindeerRenderingKernel` under
+the rules of [elk-port.md](elk-port.md). From that date the engine follows ELK's source. The statements below that no
+part of the design comes from ELK's source, or that no ELK source was read, describe the work before that date.
+
 This is the design of the layered layout library of ipjohnson/SplashTheMusical#25, from issue #231. The library
-reproduces the layouts mermaid.js 12.3.0 gets from ELK. It is written under [the clean-room rules](clean-room.md), and
-no part of this design comes from ELK's source. The owner approves it in the review of its pull request, and one issue
-per row of [the rollout table](#rollout) is filed under #25 after that.
+reproduces the layouts mermaid.js 12.3.0 gets from ELK. It was written under the clean-room rules that
+[elk-port.md](elk-port.md) replaced, and no part of this design comes from ELK's source. The owner approves it in the
+review of its pull request, and one issue per row of [the rollout table](#rollout) is filed under #25 after that.
 
 ## Decision summary
 
