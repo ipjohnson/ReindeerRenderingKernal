@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Not a package until a packed project references it. -->
+    <IsPackable>false</IsPackable>
+    <!-- The emitters of tools/SplashTheMusical.Transpile write wrapping arithmetic only inside unchecked, so an overflow
+         outside it throws in the build the tests run. The Release build keeps .NET's unchecked arithmetic. -->
+    <CheckForOverflowUnderflow Condition="'$(Configuration)' != 'Release'">true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SplashTheMusical.Tests" />
+  </ItemGroup>
+</Project>

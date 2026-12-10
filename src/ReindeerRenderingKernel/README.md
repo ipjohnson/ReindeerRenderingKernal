@@ -1,4 +1,4 @@
-# ReindeerRenderingKernel
+# SplashTheMusical.ReindeerRenderingKernel
 
 The layered graph layout engine of [SplashTheMusical](https://github.com/ipjohnson/SplashTheMusical), the engine of its
 layout `elk`. It is derived from the layered algorithm of the [Eclipse Layout Kernel](https://github.com/eclipse-elk/elk)

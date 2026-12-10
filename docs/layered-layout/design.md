@@ -1,6 +1,6 @@
 # Design of the layered layout engine
 
-On 2026-12-10 the owner decided that the engine is ported from ELK, into the package `ReindeerRenderingKernel` under
+On 2026-12-10 the owner decided that the engine is ported from ELK, into the package `SplashTheMusical.ReindeerRenderingKernel` under
 the rules of [elk-port.md](elk-port.md). From that date the engine follows ELK's source. The statements below that no
 part of the design comes from ELK's source, or that no ELK source was read, describe the work before that date.
 
@@ -87,7 +87,7 @@ The 4 cases of the two other algorithms are 0.2% of the recordings. Every other 
 
 ## The library
 
-The engine is `src/ReindeerRenderingKernel/Layered`, namespace `SplashTheMusical.Layout.Layered`. Like the dagre port,
+The engine is `src/SplashTheMusical.ReindeerRenderingKernel/Layered`, namespace `SplashTheMusical.Layout.Layered`. Like the dagre port,
 its types are internal and the core reaches them through `InternalsVisibleTo`. It does not reference the core and
 knows nothing of Mermaid. It takes no option strings. The core's ELK glue reads mermaid's option strings and builds the
 typed input.

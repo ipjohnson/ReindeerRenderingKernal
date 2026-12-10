@@ -2,7 +2,7 @@
 
 On 2026-12-10 the owner decided that STM's layered engine becomes a port of ELK, under the rules of
 [elk-port.md](elk-port.md), so that STM lays out a graph diagram exactly as mermaid.js with ELK does. The same day, at
-19:54 UTC, the owner directed that the port is a new engine written from ELK's source in the `ReindeerRenderingKernel`
+19:54 UTC, the owner directed that the port is a new engine written from ELK's source in the `SplashTheMusical.ReindeerRenderingKernel`
 project, not a patch of the current engine's stages, and that it is written in a subset of C# that can later be
 transpiled to TypeScript and Dart. This document is the design of that engine. It was written from ELK's Java source at
 the pinned version, read outside the repository, and from the recordings. None of ELK's source is committed.
@@ -475,8 +475,11 @@ hierarchical ports, and each of those is in the corpus. The tests of each row ad
 
 ## The C# subset
 
-The engine is the single source of a later TypeScript and Dart engine, so it uses only what all three express the same
-way.
+The engine is the single source of a later TypeScript, Dart and Java engine. Since 2026-12-10
+[the transpiled subset](../transpile/subset.md) holds the rule for every transpiled project: a construct is allowed when
+it has a lowering to each target, not when all of them express it the same way. `Span`, `stackalloc`, `ref struct` and
+`foreach` over a span are allowed by it. The list below was written before that rule. Where it is stricter than that
+document, the document holds, and row 1 writes the engine's rules from it.
 
 - Numbers are `double` and `int`. No `long`, `float`, `decimal`, unsigned or smaller integer type, and no `int`
   arithmetic that relies on overflow. `JavaRandom` holds its state in two `double` halves, as GWT does.
