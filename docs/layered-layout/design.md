@@ -417,6 +417,18 @@ The spikes' current share for each type is in that type's file of `mise run stag
   changes with `randomSeed` and 6 that no rule gives yet under #418, and 2 whose layers differ first under #425.
   `ElkEngineEntriesTests` fails on an unlisted difference, on a listed case that gets ELK's order, on a type under
   its share, and when the share of all recordings is under 98%.
+- **Rule from #707.** On a down sweep's tie of edge order, an edge with the same ends as an earlier one, after cycle
+  breaking, takes that one's place. In `state/gh-automerge-automerge-repo-swift-1`, ELK puts the dummies of
+  `handshake --> closed` and the reversed `closed --> handshake` before `peered`, though `handshake --> peered` comes
+  between them in edge order, and does so at seeds 1 to 9. The probe file `parallel-ties.txt` gives the same order
+  with the second edge reversed or not and whatever the nodes' order, and keeps a dummy to another node in its place
+  in edge order.
+  The "Same order" measure compares leaves only and leaves out third-party cases, so it does not see the rule, and
+  the stage table and `mise run baseline` are unchanged. Drawn whole, it passes L4 in
+  `state/gh-automerge-automerge-repo-swift-2`, `state/gh-robog-two-subseer-1`,
+  `state/ms-microsoft-agent-host-protocol-3` and `-4` and
+  `flowchart/ms-azure-samples-agent-openai-java-banking-assistant-langgraph4j-1`, passes L3 in
+  `er/mermaider-db-erd-02-shared-vocab` as well, and fails no case at a level it passed.
 
 ### S4 Ports
 
