@@ -9,6 +9,9 @@ This reverses the decision of 2026-11-20, recorded as open decision 8 of
 [mermaid-parity-plan.md](../mermaid-parity-plan.md), that STM does not port ELK and writes the engine under clean-room
 rules. Those rules were in this file, then named `clean-room.md`, and the history keeps them.
 
+[elk-port-design.md](elk-port-design.md) is the design of the port: the version of ELK, what it runs for mermaid's
+options, the causes of today's differences, the C# subset the new engine is written in, and its rollout.
+
 ## Why
 
 Without ELK's source the engine has a ceiling. Issue #418 lists 36 cases where ELK's node order changes with its
