@@ -775,10 +775,32 @@ The spikes' current share for each type is in that type's file of `mise run stag
     `state/mermaider-compat-state-multiple-self-loops` and the centre, tail and head labels of
     `class/mermaider-i86-self-relation` are. When the stack is longer than the node, the node's layer grows by half the
     difference on each side, as in layout 3 of `labels.txt`.
-  - The 2 misses are one graph recorded twice, `state/parser-statediagram-v2-028` and
+  - The 2 misses were one graph recorded twice, `state/parser-statediagram-v2-028` and
     `state/e2e-state-diagram-v2-pr-check-v2-a-compound-state-should-be-able-to-link-to-itself`, where ELK takes the loop
-    of the container `Active` from its bottom round its right side to its top, with 4 bends. One graph does not give the
-    rule, so S9 takes it up with the container's border points.
+    of the container `Active` from its bottom round its right side to its top, with 4 bends. The probe file
+    `container-loop.txt`, 13 variants of that graph, gives the rule, which `SeparateRuns.RoundLoops` and
+    `SelfLoops.Round` follow (#708). ELK routes a loop round its node only when the node is an `IncludeChildren`
+    container whose border an edge crosses. Without such an edge, with an edge that only ends on the container, and on
+    the `SeparateChildren` containers of `state/parser-statediagram-019` and `state/parser-statediagram-colorindex-010`,
+    the loop stays on the side before, as above. The label does not change the route.
+  - Such a loop leaves the side after the container's layer and enters the side before it, as an edge from the
+    container to itself in the next layer would. It passes the side after the container across the layout direction
+    when an edge enters the container, the right in a graph laid out down, and the side before when edges only leave
+    it. Layouts 10 and 11 show the same laid out right.
+  - On a side where other edges meet the container, the loop's end follows the last of them by half the container's
+    base value, 12. On a side without, it sits halfway between the start of the container's content and the loop's end
+    on the other side: a child 40, 60, 100, 136, 200 or 300 wide puts it 16, 21, 31, 40, 56 or 81 past the padding. The
+    ends of k loops on one side are 12 apart, those of a side without other edges centred on that halfway point.
+  - The loop runs out the half base of the container's parent, 20 at the root, past the container on a side without
+    crossing edges, and 10 further on a side with them, past the room the crossing edges keep beside a container. Its
+    segment beside the container is 20 and half its widest label beyond it, and its labels are centred on that segment
+    and on the container. Each further loop runs 20 beyond the one before and its labels. The container's layer grows
+    by 20 on each side for each loop.
+  - The S7 entry of the stage measures routes the loops on ELK's boxes without `SeparateRuns`, so it does not give a
+    loop its fixed ends and still misses the two cases. The whole engine draws both as ELK does, and the measures "E Whole
+    engine" and S5 count them.
+  - Layouts 7, 8 and 10 still differ from ELK inside the container: the run of a container with two children, one of
+    which no edge reaches, and the header of a container laid out right. The loops follow the engine's box there.
 
 ### S8 Labels
 
@@ -1481,8 +1503,8 @@ the type's ledger for L3, and the `pass` lines of `corpus/l4` for L4.
 - **Probe graphs.** `tests/SplashTheMusical.Conformance/Fixtures/elk-probes`: `label-layer.txt`, `order-tie.txt`,
   `components.txt`, `self-loop.txt`, `layer-alignment.txt`, `ports.txt`, from step 6 `port-alignment.txt` and from
   step 7 `routing.txt`, from step 8 `labels.txt`, from step 9 `clusters.txt`, from step 10 `separate.txt`, from
-  the step that placed nested graphs in S5 `crossing-ports.txt`, from #425 `separate-ties.txt` and from #428
-  `port-center.txt`. `mise run elk-probe <file>` prints ELK's
+  the step that placed nested graphs in S5 `crossing-ports.txt`, from #425 `separate-ties.txt`, from #428
+  `port-center.txt` and from #708 `container-loop.txt`. `mise run elk-probe <file>` prints ELK's
   layout of each.
 - **Differential run.** `mise run elk-diff [graphs] [seed] --engine <target> --nested <share>` sends seeded random
   graphs to the probe and shrinks each one ELK and the target differ on to the smallest that still differs, in
