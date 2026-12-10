@@ -34,7 +34,7 @@ as one module, library or package. Each lies over the ones it uses, as the .NET 
 | Unit | .NET projects | Licence | Uses |
 |---|---|---|---|
 | `layout` | `SplashTheMusical.Layout`, `SplashTheMusical.Common` | MIT | nothing |
-| `rrk` | `ReindeerRenderingKernel` | `EPL-2.0 OR GPL-3.0-or-later` | `layout` |
+| `rrk` | `SplashTheMusical.ReindeerRenderingKernel` | `EPL-2.0 OR GPL-3.0-or-later` | `layout` |
 | `stm` | `SplashTheMusical` | MIT | `layout`, `rrk` |
 
 - **The engine is a unit of its own**, because it is a derived work of ELK in every language, as

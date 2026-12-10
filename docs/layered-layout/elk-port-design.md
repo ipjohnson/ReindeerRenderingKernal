@@ -2,7 +2,7 @@
 
 On 2026-12-10 the owner decided that STM's layered engine becomes a port of ELK, under the rules of
 [elk-port.md](elk-port.md), so that STM lays out a graph diagram exactly as mermaid.js with ELK does. The same day, at
-19:54 UTC, the owner directed that the port is a new engine written from ELK's source in the `ReindeerRenderingKernel`
+19:54 UTC, the owner directed that the port is a new engine written from ELK's source in the `SplashTheMusical.ReindeerRenderingKernel`
 project, not a patch of the current engine's stages, and that it is written in a subset of C# that can later be
 transpiled to TypeScript and Dart. This document is the design of that engine. It was written from ELK's Java source at
 the pinned version, read outside the repository, and from the recordings. None of ELK's source is committed.
