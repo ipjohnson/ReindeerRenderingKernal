@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
+
 namespace SplashTheMusical.Layout.Layered;
 
 /// <summary>
