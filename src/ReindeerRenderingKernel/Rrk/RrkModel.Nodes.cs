@@ -18,6 +18,12 @@ internal sealed partial class RrkModel
 	private int[] _nodeExtPortSide = new int[FirstLength];
 	private int[] _nodeLabelPlacement = new int[FirstLength];
 	private bool[] _nodeCompound = new bool[FirstLength];
+	private int[] _nodePortConstraints = new int[FirstLength];
+	private int[] _nodeOriginEdge = new int[FirstLength];
+	private int[] _nodeRepresentedLabels = new int[FirstLength];
+	private int[] _nodeLongEdgeSource = new int[FirstLength];
+	private int[] _nodeLongEdgeTarget = new int[FirstLength];
+	private bool[] _nodeLongEdgeHasLabelDummies = new bool[FirstLength];
 	public double[] NodeX = new double[FirstLength];
 	public double[] NodeY = new double[FirstLength];
 	public double[] NodeWidth = new double[FirstLength];
@@ -54,6 +60,12 @@ internal sealed partial class RrkModel
 		_nodeExtPortSide[node] = (int)PortSide.Undefined;
 		_nodeLabelPlacement[node] = 0;
 		_nodeCompound[node] = false;
+		_nodePortConstraints[node] = (int)PortConstraints.Undefined;
+		_nodeOriginEdge[node] = -1;
+		_nodeRepresentedLabels[node] = -1;
+		_nodeLongEdgeSource[node] = -1;
+		_nodeLongEdgeTarget[node] = -1;
+		_nodeLongEdgeHasLabelDummies[node] = false;
 		NodeX[node] = 0.0;
 		NodeY[node] = 0.0;
 		NodeWidth[node] = 0.0;
@@ -150,6 +162,36 @@ internal sealed partial class RrkModel
 
 	public void SetNodeLabelPlacementBits(int node, int bits) => _nodeLabelPlacement[node] = bits;
 
+	/// <summary>The node's <c>portConstraints</c>, which mermaid leaves <see cref="PortConstraints.Undefined"/> and ELK sets on its dummies.</summary>
+	public PortConstraints NodePortConstraints(int node) => (PortConstraints)_nodePortConstraints[node];
+
+	public void SetPortConstraints(int node, PortConstraints constraints) => _nodePortConstraints[node] = (int)constraints;
+
+	/// <summary>The edge a dummy stands for, ELK's <c>ORIGIN</c> of a label dummy, or -1.</summary>
+	public int NodeOriginEdge(int node) => _nodeOriginEdge[node];
+
+	public void SetNodeOriginEdge(int node, int edge) => _nodeOriginEdge[node] = edge;
+
+	/// <summary>The list of the labels a label dummy stands for, ELK's <c>REPRESENTED_LABELS</c>, or -1.</summary>
+	public int RepresentedLabels(int node) => _nodeRepresentedLabels[node];
+
+	public void SetRepresentedLabels(int node, int list) => _nodeRepresentedLabels[node] = list;
+
+	/// <summary>The port a dummy's long edge leaves, ELK's <c>LONG_EDGE_SOURCE</c>, or -1.</summary>
+	public int LongEdgeSource(int node) => _nodeLongEdgeSource[node];
+
+	public void SetLongEdgeSource(int node, int port) => _nodeLongEdgeSource[node] = port;
+
+	/// <summary>The port a dummy's long edge enters, ELK's <c>LONG_EDGE_TARGET</c>, or -1.</summary>
+	public int LongEdgeTarget(int node) => _nodeLongEdgeTarget[node];
+
+	public void SetLongEdgeTarget(int node, int port) => _nodeLongEdgeTarget[node] = port;
+
+	/// <summary>Whether a dummy's long edge has a label dummy, ELK's <c>LONG_EDGE_HAS_LABEL_DUMMIES</c>.</summary>
+	public bool LongEdgeHasLabelDummies(int node) => _nodeLongEdgeHasLabelDummies[node];
+
+	public void SetLongEdgeHasLabelDummies(int node, bool has) => _nodeLongEdgeHasLabelDummies[node] = has;
+
 	/// <summary>
 	/// Whether <paramref name="node"/> is in the nested graph of <paramref name="ancestor"/> or of one of its descendants,
 	/// as <c>LGraphUtil.isDescendant</c>.
@@ -189,6 +231,12 @@ internal sealed partial class RrkModel
 		_nodeExtPortSide = RrkScratch.GrowInts(_nodeExtPortSide, length);
 		_nodeLabelPlacement = RrkScratch.GrowInts(_nodeLabelPlacement, length);
 		_nodeCompound = RrkScratch.GrowBools(_nodeCompound, length);
+		_nodePortConstraints = RrkScratch.GrowInts(_nodePortConstraints, length);
+		_nodeOriginEdge = RrkScratch.GrowInts(_nodeOriginEdge, length);
+		_nodeRepresentedLabels = RrkScratch.GrowInts(_nodeRepresentedLabels, length);
+		_nodeLongEdgeSource = RrkScratch.GrowInts(_nodeLongEdgeSource, length);
+		_nodeLongEdgeTarget = RrkScratch.GrowInts(_nodeLongEdgeTarget, length);
+		_nodeLongEdgeHasLabelDummies = RrkScratch.GrowBools(_nodeLongEdgeHasLabelDummies, length);
 		NodeX = RrkScratch.GrowDoubles(NodeX, length);
 		NodeY = RrkScratch.GrowDoubles(NodeY, length);
 		NodeWidth = RrkScratch.GrowDoubles(NodeWidth, length);
