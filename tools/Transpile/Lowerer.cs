@@ -27,9 +27,10 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 	private readonly Dictionary<ILocalSymbol, bool> _nullableLocals = new(SymbolEqualityComparer.Default);
 	private readonly Dictionary<string, string> _unitOfPath = units.SelectMany(unit => unit.Sources.Select(source => (source.Path, unit.Name)))
 		.ToDictionary(pair => pair.Path, pair => pair.Name, StringComparer.Ordinal);
-	private readonly Dictionary<string, SortedSet<(string Unit, string Type, bool IsDelegate)>> _imports =
-		units.ToDictionary(unit => unit.Name, _ => new SortedSet<(string, string, bool)>());
+	private readonly Dictionary<string, SortedSet<(string Unit, string Type, bool IsDelegate)>> _imports = [];
 	private Unit _unit = null!;
+	private string _declaring = null!;
+	private bool _staticInitializer;
 	private SemanticModel _model = null!;
 	private INamedTypeSymbol _type = null!;
 	private bool _returnsSpan;
@@ -50,11 +51,12 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 
 	private readonly record struct Triple(Expr Array, Expr Offset, Expr Count);
 
-	public List<Module> Lower() => [.. units.Select(LowerUnit)];
+	public List<LoweredUnit> Lower() => [.. units.Select(LowerUnit)];
 
-	private Module LowerUnit(Unit unit)
+	private LoweredUnit LowerUnit(Unit unit)
 	{
 		_unit = unit;
+		_imports.Clear();
 		var classes = new List<ClassDecl>();
 		var delegates = new List<DelegateDecl>();
 		var merged = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
@@ -71,14 +73,17 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 					case TypeDeclarationSyntax type:
 						// A partial type is lowered once, from all its parts, where its first part is.
 						var symbol = _model.GetDeclaredSymbol(type)!;
+						_declaring = symbol.Name;
 						if (merged.Add(symbol) && LowerType(symbol) is { } lowered)
 							classes.Add(lowered);
 						break;
 					case DelegateDeclarationSyntax declaration:
+						_declaring = declaration.Identifier.Text;
 						var invoke = _model.GetDeclaredSymbol(declaration)!.DelegateInvokeMethod!;
 						delegates.Add(new DelegateDecl(declaration.Identifier.Text, Parameters(invoke, declaration), Map(invoke.ReturnType, declaration)));
 						break;
 					case EnumDeclarationSyntax declaration:
+						_declaring = declaration.Identifier.Text;
 						if (LowerEnum(declaration) is { } constants)
 							classes.Add(constants);
 						break;
@@ -86,20 +91,26 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 			}
 		}
 
-		var imports = _imports[unit.Name].GroupBy(import => import.Unit)
-			.Select(group => new Import(group.Key, [.. group.Select(import => import.Type)], [.. group.Where(import => import.IsDelegate).Select(import => import.Type)]));
-		return new Module(unit.Name, classes, delegates, [.. imports]);
+		var imports = classes.Select(declaration => declaration.Identifier).Concat(delegates.Select(declaration => declaration.Identifier)).Distinct().ToDictionary(
+			name => name,
+			name => (IReadOnlyList<Import>)[.. _imports.GetValueOrDefault(name, []).GroupBy(import => import.Unit).Select(group =>
+				new Import(group.Key, [.. group.Select(import => import.Type)], [.. group.Where(import => import.IsDelegate).Select(import => import.Type)]))]);
+		return new LoweredUnit(unit.Name, classes, delegates, imports);
 	}
 
-	/// <summary>The name of a type of the sources, which the unit being lowered takes from the type's unit.</summary>
+	/// <summary>The name of a type of the sources, which the type being lowered takes from the type's unit.</summary>
 	private string Owner(INamedTypeSymbol type, SyntaxNode at)
 	{
 		var path = type.DeclaringSyntaxReferences.FirstOrDefault()?.SyntaxTree.FilePath;
-		if (path is null || !_unitOfPath.TryGetValue(path, out var owner) || owner == _unit.Name)
+		if (path is null || !_unitOfPath.TryGetValue(path, out var owner) || type.Name == _declaring)
 			return type.Name;
-		if (!_unit.Uses.Contains(owner))
+		if (owner != _unit.Name && !_unit.Uses.Contains(owner))
 			Report(at, "unit", $"{type.Name} is in the unit {owner}, which the unit {_unit.Name} does not use.");
-		_imports[_unit.Name].Add((owner, type.Name, type.TypeKind == TypeKind.Delegate));
+		if (_staticInitializer && owner == _unit.Name)
+			Report(at, "load", $"A static field's value names {type.Name}, which TypeScript may not have loaded yet.");
+		if (!_imports.TryGetValue(_declaring, out var imports))
+			_imports[_declaring] = imports = [];
+		imports.Add((owner, type.Name, type.TypeKind == TypeKind.Delegate));
 		return type.Name;
 	}
 
@@ -326,9 +337,11 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 			}
 
 			_arrayData = field.IsStatic && field.IsReadOnly;
-			fields.Add(new FieldDecl(
-				field.Name, Map(field.Type, variable), field.IsStatic || field.IsConst, field.IsReadOnly || field.IsConst, isPrivate,
-				initializer is null ? null : LowerValue(initializer)));
+			var type = Map(field.Type, variable);
+			_staticInitializer = field.IsStatic;
+			var value = initializer is null ? null : LowerValue(initializer);
+			_staticInitializer = false;
+			fields.Add(new FieldDecl(field.Name, type, field.IsStatic || field.IsConst, field.IsReadOnly || field.IsConst, isPrivate, value));
 			_arrayData = false;
 		}
 	}

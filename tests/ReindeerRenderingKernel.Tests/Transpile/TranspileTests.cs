@@ -116,6 +116,28 @@ public sealed class TranspileTests
 		result.Files.Keys.Should().Contain("java/stm/rrk/RrkScratch.java");
 		result.Files.Keys.Should().Contain("java/stm/samples/SpanText.java");
 		result.Files.Keys.Should().Contain("java/stm/probe/TranspileProbe.java");
+		result.Files.Keys.Should().Contain("ts/rrk/RrkScratch.ts");
+		result.Files.Keys.Should().Contain("dart/rrk/rrk_scratch.dart");
+	}
+
+	[Test]
+	public void EachTypeIsAFileOfItsOwnWithTheImportsItUses()
+	{
+		var source = new SourceFile(
+			"Sample.cs",
+			"internal delegate int Step(int value);\n\ninternal static class Other\n{\n\tpublic static int One() => 1;\n}\n\ninternal static class Sample\n{\n\tpublic static int Two(Step step) => step(Other.One());\n}\n");
+
+		var result = Transpiler.Run([source]);
+
+		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
+		result.Files["ts/stm.ts"].Should().Contain("export type { Step } from './stm/Step.ts';");
+		result.Files["ts/stm.ts"].Should().Contain("export { Sample } from './stm/Sample.ts';");
+		result.Files["ts/stm/Sample.ts"].Should().Contain("import { Other } from './Other.ts';");
+		result.Files["ts/stm/Sample.ts"].Should().Contain("import { type Step } from './Step.ts';");
+		result.Files["ts/stm/Other.ts"].Should().NotContain("import { Sample }");
+		result.Files["dart/stm.dart"].Should().Contain("part 'stm/sample.dart';");
+		result.Files["dart/stm/sample.dart"].Should().Contain("part of '../stm.dart';");
+		result.Files["java/stm/stm/Sample.java"].Should().NotContain("import stm.stm.");
 	}
 
 	/// <summary>
@@ -149,7 +171,7 @@ public sealed class TranspileTests
 
 		Single(refused.Problems).Should().Be(new Problem("Above.cs", 3, "unit", "Below is in the unit below, which the unit above does not use."));
 		allowed.Problems.Should().BeEmpty($"{string.Join('\n', allowed.Problems)}");
-		allowed.Files["ts/above.ts"].Should().Contain("import { Below } from './below.ts';");
+		allowed.Files["ts/above/Above.ts"].Should().Contain("import { Below } from '../below/Below.ts';");
 		allowed.Files["dart/above.dart"].Should().Contain("import 'below.dart';");
 		allowed.Files["java/stm/above/Above.java"].Should().Contain("import stm.below.Below;");
 		circular.Problems.Select(problem => problem.Rule).Should().Equal(["unit", "unit"]);
@@ -216,6 +238,7 @@ public sealed class TranspileTests
 	[Arguments("internal sealed class Sample\n{\n\tpublic Sample()\n\t\t: this(1)\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n}\n", "overload", 3)]
 	[Arguments("internal sealed class Sample\n{\n\tpublic Sample()\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n\n\tpublic int OfInt() => 1;\n}\n", "overload", 7)]
 	[Arguments("internal enum Wide : long\n{\n\tOne,\n}\n", "type", 1)]
+	[Arguments("internal sealed class Other\n{\n}\n\ninternal static class Sample\n{\n\tprivate static readonly Other Shared = new Other();\n}\n", "load", 7)]
 	[Arguments("internal static partial class Sample\n{\n\tstatic partial void Hook();\n}\n", "member", 3)]
 	[Arguments("internal ref struct Cursor\n{\n\tpublic int At;\n}\n\ninternal static class Sample\n{\n\tpublic static int Read(Cursor cursor) => cursor.At;\n}\n", "struct-copy", 8)]
 	public void AConstructOutsideTheSubsetIsRefusedInItsFile(string source, string rule, int line)
@@ -237,8 +260,8 @@ public sealed class TranspileTests
 		var split = Transpiler.Run([new Unit("below", [], [first]), new Unit("above", ["below"], [second])]);
 
 		merged.Problems.Should().BeEmpty($"{string.Join('\n', merged.Problems)}");
-		merged.Files["ts/stm.ts"].Split("export class Both").Length.Should().Be(2);
-		merged.Files["dart/stm.dart"].Should().Contain("static int two()");
+		merged.Files["ts/stm/Both.ts"].Split("export class Both").Length.Should().Be(2);
+		merged.Files["dart/stm/both.dart"].Should().Contain("static int two()");
 		merged.Files["java/stm/stm/Both.java"].Should().Contain("public static int one()");
 		split.Problems.Where(problem => problem.Rule == "unit").Should().NotBeEmpty($"{string.Join('\n', split.Problems)}");
 		split.Files.Should().BeEmpty();

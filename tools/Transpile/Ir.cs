@@ -208,13 +208,30 @@ internal sealed record ClassDecl(
 internal sealed record DelegateDecl(string Identifier, IReadOnlyList<Parameter> Parameters, IrType ReturnType);
 
 /// <summary>
-/// The types one unit takes from another unit it uses. <see cref="Delegates"/> are those of them that are delegates,
-/// which TypeScript imports as types only.
+/// The types one type takes from a unit, its own or one its unit uses. <see cref="Delegates"/> are those of them that
+/// are delegates, which TypeScript imports as types only.
 /// </summary>
 internal sealed record Import(string Unit, IReadOnlyList<string> Types, IReadOnlyList<string> Delegates);
 
-/// <summary>What one unit declares. Each target writes a unit as one module, library or package.</summary>
-internal sealed record Module(string Unit, IReadOnlyList<ClassDecl> Classes, IReadOnlyList<DelegateDecl> Delegates, IReadOnlyList<Import> Imports);
+/// <summary>What one unit declares, and the imports of each of its types by the type's name.</summary>
+internal sealed record LoweredUnit(
+	string Unit, IReadOnlyList<ClassDecl> Classes, IReadOnlyList<DelegateDecl> Delegates, IReadOnlyDictionary<string, IReadOnlyList<Import>> Imports)
+{
+	/// <summary>Each type as the one declaration of a file, delegates first.</summary>
+	public IEnumerable<Module> Files() =>
+		Delegates.Select(declaration => new Module(Unit, [], [declaration], Imports[declaration.Identifier]))
+			.Concat(Classes.Select(declaration => new Module(Unit, [declaration], [], Imports[declaration.Identifier])));
+
+	/// <summary>The units other than this one that its types import from, in order.</summary>
+	public IEnumerable<string> UsedUnits() =>
+		Imports.Values.SelectMany(imports => imports).Select(import => import.Unit).Where(unit => unit != Unit).Distinct().Order(StringComparer.Ordinal);
+}
+
+/// <summary>What one file holds: one type of a unit, and the types it imports.</summary>
+internal sealed record Module(string Unit, IReadOnlyList<ClassDecl> Classes, IReadOnlyList<DelegateDecl> Delegates, IReadOnlyList<Import> Imports)
+{
+	public string Identifier => Delegates is [var declaration] ? declaration.Identifier : Classes[0].Identifier;
+}
 
 /// <summary>A construct the transpiler does not lower, with the place and the rule of docs/transpile/subset.md.</summary>
 public sealed record Problem(string File, int Line, string Rule, string Text)
