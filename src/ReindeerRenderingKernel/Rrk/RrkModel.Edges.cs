@@ -16,9 +16,13 @@ internal sealed partial class RrkModel
 	public double[] EdgeTargetOffsetX = new double[FirstLength];
 	public double[] EdgeTargetOffsetY = new double[FirstLength];
 
+	/// <summary>The edge's <c>edge.thickness</c>, ELK's default 1, which mermaid does not set.</summary>
+	public double[] EdgeThickness = new double[FirstLength];
+
 	private int _labelCount;
 	private int[] _labelOrigin = new int[FirstLength];
 	private int[] _labelPlacement = new int[FirstLength];
+	private int[] _labelEndLabelEdge = new int[FirstLength];
 	public double[] LabelX = new double[FirstLength];
 	public double[] LabelY = new double[FirstLength];
 	public double[] LabelWidth = new double[FirstLength];
@@ -50,6 +54,7 @@ internal sealed partial class RrkModel
 			_edgeHasTargetOffset = RrkScratch.GrowBools(_edgeHasTargetOffset, edge + 1);
 			EdgeTargetOffsetX = RrkScratch.GrowDoubles(EdgeTargetOffsetX, edge + 1);
 			EdgeTargetOffsetY = RrkScratch.GrowDoubles(EdgeTargetOffsetY, edge + 1);
+			EdgeThickness = RrkScratch.GrowDoubles(EdgeThickness, edge + 1);
 		}
 
 		_edgeSource[edge] = -1;
@@ -62,6 +67,7 @@ internal sealed partial class RrkModel
 		_edgeHasTargetOffset[edge] = false;
 		EdgeTargetOffsetX[edge] = 0.0;
 		EdgeTargetOffsetY[edge] = 0.0;
+		EdgeThickness[edge] = 1.0;
 		_edgeCount = edge + 1;
 		return edge;
 	}
@@ -106,6 +112,21 @@ internal sealed partial class RrkModel
 	}
 
 	public int EdgeLabels(int edge) => _edgeLabels[edge];
+
+	/// <summary>
+	/// Gives <paramref name="target"/> the properties of <paramref name="source"/>, as <c>LEdge.copyProperties</c>: its
+	/// origin, model order, coordinate system origin, target offset and thickness.
+	/// </summary>
+	public void CopyEdgeProperties(int source, int target)
+	{
+		_edgeOrigin[target] = _edgeOrigin[source];
+		_edgeModelOrder[target] = _edgeModelOrder[source];
+		_edgeCoordinateOrigin[target] = _edgeCoordinateOrigin[source];
+		_edgeHasTargetOffset[target] = _edgeHasTargetOffset[source];
+		EdgeTargetOffsetX[target] = EdgeTargetOffsetX[source];
+		EdgeTargetOffsetY[target] = EdgeTargetOffsetY[source];
+		EdgeThickness[target] = EdgeThickness[source];
+	}
 
 	/// <summary>The edge of <see cref="RrkGraph"/> the edge stands for, ELK's <c>ORIGIN</c>, or -1.</summary>
 	public int EdgeOrigin(int edge) => _edgeOrigin[edge];
@@ -172,10 +193,12 @@ internal sealed partial class RrkModel
 			LabelHeight = RrkScratch.GrowDoubles(LabelHeight, label + 1);
 			_labelOrigin = RrkScratch.GrowInts(_labelOrigin, label + 1);
 			_labelPlacement = RrkScratch.GrowInts(_labelPlacement, label + 1);
+			_labelEndLabelEdge = RrkScratch.GrowInts(_labelEndLabelEdge, label + 1);
 		}
 
 		_labelOrigin[label] = -1;
 		_labelPlacement[label] = (int)EdgeLabelPlacement.Center;
+		_labelEndLabelEdge[label] = -1;
 		LabelX[label] = 0.0;
 		LabelY[label] = 0.0;
 		LabelWidth[label] = 0.0;
@@ -193,6 +216,11 @@ internal sealed partial class RrkModel
 	public EdgeLabelPlacement LabelPlacement(int label) => (EdgeLabelPlacement)_labelPlacement[label];
 
 	public void SetLabelPlacement(int label, EdgeLabelPlacement placement) => _labelPlacement[label] = (int)placement;
+
+	/// <summary>The edge an end label was first given to, ELK's <c>END_LABEL_EDGE</c>, or -1 where it is not set.</summary>
+	public int EndLabelEdge(int label) => _labelEndLabelEdge[label];
+
+	public void SetEndLabelEdge(int label, int edge) => _labelEndLabelEdge[label] = edge;
 
 	/// <summary>A new point of a <c>KVectorChain</c>, such as an edge's bend point.</summary>
 	public int AddPoint(double x, double y)

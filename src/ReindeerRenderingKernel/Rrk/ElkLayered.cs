@@ -13,6 +13,9 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <see cref="LayerSizeAndGraphHeightCalculator"/>. Until layering is built every node stays out of the layers, where
 /// the last three look for them.
 /// <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of <see cref="DoLayout"/> are gaps too.
+/// <see cref="LabelDummyInserter"/> and <see cref="NetworkSimplexLayerer"/> are built and are gaps here still: the
+/// network simplex needs a graph without cycles and without edges across a container's border, which the cycle breaker
+/// and the compound graph preprocessor make, and neither is built yet.
 /// </remarks>
 internal sealed class ElkLayered
 {

@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 22;
+	public const int Count = 23;
 
 	public static int Run(int index) => index switch
 	{
@@ -35,7 +35,8 @@ internal static class TranspileProbe
 		17 => RandomLongs(),
 		18 => Model(),
 		19 => ImportAndExport(),
-		20 => Driver(),
+		20 => Layering(),
+		21 => Driver(),
 		_ => Sizes(),
 	};
 
@@ -590,6 +591,101 @@ internal static class TranspileProbe
 		}
 
 		return sum;
+	}
+
+	/// <summary>
+	/// The network simplex on a chain long enough to lose its subtrees and on a graph whose feasible tree it improves,
+	/// then the label dummies and the layers of a graph of two components, twice on one model.
+	/// </summary>
+	private static int Layering()
+	{
+		var sum = 0;
+		var simplex = new NetworkSimplex();
+		simplex.Reset();
+		for (var i = 0; i < 45; i++)
+			simplex.AddNode(i);
+		for (var i = 0; i + 1 < 45; i++)
+			simplex.AddEdge(1, 1, i, i + 1);
+		simplex.AddEdge(1, 2, 3, 30);
+		simplex.WithBalancing(true);
+		simplex.Execute();
+		for (var i = 0; i < simplex.NodeCount; i++)
+		{
+			sum = Mix(sum, simplex.NodeAt(i));
+			sum = Mix(sum, simplex.Layer(simplex.NodeAt(i)));
+		}
+
+		simplex.Reset();
+		for (var i = 0; i < 6; i++)
+			simplex.AddNode(i);
+		simplex.AddEdge(1, 1, 0, 1);
+		simplex.AddEdge(1, 1, 0, 2);
+		simplex.AddEdge(1, 1, 1, 4);
+		simplex.AddEdge(1, 1, 1, 5);
+		simplex.AddEdge(1, 1, 2, 3);
+		simplex.AddEdge(1, 1, 3, 4);
+		simplex.AddEdge(1, 1, 3, 5);
+		simplex.AddEdge(1, 1, 4, 5);
+		simplex.Execute();
+		for (var i = 0; i < 6; i++)
+			sum = Mix(sum, simplex.Layer(i));
+
+		var model = new RrkModel();
+		var inserter = new LabelDummyInserter();
+		var layerer = new NetworkSimplexLayerer();
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			model.SetGraphDirection(graph, round == 0 ? Direction.Right : Direction.Down);
+			var nodes = new int[7];
+			for (var i = 0; i < 7; i++)
+			{
+				nodes[i] = model.AddNode(graph);
+				model.Lists.Add(model.LayerlessNodes(graph), nodes[i]);
+			}
+
+			ProbeEdge(model, nodes[0], nodes[1], 30.5, 12);
+			ProbeEdge(model, nodes[1], nodes[2], 0, 0);
+			ProbeEdge(model, nodes[0], nodes[2], 8, 4.25);
+			ProbeEdge(model, nodes[2], nodes[3], 0, 0);
+			ProbeEdge(model, nodes[3], nodes[3], 5, 5);
+			ProbeEdge(model, nodes[4], nodes[5], 0, 0);
+			ProbeEdge(model, nodes[5], nodes[6], 0, 0);
+			inserter.Process(model, graph);
+			layerer.Process(model, graph);
+			var layers = model.Layers(graph);
+			for (var l = 0; l < model.Lists.Count(layers); l++)
+			{
+				var members = model.LayerNodes(model.Lists.Get(layers, l));
+				for (var i = 0; i < model.Lists.Count(members); i++)
+				{
+					var node = model.Lists.Get(members, i);
+					sum = Mix(sum, node * 100 + l);
+					sum = Mix(sum, Code(model.NodeWidth[node]) + Code(model.NodeHeight[node]));
+				}
+			}
+		}
+
+		return sum;
+	}
+
+	private static void ProbeEdge(RrkModel model, int source, int target, double labelWidth, double labelHeight)
+	{
+		var edge = model.AddEdge();
+		var from = model.AddPort();
+		model.SetNode(from, source);
+		var to = model.AddPort();
+		model.SetNode(to, target);
+		model.SetSource(edge, from);
+		model.SetTarget(edge, to);
+		if (labelWidth > 0)
+		{
+			var label = model.AddLabel();
+			model.LabelWidth[label] = labelWidth;
+			model.LabelHeight[label] = labelHeight;
+			model.Lists.Add(model.EdgeLabels(edge), label);
+		}
 	}
 
 	private static int Driver()
