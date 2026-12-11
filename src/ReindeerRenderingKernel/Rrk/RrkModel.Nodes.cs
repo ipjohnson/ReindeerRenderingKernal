@@ -11,6 +11,9 @@ internal sealed partial class RrkModel
 	private int[] _nodePorts = new int[FirstLength];
 	private int[] _nodeLabels = new int[FirstLength];
 	private int[] _nodeNestedGraph = new int[FirstLength];
+	private int[] _nodeOrigin = new int[FirstLength];
+	private int[] _nodeModelOrder = new int[FirstLength];
+	private bool[] _nodeCompound = new bool[FirstLength];
 	public double[] NodeX = new double[FirstLength];
 	public double[] NodeY = new double[FirstLength];
 	public double[] NodeWidth = new double[FirstLength];
@@ -35,6 +38,9 @@ internal sealed partial class RrkModel
 		_nodePorts[node] = Lists.Create();
 		_nodeLabels[node] = Lists.Create();
 		_nodeNestedGraph[node] = -1;
+		_nodeOrigin[node] = -1;
+		_nodeModelOrder[node] = -1;
+		_nodeCompound[node] = false;
 		NodeX[node] = 0.0;
 		NodeY[node] = 0.0;
 		NodeWidth[node] = 0.0;
@@ -94,6 +100,38 @@ internal sealed partial class RrkModel
 	/// <summary>The graph of the node's children, or -1.</summary>
 	public int NestedGraph(int node) => _nodeNestedGraph[node];
 
+	/// <summary>The node of <see cref="RrkGraph"/> the node stands for, ELK's <c>ORIGIN</c>, or -1 for a dummy.</summary>
+	public int NodeOrigin(int node) => _nodeOrigin[node];
+
+	public void SetNodeOrigin(int node, int origin) => _nodeOrigin[node] = origin;
+
+	/// <summary>The node's <c>MODEL_ORDER</c>, or -1 where ELK sets none.</summary>
+	public int NodeModelOrder(int node) => _nodeModelOrder[node];
+
+	public void SetNodeModelOrder(int node, int order) => _nodeModelOrder[node] = order;
+
+	/// <summary>Whether the node has children in the input, ELK's <c>COMPOUND_NODE</c>.</summary>
+	public bool IsCompound(int node) => _nodeCompound[node];
+
+	public void SetCompound(int node, bool compound) => _nodeCompound[node] = compound;
+
+	/// <summary>
+	/// Whether <paramref name="node"/> is in the nested graph of <paramref name="ancestor"/> or of one of its descendants,
+	/// as <c>LGraphUtil.isDescendant</c>.
+	/// </summary>
+	public bool IsDescendant(int node, int ancestor)
+	{
+		var next = _graphParentNode[NodeGraph(node)];
+		while (next >= 0)
+		{
+			if (next == ancestor)
+				return true;
+			next = _graphParentNode[NodeGraph(next)];
+		}
+
+		return false;
+	}
+
 	/// <summary>The node's index in its layer, or -1, as <c>LNode.getIndex</c>.</summary>
 	public int NodeIndex(int node)
 	{
@@ -109,6 +147,9 @@ internal sealed partial class RrkModel
 		_nodePorts = RrkScratch.GrowInts(_nodePorts, length);
 		_nodeLabels = RrkScratch.GrowInts(_nodeLabels, length);
 		_nodeNestedGraph = RrkScratch.GrowInts(_nodeNestedGraph, length);
+		_nodeOrigin = RrkScratch.GrowInts(_nodeOrigin, length);
+		_nodeModelOrder = RrkScratch.GrowInts(_nodeModelOrder, length);
+		_nodeCompound = RrkScratch.GrowBools(_nodeCompound, length);
 		NodeX = RrkScratch.GrowDoubles(NodeX, length);
 		NodeY = RrkScratch.GrowDoubles(NodeY, length);
 		NodeWidth = RrkScratch.GrowDoubles(NodeWidth, length);

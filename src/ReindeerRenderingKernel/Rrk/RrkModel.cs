@@ -35,6 +35,10 @@ internal sealed partial class RrkModel
 	private int[] _graphParentNode = new int[FirstLength];
 	private int[] _graphLayerlessNodes = new int[FirstLength];
 	private int[] _graphLayers = new int[FirstLength];
+	private int[] _graphOrigin = new int[FirstLength];
+	private int[] _graphDirection = new int[FirstLength];
+	private int[] _graphProperties = new int[FirstLength];
+	private int[] _graphMaxModelOrderNodes = new int[FirstLength];
 	private bool[] _graphSpacingSet = new bool[FirstLength * SpacingOptions];
 	public double[] GraphWidth = new double[FirstLength];
 	public double[] GraphHeight = new double[FirstLength];
@@ -85,6 +89,10 @@ internal sealed partial class RrkModel
 		_graphParentNode[graph] = parentNode;
 		_graphLayerlessNodes[graph] = Lists.Create();
 		_graphLayers[graph] = Lists.Create();
+		_graphOrigin[graph] = -1;
+		_graphDirection[graph] = (int)Direction.Undefined;
+		_graphProperties[graph] = 0;
+		_graphMaxModelOrderNodes[graph] = 0;
 		GraphWidth[graph] = 0.0;
 		GraphHeight[graph] = 0.0;
 		GraphOffsetX[graph] = 0.0;
@@ -110,6 +118,34 @@ internal sealed partial class RrkModel
 
 	/// <summary>The list of the graph's layers.</summary>
 	public int Layers(int graph) => _graphLayers[graph];
+
+	/// <summary>The node of <see cref="RrkGraph"/> whose children the graph holds, ELK's <c>ORIGIN</c>, or -1.</summary>
+	public int GraphOrigin(int graph) => _graphOrigin[graph];
+
+	public void SetGraphOrigin(int graph, int origin) => _graphOrigin[graph] = origin;
+
+	/// <summary>The graph's <c>DIRECTION</c>.</summary>
+	public Direction GraphDirection(int graph) => (Direction)_graphDirection[graph];
+
+	public void SetGraphDirection(int graph, Direction direction) => _graphDirection[graph] = (int)direction;
+
+	/// <summary>Whether the graph's <c>GRAPH_PROPERTIES</c> hold the property.</summary>
+	public bool HasGraphProperty(int graph, GraphProperties property) => (_graphProperties[graph] & (1 << (int)property)) != 0;
+
+	public void AddGraphProperty(int graph, GraphProperties property) => _graphProperties[graph] |= 1 << (int)property;
+
+	/// <summary>The graph's <c>GRAPH_PROPERTIES</c> as bits, <c>1 &lt;&lt; property</c> each.</summary>
+	public int GraphPropertyBits(int graph) => _graphProperties[graph];
+
+	/// <summary>The graph's <c>MAX_MODEL_ORDER_NODES</c>: one more than its import's last node model order, or 0.</summary>
+	public int MaxModelOrderNodes(int graph) => _graphMaxModelOrderNodes[graph];
+
+	public void SetMaxModelOrderNodes(int graph, int count) => _graphMaxModelOrderNodes[graph] = count;
+
+	/// <summary>The graph's size with its padding, as <c>LGraph.getActualSize</c>.</summary>
+	public double ActualWidth(int graph) => GraphWidth[graph] + GraphPadding[graph * 4 + Left] + GraphPadding[graph * 4 + Right];
+
+	public double ActualHeight(int graph) => GraphHeight[graph] + GraphPadding[graph * 4 + Top] + GraphPadding[graph * 4 + Bottom];
 
 	/// <summary>The graph's value of the option: the one set on it, or ELK's default.</summary>
 	public double Spacing(int graph, SpacingOption option) => GraphSpacing[graph * SpacingOptions + (int)option];
@@ -156,6 +192,10 @@ internal sealed partial class RrkModel
 		_graphParentNode = RrkScratch.GrowInts(_graphParentNode, length);
 		_graphLayerlessNodes = RrkScratch.GrowInts(_graphLayerlessNodes, length);
 		_graphLayers = RrkScratch.GrowInts(_graphLayers, length);
+		_graphOrigin = RrkScratch.GrowInts(_graphOrigin, length);
+		_graphDirection = RrkScratch.GrowInts(_graphDirection, length);
+		_graphProperties = RrkScratch.GrowInts(_graphProperties, length);
+		_graphMaxModelOrderNodes = RrkScratch.GrowInts(_graphMaxModelOrderNodes, length);
 		_graphSpacingSet = RrkScratch.GrowBools(_graphSpacingSet, length * SpacingOptions);
 		GraphWidth = RrkScratch.GrowDoubles(GraphWidth, length);
 		GraphHeight = RrkScratch.GrowDoubles(GraphHeight, length);

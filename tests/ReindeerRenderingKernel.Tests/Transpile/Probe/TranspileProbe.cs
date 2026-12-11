@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 19;
+	public const int Count = 20;
 
 	public static int Run(int index) => index switch
 	{
@@ -33,7 +33,8 @@ internal static class TranspileProbe
 		15 => Sorts(),
 		16 => JavaMaths(),
 		17 => RandomLongs(),
-		_ => Model(),
+		18 => Model(),
+		_ => ImportAndExport(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -489,6 +490,102 @@ internal static class TranspileProbe
 		}
 
 		return Mix(sum, model.Lists.Items.Length);
+	}
+
+	/// <summary>
+	/// ELK's import and export twice on one scratch: a root with a leaf, a separate container and an including container
+	/// with a nested one, edges between levels with labels, the runs in ELK's order, and each export's numbers.
+	/// </summary>
+	private static int ImportAndExport()
+	{
+		var scratch = new RrkScratch();
+		var graph = scratch.Graph;
+		var model = scratch.Model;
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			graph.Reset();
+			var root = graph.AddNode(-1, 0, 0);
+			graph.SetDirection(root, Direction.Down);
+			graph.SetConsiderModelOrder(root, true);
+			graph.SetSpacingBase(root, 40);
+			var leaf = graph.AddNode(root, 10.5, 20);
+			var separate = graph.AddNode(root, 60, 40);
+			graph.SetHierarchy(separate, HierarchyHandling.SeparateChildren);
+			graph.SetMinimumSize(separate, 100, 0);
+			graph.SetNodeLabel(separate, 30, 19);
+			var inner = graph.AddNode(separate, 50, 30);
+			var container = graph.AddNode(root, 0, 0);
+			graph.SetNodeLabel(container, 9.34375, 19);
+			graph.SetSpacingBase(container, 24);
+			var child = graph.AddNode(container, 20, 10);
+			var nested = graph.AddNode(container, 0, 0);
+			var deep = graph.AddNode(nested, 30, 10);
+			graph.AddEdge(leaf, child);
+			graph.AddEdgeLabel(5, 5, EdgeLabelPlacement.Center, true, true);
+			graph.AddEdge(child, deep);
+			graph.AddEdge(deep, container);
+			graph.AddEdge(container, child);
+			graph.AddEdgeLabel(0, 0, EdgeLabelPlacement.Center, true, false);
+			graph.AddEdge(deep, deep);
+			graph.AddEdge(inner, inner);
+
+			var runs = graph.LayoutRuns();
+			for (var r = 0; r < runs; r++)
+			{
+				model.Reset();
+				var top = scratch.Importer.ImportGraph(graph, model, graph.Run(r));
+				model.GraphWidth[top] = 100.0 / 3;
+				model.GraphHeight[top] = 200;
+				model.GraphOffsetX[top] = 0.1;
+				for (var node = 0; node < model.NodeCount; node++)
+				{
+					model.NodeX[node] = node / 3.0;
+					model.NodeY[node] = node * 7.25;
+					model.NodeWidth[node] = 40 + node;
+					sum = Mix(sum, model.NodeModelOrder(node) * 100 + model.NodeOrigin(node));
+				}
+
+				for (var edge = 0; edge < model.EdgeCount; edge++)
+				{
+					model.Lists.Add(model.BendPoints(edge), model.AddPoint(edge * 0.3, 1.0 / (edge + 1)));
+					model.PortAnchorX[model.Source(edge)] = 0.7;
+					sum = Mix(sum, model.EdgeModelOrder(edge) * 100 + model.CoordinateSystemOrigin(edge));
+					sum = Mix(sum, model.Lists.Count(model.Ports(model.PortNode(model.Source(edge)))));
+				}
+
+				for (var g = 0; g < model.GraphCount; g++)
+				{
+					sum = Mix(sum, model.GraphPropertyBits(g));
+					sum = Mix(sum, Code(model.GraphPadding[g * 4]));
+				}
+
+				scratch.Transferrer.ApplyLayout(model, graph, top);
+			}
+
+			for (var node = 0; node < graph.NodeCount; node++)
+			{
+				sum = Mix(sum, Code(graph.X[node]));
+				sum = Mix(sum, Code(graph.Y[node]));
+				sum = Mix(sum, Code(graph.Width[node]));
+				sum = Mix(sum, Code(graph.Height[node]));
+			}
+
+			for (var edge = 0; edge < graph.EdgeCount; edge++)
+			{
+				sum = Mix(sum, graph.Container(edge));
+				for (var p = 0; p < graph.SectionPointCount(edge); p++)
+				{
+					sum = Mix(sum, Code(graph.PointX[graph.SectionStart(edge) + p]));
+					sum = Mix(sum, Code(graph.PointY[graph.SectionStart(edge) + p]));
+				}
+			}
+
+			for (var label = 0; label < graph.LabelCount; label++)
+				sum = Mix(sum, Code(graph.LabelX[label]) + Code(graph.LabelY[label]));
+		}
+
+		return sum;
 	}
 }
 

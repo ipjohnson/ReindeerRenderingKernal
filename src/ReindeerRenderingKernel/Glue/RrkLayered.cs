@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
+using SplashTheMusical.Layout.Layered;
+
+namespace SplashTheMusical.Layout.Rrk;
+
+/// <summary>
+/// The new engine's glue to the layered engine's public shape: it fills <see cref="RrkGraph"/> from a
+/// <see cref="LayeredInput"/> as mermaid gives ELK the graph, and reads a <see cref="LayeredLayout"/> from ELK's result
+/// in it. The records, lists and dictionaries of that shape are outside the transpiled subset, so this file is outside
+/// the folder <c>Rrk</c> that the unit <c>rrk</c> lists.
+/// </summary>
+internal static class RrkLayered
+{
+	/// <summary>
+	/// Fills <paramref name="graph"/> with the input's nodes in preorder, the root first, and its edges in order.
+	/// <paramref name="nodes"/> gets each node of the input at its id in the graph.
+	/// </summary>
+	public static void Fill(RrkGraph graph, LayeredInput input, List<LayeredNode> nodes)
+	{
+		graph.Reset();
+		nodes.Clear();
+		var index = new Dictionary<string, int>(StringComparer.Ordinal);
+		AddNode(graph, input.Root, -1, nodes, index);
+
+		// Mermaid sets considerModelOrder.strategy NODES_AND_EDGES on the root alone.
+		graph.SetConsiderModelOrder(0, true);
+
+		foreach (var edge in input.Edges)
+		{
+			graph.AddEdge(index[edge.Source], index[edge.Target]);
+			foreach (var label in edge.Labels)
+			{
+				var placement = label.Placement switch
+				{
+					LabelPlacement.Head => EdgeLabelPlacement.Head,
+					LabelPlacement.Tail => EdgeLabelPlacement.Tail,
+					_ => EdgeLabelPlacement.Center,
+				};
+
+				// A label of no size has text only when it is blank, so ELK leaves out the others as empty.
+				var text = label.Width > 0 || label.Height > 0 || label.Blank;
+				graph.AddEdgeLabel(label.Width, label.Height, placement, label.Inline, text);
+			}
+		}
+	}
+
+	/// <summary>
+	/// ELK's result in <paramref name="graph"/> as a <see cref="LayeredLayout"/>: every node's box relative to its parent,
+	/// and every edge's section and label boxes relative to the node that contains it. An edge without a section has no
+	/// points.
+	/// </summary>
+	public static LayeredLayout Layout(RrkGraph graph, IReadOnlyList<LayeredNode> nodes, LayeredInput input)
+	{
+		var boxes = new Dictionary<string, LayeredBox>(nodes.Count, StringComparer.Ordinal);
+		for (var node = 0; node < nodes.Count; node++)
+			boxes.TryAdd(nodes[node].Id, new LayeredBox(graph.X[node], graph.Y[node], graph.Width[node], graph.Height[node]));
+
+		var routes = new Dictionary<string, LayeredRoute>(input.Edges.Count, StringComparer.Ordinal);
+		for (var edge = 0; edge < input.Edges.Count; edge++)
+		{
+			var points = new LayeredPoint[Math.Max(graph.SectionPointCount(edge), 0)];
+			for (var i = 0; i < points.Length; i++)
+			{
+				var point = graph.SectionStart(edge) + i;
+				points[i] = new LayeredPoint(graph.PointX[point], graph.PointY[point]);
+			}
+
+			var labels = new LayeredBox[graph.EdgeLabelCount(edge)];
+			for (var i = 0; i < labels.Length; i++)
+			{
+				var label = graph.EdgeFirstLabel(edge) + i;
+				labels[i] = new LayeredBox(graph.LabelX[label], graph.LabelY[label], graph.LabelWidth[label], graph.LabelHeight[label]);
+			}
+
+			var container = graph.Container(edge);
+			routes.TryAdd(input.Edges[edge].Id, new LayeredRoute(container < 0 ? "" : nodes[container].Id, points, labels));
+		}
+
+		return new LayeredLayout(boxes, routes);
+	}
+
+	private static void AddNode(RrkGraph graph, LayeredNode node, int parent, List<LayeredNode> nodes, Dictionary<string, int> index)
+	{
+		var id = graph.AddNode(parent, node.Width, node.Height);
+		nodes.Add(node);
+		index.TryAdd(node.Id, id);
+		graph.SetFirstLayer(id, node.FirstLayer);
+		graph.SetCenterPorts(id, node.CenterPorts);
+		if (node.Graph is { } options)
+		{
+			graph.SetHierarchy(id, options.Hierarchy == LayeredHierarchy.SeparateChildren ? HierarchyHandling.SeparateChildren : HierarchyHandling.IncludeChildren);
+			graph.SetDirection(id, options.Direction switch
+			{
+				LayeredDirection.Up => Direction.Up,
+				LayeredDirection.Right => Direction.Right,
+				LayeredDirection.Left => Direction.Left,
+				_ => Direction.Down,
+			});
+			graph.SetSpacingBase(id, options.SpacingBase);
+			if (options.NodeNode is { } nodeNode)
+				graph.SetSpacing(id, SpacingOption.NodeNode, nodeNode);
+			if (options.EdgeEdge is { } edgeEdge)
+				graph.SetSpacing(id, SpacingOption.EdgeEdge, edgeEdge);
+			if (options.EdgeNodeBetweenLayers is { } edgeNode)
+				graph.SetSpacing(id, SpacingOption.EdgeNodeBetweenLayers, edgeNode);
+			if (options.Padding is { } padding)
+			{
+				graph.Padding[id * 4 + RrkModel.Top] = padding.Top;
+				graph.Padding[id * 4 + RrkModel.Bottom] = padding.Bottom;
+				graph.Padding[id * 4 + RrkModel.Left] = padding.Left;
+				graph.Padding[id * 4 + RrkModel.Right] = padding.Right;
+			}
+
+			graph.SetPortsSurrounding(id, options.PortsSurrounding);
+			if (options.MinimumSize is { } minimum)
+				graph.SetMinimumSize(id, minimum.Width, minimum.Height);
+			if (options.Header is { } header)
+				graph.SetNodeLabel(id, header.Width, header.Height);
+		}
+
+		foreach (var child in node.Children)
+			AddNode(graph, child, id, nodes, index);
+	}
+}

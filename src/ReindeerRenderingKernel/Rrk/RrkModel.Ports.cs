@@ -97,6 +97,11 @@ internal sealed partial class RrkModel
 
 	public void SetConnectedToExternalNodes(int port, bool connected) => _portConnectedToExternalNodes[port] = connected;
 
+	/// <summary>The anchor in its node's graph, as <c>LPort.getAbsoluteAnchor</c> sums the node's position, the port's and the anchor.</summary>
+	public double AbsoluteAnchorX(int port) => 0.0 + NodeX[_portNode[port]] + PortX[port] + PortAnchorX[port];
+
+	public double AbsoluteAnchorY(int port) => 0.0 + NodeY[_portNode[port]] + PortY[port] + PortAnchorY[port];
+
 	/// <summary>The list of the edges that enter the port, in the order their targets were set.</summary>
 	public int Incoming(int port) => _portIncoming[port];
 

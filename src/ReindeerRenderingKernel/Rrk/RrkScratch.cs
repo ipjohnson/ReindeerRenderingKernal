@@ -16,6 +16,13 @@ internal sealed class RrkScratch
 	/// <summary>The graph model of a run, which the run resets and fills.</summary>
 	public readonly RrkModel Model = new RrkModel();
 
+	/// <summary>The graph mermaid gives ELK, which the runs import from and write their results to.</summary>
+	public readonly RrkGraph Graph = new RrkGraph();
+
+	public readonly ElkGraphImporter Importer = new ElkGraphImporter();
+
+	public readonly ElkGraphLayoutTransferrer Transferrer = new ElkGraphLayoutTransferrer();
+
 	/// <summary>The length of the array <see cref="Sort"/> works in, which a test reads to see that it grew.</summary>
 	public int SortLength => _sort.Length;
 

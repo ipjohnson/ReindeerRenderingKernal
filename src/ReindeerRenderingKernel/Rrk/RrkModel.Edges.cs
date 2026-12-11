@@ -9,8 +9,15 @@ internal sealed partial class RrkModel
 	private int[] _edgeTarget = new int[FirstLength];
 	private int[] _edgeLabels = new int[FirstLength];
 	private int[] _edgeBendPoints = new int[FirstLength];
+	private int[] _edgeOrigin = new int[FirstLength];
+	private int[] _edgeModelOrder = new int[FirstLength];
+	private int[] _edgeCoordinateOrigin = new int[FirstLength];
+	private bool[] _edgeHasTargetOffset = new bool[FirstLength];
+	public double[] EdgeTargetOffsetX = new double[FirstLength];
+	public double[] EdgeTargetOffsetY = new double[FirstLength];
 
 	private int _labelCount;
+	private int[] _labelOrigin = new int[FirstLength];
 	public double[] LabelX = new double[FirstLength];
 	public double[] LabelY = new double[FirstLength];
 	public double[] LabelWidth = new double[FirstLength];
@@ -36,12 +43,24 @@ internal sealed partial class RrkModel
 			_edgeTarget = RrkScratch.GrowInts(_edgeTarget, edge + 1);
 			_edgeLabels = RrkScratch.GrowInts(_edgeLabels, edge + 1);
 			_edgeBendPoints = RrkScratch.GrowInts(_edgeBendPoints, edge + 1);
+			_edgeOrigin = RrkScratch.GrowInts(_edgeOrigin, edge + 1);
+			_edgeModelOrder = RrkScratch.GrowInts(_edgeModelOrder, edge + 1);
+			_edgeCoordinateOrigin = RrkScratch.GrowInts(_edgeCoordinateOrigin, edge + 1);
+			_edgeHasTargetOffset = RrkScratch.GrowBools(_edgeHasTargetOffset, edge + 1);
+			EdgeTargetOffsetX = RrkScratch.GrowDoubles(EdgeTargetOffsetX, edge + 1);
+			EdgeTargetOffsetY = RrkScratch.GrowDoubles(EdgeTargetOffsetY, edge + 1);
 		}
 
 		_edgeSource[edge] = -1;
 		_edgeTarget[edge] = -1;
 		_edgeLabels[edge] = Lists.Create();
 		_edgeBendPoints[edge] = Lists.Create();
+		_edgeOrigin[edge] = -1;
+		_edgeModelOrder[edge] = -1;
+		_edgeCoordinateOrigin[edge] = -1;
+		_edgeHasTargetOffset[edge] = false;
+		EdgeTargetOffsetX[edge] = 0.0;
+		EdgeTargetOffsetY[edge] = 0.0;
 		_edgeCount = edge + 1;
 		return edge;
 	}
@@ -87,6 +106,34 @@ internal sealed partial class RrkModel
 
 	public int EdgeLabels(int edge) => _edgeLabels[edge];
 
+	/// <summary>The edge of <see cref="RrkGraph"/> the edge stands for, ELK's <c>ORIGIN</c>, or -1.</summary>
+	public int EdgeOrigin(int edge) => _edgeOrigin[edge];
+
+	public void SetEdgeOrigin(int edge, int origin) => _edgeOrigin[edge] = origin;
+
+	/// <summary>The edge's <c>MODEL_ORDER</c>, or -1 where ELK sets none.</summary>
+	public int EdgeModelOrder(int edge) => _edgeModelOrder[edge];
+
+	public void SetEdgeModelOrder(int edge, int order) => _edgeModelOrder[edge] = order;
+
+	/// <summary>
+	/// The edge's <c>COORDINATE_SYSTEM_ORIGIN</c>: the graph its result is relative to when that is not the graph of its
+	/// source, or -1.
+	/// </summary>
+	public int CoordinateSystemOrigin(int edge) => _edgeCoordinateOrigin[edge];
+
+	public void SetCoordinateSystemOrigin(int edge, int graph) => _edgeCoordinateOrigin[edge] = graph;
+
+	/// <summary>Whether the edge has a <c>TARGET_OFFSET</c>, which <see cref="EdgeTargetOffsetX"/> and <see cref="EdgeTargetOffsetY"/> hold.</summary>
+	public bool HasTargetOffset(int edge) => _edgeHasTargetOffset[edge];
+
+	public void SetTargetOffset(int edge, double x, double y)
+	{
+		_edgeHasTargetOffset[edge] = true;
+		EdgeTargetOffsetX[edge] = x;
+		EdgeTargetOffsetY[edge] = y;
+	}
+
 	/// <summary>The list of the edge's bend points, each an id of <see cref="PointX"/> and <see cref="PointY"/>.</summary>
 	public int BendPoints(int edge) => _edgeBendPoints[edge];
 
@@ -122,8 +169,10 @@ internal sealed partial class RrkModel
 			LabelY = RrkScratch.GrowDoubles(LabelY, label + 1);
 			LabelWidth = RrkScratch.GrowDoubles(LabelWidth, label + 1);
 			LabelHeight = RrkScratch.GrowDoubles(LabelHeight, label + 1);
+			_labelOrigin = RrkScratch.GrowInts(_labelOrigin, label + 1);
 		}
 
+		_labelOrigin[label] = -1;
 		LabelX[label] = 0.0;
 		LabelY[label] = 0.0;
 		LabelWidth[label] = 0.0;
@@ -131,6 +180,11 @@ internal sealed partial class RrkModel
 		_labelCount = label + 1;
 		return label;
 	}
+
+	/// <summary>The label of <see cref="RrkGraph"/> the label stands for, ELK's <c>ORIGIN</c>, or -1.</summary>
+	public int LabelOrigin(int label) => _labelOrigin[label];
+
+	public void SetLabelOrigin(int label, int origin) => _labelOrigin[label] = origin;
 
 	/// <summary>A new point of a <c>KVectorChain</c>, such as an edge's bend point.</summary>
 	public int AddPoint(double x, double y)
