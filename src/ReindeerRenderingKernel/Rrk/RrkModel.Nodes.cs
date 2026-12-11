@@ -17,6 +17,9 @@ internal sealed partial class RrkModel
 	private int[] _nodeInLayerConstraint = new int[FirstLength];
 	private int[] _nodeExtPortSide = new int[FirstLength];
 	private int[] _nodeLabelPlacement = new int[FirstLength];
+	private int[] _nodeSizeConstraints = new int[FirstLength];
+	private int[] _nodePortConstraints = new int[FirstLength];
+	private int[] _nodePortAlignment = new int[FirstLength];
 	private bool[] _nodeCompound = new bool[FirstLength];
 	public double[] NodeX = new double[FirstLength];
 	public double[] NodeY = new double[FirstLength];
@@ -53,6 +56,9 @@ internal sealed partial class RrkModel
 		_nodeInLayerConstraint[node] = (int)InLayerConstraint.None;
 		_nodeExtPortSide[node] = (int)PortSide.Undefined;
 		_nodeLabelPlacement[node] = 0;
+		_nodeSizeConstraints[node] = 0;
+		_nodePortConstraints[node] = (int)PortConstraints.Undefined;
+		_nodePortAlignment[node] = (int)PortAlignment.Distributed;
 		_nodeCompound[node] = false;
 		NodeX[node] = 0.0;
 		NodeY[node] = 0.0;
@@ -150,6 +156,23 @@ internal sealed partial class RrkModel
 
 	public void SetNodeLabelPlacementBits(int node, int bits) => _nodeLabelPlacement[node] = bits;
 
+	/// <summary>The node's <c>nodeSize.constraints</c> as the bits <c>1 &lt;&lt; constraint</c>, or 0 for a fixed size.</summary>
+	public int SizeConstraintBits(int node) => _nodeSizeConstraints[node];
+
+	public void SetSizeConstraintBits(int node, int bits) => _nodeSizeConstraints[node] = bits;
+
+	public bool HasSizeConstraint(int node, SizeConstraint constraint) => (_nodeSizeConstraints[node] & (1 << (int)constraint)) != 0;
+
+	/// <summary>The node's <c>portConstraints</c>.</summary>
+	public PortConstraints NodePortConstraints(int node) => (PortConstraints)_nodePortConstraints[node];
+
+	public void SetPortConstraints(int node, PortConstraints constraints) => _nodePortConstraints[node] = (int)constraints;
+
+	/// <summary>The node's <c>portAlignment.default</c>, which mermaid sets on no side alone.</summary>
+	public PortAlignment NodePortAlignment(int node) => (PortAlignment)_nodePortAlignment[node];
+
+	public void SetPortAlignment(int node, PortAlignment alignment) => _nodePortAlignment[node] = (int)alignment;
+
 	/// <summary>
 	/// Whether <paramref name="node"/> is in the nested graph of <paramref name="ancestor"/> or of one of its descendants,
 	/// as <c>LGraphUtil.isDescendant</c>.
@@ -188,6 +211,9 @@ internal sealed partial class RrkModel
 		_nodeInLayerConstraint = RrkScratch.GrowInts(_nodeInLayerConstraint, length);
 		_nodeExtPortSide = RrkScratch.GrowInts(_nodeExtPortSide, length);
 		_nodeLabelPlacement = RrkScratch.GrowInts(_nodeLabelPlacement, length);
+		_nodeSizeConstraints = RrkScratch.GrowInts(_nodeSizeConstraints, length);
+		_nodePortConstraints = RrkScratch.GrowInts(_nodePortConstraints, length);
+		_nodePortAlignment = RrkScratch.GrowInts(_nodePortAlignment, length);
 		_nodeCompound = RrkScratch.GrowBools(_nodeCompound, length);
 		NodeX = RrkScratch.GrowDoubles(NodeX, length);
 		NodeY = RrkScratch.GrowDoubles(NodeY, length);

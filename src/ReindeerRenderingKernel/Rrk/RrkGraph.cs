@@ -186,6 +186,9 @@ internal sealed partial class RrkGraph
 	/// <summary>Whether <c>nodeSize.constraints</c> holds <c>MINIMUM_SIZE</c>.</summary>
 	public bool HasMinimumSizeConstraint(int node) => _minimumSizeConstraint[node];
 
+	/// <summary>Whether <c>nodeSize.constraints</c> holds <c>NODE_LABELS</c>.</summary>
+	public bool HasNodeLabelsConstraint(int node) => _nodeLabelsConstraint[node];
+
 	/// <summary>Whether <c>nodeSize.constraints</c> is not empty.</summary>
 	public bool HasSizeConstraints(int node) => _minimumSizeConstraint[node] || _nodeLabelsConstraint[node];
 

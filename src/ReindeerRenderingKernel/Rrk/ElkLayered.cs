@@ -8,7 +8,10 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </summary>
 /// <remarks>
 /// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. So far
-/// the built ones are <see cref="GraphTransformer"/> and the graph properties of <see cref="CompoundGraphPreprocessor"/>.
+/// the built ones are <see cref="GraphTransformer"/>, the graph properties of <see cref="CompoundGraphPreprocessor"/>,
+/// <see cref="LabelAndNodeSizeProcessor"/>, <see cref="InnermostNodeMarginCalculator"/> and
+/// <see cref="LayerSizeAndGraphHeightCalculator"/>. Until layering is built every node stays out of the layers, where
+/// the last three look for them.
 /// <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of <see cref="DoLayout"/> are gaps too.
 /// </remarks>
 internal sealed class ElkLayered
@@ -19,6 +22,8 @@ internal sealed class ElkLayered
 	private readonly ComponentsProcessor _components = new ComponentsProcessor();
 	private readonly CompoundGraphPreprocessor _compoundPreprocessor = new CompoundGraphPreprocessor();
 	private readonly GraphTransformer _transformer = new GraphTransformer();
+	private readonly LabelAndNodeSizeProcessor _labelAndNodeSize = new LabelAndNodeSizeProcessor();
+	private readonly InnermostNodeMarginCalculator _innermostNodeMargins = new InnermostNodeMarginCalculator();
 
 	private int[] _graphs = new int[FirstLength];
 	private int[] _search = new int[FirstLength];
@@ -192,6 +197,15 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.DirectionPostprocessor:
 				_transformer.Process(model, graph, GraphTransformerMode.ToInternalLtr);
+				break;
+			case LayoutProcessor.LabelAndNodeSizeProcessor:
+				_labelAndNodeSize.Process(model, graph);
+				break;
+			case LayoutProcessor.InnermostNodeMarginCalculator:
+				_innermostNodeMargins.Process(model, graph);
+				break;
+			case LayoutProcessor.LayerSizeAndGraphHeightCalculator:
+				LayerSizeAndGraphHeightCalculator.Process(model, graph);
 				break;
 		}
 	}

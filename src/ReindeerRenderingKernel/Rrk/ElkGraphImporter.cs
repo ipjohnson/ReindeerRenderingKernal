@@ -11,14 +11,12 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <remarks>
 /// Mermaid gives no ports, sections, partitions, comment boxes, hypernodes, inside self loops or <c>noLayout</c>, and
 /// no port constraints, so the branches of ELK for them are left out. <c>calculateMinimumGraphSize</c>, which raises a
-/// container's minimum size to fit its label with <c>NodeLabelAndSizeCalculator.process</c>, comes with that
-/// calculator: the graph keeps the container's <c>nodeSize.minimum</c> in <see cref="RrkGraph"/>.
+/// container's minimum size to fit its label with <see cref="NodeLabelAndSizeCalculator"/>, comes with the first reader
+/// of that size, <c>HierarchicalNodeResizingProcessor</c>: until then the graph keeps the container's
+/// <c>nodeSize.minimum</c> in <see cref="RrkGraph"/>.
 /// </remarks>
 internal sealed class ElkGraphImporter
 {
-	/// <summary><c>CoreOptions.NODE_LABELS_PADDING</c>'s default on each side, which mermaid does not set.</summary>
-	private const double NodeLabelsPadding = 5.0;
-
 	/// <summary><c>CoreOptions.SPACING_LABEL_LABEL</c>'s default, half the gap between the cells of inside labels.</summary>
 	private const double LabelLabelSpacing = 0.0;
 
@@ -231,6 +229,7 @@ internal sealed class ElkGraphImporter
 		model.SetGraphOrigin(lgraph, elkgraph);
 		model.SetGraphHierarchy(lgraph, elk.Hierarchy(elkgraph));
 		model.SetConsidersModelOrder(lgraph, elk.ConsidersModelOrder(elkgraph));
+		model.GraphPortsSurrounding[lgraph] = elk.PortsSurrounding(elkgraph);
 
 		var labelTop = InsideNodeLabelPaddingTop(elk, elkgraph);
 		var padding = lgraph * 4;
@@ -259,7 +258,7 @@ internal sealed class ElkGraphImporter
 
 		if (top > 0)
 		{
-			top += NodeLabelsPadding;
+			top += NodeLabelAndSizeCalculator.NodeLabelsPadding;
 			top += 2 * LabelLabelSpacing;
 		}
 
@@ -286,12 +285,23 @@ internal sealed class ElkGraphImporter
 		model.NodeMinimumHeight[lnode] = elk.MinimumHeight[elknode];
 		if (elk.IsFirstLayer(elknode))
 			model.SetLayerConstraint(lnode, LayerConstraint.First);
+		var constraints = 0;
+		if (elk.HasNodeLabelsConstraint(elknode))
+			constraints |= 1 << (int)SizeConstraint.NodeLabels;
+		if (elk.HasMinimumSizeConstraint(elknode))
+			constraints |= 1 << (int)SizeConstraint.MinimumSize;
+		model.SetSizeConstraintBits(lnode, constraints);
+		if (elk.CentersPorts(elknode))
+			model.SetPortAlignment(lnode, PortAlignment.Center);
 		if (elk.NodeLabel(elknode) >= 0)
 			model.SetNodeLabelPlacementBits(lnode, MermaidNodeLabelPlacement);
 		model.Lists.Add(model.LayerlessNodes(lgraph), lnode);
 		_nodeAndPortMap[elknode] = lnode;
 		if (elk.HasChildren(elknode))
 			model.SetCompound(lnode, true);
+
+		// Mermaid sets no port constraints, which ELK makes FREE.
+		model.SetPortConstraints(lnode, PortConstraints.Free);
 
 		var elklabel = elk.NodeLabel(elknode);
 		if (elklabel >= 0 && elk.HasText(elklabel))
