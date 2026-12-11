@@ -10,6 +10,9 @@ namespace SplashTheMusical.Layout.Rrk;
 /// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. So far
 /// the built ones are <see cref="GraphTransformer"/> and the graph properties of <see cref="CompoundGraphPreprocessor"/>.
 /// <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of <see cref="DoLayout"/> are gaps too.
+/// <see cref="LabelDummyInserter"/> and <see cref="NetworkSimplexLayerer"/> are built and are gaps here still: the
+/// network simplex needs a graph without cycles and without edges across a container's border, which the cycle breaker
+/// and the compound graph preprocessor make, and neither is built yet.
 /// </remarks>
 internal sealed class ElkLayered
 {
