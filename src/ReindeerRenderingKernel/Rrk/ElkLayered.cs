@@ -9,9 +9,12 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <remarks>
 /// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. So far
 /// the built ones are <see cref="GraphTransformer"/>, the graph properties of <see cref="CompoundGraphPreprocessor"/>,
-/// <see cref="LabelDummyInserter"/>, <see cref="LongEdgeSplitter"/>, <see cref="PortSideProcessor"/>, <see cref="PortListSorter"/>,
+/// <see cref="LongEdgeSplitter"/>, <see cref="PortSideProcessor"/>, <see cref="PortListSorter"/>,
 /// <see cref="SortByInputModelProcessor"/>, <see cref="InLayerConstraintProcessor"/> and <see cref="LongEdgeJoiner"/>.
 /// <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of <see cref="DoLayout"/> are gaps too.
+/// <see cref="LabelDummyInserter"/> and <see cref="NetworkSimplexLayerer"/> are built and are gaps here still: the
+/// network simplex needs a graph without cycles and without edges across a container's border, which the cycle breaker
+/// and the compound graph preprocessor make, and neither is built yet.
 /// </remarks>
 internal sealed class ElkLayered
 {
@@ -23,7 +26,6 @@ internal sealed class ElkLayered
 	private readonly GraphTransformer _transformer = new GraphTransformer();
 	private readonly PortListSorter _portListSorter;
 	private readonly InLayerConstraintProcessor _inLayerConstraints = new InLayerConstraintProcessor();
-	private readonly LabelDummyInserter _labelDummyInserter = new LabelDummyInserter();
 
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
 	public readonly SortByInputModelProcessor SortByInputModel;
@@ -206,9 +208,6 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.DirectionPostprocessor:
 				_transformer.Process(model, graph, GraphTransformerMode.ToInternalLtr);
-				break;
-			case LayoutProcessor.LabelDummyInserter:
-				_labelDummyInserter.Process(model, graph);
 				break;
 			case LayoutProcessor.LongEdgeSplitter:
 				LongEdgeSplitter.Process(model, graph);

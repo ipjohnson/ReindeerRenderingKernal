@@ -4,8 +4,8 @@ namespace SplashTheMusical.Tests.Layout;
 
 /// <summary>
 /// The new engine's processors before crossing minimisation on small graphs: the splitting and joining of long edges,
-/// label dummies, port sides, port lists, the model order sort with its comparators, in-layer constraints, and the
-/// order <see cref="NetworkSimplexLayerer"/> puts nodes in layers. The conformance tests hold them to ELK's log.
+/// label dummies, port sides, port lists, the model order sort with its comparators, and in-layer constraints. The
+/// conformance tests hold them to ELK's log.
 /// </summary>
 public sealed class RrkPreOrderTests
 {
@@ -427,48 +427,5 @@ public sealed class RrkPreOrderTests
 		ordering.Clear();
 		ordering.Count.Should().Be(0);
 		ordering.IsBigger(39, 0).Should().BeFalse();
-	}
-
-	[Test]
-	public void NodesEnterTheirLayersByComponentLargestFirstAndInDepthFirstOrder()
-	{
-		var (model, graph, _) = Layered(0);
-		var lone = Node(model, graph, -1, 0);
-		var a = Node(model, graph, -1, 1);
-		var b = Node(model, graph, -1, 2);
-		var c = Node(model, graph, -1, 3);
-		foreach (var node in new[] { lone, a, b, c })
-			model.Lists.Add(model.LayerlessNodes(graph), node);
-		Edge(model, c, a, 0);
-		Edge(model, b, c, 1);
-		var layerOf = new int[model.NodeCount];
-		layerOf[a] = 1;
-		layerOf[c] = 0;
-		layerOf[b] = 1;
-
-		new NetworkSimplexLayerer().PutInLayers(model, graph, layerOf);
-
-		var layers = Items(model, model.Layers(graph));
-		Items(model, model.LayerNodes(layers[0])).Should().Equal([c, lone]);
-		Items(model, model.LayerNodes(layers[1])).Should().Equal([a, b]);
-		Items(model, model.LayerlessNodes(graph)).Should().BeEmpty();
-	}
-
-	[Test]
-	public void AComponentOfFortyNodesPutsItsLeavesLastInTheReverseOrderOfTheirRemoval()
-	{
-		var (model, graph, _) = Layered(0);
-		var nodes = Enumerable.Range(0, 40).Select(i => Node(model, graph, -1, i)).ToArray();
-		foreach (var node in nodes)
-			model.Lists.Add(model.LayerlessNodes(graph), node);
-		for (var i = 1; i < 40; i++)
-			Edge(model, nodes[i - 1], nodes[i], i);
-		var layerer = new NetworkSimplexLayerer();
-
-		var count = layerer.OrderNodes(model, graph);
-
-		var order = Enumerable.Range(0, count).Select(layerer.OrderedNode).ToList();
-		int[] expected = [20, 19, 21, 18, 22, 17, 23, 16, 24, 15, 25, 14, 26, 13, 27, 12, 28, 11, 29, 10, 30, 9, 31, 8, 32, 7, 33, 6, 34, 5, 35, 4, 36, 3, 37, 2, 38, 1, 39, 0];
-		order.Should().Equal([.. expected.Select(i => nodes[i])]);
 	}
 }

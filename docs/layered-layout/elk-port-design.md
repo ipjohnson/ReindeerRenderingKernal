@@ -569,11 +569,11 @@ greedy switch ran. `SortByInputModelProcessor` runs only on the root, because me
 there alone and elkjs fails on a nested graph that sets it. So a nested graph's order before P4 is one list without
 its layers' bounds, and rows 22 to 24 take a nested graph's layers from the recordings. The log names a dummy by its
 type and its index in its layer, not by its edge, so a stage matches dummies by place. The log holds nothing from
-before `SortByInputModelProcessor`, so row 8 holds ELK's state before `LongEdgeSplitter` from the logged layers: it
-reverses the edges that run back, takes self loops out, runs `LabelDummyInserter`, and puts the nodes in their layers
-in the order of the part of `NetworkSimplexLayerer` that decides it. Where an edge spans more than two layers, the log
-can leave the layer of its label dummy open, which it did on 26 flat calls when row 8 was built. Such a call passes
-when one of the placements the log allows gives the log, until row 12 gives the layers.
+before `SortByInputModelProcessor`, so row 8 holds ELK's state before `LongEdgeSplitter` with the logged layers: it
+takes self loops out, reverses the edges that run back against the logged layers, and runs `LabelDummyInserter` and
+`NetworkSimplexLayerer`. The layerer gives the order each layer holds its nodes in before the sort, which the log
+shows only through the indices of later layers' dummies, and the layer of each label dummy, which the log leaves open
+where an edge spans more than two layers.
 
 **Tightening.** Each row of the rollout scores its stage exactly, with `==`, on the cases its target names. A case its
 stage cannot yet match is listed in `Fixtures/rrk-exact.txt` under its issue, and the test fails when a listed case
@@ -608,8 +608,8 @@ and updates the provenance table of elk-port.md.
 | 9 | The crossing counters and port distributors: `AllCrossingsCounter`, `CrossingsCounter`, `BinaryIndexedTree`, `AbstractBarycenterPortDistributor`, `NodeRelativePortDistributor` and `LayerTotalPortDistributor` | A CsCheck property: the counters equal a count by brute force on random layered graphs with ports. The distributors' port ranks equal a hand-computed fixture on the probes of `order-tie.txt` and `ports.txt` | 8 |
 | 10 | `BarycenterHeuristic` and `ForsterConstraintResolver`, with the random draws of this design | The draws on `flowchart/parser-subgraph-037` and `er/mermaider-compat-er-blog-schema` come in the order this design lists, checked by a test that records them | 9 |
 | 11 | `LayerSweepCrossingMinimizer`, `GraphInfoHolder`, `LayerSweepTypeDecider` and `SweepCopy` on flat graphs | "Same order" with ELK's layers on 100% of the flat calls, at seeds 1 to 9 for the 36 cases of #418, checked with `elk-probe --option randomSeed=N`. The flat entries of `elk-order.txt` go | 10 |
-| 12 | `alg.common.networksimplex.NetworkSimplex` and `NetworkSimplexLayerer` | "Same layers" with ELK's reversed edges on 100% of the flat calls. The flat layer lines of `elk-layers-and-bends.txt` under #436 and #452 go | 4 |
-| 13 | P1 and the processors round P2: `DepthFirstCycleBreaker`, `EdgeAndLayerConstraintEdgeReverser`, `ReversedEdgeRestorer`, `LabelDummyInserter`, `LayerConstraintPreprocessor` and `LayerConstraintPostprocessor` | S1 "Same reversed edges" on 100% of the calls with a reversed edge. Label dummies and their layers equal the logs' on 100% of the flat calls | 12 |
+| 12 | `alg.common.networksimplex.NetworkSimplex` and `NetworkSimplexLayerer`, with `LabelDummyInserter` and `LongEdgeSplitter.splitEdge`, because the layering counts the label dummies | "Same layers" with ELK's reversed edges on 100% of the flat calls, label dummies included. The flat layer lines of `elk-layers-and-bends.txt` under #436 and #452 get ELK's layers from the new engine. The lines hold the current engine, so they go with row 29 | 4 |
+| 13 | P1 and the processors round P2: `DepthFirstCycleBreaker`, `EdgeAndLayerConstraintEdgeReverser`, `ReversedEdgeRestorer`, `LayerConstraintPreprocessor` and `LayerConstraintPostprocessor`, and P1 and P2 run by the driver on a flat run | S1 "Same reversed edges" on 100% of the calls with a reversed edge. Label dummies and their layers equal the logs' on 100% of the flat calls | 12 |
 | 14 | Orthogonal routing, part 1: `HyperEdgeSegment`, `HyperEdgeSegmentDependency`, `HyperEdgeCycleDetector`, `HyperEdgeSegmentSplitter` and `OrthogonalRoutingGenerator` | Each edge's track, scored by the x of its vertical segments with ELK's boxes, exact on 99% of the flat calls | 5 |
 | 15 | Orthogonal routing, part 2: `OrthogonalEdgeRouter` and its direction strategies | S6 "Same numbers" on every route with ELK's boxes on 99% of the flat calls. The 20 bend lines of #436 go | 14 |
 | 16 | Centre labels: `LabelDummySwitcher`, `LabelSideSelector` and `LabelDummyRemover` | S8 centre label boxes exact with ELK's routes on 100% of the flat calls. The three cases of #590 exact | 13, 15 |
