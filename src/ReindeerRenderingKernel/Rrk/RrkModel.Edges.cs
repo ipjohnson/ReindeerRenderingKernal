@@ -14,6 +14,7 @@ internal sealed partial class RrkModel
 	private int[] _edgeCoordinateOrigin = new int[FirstLength];
 	private bool[] _edgeHasTargetOffset = new bool[FirstLength];
 	private bool[] _edgeReversed = new bool[FirstLength];
+	private int[] _edgeOriginalOppositePort = new int[FirstLength];
 	public double[] EdgeThickness = new double[FirstLength];
 	public double[] EdgeTargetOffsetX = new double[FirstLength];
 	public double[] EdgeTargetOffsetY = new double[FirstLength];
@@ -52,6 +53,7 @@ internal sealed partial class RrkModel
 			_edgeCoordinateOrigin = RrkScratch.GrowInts(_edgeCoordinateOrigin, edge + 1);
 			_edgeHasTargetOffset = RrkScratch.GrowBools(_edgeHasTargetOffset, edge + 1);
 			_edgeReversed = RrkScratch.GrowBools(_edgeReversed, edge + 1);
+			_edgeOriginalOppositePort = RrkScratch.GrowInts(_edgeOriginalOppositePort, edge + 1);
 			EdgeThickness = RrkScratch.GrowDoubles(EdgeThickness, edge + 1);
 			EdgeTargetOffsetX = RrkScratch.GrowDoubles(EdgeTargetOffsetX, edge + 1);
 			EdgeTargetOffsetY = RrkScratch.GrowDoubles(EdgeTargetOffsetY, edge + 1);
@@ -66,6 +68,7 @@ internal sealed partial class RrkModel
 		_edgeCoordinateOrigin[edge] = -1;
 		_edgeHasTargetOffset[edge] = false;
 		_edgeReversed[edge] = false;
+		_edgeOriginalOppositePort[edge] = -1;
 		EdgeThickness[edge] = 1.0;
 		EdgeTargetOffsetX[edge] = 0.0;
 		EdgeTargetOffsetY[edge] = 0.0;
@@ -147,7 +150,8 @@ internal sealed partial class RrkModel
 
 	/// <summary>
 	/// Gives <paramref name="target"/> the properties of <paramref name="source"/>, as <c>LEdge.copyProperties</c> does:
-	/// its origin, model order, coordinate system origin, target offset, thickness and whether it is reversed.
+	/// its origin, model order, coordinate system origin, target offset, thickness, whether it is reversed and its original
+	/// opposite port.
 	/// </summary>
 	public void CopyEdgeProperties(int source, int target)
 	{
@@ -159,7 +163,16 @@ internal sealed partial class RrkModel
 		EdgeTargetOffsetY[target] = EdgeTargetOffsetY[source];
 		EdgeThickness[target] = EdgeThickness[source];
 		_edgeReversed[target] = _edgeReversed[source];
+		_edgeOriginalOppositePort[target] = _edgeOriginalOppositePort[source];
 	}
+
+	/// <summary>
+	/// The port a hidden edge was attached to at the end <see cref="LayerConstraintPreprocessor"/> took off it, ELK's
+	/// <c>ORIGINAL_OPPOSITE_PORT</c>, or -1.
+	/// </summary>
+	public int OriginalOppositePort(int edge) => _edgeOriginalOppositePort[edge];
+
+	public void SetOriginalOppositePort(int edge, int port) => _edgeOriginalOppositePort[edge] = port;
 
 	/// <summary>
 	/// Turns the edge round, as <c>LEdge.reverse</c> does: its source becomes its target and the other way round, head

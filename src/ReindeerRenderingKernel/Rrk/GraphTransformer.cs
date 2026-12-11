@@ -165,7 +165,8 @@ internal sealed class GraphTransformer
 			if (model.TypeOf(node) == NodeType.ExternalPort)
 			{
 				model.SetExtPortSide(node, MirroredPortSideX(model.ExtPortSide(node)));
-				model.SetLayerConstraint(node, MirroredLayerConstraintX(model.NodeLayerConstraint(node)));
+				if (model.NodeLayerConstraint(node) != LayerConstraint.None)
+					model.SetLayerConstraint(node, MirroredLayerConstraintX(model.NodeLayerConstraint(node)));
 			}
 
 			var nodeLabels = model.NodeLabels(node);

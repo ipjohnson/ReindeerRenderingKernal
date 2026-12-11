@@ -12,11 +12,16 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <see cref="LongEdgeSplitter"/>, <see cref="PortSideProcessor"/>, <see cref="PortListSorter"/>,
 /// <see cref="SortByInputModelProcessor"/>, <see cref="InLayerConstraintProcessor"/>, <see cref="LongEdgeJoiner"/>,
 /// <see cref="LabelAndNodeSizeProcessor"/>, <see cref="InnermostNodeMarginCalculator"/> and
-/// <see cref="LayerSizeAndGraphHeightCalculator"/>.
-/// <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of <see cref="DoLayout"/> are gaps too.
-/// <see cref="LabelDummyInserter"/> and <see cref="NetworkSimplexLayerer"/> are built and are gaps here still: the
-/// network simplex needs a graph without cycles and without edges across a container's border, which the cycle breaker
-/// and the compound graph preprocessor make, and neither is built yet.
+/// <see cref="LayerSizeAndGraphHeightCalculator"/>, and P1 and P2 with the processors round them:
+/// <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
+/// <see cref="LabelDummyInserter"/>, <see cref="LayerConstraintPreprocessor"/>, <see cref="NetworkSimplexLayerer"/>,
+/// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>. Those seven run only on a flat
+/// run, a separate container's or one whose root has no nested graph. On a nested run they are gaps still, because the
+/// compound graph preprocessor does not yet cut the edges across a container's border into segments, and the network
+/// simplex needs a graph without such edges. <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of
+/// <see cref="DoLayout"/> are gaps too. So is <c>HierarchicalNodeResizingProcessor</c>, which in ELK moves a compound
+/// run's nodes back from their layers before the export, so the export of a flat compound run after P2 writes none of
+/// its nodes.
 /// </remarks>
 internal sealed class ElkLayered
 {
@@ -30,6 +35,13 @@ internal sealed class ElkLayered
 	private readonly InnermostNodeMarginCalculator _innermostNodeMargins = new InnermostNodeMarginCalculator();
 	private readonly PortListSorter _portListSorter;
 	private readonly InLayerConstraintProcessor _inLayerConstraints = new InLayerConstraintProcessor();
+	private readonly EdgeAndLayerConstraintEdgeReverser _edgeReverser = new EdgeAndLayerConstraintEdgeReverser();
+	private readonly DepthFirstCycleBreaker _cycleBreaker = new DepthFirstCycleBreaker();
+	private readonly LabelDummyInserter _labelDummyInserter = new LabelDummyInserter();
+	private readonly LayerConstraintPreprocessor _layerConstraintPreprocessor = new LayerConstraintPreprocessor();
+	private readonly NetworkSimplexLayerer _layerer = new NetworkSimplexLayerer();
+	private readonly LayerConstraintPostprocessor _layerConstraintPostprocessor = new LayerConstraintPostprocessor();
+	private readonly ReversedEdgeRestorer _reversedEdgeRestorer = new ReversedEdgeRestorer();
 
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
 	public readonly SortByInputModelProcessor SortByInputModel;
@@ -37,6 +49,10 @@ internal sealed class ElkLayered
 	private int[] _graphs = new int[FirstLength];
 	private int[] _search = new int[FirstLength];
 	private int[] _positions = new int[FirstLength];
+
+	private bool _flat;
+	private bool _stopping;
+	private LayoutProcessor _stopAfter;
 
 	private bool _tracing;
 	private int _traceCount;
@@ -62,6 +78,18 @@ internal sealed class ElkLayered
 
 	public void StopTrace() => _tracing = false;
 
+	/// <summary>
+	/// Makes each graph's processors stop after <paramref name="processor"/> until <see cref="RunToTheEnd"/>, as ELK's
+	/// <c>runLayoutTestUntil</c> does, so that a test sees the graph as that processor left it.
+	/// </summary>
+	public void StopAfter(LayoutProcessor processor)
+	{
+		_stopping = true;
+		_stopAfter = processor;
+	}
+
+	public void RunToTheEnd() => _stopping = false;
+
 	/// <summary>The graph of the processor run at <paramref name="index"/> of the trace.</summary>
 	public int TraceGraph(int index) => _traceGraph[index];
 
@@ -76,6 +104,7 @@ internal sealed class ElkLayered
 	/// </summary>
 	public void DoLayout(RrkModel model, int graph)
 	{
+		_flat = true;
 		_configurator.PrepareGraphForLayout(model, graph);
 		var lists = model.Lists;
 		var components = _components.Split(model, graph);
@@ -101,6 +130,7 @@ internal sealed class ElkLayered
 	private void HierarchicalLayout(RrkModel model, int root)
 	{
 		var count = CollectAllGraphsBottomUp(model, root);
+		_flat = count == 1;
 		for (var i = 0; i < count; i++)
 		{
 			_configurator.PrepareGraphForLayout(model, _graphs[i]);
@@ -122,11 +152,15 @@ internal sealed class ElkLayered
 					if (!IsHierarchyAware(processor))
 					{
 						Process(model, graph, processor);
+						if (Stops(processor))
+							_positions[i] = lists.Count(processors);
 					}
 					else
 					{
 						if (model.ParentNode(graph) < 0)
 							Process(model, graph, processor);
+						if (Stops(processor))
+							_positions[i] = lists.Count(processors);
 						break;
 					}
 				}
@@ -185,14 +219,38 @@ internal sealed class ElkLayered
 		return count + 1;
 	}
 
-	/// <summary>Runs the graph's processors in turn, as <c>layout</c>.</summary>
+	/// <summary>
+	/// Runs the graph's processors in turn, then moves every node from its layer to the end of the layerless nodes and
+	/// drops the layers, as <c>layout</c>.
+	/// </summary>
 	private void Layout(RrkModel model, int graph)
 	{
 		var lists = model.Lists;
 		var processors = model.Processors(graph);
 		for (var i = 0; i < lists.Count(processors); i++)
-			Process(model, graph, (LayoutProcessor)lists.Get(processors, i));
+		{
+			var processor = (LayoutProcessor)lists.Get(processors, i);
+			Process(model, graph, processor);
+			if (Stops(processor))
+				return;
+		}
+
+		var layers = model.Layers(graph);
+		var layerless = model.LayerlessNodes(graph);
+		for (var l = 0; l < lists.Count(layers); l++)
+		{
+			var nodes = model.LayerNodes(lists.Get(layers, l));
+			for (var n = 0; n < lists.Count(nodes); n++)
+				lists.Add(layerless, lists.Get(nodes, n));
+			lists.Clear(nodes);
+		}
+
+		for (var n = 0; n < lists.Count(layerless); n++)
+			model.SetLayer(lists.Get(layerless, n), -1);
+		lists.Clear(layers);
 	}
+
+	private bool Stops(LayoutProcessor processor) => _stopping && processor == _stopAfter;
 
 	/// <summary>Whether the processor implements <c>IHierarchyAwareLayoutProcessor</c>, as <c>LayerSweepCrossingMinimizer</c> does.</summary>
 	private static bool IsHierarchyAware(LayoutProcessor processor) =>
@@ -239,6 +297,38 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.LongEdgeJoiner:
 				LongEdgeJoiner.Process(model, graph);
+				break;
+		}
+
+		if (_flat)
+			ProcessFlat(model, graph, processor);
+	}
+
+	/// <summary>Runs one of the processors that are built for a flat run only.</summary>
+	private void ProcessFlat(RrkModel model, int graph, LayoutProcessor processor)
+	{
+		switch (processor)
+		{
+			case LayoutProcessor.EdgeAndLayerConstraintEdgeReverser:
+				_edgeReverser.Process(model, graph);
+				break;
+			case LayoutProcessor.DepthFirstCycleBreaker:
+				_cycleBreaker.Process(model, graph);
+				break;
+			case LayoutProcessor.LabelDummyInserter:
+				_labelDummyInserter.Process(model, graph);
+				break;
+			case LayoutProcessor.LayerConstraintPreprocessor:
+				_layerConstraintPreprocessor.Process(model, graph);
+				break;
+			case LayoutProcessor.NetworkSimplexLayerer:
+				_layerer.Process(model, graph);
+				break;
+			case LayoutProcessor.LayerConstraintPostprocessor:
+				_layerConstraintPostprocessor.Process(model, graph);
+				break;
+			case LayoutProcessor.ReversedEdgeRestorer:
+				_reversedEdgeRestorer.Process(model, graph);
 				break;
 		}
 	}

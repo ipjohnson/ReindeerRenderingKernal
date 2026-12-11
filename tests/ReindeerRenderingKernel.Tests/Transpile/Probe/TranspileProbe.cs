@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 24;
+	public const int Count = 25;
 
 	public static int Run(int index) => index switch
 	{
@@ -38,7 +38,8 @@ internal static class TranspileProbe
 		20 => Layering(),
 		21 => Driver(),
 		22 => PreOrder(),
-		_ => Sizes(),
+		23 => Sizes(),
+		_ => Cycles(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -687,6 +688,73 @@ internal static class TranspileProbe
 			model.LabelHeight[label] = labelHeight;
 			model.Lists.Add(model.EdgeLabels(edge), label);
 		}
+	}
+
+	/// <summary>
+	/// The processors round P1 and P2 on one graph: a FIRST node with an incoming edge, a cycle with a labelled edge, a
+	/// FIRST_SEPARATE and a LAST_SEPARATE dummy, each processor in ELK's order, then the restorer.
+	/// </summary>
+	private static int Cycles()
+	{
+		var model = new RrkModel();
+		var reverser = new EdgeAndLayerConstraintEdgeReverser();
+		var breaker = new DepthFirstCycleBreaker();
+		var inserter = new LabelDummyInserter();
+		var preprocessor = new LayerConstraintPreprocessor();
+		var layerer = new NetworkSimplexLayerer();
+		var postprocessor = new LayerConstraintPostprocessor();
+		var restorer = new ReversedEdgeRestorer();
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			model.SetGraphDirection(graph, Direction.Right);
+			var nodes = new int[7];
+			for (var i = 0; i < 7; i++)
+			{
+				nodes[i] = model.AddNode(graph);
+				model.Lists.Add(model.LayerlessNodes(graph), nodes[i]);
+			}
+
+			model.SetLayerConstraint(nodes[0], LayerConstraint.First);
+			model.SetType(nodes[5], NodeType.ExternalPort);
+			model.SetLayerConstraint(nodes[5], LayerConstraint.FirstSeparate);
+			model.SetType(nodes[6], NodeType.ExternalPort);
+			model.SetLayerConstraint(nodes[6], LayerConstraint.LastSeparate);
+			ProbeEdge(model, nodes[1], nodes[0], 0, 0);
+			ProbeEdge(model, nodes[1], nodes[2], 0, 0);
+			ProbeEdge(model, nodes[2], nodes[3], 7, 3);
+			ProbeEdge(model, nodes[3], nodes[1], 0, 0);
+			ProbeEdge(model, nodes[3], nodes[4], 0, 0);
+			ProbeEdge(model, nodes[5], nodes[4], 0, 0);
+			ProbeEdge(model, nodes[4], nodes[6], 0, 0);
+			reverser.Process(model, graph);
+			breaker.Process(model, graph);
+			inserter.Process(model, graph);
+			preprocessor.Process(model, graph);
+			layerer.Process(model, graph);
+			postprocessor.Process(model, graph);
+			for (var edge = 0; edge < model.EdgeCount; edge++)
+				sum = Mix(sum, model.IsReversed(edge) ? 1 : 0);
+			var layers = model.Layers(graph);
+			for (var l = 0; l < model.Lists.Count(layers); l++)
+			{
+				var members = model.LayerNodes(model.Lists.Get(layers, l));
+				for (var i = 0; i < model.Lists.Count(members); i++)
+					sum = Mix(sum, model.Lists.Get(members, i) * 100 + l);
+			}
+
+			restorer.Process(model, graph);
+			for (var edge = 0; edge < model.EdgeCount; edge++)
+			{
+				sum = Mix(sum, model.IsReversed(edge) ? 1 : 0);
+				sum = Mix(sum, model.Source(edge));
+				sum = Mix(sum, model.Target(edge));
+			}
+		}
+
+		return sum;
 	}
 
 	private static int Driver()
