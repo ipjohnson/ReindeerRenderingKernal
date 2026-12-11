@@ -13,6 +13,10 @@ internal sealed partial class RrkModel
 	private int[] _nodeNestedGraph = new int[FirstLength];
 	private int[] _nodeOrigin = new int[FirstLength];
 	private int[] _nodeModelOrder = new int[FirstLength];
+	private int[] _nodeLayerConstraint = new int[FirstLength];
+	private int[] _nodeInLayerConstraint = new int[FirstLength];
+	private int[] _nodeExtPortSide = new int[FirstLength];
+	private int[] _nodeLabelPlacement = new int[FirstLength];
 	private bool[] _nodeCompound = new bool[FirstLength];
 	public double[] NodeX = new double[FirstLength];
 	public double[] NodeY = new double[FirstLength];
@@ -20,6 +24,11 @@ internal sealed partial class RrkModel
 	public double[] NodeHeight = new double[FirstLength];
 	public double[] NodeMargin = new double[FirstLength * 4];
 	public double[] NodePadding = new double[FirstLength * 4];
+
+	/// <summary>The node's <c>nodeSize.minimum</c>, which <see cref="GraphTransformer"/> transposes.</summary>
+	public double[] NodeMinimumWidth = new double[FirstLength];
+
+	public double[] NodeMinimumHeight = new double[FirstLength];
 
 	public int NodeCount => _nodeCount;
 
@@ -40,6 +49,10 @@ internal sealed partial class RrkModel
 		_nodeNestedGraph[node] = -1;
 		_nodeOrigin[node] = -1;
 		_nodeModelOrder[node] = -1;
+		_nodeLayerConstraint[node] = (int)LayerConstraint.None;
+		_nodeInLayerConstraint[node] = (int)InLayerConstraint.None;
+		_nodeExtPortSide[node] = (int)PortSide.Undefined;
+		_nodeLabelPlacement[node] = 0;
 		_nodeCompound[node] = false;
 		NodeX[node] = 0.0;
 		NodeY[node] = 0.0;
@@ -47,6 +60,8 @@ internal sealed partial class RrkModel
 		NodeHeight[node] = 0.0;
 		Array.Fill(NodeMargin, 0.0, node * 4, 4);
 		Array.Fill(NodePadding, 0.0, node * 4, 4);
+		NodeMinimumWidth[node] = 0.0;
+		NodeMinimumHeight[node] = 0.0;
 		_nodeCount = node + 1;
 		return node;
 	}
@@ -115,6 +130,26 @@ internal sealed partial class RrkModel
 
 	public void SetCompound(int node, bool compound) => _nodeCompound[node] = compound;
 
+	/// <summary>The node's <c>layering.layerConstraint</c>.</summary>
+	public LayerConstraint NodeLayerConstraint(int node) => (LayerConstraint)_nodeLayerConstraint[node];
+
+	public void SetLayerConstraint(int node, LayerConstraint constraint) => _nodeLayerConstraint[node] = (int)constraint;
+
+	/// <summary>The node's <c>IN_LAYER_CONSTRAINT</c>.</summary>
+	public InLayerConstraint NodeInLayerConstraint(int node) => (InLayerConstraint)_nodeInLayerConstraint[node];
+
+	public void SetInLayerConstraint(int node, InLayerConstraint constraint) => _nodeInLayerConstraint[node] = (int)constraint;
+
+	/// <summary>The side of its container an external port dummy stands for, ELK's <c>EXT_PORT_SIDE</c>.</summary>
+	public PortSide ExtPortSide(int node) => (PortSide)_nodeExtPortSide[node];
+
+	public void SetExtPortSide(int node, PortSide side) => _nodeExtPortSide[node] = (int)side;
+
+	/// <summary>The node's <c>nodeLabels.placement</c> as the bits <c>1 &lt;&lt; placement</c>, or 0 where it is not set.</summary>
+	public int NodeLabelPlacementBits(int node) => _nodeLabelPlacement[node];
+
+	public void SetNodeLabelPlacementBits(int node, int bits) => _nodeLabelPlacement[node] = bits;
+
 	/// <summary>
 	/// Whether <paramref name="node"/> is in the nested graph of <paramref name="ancestor"/> or of one of its descendants,
 	/// as <c>LGraphUtil.isDescendant</c>.
@@ -149,6 +184,10 @@ internal sealed partial class RrkModel
 		_nodeNestedGraph = RrkScratch.GrowInts(_nodeNestedGraph, length);
 		_nodeOrigin = RrkScratch.GrowInts(_nodeOrigin, length);
 		_nodeModelOrder = RrkScratch.GrowInts(_nodeModelOrder, length);
+		_nodeLayerConstraint = RrkScratch.GrowInts(_nodeLayerConstraint, length);
+		_nodeInLayerConstraint = RrkScratch.GrowInts(_nodeInLayerConstraint, length);
+		_nodeExtPortSide = RrkScratch.GrowInts(_nodeExtPortSide, length);
+		_nodeLabelPlacement = RrkScratch.GrowInts(_nodeLabelPlacement, length);
 		_nodeCompound = RrkScratch.GrowBools(_nodeCompound, length);
 		NodeX = RrkScratch.GrowDoubles(NodeX, length);
 		NodeY = RrkScratch.GrowDoubles(NodeY, length);
@@ -156,5 +195,7 @@ internal sealed partial class RrkModel
 		NodeHeight = RrkScratch.GrowDoubles(NodeHeight, length);
 		NodeMargin = RrkScratch.GrowDoubles(NodeMargin, length * 4);
 		NodePadding = RrkScratch.GrowDoubles(NodePadding, length * 4);
+		NodeMinimumWidth = RrkScratch.GrowDoubles(NodeMinimumWidth, length);
+		NodeMinimumHeight = RrkScratch.GrowDoubles(NodeMinimumHeight, length);
 	}
 }

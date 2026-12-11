@@ -39,6 +39,10 @@ internal sealed partial class RrkModel
 	private int[] _graphDirection = new int[FirstLength];
 	private int[] _graphProperties = new int[FirstLength];
 	private int[] _graphMaxModelOrderNodes = new int[FirstLength];
+	private int[] _graphHierarchy = new int[FirstLength];
+	private int[] _graphEdgeLabelSideSelection = new int[FirstLength];
+	private int[] _graphProcessors = new int[FirstLength];
+	private bool[] _graphConsidersModelOrder = new bool[FirstLength];
 	private bool[] _graphSpacingSet = new bool[FirstLength * SpacingOptions];
 	public double[] GraphWidth = new double[FirstLength];
 	public double[] GraphHeight = new double[FirstLength];
@@ -93,6 +97,10 @@ internal sealed partial class RrkModel
 		_graphDirection[graph] = (int)Direction.Undefined;
 		_graphProperties[graph] = 0;
 		_graphMaxModelOrderNodes[graph] = 0;
+		_graphHierarchy[graph] = (int)HierarchyHandling.Inherit;
+		_graphEdgeLabelSideSelection[graph] = (int)EdgeLabelSideSelection.SmartDown;
+		_graphProcessors[graph] = Lists.Create();
+		_graphConsidersModelOrder[graph] = false;
 		GraphWidth[graph] = 0.0;
 		GraphHeight[graph] = 0.0;
 		GraphOffsetX[graph] = 0.0;
@@ -141,6 +149,48 @@ internal sealed partial class RrkModel
 	public int MaxModelOrderNodes(int graph) => _graphMaxModelOrderNodes[graph];
 
 	public void SetMaxModelOrderNodes(int graph, int count) => _graphMaxModelOrderNodes[graph] = count;
+
+	/// <summary>The graph's <c>HIERARCHY_HANDLING</c>, its node's in the input.</summary>
+	public HierarchyHandling GraphHierarchy(int graph) => (HierarchyHandling)_graphHierarchy[graph];
+
+	public void SetGraphHierarchy(int graph, HierarchyHandling hierarchy) => _graphHierarchy[graph] = (int)hierarchy;
+
+	/// <summary>Whether the graph's <c>considerModelOrder.strategy</c> is other than <c>NONE</c>.</summary>
+	public bool ConsidersModelOrder(int graph) => _graphConsidersModelOrder[graph];
+
+	public void SetConsidersModelOrder(int graph, bool consider) => _graphConsidersModelOrder[graph] = consider;
+
+	/// <summary>The graph's <c>edgeLabels.sideSelection</c>, which <see cref="GraphTransformer"/> transposes.</summary>
+	public EdgeLabelSideSelection GraphEdgeLabelSideSelection(int graph) => (EdgeLabelSideSelection)_graphEdgeLabelSideSelection[graph];
+
+	public void SetGraphEdgeLabelSideSelection(int graph, EdgeLabelSideSelection selection) =>
+		_graphEdgeLabelSideSelection[graph] = (int)selection;
+
+	/// <summary>
+	/// The list of the graph's processors, values of <see cref="LayoutProcessor"/> in the order they run, ELK's
+	/// <c>PROCESSORS</c>, which <see cref="GraphConfigurator.PrepareGraphForLayout"/> fills.
+	/// </summary>
+	public int Processors(int graph) => _graphProcessors[graph];
+
+	/// <summary>
+	/// Gives <paramref name="target"/> the properties of <paramref name="source"/>, as <c>LGraph.copyProperties</c> and the
+	/// copy of the padding do for a component of <c>ComponentsProcessor.split</c>. The list of processors is shared, as
+	/// ELK shares it.
+	/// </summary>
+	public void CopyGraphProperties(int source, int target)
+	{
+		_graphOrigin[target] = _graphOrigin[source];
+		_graphDirection[target] = _graphDirection[source];
+		_graphProperties[target] = _graphProperties[source];
+		_graphMaxModelOrderNodes[target] = _graphMaxModelOrderNodes[source];
+		_graphHierarchy[target] = _graphHierarchy[source];
+		_graphEdgeLabelSideSelection[target] = _graphEdgeLabelSideSelection[source];
+		_graphProcessors[target] = _graphProcessors[source];
+		_graphConsidersModelOrder[target] = _graphConsidersModelOrder[source];
+		Array.Copy(GraphPadding, source * 4, GraphPadding, target * 4, 4);
+		Array.Copy(GraphSpacing, source * SpacingOptions, GraphSpacing, target * SpacingOptions, SpacingOptions);
+		Array.Copy(_graphSpacingSet, source * SpacingOptions, _graphSpacingSet, target * SpacingOptions, SpacingOptions);
+	}
 
 	/// <summary>The graph's size with its padding, as <c>LGraph.getActualSize</c>.</summary>
 	public double ActualWidth(int graph) => GraphWidth[graph] + GraphPadding[graph * 4 + Left] + GraphPadding[graph * 4 + Right];
@@ -196,6 +246,10 @@ internal sealed partial class RrkModel
 		_graphDirection = RrkScratch.GrowInts(_graphDirection, length);
 		_graphProperties = RrkScratch.GrowInts(_graphProperties, length);
 		_graphMaxModelOrderNodes = RrkScratch.GrowInts(_graphMaxModelOrderNodes, length);
+		_graphHierarchy = RrkScratch.GrowInts(_graphHierarchy, length);
+		_graphEdgeLabelSideSelection = RrkScratch.GrowInts(_graphEdgeLabelSideSelection, length);
+		_graphProcessors = RrkScratch.GrowInts(_graphProcessors, length);
+		_graphConsidersModelOrder = RrkScratch.GrowBools(_graphConsidersModelOrder, length);
 		_graphSpacingSet = RrkScratch.GrowBools(_graphSpacingSet, length * SpacingOptions);
 		GraphWidth = RrkScratch.GrowDoubles(GraphWidth, length);
 		GraphHeight = RrkScratch.GrowDoubles(GraphHeight, length);

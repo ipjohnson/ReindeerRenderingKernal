@@ -104,8 +104,10 @@ Three facts of the configuration change what runs:
   counts only when the container is `SEPARATE_CHILDREN`.
 - The graph properties found on import decide the conditional processors. `CompoundGraphPreprocessor` adds
   `EXTERNAL_PORTS` to a container whose border an edge crosses, and `NON_FREE_PORTS` to its parent, because it fixes the
-  container's port sides. `ElkGraphImporter` adds `HYPEREDGES` when a port has more than one edge, which
-  `mergeHierarchyEdges` makes on a container's ports, `SELF_LOOPS`, `CENTER_LABELS` and `END_LABELS`.
+  container's port sides. It also adds both `END_LABELS` and `CENTER_LABELS` to the graph of each segment a label of
+  a crossing edge moves to. `ElkGraphImporter` adds `SELF_LOOPS`, `CENTER_LABELS` and `END_LABELS`, and
+  `HYPEREDGES` only when a port has more than one edge, which mermaid's input never has: the ports `mergeHierarchyEdges`
+  shares are made after the import, so `HyperedgeDummyMerger` runs in no recorded call.
 
 ### The processor table
 
@@ -138,7 +140,7 @@ direction every row is written anew in the new engine. The verdict says how far 
 | 12 | before P3 | `intermediate.HierarchicalPortConstraintProcessor` | 386 | Fixes the order of external port dummies on the container's north and south sides. | crossing | `SeparateRuns` | port |
 | 13 | before P3 | `intermediate.LongEdgeSplitter` | 249 | Splits each edge longer than one layer with a `LONG_EDGE` dummy per layer, of the edge's thickness. | every graph | `Ordering` (`LayeredGraph.Dummies`) | patch |
 | 14 | before P3 | `intermediate.PortSideProcessor` | 110 | Puts free ports on the east side for outgoing and the west side for incoming edges. | every graph | `Ports` | equal already |
-| 15 | before P3 | `intermediate.InvertedPortProcessor` | 345 | Adds dummies for an edge that leaves a west port or enters an east port. | parent of crossing, hyperedges | `SeparateRuns`, `Ports` | port |
+| 15 | before P3 | `intermediate.InvertedPortProcessor` | 345 | Adds dummies for an edge that leaves a west port or enters an east port. | parent of crossing | `SeparateRuns`, `Ports` | port |
 | 16 | before P3 | `intermediate.PortListSorter` | 268 | Sorts each node's port list by side, and by order where the order is fixed. | every graph | none | port |
 | 17 | before P3 | `intermediate.SortByInputModelProcessor` | 188 | Sorts each layer and port list by model order with `ModelOrderNodeComparator` and `ModelOrderPortComparator`. | every graph | `Ordering` | port |
 | 18 | P3 | `p3order.LayerSweepCrossingMinimizer` | 681 + 3,742 | Sweeps the layers with `BarycenterHeuristic` and `ForsterConstraintResolver` over 7 randomised tries, keeping the fewest crossings. | every graph, hierarchy-aware | `Ordering`, `Hierarchy`, `SeparateRuns` | port |
@@ -151,7 +153,7 @@ direction every row is written anew in the new engine. The verdict says how far 
 | 25 | before P4 | `intermediate.EndLabelPreprocessor` | 487 | Places head and tail labels beside their ports and widens the node's margins. | end labels | `Labels` | patch |
 | 26 | before P4 | `intermediate.LabelDummySwitcher` | 756 | Moves a label dummy to the middle layer of its long edge. | centre labels | `Labels` | patch |
 | 27 | before P4 | `intermediate.LabelSideSelector` | 463 | Chooses the side of its edge each label goes on. | centre or end labels | `Labels` | patch |
-| 28 | before P4 | `intermediate.HyperedgeDummyMerger` | 256 | Merges long-edge dummies of one hyperedge that sit side by side. | hyperedges | none | port |
+| 28 | before P4 | `intermediate.HyperedgeDummyMerger` | 256 | Merges long-edge dummies of one hyperedge that sit side by side. | hyperedges, which no recorded call has | none | port |
 | 29 | before P4 | `intermediate.HierarchicalPortDummySizeProcessor` | 131 | Widens external port dummies to fit the edges they carry. | crossing | `SeparateRuns` | port |
 | 30 | P4 | `p4nodes.bk.BKNodePlacer` | 628 + 1,685 | Places nodes across the layers by Brandes and Köpf's four alignments and their balanced combination. | every graph | `Placement` | port |
 | 31 | before P5 | `intermediate.LayerSizeAndGraphHeightCalculator` | 115 | Sizes each layer from its nodes and their margins and sets the graph's height. | every graph | `Placement` | patch |

@@ -18,6 +18,7 @@ internal sealed partial class RrkModel
 
 	private int _labelCount;
 	private int[] _labelOrigin = new int[FirstLength];
+	private int[] _labelPlacement = new int[FirstLength];
 	public double[] LabelX = new double[FirstLength];
 	public double[] LabelY = new double[FirstLength];
 	public double[] LabelWidth = new double[FirstLength];
@@ -170,9 +171,11 @@ internal sealed partial class RrkModel
 			LabelWidth = RrkScratch.GrowDoubles(LabelWidth, label + 1);
 			LabelHeight = RrkScratch.GrowDoubles(LabelHeight, label + 1);
 			_labelOrigin = RrkScratch.GrowInts(_labelOrigin, label + 1);
+			_labelPlacement = RrkScratch.GrowInts(_labelPlacement, label + 1);
 		}
 
 		_labelOrigin[label] = -1;
+		_labelPlacement[label] = (int)EdgeLabelPlacement.Center;
 		LabelX[label] = 0.0;
 		LabelY[label] = 0.0;
 		LabelWidth[label] = 0.0;
@@ -185,6 +188,11 @@ internal sealed partial class RrkModel
 	public int LabelOrigin(int label) => _labelOrigin[label];
 
 	public void SetLabelOrigin(int label, int origin) => _labelOrigin[label] = origin;
+
+	/// <summary>The label's <c>edgeLabels.placement</c>, ELK's default <see cref="EdgeLabelPlacement.Center"/> for a node label.</summary>
+	public EdgeLabelPlacement LabelPlacement(int label) => (EdgeLabelPlacement)_labelPlacement[label];
+
+	public void SetLabelPlacement(int label, EdgeLabelPlacement placement) => _labelPlacement[label] = (int)placement;
 
 	/// <summary>A new point of a <c>KVectorChain</c>, such as an edge's bend point.</summary>
 	public int AddPoint(double x, double y)

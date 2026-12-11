@@ -23,6 +23,9 @@ internal sealed class RrkScratch
 
 	public readonly ElkGraphLayoutTransferrer Transferrer = new ElkGraphLayoutTransferrer();
 
+	/// <summary>The drivers that run each graph's processors, which <see cref="LayeredLayoutProvider"/> calls.</summary>
+	public readonly ElkLayered Layered = new ElkLayered();
+
 	/// <summary>The length of the array <see cref="Sort"/> works in, which a test reads to see that it grew.</summary>
 	public int SortLength => _sort.Length;
 

@@ -22,6 +22,13 @@ internal sealed class ElkGraphImporter
 	/// <summary><c>CoreOptions.SPACING_LABEL_LABEL</c>'s default, half the gap between the cells of inside labels.</summary>
 	private const double LabelLabelSpacing = 0.0;
 
+	/// <summary>
+	/// Mermaid's <c>nodeLabels.placement</c>, <c>[H_CENTER V_TOP, INSIDE]</c>, which it sets on each node it gives a label,
+	/// as bits of <see cref="NodeLabelPlacement"/>.
+	/// </summary>
+	private const int MermaidNodeLabelPlacement =
+		(1 << (int)NodeLabelPlacement.HCenter) | (1 << (int)NodeLabelPlacement.VTop) | (1 << (int)NodeLabelPlacement.Inside);
+
 	private int[] _nodeAndPortMap = new int[16];
 	private int[] _queue = new int[16];
 
@@ -222,6 +229,8 @@ internal sealed class ElkGraphImporter
 
 		model.SetGraphDirection(lgraph, GetDirection(elk.DirectionOf(elkgraph)));
 		model.SetGraphOrigin(lgraph, elkgraph);
+		model.SetGraphHierarchy(lgraph, elk.Hierarchy(elkgraph));
+		model.SetConsidersModelOrder(lgraph, elk.ConsidersModelOrder(elkgraph));
 
 		var labelTop = InsideNodeLabelPaddingTop(elk, elkgraph);
 		var padding = lgraph * 4;
@@ -273,6 +282,12 @@ internal sealed class ElkGraphImporter
 		model.NodeHeight[lnode] = elk.Height[elknode];
 		model.NodeX[lnode] = elk.X[elknode];
 		model.NodeY[lnode] = elk.Y[elknode];
+		model.NodeMinimumWidth[lnode] = elk.MinimumWidth[elknode];
+		model.NodeMinimumHeight[lnode] = elk.MinimumHeight[elknode];
+		if (elk.IsFirstLayer(elknode))
+			model.SetLayerConstraint(lnode, LayerConstraint.First);
+		if (elk.NodeLabel(elknode) >= 0)
+			model.SetNodeLabelPlacementBits(lnode, MermaidNodeLabelPlacement);
 		model.Lists.Add(model.LayerlessNodes(lgraph), lnode);
 		_nodeAndPortMap[elknode] = lnode;
 		if (elk.HasChildren(elknode))
@@ -367,6 +382,7 @@ internal sealed class ElkGraphImporter
 	{
 		var llabel = model.AddLabel();
 		model.SetLabelOrigin(llabel, elklabel);
+		model.SetLabelPlacement(llabel, elk.Placement(elklabel));
 		model.LabelWidth[llabel] = elk.LabelWidth[elklabel];
 		model.LabelHeight[llabel] = elk.LabelHeight[elklabel];
 		model.LabelX[llabel] = elk.LabelX[elklabel];

@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 20;
+	public const int Count = 21;
 
 	public static int Run(int index) => index switch
 	{
@@ -34,7 +34,8 @@ internal static class TranspileProbe
 		16 => JavaMaths(),
 		17 => RandomLongs(),
 		18 => Model(),
-		_ => ImportAndExport(),
+		19 => ImportAndExport(),
+		_ => Driver(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -583,6 +584,80 @@ internal static class TranspileProbe
 
 			for (var label = 0; label < graph.LabelCount; label++)
 				sum = Mix(sum, Code(graph.LabelX[label]) + Code(graph.LabelY[label]));
+		}
+
+		return sum;
+	}
+
+	private static int Driver()
+	{
+		var scratch = new RrkScratch();
+		var graph = scratch.Graph;
+		var layered = scratch.Layered;
+		var sum = 0;
+		for (var round = 0; round < 4; round++)
+		{
+			graph.Reset();
+			var root = graph.AddNode(-1, 0, 0);
+			graph.SetDirection(root, (Direction)(1 + round));
+			graph.SetConsiderModelOrder(root, true);
+			var leaf = graph.AddNode(root, 10.5, 20);
+			graph.X[leaf] = 3.25;
+			graph.Y[leaf] = 7;
+			var separate = graph.AddNode(root, 60, 40);
+			graph.SetHierarchy(separate, HierarchyHandling.SeparateChildren);
+			graph.SetDirection(separate, (Direction)(1 + (round + 1) % 4));
+			var first = graph.AddNode(separate, 50, 30);
+			var second = graph.AddNode(separate, 20, 30);
+			graph.AddNode(separate, 5, 5);
+			var container = graph.AddNode(root, 0, 0);
+			graph.SetNodeLabel(container, 9.34375, 19);
+			var child = graph.AddNode(container, 20, 10);
+			graph.X[child] = 1.5;
+			var nested = graph.AddNode(container, 0, 0);
+			var deep = graph.AddNode(nested, 30, 10);
+			graph.AddEdge(leaf, deep);
+			graph.AddEdgeLabel(5, 5, EdgeLabelPlacement.Center, true, true);
+			graph.AddEdge(deep, leaf);
+			graph.AddEdgeLabel(3, 4, EdgeLabelPlacement.Head, false, true);
+			graph.AddEdge(child, deep);
+			graph.AddEdge(first, second);
+			graph.AddEdge(leaf, leaf);
+
+			var runs = graph.LayoutRuns();
+			for (var r = 0; r < runs; r++)
+			{
+				layered.StartTrace();
+				var top = LayeredLayoutProvider.Layout(scratch, graph.Run(r));
+				layered.StopTrace();
+				sum = Mix(sum, top);
+				for (var t = 0; t < layered.TraceCount; t++)
+				{
+					sum = Mix(sum, layered.TraceGraph(t));
+					sum = Mix(sum, (int)layered.TraceProcessor(t));
+					sum = Mix(sum, (int)layered.TraceSideSelection(t));
+				}
+
+				var model = scratch.Model;
+				for (var g = 0; g < model.GraphCount; g++)
+				{
+					sum = Mix(sum, model.GraphPropertyBits(g));
+					sum = Mix(sum, model.Lists.Count(model.Processors(g)));
+				}
+
+				for (var node = 0; node < model.NodeCount; node++)
+				{
+					sum = Mix(sum, Code(model.NodeX[node]));
+					sum = Mix(sum, Code(model.NodeY[node]));
+					sum = Mix(sum, model.NodeLabelPlacementBits(node));
+				}
+			}
+
+			for (var node = 0; node < graph.NodeCount; node++)
+			{
+				sum = Mix(sum, Code(graph.X[node]));
+				sum = Mix(sum, Code(graph.Y[node]));
+			}
 		}
 
 		return sum;
