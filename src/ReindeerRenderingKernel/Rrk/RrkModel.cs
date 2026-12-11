@@ -43,6 +43,7 @@ internal sealed partial class RrkModel
 	private int[] _graphEdgeLabelSideSelection = new int[FirstLength];
 	private int[] _graphProcessors = new int[FirstLength];
 	private bool[] _graphConsidersModelOrder = new bool[FirstLength];
+	private bool[] _graphUnnecessaryBendpoints = new bool[FirstLength];
 	private bool[] _graphSpacingSet = new bool[FirstLength * SpacingOptions];
 	public double[] GraphWidth = new double[FirstLength];
 	public double[] GraphHeight = new double[FirstLength];
@@ -61,6 +62,9 @@ internal sealed partial class RrkModel
 	private int[] _layerNodes = new int[FirstLength];
 	public double[] LayerWidth = new double[FirstLength];
 	public double[] LayerHeight = new double[FirstLength];
+
+	/// <summary>Each layer's <c>id</c>, a number a processor sets for its own use, 0 for a new layer as in Java.</summary>
+	public int[] LayerId = new int[FirstLength];
 
 	public RrkModel()
 	{
@@ -104,6 +108,7 @@ internal sealed partial class RrkModel
 		_graphEdgeLabelSideSelection[graph] = (int)EdgeLabelSideSelection.SmartDown;
 		_graphProcessors[graph] = Lists.Create();
 		_graphConsidersModelOrder[graph] = false;
+		_graphUnnecessaryBendpoints[graph] = false;
 		GraphWidth[graph] = 0.0;
 		GraphHeight[graph] = 0.0;
 		GraphOffsetX[graph] = 0.0;
@@ -164,6 +169,11 @@ internal sealed partial class RrkModel
 
 	public void SetConsidersModelOrder(int graph, bool consider) => _graphConsidersModelOrder[graph] = consider;
 
+	/// <summary>The graph's <c>layered.unnecessaryBendpoints</c>, which <see cref="LongEdgeJoiner"/> reads.</summary>
+	public bool UnnecessaryBendpoints(int graph) => _graphUnnecessaryBendpoints[graph];
+
+	public void SetUnnecessaryBendpoints(int graph, bool add) => _graphUnnecessaryBendpoints[graph] = add;
+
 	/// <summary>The graph's <c>edgeLabels.sideSelection</c>, which <see cref="GraphTransformer"/> transposes.</summary>
 	public EdgeLabelSideSelection GraphEdgeLabelSideSelection(int graph) => (EdgeLabelSideSelection)_graphEdgeLabelSideSelection[graph];
 
@@ -191,6 +201,7 @@ internal sealed partial class RrkModel
 		_graphEdgeLabelSideSelection[target] = _graphEdgeLabelSideSelection[source];
 		_graphProcessors[target] = _graphProcessors[source];
 		_graphConsidersModelOrder[target] = _graphConsidersModelOrder[source];
+		_graphUnnecessaryBendpoints[target] = _graphUnnecessaryBendpoints[source];
 		Array.Copy(GraphPadding, source * 4, GraphPadding, target * 4, 4);
 		GraphPortsSurrounding[target] = GraphPortsSurrounding[source];
 		Array.Copy(GraphSpacing, source * SpacingOptions, GraphSpacing, target * SpacingOptions, SpacingOptions);
@@ -224,12 +235,14 @@ internal sealed partial class RrkModel
 			_layerNodes = RrkScratch.GrowInts(_layerNodes, layer + 1);
 			LayerWidth = RrkScratch.GrowDoubles(LayerWidth, layer + 1);
 			LayerHeight = RrkScratch.GrowDoubles(LayerHeight, layer + 1);
+			LayerId = RrkScratch.GrowInts(LayerId, layer + 1);
 		}
 
 		_layerGraph[layer] = graph;
 		_layerNodes[layer] = Lists.Create();
 		LayerWidth[layer] = 0.0;
 		LayerHeight[layer] = 0.0;
+		LayerId[layer] = 0;
 		_layerCount = layer + 1;
 		return layer;
 	}
@@ -255,6 +268,7 @@ internal sealed partial class RrkModel
 		_graphEdgeLabelSideSelection = RrkScratch.GrowInts(_graphEdgeLabelSideSelection, length);
 		_graphProcessors = RrkScratch.GrowInts(_graphProcessors, length);
 		_graphConsidersModelOrder = RrkScratch.GrowBools(_graphConsidersModelOrder, length);
+		_graphUnnecessaryBendpoints = RrkScratch.GrowBools(_graphUnnecessaryBendpoints, length);
 		_graphSpacingSet = RrkScratch.GrowBools(_graphSpacingSet, length * SpacingOptions);
 		GraphWidth = RrkScratch.GrowDoubles(GraphWidth, length);
 		GraphHeight = RrkScratch.GrowDoubles(GraphHeight, length);

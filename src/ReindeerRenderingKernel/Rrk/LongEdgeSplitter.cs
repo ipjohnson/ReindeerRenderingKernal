@@ -4,16 +4,59 @@ using SplashTheMusical.Common;
 namespace SplashTheMusical.Layout.Rrk;
 
 /// <summary>
-/// ELK's <c>intermediate.LongEdgeSplitter</c>. So far only <see cref="SplitEdge"/>, which
-/// <see cref="LabelDummyInserter"/> calls. The processor itself, which splits every edge longer than one layer, is not
-/// built yet.
+/// ELK's <c>LongEdgeSplitter</c>: splits each edge that leaves a layer for one other than the next with a
+/// <see cref="NodeType.LongEdge"/> dummy in the next layer, so every edge spans one layer. <c>LabelDummyInserter</c>
+/// splits an edge with <see cref="SplitEdge"/> too.
 /// </summary>
+/// <remarks>Mermaid sets no junction points, so the dummy edge has none to clear.</remarks>
 internal static class LongEdgeSplitter
 {
+	public static void Process(RrkModel model, int graph)
+	{
+		var lists = model.Lists;
+		var layers = model.Layers(graph);
+		if (lists.Count(layers) <= 2)
+			return;
+
+		var nextLayer = lists.Get(layers, 0);
+		for (var next = 1; next < lists.Count(layers); next++)
+		{
+			var layer = nextLayer;
+			nextLayer = lists.Get(layers, next);
+			var nodes = model.LayerNodes(layer);
+			for (var n = 0; n < lists.Count(nodes); n++)
+			{
+				var ports = model.Ports(lists.Get(nodes, n));
+				for (var p = 0; p < lists.Count(ports); p++)
+				{
+					var outgoing = model.Outgoing(lists.Get(ports, p));
+					for (var e = 0; e < lists.Count(outgoing); e++)
+					{
+						var edge = lists.Get(outgoing, e);
+						var targetLayer = model.Layer(model.PortNode(model.Target(edge)));
+						if (targetLayer != layer && targetLayer != nextLayer)
+							SplitEdge(model, edge, CreateDummyNode(model, graph, nextLayer, edge));
+					}
+				}
+			}
+		}
+	}
+
+	/// <summary>A long edge dummy of the graph for <paramref name="edgeToSplit"/>, at the end of <paramref name="targetLayer"/>.</summary>
+	private static int CreateDummyNode(RrkModel model, int graph, int targetLayer, int edgeToSplit)
+	{
+		var dummyNode = model.AddNode(graph);
+		model.SetType(dummyNode, NodeType.LongEdge);
+		model.SetNodeOriginEdge(dummyNode, edgeToSplit);
+		model.SetPortConstraints(dummyNode, PortConstraints.FixedPos);
+		model.SetLayer(dummyNode, targetLayer);
+		return dummyNode;
+	}
+
 	/// <summary>
-	/// Splits the edge at <paramref name="dummyNode"/>, as <c>splitEdge</c>: the dummy gets a west input and an east
-	/// output port at half the edge's thickness, the edge ends at the input, and a new edge with the edge's properties
-	/// runs from the output to the edge's old target and takes its head labels. Returns the new edge.
+	/// Reroutes <paramref name="edge"/> to a new west port of <paramref name="dummyNode"/> and returns a new edge from a
+	/// new east port to the edge's old target. The dummy is as high as the edge is thick, and both ports sit at half that,
+	/// rounded down. The new edge takes the edge's properties and its head labels.
 	/// </summary>
 	public static int SplitEdge(RrkModel model, int edge, int dummyNode)
 	{
@@ -48,13 +91,12 @@ internal static class LongEdgeSplitter
 
 		SetDummyNodeProperties(model, dummyNode, edge, dummyEdge);
 		MoveHeadLabels(model, edge, dummyEdge);
-
 		return dummyEdge;
 	}
 
 	/// <summary>
-	/// Gives the dummy the ends of the long edge it is part of, from a long edge or label dummy beside it or from the two
-	/// edges' outer ends, as <c>setDummyNodeProperties</c>.
+	/// The ends of the long edge the dummy is part of: a dummy's or label dummy's neighbour's ends when the edge comes from
+	/// one, a label dummy's when the edge goes to one, and the two edges' outer ports otherwise.
 	/// </summary>
 	private static void SetDummyNodeProperties(RrkModel model, int dummyNode, int inEdge, int outEdge)
 	{
@@ -86,7 +128,7 @@ internal static class LongEdgeSplitter
 		}
 	}
 
-	/// <summary>Moves the head labels of the old edge to the end of the new one's, each keeping the edge it came from, as <c>moveHeadLabels</c>.</summary>
+	/// <summary>Moves the head labels of <paramref name="oldEdge"/> to the end of <paramref name="newEdge"/>'s labels, in order.</summary>
 	private static void MoveHeadLabels(RrkModel model, int oldEdge, int newEdge)
 	{
 		var lists = model.Lists;
@@ -95,17 +137,16 @@ internal static class LongEdgeSplitter
 		while (i < lists.Count(labels))
 		{
 			var label = lists.Get(labels, i);
-			if (model.LabelPlacement(label) == EdgeLabelPlacement.Head)
-			{
-				lists.RemoveAt(labels, i);
-				lists.Add(model.EdgeLabels(newEdge), label);
-				if (model.EndLabelEdge(label) < 0)
-					model.SetEndLabelEdge(label, oldEdge);
-			}
-			else
+			if (model.LabelPlacement(label) != EdgeLabelPlacement.Head)
 			{
 				i++;
+				continue;
 			}
+
+			lists.RemoveAt(labels, i);
+			lists.Add(model.EdgeLabels(newEdge), label);
+			if (model.EndLabelEdge(label) < 0)
+				model.SetEndLabelEdge(label, oldEdge);
 		}
 	}
 }

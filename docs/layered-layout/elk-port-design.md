@@ -562,13 +562,18 @@ that writes these facts for every recorded call to `tests/SplashTheMusical.Confo
 as [the oracle's README](../../tools/oracle/README.md#elk-logs) describes. Each stage of the new engine is then scored
 on ELK's own state before it, and compared with ELK's own state after it.
 
-Three limits of the log hold for the stages that use it. `LayerSweepCrossingMinimizer` logs nothing. The order after P3
+Four limits of the log hold for the stages that use it. `LayerSweepCrossingMinimizer` logs nothing. The order after P3
 comes from the nodes `BKNodePlacer` logs, which is P3's order after rows 19 to 29 of the processor table, so row 11
 compares P3 with it where none of `InLayerConstraintProcessor`, `LabelDummySwitcher`, `HyperedgeDummyMerger` and the
 greedy switch ran. `SortByInputModelProcessor` runs only on the root, because mermaid sets `considerModelOrder.strategy`
 there alone and elkjs fails on a nested graph that sets it. So a nested graph's order before P4 is one list without
 its layers' bounds, and rows 22 to 24 take a nested graph's layers from the recordings. The log names a dummy by its
-type and its index in its layer, not by its edge, so a stage matches dummies by place.
+type and its index in its layer, not by its edge, so a stage matches dummies by place. The log holds nothing from
+before `SortByInputModelProcessor`, so row 8 holds ELK's state before `LongEdgeSplitter` with the logged layers: it
+takes self loops out, reverses the edges that run back against the logged layers, and runs `LabelDummyInserter` and
+`NetworkSimplexLayerer`. The layerer gives the order each layer holds its nodes in before the sort, which the log
+shows only through the indices of later layers' dummies, and the layer of each label dummy, which the log leaves open
+where an edge spans more than two layers.
 
 The log holds no coordinates either. ELK adds a node's place, its port's and the graph's offset in turn, and with the
 balanced layout of `BKNodePlacer` that offset is a value the recording does not give, such as 0.690104166666671 in

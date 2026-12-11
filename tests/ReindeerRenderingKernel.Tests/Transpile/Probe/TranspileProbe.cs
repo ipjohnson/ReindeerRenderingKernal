@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 23;
+	public const int Count = 24;
 
 	public static int Run(int index) => index switch
 	{
@@ -37,6 +37,7 @@ internal static class TranspileProbe
 		19 => ImportAndExport(),
 		20 => Layering(),
 		21 => Driver(),
+		22 => PreOrder(),
 		_ => Sizes(),
 	};
 
@@ -756,6 +757,136 @@ internal static class TranspileProbe
 			{
 				sum = Mix(sum, Code(graph.X[node]));
 				sum = Mix(sum, Code(graph.Y[node]));
+			}
+		}
+
+		return sum;
+	}
+
+	/// <summary>
+	/// The processors before crossing minimisation on a small graph and one of more than 40 nodes, with reversed edges,
+	/// label dummies and long edges, from the layers to the join.
+	/// </summary>
+	private static int PreOrder()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var lists = model.Lists;
+		var layerer = new NetworkSimplexLayerer();
+		var labelDummies = new LabelDummyInserter();
+		var portSorter = new PortListSorter(scratch);
+		var sorter = scratch.Layered.SortByInputModel;
+		var inLayer = new InLayerConstraintProcessor();
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			model.SetGraphDirection(graph, round == 0 ? Direction.Down : Direction.Right);
+			model.SetUnnecessaryBendpoints(graph, round == 0);
+			var count = 9 + round * 40;
+			var layerOfReal = new int[count];
+			for (var i = 0; i < count; i++)
+			{
+				var node = model.AddNode(graph);
+				model.SetNodeModelOrder(node, i);
+				model.SetPortConstraints(node, PortConstraints.Free);
+				lists.Add(model.LayerlessNodes(graph), node);
+				layerOfReal[i] = (i * 3) % 7;
+			}
+
+			var order = 0;
+			for (var i = 0; i < count; i++)
+			{
+				for (var step = 1; step <= 3; step += 2)
+				{
+					var j = i + step;
+					if (j >= count || layerOfReal[i] == layerOfReal[j])
+						continue;
+					var source = model.AddPort();
+					model.SetNode(source, i);
+					var target = model.AddPort();
+					model.SetNode(target, j);
+					var edge = model.AddEdge();
+					model.SetEdgeModelOrder(edge, order);
+					order++;
+					model.SetSource(edge, source);
+					model.SetTarget(edge, target);
+					var span = layerOfReal[j] - layerOfReal[i];
+					if (span < 0)
+					{
+						model.Reverse(edge);
+						span = -span;
+					}
+
+					if (span >= 2 && i % 2 == 0)
+					{
+						var label = model.AddLabel();
+						model.LabelWidth[label] = 10 + i;
+						model.LabelHeight[label] = 5;
+						lists.Add(model.EdgeLabels(edge), label);
+					}
+				}
+			}
+
+			labelDummies.Process(model, graph);
+			layerer.Process(model, graph);
+			LongEdgeSplitter.Process(model, graph);
+			PortSideProcessor.Process(model, graph);
+			portSorter.Process(graph);
+			sorter.StartTrace();
+			sorter.Process(graph);
+			sorter.StopTrace();
+			for (var t = 0; t < sorter.TraceNodeCount; t++)
+			{
+				sum = Mix(sum, sorter.TraceNode(t));
+				for (var p = sorter.TraceFirstPort(t); p < sorter.TraceFirstPort(t) + sorter.TracePortCount(t); p++)
+				{
+					sum = Mix(sum, sorter.TraceOtherPort(p));
+					sum = Mix(sum, sorter.TraceOtherPortIndex(p));
+					sum = Mix(sum, sorter.TraceOtherNodeIndex(p));
+				}
+			}
+
+			for (var node = count; node < model.NodeCount; node++)
+			{
+				if (node % 3 == 0)
+					model.SetInLayerConstraint(node, InLayerConstraint.Top);
+				else if (node % 3 == 1)
+					model.SetInLayerConstraint(node, InLayerConstraint.Bottom);
+			}
+
+			inLayer.Process(model, graph);
+			var layers = model.Layers(graph);
+			for (var l = 0; l < lists.Count(layers); l++)
+			{
+				var nodes = model.LayerNodes(lists.Get(layers, l));
+				for (var n = 0; n < lists.Count(nodes); n++)
+				{
+					var node = lists.Get(nodes, n);
+					sum = Mix(sum, node);
+					sum = Mix(sum, Code(model.NodeWidth[node]) + Code(model.NodeHeight[node]));
+					var ports = model.Ports(node);
+					for (var p = 0; p < lists.Count(ports); p++)
+					{
+						var port = lists.Get(ports, p);
+						sum = Mix(sum, port);
+						sum = Mix(sum, (int)model.Side(port));
+						sum = Mix(sum, model.LongEdgeTargetNode(port));
+						model.NodeX[node] = l * 20;
+						model.PortY[port] += p;
+					}
+				}
+			}
+
+			LongEdgeJoiner.Process(model, graph);
+			for (var edge = 0; edge < model.EdgeCount; edge++)
+			{
+				sum = Mix(sum, model.Source(edge));
+				sum = Mix(sum, model.Target(edge));
+				var points = model.BendPoints(edge);
+				for (var b = 0; b < lists.Count(points); b++)
+					sum = Mix(sum, Code(model.PointX[lists.Get(points, b)]) + Code(model.PointY[lists.Get(points, b)]));
 			}
 		}
 
