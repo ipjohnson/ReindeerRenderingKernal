@@ -13,6 +13,9 @@ internal sealed class RrkScratch
 
 	private int[] _sort = new int[FirstLength];
 
+	/// <summary>The graph model of a run, which the run resets and fills.</summary>
+	public readonly RrkModel Model = new RrkModel();
+
 	/// <summary>The length of the array <see cref="Sort"/> works in, which a test reads to see that it grew.</summary>
 	public int SortLength => _sort.Length;
 
@@ -39,6 +42,16 @@ internal sealed class RrkScratch
 		if (array.Length >= length)
 			return array;
 		var grown = new double[GrownLength(array.Length, length)];
+		Array.Copy(array, grown, array.Length);
+		return grown;
+	}
+
+	/// <summary>The array itself when it holds <paramref name="length"/>, or a copy of it doubled until it does.</summary>
+	public static bool[] GrowBools(bool[] array, int length)
+	{
+		if (array.Length >= length)
+			return array;
+		var grown = new bool[GrownLength(array.Length, length)];
 		Array.Copy(array, grown, array.Length);
 		return grown;
 	}

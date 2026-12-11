@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 18;
+	public const int Count = 19;
 
 	public static int Run(int index) => index switch
 	{
@@ -32,7 +32,8 @@ internal static class TranspileProbe
 		14 => Bulk(),
 		15 => Sorts(),
 		16 => JavaMaths(),
-		_ => RandomLongs(),
+		17 => RandomLongs(),
+		_ => Model(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -421,6 +422,73 @@ internal static class TranspileProbe
 		sum = Mix(sum, fixedSeed.NextInt());
 		fixedSeed.SetSeedLong(new JavaLong(305419896, -1698898192));
 		return Mix(sum, fixedSeed.NextInt());
+	}
+
+	/// <summary>
+	/// The engine's graph model twice on one scratch: nested graphs, ports and edges moved between lists that grow and
+	/// move, nodes put into a layer at an index, anchors, and ELK's spacings by node type.
+	/// </summary>
+	private static int Model()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var root = model.AddGraph(-1);
+			LayeredSpacings.ApplyBaseValue(model, root, 40);
+			var container = model.AddNode(root);
+			var nested = model.AddGraph(container);
+			model.SetSpacing(nested, SpacingOption.NodeNode, 50);
+			LayeredSpacings.ApplyBaseValue(model, nested, 24);
+			model.NodeTypeSpacings.Prepare(nested);
+			var layer = model.AddLayer(nested);
+			model.Lists.Add(model.Layers(nested), layer);
+			for (var i = 0; i < 30; i++)
+			{
+				var node = model.AddNode(i % 2 == 0 ? root : nested);
+				model.SetType(node, (NodeType)(i % 5));
+				var at = (i * 7) % (model.Lists.Count(model.LayerNodes(layer)) + 1);
+				if (i % 2 == 1)
+					model.SetLayerAt(node, at, layer);
+				for (var p = 0; p < 3; p++)
+				{
+					var port = model.AddPort();
+					model.PortWidth[port] = i;
+					model.PortHeight[port] = p;
+					model.SetNode(port, p == 2 ? container : node);
+					model.SetSide(port, (PortSide)(1 + (i + p) % 4));
+					sum = Mix(sum, (int)(model.PortAnchorX[port] * 2 + model.PortAnchorY[port] * 2));
+				}
+
+				var edge = model.AddEdge();
+				var target = model.Lists.Get(model.Ports(container), 0);
+				var index = i % 3 == 0 ? 0 : model.Lists.Count(model.Incoming(target));
+				model.SetSource(edge, model.Lists.Get(model.Ports(node), 0));
+				model.SetTargetAndInsertAtIndex(edge, target, index);
+				if (i % 4 == 0)
+					model.SetNode(model.Lists.Get(model.Ports(node), 1), container);
+			}
+
+			for (var node = 0; node < model.NodeCount; node++)
+			{
+				sum = Mix(sum, model.NodeIndex(node));
+				sum = Mix(sum, model.NodeGraph(node));
+				sum = Mix(sum, (int)Math.Floor(model.NodeTypeSpacings.VerticalSpacing(node, model.NodeCount - 1 - node) * 1024.0));
+				for (var p = 0; p < model.Lists.Count(model.Ports(node)); p++)
+					sum = Mix(sum, model.Lists.Get(model.Ports(node), p));
+			}
+
+			var incoming = model.Incoming(model.Lists.Get(model.Ports(container), 0));
+			for (var e = 0; e < model.Lists.Count(incoming); e++)
+				sum = Mix(sum, model.Lists.Get(incoming, e));
+			for (var option = 0; option < RrkModel.SpacingOptions; option++)
+				sum = Mix(sum, (int)Math.Floor(model.Spacing(nested, (SpacingOption)option) * 1024.0));
+			sum = Mix(sum, model.Lists.Used);
+		}
+
+		return Mix(sum, model.Lists.Items.Length);
 	}
 }
 

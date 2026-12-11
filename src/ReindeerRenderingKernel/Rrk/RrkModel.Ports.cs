@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
+namespace SplashTheMusical.Layout.Rrk;
+
+/// <summary>The ports of ELK's <c>LPort</c>.</summary>
+internal sealed partial class RrkModel
+{
+	private int _portCount;
+	private int[] _portNode = new int[FirstLength];
+	private int[] _portSide = new int[FirstLength];
+	private int[] _portIncoming = new int[FirstLength];
+	private int[] _portOutgoing = new int[FirstLength];
+	private int[] _portLabels = new int[FirstLength];
+	private bool[] _portExplicitAnchor = new bool[FirstLength];
+	private bool[] _portConnectedToExternalNodes = new bool[FirstLength];
+	public double[] PortX = new double[FirstLength];
+	public double[] PortY = new double[FirstLength];
+	public double[] PortWidth = new double[FirstLength];
+	public double[] PortHeight = new double[FirstLength];
+	public double[] PortAnchorX = new double[FirstLength];
+	public double[] PortAnchorY = new double[FirstLength];
+	public double[] PortMargin = new double[FirstLength * 4];
+
+	public int PortCount => _portCount;
+
+	/// <summary>A new <c>LPort</c> on no node, of side <see cref="PortSide.Undefined"/>, without edges.</summary>
+	public int AddPort()
+	{
+		var port = _portCount;
+		if (port == _portNode.Length)
+			GrowPorts(port + 1);
+		_portNode[port] = -1;
+		_portSide[port] = (int)PortSide.Undefined;
+		_portIncoming[port] = Lists.Create();
+		_portOutgoing[port] = Lists.Create();
+		_portLabels[port] = Lists.Create();
+		_portExplicitAnchor[port] = false;
+		_portConnectedToExternalNodes[port] = true;
+		PortX[port] = 0.0;
+		PortY[port] = 0.0;
+		PortWidth[port] = 0.0;
+		PortHeight[port] = 0.0;
+		PortAnchorX[port] = 0.0;
+		PortAnchorY[port] = 0.0;
+		Array.Fill(PortMargin, 0.0, port * 4, 4);
+		_portCount = port + 1;
+		return port;
+	}
+
+	/// <summary>The port's node, or -1.</summary>
+	public int PortNode(int port) => _portNode[port];
+
+	/// <summary>Moves the port from its node's port list to the end of <paramref name="node"/>'s, as <c>LPort.setNode</c>.</summary>
+	public void SetNode(int port, int node)
+	{
+		var old = _portNode[port];
+		if (old >= 0)
+			Lists.Remove(_nodePorts[old], port);
+		_portNode[port] = node;
+		if (node >= 0)
+			Lists.Add(_nodePorts[node], port);
+	}
+
+	public PortSide Side(int port) => (PortSide)_portSide[port];
+
+	/// <summary>Sets the side, and the anchor to the middle of that side of the port when none was given, as <c>LPort.setSide</c>.</summary>
+	public void SetSide(int port, PortSide side)
+	{
+		_portSide[port] = (int)side;
+		if (_portExplicitAnchor[port])
+			return;
+		switch (side)
+		{
+			case PortSide.North:
+				PortAnchorX[port] = PortWidth[port] / 2;
+				PortAnchorY[port] = 0;
+				break;
+			case PortSide.East:
+				PortAnchorX[port] = PortWidth[port];
+				PortAnchorY[port] = PortHeight[port] / 2;
+				break;
+			case PortSide.South:
+				PortAnchorX[port] = PortWidth[port] / 2;
+				PortAnchorY[port] = PortHeight[port];
+				break;
+			case PortSide.West:
+				PortAnchorX[port] = 0;
+				PortAnchorY[port] = PortHeight[port] / 2;
+				break;
+		}
+	}
+
+	public bool IsExplicitlySuppliedPortAnchor(int port) => _portExplicitAnchor[port];
+
+	public void SetExplicitlySuppliedPortAnchor(int port, bool explicitly) => _portExplicitAnchor[port] = explicitly;
+
+	public bool IsConnectedToExternalNodes(int port) => _portConnectedToExternalNodes[port];
+
+	public void SetConnectedToExternalNodes(int port, bool connected) => _portConnectedToExternalNodes[port] = connected;
+
+	/// <summary>The list of the edges that enter the port, in the order their targets were set.</summary>
+	public int Incoming(int port) => _portIncoming[port];
+
+	/// <summary>The list of the edges that leave the port, in the order their sources were set.</summary>
+	public int Outgoing(int port) => _portOutgoing[port];
+
+	public int PortLabels(int port) => _portLabels[port];
+
+	public int Degree(int port) => Lists.Count(_portIncoming[port]) + Lists.Count(_portOutgoing[port]);
+
+	public int NetFlow(int port) => Lists.Count(_portIncoming[port]) - Lists.Count(_portOutgoing[port]);
+
+	/// <summary>The port's index in its node's port list, or -1, as <c>LPort.getIndex</c>.</summary>
+	public int PortIndex(int port)
+	{
+		var node = _portNode[port];
+		return node < 0 ? -1 : Lists.IndexOf(_nodePorts[node], port);
+	}
+
+	private void GrowPorts(int length)
+	{
+		_portNode = RrkScratch.GrowInts(_portNode, length);
+		_portSide = RrkScratch.GrowInts(_portSide, length);
+		_portIncoming = RrkScratch.GrowInts(_portIncoming, length);
+		_portOutgoing = RrkScratch.GrowInts(_portOutgoing, length);
+		_portLabels = RrkScratch.GrowInts(_portLabels, length);
+		_portExplicitAnchor = RrkScratch.GrowBools(_portExplicitAnchor, length);
+		_portConnectedToExternalNodes = RrkScratch.GrowBools(_portConnectedToExternalNodes, length);
+		PortX = RrkScratch.GrowDoubles(PortX, length);
+		PortY = RrkScratch.GrowDoubles(PortY, length);
+		PortWidth = RrkScratch.GrowDoubles(PortWidth, length);
+		PortHeight = RrkScratch.GrowDoubles(PortHeight, length);
+		PortAnchorX = RrkScratch.GrowDoubles(PortAnchorX, length);
+		PortAnchorY = RrkScratch.GrowDoubles(PortAnchorY, length);
+		PortMargin = RrkScratch.GrowDoubles(PortMargin, length * 4);
+	}
+}
