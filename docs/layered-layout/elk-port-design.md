@@ -274,9 +274,10 @@ differences from Java that matter:
 
 - GWT compiles `float` to a JavaScript number. `AbstractBarycenterPortDistributor` keeps port ranks and barycenters in
   `float` arrays, `OrthogonalEdgeRouter.process` accumulates the layers' positions in `float xpos`, and
-  `ElkLayered.resizeGraphNoReallyIMeanIt` divides by `2f`. Java rounds these to 32 bits and elkjs may not. Row 2 of the
-  rollout settles it with the probe, and the new engine follows elkjs. If elkjs rounds, the one rounding helper is
-  `JsMath.Fround`.
+  `ElkLayered.resizeGraphNoReallyIMeanIt` divides by `2f`. Java rounds these to 32 bits. elkjs does not: the probe
+  `Fixtures/elk-probes/float-xpos.txt` lays out a node 10.1 wide before another, to the right, and elkjs puts the
+  second at 62.1, where Java's `float xpos` gives 12 + 50.099998474121094. `elk-probe.test.mjs` holds the answer. The
+  new engine keeps these values in `double` and never rounds them to 32 bits.
 - Java's `Math.round` is `floor(x + 0.5)`. C#'s `Math.Round` rounds half to even. The new engine uses a `JavaMath.Round`.
 - Java's `Double.compare` orders -0.0 before 0.0. C#'s `double.CompareTo` does not. Comparators that ELK writes with
   `Double.compare` use `JavaMath.Compare`.
@@ -552,11 +553,20 @@ height, every section's points and every label box with `==`, and names the firs
 passes when every number is equal.
 
 **Stage fixtures from ELK's log.** elkjs returns ELK's log when `layout` is called with `{ logging: true }`: the
-processors that ran, each layer's order after `SortByInputModelProcessor` and after P3, and the sizes of the four
-Brandes and Köpf layouts. `elk.layered.nodePlacement.bk.fixedAlignment` set to `RIGHTDOWN`, `RIGHTUP`, `LEFTDOWN` or
-`LEFTUP` returns each of the four layouts alone. Row 2 adds `elk-probe.mjs --log` and a task, `mise run elk-logs`, that
-writes these facts for every recorded call to `tests/SplashTheMusical.Conformance/Fixtures/elk-logs/<type>.txt`. Each
-stage of the new engine is then scored on ELK's own state before it, and compared with ELK's own state after it.
+processors that ran, each layer's order and each port list after `SortByInputModelProcessor`, and the sizes of the
+four Brandes and Köpf layouts. `elk.layered.nodePlacement.bk.fixedAlignment` set to `RIGHTDOWN`, `RIGHTUP`, `LEFTDOWN`
+or `LEFTUP` returns each of the four layouts alone. Row 2 added `elk-probe.mjs --log` and a task, `mise run elk-logs`,
+that writes these facts for every recorded call to `tests/SplashTheMusical.Conformance/Fixtures/elk-logs/<type>.txt`,
+as [the oracle's README](../../tools/oracle/README.md#elk-logs) describes. Each stage of the new engine is then scored
+on ELK's own state before it, and compared with ELK's own state after it.
+
+Three limits of the log hold for the stages that use it. `LayerSweepCrossingMinimizer` logs nothing. The order after P3
+comes from the nodes `BKNodePlacer` logs, which is P3's order after rows 19 to 29 of the processor table, so row 11
+compares P3 with it where none of `InLayerConstraintProcessor`, `LabelDummySwitcher`, `HyperedgeDummyMerger` and the
+greedy switch ran. `SortByInputModelProcessor` runs only on the root, because mermaid sets `considerModelOrder.strategy`
+there alone and elkjs fails on a nested graph that sets it. So a nested graph's order before P4 is one list without
+its layers' bounds, and rows 22 to 24 take a nested graph's layers from the recordings. The log names a dummy by its
+type and its index in its layer, not by its edge, so a stage matches dummies by place.
 
 **Tightening.** Each row of the rollout scores its stage exactly, with `==`, on the cases its target names. A case its
 stage cannot yet match is listed in `Fixtures/rrk-exact.txt` under its issue, and the test fails when a listed case
