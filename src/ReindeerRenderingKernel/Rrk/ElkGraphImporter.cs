@@ -10,7 +10,8 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </summary>
 /// <remarks>
 /// Mermaid gives no ports, sections, partitions, comment boxes, hypernodes, inside self loops or <c>noLayout</c>, and
-/// no port constraints, so the branches of ELK for them are left out. <c>calculateMinimumGraphSize</c>, which raises a
+/// no port constraints, so the branches of ELK for them are left out, and every node's undefined constraints become
+/// <see cref="PortConstraints.Free"/>. <c>calculateMinimumGraphSize</c>, which raises a
 /// container's minimum size to fit its label with <c>NodeLabelAndSizeCalculator.process</c>, comes with that
 /// calculator: the graph keeps the container's <c>nodeSize.minimum</c> in <see cref="RrkGraph"/>.
 /// </remarks>
@@ -231,6 +232,7 @@ internal sealed class ElkGraphImporter
 		model.SetGraphOrigin(lgraph, elkgraph);
 		model.SetGraphHierarchy(lgraph, elk.Hierarchy(elkgraph));
 		model.SetConsidersModelOrder(lgraph, elk.ConsidersModelOrder(elkgraph));
+		model.SetUnnecessaryBendpoints(lgraph, elk.UnnecessaryBendpoints(elkgraph));
 
 		var labelTop = InsideNodeLabelPaddingTop(elk, elkgraph);
 		var padding = lgraph * 4;
@@ -278,6 +280,7 @@ internal sealed class ElkGraphImporter
 		var lnode = model.AddNode(lgraph);
 		model.SetNodeOrigin(lnode, elknode);
 		model.SetNodeModelOrder(lnode, modelOrder);
+		model.SetPortConstraints(lnode, PortConstraints.Free);
 		model.NodeWidth[lnode] = elk.Width[elknode];
 		model.NodeHeight[lnode] = elk.Height[elknode];
 		model.NodeX[lnode] = elk.X[elknode];

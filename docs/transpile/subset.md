@@ -9,8 +9,9 @@ construct. The owner set the direction on 2026-12-10: C# stays the source and ke
 [the ELK port's design](../layered-layout/elk-port-design.md): `JavaRandom` with `JavaLong`, `StableSort` and
 `JavaMath`. The engine itself is written in the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, which holds
 `RrkScratch`, the graph model it owns, `RrkModel` with its lists and `Spacings`, ELK's graph as mermaid gives it,
-`RrkGraph`, its import and export, `ElkGraphImporter` and `ElkGraphLayoutTransferrer`, and the drivers that pick and
-run each graph's processors, `GraphConfigurator`, `AlgorithmAssembler`, `ElkLayered` and `GraphTransformer`, so far.
+`RrkGraph`, its import and export, `ElkGraphImporter` and `ElkGraphLayoutTransferrer`, the drivers that pick and
+run each graph's processors, `GraphConfigurator`, `AlgorithmAssembler`, `ElkLayered` and `GraphTransformer`, and the
+processors before crossing minimisation with the order `NetworkSimplexLayerer` puts nodes in layers, so far.
 `tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and a sample of each
 construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
 results.
@@ -262,11 +263,12 @@ Each of these has a lowering to write here and to emit before code uses it. The 
   comparer, sums over arrays, enums and switches, a partial type with several constructors, linked ports with null and
   string equality, sorts by instance methods and lambdas, infinities and NaN with `Ceiling` and `Sign`, static tables,
   fills, clears and copies over spans and arrays, `StableSort`'s comparisons through `RrkScratch` for a total and a
-  cyclic order, `JavaMath` on zeros, NaN and infinities, `JavaRandom`'s `nextLong` and `setSeed` of a long, the
-  graph model filled twice on one scratch, with its lists, layers, anchors and spacings, and ELK's import and export of a
+  cyclic order, `JavaMath` on zeros, NaN and infinities, `JavaRandom`'s `nextLong` and `setSeed` of a long, the graph
+  model filled twice on one scratch, with its lists, layers, anchors and spacings, and ELK's import and export of a
   graph with a separate and a nested container, twice on one scratch, and the drivers' processors and the turned
-  coordinates of such a graph in each of the four directions. The Java test also holds the
-  transpiled `JavaRandom` to the JDK's own `java.util.Random`, `nextLong` and `setSeed` included.
+  coordinates of such a graph in each of the four directions, and the processors before crossing minimisation from the
+  order nodes enter their layers to the join of long edges, on a graph of 9 nodes and one of 49. The Java test also
+  holds the transpiled `JavaRandom` to the JDK's own `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one
   number nothing. A typed array per `stackalloc` allocated and was the slowest form on Node by a wide margin, and the

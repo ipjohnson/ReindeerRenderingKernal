@@ -12,6 +12,8 @@ internal sealed partial class RrkModel
 	private int[] _portLabels = new int[FirstLength];
 	private bool[] _portExplicitAnchor = new bool[FirstLength];
 	private bool[] _portConnectedToExternalNodes = new bool[FirstLength];
+	private int[] _portDummy = new int[FirstLength];
+	private int[] _portLongEdgeTargetNode = new int[FirstLength];
 	public double[] PortX = new double[FirstLength];
 	public double[] PortY = new double[FirstLength];
 	public double[] PortWidth = new double[FirstLength];
@@ -35,6 +37,8 @@ internal sealed partial class RrkModel
 		_portLabels[port] = Lists.Create();
 		_portExplicitAnchor[port] = false;
 		_portConnectedToExternalNodes[port] = true;
+		_portDummy[port] = -1;
+		_portLongEdgeTargetNode[port] = -1;
 		PortX[port] = 0.0;
 		PortY[port] = 0.0;
 		PortWidth[port] = 0.0;
@@ -97,6 +101,19 @@ internal sealed partial class RrkModel
 
 	public void SetConnectedToExternalNodes(int port, bool connected) => _portConnectedToExternalNodes[port] = connected;
 
+	/// <summary>The external port dummy that stands for the port, ELK's <c>PORT_DUMMY</c>, or -1.</summary>
+	public int PortDummy(int port) => _portDummy[port];
+
+	public void SetPortDummy(int port, int dummy) => _portDummy[port] = dummy;
+
+	/// <summary>
+	/// The node the long edge of the port's first outgoing edge ends at, ELK's <c>LONG_EDGE_TARGET_NODE</c>, which
+	/// <see cref="SortByInputModelProcessor"/> sets, or -1.
+	/// </summary>
+	public int LongEdgeTargetNode(int port) => _portLongEdgeTargetNode[port];
+
+	public void SetLongEdgeTargetNode(int port, int node) => _portLongEdgeTargetNode[port] = node;
+
 	/// <summary>The anchor in its node's graph, as <c>LPort.getAbsoluteAnchor</c> sums the node's position, the port's and the anchor.</summary>
 	public double AbsoluteAnchorX(int port) => 0.0 + NodeX[_portNode[port]] + PortX[port] + PortAnchorX[port];
 
@@ -130,6 +147,8 @@ internal sealed partial class RrkModel
 		_portLabels = RrkScratch.GrowInts(_portLabels, length);
 		_portExplicitAnchor = RrkScratch.GrowBools(_portExplicitAnchor, length);
 		_portConnectedToExternalNodes = RrkScratch.GrowBools(_portConnectedToExternalNodes, length);
+		_portDummy = RrkScratch.GrowInts(_portDummy, length);
+		_portLongEdgeTargetNode = RrkScratch.GrowInts(_portLongEdgeTargetNode, length);
 		PortX = RrkScratch.GrowDoubles(PortX, length);
 		PortY = RrkScratch.GrowDoubles(PortY, length);
 		PortWidth = RrkScratch.GrowDoubles(PortWidth, length);

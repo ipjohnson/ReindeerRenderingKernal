@@ -12,11 +12,17 @@ internal sealed partial class RrkModel
 	private int[] _nodeLabels = new int[FirstLength];
 	private int[] _nodeNestedGraph = new int[FirstLength];
 	private int[] _nodeOrigin = new int[FirstLength];
+	private int[] _nodeOriginEdge = new int[FirstLength];
+	private int[] _nodeRepresentedLabels = new int[FirstLength];
 	private int[] _nodeModelOrder = new int[FirstLength];
 	private int[] _nodeLayerConstraint = new int[FirstLength];
 	private int[] _nodeInLayerConstraint = new int[FirstLength];
 	private int[] _nodeExtPortSide = new int[FirstLength];
 	private int[] _nodeLabelPlacement = new int[FirstLength];
+	private int[] _nodePortConstraints = new int[FirstLength];
+	private int[] _nodeLongEdgeSource = new int[FirstLength];
+	private int[] _nodeLongEdgeTarget = new int[FirstLength];
+	private bool[] _nodeLongEdgeHasLabelDummies = new bool[FirstLength];
 	private bool[] _nodeCompound = new bool[FirstLength];
 	public double[] NodeX = new double[FirstLength];
 	public double[] NodeY = new double[FirstLength];
@@ -48,11 +54,17 @@ internal sealed partial class RrkModel
 		_nodeLabels[node] = Lists.Create();
 		_nodeNestedGraph[node] = -1;
 		_nodeOrigin[node] = -1;
+		_nodeOriginEdge[node] = -1;
+		_nodeRepresentedLabels[node] = -1;
 		_nodeModelOrder[node] = -1;
 		_nodeLayerConstraint[node] = (int)LayerConstraint.None;
 		_nodeInLayerConstraint[node] = (int)InLayerConstraint.None;
 		_nodeExtPortSide[node] = (int)PortSide.Undefined;
 		_nodeLabelPlacement[node] = 0;
+		_nodePortConstraints[node] = (int)PortConstraints.Undefined;
+		_nodeLongEdgeSource[node] = -1;
+		_nodeLongEdgeTarget[node] = -1;
+		_nodeLongEdgeHasLabelDummies[node] = false;
 		_nodeCompound[node] = false;
 		NodeX[node] = 0.0;
 		NodeY[node] = 0.0;
@@ -120,6 +132,16 @@ internal sealed partial class RrkModel
 
 	public void SetNodeOrigin(int node, int origin) => _nodeOrigin[node] = origin;
 
+	/// <summary>The edge a long edge or label dummy splits, ELK's <c>ORIGIN</c> of such a dummy, or -1.</summary>
+	public int NodeOriginEdge(int node) => _nodeOriginEdge[node];
+
+	public void SetNodeOriginEdge(int node, int edge) => _nodeOriginEdge[node] = edge;
+
+	/// <summary>The list of the labels a label dummy stands for, ELK's <c>REPRESENTED_LABELS</c>, or -1.</summary>
+	public int RepresentedLabels(int node) => _nodeRepresentedLabels[node];
+
+	public void SetRepresentedLabels(int node, int list) => _nodeRepresentedLabels[node] = list;
+
 	/// <summary>The node's <c>MODEL_ORDER</c>, or -1 where ELK sets none.</summary>
 	public int NodeModelOrder(int node) => _nodeModelOrder[node];
 
@@ -149,6 +171,26 @@ internal sealed partial class RrkModel
 	public int NodeLabelPlacementBits(int node) => _nodeLabelPlacement[node];
 
 	public void SetNodeLabelPlacementBits(int node, int bits) => _nodeLabelPlacement[node] = bits;
+
+	/// <summary>The node's <c>portConstraints</c>.</summary>
+	public PortConstraints NodePortConstraints(int node) => (PortConstraints)_nodePortConstraints[node];
+
+	public void SetPortConstraints(int node, PortConstraints constraints) => _nodePortConstraints[node] = (int)constraints;
+
+	/// <summary>The port a long edge or label dummy's edge starts at, ELK's <c>LONG_EDGE_SOURCE</c>, or -1 where it is not set.</summary>
+	public int LongEdgeSource(int node) => _nodeLongEdgeSource[node];
+
+	public void SetLongEdgeSource(int node, int port) => _nodeLongEdgeSource[node] = port;
+
+	/// <summary>The port a long edge or label dummy's edge ends at, ELK's <c>LONG_EDGE_TARGET</c>, or -1 where it is not set.</summary>
+	public int LongEdgeTarget(int node) => _nodeLongEdgeTarget[node];
+
+	public void SetLongEdgeTarget(int node, int port) => _nodeLongEdgeTarget[node] = port;
+
+	/// <summary>Whether the long edge of a dummy has a label dummy, ELK's <c>LONG_EDGE_HAS_LABEL_DUMMIES</c>.</summary>
+	public bool LongEdgeHasLabelDummies(int node) => _nodeLongEdgeHasLabelDummies[node];
+
+	public void SetLongEdgeHasLabelDummies(int node, bool has) => _nodeLongEdgeHasLabelDummies[node] = has;
 
 	/// <summary>
 	/// Whether <paramref name="node"/> is in the nested graph of <paramref name="ancestor"/> or of one of its descendants,
@@ -183,11 +225,17 @@ internal sealed partial class RrkModel
 		_nodeLabels = RrkScratch.GrowInts(_nodeLabels, length);
 		_nodeNestedGraph = RrkScratch.GrowInts(_nodeNestedGraph, length);
 		_nodeOrigin = RrkScratch.GrowInts(_nodeOrigin, length);
+		_nodeOriginEdge = RrkScratch.GrowInts(_nodeOriginEdge, length);
+		_nodeRepresentedLabels = RrkScratch.GrowInts(_nodeRepresentedLabels, length);
 		_nodeModelOrder = RrkScratch.GrowInts(_nodeModelOrder, length);
 		_nodeLayerConstraint = RrkScratch.GrowInts(_nodeLayerConstraint, length);
 		_nodeInLayerConstraint = RrkScratch.GrowInts(_nodeInLayerConstraint, length);
 		_nodeExtPortSide = RrkScratch.GrowInts(_nodeExtPortSide, length);
 		_nodeLabelPlacement = RrkScratch.GrowInts(_nodeLabelPlacement, length);
+		_nodePortConstraints = RrkScratch.GrowInts(_nodePortConstraints, length);
+		_nodeLongEdgeSource = RrkScratch.GrowInts(_nodeLongEdgeSource, length);
+		_nodeLongEdgeTarget = RrkScratch.GrowInts(_nodeLongEdgeTarget, length);
+		_nodeLongEdgeHasLabelDummies = RrkScratch.GrowBools(_nodeLongEdgeHasLabelDummies, length);
 		_nodeCompound = RrkScratch.GrowBools(_nodeCompound, length);
 		NodeX = RrkScratch.GrowDoubles(NodeX, length);
 		NodeY = RrkScratch.GrowDoubles(NodeY, length);

@@ -24,7 +24,12 @@ internal sealed class RrkScratch
 	public readonly ElkGraphLayoutTransferrer Transferrer = new ElkGraphLayoutTransferrer();
 
 	/// <summary>The drivers that run each graph's processors, which <see cref="LayeredLayoutProvider"/> calls.</summary>
-	public readonly ElkLayered Layered = new ElkLayered();
+	public readonly ElkLayered Layered;
+
+	public RrkScratch()
+	{
+		Layered = new ElkLayered(this);
+	}
 
 	/// <summary>The length of the array <see cref="Sort"/> works in, which a test reads to see that it grew.</summary>
 	public int SortLength => _sort.Length;
@@ -34,6 +39,14 @@ internal sealed class RrkScratch
 	{
 		_sort = GrowInts(_sort, items.Length);
 		StableSort.Sort(items, _sort, compare);
+	}
+
+	/// <summary>Sorts a list of <see cref="RrkModel.Lists"/> in place with <see cref="Sort"/>, as <c>Collections.sort</c> sorts a list.</summary>
+	public void SortList(RrkLists lists, int list, IntComparison compare)
+	{
+		var start = lists.Start(list);
+		var count = lists.Count(list);
+		Sort(lists.Items.AsSpan(start, count), compare);
 	}
 
 	/// <summary>The array itself when it holds <paramref name="length"/>, or a copy of it doubled until it does.</summary>

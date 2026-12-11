@@ -13,12 +13,15 @@ internal sealed partial class RrkModel
 	private int[] _edgeModelOrder = new int[FirstLength];
 	private int[] _edgeCoordinateOrigin = new int[FirstLength];
 	private bool[] _edgeHasTargetOffset = new bool[FirstLength];
+	private bool[] _edgeReversed = new bool[FirstLength];
+	public double[] EdgeThickness = new double[FirstLength];
 	public double[] EdgeTargetOffsetX = new double[FirstLength];
 	public double[] EdgeTargetOffsetY = new double[FirstLength];
 
 	private int _labelCount;
 	private int[] _labelOrigin = new int[FirstLength];
 	private int[] _labelPlacement = new int[FirstLength];
+	private int[] _labelEndLabelEdge = new int[FirstLength];
 	public double[] LabelX = new double[FirstLength];
 	public double[] LabelY = new double[FirstLength];
 	public double[] LabelWidth = new double[FirstLength];
@@ -48,6 +51,8 @@ internal sealed partial class RrkModel
 			_edgeModelOrder = RrkScratch.GrowInts(_edgeModelOrder, edge + 1);
 			_edgeCoordinateOrigin = RrkScratch.GrowInts(_edgeCoordinateOrigin, edge + 1);
 			_edgeHasTargetOffset = RrkScratch.GrowBools(_edgeHasTargetOffset, edge + 1);
+			_edgeReversed = RrkScratch.GrowBools(_edgeReversed, edge + 1);
+			EdgeThickness = RrkScratch.GrowDoubles(EdgeThickness, edge + 1);
 			EdgeTargetOffsetX = RrkScratch.GrowDoubles(EdgeTargetOffsetX, edge + 1);
 			EdgeTargetOffsetY = RrkScratch.GrowDoubles(EdgeTargetOffsetY, edge + 1);
 		}
@@ -60,6 +65,8 @@ internal sealed partial class RrkModel
 		_edgeModelOrder[edge] = -1;
 		_edgeCoordinateOrigin[edge] = -1;
 		_edgeHasTargetOffset[edge] = false;
+		_edgeReversed[edge] = false;
+		EdgeThickness[edge] = 1.0;
 		EdgeTargetOffsetX[edge] = 0.0;
 		EdgeTargetOffsetY[edge] = 0.0;
 		_edgeCount = edge + 1;
@@ -135,6 +142,63 @@ internal sealed partial class RrkModel
 		EdgeTargetOffsetY[edge] = y;
 	}
 
+	/// <summary>Whether a processor reversed the edge, ELK's <c>REVERSED</c>.</summary>
+	public bool IsReversed(int edge) => _edgeReversed[edge];
+
+	/// <summary>
+	/// Gives <paramref name="target"/> the properties of <paramref name="source"/>, as <c>LEdge.copyProperties</c> does:
+	/// its origin, model order, coordinate system origin, target offset, thickness and whether it is reversed.
+	/// </summary>
+	public void CopyEdgeProperties(int source, int target)
+	{
+		_edgeOrigin[target] = _edgeOrigin[source];
+		_edgeModelOrder[target] = _edgeModelOrder[source];
+		_edgeCoordinateOrigin[target] = _edgeCoordinateOrigin[source];
+		_edgeHasTargetOffset[target] = _edgeHasTargetOffset[source];
+		EdgeTargetOffsetX[target] = EdgeTargetOffsetX[source];
+		EdgeTargetOffsetY[target] = EdgeTargetOffsetY[source];
+		EdgeThickness[target] = EdgeThickness[source];
+		_edgeReversed[target] = _edgeReversed[source];
+	}
+
+	/// <summary>
+	/// Turns the edge round, as <c>LEdge.reverse</c> does: its source becomes its target and the other way round, head
+	/// and tail labels swap, <see cref="IsReversed"/> flips and the bend points run backwards. Mermaid's input makes no
+	/// collector ports, so the ports are never adapted.
+	/// </summary>
+	public void Reverse(int edge)
+	{
+		var oldSource = _edgeSource[edge];
+		var oldTarget = _edgeTarget[edge];
+		SetSource(edge, -1);
+		SetTarget(edge, -1);
+		SetSource(edge, oldTarget);
+		SetTarget(edge, oldSource);
+
+		var labels = _edgeLabels[edge];
+		for (var i = 0; i < Lists.Count(labels); i++)
+		{
+			var label = Lists.Get(labels, i);
+			var placement = LabelPlacement(label);
+			if (placement == EdgeLabelPlacement.Tail)
+				SetLabelPlacement(label, EdgeLabelPlacement.Head);
+			else if (placement == EdgeLabelPlacement.Head)
+				SetLabelPlacement(label, EdgeLabelPlacement.Tail);
+		}
+
+		_edgeReversed[edge] = !_edgeReversed[edge];
+
+		var points = _edgeBendPoints[edge];
+		var count = Lists.Count(points);
+		for (var low = 0; low < count / 2; low++)
+		{
+			var high = count - 1 - low;
+			var held = Lists.Get(points, low);
+			Lists.Set(points, low, Lists.Get(points, high));
+			Lists.Set(points, high, held);
+		}
+	}
+
 	/// <summary>The list of the edge's bend points, each an id of <see cref="PointX"/> and <see cref="PointY"/>.</summary>
 	public int BendPoints(int edge) => _edgeBendPoints[edge];
 
@@ -172,10 +236,12 @@ internal sealed partial class RrkModel
 			LabelHeight = RrkScratch.GrowDoubles(LabelHeight, label + 1);
 			_labelOrigin = RrkScratch.GrowInts(_labelOrigin, label + 1);
 			_labelPlacement = RrkScratch.GrowInts(_labelPlacement, label + 1);
+			_labelEndLabelEdge = RrkScratch.GrowInts(_labelEndLabelEdge, label + 1);
 		}
 
 		_labelOrigin[label] = -1;
 		_labelPlacement[label] = (int)EdgeLabelPlacement.Center;
+		_labelEndLabelEdge[label] = -1;
 		LabelX[label] = 0.0;
 		LabelY[label] = 0.0;
 		LabelWidth[label] = 0.0;
@@ -193,6 +259,11 @@ internal sealed partial class RrkModel
 	public EdgeLabelPlacement LabelPlacement(int label) => (EdgeLabelPlacement)_labelPlacement[label];
 
 	public void SetLabelPlacement(int label, EdgeLabelPlacement placement) => _labelPlacement[label] = (int)placement;
+
+	/// <summary>The edge an end label belonged to before a processor moved it, ELK's <c>END_LABEL_EDGE</c>, or -1.</summary>
+	public int EndLabelEdge(int label) => _labelEndLabelEdge[label];
+
+	public void SetEndLabelEdge(int label, int edge) => _labelEndLabelEdge[label] = edge;
 
 	/// <summary>A new point of a <c>KVectorChain</c>, such as an edge's bend point.</summary>
 	public int AddPoint(double x, double y)

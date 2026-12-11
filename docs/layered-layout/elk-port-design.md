@@ -562,13 +562,18 @@ that writes these facts for every recorded call to `tests/SplashTheMusical.Confo
 as [the oracle's README](../../tools/oracle/README.md#elk-logs) describes. Each stage of the new engine is then scored
 on ELK's own state before it, and compared with ELK's own state after it.
 
-Three limits of the log hold for the stages that use it. `LayerSweepCrossingMinimizer` logs nothing. The order after P3
+Four limits of the log hold for the stages that use it. `LayerSweepCrossingMinimizer` logs nothing. The order after P3
 comes from the nodes `BKNodePlacer` logs, which is P3's order after rows 19 to 29 of the processor table, so row 11
 compares P3 with it where none of `InLayerConstraintProcessor`, `LabelDummySwitcher`, `HyperedgeDummyMerger` and the
 greedy switch ran. `SortByInputModelProcessor` runs only on the root, because mermaid sets `considerModelOrder.strategy`
 there alone and elkjs fails on a nested graph that sets it. So a nested graph's order before P4 is one list without
 its layers' bounds, and rows 22 to 24 take a nested graph's layers from the recordings. The log names a dummy by its
-type and its index in its layer, not by its edge, so a stage matches dummies by place.
+type and its index in its layer, not by its edge, so a stage matches dummies by place. The log holds nothing from
+before `SortByInputModelProcessor`, so row 8 holds ELK's state before `LongEdgeSplitter` from the logged layers: it
+reverses the edges that run back, takes self loops out, runs `LabelDummyInserter`, and puts the nodes in their layers
+in the order of the part of `NetworkSimplexLayerer` that decides it. Where an edge spans more than two layers, the log
+can leave the layer of its label dummy open, which it did on 26 flat calls when row 8 was built. Such a call passes
+when one of the placements the log allows gives the log, until row 12 gives the layers.
 
 **Tightening.** Each row of the rollout scores its stage exactly, with `==`, on the cases its target names. A case its
 stage cannot yet match is listed in `Fixtures/rrk-exact.txt` under its issue, and the test fails when a listed case

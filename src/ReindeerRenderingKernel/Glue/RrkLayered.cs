@@ -22,8 +22,9 @@ internal static class RrkLayered
 		var index = new Dictionary<string, int>(StringComparer.Ordinal);
 		AddNode(graph, input.Root, -1, nodes, index);
 
-		// Mermaid sets considerModelOrder.strategy NODES_AND_EDGES on the root alone.
+		// Mermaid sets considerModelOrder.strategy NODES_AND_EDGES and unnecessaryBendpoints on the root alone.
 		graph.SetConsiderModelOrder(0, true);
+		graph.SetUnnecessaryBendpoints(0, true);
 
 		foreach (var edge in input.Edges)
 		{
