@@ -2,8 +2,6 @@ using SplashTheMusical.Common;
 
 namespace SplashTheMusical.Tests.Transpile.Samples;
 
-internal delegate int IntComparison(int left, int right);
-
 /// <summary>A stable merge sort over spans with a comparer, the shape the layered engine sorts with.</summary>
 internal static class SampleSort
 {

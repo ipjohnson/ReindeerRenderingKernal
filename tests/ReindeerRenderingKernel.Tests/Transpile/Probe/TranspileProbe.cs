@@ -1,16 +1,17 @@
 using SplashTheMusical.Common;
+using SplashTheMusical.Layout.Rrk;
 using SplashTheMusical.Tests.Transpile.Samples;
 
 namespace SplashTheMusical.Tests.Transpile.Probe;
 
 /// <summary>
 /// What the transpiler's tests run in .NET and in each target: every probe gives one <c>int</c>, and a target passes
-/// when it gives .NET's. It is the top unit of the tests' three, over the samples and over Common, as the core is over
-/// the engine and the layout project.
+/// when it gives .NET's. It is the top unit of the tests' four, over the samples, the new engine and Common, as the core
+/// is over the engine and the layout project.
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 15;
+	public const int Count = 18;
 
 	public static int Run(int index) => index switch
 	{
@@ -28,7 +29,10 @@ internal static class TranspileProbe
 		11 => Delegates(),
 		12 => NonFinite(),
 		13 => Tables(),
-		_ => Bulk(),
+		14 => Bulk(),
+		15 => Sorts(),
+		16 => JavaMaths(),
+		_ => RandomLongs(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -304,5 +308,147 @@ internal static class TranspileProbe
 		Array.Clear(copy, 0, 2);
 		ReadOnlySpan<double> all = copy;
 		return Mix(sum, (int)(SpanText.Sum(all) * 100.0));
+	}
+
+	/// <summary>The comparisons StableSort asks through RrkScratch, and the orders it leaves, for a total and a cyclic order.</summary>
+	private static int Sorts()
+	{
+		var scratch = new RrkScratch();
+		var random = new JavaRandom(11);
+		var sum = 0;
+		for (var length = 0; length < 70; length += 3)
+		{
+			var keys = new int[length];
+			for (var i = 0; i < length; i++)
+				keys[i] = random.NextIntBounded(1 + length / 2);
+			for (var cyclic = 0; cyclic < 2; cyclic++)
+			{
+				var asked = new AskedComparisons(keys);
+				var ids = new int[length];
+				for (var i = 0; i < length; i++)
+					ids[i] = i;
+				IntComparison compare = asked.ByKey;
+				if (cyclic == 1)
+					compare = asked.ByCycle;
+				scratch.Sort(ids, compare);
+				sum = Mix(sum, asked.Sum);
+				for (var i = 0; i < length; i++)
+					sum = Mix(sum, ids[i]);
+			}
+		}
+
+		return Mix(sum, scratch.SortLength);
+	}
+
+	private static int JavaMaths()
+	{
+		var values = new double[15];
+		values[0] = -2.5;
+		values[1] = -1.5;
+		values[2] = -0.5;
+		values[3] = -0.2;
+		values[4] = 0.0;
+		values[5] = 0.49999999999999994;
+		values[6] = 0.5;
+		values[7] = 1.5;
+		values[8] = 2.5;
+		values[9] = 3.7;
+		values[10] = -3.7;
+		values[11] = -values[4];
+		values[12] = double.NaN;
+		values[13] = double.PositiveInfinity;
+		values[14] = double.NegativeInfinity;
+		var sum = 0;
+		for (var i = 0; i < values.Length; i++)
+		{
+			var value = values[i];
+			if (i < 12)
+				sum = Mix(sum, Code(JavaMath.Round(value)));
+			sum = Mix(sum, Code(JavaMath.Signum(value)));
+			sum = Mix(sum, Code(JavaMath.Abs(value)));
+			sum = Mix(sum, Code(JavaMath.Floor(value)));
+			sum = Mix(sum, Code(JavaMath.Ceil(value)));
+			sum = Mix(sum, Code(JavaMath.Sqrt(value)));
+			for (var j = 0; j < values.Length; j++)
+			{
+				sum = Mix(sum, JavaMath.Compare(value, values[j]));
+				sum = Mix(sum, Code(JavaMath.Max(value, values[j])));
+				sum = Mix(sum, Code(JavaMath.Min(value, values[j])));
+			}
+		}
+
+		sum = Mix(sum, JavaMath.MaxInt(-3, 2) + JavaMath.MinInt(-3, 2) * 10 + JavaMath.AbsInt(-7) * 100);
+		return Mix(sum, JavaMath.CompareInt(-2147483648, 2147483647) + JavaMath.CompareInt(4, 4) * 3);
+	}
+
+	/// <summary>A double as an int that tells the zeros, NaN and the infinities apart.</summary>
+	private static int Code(double value)
+	{
+		if (double.IsNaN(value))
+			return 7777777;
+		if (value == double.PositiveInfinity)
+			return 8888888;
+		if (value == double.NegativeInfinity)
+			return -8888888;
+		if (value == 0.0)
+			return 1.0 / value > 0.0 ? 0 : -9999999;
+		return (int)Math.Floor(value * 1024.0);
+	}
+
+	/// <summary>ELK's use of the generator: nextLong from the root graph's Random, then setSeed of it before each try.</summary>
+	private static int RandomLongs()
+	{
+		var sum = 0;
+		for (var seed = 1; seed < 10; seed++)
+		{
+			var random = new JavaRandom(seed);
+			for (var i = 0; i < 100; i++)
+			{
+				var value = random.NextLong();
+				sum = Mix(sum, value.High);
+				sum = Mix(sum, value.Low);
+				if (i % 3 == 0)
+					random.SetSeedLong(value);
+				sum = Mix(sum, random.NextBoolean() ? 1 : 0);
+				sum = Mix(sum, random.NextIntBounded(1000));
+			}
+		}
+
+		var fixedSeed = new JavaRandom(1);
+		fixedSeed.SetSeedLong(new JavaLong(-2147483648, 0));
+		sum = Mix(sum, fixedSeed.NextInt());
+		fixedSeed.SetSeedLong(new JavaLong(-1, -1));
+		sum = Mix(sum, fixedSeed.NextInt());
+		fixedSeed.SetSeedLong(new JavaLong(305419896, -1698898192));
+		return Mix(sum, fixedSeed.NextInt());
+	}
+}
+
+/// <summary>Comparers that mix each comparison they are asked into a sum, so a probe sees the order of the comparisons.</summary>
+internal sealed class AskedComparisons
+{
+	private readonly int[] _keys;
+	private int _sum;
+
+	public AskedComparisons(int[] keys)
+	{
+		_keys = keys;
+	}
+
+	public int Sum => _sum;
+
+	public int ByKey(int left, int right)
+	{
+		_sum = unchecked(_sum * 31 + left * 1000 + right);
+		return _keys[left] - _keys[right];
+	}
+
+	/// <summary>The keys modulo 3 as a cycle, 0 before 1 before 2 before 0, which is not a total order.</summary>
+	public int ByCycle(int left, int right)
+	{
+		_sum = unchecked(_sum * 31 + left * 1000 + right);
+		var a = _keys[left] % 3;
+		var b = _keys[right] % 3;
+		return a == b ? 0 : (a + 1) % 3 == b ? -1 : 1;
 	}
 }

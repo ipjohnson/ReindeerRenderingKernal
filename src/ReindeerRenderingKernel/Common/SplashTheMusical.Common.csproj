@@ -1,12 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- Not a package until a packed project references it. -->
-    <IsPackable>false</IsPackable>
+    <Description>Helpers of SplashTheMusical written in the subset of C# that its transpiler writes as TypeScript, Dart and Java.</Description>
+    <PackageTags>mermaid;transpiled;aot</PackageTags>
     <!-- The emitters of tools/SplashTheMusical.Transpile write wrapping arithmetic only inside unchecked, so an overflow
          outside it throws in the build the tests run. The Release build keeps .NET's unchecked arithmetic. -->
     <CheckForOverflowUnderflow Condition="'$(Configuration)' != 'Release'">true</CheckForOverflowUnderflow>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="SplashTheMusical.ReindeerRenderingKernel" />
     <InternalsVisibleTo Include="SplashTheMusical.Tests" />
   </ItemGroup>
 </Project>

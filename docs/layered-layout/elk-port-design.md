@@ -24,8 +24,9 @@ Stages section as the plan for the engine's code, and keeps its measures.
   engine keeps ELK's decisions and uses data structures of its own. It covers only the options mermaid sets.
 - **It is about 15,000 lines of C#**, from about 20,400 lines of ELK's Java code that run for mermaid's options. The
   estimate of 8,000 to 12,000 lines is too low by a third. [Size](#size-of-the-new-engine) gives the count.
-- **It is written in a C# subset** that a test enforces, with ELK's `java.util.Random`, sort and arithmetic as elkjs runs
-  them, and its arrays reused through a scratch object.
+- **It is written in the transpiled subset of C#** in the folder `Rrk`, which `TranspileTests` lowers in place as the
+  unit `rrk`, with ELK's `java.util.Random`, sort and arithmetic as elkjs runs them, and its arrays reused through a
+  scratch object.
 - **Exactness is held to the last bit.** The recordings write each number as JavaScript's `String` writes it, so a new
   measure compares every coordinate exactly, and each stage is checked against ELK's own intermediate state from
   elkjs's log.
@@ -265,7 +266,8 @@ equals, on 24 of 24 seeds, the first `nextBoolean()` after `setSeed`.
 `RoutingSlotAssigner` passes the graph's `Random` to the self-loop slot search.
 
 elkjs runs GWT's emulation of `java.util.Random`, which follows the JDK's documented algorithm with the 48-bit state
-held in two doubles of 24 bits each. The new engine's `JavaRandom` does the same, so it needs no `long`.
+held in two doubles of 24 bits each. The new engine's `JavaRandom` does the same. Its `NextLong` gives a `JavaLong` of
+two `int` halves, which `SetSeedLong` takes back, so it needs no `long`.
 
 ### Numbers and rounding
 
@@ -476,34 +478,32 @@ hierarchical ports, and each of those is in the corpus. The tests of each row ad
 
 ## The C# subset
 
-The engine is the single source of a later TypeScript, Dart and Java engine. Since 2026-12-10
-[the transpiled subset](../transpile/subset.md) holds the rule for every transpiled project: a construct is allowed when
-it has a lowering to each target, not when all of them express it the same way. `Span`, `stackalloc`, `ref struct` and
-`foreach` over a span are allowed by it. The list below was written before that rule. Where it is stricter than that
-document, the document holds, and row 1 writes the engine's rules from it.
+The engine is the single source of a later TypeScript, Dart and Java engine. What it may use is
+[the transpiled subset](../transpile/subset.md): a construct with a lowering to each target that the transpiler emits.
+The owner decided on 2026-12-10 that the transpiler holds the subset in place. There is no list of banned constructs of
+the engine's own, and no code moves to another project to be transpiled.
 
-- Numbers are `double` and `int`. No `long`, `float`, `decimal`, unsigned or smaller integer type, and no `int`
-  arithmetic that relies on overflow. `JavaRandom` holds its state in two `double` halves, as GWT does.
-- Types are classes, arrays, `List<T>` and `Dictionary<TKey, TValue>` keyed by `string` or `int`. No `struct`, record
-  struct, tuple, `Span`, `Memory`, `stackalloc`, `ref`, `out`, `in` parameter, pointer, `unsafe` or `fixed`.
-- One stable sort of the engine's own, `StableSort`. No `List.Sort`, `Array.Sort`, `OrderBy` or `SortedDictionary`.
-- No iteration over a `Dictionary`, `HashSet` or their keys and values. A dictionary is for lookups.
-- No LINQ, `yield`, `async`, `await`, `lock`, threads, tasks, `dynamic`, reflection, `goto`, `checked` or `unchecked`.
-- No pattern matching beyond `is null` and `is not null`, no switch expressions, no operator overloading, no extension
-  methods, no generic types or methods of the engine's own, and no `params`.
-- Lambdas only as comparers passed to `StableSort`.
-- `Math` only through `JavaMath`, which lists the functions ELK uses: `Max`, `Min`, `Abs`, `Floor`, `Ceil`, `Round`,
-  `Sqrt`, `Signum` and `Compare`.
-- No string formatting of numbers inside the engine.
-- No static mutable field, as AGENTS.md requires of all of STM.
+The new engine is the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, in the namespace
+`SplashTheMusical.Layout.Rrk`. `tools/SplashTheMusical.Transpile` lowers that folder as the unit `rrk`, over the unit
+`layout` that holds `SplashTheMusical.Common`. `TranspileTests` fails on a construct of the folder that the transpiler
+refuses, and names its file, its line and the rule. The current engine's folder `Layered` is not in the unit, and the
+last row of the rollout deletes it. The project builds with `CheckForOverflowUnderflow` outside Release, as Common does,
+so an `int` that overflows outside `unchecked` throws in the tests.
 
-The owner decided on 2026-12-10 that the transpiler holds the rules in place. There is no list of banned constructs
-of its own, and no code moves to another project to be transpiled. `tools/SplashTheMusical.Transpile` lowers the engine
-as the unit `rrk` and refuses a construct it has no lowering for, with the file, the line and a rule, and
-`TranspileTests` refuses one sample per rule. A rule of the list above that the subset allows, such as a lambda that is
-not a comparer, is kept by review.
+The engine keeps these rules of its own, which the subset alone does not hold. Review holds them.
 
-### Speed without `Span`
+- **One stable sort, `StableSort`** of `SplashTheMusical.Common`, through `RrkScratch.Sort`. It is GWT's merge sort, so
+  it asks a comparer the comparisons elkjs asks, in the same order. The engine sorts nothing another way.
+- **No iteration over a dictionary**, a set, or their keys and values, once the subset has them. A dictionary is for
+  lookups, as [Iteration order](#iteration-order) says.
+- **Java's arithmetic through `JavaMath`**, which lists the functions ELK calls: `Max`, `Min`, `MaxInt`, `MinInt`,
+  `Abs`, `AbsInt`, `Floor`, `Ceil`, `Round`, `Sqrt`, `Signum`, `Compare` for `Double.compare` and `CompareInt` for
+  `Integer.compare`. The engine calls `Math` only through it.
+- **Random numbers only from `JavaRandom`**, one per graph as ELK holds them. A Java `long`, such as the seed
+  `LayerSweepCrossingMinimizer` draws with `nextLong` and gives back to `setSeed`, is a `JavaLong` of two `int` halves.
+- **No string formatting of numbers inside the engine.**
+
+### Memory
 
 The engine reuses its memory through one object, `RrkScratch`, that `LayeredScratch` holds and that a `DagreScratch`
 carries as today, so the caller's `MermaidBufferPool` keeps it between calls. The model is held as arrays indexed by
@@ -590,7 +590,7 @@ and updates the provenance table of elk-port.md.
 
 | Step | Pull request | Target | Depends on |
 |---:|---|---|---|
-| 1 | The subset and its helpers: the unit `rrk` of the transpiler, `JavaRandom` with its state in two `double` halves, `StableSort` as GWT's merge sort, `JavaMath` and `RrkScratch` | The transpiler lowers every file of the new engine without a problem, and `TranspileTests` refuses one sample per rule. `JavaRandom`'s `nextLong`, `nextBoolean`, `nextInt(n)`, `nextDouble` and `nextFloat` equal, for seeds 1 to 9 and 1,000 draws each, a fixture that a `mise` task writes with `BigInt` from the algorithm of `java.util.Random`'s documentation. `StableSort` asks the same comparisons as GWT's `mergeSort` on a fixture of lists | none |
+| 1 | The subset and its helpers: the folder `Rrk` as the unit `rrk` of the transpiler, `JavaRandom`'s `nextLong` and `setSeed` of a long with their state in two halves, `StableSort` as GWT's merge sort, `JavaMath` and `RrkScratch` | `TranspileTests` lowers the unit `rrk` without a problem, refuses one sample per rule, and refuses a file of the unit with a `long` with its file, line and rule. A probe of the transpiled `StableSort`, `JavaMath` and `JavaRandom` gives .NET's results in TypeScript, Dart and Java, and the Java run holds `JavaRandom`'s draws, `nextLong` and `setSeed` of a long to the JDK's `java.util.Random`. In .NET, `nextLong`, `nextBoolean`, `nextInt(n)`, `nextDouble` and `nextFloat` equal the algorithm of `java.util.Random`'s documentation for seeds 1 to 9 and 1,000 draws each. `StableSort` asks the same comparisons as GWT's `mergeSort` on the lists of `Fixtures/StableSort/comparisons.txt`, which `mise run stable-sort-fixture` writes from the pinned elkjs | none |
 | 2 | ELK's log as fixtures: `elk-probe.mjs --log` and `--option` for the four fixed alignments, `mise run elk-logs`, the reader of `Fixtures/elk-logs`, and the probe of whether elkjs rounds `float` | `Fixtures/elk-logs` holds the processors, the orders after `SortByInputModelProcessor` and P3, and the four alignments' sizes for 100% of the recorded calls. A test reads every file. The `float` question is recorded in this design | none |
 | 3 | The graph model, `Spacings`, and the import and export of `ElkGraphImporter` and `ElkGraphLayoutTransferrer` for mermaid's input | With every node and route set from the recording, the export equals the recorded `LayeredLayout` in "Same numbers" on 100% of the calls. Port lists and model orders equal the logs' on 100% of the flat calls | 1 |
 | 4 | `GraphConfigurator`, `AlgorithmAssembler`, the `ElkLayered` drivers and `GraphTransformer` | The list of processors built for each graph equals the log's on 100% of the calls. `GraphTransformer` there and back gives every recorded layout unchanged | 2, 3 |

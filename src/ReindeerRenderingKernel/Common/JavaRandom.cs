@@ -28,6 +28,24 @@ internal sealed class JavaRandom
 		_low = low ^ MultiplierLow;
 	}
 
+	/// <summary>Java's <c>setSeed</c> of a <c>long</c>, of which the generator keeps the low 48 bits.</summary>
+	public void SetSeedLong(JavaLong seed)
+	{
+		_high = (((seed.High & 0xFFFF) << 8) | ((seed.Low >> 24) & 0xFF)) ^ MultiplierHigh;
+		_low = (seed.Low & 0xFFFFFF) ^ MultiplierLow;
+	}
+
+	/// <summary>
+	/// Java's <c>nextLong</c>, which adds the second draw of 32 bits, as a signed <c>int</c>, to the first shifted
+	/// left by 32. A negative second draw takes one from the high half.
+	/// </summary>
+	public JavaLong NextLong()
+	{
+		var high = NextBits(32);
+		var low = NextBits(32);
+		return new JavaLong(low < 0 ? unchecked(high - 1) : high, low);
+	}
+
 	/// <summary>Java's <c>next(bits)</c>, for 1 to 32 bits.</summary>
 	public int NextBits(int bits)
 	{

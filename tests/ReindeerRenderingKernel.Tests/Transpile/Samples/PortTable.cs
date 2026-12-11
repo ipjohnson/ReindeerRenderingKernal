@@ -1,3 +1,5 @@
+using SplashTheMusical.Common;
+
 namespace SplashTheMusical.Tests.Transpile.Samples;
 
 /// <summary>A port of a graph model: a node of a linked list that ends in null.</summary>

@@ -5,10 +5,12 @@ Roslyn and writes the three. This document is the rule for what that C# may use,
 construct. The owner set the direction on 2026-12-10: C# stays the source and keeps its speed, and `Span` and
 `stackalloc` are in the subset.
 
-It starts as a spike. `src/SplashTheMusical.Common` holds `JavaRandom`, the first helper of the layered engine of
-[the ELK port's design](../layered-layout/elk-port-design.md), and `tests/SplashTheMusical.Tests/Transpile/Samples`
-holds span code in the shape of STM's parsers and a sample of each construct the layered engine needs. The transpiler
-lowers both, and each target gives .NET's results.
+`src/SplashTheMusical.Common` holds the helpers of the layered engine of
+[the ELK port's design](../layered-layout/elk-port-design.md): `JavaRandom` with `JavaLong`, `StableSort` and
+`JavaMath`. The engine itself is written in the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, which holds
+`RrkScratch` so far. `tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and
+a sample of each construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
+results.
 
 ## The rule
 
@@ -32,25 +34,29 @@ and the output of each target equals .NET's.
 The owner decided on 2026-12-10 that STM is three units, the same in every language. A unit is what a target writes
 as one module, library or package. Each lies over the ones it uses, as the .NET projects do.
 
-| Unit | .NET projects | Licence | Uses |
+| Unit | C# sources | Licence | Uses |
 |---|---|---|---|
 | `layout` | `SplashTheMusical.Layout`, `SplashTheMusical.Common` | MIT | nothing |
-| `rrk` | `SplashTheMusical.ReindeerRenderingKernel` | `EPL-2.0 OR GPL-3.0-or-later` | `layout` |
+| `rrk` | the folder `Rrk` of `SplashTheMusical.ReindeerRenderingKernel` | `EPL-2.0 OR GPL-3.0-or-later` | `layout` |
 | `stm` | `SplashTheMusical` | MIT | `layout`, `rrk` |
 
+- **A unit lists its folders in place.** The owner decided on 2026-12-10 that the transpiler enforces the subset where
+  the code is. A unit is the folders it names, read where they are, and no code moves between projects to be
+  transpiled. A project may hold folders outside its unit: `SplashTheMusical.ReindeerRenderingKernel` holds the current
+  engine's folder `Layered`, which is not transpiled and which the port's last row deletes.
 - **The engine is a unit of its own**, because it is a derived work of ELK in every language, as
   [elk-port.md](../layered-layout/elk-port.md) says of the C#.
 - **`layout` is under the engine**, because the engine ranks with the dagre port. So the MIT code is two units, not
   one: one unit over and under `rrk` would be two packages that import each other.
 - **A unit takes types only from the units it uses**, and two units do not use each other. The transpiler refuses
   both with the rule `unit`.
-- **A type's name is its own in all the units.** The output has no namespaces, so a C# type keeps its namespace when
-  it moves between projects, and nothing in a target changes.
+- **A type's name is its own in all the units.** The output has no namespaces, so the transpiler refuses two types of
+  one name with the rule `type`, even in two namespaces.
 - **A unit is `ts/<unit>.ts`, `dart/<unit>.dart` and the Java package `stm.<unit>`.** What C# leaves `internal` is
   `public` in Java, where another unit is another package.
 
-Today only `layout` has transpiled code, `JavaRandom` of `SplashTheMusical.Common`. `TranspileTests` runs three
-units, with the samples over it and the probe over both. Packages per language are not built yet.
+Today `layout` is `SplashTheMusical.Common` and `rrk` is the folder `Rrk`. `TranspileTests` runs them with two units of
+the tests, the samples over `layout` and the probe over the other three. Packages per language are not built yet.
 
 ## What is not transpiled
 
@@ -145,9 +151,9 @@ A parser makes it once for its source.
 | `double.IsNaN(d)` | `Number.isNaN(d)` | `d.isNaN` | `Double.isNaN(d)` |
 
 - **Int arithmetic wraps to 32 bits only inside `unchecked`.** Outside it the C# does not overflow, and the output is
-  plain arithmetic, which is what keeps TypeScript and Dart fast. `src/SplashTheMusical.Common` builds with
-  `CheckForOverflowUnderflow` outside Release, so an overflow outside `unchecked` throws in the tests. `++` and `--`
-  are not wrapped and stay outside `unchecked`.
+  plain arithmetic, which is what keeps TypeScript and Dart fast. `src/SplashTheMusical.Common` and
+  `src/SplashTheMusical.ReindeerRenderingKernel` build with `CheckForOverflowUnderflow` outside Release, so an overflow
+  outside `unchecked` throws in the tests. `++` and `--` are not wrapped and stay outside `unchecked`.
 - **A cast from `double` to `int` is of a value in range.** Out of range and NaN differ between the targets.
 - **`Math` is the seven functions whose results IEEE 754 fixes**: `Floor`, `Ceiling`, `Sqrt`, `Abs`, `Min`, `Max` and
   `Sign`. Sine, cosine and powers differ between engines, so they come from transpiled code, as `JsMath` computes them
@@ -234,7 +240,8 @@ Each of these has a lowering to write here and to emit before code uses it. The 
 - `List<T>` and `Dictionary<TKey, TValue>`, generics, interfaces and inheritance.
 - A lambda that captures a local or a parameter, which Java takes only when it does not change.
 - Overloads of a method, by a name per signature, as constructors have.
-- A span of structs, static data as a span, and `long`, which Java has and TypeScript and Dart on the web do not.
+- A span of structs, static data as a span, and `long`, which Java has and TypeScript and Dart on the web do not. A
+  Java `long` that the layered engine needs is a `JavaLong` of two `int` halves today.
 
 ## Refused
 
@@ -249,8 +256,9 @@ Each of these has a lowering to write here and to emit before code uses it. The 
   `ref struct` reader, formatting and parsing integers on a `stackalloc` buffer, a merge sort over spans with a
   comparer, sums over arrays, enums and switches, a partial type with several constructors, linked ports with null and
   string equality, sorts by instance methods and lambdas, infinities and NaN with `Ceiling` and `Sign`, static tables,
-  and fills, clears and copies over spans and arrays. The Java test also holds the transpiled `JavaRandom` to the JDK's own
-  `java.util.Random`.
+  fills, clears and copies over spans and arrays, `StableSort`'s comparisons through `RrkScratch` for a total and a
+  cyclic order, `JavaMath` on zeros, NaN and infinities, and `JavaRandom`'s `nextLong` and `setSeed` of a long. The Java
+  test also holds the transpiled `JavaRandom` to the JDK's own `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one
   number nothing. A typed array per `stackalloc` allocated and was the slowest form on Node by a wide margin, and the
@@ -265,5 +273,5 @@ Each of these has a lowering to write here and to emit before code uses it. The 
 
 ## Running it
 
-`mise run transpile` writes the three targets to `.artifacts/transpile`, as the three units of the tests. `TranspileTests` runs each target and skips
+`mise run transpile` writes the three targets to `.artifacts/transpile`, as the four units of the tests. `TranspileTests` runs each target and skips
 one whose tools are missing: a `node` of 22.6 or later, the Dart SDK, and a JDK on the path or in `JAVA_HOME`.

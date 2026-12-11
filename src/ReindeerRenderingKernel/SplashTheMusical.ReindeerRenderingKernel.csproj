@@ -6,6 +6,8 @@
     <RootNamespace>SplashTheMusical.Layout</RootNamespace>
     <!-- ELK's licence, in place of the MIT of Directory.Build.props. docs/layered-layout/elk-port.md gives the rules. -->
     <PackageLicenseExpression>EPL-2.0 OR GPL-3.0-or-later</PackageLicenseExpression>
+    <!-- The folder Rrk is transpiled, as Common is, so an overflow outside unchecked throws in the build the tests run. -->
+    <CheckForOverflowUnderflow Condition="'$(Configuration)' != 'Release'">true</CheckForOverflowUnderflow>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="SplashTheMusical" />
@@ -25,5 +27,7 @@
   <ItemGroup>
     <!-- The engine ranks with the dagre port's network simplex. -->
     <ProjectReference Include="../SplashTheMusical.Layout/SplashTheMusical.Layout.csproj" />
+    <!-- The new engine of the folder Rrk sorts, draws and rounds with Common's helpers, as the unit rrk over layout. -->
+    <ProjectReference Include="../SplashTheMusical.Common/SplashTheMusical.Common.csproj" />
   </ItemGroup>
 </Project>

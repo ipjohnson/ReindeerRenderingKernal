@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
+using SplashTheMusical.Common;
+
+namespace SplashTheMusical.Layout.Rrk;
+
+/// <summary>
+/// The arrays the new engine reuses between calls, so a call allocates none once they are long enough. An array grows
+/// by doubling and never shrinks. A run resets its counts and keeps the arrays.
+/// </summary>
+internal sealed class RrkScratch
+{
+	private const int FirstLength = 16;
+
+	private int[] _sort = new int[FirstLength];
+
+	/// <summary>The length of the array <see cref="Sort"/> works in, which a test reads to see that it grew.</summary>
+	public int SortLength => _sort.Length;
+
+	/// <summary>Sorts ids with the engine's one sort, <see cref="StableSort"/>, in this scratch's array.</summary>
+	public void Sort(Span<int> items, IntComparison compare)
+	{
+		_sort = GrowInts(_sort, items.Length);
+		StableSort.Sort(items, _sort, compare);
+	}
+
+	/// <summary>The array itself when it holds <paramref name="length"/>, or a copy of it doubled until it does.</summary>
+	public static int[] GrowInts(int[] array, int length)
+	{
+		if (array.Length >= length)
+			return array;
+		var grown = new int[GrownLength(array.Length, length)];
+		Array.Copy(array, grown, array.Length);
+		return grown;
+	}
+
+	/// <summary>The array itself when it holds <paramref name="length"/>, or a copy of it doubled until it does.</summary>
+	public static double[] GrowDoubles(double[] array, int length)
+	{
+		if (array.Length >= length)
+			return array;
+		var grown = new double[GrownLength(array.Length, length)];
+		Array.Copy(array, grown, array.Length);
+		return grown;
+	}
+
+	private static int GrownLength(int current, int length)
+	{
+		var grown = current < FirstLength ? FirstLength : current;
+		while (grown < length)
+			grown *= 2;
+		return grown;
+	}
+}

@@ -8,7 +8,7 @@ namespace SplashTheMusical.Tests.Transpile;
 /// <summary>
 /// Holds the transpiler of docs/transpile/subset.md: the subset's sources lower without a problem, a construct outside
 /// the subset is refused with its line and rule, and the TypeScript, Dart and Java it writes give .NET's results. The
-/// sources are three units, one over the other, as STM's are.
+/// sources are four units, one over the other: layout, the new layered engine as rrk, and the tests' samples and probe.
 /// </summary>
 public sealed class TranspileTests
 {
@@ -32,10 +32,12 @@ public sealed class TranspileTests
 
 		""";
 
-	// The last line holds the transpiled JavaRandom to the JDK's own java.util.Random.
+	// The last line holds the transpiled JavaRandom to the JDK's own java.util.Random, nextLong and setSeed of a long
+	// included.
 	private const string JavaMain = """
 		package stm;
 
+		import stm.layout.JavaLong;
 		import stm.layout.JavaRandom;
 		import stm.probe.TranspileProbe;
 
@@ -48,7 +50,8 @@ public sealed class TranspileTests
 			}
 
 			private static boolean agrees() {
-				int[] seeds = {1, 2, 42, -7, 2026, Integer.MAX_VALUE, Integer.MIN_VALUE};
+				int[] seeds = {1, 2, 3, 4, 5, 6, 7, 8, 9, 42, -7, 2026, Integer.MAX_VALUE, Integer.MIN_VALUE};
+				long[] longs = {Long.MIN_VALUE, Long.MAX_VALUE, -1L, 0L, 1L << 47, (1L << 48) | 5L, 0x123456789ABCDEF0L, -0x123456789ABCDEF0L};
 				for (int seed : seeds) {
 					java.util.Random expected = new java.util.Random(seed);
 					JavaRandom actual = new JavaRandom(seed);
@@ -64,6 +67,31 @@ public sealed class TranspileTests
 							return false;
 						}
 					}
+
+					for (int i = 0; i < 2000; i++) {
+						long value = expected.nextLong();
+						JavaLong halves = actual.nextLong();
+						if ((((long) halves.High << 32) | (halves.Low & 0xFFFFFFFFL)) != value) {
+							return false;
+						}
+						if (i % 3 == 0) {
+							expected.setSeed(value);
+							actual.setSeedLong(halves);
+						}
+						if (expected.nextInt() != actual.nextInt()) {
+							return false;
+						}
+					}
+
+					for (long value : longs) {
+						expected.setSeed(value);
+						actual.setSeedLong(new JavaLong((int) (value >> 32), (int) value));
+						for (int i = 0; i < 10; i++) {
+							if (expected.nextInt() != actual.nextInt()) {
+								return false;
+							}
+						}
+					}
 				}
 				return true;
 			}
@@ -77,15 +105,36 @@ public sealed class TranspileTests
 		var result = Subset();
 
 		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-		foreach (var unit in new[] { "layout", "samples", "probe" })
+		foreach (var unit in new[] { "layout", "rrk", "samples", "probe" })
 		{
 			result.Files.Keys.Should().Contain($"ts/{unit}.ts");
 			result.Files.Keys.Should().Contain($"dart/{unit}.dart");
 		}
 
 		result.Files.Keys.Should().Contain("java/stm/layout/JavaRandom.java");
+		result.Files.Keys.Should().Contain("java/stm/layout/StableSort.java");
+		result.Files.Keys.Should().Contain("java/stm/rrk/RrkScratch.java");
 		result.Files.Keys.Should().Contain("java/stm/samples/SpanText.java");
 		result.Files.Keys.Should().Contain("java/stm/probe/TranspileProbe.java");
+	}
+
+	/// <summary>
+	/// The new engine is written in the subset in place: a file of its folder that the transpiler refuses fails here, with
+	/// its path, line and rule, and nothing is written.
+	/// </summary>
+	[Test]
+	public void AFileOfTheEngineOutsideTheSubsetIsRefusedWithItsFileLineAndRule()
+	{
+		var path = Path.Combine(EngineFolder(), "Wide.cs");
+		var wide = new SourceFile(
+			path,
+			"// SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later\nnamespace SplashTheMusical.Layout.Rrk;\n\ninternal static class Wide\n{\n\tpublic static long Twice(long value) => value * 2;\n}\n");
+
+		var result = Transpiler.Run(Units(wide));
+
+		result.Files.Should().BeEmpty();
+		result.Problems.Should().Contain(new Problem(path, 6, "type", "The type long has no lowering."));
+		result.Problems.Where(problem => problem.File != path).Should().BeEmpty($"{string.Join('\n', result.Problems)}");
 	}
 
 	[Test]
@@ -203,6 +252,52 @@ public sealed class TranspileTests
 		Single(result.Problems).Rule.Should().Be("type");
 	}
 
+	/// <summary>
+	/// The draws, nextLong and setSeed of a long as ELK calls them: nextLong from the root graph's Random, then setSeed
+	/// of that value before each graph's tries, for the seeds 1 to 9 a graph sets.
+	/// </summary>
+	[Test]
+	[Arguments(1)]
+	[Arguments(2)]
+	[Arguments(3)]
+	[Arguments(4)]
+	[Arguments(5)]
+	[Arguments(6)]
+	[Arguments(7)]
+	[Arguments(8)]
+	[Arguments(9)]
+	[Arguments(int.MinValue)]
+	public void JavaRandomsLongsAreWhatTheDocumentedAlgorithmGives(int seed)
+	{
+		var expected = new DocumentedRandom(seed);
+		var actual = new JavaRandom(seed);
+
+		for (var i = 0; i < 1000; i++)
+		{
+			var value = expected.NextLong();
+			var halves = actual.NextLong();
+			(((long)halves.High << 32) | (uint)halves.Low).Should().Be(value);
+			if (i % 3 == 0)
+			{
+				expected.SetSeed(value);
+				actual.SetSeedLong(halves);
+			}
+
+			actual.NextBoolean().Should().Be(expected.Next(1) != 0);
+			actual.NextDouble().Should().Be((((long)expected.Next(26) << 27) + expected.Next(27)) * (1.0 / (1L << 53)));
+			actual.NextFloat().Should().Be(expected.Next(24) / (float)(1 << 24));
+			actual.NextIntBounded(1000).Should().Be(expected.NextInt(1000));
+		}
+
+		foreach (var value in new[] { long.MinValue, long.MaxValue, -1L, 0L, 1L << 47, (1L << 48) | 5L, 0x123456789ABCDEF0L, -0x123456789ABCDEF0L })
+		{
+			expected.SetSeed(value);
+			actual.SetSeedLong(new JavaLong((int)(value >> 32), unchecked((int)value)));
+			for (var i = 0; i < 10; i++)
+				actual.NextInt().Should().Be(expected.Next(32));
+		}
+	}
+
 	/// <summary>The algorithm of java.util.Random's documentation, written with the 64-bit integer the subset has none of.</summary>
 	[Test]
 	[Arguments(1)]
@@ -266,17 +361,24 @@ public sealed class TranspileTests
 		lines.Should().Equal([.. Expected(), "java.util.Random true"]);
 	}
 
-	private static TranspileResult Subset()
+	private static TranspileResult Subset() => Transpiler.Run(Units());
+
+	/// <summary>The units of mise run transpile, each over the folders it lists in place, with more sources in the engine's.</summary>
+	private static Unit[] Units(params SourceFile[] engine)
 	{
 		var repository = Repository();
 		var tests = Path.Combine(repository, "tests", "SplashTheMusical.Tests", "Transpile");
-		return Transpiler.Run(
+		return
 		[
 			new Unit("layout", [], Transpiler.Sources(Path.Combine(repository, "src", "SplashTheMusical.Common"))),
+			new Unit("rrk", ["layout"], [.. Transpiler.Sources(EngineFolder()), .. engine]),
 			new Unit("samples", ["layout"], Transpiler.Sources(Path.Combine(tests, "Samples"))),
-			new Unit("probe", ["layout", "samples"], Transpiler.Sources(Path.Combine(tests, "Probe"))),
-		]);
+			new Unit("probe", ["layout", "rrk", "samples"], Transpiler.Sources(Path.Combine(tests, "Probe"))),
+		];
 	}
+
+	/// <summary>The new layered engine's folder. The current engine's folder Layered is not transpiled.</summary>
+	private static string EngineFolder() => Path.Combine(Repository(), "src", "SplashTheMusical.ReindeerRenderingKernel", "Rrk");
 
 	private static string[] Expected() => [.. Enumerable.Range(0, TranspileProbe.Count).Select(index => $"{index} {TranspileProbe.Run(index)}")];
 
@@ -346,6 +448,10 @@ public sealed class TranspileTests
 	{
 		private const long Mask = (1L << 48) - 1;
 		private long _seed = (seed ^ 0x5DEECE66DL) & Mask;
+
+		public void SetSeed(long value) => _seed = (value ^ 0x5DEECE66DL) & Mask;
+
+		public long NextLong() => unchecked(((long)Next(32) << 32) + Next(32));
 
 		public int Next(int bits)
 		{
