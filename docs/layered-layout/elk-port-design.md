@@ -496,11 +496,11 @@ document, the document holds, and row 1 writes the engine's rules from it.
 - No string formatting of numbers inside the engine.
 - No static mutable field, as AGENTS.md requires of all of STM.
 
-`RrkSubsetTests` in `tests/SplashTheMusical.Tests` holds the rules. It parses each `.cs` file of the new engine's folder
-with `Microsoft.CodeAnalysis.CSharp`, which that project already references, and fails with the file, line and rule of
-each banned construct: a banned predefined type, a banned syntax kind, an invocation of a banned member, or a `foreach`
-over an expression whose type is a dictionary or a set. The check reads the semantic model for types, so `var` does not
-hide a `long`. A test of its own feeds it one file per rule and checks that each is caught.
+The owner decided on 2026-12-10 that the transpiler holds the rules in place. There is no list of banned constructs
+of its own, and no code moves to another project to be transpiled. `tools/SplashTheMusical.Transpile` lowers the engine
+as the unit `rrk` and refuses a construct it has no lowering for, with the file, the line and a rule, and
+`TranspileTests` refuses one sample per rule. A rule of the list above that the subset allows, such as a lambda that is
+not a comparer, is kept by review.
 
 ### Speed without `Span`
 
@@ -580,7 +580,7 @@ and updates the provenance table of elk-port.md.
 
 | Step | Pull request | Target | Depends on |
 |---:|---|---|---|
-| 1 | The subset and its helpers: `RrkSubsetTests`, `JavaRandom` with its state in two `double` halves, `StableSort` as GWT's merge sort, `JavaMath` and `RrkScratch` | `RrkSubsetTests` passes on every file of the new engine and fails on one sample per rule. `JavaRandom`'s `nextLong`, `nextBoolean`, `nextInt(n)`, `nextDouble` and `nextFloat` equal, for seeds 1 to 9 and 1,000 draws each, a fixture that a `mise` task writes with `BigInt` from the algorithm of `java.util.Random`'s documentation. `StableSort` asks the same comparisons as GWT's `mergeSort` on a fixture of lists | none |
+| 1 | The subset and its helpers: the unit `rrk` of the transpiler, `JavaRandom` with its state in two `double` halves, `StableSort` as GWT's merge sort, `JavaMath` and `RrkScratch` | The transpiler lowers every file of the new engine without a problem, and `TranspileTests` refuses one sample per rule. `JavaRandom`'s `nextLong`, `nextBoolean`, `nextInt(n)`, `nextDouble` and `nextFloat` equal, for seeds 1 to 9 and 1,000 draws each, a fixture that a `mise` task writes with `BigInt` from the algorithm of `java.util.Random`'s documentation. `StableSort` asks the same comparisons as GWT's `mergeSort` on a fixture of lists | none |
 | 2 | ELK's log as fixtures: `elk-probe.mjs --log` and `--option` for the four fixed alignments, `mise run elk-logs`, the reader of `Fixtures/elk-logs`, and the probe of whether elkjs rounds `float` | `Fixtures/elk-logs` holds the processors, the orders after `SortByInputModelProcessor` and P3, and the four alignments' sizes for 100% of the recorded calls. A test reads every file. The `float` question is recorded in this design | none |
 | 3 | The graph model, `Spacings`, and the import and export of `ElkGraphImporter` and `ElkGraphLayoutTransferrer` for mermaid's input | With every node and route set from the recording, the export equals the recorded `LayeredLayout` in "Same numbers" on 100% of the calls. Port lists and model orders equal the logs' on 100% of the flat calls | 1 |
 | 4 | `GraphConfigurator`, `AlgorithmAssembler`, the `ElkLayered` drivers and `GraphTransformer` | The list of processors built for each graph equals the log's on 100% of the calls. `GraphTransformer` there and back gives every recorded layout unchanged | 2, 3 |

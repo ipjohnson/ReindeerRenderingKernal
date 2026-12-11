@@ -58,6 +58,11 @@ internal sealed partial class Lowerer
 				return Slice(SpanOf(access.Expression), arguments[0].Expression, arguments.Count == 2 ? arguments[1].Expression : null, isEnd: false);
 			case IMethodSymbol { Name: "AsSpan" } when syntax is InvocationExpressionSyntax { ArgumentList.Arguments.Count: 0, Expression: MemberAccessExpressionSyntax access }:
 				return SpanOf(access.Expression);
+			case IMethodSymbol { Name: "AsSpan" } when syntax is InvocationExpressionSyntax
+			{
+				ArgumentList.Arguments: { Count: 1 or 2 } arguments, Expression: MemberAccessExpressionSyntax access,
+			} && _model.GetTypeInfo(access.Expression).Type is IArrayTypeSymbol:
+				return Slice(SpanOf(access.Expression), arguments[0].Expression, arguments.Count == 2 ? arguments[1].Expression : null, isEnd: false);
 			case IMethodSymbol or IPropertySymbol when IsSource(symbol):
 				Report(syntax, "span-return", "A call that returns a span is the whole right side of a declaration, an assignment or a return.");
 				return Empty(element);
@@ -242,8 +247,13 @@ internal sealed partial class Lowerer
 			{ HasValue: true, Value: bool value } => new Literal(value, IrType.Bool),
 			{ HasValue: true, Value: char value } => new Literal(value, IrType.Char),
 			{ HasValue: true, Value: string value } => new Literal(value, IrType.String),
+			{ HasValue: true, Value: null } => new NullLiteral(new IrType(Kind.Object, Nullable: true)),
 			_ => LowerCore(syntax),
 		};
+
+		// C# knows this reference is not null here, and its type in the output may be null.
+		if (result is Name or FieldRef or Call or Element or Invoke && result.Type.Nullable && info.Nullability.FlowState == NullableFlowState.NotNull)
+			result = new NonNull(result, result.Type with { Nullable = false });
 		if (info.ConvertedType?.SpecialType != SpecialType.System_Double || result.Type.Kind is not (Kind.Int or Kind.Char))
 			return result;
 		return result switch
@@ -275,11 +285,28 @@ internal sealed partial class Lowerer
 				return LowerElement(element);
 			case InvocationExpressionSyntax invocation:
 				return LowerInvocation(invocation);
-			case ObjectCreationExpressionSyntax { Initializer: null, ArgumentList: { } arguments } creation
+			case BaseObjectCreationExpressionSyntax { Initializer: null, ArgumentList: { } arguments } creation
 				when _model.GetSymbolInfo(creation).Symbol is IMethodSymbol constructor && IsSource(constructor.ContainingType):
-				return new New(Owner(constructor.ContainingType, creation), Arguments(arguments, constructor), TypeOf(creation));
+				return new New(Owner(constructor.ContainingType, creation), ConstructorName(constructor), Arguments(arguments, constructor), TypeOf(creation));
 			case ArrayCreationExpressionSyntax { Initializer: null, Type.RankSpecifiers: [{ Sizes: [{ } size] }] } creation:
 				return new NewArray(LowerValue(size), TypeOf(creation));
+			case ArrayCreationExpressionSyntax { Initializer: { } initializer }:
+				return LowerArrayData(syntax, initializer.Expressions);
+			case ImplicitArrayCreationExpressionSyntax creation:
+				return LowerArrayData(syntax, creation.Initializer.Expressions);
+			case InitializerExpressionSyntax { RawKind: (int)SyntaxKind.ArrayInitializerExpression } initializer:
+				return LowerArrayData(syntax, initializer.Expressions);
+			case CollectionExpressionSyntax collection when collection.Elements.All(element => element is ExpressionElementSyntax):
+				return LowerArrayData(syntax, [.. collection.Elements.Cast<ExpressionElementSyntax>().Select(element => element.Expression)]);
+			case SwitchExpressionSyntax switching:
+				return LowerSwitchExpression(switching);
+			case LambdaExpressionSyntax lambda:
+				return LowerLambda(lambda);
+			case IsPatternExpressionSyntax { Pattern: ConstantPatternSyntax { Expression: var constant } } test when constant.IsKind(SyntaxKind.NullLiteralExpression):
+				return new Binary(BinaryOp.Equal, LowerValue(test.Expression), new NullLiteral(new IrType(Kind.Object, Nullable: true)), false, IrType.Bool);
+			case IsPatternExpressionSyntax { Pattern: UnaryPatternSyntax { Pattern: ConstantPatternSyntax { Expression: var constant } } } test
+				when constant.IsKind(SyntaxKind.NullLiteralExpression):
+				return new Binary(BinaryOp.NotEqual, LowerValue(test.Expression), new NullLiteral(new IrType(Kind.Object, Nullable: true)), false, IrType.Bool);
 			case BinaryExpressionSyntax binary:
 				return LowerBinary(binary);
 			case PrefixUnaryExpressionSyntax unary:
@@ -320,8 +347,8 @@ internal sealed partial class Lowerer
 		var symbol = _model.GetSymbolInfo(syntax).Symbol;
 		switch (symbol)
 		{
-			case ILocalSymbol { Type: var type }:
-				return new Name(Rename(symbol.Name), Map(type, syntax));
+			case ILocalSymbol local:
+				return new Name(Rename(symbol.Name), LocalType(local, syntax));
 			case IParameterSymbol { Type: var type }:
 				return new Name(Rename(symbol.Name), Map(type, syntax));
 			case IFieldSymbol field when IsSource(field):
@@ -330,8 +357,11 @@ internal sealed partial class Lowerer
 				if (IsSpan(property.Type))
 					break;
 				return new Call(property.IsStatic ? null : Receiver(syntax), Owner(property.ContainingType, syntax), property.Name, [], true, Map(property.Type, syntax));
-			case IMethodSymbol { IsStatic: true } method when IsSource(method):
-				return new MethodReference(Owner(method.ContainingType, syntax), method.Name, Map(_model.GetTypeInfo(syntax).ConvertedType, syntax));
+			case IMethodSymbol { MethodKind: MethodKind.Ordinary } method when IsSource(method):
+				if (!method.IsStatic && syntax is MemberAccessExpressionSyntax { Expression: var receiver } && !IsPure(receiver))
+					Report(syntax, "expression", "TypeScript writes the object of a method that becomes a delegate twice, so it has no side effect.");
+				return new MethodReference(
+					method.IsStatic ? null : Receiver(syntax), Owner(method.ContainingType, syntax), method.Name, Map(_model.GetTypeInfo(syntax).ConvertedType, syntax));
 		}
 
 		if (symbol is IPropertySymbol)
@@ -356,8 +386,11 @@ internal sealed partial class Lowerer
 			return new Element(span.Array, Add(span.Offset, LowerValue(index)), new IrType(span.Array.Type.Element));
 		}
 
-		if (receiver is IArrayTypeSymbol array)
-			return new Element(LowerValue(element.Expression), LowerValue(index), Map(array.ElementType, element));
+		if (receiver is IArrayTypeSymbol)
+		{
+			var lowered = LowerValue(element.Expression);
+			return new Element(lowered, LowerValue(index), lowered.Type.ElementType());
+		}
 		if (receiver?.SpecialType == SpecialType.System_String)
 			return new CharAt(LowerValue(element.Expression), LowerValue(index));
 		Report(element, "expression", $"An index into {receiver?.ToDisplayString() ?? "?"} has no lowering.");
@@ -374,6 +407,10 @@ internal sealed partial class Lowerer
 
 		if (method.MethodKind == MethodKind.DelegateInvoke)
 			return new Invoke(LowerValue(invocation.Expression), Arguments(invocation.ArgumentList, method), Map(method.ReturnType, invocation));
+		if (Bulk(invocation, method) is { } bulk)
+			return bulk;
+		if (method is { Name: "IsNaN", ContainingType.SpecialType: SpecialType.System_Double } && method.Parameters is [{ Type.SpecialType: SpecialType.System_Double }])
+			return new Intrinsic(IntrinsicKind.IsNaN, Arguments(invocation.ArgumentList, method), IrType.Bool);
 		if (method.ContainingType is { Name: "Math", ContainingNamespace.Name: "System" } && MathIntrinsic(method.Name) is { } intrinsic
 			&& method.Parameters.All(parameter => Primitive(parameter.Type) is Kind.Int or Kind.Double))
 			return new Intrinsic(intrinsic, Arguments(invocation.ArgumentList, method), Map(method.ReturnType, invocation));
@@ -393,6 +430,8 @@ internal sealed partial class Lowerer
 	private static IntrinsicKind? MathIntrinsic(string name) => name switch
 	{
 		"Floor" => IntrinsicKind.Floor,
+		"Ceiling" => IntrinsicKind.Ceiling,
+		"Sign" => IntrinsicKind.Sign,
 		"Sqrt" => IntrinsicKind.Sqrt,
 		"Abs" => IntrinsicKind.Abs,
 		"Min" => IntrinsicKind.Min,
@@ -433,6 +472,114 @@ internal sealed partial class Lowerer
 		return arguments;
 	}
 
+	/// <summary>Fill, Clear and CopyTo of a span or an array, and Array's Fill, Clear and Copy, none of which allocates.</summary>
+	private Expr? Bulk(InvocationExpressionSyntax invocation, IMethodSymbol method)
+	{
+		var arguments = invocation.ArgumentList.Arguments.Select(argument => argument.Expression).ToList();
+		var receiver = invocation.Expression is MemberAccessExpressionSyntax access ? access.Expression : null;
+		var receiverType = receiver is null ? null : _model.GetTypeInfo(receiver).Type;
+		var isArrayClass = method.ContainingType is { Name: "Array", ContainingNamespace: { Name: "System", ContainingNamespace.IsGlobalNamespace: true } };
+		// The methods of a span, Array's CopyTo, and MemoryExtensions' CopyTo of an array to a span.
+		if (receiver is not null && (IsSpan(receiverType) || receiverType is IArrayTypeSymbol))
+		{
+			switch (method.Name, arguments.Count)
+			{
+				case ("Fill", 1) when IsSpan(receiverType):
+					return Fill(SpanOf(receiver), arguments[0]);
+				case ("Clear", 0) when IsSpan(receiverType):
+					return Fill(SpanOf(receiver), null);
+				case ("CopyTo", 1):
+					return Copy(SpanOf(receiver), SpanOf(arguments[0]));
+				case ("CopyTo", 2) when receiverType is IArrayTypeSymbol:
+					return Copy(SpanOf(receiver), Slice(SpanOf(arguments[0]), arguments[1], null, isEnd: false));
+			}
+		}
+
+		if (!isArrayClass)
+			return null;
+		switch (method.Name, arguments.Count)
+		{
+			case ("Fill", 2):
+				return Fill(SpanOf(arguments[0]), arguments[1]);
+			case ("Fill", 4):
+				return Fill(Slice(SpanOf(arguments[0]), arguments[2], arguments[3], isEnd: false), arguments[1]);
+			case ("Clear", 1):
+				return Fill(SpanOf(arguments[0]), null);
+			case ("Clear", 3):
+				return Fill(Slice(SpanOf(arguments[0]), arguments[1], arguments[2], isEnd: false), null);
+			case ("Copy", 3):
+				return Copy(Slice(SpanOf(arguments[0]), null, arguments[2], isEnd: false), SpanOf(arguments[1]));
+			case ("Copy", 5):
+				return Copy(Slice(SpanOf(arguments[0]), arguments[1], arguments[4], isEnd: false), Slice(SpanOf(arguments[2]), arguments[3], null, isEnd: false));
+		}
+
+		return null;
+	}
+
+	/// <summary>Writes <paramref name="value"/> to each element of a span, or the element's zero when it is null, as Clear does.</summary>
+	private Intrinsic Fill(Triple target, ExpressionSyntax? value)
+	{
+		var element = target.Array.Type.Element;
+		Expr written = value is not null ? LowerValue(value) : element switch
+		{
+			Kind.Double => new Literal(0.0, IrType.Double),
+			Kind.Char => new Literal('\0', IrType.Char),
+			Kind.Bool => new Literal(false, IrType.Bool),
+			Kind.Object => new NullLiteral(new IrType(Kind.Object, Nullable: true)),
+			_ => Zero,
+		};
+		return new Intrinsic(IntrinsicKind.Fill, [target.Array, target.Offset, target.Count, written], IrType.Void);
+	}
+
+	/// <summary>Copies the whole source to the start of the target.</summary>
+	private static Intrinsic Copy(Triple source, Triple target) =>
+		new(IntrinsicKind.Copy, [source.Array, source.Offset, target.Array, target.Offset, source.Count], IrType.Void);
+
+	/// <summary>An array of constants, which a static readonly field holds as a table.</summary>
+	private Expr LowerArrayData(ExpressionSyntax syntax, IReadOnlyList<ExpressionSyntax> elements)
+	{
+		var type = Map(_model.GetTypeInfo(syntax).ConvertedType, syntax);
+		if (!_arrayData)
+			Report(syntax, "expression", "An array with elements is the initializer of a static readonly field.");
+		else if (type.Kind != Kind.Array || type.Element == Kind.Object)
+			Report(syntax, "expression", "An array with elements holds ints, doubles, chars or bools.");
+		foreach (var element in elements.Where(element => !_model.GetConstantValue(element).HasValue))
+			Report(element, "expression", "An element of an array with elements is a constant.");
+		return new ArrayLiteral([.. elements.Select(LowerValue)], type);
+	}
+
+	/// <summary>A lambda, which every target writes as a function of its own. It captures <c>this</c> only.</summary>
+	private Expr LowerLambda(LambdaExpressionSyntax lambda)
+	{
+		if (_model.GetSymbolInfo(lambda).Symbol is not IMethodSymbol symbol)
+		{
+			Report(lambda, "lambda", "This lambda does not bind to a delegate.");
+			return Zero;
+		}
+
+		var type = Map(_model.GetTypeInfo(lambda).ConvertedType, lambda);
+		foreach (var name in lambda.DescendantNodes().OfType<IdentifierNameSyntax>())
+		{
+			if (_model.GetSymbolInfo(name).Symbol is { Kind: SymbolKind.Local or SymbolKind.Parameter } captured
+				&& !captured.DeclaringSyntaxReferences.Any(reference => reference.SyntaxTree == lambda.SyntaxTree && lambda.Span.Contains(reference.Span)))
+				Report(name, "lambda", $"The lambda captures {captured.Name}. A lambda captures this only: Java captures no local that changes.");
+		}
+
+		var returnsSpan = _returnsSpan;
+		_returnsSpan = false;
+		var parameters = Parameters(symbol, lambda);
+		var returnType = Map(symbol.ReturnType, lambda);
+		List<Stmt> body;
+		if (lambda.Block is { } block)
+			body = LowerBlock(block.Statements, 0);
+		else if (symbol.ReturnsVoid)
+			body = [new Evaluate(LowerValue(lambda.ExpressionBody!))];
+		else
+			body = [new ReturnValue(LowerValue(lambda.ExpressionBody!))];
+		_returnsSpan = returnsSpan;
+		return new Lambda(parameters, returnType, body, type);
+	}
+
 	private Expr LowerBinary(BinaryExpressionSyntax binary)
 	{
 		BinaryOp? found = binary.Kind() switch
@@ -466,8 +613,8 @@ internal sealed partial class Lowerer
 		var left = LowerValue(binary.Left);
 		var right = LowerValue(binary.Right);
 		var type = TypeOf(binary);
-		if (left.Type.Kind == Kind.String || right.Type.Kind == Kind.String)
-			Report(binary, "expression", "An operator on strings has no lowering yet.");
+		if ((left.Type.Kind == Kind.String || right.Type.Kind == Kind.String) && op is not (BinaryOp.Equal or BinaryOp.NotEqual))
+			Report(binary, "expression", "An operator on strings other than == and != has no lowering yet.");
 		if (left.Type.Kind == Kind.Bool && op is BinaryOp.BitAnd or BinaryOp.BitOr or BinaryOp.BitXor)
 			Report(binary, "expression", "A bitwise operator on bools has no lowering. Write && or ||.");
 		return new Binary(op, left, right, Wraps(op, type), type);

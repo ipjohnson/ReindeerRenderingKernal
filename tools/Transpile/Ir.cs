@@ -20,7 +20,11 @@ internal enum Kind
 	Delegate,
 }
 
-internal readonly record struct IrType(Kind Kind, Kind Element = Kind.Void, string? Name = null)
+/// <summary>
+/// <see cref="Name"/> is the class or delegate of an object, a delegate, or an array of objects. <see cref="Nullable"/>
+/// is a reference that may be null, which TypeScript and Dart write in the type.
+/// </summary>
+internal readonly record struct IrType(Kind Kind, Kind Element = Kind.Void, string? Name = null, bool Nullable = false)
 {
 	public static readonly IrType Void = new(Kind.Void);
 	public static readonly IrType Bool = new(Kind.Bool);
@@ -31,6 +35,9 @@ internal readonly record struct IrType(Kind Kind, Kind Element = Kind.Void, stri
 	public static readonly IrType Packed = new(Kind.Packed);
 
 	public static IrType ArrayOf(Kind element) => new(Kind.Array, element);
+
+	/// <summary>What an element of an array holds. An array of objects holds null until it is written, in every target.</summary>
+	public IrType ElementType() => Element == Kind.Object ? new IrType(Kind.Object, Name: Name, Nullable: true) : new IrType(Element);
 }
 
 internal enum BinaryOp
@@ -72,10 +79,21 @@ internal enum Conversion
 internal enum IntrinsicKind
 {
 	Floor,
+	Ceiling,
 	Sqrt,
 	Abs,
 	Min,
 	Max,
+
+	/// <summary>Math.Sign, an int, of an int or a double.</summary>
+	Sign,
+	IsNaN,
+
+	/// <summary>Writes a value to a run of an array: the array, the offset, the length and the value.</summary>
+	Fill,
+
+	/// <summary>Copies a run of an array, as memmove does: the source, its offset, the target, its offset and the length.</summary>
+	Copy,
 
 	/// <summary>The UTF-16 units of a string as an array, which is one copy.</summary>
 	Chars,
@@ -88,6 +106,11 @@ internal enum IntrinsicKind
 internal abstract record Expr(IrType Type);
 
 internal sealed record Literal(object Value, IrType Type) : Expr(Type);
+
+internal sealed record NullLiteral(IrType Type) : Expr(Type);
+
+/// <summary>A reference C# knows is not null here, which TypeScript and Dart assert with <c>!</c>.</summary>
+internal sealed record NonNull(Expr Operand, IrType Type) : Expr(Type);
 
 internal sealed record Name(string Identifier, IrType Type) : Expr(Type);
 
@@ -114,11 +137,19 @@ internal sealed record Call(Expr? Target, string Owner, string Method, IReadOnly
 
 internal sealed record Invoke(Expr Delegate, IReadOnlyList<Expr> Arguments, IrType Type) : Expr(Type);
 
-internal sealed record MethodReference(string Owner, string Method, IrType Type) : Expr(Type);
+/// <summary>A method as a delegate. A static one has no <see cref="Target"/>.</summary>
+internal sealed record MethodReference(Expr? Target, string Owner, string Method, IrType Type) : Expr(Type);
 
-internal sealed record New(string Owner, IReadOnlyList<Expr> Arguments, IrType Type) : Expr(Type);
+/// <summary>A lambda, which captures nothing but <c>this</c>.</summary>
+internal sealed record Lambda(IReadOnlyList<Parameter> Parameters, IrType ReturnType, IReadOnlyList<Stmt> Body, IrType Type) : Expr(Type);
+
+/// <summary><see cref="Constructor"/> names the constructor of a type that has several.</summary>
+internal sealed record New(string Owner, string? Constructor, IReadOnlyList<Expr> Arguments, IrType Type) : Expr(Type);
 
 internal sealed record NewArray(Expr Count, IrType Type) : Expr(Type);
+
+/// <summary>An array of constants, the initializer of a static readonly field.</summary>
+internal sealed record ArrayLiteral(IReadOnlyList<Expr> Elements, IrType Type) : Expr(Type);
 
 internal sealed record Element(Expr Array, Expr Index, IrType Type) : Expr(Type);
 
@@ -168,10 +199,11 @@ internal sealed record FieldDecl(string Identifier, IrType Type, bool IsStatic, 
 internal sealed record MethodDecl(
 	string Identifier, IReadOnlyList<Parameter> Parameters, IrType ReturnType, bool IsStatic, bool IsPrivate, bool IsGetter, IReadOnlyList<Stmt> Body);
 
-internal sealed record ConstructorDecl(IReadOnlyList<Parameter> Parameters, IReadOnlyList<Stmt> Body);
+/// <summary><see cref="Name"/> is the name of one of a type's several constructors, and null for a type's one.</summary>
+internal sealed record ConstructorDecl(string? Name, IReadOnlyList<Parameter> Parameters, IReadOnlyList<Stmt> Body);
 
 internal sealed record ClassDecl(
-	string Identifier, bool IsStatic, IReadOnlyList<FieldDecl> Fields, ConstructorDecl? Constructor, IReadOnlyList<MethodDecl> Methods);
+	string Identifier, bool IsStatic, IReadOnlyList<FieldDecl> Fields, IReadOnlyList<ConstructorDecl> Constructors, IReadOnlyList<MethodDecl> Methods);
 
 internal sealed record DelegateDecl(string Identifier, IReadOnlyList<Parameter> Parameters, IrType ReturnType);
 

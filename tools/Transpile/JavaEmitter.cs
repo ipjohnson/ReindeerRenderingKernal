@@ -29,9 +29,11 @@ internal sealed class JavaEmitter : Emitter
 		Kind.Char => "char",
 		Kind.String => "String",
 		Kind.Packed => "long",
-		Kind.Array => ElementName(type.Element) + "[]",
+		Kind.Array => ElementName(type) + "[]",
 		_ => type.Name!,
 	};
+
+	private static string ElementName(IrType array) => array.Element == Kind.Object ? array.Name! : ElementName(array.Element);
 
 	private static string ElementName(Kind element) => element switch
 	{
@@ -65,12 +67,16 @@ internal sealed class JavaEmitter : Emitter
 			Open($"private {declaration.Identifier}()");
 			Close();
 		}
-		else if (declaration.Constructor is { } constructor)
+		else
 		{
-			Line();
-			Open($"public {declaration.Identifier}({Parameters(constructor.Parameters)})");
-			Statements(constructor.Body);
-			Close();
+			// Java has overloads, so the constructors keep C#'s, and their names are not written.
+			foreach (var constructor in declaration.Constructors)
+			{
+				Line();
+				Open($"public {declaration.Identifier}({Parameters(constructor.Parameters)})");
+				Statements(constructor.Body);
+				Close();
+			}
 		}
 
 		foreach (var method in declaration.Methods)
@@ -114,14 +120,34 @@ internal sealed class JavaEmitter : Emitter
 
 	protected override string InvokeText(Invoke invoke) => $"{Operand(invoke.Delegate)}.invoke({List(invoke.Arguments)})";
 
-	protected override string MethodReferenceText(MethodReference reference) => $"{reference.Owner}::{Camel(reference.Method)}";
+	protected override string MethodReferenceText(MethodReference reference) =>
+		$"{(reference.Target is null ? reference.Owner : Operand(reference.Target))}::{Camel(reference.Method)}";
+
+	protected override string NonNullText(NonNull nonNull) => Expression(nonNull.Operand);
+
+	protected override string LambdaText(Lambda lambda) => $"({Parameters(lambda.Parameters)}) -> {LambdaBody(lambda, out _)}";
+
+	protected override string NonFiniteText(double value) =>
+		double.IsNaN(value) ? "Double.NaN" : value > 0 ? "Double.POSITIVE_INFINITY" : "Double.NEGATIVE_INFINITY";
+
+	protected override string ArrayLiteralText(ArrayLiteral literal) => $"new {ElementName(literal.Type)}[] {{{List(literal.Elements)}}}";
+
+	// A string's == in C# compares its characters, and Java's compares references.
+	protected override string BinaryText(Binary binary)
+	{
+		var isText = binary.Left.Type.Kind == Kind.String || binary.Right.Type.Kind == Kind.String;
+		if (!isText || binary.Op is not (BinaryOp.Equal or BinaryOp.NotEqual) || binary.Left is NullLiteral || binary.Right is NullLiteral)
+			return base.BinaryText(binary);
+		var equals = $"java.util.Objects.equals({Expression(binary.Left)}, {Expression(binary.Right)})";
+		return binary.Op == BinaryOp.Equal ? equals : "!" + equals;
+	}
 
 	protected override string LengthText(Length length) =>
 		Operand(length.Operand) + (length.Operand.Type.Kind == Kind.String ? ".length()" : ".length");
 
 	protected override string CharAtText(CharAt at) => $"{Operand(at.Text)}.charAt({Expression(at.Index)})";
 
-	protected override string NewArrayText(NewArray creation) => $"new {ElementName(creation.Type.Element)}[{Expression(creation.Count)}]";
+	protected override string NewArrayText(NewArray creation) => $"new {ElementName(creation.Type)}[{Expression(creation.Count)}]";
 
 	protected override string ConvertText(Convert conversion) => conversion.Conversion switch
 	{
@@ -136,6 +162,15 @@ internal sealed class JavaEmitter : Emitter
 		return intrinsic.Function switch
 		{
 			IntrinsicKind.Floor => $"Math.floor({arguments})",
+			IntrinsicKind.Ceiling => $"Math.ceil({arguments})",
+			IntrinsicKind.Sign when intrinsic.Arguments[0].Type.Kind == Kind.Double => $"(int) Math.signum({arguments})",
+			IntrinsicKind.Sign => $"Integer.signum({arguments})",
+			IntrinsicKind.IsNaN => $"Double.isNaN({arguments})",
+			IntrinsicKind.Fill when IsWhole(intrinsic.Arguments[0], intrinsic.Arguments[1], intrinsic.Arguments[2]) =>
+				$"java.util.Arrays.fill({Expression(intrinsic.Arguments[0])}, {Expression(intrinsic.Arguments[3])})",
+			IntrinsicKind.Fill =>
+				$"java.util.Arrays.fill({Expression(intrinsic.Arguments[0])}, {Expression(intrinsic.Arguments[1])}, {End(intrinsic.Arguments[1], intrinsic.Arguments[2])}, {Expression(intrinsic.Arguments[3])})",
+			IntrinsicKind.Copy => $"System.arraycopy({arguments})",
 			IntrinsicKind.Sqrt => $"Math.sqrt({arguments})",
 			IntrinsicKind.Abs => $"Math.abs({arguments})",
 			IntrinsicKind.Min => $"Math.min({arguments})",

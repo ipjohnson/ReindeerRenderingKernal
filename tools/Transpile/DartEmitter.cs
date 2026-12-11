@@ -10,7 +10,7 @@ internal sealed class DartEmitter : Emitter
 	protected override void Header(Module module)
 	{
 		Line("// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.");
-		Line("// ignore_for_file: non_constant_identifier_names, unused_import, unused_local_variable, unnecessary_this, constant_identifier_names");
+		Line("// ignore_for_file: non_constant_identifier_names, unused_import, unused_local_variable, unnecessary_this, constant_identifier_names, unnecessary_non_null_assertion");
 		Line("import 'dart:math' as math;");
 		Line("import 'dart:typed_data';");
 		Line();
@@ -19,16 +19,20 @@ internal sealed class DartEmitter : Emitter
 			Line($"import '{import.Unit}.dart';");
 	}
 
-	protected override string TypeName(IrType type) => type.Kind switch
+	protected override string TypeName(IrType type)
 	{
-		Kind.Void => "void",
-		Kind.Bool => "bool",
-		Kind.Double => "double",
-		Kind.String => "String",
-		Kind.Array => ArrayName(type.Element),
-		Kind.Object or Kind.Delegate => type.Name!,
-		_ => "int",
-	};
+		var name = type.Kind switch
+		{
+			Kind.Void => "void",
+			Kind.Bool => "bool",
+			Kind.Double => "double",
+			Kind.String => "String",
+			Kind.Array => type.Element == Kind.Object ? $"List<{type.Name}?>" : ArrayName(type.Element),
+			Kind.Object or Kind.Delegate => type.Name!,
+			_ => "int",
+		};
+		return type.Nullable ? name + "?" : name;
+	}
 
 	private static string ArrayName(Kind element) => element switch
 	{
@@ -62,10 +66,10 @@ internal sealed class DartEmitter : Emitter
 			}
 		}
 
-		if (declaration.Constructor is { } constructor)
+		foreach (var constructor in declaration.Constructors)
 		{
 			Line();
-			Open($"{declaration.Identifier}({Parameters(constructor.Parameters)})");
+			Open($"{declaration.Identifier}{(constructor.Name is null ? "" : "." + constructor.Name)}({Parameters(constructor.Parameters)})");
 			Statements(constructor.Body);
 			Close();
 		}
@@ -91,6 +95,7 @@ internal sealed class DartEmitter : Emitter
 		Kind.Int or Kind.Char or Kind.Packed => "0",
 		Kind.Double => "0.0",
 		Kind.Bool => "false",
+		_ when type.Nullable => "null",
 		_ => null,
 	};
 
@@ -137,13 +142,29 @@ internal sealed class DartEmitter : Emitter
 	protected override string UnaryText(Unary unary) =>
 		unary is { Op: UnaryOp.Negate, Wrap: true } ? $"(-{Operand(unary.Operand)}).toSigned(32)" : base.UnaryText(unary);
 
-	protected override string NewText(New creation) => $"{creation.Owner}({List(creation.Arguments)})";
+	protected override string NewText(New creation) =>
+		$"{creation.Owner}{(creation.Constructor is null ? "" : "." + creation.Constructor)}({List(creation.Arguments)})";
 
 	protected override string CharAtText(CharAt at) => $"{Operand(at.Text)}.codeUnitAt({Expression(at.Index)})";
 
-	protected override string NewArrayText(NewArray creation) => creation.Type.Element == Kind.Bool
-		? $"List<bool>.filled({Expression(creation.Count)}, false)"
-		: $"{ArrayName(creation.Type.Element)}({Expression(creation.Count)})";
+	protected override string NewArrayText(NewArray creation) => creation.Type.Element switch
+	{
+		Kind.Bool => $"List<bool>.filled({Expression(creation.Count)}, false)",
+		Kind.Object => $"List<{creation.Type.Name}?>.filled({Expression(creation.Count)}, null)",
+		_ => $"{ArrayName(creation.Type.Element)}({Expression(creation.Count)})",
+	};
+
+	protected override string ArrayLiteralText(ArrayLiteral literal) => literal.Type.Element == Kind.Bool
+		? $"List<bool>.of([{List(literal.Elements)}], growable: false)"
+		: $"{ArrayName(literal.Type.Element)}.fromList([{List(literal.Elements)}])";
+
+	protected override string LambdaText(Lambda lambda)
+	{
+		var body = LambdaBody(lambda, out var isExpression);
+		return $"({Parameters(lambda.Parameters)}){(isExpression ? " => " : " ")}{body}";
+	}
+
+	protected override string NonFiniteText(double value) => double.IsNaN(value) ? "double.nan" : value > 0 ? "double.infinity" : "double.negativeInfinity";
 
 	protected override string ConvertText(Convert conversion) => conversion.Conversion switch
 	{
@@ -158,6 +179,14 @@ internal sealed class DartEmitter : Emitter
 		return intrinsic.Function switch
 		{
 			IntrinsicKind.Floor => Operand(intrinsic.Arguments[0]) + ".floorToDouble()",
+			IntrinsicKind.Ceiling => Operand(intrinsic.Arguments[0]) + ".ceilToDouble()",
+			IntrinsicKind.Sign when intrinsic.Arguments[0].Type.Kind == Kind.Double => Operand(intrinsic.Arguments[0]) + ".sign.toInt()",
+			IntrinsicKind.Sign => Operand(intrinsic.Arguments[0]) + ".sign",
+			IntrinsicKind.IsNaN => Operand(intrinsic.Arguments[0]) + ".isNaN",
+			IntrinsicKind.Fill =>
+				$"{Operand(intrinsic.Arguments[0])}.fillRange({Expression(intrinsic.Arguments[1])}, {End(intrinsic.Arguments[1], intrinsic.Arguments[2])}, {Expression(intrinsic.Arguments[3])})",
+			IntrinsicKind.Copy =>
+				$"{Operand(intrinsic.Arguments[2])}.setRange({Expression(intrinsic.Arguments[3])}, {End(intrinsic.Arguments[3], intrinsic.Arguments[4])}, {Expression(intrinsic.Arguments[0])}, {Expression(intrinsic.Arguments[1])})",
 			IntrinsicKind.Sqrt => $"math.sqrt({arguments})",
 			IntrinsicKind.Abs => Operand(intrinsic.Arguments[0]) + ".abs()",
 			IntrinsicKind.Min => $"math.min({arguments})",

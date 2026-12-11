@@ -7,7 +7,8 @@ construct. The owner set the direction on 2026-12-10: C# stays the source and ke
 
 It starts as a spike. `src/SplashTheMusical.Common` holds `JavaRandom`, the first helper of the layered engine of
 [the ELK port's design](../layered-layout/elk-port-design.md), and `tests/SplashTheMusical.Tests/Transpile/Samples`
-holds span code in the shape of STM's parsers. The transpiler lowers both, and each target gives .NET's results.
+holds span code in the shape of STM's parsers and a sample of each construct the layered engine needs. The transpiler
+lowers both, and each target gives .NET's results.
 
 ## The rule
 
@@ -73,6 +74,7 @@ one. The elements are `char`, `int` or `double`.
 | `s.Slice(a)`, `s[a..]` | `s_a`, `s_o + a`, `s_n - a` | the same | the same |
 | `s.Slice(a, n)`, `s[a..b]` | `s_a`, `s_o + a`, `n` or `b - a` | the same | the same |
 | an array as a span | the array, `0`, its length | the same | the same |
+| `a.AsSpan(i)`, `a.AsSpan(i, n)` | `a`, `i`, `a.length - i` or `n` | the same | the same |
 | `default` | `emptyU16`, `0`, `0` | the same | `StmRuntime.EMPTY_U16`, `0`, `0` |
 | `foreach (var c in s)` | a `for` over an index | the same | the same |
 
@@ -108,6 +110,23 @@ A parser makes it once for its source.
 - **Java** writes `new char[n]`. The arena would be shared between threads there, and the JVM allocates a short-lived
   array cheaply.
 
+### Fill, Clear and CopyTo
+
+| C# | TypeScript | Dart | Java |
+|---|---|---|---|
+| `s.Fill(v)`, `Array.Fill(a, v)`, `Array.Fill(a, v, i, n)` | `a.fill(v, o, o + n)` | `a.fillRange(o, o + n, v)` | `java.util.Arrays.fill(a, o, o + n, v)` |
+| `s.Clear()`, `Array.Clear(a)`, `Array.Clear(a, i, n)` | the same, with `0`, `false` or `null` | the same | the same |
+| `s.CopyTo(t)`, `a.CopyTo(b, i)`, `Array.Copy(a, b, n)`, `Array.Copy(a, i, b, j, n)` | `arrayCopy(a, o, b, p, n)` | `b.setRange(p, p + n, a, o)` | `System.arraycopy(a, o, b, p, n)` |
+
+- **None of them allocates in TypeScript.** The runtime's `arrayCopy` copies within one array with `copyWithin` and
+  between two with a loop, because `set` of a `subarray` makes a view. Allocation in Dart and Java was not measured.
+- **A copy within one array is right where the runs overlap**, as .NET's is: `copyWithin`, `setRange` and
+  `System.arraycopy` each copy as memmove does.
+- **The output does not check that the target is long enough**, where .NET throws. As with an index, .NET's tests hold
+  it.
+- **A start or a length given to `Array.Fill`, `Array.Clear` or `Array.Copy` has no side effect**, because the output
+  writes it twice, as a slice's argument.
+
 ## Numbers
 
 | C# | TypeScript | Dart | Java |
@@ -120,16 +139,23 @@ A parser makes it once for its source.
 | `unchecked(a + b)`, `unchecked(a * b)` | `(a + b) \| 0`, `Math.imul(a, b)` | `(a + b).toSigned(32)` | `a + b` |
 | `(int)d` | `Math.trunc(d)` | `d.toInt()` | `(int) d` |
 | `(char)i` | `i & 0xFFFF` | `i & 0xFFFF` | `(char) i` |
-| `Math.Floor`, `Sqrt`, `Abs`, `Min`, `Max` | `Math.floor` and so on | `floorToDouble`, `math.sqrt` and so on | `Math.floor` and so on |
+| `Math.Floor`, `Ceiling`, `Sqrt`, `Abs`, `Min`, `Max` | `Math.floor`, `Math.ceil` and so on | `floorToDouble`, `ceilToDouble`, `math.sqrt` and so on | `Math.floor`, `Math.ceil` and so on |
+| `Math.Sign(i)`, `Math.Sign(d)` | `Math.sign` | `i.sign`, `d.sign.toInt()` | `Integer.signum(i)`, `(int) Math.signum(d)` |
+| `double.PositiveInfinity`, `NegativeInfinity`, `NaN` | `Infinity`, `-Infinity`, `NaN` | `double.infinity`, `double.negativeInfinity`, `double.nan` | `Double.POSITIVE_INFINITY`, `Double.NEGATIVE_INFINITY`, `Double.NaN` |
+| `double.IsNaN(d)` | `Number.isNaN(d)` | `d.isNaN` | `Double.isNaN(d)` |
 
 - **Int arithmetic wraps to 32 bits only inside `unchecked`.** Outside it the C# does not overflow, and the output is
   plain arithmetic, which is what keeps TypeScript and Dart fast. `src/SplashTheMusical.Common` builds with
   `CheckForOverflowUnderflow` outside Release, so an overflow outside `unchecked` throws in the tests. `++` and `--`
   are not wrapped and stay outside `unchecked`.
 - **A cast from `double` to `int` is of a value in range.** Out of range and NaN differ between the targets.
-- **`Math` is the five functions IEEE 754 fixes.** Sine, cosine and powers differ between engines, so they come from
-  transpiled code, as `JsMath` computes them today.
-- **A constant is folded** by Roslyn and written as a literal.
+- **`Math` is the seven functions whose results IEEE 754 fixes**: `Floor`, `Ceiling`, `Sqrt`, `Abs`, `Min`, `Max` and
+  `Sign`. Sine, cosine and powers differ between engines, so they come from transpiled code, as `JsMath` computes them
+  today.
+- **`Math.Sign` is of a number that is not NaN.** .NET and Dart throw on NaN, TypeScript gives NaN and Java gives 0.
+  TypeScript gives -0 for -0.0, which is 0 as an int.
+- **A constant is folded** by Roslyn and written as a literal. An infinity and NaN have no literal, so each target
+  writes its own name for them. A value of an enum is a constant, so it is folded too.
 
 ## Types, members and statements
 
@@ -137,18 +163,64 @@ A parser makes it once for its source.
 |---|---|---|---|
 | `sealed class`, `static class` | `export class` | `final class`, `abstract final class` | `final class` |
 | `ref struct` | a class | a class | a class |
+| `partial class` | one class | one class | one class |
+| `enum E { A, B = 7 }` | a class of `static readonly` numbers | an `abstract final class` of `static const int` | a `final class` of `static final int` |
+| a value of an enum type | `number` | `int` | `int` |
+| several constructors | a method each: `new Foo().ofInt(1)` | a named constructor each: `Foo.ofInt(1)` | overloads: `new Foo(1)` |
+| `Foo?`, `string?` | `Foo \| null` | `Foo?` | `Foo` |
+| `null`, `x == null`, `x is null`, `x is not null` | `null`, `x === null`, `x !== null` | `x == null`, `x != null` | `x == null`, `x != null` |
+| a reference C# knows is not null | `x!` | `x!` | `x` |
+| `Foo[]`, `new Foo[n]` | `(Foo \| null)[]`, `new Array<Foo \| null>(n).fill(null)` | `List<Foo?>`, `List<Foo?>.filled(n, null)` | `Foo[]`, `new Foo[n]` |
+| `static readonly int[] T = [1, 2];` | `new Int32Array([1, 2])` | `Int32List.fromList([1, 2])` | `new int[] {1, 2}` |
+| `a == b`, `a != b` of strings | `a === b`, `a !== b` | `a == b`, `a != b` | `java.util.Objects.equals(a, b)` and its negation |
 | `delegate` | a function type | a `typedef` | a functional interface |
 | a static method as a delegate | `Owner.method` | `Owner.method` | `Owner::method` |
+| an instance method as a delegate, `x.M` | `x.m.bind(x)` | `x.m` | `x::m` |
+| a lambda | an arrow function | a function literal | a lambda |
+| `switch` | an `if` chain | an `if` chain | an `if` chain |
+| a switch expression | conditionals | conditionals | conditionals |
 | a getter with a body | `get name()` | `get name` | `name()` |
 | a method `Name` | `name` | `name` | `name` |
 | `throw new X("text")` | `throw new Error` | `throw StateError` | `throw new IllegalStateException` |
 
 - **A `ref struct` is one object in the output**, where .NET has none. A copy of it would share that object, so the
   transpiler refuses a copy. Pass it by `ref`.
-- **A type has one constructor and no overloads**, because TypeScript and Dart have none.
-- **The statements are** locals, assignments, `if`, `while`, `do`, `for`, `foreach` over a span or an array,
+- **A partial type is one class in every target**, whose members follow the order of its files' paths. Its parts are in
+  one unit. A partial method is refused.
+- **An enum is of `int`**, and every target holds its values as ints. Its class names the values for code written by
+  hand, and code written in C# reads them as folded constants. A cast between an enum and an int writes nothing.
+- **A method has no overloads**, because TypeScript and Dart have none.
+- **A type with several constructors is made by name** in TypeScript and Dart, which have one constructor each. The name
+  is `of` and the name of each parameter's type, such as `ofIntArrayInt` for `(int[] items, int count)`. TypeScript
+  makes the object with its field initializers, then calls the constructor's method, which returns `this`, so a field
+  that is `readonly` in C# is not in TypeScript. Java keeps C#'s overloads, so two constructors whose parameters are
+  the same types in the output are refused, as `(int)` and `(NodeKind)` are. A constructor does not call another with
+  `: this(...)`, and its name is not a method's.
+- **A reference that may be null is typed so in TypeScript and Dart.** Where C#'s flow analysis knows it is not null,
+  both write `!`, because Dart does not promote a field after a null check. C# types a `var` local as one that may be
+  null, so the output types it so only when a value that may be null is assigned to it. Java's references may all be
+  null. `?.` and `??` are not emitted yet.
+- **An array of objects holds null in every target until it is written**, as .NET's does. Its elements are typed as
+  ones that may be null, so a read of `Foo[]` is asserted with `!`.
+- **An array with elements is the initializer of a static readonly field**, and its elements are constants of `int`,
+  `double`, `char` or `bool`. Each target makes it once, when the class is loaded.
+- **String equality is ordinal**, as C#'s `==` is. Java calls `Objects.equals`, because its `==` compares references.
+- **A delegate of an instance method reads its object once**, where C# makes the delegate. TypeScript writes the object
+  twice, in `x.m.bind(x)`, so the object has no side effect.
+- **A lambda captures `this` only.** Java's lambdas take no local that changes, so a lambda that reads a local or a
+  parameter of the method around it is refused. Each target makes a new function each time a lambda runs, as .NET
+  does for one that captures `this`. .NET caches a lambda that captures nothing and the targets do not, so code that
+  makes one often holds it in a field.
+- **A switch is over an `int`, a `char` or an enum.** A case is a constant, constants joined by `or`, or `default`,
+  without `when`. The value is read once, into a local unless it is a name. The `break` that ends a section is dropped,
+  and another `break` out of the switch is refused. A local of a section is used in that section only, because the
+  output scopes it there. An `if` chain costs a comparison per case before the one that matches, where .NET may jump.
+- **A switch expression ends with the arm `_`**, which the output takes when no other arm matches. Its value has no
+  side effect, because each arm's test reads it again.
+- **The statements are** locals, assignments, `if`, `while`, `do`, `for`, `foreach` over a span or an array, `switch`,
   `return`, `break`, `continue`, `throw`, blocks and `unchecked` blocks.
-- **Arrays are `int[]`, `double[]`, `char[]` and `bool[]`** of one dimension, made with `new T[n]`.
+- **Arrays are `int[]`, `double[]`, `char[]` and `bool[]`, and arrays of the sources' classes**, of one dimension,
+  made with `new T[n]`.
 
 ## Allowed by the rule and not emitted yet
 
@@ -156,26 +228,28 @@ Each of these has a lowering to write here and to emit before code uses it. The 
 
 - `out` parameters.
 - `readonly struct` and `readonly record struct`, as immutable classes with value equality.
-- Enums, `switch`, switch expressions and pattern matching.
-- String operators, interpolation and the formatting of numbers, which `JsNumber` does today.
-- `List<T>` and `Dictionary<TKey, TValue>`, lambdas, generics, interfaces and inheritance.
-- Overloads, by a name per signature.
+- Pattern matching beyond the constants of a switch, `is null` and `is not null`, and a switch over a string.
+- String operators other than `==` and `!=`, interpolation and the formatting of numbers, which `JsNumber` does today.
+- `?.` and `??`.
+- `List<T>` and `Dictionary<TKey, TValue>`, generics, interfaces and inheritance.
+- A lambda that captures a local or a parameter, which Java takes only when it does not change.
+- Overloads of a method, by a name per signature, as constructors have.
 - A span of structs, static data as a span, and `long`, which Java has and TypeScript and Dart on the web do not.
-- Partial types, which the transpiler has to merge, and one file per type in TypeScript and Dart. Java already gets
-  one file per type.
 
 ## Refused
 
 - A static field that changes, which AGENTS.md refuses in all of STM.
 - `MemoryMarshal`, `Unsafe`, pointers, and `ref` locals and returns.
 - Reflection, `dynamic` and regex, which AGENTS.md refuses in all of STM.
-- A `Math` function outside the five.
+- A `Math` function outside the seven.
 
 ## What was measured, and what was not
 
 - **Every target gives .NET's results** on the probes of `TranspileProbe`: the random draws, trimming and slicing, a
   `ref struct` reader, formatting and parsing integers on a `stackalloc` buffer, a merge sort over spans with a
-  comparer, and sums over arrays. The Java test also holds the transpiled `JavaRandom` to the JDK's own
+  comparer, sums over arrays, enums and switches, a partial type with several constructors, linked ports with null and
+  string equality, sorts by instance methods and lambdas, infinities and NaN with `Ceiling` and `Sign`, static tables,
+  and fills, clears and copies over spans and arrays. The Java test also holds the transpiled `JavaRandom` to the JDK's own
   `java.util.Random`.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one
@@ -184,6 +258,8 @@ Each of these has a lowering to write here and to emit before code uses it. The 
 - **The TypeScript the transpiler writes allocates nothing per call**, measured on Node 22 once warm. 200,000 rounds
   of trimming, slicing, hashing, formatting on a `stackalloc` buffer, parsing and a sort of 64 items allocated 3,304
   bytes in all, on two runs in a row. That is under a byte per fifty rounds, so no call allocates.
+- **Fills and copies allocate nothing in TypeScript**, measured on Node 22 once warm. A million rounds of `fill` and
+  `arrayCopy` on typed arrays and arrays of objects, within one array and between two, ran without a scavenge.
 - **Not measured:** times, which need a quiet machine and a budget per target. Allocation in Java. Dart compiled for
   the web, where an int is a double and `toSigned(32)` does not hold for a product. One of STM's own parsers.
 

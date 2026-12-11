@@ -14,6 +14,21 @@ export function chars(text: string): Uint16Array {
 }
 
 /**
+ * Copies a run of one array into another, or within one array as memmove does, and allocates nothing: `set` of a
+ * `subarray` would allocate the view.
+ */
+export function arrayCopy<T extends Uint16Array | Int32Array | Float64Array | unknown[]>(
+	source: T, sourceOffset: number, target: T, targetOffset: number, count: number): void {
+	if (source === target) {
+		target.copyWithin(targetOffset, sourceOffset, sourceOffset + count);
+		return;
+	}
+	for (let i = 0; i < count; i++) {
+		target[targetOffset + i] = source[sourceOffset + i];
+	}
+}
+
+/**
  * What stackalloc lowers to: one array per element type that calls take zeroed runs from and give back in order, so
  * a call allocates nothing. A run that does not fit starts a longer array, and the runs handed out before it stay
  * in the old one, which their callers still hold.

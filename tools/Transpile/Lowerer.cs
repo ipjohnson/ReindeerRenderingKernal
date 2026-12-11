@@ -18,9 +18,13 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 		"function", "var", "let", "final", "late", "dynamic", "extends", "implements", "import", "export", "package", "native", "super", "with",
 		"arguments", "eval", "delete", "typeof", "instanceof", "boolean", "byte", "short", "transient", "synchronized", "strictfp", "covariant",
 		"factory", "library", "mixin", "part", "show", "hide", "rethrow", "assert", "num", "required", "await", "yield", "async",
+
+		// Names the runtimes and the Dart header bring into every file.
+		"chars", "stack", "math", "arrayCopy",
 	];
 
 	private readonly Dictionary<ISymbol, Root> _roots = new(SymbolEqualityComparer.Default);
+	private readonly Dictionary<ILocalSymbol, bool> _nullableLocals = new(SymbolEqualityComparer.Default);
 	private readonly Dictionary<string, string> _unitOfPath = units.SelectMany(unit => unit.Sources.Select(source => (source.Path, unit.Name)))
 		.ToDictionary(pair => pair.Path, pair => pair.Name, StringComparer.Ordinal);
 	private readonly Dictionary<string, SortedSet<(string Unit, string Type, bool IsDelegate)>> _imports =
@@ -31,6 +35,7 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 	private bool _returnsSpan;
 	private int _unchecked;
 	private int _temporaries;
+	private bool _arrayData;
 
 	private enum RootKind
 	{
@@ -52,6 +57,7 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 		_unit = unit;
 		var classes = new List<ClassDecl>();
 		var delegates = new List<DelegateDecl>();
+		var merged = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
 		foreach (var tree in compilation.SyntaxTrees.Where(tree => _unitOfPath.GetValueOrDefault(tree.FilePath) == unit.Name))
 		{
 			_model = compilation.GetSemanticModel(tree);
@@ -59,11 +65,13 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 			{
 				switch (node)
 				{
-					case TypeDeclarationSyntax type when type.Parent is TypeDeclarationSyntax:
+					case BaseTypeDeclarationSyntax type when type.Parent is TypeDeclarationSyntax:
 						Report(type, "type", "A nested type has no lowering.");
 						break;
 					case TypeDeclarationSyntax type:
-						if (LowerType(type) is { } lowered)
+						// A partial type is lowered once, from all its parts, where its first part is.
+						var symbol = _model.GetDeclaredSymbol(type)!;
+						if (merged.Add(symbol) && LowerType(symbol) is { } lowered)
 							classes.Add(lowered);
 						break;
 					case DelegateDeclarationSyntax declaration:
@@ -71,7 +79,8 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 						delegates.Add(new DelegateDecl(declaration.Identifier.Text, Parameters(invoke, declaration), Map(invoke.ReturnType, declaration)));
 						break;
 					case EnumDeclarationSyntax declaration:
-						Report(declaration, "type", "An enum is allowed by the subset and not emitted yet.");
+						if (LowerEnum(declaration) is { } constants)
+							classes.Add(constants);
 						break;
 				}
 			}
@@ -124,7 +133,7 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 		return syntax;
 	}
 
-	private static Kind Primitive(ITypeSymbol? type) => type?.SpecialType switch
+	private static Kind Primitive(ITypeSymbol? type) => type is INamedTypeSymbol { TypeKind: TypeKind.Enum } ? Kind.Int : type?.SpecialType switch
 	{
 		SpecialType.System_Int32 => Kind.Int,
 		SpecialType.System_Double => Kind.Double,
@@ -138,14 +147,19 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 	private IrType Map(ITypeSymbol? type, SyntaxNode at)
 	{
 		var primitive = Primitive(type);
+		var nullable = type is { IsReferenceType: true, NullableAnnotation: NullableAnnotation.Annotated };
+		if (primitive == Kind.String)
+			return new IrType(Kind.String, Nullable: nullable);
 		if (primitive != Kind.Object)
 			return new IrType(primitive);
 		if (type is IArrayTypeSymbol { Rank: 1 } array && Primitive(array.ElementType) is Kind.Int or Kind.Double or Kind.Char or Kind.Bool)
-			return IrType.ArrayOf(Primitive(array.ElementType));
+			return new IrType(Kind.Array, Primitive(array.ElementType), Nullable: nullable);
+		if (type is IArrayTypeSymbol { Rank: 1, ElementType: INamedTypeSymbol { TypeKind: TypeKind.Class } element } && IsSource(element))
+			return new IrType(Kind.Array, Kind.Object, Owner(element, at), nullable);
 		if (type is INamedTypeSymbol { TypeKind: TypeKind.Delegate } function && IsSource(function))
-			return new IrType(Kind.Delegate, Name: Owner(function, at));
+			return new IrType(Kind.Delegate, Name: Owner(function, at), Nullable: nullable);
 		if (type is INamedTypeSymbol { TypeKind: TypeKind.Class or TypeKind.Struct } named && IsSource(named))
-			return new IrType(Kind.Object, Name: Owner(named, at));
+			return new IrType(Kind.Object, Name: Owner(named, at), Nullable: nullable);
 		if (IsSpan(type))
 			Report(at, "span", "A span is a local, a parameter, a field of a ref struct or a return value.");
 		else
@@ -165,55 +179,124 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 
 	// Types and members
 
-	private ClassDecl? LowerType(TypeDeclarationSyntax type)
+	private ClassDecl? LowerType(INamedTypeSymbol symbol)
 	{
-		var isRefStruct = type is StructDeclarationSyntax && type.Modifiers.Any(SyntaxKind.RefKeyword);
-		if (type is not ClassDeclarationSyntax && !isRefStruct)
-		{
-			Report(type, "type", $"A {type.Keyword.Text} that is not a ref struct is allowed by the subset and not emitted yet.");
-			return null;
-		}
-
-		if (type.Modifiers.Any(SyntaxKind.PartialKeyword))
-			Report(type, "type", "A partial type is allowed by the subset and not merged yet.");
-		if (type.BaseList is not null)
-			Report(type.BaseList, "type", "Inheritance and interfaces have no lowering.");
-		if (type.TypeParameterList is not null)
-			Report(type.TypeParameterList, "type", "A generic type has no lowering.");
-		_type = _model.GetDeclaredSymbol(type)!;
+		var outer = _model;
+		_type = symbol;
 		var fields = new List<FieldDecl>();
 		var methods = new List<MethodDecl>();
-		ConstructorDecl? constructor = null;
-		foreach (var member in type.Members)
+		var constructors = new List<(IMethodSymbol Symbol, ConstructorDecl Declaration)>();
+		var parts = symbol.DeclaringSyntaxReferences.Select(reference => (TypeDeclarationSyntax)reference.GetSyntax()).ToList();
+		foreach (var type in parts)
 		{
-			switch (member)
+			if (_unitOfPath.GetValueOrDefault(type.SyntaxTree.FilePath) != _unit.Name)
 			{
-				case FieldDeclarationSyntax field:
-					LowerFields(field, fields);
-					break;
-				case ConstructorDeclarationSyntax declaration:
-					if (constructor is not null || declaration.Modifiers.Any(SyntaxKind.StaticKeyword) || declaration.Initializer is not null)
-						Report(declaration, "overload", "A type has one instance constructor, which calls no other.");
-					_returnsSpan = false;
-					constructor = new ConstructorDecl(
-						Parameters(_model.GetDeclaredSymbol(declaration)!, declaration), Body(declaration.Body, declaration.ExpressionBody, isVoid: true));
-					break;
-				case MethodDeclarationSyntax declaration:
-					methods.Add(LowerMethod(declaration));
-					break;
-				case PropertyDeclarationSyntax declaration:
-					if (LowerGetter(declaration) is { } getter)
-						methods.Add(getter);
-					break;
-				case TypeDeclarationSyntax:
-					break;
-				default:
-					Report(member, "member", $"{member.Kind()} has no lowering.");
-					break;
+				Report(type, "unit", $"A part of {symbol.Name} is in another unit. A partial type's parts are in one unit.");
+				continue;
+			}
+
+			var isRefStruct = type is StructDeclarationSyntax && type.Modifiers.Any(SyntaxKind.RefKeyword);
+			if (type is not ClassDeclarationSyntax && !isRefStruct)
+			{
+				Report(type, "type", $"A {type.Keyword.Text} that is not a ref struct is allowed by the subset and not emitted yet.");
+				return null;
+			}
+
+			if (type.BaseList is not null)
+				Report(type.BaseList, "type", "Inheritance and interfaces have no lowering.");
+			if (type.TypeParameterList is not null)
+				Report(type.TypeParameterList, "type", "A generic type has no lowering.");
+			_model = compilation.GetSemanticModel(type.SyntaxTree);
+			foreach (var member in type.Members)
+			{
+				switch (member)
+				{
+					case FieldDeclarationSyntax field:
+						LowerFields(field, fields);
+						break;
+					case ConstructorDeclarationSyntax declaration:
+						if (declaration.Modifiers.Any(SyntaxKind.StaticKeyword) || declaration.Initializer is not null)
+							Report(declaration, "overload", "A constructor calls no other, and a type has no static constructor.");
+						var constructor = _model.GetDeclaredSymbol(declaration)!;
+						_returnsSpan = false;
+						constructors.Add((constructor, new ConstructorDecl(
+							ConstructorName(constructor), Parameters(constructor, declaration), Body(declaration.Body, declaration.ExpressionBody, isVoid: true))));
+						break;
+					case MethodDeclarationSyntax declaration:
+						methods.Add(LowerMethod(declaration));
+						break;
+					case PropertyDeclarationSyntax declaration:
+						if (LowerGetter(declaration) is { } getter)
+							methods.Add(getter);
+						break;
+					case BaseTypeDeclarationSyntax:
+						break;
+					default:
+						Report(member, "member", $"{member.Kind()} has no lowering.");
+						break;
+				}
 			}
 		}
 
-		return new ClassDecl(type.Identifier.Text, _type.IsStatic, fields, constructor, methods);
+		_model = outer;
+		CheckConstructors(constructors, methods);
+		return new ClassDecl(symbol.Name, symbol.IsStatic, fields, [.. constructors.Select(constructor => constructor.Declaration)], methods);
+	}
+
+	/// <summary>
+	/// The name of a constructor of a type with several: <c>of</c> and the name of each parameter's type, such as
+	/// <c>ofIntArrayInt</c>. TypeScript and Dart have one constructor, and C# has a signature per constructor.
+	/// </summary>
+	private static string? ConstructorName(IMethodSymbol constructor)
+	{
+		if (constructor.ContainingType.InstanceConstructors.Count(other => !other.IsImplicitlyDeclared) < 2)
+			return null;
+		return "of" + string.Concat(constructor.Parameters.Select(parameter => TypeWord(parameter.Type)));
+	}
+
+	private static string TypeWord(ITypeSymbol type) => type switch
+	{
+		IArrayTypeSymbol array => TypeWord(array.ElementType) + "Array",
+		INamedTypeSymbol { IsGenericType: true } span when IsSpan(span) => TypeWord(span.TypeArguments[0]) + "Span",
+		_ => type.SpecialType switch
+		{
+			SpecialType.System_Int32 => "Int",
+			SpecialType.System_Double => "Double",
+			SpecialType.System_Char => "Char",
+			SpecialType.System_Boolean => "Bool",
+			SpecialType.System_String => "String",
+			_ => type.Name,
+		},
+	};
+
+	/// <summary>Java keeps C#'s constructors as overloads, so two of them may not have one signature in the output.</summary>
+	private void CheckConstructors(List<(IMethodSymbol Symbol, ConstructorDecl Declaration)> constructors, List<MethodDecl> methods)
+	{
+		var signatures = new HashSet<string>();
+		foreach (var (symbol, declaration) in constructors)
+		{
+			var at = symbol.DeclaringSyntaxReferences[0].GetSyntax();
+			var signature = string.Join(",", declaration.Parameters.Select(parameter => parameter.Type with { Nullable = false }));
+			if (!signatures.Add(signature))
+				Report(at, "overload", $"Two constructors of {symbol.ContainingType.Name} take the same types in the output, where an enum is an int.");
+			if (declaration.Name is { } name && methods.Any(method => method.Identifier.Length > 0 && char.ToLowerInvariant(method.Identifier[0]) + method.Identifier[1..] == name))
+				Report(at, "overload", $"The constructor {name} has the name of a method of {symbol.ContainingType.Name}.");
+		}
+	}
+
+	/// <summary>An enum is a class of int constants. The values it names are folded where they are used.</summary>
+	private ClassDecl? LowerEnum(EnumDeclarationSyntax declaration)
+	{
+		var symbol = _model.GetDeclaredSymbol(declaration)!;
+		if (symbol.EnumUnderlyingType?.SpecialType != SpecialType.System_Int32)
+		{
+			Report(declaration, "type", "An enum is of int, which every target holds it as.");
+			return null;
+		}
+
+		var constants = symbol.GetMembers().OfType<IFieldSymbol>().Where(field => field.HasConstantValue)
+			.Select(field => new FieldDecl(field.Name, IrType.Int, true, true, false, new Literal((int)field.ConstantValue!, IrType.Int)));
+		return new ClassDecl(symbol.Name, true, [.. constants], [], []);
 	}
 
 	private void LowerFields(FieldDeclarationSyntax declaration, List<FieldDecl> fields)
@@ -242,9 +325,11 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 				continue;
 			}
 
+			_arrayData = field.IsStatic && field.IsReadOnly;
 			fields.Add(new FieldDecl(
 				field.Name, Map(field.Type, variable), field.IsStatic || field.IsConst, field.IsReadOnly || field.IsConst, isPrivate,
 				initializer is null ? null : LowerValue(initializer)));
+			_arrayData = false;
 		}
 	}
 
@@ -253,6 +338,8 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 		var method = _model.GetDeclaredSymbol(declaration)!;
 		if (declaration.TypeParameterList is not null)
 			Report(declaration.TypeParameterList, "member", "A generic method has no lowering.");
+		if (declaration.Modifiers.Any(SyntaxKind.PartialKeyword))
+			Report(declaration, "member", "A partial method has no lowering.");
 		if (method.ContainingType.GetMembers(method.Name).Length > 1)
 			Report(declaration, "overload", $"{method.Name} is overloaded, and TypeScript and Dart have no overloads.");
 		if (method.IsExtensionMethod || method.IsAsync || method.IsVirtual || method.IsOverride || method.IsAbstract)
@@ -402,6 +489,9 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 			case ForEachStatementSyntax loop:
 				LowerForEach(loop, into);
 				break;
+			case SwitchStatementSyntax switching:
+				LowerSwitch(switching, into);
+				break;
 			case ReturnStatementSyntax { Expression: null }:
 				into.Add(new ReturnValue(null));
 				break;
@@ -445,7 +535,7 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 		{
 			if (value is not null)
 				RefuseCopy(value);
-			into.Add(new Declare(name, Map(local.Type, variable), value is null ? null : LowerValue(value)));
+			into.Add(new Declare(name, LocalType(local, variable), value is null ? null : LowerValue(value)));
 			return;
 		}
 
@@ -535,7 +625,7 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 			if (IsSpan(local.Type) || variable.Initializer is null)
 				Report(variable, "statement", "A for statement declares locals that are not spans and have initializers.");
 			else
-				declarations.Add(new Declare(Rename(local.Name), Map(local.Type, variable), LowerValue(variable.Initializer.Value)));
+				declarations.Add(new Declare(Rename(local.Name), LocalType(local, variable), LowerValue(variable.Initializer.Value)));
 		}
 
 		into.Add(new ForLoop(
@@ -562,13 +652,202 @@ internal sealed partial class Lowerer(CSharpCompilation compilation, IReadOnlyLi
 		into.Add(new Declare(array.Identifier, array.Type, span.Array));
 		into.Add(new Declare(offset.Identifier, IrType.Int, span.Offset));
 		into.Add(new Declare(count.Identifier, IrType.Int, span.Count));
-		var elementType = new IrType(span.Array.Type.Element);
-		var body = new List<Stmt> { new Declare(Rename(item.Name), elementType, new Element(array, Add(offset, index), elementType)) };
+		var elementType = span.Array.Type.ElementType();
+		var itemType = LocalType(item, loop);
+		Expr element = new Element(array, Add(offset, index), elementType);
+		if (elementType.Nullable && !itemType.Nullable)
+			element = new NonNull(element, itemType);
+		var body = new List<Stmt> { new Declare(Rename(item.Name), itemType, element) };
 		LowerStatement(loop.Statement, body);
 		into.Add(new ForLoop(
 			[new Declare(index.Identifier, IrType.Int, Zero)], [], new Binary(BinaryOp.Less, index, count, false, IrType.Bool),
 			[new Step(index, true, false, IrType.Int)], new Block(body)));
 	}
+
+	/// <summary>
+	/// The type of a local. C# gives a reference local declared with <c>var</c> a type that may be null, so it may be
+	/// null in the output only when a value that may be null is assigned to it, or it runs over such an array.
+	/// </summary>
+	private IrType LocalType(ILocalSymbol local, SyntaxNode at)
+	{
+		var type = Map(local.Type, at);
+		if (!type.Nullable)
+			return type;
+		var declaration = local.DeclaringSyntaxReferences[0].GetSyntax();
+		var isVar = declaration switch
+		{
+			VariableDeclaratorSyntax { Parent: VariableDeclarationSyntax { Type.IsVar: true } } => true,
+			ForEachStatementSyntax { Type.IsVar: true } => true,
+			_ => false,
+		};
+		if (!isVar)
+			return type;
+		if (!_nullableLocals.TryGetValue(local, out var nullable))
+		{
+			nullable = declaration switch
+			{
+				ForEachStatementSyntax loop => _model.GetTypeInfo(loop.Expression).Type is IArrayTypeSymbol { ElementNullableAnnotation: NullableAnnotation.Annotated },
+				VariableDeclaratorSyntax { Initializer.Value: { } value } => MaybeNull(value),
+				_ => true,
+			};
+			var member = declaration.Ancestors().FirstOrDefault(node => node is MemberDeclarationSyntax or AnonymousFunctionExpressionSyntax) ?? declaration;
+			nullable = nullable || member.DescendantNodes().OfType<AssignmentExpressionSyntax>()
+				.Any(assignment => SymbolEqualityComparer.Default.Equals(_model.GetSymbolInfo(assignment.Left).Symbol, local) && MaybeNull(assignment.Right));
+			_nullableLocals[local] = nullable;
+		}
+
+		return type with { Nullable = nullable };
+	}
+
+	private bool MaybeNull(ExpressionSyntax value) => _model.GetTypeInfo(value).Nullability.FlowState != NullableFlowState.NotNull;
+
+	// Switch
+
+	private static bool IsSwitchable(ITypeSymbol? type) => Primitive(type) is Kind.Int or Kind.Char;
+
+	/// <summary>
+	/// A switch statement as an if chain. The value is read once, and each section's test runs before any body, so a
+	/// section that changes the value does not change which section runs.
+	/// </summary>
+	private void LowerSwitch(SwitchStatementSyntax statement, List<Stmt> into)
+	{
+		if (!IsSwitchable(_model.GetTypeInfo(statement.Expression).Type))
+		{
+			Report(statement.Expression, "switch", "A switch tests an int, a char or an enum.");
+			return;
+		}
+
+		var value = LowerValue(statement.Expression);
+		if (value is not (Name or Literal))
+		{
+			var held = new Name(Fresh("s"), value.Type);
+			into.Add(new Declare(held.Identifier, value.Type, value));
+			value = held;
+		}
+
+		CheckSectionLocals(statement);
+		Stmt? otherwise = null;
+		var branches = new List<(Expr Test, Stmt Body)>();
+		foreach (var section in statement.Sections)
+		{
+			Expr? test = null;
+			var isDefault = false;
+			foreach (var label in section.Labels)
+			{
+				switch (label)
+				{
+					case DefaultSwitchLabelSyntax:
+						isDefault = true;
+						break;
+					case CaseSwitchLabelSyntax { Value: var constant }:
+						test = Or(test, Equal(value, LowerValue(constant)));
+						break;
+					case CasePatternSwitchLabelSyntax { WhenClause: null, Pattern: var pattern }:
+						test = Or(test, PatternTest(value, pattern));
+						break;
+					default:
+						Report(label, "switch", "A case is a constant, constants joined by or, or default, without when.");
+						break;
+				}
+			}
+
+			var body = SectionBody(section, statement);
+			if (isDefault)
+				otherwise = body;
+			else if (test is not null)
+				branches.Add((test, body));
+		}
+
+		var chain = otherwise;
+		for (var i = branches.Count - 1; i >= 0; i--)
+			chain = new IfElse(branches[i].Test, branches[i].Body, chain);
+		if (chain is not null)
+			into.Add(chain);
+	}
+
+	/// <summary>A section's statements without the break that ends it, which leaves the switch as the end of an if's branch does.</summary>
+	private Block SectionBody(SwitchSectionSyntax section, SwitchStatementSyntax statement)
+	{
+		var statements = section.Statements.ToList();
+		if (statements is [.., BreakStatementSyntax])
+			statements.RemoveAt(statements.Count - 1);
+		else if (statements is [.., BlockSyntax { Statements: [.., BreakStatementSyntax] } last])
+			statements = [.. statements.Take(statements.Count - 1), .. last.Statements.Take(last.Statements.Count - 1)];
+		foreach (var exit in statements.SelectMany(kept => kept.DescendantNodesAndSelf().OfType<BreakStatementSyntax>()))
+		{
+			var target = exit.Ancestors().First(node => node is WhileStatementSyntax or DoStatementSyntax or ForStatementSyntax or ForEachStatementSyntax or SwitchStatementSyntax);
+			if (target == statement)
+				Report(exit, "switch", "A break leaves a switch only as the last statement of its section.");
+		}
+
+		return new Block(LowerBlock(statements, 0));
+	}
+
+	/// <summary>C# scopes a local of a section to the whole switch, and the output scopes it to its section.</summary>
+	private void CheckSectionLocals(SwitchStatementSyntax statement)
+	{
+		foreach (var section in statement.Sections)
+		{
+			var locals = section.Statements.OfType<LocalDeclarationStatementSyntax>().SelectMany(local => local.Declaration.Variables)
+				.Select(variable => _model.GetDeclaredSymbol(variable)).ToHashSet(SymbolEqualityComparer.Default);
+			foreach (var other in statement.Sections.Where(other => other != section))
+			{
+				foreach (var use in other.DescendantNodes().OfType<IdentifierNameSyntax>().Where(use => locals.Contains(_model.GetSymbolInfo(use).Symbol)))
+					Report(use, "switch", $"{use.Identifier.Text} is declared in another section of the switch.");
+			}
+		}
+	}
+
+	/// <summary>A switch expression as conditionals. Its last arm is <c>_</c>, which the output takes when no other arm matches.</summary>
+	private Expr LowerSwitchExpression(SwitchExpressionSyntax switching)
+	{
+		var type = TypeOf(switching);
+		if (!IsSwitchable(_model.GetTypeInfo(switching.GoverningExpression).Type))
+		{
+			Report(switching.GoverningExpression, "switch", "A switch tests an int, a char or an enum.");
+			return Zero;
+		}
+
+		if (!IsPure(switching.GoverningExpression))
+			Report(switching.GoverningExpression, "switch", "The value a switch expression tests is written once per arm in the output, so it has no side effect.");
+		if (switching.Arms is not [.., { Pattern: DiscardPatternSyntax, WhenClause: null } last])
+		{
+			Report(switching, "switch", "A switch expression ends with the arm _, which the output takes when no other arm matches.");
+			return Zero;
+		}
+
+		var value = LowerValue(switching.GoverningExpression);
+		var result = LowerValue(last.Expression);
+		for (var i = switching.Arms.Count - 2; i >= 0; i--)
+		{
+			var arm = switching.Arms[i];
+			if (arm.WhenClause is not null)
+				Report(arm.WhenClause, "switch", "An arm has no when.");
+			result = new Conditional(PatternTest(value, arm.Pattern), LowerValue(arm.Expression), result, type);
+		}
+
+		return result;
+	}
+
+	private Expr PatternTest(Expr value, PatternSyntax pattern)
+	{
+		switch (pattern)
+		{
+			case ConstantPatternSyntax constant:
+				return Equal(value, LowerValue(constant.Expression));
+			case BinaryPatternSyntax { RawKind: (int)SyntaxKind.OrPattern } either:
+				return Or(PatternTest(value, either.Left), PatternTest(value, either.Right));
+			case ParenthesizedPatternSyntax inner:
+				return PatternTest(value, inner.Pattern);
+		}
+
+		Report(pattern, "switch", "A pattern of a switch is a constant or constants joined by or.");
+		return new Literal(false, IrType.Bool);
+	}
+
+	private static Binary Equal(Expr left, Expr right) => new(BinaryOp.Equal, left, right, false, IrType.Bool);
+
+	private static Expr Or(Expr? left, Expr right) => left is null ? right : new Binary(BinaryOp.Or, left, right, false, IrType.Bool);
 
 	private void RefuseCopy(ExpressionSyntax value)
 	{

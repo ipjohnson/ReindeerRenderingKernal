@@ -7,23 +7,31 @@ namespace SplashTheMusical.Transpile;
 /// </summary>
 internal sealed class TypeScriptEmitter : Emitter
 {
+	private string _emptyReturn = "return;";
+
 	protected override void Header(Module module)
 	{
 		Line("// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.");
-		Line("import { Stack, chars, emptyF64, emptyI32, emptyU16 } from './stm_runtime.ts';");
+		Line("import { Stack, arrayCopy, chars, emptyF64, emptyI32, emptyU16 } from './stm_runtime.ts';");
 		foreach (var import in module.Imports)
 			Line($"import {{ {string.Join(", ", import.Types.Select(type => import.Delegates.Contains(type) ? "type " + type : type))} }} from './{import.Unit}.ts';");
 	}
 
-	protected override string TypeName(IrType type) => type.Kind switch
+	protected override string TypeName(IrType type)
 	{
-		Kind.Void => "void",
-		Kind.Bool => "boolean",
-		Kind.String => "string",
-		Kind.Array => ArrayName(type.Element),
-		Kind.Object or Kind.Delegate => type.Name!,
-		_ => "number",
-	};
+		var name = type.Kind switch
+		{
+			Kind.Void => "void",
+			Kind.Bool => "boolean",
+			Kind.String => "string",
+			Kind.Array => ArrayName(type),
+			Kind.Object or Kind.Delegate => type.Name!,
+			_ => "number",
+		};
+		return type.Nullable ? name + " | null" : name;
+	}
+
+	private static string ArrayName(IrType array) => array.Element == Kind.Object ? $"({array.Name} | null)[]" : ArrayName(array.Element);
 
 	private static string ArrayName(Kind element) => element switch
 	{
@@ -39,18 +47,34 @@ internal sealed class TypeScriptEmitter : Emitter
 	protected override void Class(ClassDecl declaration)
 	{
 		Open($"export class {declaration.Identifier}");
+
+		// A type with several constructors is made by one of its methods, which writes the fields that are readonly in C#.
+		var isNamed = declaration.Constructors is [{ Name: not null }, ..];
 		foreach (var field in declaration.Fields)
 		{
-			var modifiers = (field.IsPrivate ? "private " : "") + (field.IsStatic ? "static " : "") + (field.IsReadOnly ? "readonly " : "");
+			var isReadOnly = field.IsReadOnly && (field.IsStatic || !isNamed);
+			var modifiers = (field.IsPrivate ? "private " : "") + (field.IsStatic ? "static " : "") + (isReadOnly ? "readonly " : "");
 			var value = field.Initializer is null ? Default(field.Type) : Expression(field.Initializer);
 			Line(value is null ? $"{modifiers}{field.Identifier}!: {TypeName(field.Type)};" : $"{modifiers}{field.Identifier}: {TypeName(field.Type)} = {value};");
 		}
 
-		if (declaration.Constructor is { } constructor)
+		foreach (var constructor in declaration.Constructors)
 		{
 			Line();
-			Open($"constructor({Parameters(constructor.Parameters)})");
+			if (constructor.Name is null)
+			{
+				Open($"constructor({Parameters(constructor.Parameters)})");
+				Statements(constructor.Body);
+				Close();
+				continue;
+			}
+
+			Open($"{constructor.Name}({Parameters(constructor.Parameters)}): {declaration.Identifier}");
+			_emptyReturn = "return this;";
 			Statements(constructor.Body);
+			_emptyReturn = "return;";
+			if (constructor.Body is not [.., ReturnValue or Throw])
+				Line("return this;");
 			Close();
 		}
 
@@ -73,8 +97,11 @@ internal sealed class TypeScriptEmitter : Emitter
 	{
 		Kind.Int or Kind.Double or Kind.Char or Kind.Packed => "0",
 		Kind.Bool => "false",
+		_ when type.Nullable => "null",
 		_ => null,
 	};
+
+	protected override string EmptyReturn => _emptyReturn;
 
 	protected override string Declaration(Declare declaration) => declaration.Value is null
 		? $"let {declaration.Identifier}: {TypeName(declaration.Type)}"
@@ -121,9 +148,36 @@ internal sealed class TypeScriptEmitter : Emitter
 	protected override string UnaryText(Unary unary) =>
 		unary is { Op: UnaryOp.Negate, Wrap: true } ? $"(-{Operand(unary.Operand)}) | 0" : base.UnaryText(unary);
 
-	protected override string NewArrayText(NewArray creation) => creation.Type.Element == Kind.Bool
-		? $"new Array<boolean>({Expression(creation.Count)}).fill(false)"
-		: $"new {ArrayName(creation.Type.Element)}({Expression(creation.Count)})";
+	protected override string NewArrayText(NewArray creation) => creation.Type.Element switch
+	{
+		Kind.Bool => $"new Array<boolean>({Expression(creation.Count)}).fill(false)",
+		Kind.Object => $"new Array<{creation.Type.Name} | null>({Expression(creation.Count)}).fill(null)",
+		_ => $"new {ArrayName(creation.Type.Element)}({Expression(creation.Count)})",
+	};
+
+	protected override string ArrayLiteralText(ArrayLiteral literal) => literal.Type.Element == Kind.Bool
+		? $"[{List(literal.Elements)}]"
+		: $"new {ArrayName(literal.Type.Element)}([{List(literal.Elements)}])";
+
+	protected override string NewText(New creation) => creation.Constructor is { } name
+		? $"new {creation.Owner}().{name}({List(creation.Arguments)})"
+		: base.NewText(creation);
+
+	// bind and not an arrow, so the object is read once, where C# makes the delegate.
+	protected override string MethodReferenceText(MethodReference reference) => reference.Target is { } target
+		? $"{Operand(target)}.{Camel(reference.Method)}.bind({Expression(target)})"
+		: base.MethodReferenceText(reference);
+
+	protected override string LambdaText(Lambda lambda)
+	{
+		var emptyReturn = _emptyReturn;
+		_emptyReturn = "return;";
+		var body = LambdaBody(lambda, out _);
+		_emptyReturn = emptyReturn;
+		return $"({Parameters(lambda.Parameters)}): {TypeName(lambda.ReturnType)} => {body}";
+	}
+
+	protected override string NonFiniteText(double value) => double.IsNaN(value) ? "NaN" : value > 0 ? "Infinity" : "-Infinity";
 
 	protected override string ConvertText(Convert conversion) => conversion.Conversion switch
 	{
@@ -138,6 +192,14 @@ internal sealed class TypeScriptEmitter : Emitter
 		return intrinsic.Function switch
 		{
 			IntrinsicKind.Floor => $"Math.floor({arguments})",
+			IntrinsicKind.Ceiling => $"Math.ceil({arguments})",
+			IntrinsicKind.Sign => $"Math.sign({arguments})",
+			IntrinsicKind.IsNaN => $"Number.isNaN({arguments})",
+			IntrinsicKind.Fill when IsWhole(intrinsic.Arguments[0], intrinsic.Arguments[1], intrinsic.Arguments[2]) =>
+				$"{Operand(intrinsic.Arguments[0])}.fill({Expression(intrinsic.Arguments[3])})",
+			IntrinsicKind.Fill =>
+				$"{Operand(intrinsic.Arguments[0])}.fill({Expression(intrinsic.Arguments[3])}, {Expression(intrinsic.Arguments[1])}, {End(intrinsic.Arguments[1], intrinsic.Arguments[2])})",
+			IntrinsicKind.Copy => $"arrayCopy({arguments})",
 			IntrinsicKind.Sqrt => $"Math.sqrt({arguments})",
 			IntrinsicKind.Abs => $"Math.abs({arguments})",
 			IntrinsicKind.Min => $"Math.min({arguments})",

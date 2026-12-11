@@ -52,6 +52,16 @@ internal abstract class Emitter
 
 	protected abstract string IntrinsicText(Intrinsic intrinsic);
 
+	/// <summary>Infinity, negative infinity or NaN, which no target writes as a number.</summary>
+	protected abstract string NonFiniteText(double value);
+
+	protected abstract string LambdaText(Lambda lambda);
+
+	protected abstract string ArrayLiteralText(ArrayLiteral literal);
+
+	/// <summary>A <c>return</c> without a value, which a constructor of TypeScript's writes as <c>return this</c>.</summary>
+	protected virtual string EmptyReturn => "return;";
+
 	protected void Line(string text = "")
 	{
 		if (text.Length > 0)
@@ -103,12 +113,22 @@ internal abstract class Emitter
 			case IfElse branch:
 				Open($"if ({Expression(branch.Test)})");
 				Body(branch.Then);
-				if (branch.Else is not null)
+				var rest = branch.Else;
+				while (rest is IfElse next)
+				{
+					_depth--;
+					Line($"}} else if ({Expression(next.Test)}) {{");
+					_depth++;
+					Body(next.Then);
+					rest = next.Else;
+				}
+
+				if (rest is not null)
 				{
 					_depth--;
 					Line("} else {");
 					_depth++;
-					Body(branch.Else);
+					Body(rest);
 				}
 
 				Close();
@@ -131,7 +151,7 @@ internal abstract class Emitter
 				Close();
 				break;
 			case ReturnValue { Value: null }:
-				Line("return;");
+				Line(EmptyReturn);
 				break;
 			case ReturnValue { Value: { } value }:
 				Line($"return {Expression(value)};");
@@ -163,6 +183,8 @@ internal abstract class Emitter
 	protected string Expression(Expr expression) => expression switch
 	{
 		Literal literal => LiteralText(literal),
+		NullLiteral => "null",
+		NonNull nonNull => NonNullText(nonNull),
 		Name name => name.Identifier,
 		ThisRef => "this",
 		FieldRef { Target: null } field => $"{field.Owner}.{field.Field}",
@@ -177,8 +199,10 @@ internal abstract class Emitter
 		Call call => CallText(call),
 		Invoke invoke => InvokeText(invoke),
 		MethodReference reference => MethodReferenceText(reference),
+		Lambda lambda => LambdaText(lambda),
 		New creation => NewText(creation),
 		NewArray creation => NewArrayText(creation),
+		ArrayLiteral literal => ArrayLiteralText(literal),
 		Element element => $"{Operand(element.Array)}[{Expression(element.Index)}]",
 		Length length => LengthText(length),
 		CharAt at => CharAtText(at),
@@ -191,9 +215,14 @@ internal abstract class Emitter
 	protected string Operand(Expr expression)
 	{
 		var text = Expression(expression);
-		var isTerm = expression is Name or ThisRef or FieldRef or Call or Invoke or Element or Length or CharAt or MethodReference
+		var isTerm = expression is Name or ThisRef or FieldRef or Call or Invoke or Element or Length or CharAt or NullLiteral or NonNull
 			|| (expression is Literal && !text.StartsWith('-'))
-			|| expression is Intrinsic { Function: IntrinsicKind.Floor or IntrinsicKind.Sqrt or IntrinsicKind.Abs or IntrinsicKind.Min or IntrinsicKind.Max or IntrinsicKind.Chars or IntrinsicKind.EmptyArray };
+			|| (expression is MethodReference && !text.Contains(' '))
+			|| expression is Intrinsic
+			{
+				Function: IntrinsicKind.Floor or IntrinsicKind.Ceiling or IntrinsicKind.Sqrt or IntrinsicKind.Abs or IntrinsicKind.Min or IntrinsicKind.Max
+				or IntrinsicKind.IsNaN or IntrinsicKind.Chars or IntrinsicKind.EmptyArray,
+			};
 		return isTerm ? text : $"({text})";
 	}
 
@@ -202,7 +231,7 @@ internal abstract class Emitter
 	protected virtual string LiteralText(Literal literal) => literal.Value switch
 	{
 		int value => value.ToString(CultureInfo.InvariantCulture),
-		double value => DoubleText(value),
+		double value => double.IsFinite(value) ? DoubleText(value) : NonFiniteText(value),
 		bool value => value ? "true" : "false",
 		char value => CharText(value),
 		string value => Quote(value),
@@ -272,7 +301,10 @@ internal abstract class Emitter
 
 	protected virtual string InvokeText(Invoke invoke) => $"{Operand(invoke.Delegate)}({List(invoke.Arguments)})";
 
-	protected virtual string MethodReferenceText(MethodReference reference) => $"{reference.Owner}.{Camel(reference.Method)}";
+	protected virtual string MethodReferenceText(MethodReference reference) =>
+		$"{(reference.Target is null ? reference.Owner : Operand(reference.Target))}.{Camel(reference.Method)}";
+
+	protected virtual string NonNullText(NonNull nonNull) => Operand(nonNull.Operand) + "!";
 
 	protected virtual string NewText(New creation) => $"new {creation.Owner}({List(creation.Arguments)})";
 
@@ -303,6 +335,33 @@ internal abstract class Emitter
 	};
 
 	protected string ParameterList(IReadOnlyList<Parameter> parameters, Func<Parameter, string> one) => string.Join(", ", parameters.Select(one));
+
+	/// <summary>The end of a run of an array, its offset plus its length. Both have no side effect, as the front end holds.</summary>
+	protected string End(Expr offset, Expr count) =>
+		offset is Literal { Value: 0 } ? Expression(count) : Expression(new Binary(BinaryOp.Add, offset, count, false, IrType.Int));
+
+	/// <summary>Whether a run is its whole array, as in <c>Array.Fill(a, v)</c>.</summary>
+	protected static bool IsWhole(Expr array, Expr offset, Expr count) => offset is Literal { Value: 0 } && count is Length { Operand: var of } && of == array;
+
+	/// <summary>
+	/// The body of a lambda: its expression when it is one statement that returns or evaluates one, and otherwise its
+	/// statements in braces, indented one level under the line that holds the lambda.
+	/// </summary>
+	protected string LambdaBody(Lambda lambda, out bool isExpression)
+	{
+		isExpression = lambda.Body is [ReturnValue { Value: not null }] or [Evaluate];
+		if (lambda.Body is [ReturnValue { Value: { } value }])
+			return Expression(value);
+		if (lambda.Body is [Evaluate evaluate])
+			return Expression(evaluate.Expression);
+		var start = _text.Length;
+		_depth++;
+		Statements(lambda.Body);
+		_depth--;
+		var inner = _text.ToString(start, _text.Length - start);
+		_text.Length = start;
+		return "{\n" + inner + new string('\t', _depth) + "}";
+	}
 
 	private void Body(Stmt statement)
 	{

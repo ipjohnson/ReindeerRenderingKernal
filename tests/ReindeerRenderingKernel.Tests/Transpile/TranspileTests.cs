@@ -128,7 +128,20 @@ public sealed class TranspileTests
 	[Arguments("public static int Twice(int value) => value * 2;\n\tpublic static double Twice(double value) => value * 2.0;", "overload", 3)]
 	[Arguments("public static string Join(string left, string right) => left + right;", "expression", 3)]
 	[Arguments("public static int Next(int value) => unchecked(value++);", "expression", 3)]
-	[Arguments("public static int Pick(int value)\n\t{\n\t\tswitch (value)\n\t\t{\n\t\t\tdefault:\n\t\t\t\treturn 0;\n\t\t}\n\t}", "statement", 5)]
+	[Arguments("public static int Pick(int value)\n\t{\n\t\ttry\n\t\t{\n\t\t\treturn value;\n\t\t}\n\t\tfinally\n\t\t{\n\t\t}\n\t}", "statement", 5)]
+	[Arguments("public static int Pick(string value)\n\t{\n\t\tswitch (value)\n\t\t{\n\t\t\tdefault:\n\t\t\t\treturn 0;\n\t\t}\n\t}", "switch", 5)]
+	[Arguments("public static int Pick(int value)\n\t{\n\t\tvar result = 0;\n\t\tswitch (value)\n\t\t{\n\t\t\tcase 1:\n\t\t\t\tif (result == 0)\n\t\t\t\t\tbreak;\n\t\t\t\tresult = 2;\n\t\t\t\tbreak;\n\t\t}\n\t\treturn result;\n\t}", "switch", 10)]
+	[Arguments("public static int Pick(int value)\n\t{\n\t\tswitch (value)\n\t\t{\n\t\t\tcase 1:\n\t\t\t\tvar held = 2;\n\t\t\t\treturn held;\n\t\t\tdefault:\n\t\t\t\theld = 3;\n\t\t\t\treturn held;\n\t\t}\n\t}", "switch", 11)]
+	[Arguments("public static int Pick(int value) => value switch { 1 => 2, 2 => 3 };", "switch", 3)]
+	[Arguments("public static int Pick(int value) => value switch { > 1 => 2, _ => 3 };", "switch", 3)]
+	[Arguments("public static int Pick(int value) => value switch { 1 when value > 0 => 2, _ => 3 };", "switch", 3)]
+	[Arguments("public static int Pick(int[] values, int at) => values[at++] switch { 1 => 2, _ => 3 };", "switch", 3)]
+	[Arguments("public static int First() => new[] { 1, 2 }[0];", "expression", 3)]
+	[Arguments("private static readonly int[] Table = [1, Environment.ProcessorCount];", "expression", 3)]
+	[Arguments("public static bool Big(int value) => value is > 3;", "expression", 3)]
+	[Arguments("public static int Count(int[]? values) => values?.Length ?? 0;", "expression", 3)]
+	[Arguments("public static bool Infinite(double value) => double.IsInfinity(value);", "call", 3)]
+	[Arguments("public static int Broken() => missing;", "csharp", 3)]
 	[Arguments("public static int Count(ReadOnlySpan<char> text) => text.Length;\n\tpublic static int Use() => Count(\"abc\");", "span", 4)]
 	[Arguments("public static int Skip(ReadOnlySpan<char> text, int at)\n\t{\n\t\tvar rest = text.Slice(at++);\n\t\treturn rest.Length;\n\t}", "span", 5)]
 	[Arguments("public static int Sum(ReadOnlySpan<long> values) => values.Length;", "span", 3)]
@@ -143,6 +156,43 @@ public sealed class TranspileTests
 		result.Files.Should().BeEmpty();
 		result.Problems.Where(problem => problem.Rule == rule && problem.Line == line && problem.File == "Sample.cs")
 			.Should().NotBeEmpty($"{string.Join('\n', result.Problems)}");
+	}
+
+	[Test]
+	[Arguments("internal delegate int Step(int value);\n\ninternal static class Sample\n{\n\tpublic static Step Add(int by) => value => value + by;\n}\n", "lambda", 5)]
+	[Arguments(
+		"internal delegate int Step(int value);\n\ninternal sealed class Counter\n{\n\tpublic int Next(int value) => value + 1;\n\n\tpublic static Counter Make() => new Counter();\n\n\tpublic static Step Stepper() => Make().Next;\n}\n",
+		"expression", 9)]
+	[Arguments("internal enum Side\n{\n\tNorth,\n}\n\ninternal sealed class Sample\n{\n\tpublic Sample(int value)\n\t{\n\t}\n\n\tpublic Sample(Side side)\n\t{\n\t}\n}\n", "overload", 12)]
+	[Arguments("internal sealed class Sample\n{\n\tpublic Sample()\n\t\t: this(1)\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n}\n", "overload", 3)]
+	[Arguments("internal sealed class Sample\n{\n\tpublic Sample()\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n\n\tpublic int OfInt() => 1;\n}\n", "overload", 7)]
+	[Arguments("internal enum Wide : long\n{\n\tOne,\n}\n", "type", 1)]
+	[Arguments("internal static partial class Sample\n{\n\tstatic partial void Hook();\n}\n", "member", 3)]
+	[Arguments("internal ref struct Cursor\n{\n\tpublic int At;\n}\n\ninternal static class Sample\n{\n\tpublic static int Read(Cursor cursor) => cursor.At;\n}\n", "struct-copy", 8)]
+	public void AConstructOutsideTheSubsetIsRefusedInItsFile(string source, string rule, int line)
+	{
+		var result = Transpiler.Run([new SourceFile("Sample.cs", source)]);
+
+		result.Files.Should().BeEmpty();
+		result.Problems.Where(problem => problem.Rule == rule && problem.Line == line && problem.File == "Sample.cs")
+			.Should().NotBeEmpty($"{string.Join('\n', result.Problems)}");
+	}
+
+	[Test]
+	public void APartialTypeIsMergedFromItsPartsInOneUnit()
+	{
+		var first = new SourceFile("First.cs", "internal static partial class Both\n{\n\tpublic static int One() => 1;\n}\n");
+		var second = new SourceFile("Second.cs", "internal static partial class Both\n{\n\tpublic static int Two() => One() + 1;\n}\n");
+
+		var merged = Transpiler.Run([first, second]);
+		var split = Transpiler.Run([new Unit("below", [], [first]), new Unit("above", ["below"], [second])]);
+
+		merged.Problems.Should().BeEmpty($"{string.Join('\n', merged.Problems)}");
+		merged.Files["ts/stm.ts"].Split("export class Both").Length.Should().Be(2);
+		merged.Files["dart/stm.dart"].Should().Contain("static int two()");
+		merged.Files["java/stm/stm/Both.java"].Should().Contain("public static int one()");
+		split.Problems.Where(problem => problem.Rule == "unit").Should().NotBeEmpty($"{string.Join('\n', split.Problems)}");
+		split.Files.Should().BeEmpty();
 	}
 
 	[Test]
