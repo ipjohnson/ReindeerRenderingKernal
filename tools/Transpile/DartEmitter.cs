@@ -7,16 +7,45 @@ namespace SplashTheMusical.Transpile;
 /// </summary>
 internal sealed class DartEmitter : Emitter
 {
+	private const string Written = "// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.";
+
+	/// <summary>
+	/// A unit's library, <c>dart/&lt;unit&gt;.dart</c>. It holds the imports, and each type is a part of it in
+	/// <c>dart/&lt;unit&gt;/&lt;type&gt;.dart</c>, so the types share the library's scope and its private names.
+	/// </summary>
+	public static string Library(LoweredUnit unit) => string.Join('\n', [
+		Written,
+		"// ignore_for_file: unused_import",
+		"import 'dart:math' as math;",
+		"import 'dart:typed_data';",
+		"",
+		"import 'stm_runtime.dart';",
+		.. unit.UsedUnits().Select(used => $"import '{used}.dart';"),
+		"",
+		.. unit.Files().Select(file => $"part '{unit.Unit}/{FileName(file.Identifier)}';"),
+		""]);
+
+	/// <summary>A type's file in snake case, as Dart names files: <c>RrkScratch</c> is <c>rrk_scratch.dart</c>.</summary>
+	public static string FileName(string type)
+	{
+		var name = new System.Text.StringBuilder();
+		for (var at = 0; at < type.Length; at++)
+		{
+			var isWordStart = at > 0 && char.IsUpper(type[at])
+				&& (!char.IsUpper(type[at - 1]) || (at + 1 < type.Length && char.IsLower(type[at + 1])));
+			if (isWordStart)
+				name.Append('_');
+			name.Append(char.ToLowerInvariant(type[at]));
+		}
+
+		return name.Append(".dart").ToString();
+	}
+
 	protected override void Header(Module module)
 	{
-		Line("// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.");
-		Line("// ignore_for_file: non_constant_identifier_names, unused_import, unused_local_variable, unnecessary_this, constant_identifier_names, unnecessary_non_null_assertion");
-		Line("import 'dart:math' as math;");
-		Line("import 'dart:typed_data';");
-		Line();
-		Line("import 'stm_runtime.dart';");
-		foreach (var import in module.Imports)
-			Line($"import '{import.Unit}.dart';");
+		Line(Written);
+		Line("// ignore_for_file: non_constant_identifier_names, unused_local_variable, unnecessary_this, constant_identifier_names, unnecessary_non_null_assertion");
+		Line($"part of '../{module.Unit}.dart';");
 	}
 
 	protected override string TypeName(IrType type)

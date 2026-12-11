@@ -13,7 +13,7 @@ internal sealed class JavaEmitter : Emitter
 		Line($"package stm.{module.Unit};");
 		Line();
 		Line("import stm.runtime.StmRuntime;");
-		foreach (var import in module.Imports)
+		foreach (var import in module.Imports.Where(import => import.Unit != module.Unit))
 		{
 			foreach (var type in import.Types)
 				Line($"import stm.{import.Unit}.{type};");

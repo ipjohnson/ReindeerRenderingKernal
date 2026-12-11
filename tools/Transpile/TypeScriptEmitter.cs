@@ -9,12 +9,24 @@ internal sealed class TypeScriptEmitter : Emitter
 {
 	private string _emptyReturn = "return;";
 
+	private const string Written = "// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.";
+
+	/// <summary>A unit's module, <c>ts/&lt;unit&gt;.ts</c>, which exports each type from its file <c>ts/&lt;unit&gt;/&lt;type&gt;.ts</c>.</summary>
+	public static string Index(LoweredUnit unit) => string.Join('\n', [
+		Written,
+		.. unit.Files().Select(file => $"export {(file.Delegates.Count > 0 ? "type " : "")}{{ {file.Identifier} }} from './{unit.Unit}/{file.Identifier}.ts';"),
+		""]);
+
 	protected override void Header(Module module)
 	{
-		Line("// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.");
-		Line("import { Stack, arrayCopy, chars, emptyF64, emptyI32, emptyU16 } from './stm_runtime.ts';");
+		Line(Written);
+		Line("import { Stack, arrayCopy, chars, emptyF64, emptyI32, emptyU16 } from '../stm_runtime.ts';");
 		foreach (var import in module.Imports)
-			Line($"import {{ {string.Join(", ", import.Types.Select(type => import.Delegates.Contains(type) ? "type " + type : type))} }} from './{import.Unit}.ts';");
+		{
+			var folder = import.Unit == module.Unit ? "." : "../" + import.Unit;
+			foreach (var type in import.Types)
+				Line($"import {{ {(import.Delegates.Contains(type) ? "type " : "")}{type} }} from '{folder}/{type}.ts';");
+		}
 	}
 
 	protected override string TypeName(IrType type)

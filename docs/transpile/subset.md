@@ -64,6 +64,15 @@ as one module, library or package. Each lies over the ones it uses, as the .NET 
   one name with the rule `type`, even in two namespaces.
 - **A unit is `ts/<unit>.ts`, `dart/<unit>.dart` and the Java package `stm.<unit>`.** What C# leaves `internal` is
   `public` in Java, where another unit is another package.
+- **Each type is a file of its own in every target**, so a reviewer reads the output a type at a time, as the C#. A
+  type `RrkScratch` of `rrk` is `ts/rrk/RrkScratch.ts`, `dart/rrk/rrk_scratch.dart` and
+  `java/stm/rrk/RrkScratch.java`. `ts/<unit>.ts` exports each type from its file. `dart/<unit>.dart` is the library
+  that holds the imports, and each type is a `part` of it, so the types share its scope. A TypeScript file imports
+  each type it names from that type's file, in its unit or in one its unit uses.
+- **A static field's value names no other type of its unit**, because TypeScript loads the files of a unit in the
+  order of their imports. Two types of one unit may import each other, and one may not be loaded when the other's
+  static fields are made. The transpiler refuses such a value with the rule `load`. A constant is folded, so it is
+  not a reference.
 
 Today `layout` is `SplashTheMusical.Common` and `rrk` is the folder `Rrk`. `TranspileTests` runs them with two units of
 the tests, the samples over `layout` and the probe over the other three. Packages per language are not built yet.

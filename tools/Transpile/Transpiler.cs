@@ -14,7 +14,7 @@ public sealed record Unit(string Name, IReadOnlyList<string> Uses, IReadOnlyList
 
 /// <summary>
 /// What a run gives: the problems, and when there are none each written file by its path under the output folder,
-/// such as <c>ts/layout.ts</c>.
+/// such as <c>ts/layout/JavaRandom.ts</c>.
 /// </summary>
 public sealed record TranspileResult(IReadOnlyList<Problem> Problems, IReadOnlyDictionary<string, string> Files);
 
@@ -63,24 +63,26 @@ public static class Transpiler
 		var files = new Dictionary<string, string>();
 		if (problems.Count > 0)
 			return new TranspileResult(problems, files);
-		var modules = new Lowerer(compilation, units, problems).Lower();
+		var lowered = new Lowerer(compilation, units, problems).Lower();
 
 		// The output has no namespaces, so a type's name is its own in all the units.
-		foreach (var repeated in modules.SelectMany(module => module.Classes.Select(declaration => declaration.Identifier).Concat(module.Delegates.Select(declaration => declaration.Identifier)))
+		foreach (var repeated in lowered.SelectMany(module => module.Classes.Select(declaration => declaration.Identifier).Concat(module.Delegates.Select(declaration => declaration.Identifier)))
 			.GroupBy(name => name).Where(group => group.Count() > 1))
 			problems.Add(new Problem(repeated.Key, 0, "type", $"The type {repeated.Key} is declared {repeated.Count()} times. The output has no namespaces."));
 		if (problems.Count > 0)
 			return new TranspileResult(problems, files);
-		foreach (var module in modules)
-		{
-			files[$"ts/{module.Unit}.ts"] = new TypeScriptEmitter().Emit(module);
-			files[$"dart/{module.Unit}.dart"] = new DartEmitter().Emit(module);
 
-			// Java wants each type in a file of its name.
-			foreach (var declaration in module.Classes)
-				files[$"java/stm/{module.Unit}/{declaration.Identifier}.java"] = new JavaEmitter().Emit(new Module(module.Unit, [declaration], [], module.Imports));
-			foreach (var declaration in module.Delegates)
-				files[$"java/stm/{module.Unit}/{declaration.Identifier}.java"] = new JavaEmitter().Emit(new Module(module.Unit, [], [declaration], module.Imports));
+		// Each type is a file of its own in every target, beside a file per unit that TypeScript and Dart import.
+		foreach (var unit in lowered)
+		{
+			files[$"ts/{unit.Unit}.ts"] = TypeScriptEmitter.Index(unit);
+			files[$"dart/{unit.Unit}.dart"] = DartEmitter.Library(unit);
+			foreach (var file in unit.Files())
+			{
+				files[$"ts/{unit.Unit}/{file.Identifier}.ts"] = new TypeScriptEmitter().Emit(file);
+				files[$"dart/{unit.Unit}/{DartEmitter.FileName(file.Identifier)}"] = new DartEmitter().Emit(file);
+				files[$"java/stm/{unit.Unit}/{file.Identifier}.java"] = new JavaEmitter().Emit(file);
+			}
 		}
 
 		return new TranspileResult(problems, files);
