@@ -49,6 +49,8 @@ internal sealed partial class RrkModel
 	private int[] _graphEdgeStraightening = new int[FirstLength];
 	private bool[] _graphConsidersModelOrder = new bool[FirstLength];
 	private bool[] _graphUnnecessaryBendpoints = new bool[FirstLength];
+	private int[] _graphFixedAlignment = new int[FirstLength];
+	private bool[] _graphFavorStraightEdges = new bool[FirstLength];
 	private bool[] _graphSpacingSet = new bool[FirstLength * SpacingOptions];
 	public double[] GraphWidth = new double[FirstLength];
 	public double[] GraphHeight = new double[FirstLength];
@@ -117,6 +119,8 @@ internal sealed partial class RrkModel
 		_graphEdgeStraightening[graph] = (int)EdgeStraighteningStrategy.ImproveStraightness;
 		_graphConsidersModelOrder[graph] = false;
 		_graphUnnecessaryBendpoints[graph] = false;
+		_graphFixedAlignment[graph] = (int)FixedAlignment.None;
+		_graphFavorStraightEdges[graph] = false;
 		GraphWidth[graph] = 0.0;
 		GraphHeight[graph] = 0.0;
 		GraphOffsetX[graph] = 0.0;
@@ -187,6 +191,16 @@ internal sealed partial class RrkModel
 
 	public void SetEdgeStraightening(int graph, EdgeStraighteningStrategy strategy) => _graphEdgeStraightening[graph] = (int)strategy;
 
+	/// <summary>The graph's <c>layered.nodePlacement.bk.fixedAlignment</c>, which <see cref="BKNodePlacer"/> reads.</summary>
+	public FixedAlignment GraphFixedAlignment(int graph) => (FixedAlignment)_graphFixedAlignment[graph];
+
+	public void SetGraphFixedAlignment(int graph, FixedAlignment alignment) => _graphFixedAlignment[graph] = (int)alignment;
+
+	/// <summary>The graph's <c>layered.nodePlacement.favorStraightEdges</c>, which <see cref="GraphConfigurator"/> sets.</summary>
+	public bool FavorStraightEdges(int graph) => _graphFavorStraightEdges[graph];
+
+	public void SetFavorStraightEdges(int graph, bool favor) => _graphFavorStraightEdges[graph] = favor;
+
 	/// <summary>The graph's <c>edgeLabels.sideSelection</c>, which <see cref="GraphTransformer"/> transposes.</summary>
 	public EdgeLabelSideSelection GraphEdgeLabelSideSelection(int graph) => (EdgeLabelSideSelection)_graphEdgeLabelSideSelection[graph];
 
@@ -225,6 +239,8 @@ internal sealed partial class RrkModel
 		_graphEdgeStraightening[target] = _graphEdgeStraightening[source];
 		_graphConsidersModelOrder[target] = _graphConsidersModelOrder[source];
 		_graphUnnecessaryBendpoints[target] = _graphUnnecessaryBendpoints[source];
+		_graphFixedAlignment[target] = _graphFixedAlignment[source];
+		_graphFavorStraightEdges[target] = _graphFavorStraightEdges[source];
 		Array.Copy(GraphPadding, source * 4, GraphPadding, target * 4, 4);
 		GraphPortsSurrounding[target] = GraphPortsSurrounding[source];
 		Array.Copy(GraphSpacing, source * SpacingOptions, GraphSpacing, target * SpacingOptions, SpacingOptions);
@@ -315,6 +331,8 @@ internal sealed partial class RrkModel
 		_graphEdgeStraightening = RrkScratch.GrowInts(_graphEdgeStraightening, length);
 		_graphConsidersModelOrder = RrkScratch.GrowBools(_graphConsidersModelOrder, length);
 		_graphUnnecessaryBendpoints = RrkScratch.GrowBools(_graphUnnecessaryBendpoints, length);
+		_graphFixedAlignment = RrkScratch.GrowInts(_graphFixedAlignment, length);
+		_graphFavorStraightEdges = RrkScratch.GrowBools(_graphFavorStraightEdges, length);
 		_graphSpacingSet = RrkScratch.GrowBools(_graphSpacingSet, length * SpacingOptions);
 		GraphWidth = RrkScratch.GrowDoubles(GraphWidth, length);
 		GraphHeight = RrkScratch.GrowDoubles(GraphHeight, length);

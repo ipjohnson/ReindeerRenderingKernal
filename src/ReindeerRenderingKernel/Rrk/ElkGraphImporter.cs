@@ -232,6 +232,7 @@ internal sealed class ElkGraphImporter
 		model.SetConsidersModelOrder(lgraph, elk.ConsidersModelOrder(elkgraph));
 		model.GraphPortsSurrounding[lgraph] = elk.PortsSurrounding(elkgraph);
 		model.SetUnnecessaryBendpoints(lgraph, elk.UnnecessaryBendpoints(elkgraph));
+		model.SetGraphFixedAlignment(lgraph, elk.FixedAlignmentOf(elkgraph));
 
 		var labelTop = InsideNodeLabelPaddingTop(elk, elkgraph);
 		var padding = lgraph * 4;

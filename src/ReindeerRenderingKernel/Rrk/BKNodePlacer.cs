@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
+using SplashTheMusical.Common;
+
 namespace SplashTheMusical.Layout.Rrk;
 
 /// <summary>
-/// The part of ELK's <c>BKNodePlacer</c> that builds Brandes and Köpf's layouts: the neighbourhood information, the
-/// type 1 conflicts, and each layout the fixed alignment asks for, aligned into blocks and compacted. The choice
-/// between the layouts, their balanced combination, the order check and the placing of the nodes are not ported yet,
-/// and the driver does not run the placer. The four layouts are made once and reused, so a call allocates nothing once
-/// its arrays are long enough.
+/// ELK's <c>BKNodePlacer</c>, phase 4: builds the neighbourhood information, marks the type 1 conflicts, makes each
+/// layout the fixed alignment asks for, aligned into blocks and compacted, and places every node across its layer by
+/// the balanced combination of the four layouts or by one of them. The five layouts are made once and reused, so a call
+/// allocates nothing once its arrays are long enough.
 /// </summary>
 internal sealed class BKNodePlacer
 {
@@ -24,8 +25,15 @@ internal sealed class BKNodePlacer
 	private readonly BKAlignedLayout _rightUp = new BKAlignedLayout();
 	private readonly BKAlignedLayout _leftDown = new BKAlignedLayout();
 	private readonly BKAlignedLayout _leftUp = new BKAlignedLayout();
+	private readonly BKAlignedLayout _balanced = new BKAlignedLayout();
 	private readonly BKAlignedLayout[] _layouts = new BKAlignedLayout[4];
+	private readonly double[] _width = new double[4];
+	private readonly double[] _min = new double[4];
+	private readonly double[] _max = new double[4];
+	private readonly double[] _shift = new double[4];
+	private readonly double[] _calculatedYs = new double[4];
 	private int _layoutCount;
+	private BKAlignedLayout? _chosen;
 	private bool[] _markedEdges = new bool[FirstLength];
 	private int[] _layerSize = new int[FirstLength];
 
@@ -47,8 +55,67 @@ internal sealed class BKNodePlacer
 		return _layouts[index];
 	}
 
+	/// <summary>The balanced combination of the four layouts that <see cref="Process"/> last made.</summary>
+	public BKAlignedLayout Balanced => _balanced;
+
+	/// <summary>The layout whose places <see cref="Process"/> last gave the nodes.</summary>
+	public BKAlignedLayout Chosen => _chosen!;
+
 	/// <summary>Whether the last call marked the edge as a type 1 conflict.</summary>
 	public bool IsMarked(int edge) => _markedEdges[edge];
+
+	/// <summary>
+	/// <c>process</c>: makes the layouts, then takes the balanced one where it is asked for and keeps the order of every
+	/// layer, and otherwise the smallest of the four that keeps it, or the first when none does. Each node's y is then
+	/// its place in that layout with its inner shift.
+	/// </summary>
+	public void Process(RrkModel model, int graph)
+	{
+		var align = model.GraphFixedAlignment(graph);
+		var favorStraightEdges = model.FavorStraightEdges(graph);
+		var produceBalancedLayout = (align == FixedAlignment.None && !favorStraightEdges) || align == FixedAlignment.Balanced;
+
+		PlaceLayouts(model, graph, align);
+
+		BKAlignedLayout? chosenLayout = null;
+		if (produceBalancedLayout)
+		{
+			CreateBalancedLayout(model, graph);
+			if (CheckOrderConstraint(model, graph, _balanced))
+				chosenLayout = _balanced;
+		}
+
+		if (chosenLayout == null)
+		{
+			for (var i = 0; i < _layoutCount; i++)
+			{
+				var bal = _layouts[i];
+				if (CheckOrderConstraint(model, graph, bal))
+				{
+					if (chosenLayout == null || chosenLayout.LayoutSize() > bal.LayoutSize())
+						chosenLayout = bal;
+				}
+			}
+		}
+
+		if (chosenLayout == null)
+			chosenLayout = _layouts[0];
+
+		var lists = model.Lists;
+		var layers = model.Layers(graph);
+		for (var l = 0; l < lists.Count(layers); l++)
+		{
+			var nodes = model.LayerNodes(lists.Get(layers, l));
+			for (var i = 0; i < lists.Count(nodes); i++)
+			{
+				var node = lists.Get(nodes, i);
+				var id = model.NodeId[node];
+				model.NodeY[node] = chosenLayout.Y[id] + chosenLayout.InnerShift[id];
+			}
+		}
+
+		_chosen = chosenLayout;
+	}
 
 	/// <summary>
 	/// The first half of <c>BKNodePlacer.process</c>: builds the neighbourhood information, marks the type 1 conflicts,
@@ -103,6 +170,128 @@ internal sealed class BKNodePlacer
 		_compactor.Configure(model, graph);
 		for (var i = 0; i < _layoutCount; i++)
 			_compactor.HorizontalCompaction(_layouts[i]);
+	}
+
+	/// <summary>
+	/// <c>createBalancedLayout</c>: shifts each layout to the smallest one, by its least top where it was made downwards
+	/// and by its greatest bottom where upwards, and places each node at the mean of the middle two of its four places,
+	/// each with its inner shift, which the balanced layout then leaves at 0.
+	/// </summary>
+	private void CreateBalancedLayout(RrkModel model, int graph)
+	{
+		var noOfLayouts = _layoutCount;
+		var balanced = _balanced;
+		balanced.Reset(model, graph, Ni.NodeCount, BKVDirection.None, BKHDirection.None);
+		var minWidthLayout = 0;
+		var lists = model.Lists;
+		var layers = model.Layers(graph);
+
+		for (var i = 0; i < noOfLayouts; i++)
+		{
+			_min[i] = int.MaxValue;
+			_max[i] = int.MinValue;
+		}
+
+		for (var i = 0; i < noOfLayouts; i++)
+		{
+			var bal = _layouts[i];
+			_width[i] = bal.LayoutSize();
+			if (_width[minWidthLayout] > _width[i])
+				minWidthLayout = i;
+
+			for (var l = 0; l < lists.Count(layers); l++)
+			{
+				var nodes = model.LayerNodes(lists.Get(layers, l));
+				for (var k = 0; k < lists.Count(nodes); k++)
+				{
+					var n = lists.Get(nodes, k);
+					var id = model.NodeId[n];
+					var nodePosY = bal.Y[id] + bal.InnerShift[id];
+					_min[i] = JavaMath.Min(_min[i], nodePosY);
+					_max[i] = JavaMath.Max(_max[i], nodePosY + model.NodeHeight[n]);
+				}
+			}
+		}
+
+		for (var i = 0; i < noOfLayouts; i++)
+		{
+			if (_layouts[i].VDir == BKVDirection.Down)
+				_shift[i] = _min[minWidthLayout] - _min[i];
+			else
+				_shift[i] = _max[minWidthLayout] - _max[i];
+		}
+
+		for (var l = 0; l < lists.Count(layers); l++)
+		{
+			var nodes = model.LayerNodes(lists.Get(layers, l));
+			for (var k = 0; k < lists.Count(nodes); k++)
+			{
+				var id = model.NodeId[lists.Get(nodes, k)];
+				for (var i = 0; i < noOfLayouts; i++)
+					_calculatedYs[i] = _layouts[i].Y[id] + _layouts[i].InnerShift[id] + _shift[i];
+
+				SortAscending(_calculatedYs, noOfLayouts);
+				balanced.Y[id] = (_calculatedYs[1] + _calculatedYs[2]) / 2.0;
+				balanced.InnerShift[id] = 0.0;
+			}
+		}
+	}
+
+	/// <summary>
+	/// <c>Arrays.sort</c> of a <c>double[]</c>, by <c>Double.compare</c>. That order is total, so every sort gives the
+	/// same array, and four places need no merge sort.
+	/// </summary>
+	private static void SortAscending(double[] values, int count)
+	{
+		for (var i = 1; i < count; i++)
+		{
+			var value = values[i];
+			var j = i - 1;
+			while (j >= 0 && JavaMath.Compare(values[j], value) > 0)
+			{
+				values[j + 1] = values[j];
+				j--;
+			}
+
+			values[j + 1] = value;
+		}
+	}
+
+	/// <summary>
+	/// <c>checkOrderConstraint</c>: whether every node of each layer, with its margins, lies wholly below the bottom of the
+	/// node before it, so the layout keeps the layer's order and no two nodes overlap.
+	/// </summary>
+	private static bool CheckOrderConstraint(RrkModel model, int graph, BKAlignedLayout bal)
+	{
+		var feasible = true;
+		var lists = model.Lists;
+		var layers = model.Layers(graph);
+		for (var l = 0; l < lists.Count(layers); l++)
+		{
+			var pos = double.NegativeInfinity;
+			var nodes = model.LayerNodes(lists.Get(layers, l));
+			for (var i = 0; i < lists.Count(nodes); i++)
+			{
+				var node = lists.Get(nodes, i);
+				var id = model.NodeId[node];
+				var top = bal.Y[id] + bal.InnerShift[id] - model.NodeMargin[node * 4 + RrkModel.Top];
+				var bottom = bal.Y[id] + bal.InnerShift[id] + model.NodeHeight[node] + model.NodeMargin[node * 4 + RrkModel.Bottom];
+				if (top > pos && bottom > pos)
+				{
+					pos = bal.Y[id] + bal.InnerShift[id] + model.NodeHeight[node] + model.NodeMargin[node * 4 + RrkModel.Bottom];
+				}
+				else
+				{
+					feasible = false;
+					break;
+				}
+			}
+
+			if (!feasible)
+				break;
+		}
+
+		return feasible;
 	}
 
 	/// <summary>
