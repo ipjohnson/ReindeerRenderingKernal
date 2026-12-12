@@ -675,3 +675,12 @@ does not yet layer a nested run. Mermaid sets
 node, so every node of mermaid's graphs has the default, `NORTH`, and `STACKED` ordering. The recordings agree: the four
 loops of `state/mermaider-compat-state-multiple-self-loops` are stacked on one side. Row 19 ports all three
 distributions and all three orderings, and the unit tests hold the ones mermaid does not reach.
+
+Row 20 met its target on the flat calls: every one of the 49 flat calls with a self loop, third-party cases included,
+has ELK's numbers when the engine lays it out whole, with the routes of their 84 self loops and the boxes of their 98
+labels among the 60 calls with a self loop. The 11 nested calls, 8 upstream and 3 third-party, wait for row 21 and are
+listed in `rrk-exact.txt` under #725. The row needed no change to the stages before it. `SelfLoopRouter` draws from the
+graph's random source only where `RoutingSlotAssigner` breaks a cycle of loops with tied crossings or overlapping
+labels, which no recorded call has. Mermaid sets no label manager and no `edgeRouting`, so `manageLabels` and the
+polyline and spline routers are not ported. The held stage tests still widen a self loop's node's margins from the
+recording, as they hold ELK's state before P5 with the loops' ports off their nodes, and keep their calls under #724.

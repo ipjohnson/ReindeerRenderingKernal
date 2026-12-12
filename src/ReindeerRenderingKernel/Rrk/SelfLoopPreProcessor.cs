@@ -8,8 +8,8 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </summary>
 /// <remarks>
 /// A node keeps its ports when their order is fixed or when its nested graph has external ports, as in ELK.
-/// <see cref="SelfLoopPortRestorer"/> puts the hidden ports back before P4. <c>SelfLoopPostProcessor</c>, which puts the
-/// loops back after P5, is not ported yet, so the loops stay off their ports.
+/// <see cref="SelfLoopPortRestorer"/> puts the hidden ports back before P4, and <see cref="SelfLoopPostProcessor"/> the
+/// loops after P5.
 /// </remarks>
 internal sealed class SelfLoopPreProcessor
 {

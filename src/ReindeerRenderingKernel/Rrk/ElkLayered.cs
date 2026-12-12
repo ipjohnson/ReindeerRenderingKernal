@@ -19,14 +19,15 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
 /// <see cref="LabelDummyInserter"/>, <see cref="LayerConstraintPreprocessor"/>, <see cref="NetworkSimplexLayerer"/>,
 /// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>, <see cref="SelfLoopPreProcessor"/>,
-/// P3, <see cref="LayerSweepCrossingMinimizer"/>, <see cref="SelfLoopPortRestorer"/>, P4, <see cref="BKNodePlacer"/>, and
-/// <see cref="HierarchicalNodeResizingProcessor"/> for a graph without a parent node. Those twelve run only on a flat
+/// P3, <see cref="LayerSweepCrossingMinimizer"/>, <see cref="SelfLoopPortRestorer"/>, <see cref="SelfLoopRouter"/>, P4,
+/// <see cref="BKNodePlacer"/>, <see cref="SelfLoopPostProcessor"/>, and <see cref="HierarchicalNodeResizingProcessor"/>
+/// for a graph without a parent node. Those fourteen run only on a flat
 /// run, a separate container's or one whose root has no nested graph. On a nested run they are gaps still, because the
 /// compound graph preprocessor does not yet cut the edges across a container's border into segments, and the network
 /// simplex needs a graph without such edges. The greedy switch of a separate run is a gap too.
 /// <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of <see cref="DoLayout"/> are gaps too.
-/// <see cref="OrthogonalEdgeRouter"/> draws from the graph's <see cref="RrkModel.GraphRandom"/>, after the draws of
-/// <see cref="LayerSweepCrossingMinimizer"/> on a flat run.
+/// <see cref="OrthogonalEdgeRouter"/> and <see cref="SelfLoopRouter"/> draw from the graph's
+/// <see cref="RrkModel.GraphRandom"/>, after the draws of <see cref="LayerSweepCrossingMinimizer"/> on a flat run.
 /// </remarks>
 internal sealed class ElkLayered
 {
@@ -51,6 +52,7 @@ internal sealed class ElkLayered
 	private readonly ReversedEdgeRestorer _reversedEdgeRestorer = new ReversedEdgeRestorer();
 	private readonly SelfLoopPreProcessor _selfLoopPreProcessor = new SelfLoopPreProcessor();
 	private readonly SelfLoopPortRestorer _selfLoopPortRestorer;
+	private readonly SelfLoopRouter _selfLoopRouter;
 	private readonly OrthogonalEdgeRouter _edgeRouter;
 	private readonly RrkScratch _scratch;
 	private readonly EndLabelPreprocessor _endLabelPreprocessor = new EndLabelPreprocessor();
@@ -86,6 +88,7 @@ internal sealed class ElkLayered
 		_portListSorter = new PortListSorter(scratch);
 		_edgeRouter = new OrthogonalEdgeRouter(scratch);
 		_selfLoopPortRestorer = new SelfLoopPortRestorer(scratch);
+		_selfLoopRouter = new SelfLoopRouter(scratch);
 		_endLabelSorter = new EndLabelSorter(scratch);
 		_endLabelPostprocessor = new EndLabelPostprocessor(scratch);
 		SortByInputModel = new SortByInputModelProcessor(scratch);
@@ -383,6 +386,12 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.SelfLoopPortRestorer:
 				_selfLoopPortRestorer.Process(graph);
+				break;
+			case LayoutProcessor.SelfLoopRouter:
+				_selfLoopRouter.Process(graph);
+				break;
+			case LayoutProcessor.SelfLoopPostprocessor:
+				SelfLoopPostProcessor.Process(model, graph);
 				break;
 			case LayoutProcessor.ReversedEdgeRestorer:
 				_reversedEdgeRestorer.Process(model, graph);

@@ -19,7 +19,9 @@ sizes, ports and margins of `LabelAndNodeSizeProcessor` with its `CellSystem`, `
 and constraint resolver of crossing minimisation, its layer sweep of `LayerSweepCrossingMinimizer` with
 `GraphInfoHolder`, `LayerSweepTypeDecider` and `SweepCopy`, the self loop ports of `SelfLoopPreProcessor` with
 `SelfLoopHolder`, `SelfHyperLoop`, `SelfLoopPort` and `SelfLoopEdge`, and of `SelfLoopPortRestorer` with
-`PortSideAssigner` and `PortRestorer`, Brandes
+`PortSideAssigner` and `PortRestorer`, the self loop routes and labels of `SelfLoopRouter` with `RoutingDirector`,
+`LabelPlacer`, `SelfHyperLoopLabels`, `RoutingSlotAssigner` and `OrthogonalSelfLoopRouter`, and
+`SelfLoopPostProcessor`, Brandes
 and Köpf's four layouts of `BKNodePlacer` with `NeighborhoodInformation`, `BKAligner`, `BKAlignedLayout`,
 `BKCompactor` and `ThresholdStrategy`, the tracks between two layers of `OrthogonalRoutingGenerator` with
 `HyperEdgeSegments`, `HyperEdgeCycleDetector`, `HyperEdgeSegmentSplitter` and the routing direction strategies, P5,
@@ -304,7 +306,9 @@ self loop hidden first, without model order and with it, on one scratch, the fou
   left to right and upwards, twice on one model, and the end labels of a vertical graph whose cells move apart, one
   ending where another ends, and of a horizontal graph whose two edges' head labels meet at one port and are sorted,
   each twice on one scratch, and the self loop ports of a node with a hyper loop of three ports and six loops of two,
-  hidden and restored under each of the three distributions, on one scratch. The Java test also holds the transpiled `JavaRandom` to the JDK's own
+  hidden and restored under each of the three distributions, on one scratch, and the routes, labels and margins of
+  that node's loops with labels on three of them, in each of the three runs and in a vertical layout for the last.
+  The Java test also holds the transpiled `JavaRandom` to the JDK's own
   `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one
