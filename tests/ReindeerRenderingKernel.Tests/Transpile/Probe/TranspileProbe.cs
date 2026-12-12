@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 26;
+	public const int Count = 27;
 
 	public static int Run(int index) => index switch
 	{
@@ -40,7 +40,8 @@ internal static class TranspileProbe
 		22 => PreOrder(),
 		23 => Sizes(),
 		24 => Cycles(),
-		_ => Counters(),
+		25 => Counters(),
+		_ => Tracks(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1096,6 +1097,76 @@ internal static class TranspileProbe
 
 		counter.InitAfterTraversal();
 		distributor.InitAfterTraversal();
+	}
+
+	/// <summary>
+	/// Routes one layer gap twice on one generator: a straight edge, a crossing that a dependency avoids, a critical
+	/// cycle that the random source decides and a split breaks, and a segment of west ports alone.
+	/// </summary>
+	private static int Tracks()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var generator = new OrthogonalRoutingGenerator(scratch);
+		generator.Configure(20);
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			var left = model.AddLayer(graph);
+			model.Lists.Add(model.Layers(graph), left);
+			var right = model.AddLayer(graph);
+			model.Lists.Add(model.Layers(graph), right);
+			var e = TrackNode(model, graph, left, 0);
+			var f = TrackNode(model, graph, left, 100);
+			var a = TrackNode(model, graph, left, 200);
+			var g = TrackNode(model, graph, right, 0);
+			var h = TrackNode(model, graph, right, 100);
+			var b = TrackNode(model, graph, right, 200);
+			var r = TrackNode(model, graph, right, 300);
+			TrackEdge(model, TrackPort(model, e, PortSide.East, 0), TrackPort(model, h, PortSide.West, 0));
+			TrackEdge(model, TrackPort(model, f, PortSide.East, 0), TrackPort(model, g, PortSide.West, 0));
+			TrackEdge(model, TrackPort(model, a, PortSide.East, 0), TrackPort(model, b, PortSide.West, 40));
+			TrackEdge(model, TrackPort(model, a, PortSide.East, 10), TrackPort(model, b, PortSide.West, 50));
+			TrackEdge(model, TrackPort(model, a, PortSide.East, 30), TrackPort(model, b, PortSide.West, 30));
+			TrackEdge(model, TrackPort(model, r, PortSide.West, 5), TrackPort(model, b, PortSide.West, 70));
+			sum = Mix(sum, generator.RouteEdges(model, left, right, new JavaRandom(round == 0 ? 1 : 12345), 10));
+			sum = Mix(sum, generator.CycleDetector.Choices);
+			sum = Mix(sum, generator.Segments.SegmentCount);
+			for (var edge = 0; edge < model.EdgeCount; edge++)
+			{
+				var points = model.BendPoints(edge);
+				for (var p = 0; p < model.Lists.Count(points); p++)
+					sum = Mix(sum, Code(model.PointX[model.Lists.Get(points, p)]) + Code(model.PointY[model.Lists.Get(points, p)]));
+			}
+		}
+
+		return sum;
+	}
+
+	private static int TrackNode(RrkModel model, int graph, int layer, double y)
+	{
+		var node = model.AddNode(graph);
+		model.NodeY[node] = y;
+		model.SetLayer(node, layer);
+		return node;
+	}
+
+	private static int TrackPort(RrkModel model, int node, PortSide side, double y)
+	{
+		var port = model.AddPort();
+		model.SetNode(port, node);
+		model.SetSide(port, side);
+		model.PortY[port] = y;
+		return port;
+	}
+
+	private static void TrackEdge(RrkModel model, int source, int target)
+	{
+		var edge = model.AddEdge();
+		model.SetSource(edge, source);
+		model.SetTarget(edge, target);
 	}
 }
 
