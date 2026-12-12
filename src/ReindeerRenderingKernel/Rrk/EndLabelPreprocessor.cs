@@ -12,9 +12,7 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <remarks>
 /// ELK runs this processor before <c>LabelSideSelector</c>, so every end label's side is still
 /// <see cref="LabelSide.Unknown"/> here and each cell takes the place ELK gives a side other than
-/// <see cref="LabelSide.Above"/>. <c>gatherLabels</c> also collects the labels at the ports of a port's
-/// <c>PORT_DUMMY</c> whose <c>ORIGIN</c> is the port. Only <c>NorthSouthPortPreprocessor</c> makes such ports, and it
-/// does not run for mermaid's options, so that part is left out.
+/// <see cref="LabelSide.Above"/>. <see cref="LabelSideSelector"/> calls <see cref="GatherLabels"/> too.
 /// </remarks>
 internal sealed class EndLabelPreprocessor
 {
@@ -23,20 +21,22 @@ internal sealed class EndLabelPreprocessor
 	/// <summary><c>NO_INCIDENT_EDGE_THICKNESS</c>: no edge is incident to the port.</summary>
 	private const double NoIncidentEdgeThickness = -1;
 
-	private readonly RrkModel _model;
-	private readonly RectangleStripOverlapRemover _overlapRemover;
+	private readonly RectangleStripOverlapRemover _overlapRemover = new RectangleStripOverlapRemover();
+	private RrkScratch? _scratch;
+	private RrkModel? _model;
 	private int[] _portLabelCells = new int[FirstLength];
 	private int[] _portLabels = new int[FirstLength];
 
-	public EndLabelPreprocessor(RrkScratch scratch)
-	{
-		_model = scratch.Model;
-		_overlapRemover = new RectangleStripOverlapRemover(scratch);
-	}
+	/// <summary>The labels the last <see cref="GatherLabels"/> found, the first <see cref="LabelCount"/> of them.</summary>
+	public int[] Labels = new int[FirstLength];
 
-	public void Process(int graph)
+	public int LabelCount;
+
+	public void Process(RrkScratch scratch, int graph)
 	{
-		var model = _model;
+		_scratch = scratch;
+		_model = scratch.Model;
+		var model = scratch.Model;
 		var lists = model.Lists;
 		var edgeLabelSpacing = model.Spacing(graph, SpacingOption.EdgeLabel);
 		var labelLabelSpacing = model.Spacing(graph, SpacingOption.LabelLabel);
@@ -53,7 +53,7 @@ internal sealed class EndLabelPreprocessor
 
 	private void ProcessNode(int node, double edgeLabelSpacing, double labelLabelSpacing, bool verticalLayout)
 	{
-		var model = _model;
+		var model = _model!;
 		var lists = model.Lists;
 		var ports = model.Ports(node);
 		var portCount = lists.Count(ports);
@@ -63,7 +63,14 @@ internal sealed class EndLabelPreprocessor
 		{
 			var port = lists.Get(ports, portIndex);
 			model.PortId[port] = portIndex;
-			var labels = GatherLabels(model, port);
+			var labels = -1;
+			if (GatherLabels(model, port) && LabelCount > 0)
+			{
+				labels = lists.Create();
+				for (var i = 0; i < LabelCount; i++)
+					lists.Add(labels, Labels[i]);
+			}
+
 			_portLabels[portIndex] = labels;
 			_portLabelCells[portIndex] = CreateConfiguredLabelCell(labels, labelLabelSpacing, verticalLayout);
 		}
@@ -94,7 +101,7 @@ internal sealed class EndLabelPreprocessor
 	/// </summary>
 	private int CreateConfiguredLabelCell(int labels, double labelLabelSpacing, bool verticalLayout)
 	{
-		var model = _model;
+		var model = _model!;
 		var lists = model.Lists;
 		if (labels < 0 || lists.Count(labels) == 0)
 			return -1;
@@ -112,47 +119,44 @@ internal sealed class EndLabelPreprocessor
 	}
 
 	/// <summary>
-	/// <c>gatherLabels(LPort)</c>: a new list of the end labels to place at the port, the tail labels of its outgoing
-	/// edges and the head labels of its incoming ones, in the order of <c>getConnectedEdges</c>, or -1 when no edge is
-	/// incident to it. Where it finds labels, it sets the port's <see cref="RrkModel.PortMaxEdgeThickness"/>.
+	/// <c>gatherLabels(LPort)</c>: puts the end labels of the port's edges in <see cref="Labels"/>, the tail labels of
+	/// each edge that leaves it and the head labels of each that enters it, in the order of its connected edges. Gives
+	/// each label the edge it came from where it has none, and the port the largest thickness of its edges where it found
+	/// a label. Returns false where no edge meets the port, where ELK returns null.
 	/// </summary>
-	public static int GatherLabels(RrkModel model, int port)
+	/// <remarks>
+	/// ELK also looks through the ports of the port's <c>PORT_DUMMY</c> whose origin is the port. Only
+	/// <c>NorthSouthPortPreprocessor</c> gives a dummy's port a port as its origin, and it does not run for mermaid's
+	/// options, so that search finds nothing and is left out.
+	/// </remarks>
+	public bool GatherLabels(RrkModel model, int port)
 	{
-		var labels = model.Lists.Create();
-		var maxEdgeThickness = GatherPortLabels(model, port, labels);
-		if (model.Lists.Count(labels) > 0)
-			model.PortMaxEdgeThickness[port] = maxEdgeThickness;
-		return maxEdgeThickness != NoIncidentEdgeThickness ? labels : -1;
-	}
-
-	/// <summary>
-	/// <c>gatherLabels(LPort, List)</c>: adds the port's end labels to <paramref name="targetList"/>, remembering on each
-	/// label without one the edge it came from, and returns the thickest incident edge or
-	/// <see cref="NoIncidentEdgeThickness"/>.
-	/// </summary>
-	private static double GatherPortLabels(RrkModel model, int port, int targetList)
-	{
+		LabelCount = 0;
 		var lists = model.Lists;
-		var maxEdgeThickness = -1.0;
+		var maxEdgeThickness = NoIncidentEdgeThickness;
 		var degree = model.Degree(port);
-		for (var i = 0; i < degree; i++)
+		for (var e = 0; e < degree; e++)
 		{
-			var incidentEdge = model.ConnectedEdge(port, i);
+			var incidentEdge = model.ConnectedEdge(port, e);
 			maxEdgeThickness = JavaMath.Max(maxEdgeThickness, model.EdgeThickness[incidentEdge]);
 			var placement = model.Source(incidentEdge) == port ? EdgeLabelPlacement.Tail : EdgeLabelPlacement.Head;
-			var edgeLabels = model.EdgeLabels(incidentEdge);
-			for (var l = 0; l < lists.Count(edgeLabels); l++)
+			var labels = model.EdgeLabels(incidentEdge);
+			for (var l = 0; l < lists.Count(labels); l++)
 			{
-				var label = lists.Get(edgeLabels, l);
+				var label = lists.Get(labels, l);
 				if (model.LabelPlacement(label) != placement)
 					continue;
 				if (model.EndLabelEdge(label) < 0)
 					model.SetEndLabelEdge(label, incidentEdge);
-				lists.Add(targetList, label);
+				Labels = RrkScratch.GrowInts(Labels, LabelCount + 1);
+				Labels[LabelCount] = label;
+				LabelCount++;
 			}
 		}
 
-		return maxEdgeThickness;
+		if (LabelCount > 0)
+			model.PortMaxEdgeThickness[port] = maxEdgeThickness;
+		return maxEdgeThickness != NoIncidentEdgeThickness;
 	}
 
 	/// <summary>
@@ -161,7 +165,7 @@ internal sealed class EndLabelPreprocessor
 	/// </summary>
 	private void PlaceLabels(int node, double labelLabelSpacing, double edgeLabelSpacing, bool verticalLayout)
 	{
-		var model = _model;
+		var model = _model!;
 		var lists = model.Lists;
 		var ports = model.Ports(node);
 		for (var i = 0; i < lists.Count(ports); i++)
@@ -190,7 +194,7 @@ internal sealed class EndLabelPreprocessor
 	/// </summary>
 	private void PlacePortLabels(int port, int labelCell, int labels, double edgeLabelSpacing)
 	{
-		var model = _model;
+		var model = _model!;
 		var cells = model.EndLabelCells;
 		var node = model.PortNode(port);
 		var nodeWidth = model.NodeWidth[node];
@@ -268,10 +272,10 @@ internal sealed class EndLabelPreprocessor
 	/// <summary><c>removeLabelOverlaps</c>: moves apart the cells of the ports on the side, in port list order, from beyond the node's margin.</summary>
 	private void RemoveLabelOverlaps(int node, PortSide portSide, double labelLabelSpacing, double edgeLabelSpacing)
 	{
-		var model = _model;
+		var model = _model!;
 		var lists = model.Lists;
 		var overlapRemover = _overlapRemover;
-		overlapRemover.Start(model.EndLabelCells, PortSideToOverlapRemovalDirection(portSide), labelLabelSpacing,
+		overlapRemover.Start(_scratch!, model.EndLabelCells, PortSideToOverlapRemovalDirection(portSide), labelLabelSpacing,
 			CalculateOverlapStartCoordinate(node, portSide, edgeLabelSpacing));
 		var ports = model.Ports(node);
 		for (var i = 0; i < lists.Count(ports); i++)
@@ -290,7 +294,7 @@ internal sealed class EndLabelPreprocessor
 	/// <summary><c>calculateOverlapStartCoordinate</c>: the outer edge of the node's margin on the side, past the edge label spacing.</summary>
 	private double CalculateOverlapStartCoordinate(int node, PortSide portSide, double edgeLabelSpacing)
 	{
-		var model = _model;
+		var model = _model!;
 		var margin = node * 4;
 		switch (portSide)
 		{
@@ -310,7 +314,7 @@ internal sealed class EndLabelPreprocessor
 	/// <summary><c>updateNodeMargins</c>: widens the node's margins to the union of the rectangle they span and every port's cell.</summary>
 	private void UpdateNodeMargins(int node, int portCount)
 	{
-		var model = _model;
+		var model = _model!;
 		var cells = model.EndLabelCells;
 		var margin = node * 4;
 		var nodeWidth = model.NodeWidth[node];

@@ -27,6 +27,8 @@ internal sealed partial class RrkModel
 	private int[] _nodeLongEdgeSource = new int[FirstLength];
 	private int[] _nodeLongEdgeTarget = new int[FirstLength];
 	private bool[] _nodeLongEdgeHasLabelDummies = new bool[FirstLength];
+	private bool[] _nodeLongEdgeBeforeLabelDummy = new bool[FirstLength];
+	private int[] _nodeLabelSide = new int[FirstLength];
 	private bool[] _nodeCompound = new bool[FirstLength];
 	private bool[] _nodeHasEndLabels = new bool[FirstLength];
 	public double[] NodeX = new double[FirstLength];
@@ -78,6 +80,8 @@ internal sealed partial class RrkModel
 		_nodeLongEdgeTarget[node] = -1;
 		_nodeLongEdgeHasLabelDummies[node] = false;
 		_nodeHasEndLabels[node] = false;
+		_nodeLongEdgeBeforeLabelDummy[node] = false;
+		_nodeLabelSide[node] = (int)LabelSide.Unknown;
 		_nodeCompound[node] = false;
 		NodeX[node] = 0.0;
 		NodeY[node] = 0.0;
@@ -248,6 +252,50 @@ internal sealed partial class RrkModel
 	public void SetHasEndLabels(int node, bool has) => _nodeHasEndLabels[node] = has;
 
 	/// <summary>
+	/// Whether a long-edge dummy lies before the label dummy of its edge, ELK's <c>LONG_EDGE_BEFORE_LABEL_DUMMY</c>, which
+	/// <see cref="LabelDummySwitcher"/> sets.
+	/// </summary>
+	public bool LongEdgeBeforeLabelDummy(int node) => _nodeLongEdgeBeforeLabelDummy[node];
+
+	public void SetLongEdgeBeforeLabelDummy(int node, bool before) => _nodeLongEdgeBeforeLabelDummy[node] = before;
+
+	/// <summary>The side of its edge a label dummy's labels go on, ELK's <c>LABEL_SIDE</c> of a node, which <see cref="LabelSideSelector"/> sets.</summary>
+	public LabelSide NodeLabelSide(int node) => (LabelSide)_nodeLabelSide[node];
+
+	public void SetNodeLabelSide(int node, LabelSide side) => _nodeLabelSide[node] = (int)side;
+
+	/// <summary>
+	/// The first edge that enters the node, over its ports in their order, as <c>getIncomingEdges().iterator().next()</c>,
+	/// which fails when there is none.
+	/// </summary>
+	public int FirstIncomingEdge(int node)
+	{
+		var ports = _nodePorts[node];
+		for (var p = 0; p < Lists.Count(ports); p++)
+		{
+			var incoming = _portIncoming[Lists.Get(ports, p)];
+			if (Lists.Count(incoming) > 0)
+				return Lists.Get(incoming, 0);
+		}
+
+		throw new InvalidOperationException("The node has no incoming edge.");
+	}
+
+	/// <summary>The first edge that leaves the node, over its ports in their order, as <c>getOutgoingEdges().iterator().next()</c>.</summary>
+	public int FirstOutgoingEdge(int node)
+	{
+		var ports = _nodePorts[node];
+		for (var p = 0; p < Lists.Count(ports); p++)
+		{
+			var outgoing = _portOutgoing[Lists.Get(ports, p)];
+			if (Lists.Count(outgoing) > 0)
+				return Lists.Get(outgoing, 0);
+		}
+
+		throw new InvalidOperationException("The node has no outgoing edge.");
+	}
+
+	/// <summary>
 	/// Whether <paramref name="node"/> is in the nested graph of <paramref name="ancestor"/> or of one of its descendants,
 	/// as <c>LGraphUtil.isDescendant</c>.
 	/// </summary>
@@ -296,6 +344,8 @@ internal sealed partial class RrkModel
 		_nodeLongEdgeTarget = RrkScratch.GrowInts(_nodeLongEdgeTarget, length);
 		_nodeLongEdgeHasLabelDummies = RrkScratch.GrowBools(_nodeLongEdgeHasLabelDummies, length);
 		_nodeHasEndLabels = RrkScratch.GrowBools(_nodeHasEndLabels, length);
+		_nodeLongEdgeBeforeLabelDummy = RrkScratch.GrowBools(_nodeLongEdgeBeforeLabelDummy, length);
+		_nodeLabelSide = RrkScratch.GrowInts(_nodeLabelSide, length);
 		_nodeCompound = RrkScratch.GrowBools(_nodeCompound, length);
 		NodeX = RrkScratch.GrowDoubles(NodeX, length);
 		NodeY = RrkScratch.GrowDoubles(NodeY, length);

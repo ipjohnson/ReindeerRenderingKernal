@@ -70,7 +70,7 @@ public sealed class EndLabelTests
 			return label;
 		}
 
-		public void Preprocess() => new EndLabelPreprocessor(Scratch).Process(Id);
+		public void Preprocess() => new EndLabelPreprocessor().Process(Scratch, Id);
 
 		public void Postprocess()
 		{
@@ -244,8 +244,10 @@ public sealed class EndLabelTests
 		var edge = graph.Edge(source, graph.Port(b, PortSide.West, 0, 10));
 		graph.Label(edge, EdgeLabelPlacement.Center, 10, 10);
 
-		EndLabelPreprocessor.GatherLabels(graph.Model, lone).Should().Be(-1);
-		graph.Model.Lists.Count(EndLabelPreprocessor.GatherLabels(graph.Model, source)).Should().Be(0);
+		var gather = new EndLabelPreprocessor();
+		gather.GatherLabels(graph.Model, lone).Should().BeFalse();
+		gather.GatherLabels(graph.Model, source).Should().BeTrue();
+		gather.LabelCount.Should().Be(0);
 		graph.Preprocess();
 
 		graph.Model.PortEndLabelCell(source).Should().Be(-1);

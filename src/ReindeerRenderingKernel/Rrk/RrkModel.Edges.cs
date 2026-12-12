@@ -292,7 +292,7 @@ internal sealed partial class RrkModel
 
 	public void SetInline(int label, bool inline) => _labelInline[label] = inline;
 
-	/// <summary>The side of its edge the label goes on, ELK's <c>LABEL_SIDE</c>, <see cref="LabelSide.Unknown"/> until <c>LabelSideSelector</c> sets it.</summary>
+	/// <summary>The side of its edge the label goes on, ELK's <c>LABEL_SIDE</c> of a label, which <see cref="LabelSideSelector"/> sets.</summary>
 	public LabelSide LabelSideOf(int label) => (LabelSide)_labelSide[label];
 
 	public void SetLabelSide(int label, LabelSide side) => _labelSide[label] = (int)side;

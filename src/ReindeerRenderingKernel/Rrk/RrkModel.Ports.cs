@@ -24,7 +24,7 @@ internal sealed partial class RrkModel
 	public double[] PortAnchorY = new double[FirstLength];
 	public double[] PortMargin = new double[FirstLength * 4];
 
-	/// <summary>The thickest edge at a port with end labels, ELK's <c>MAX_EDGE_THICKNESS</c>, which <c>gatherLabels</c> sets.</summary>
+	/// <summary>The largest thickness of an edge at a port with end labels, ELK's <c>MAX_EDGE_THICKNESS</c>, which <see cref="EndLabelPreprocessor.GatherLabels"/> sets.</summary>
 	public double[] PortMaxEdgeThickness = new double[FirstLength];
 
 	/// <summary>Each port's <c>id</c>, a number a processor sets for its own use, 0 for a new port as in Java.</summary>
@@ -49,7 +49,6 @@ internal sealed partial class RrkModel
 		_portLongEdgeTargetNode[port] = -1;
 		_portEndLabelCell[port] = -1;
 		_portEndLabels[port] = -1;
-		PortMaxEdgeThickness[port] = 0.0;
 		PortX[port] = 0.0;
 		PortY[port] = 0.0;
 		PortWidth[port] = 0.0;
@@ -57,6 +56,7 @@ internal sealed partial class RrkModel
 		PortAnchorX[port] = 0.0;
 		PortAnchorY[port] = 0.0;
 		Array.Fill(PortMargin, 0.0, port * 4, 4);
+		PortMaxEdgeThickness[port] = 0.0;
 		PortId[port] = 0;
 		_portCount = port + 1;
 		return port;
@@ -233,7 +233,6 @@ internal sealed partial class RrkModel
 		_portLongEdgeTargetNode = RrkScratch.GrowInts(_portLongEdgeTargetNode, length);
 		_portEndLabelCell = RrkScratch.GrowInts(_portEndLabelCell, length);
 		_portEndLabels = RrkScratch.GrowInts(_portEndLabels, length);
-		PortMaxEdgeThickness = RrkScratch.GrowDoubles(PortMaxEdgeThickness, length);
 		PortX = RrkScratch.GrowDoubles(PortX, length);
 		PortY = RrkScratch.GrowDoubles(PortY, length);
 		PortWidth = RrkScratch.GrowDoubles(PortWidth, length);
@@ -241,6 +240,7 @@ internal sealed partial class RrkModel
 		PortAnchorX = RrkScratch.GrowDoubles(PortAnchorX, length);
 		PortAnchorY = RrkScratch.GrowDoubles(PortAnchorY, length);
 		PortMargin = RrkScratch.GrowDoubles(PortMargin, length * 4);
+		PortMaxEdgeThickness = RrkScratch.GrowDoubles(PortMaxEdgeThickness, length);
 		PortId = RrkScratch.GrowInts(PortId, length);
 	}
 }

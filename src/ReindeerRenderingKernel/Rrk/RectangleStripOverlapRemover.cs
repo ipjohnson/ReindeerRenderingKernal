@@ -19,11 +19,11 @@ internal sealed class RectangleStripOverlapRemover
 {
 	private const int FirstLength = 16;
 
-	private readonly RrkScratch _scratch;
 	private readonly RrkLists _lists = new RrkLists();
 	private readonly IntComparison _compareLeftRectangleBorders;
 	private readonly IntComparison _compareByYCoordinate;
 
+	private RrkScratch? _scratch;
 	private CellSystem? _cells;
 	private OverlapRemovalDirection _direction;
 	private double _gapVertical;
@@ -40,19 +40,19 @@ internal sealed class RectangleStripOverlapRemover
 	private int[] _nodes = new int[FirstLength];
 	private int[] _intersecting = new int[FirstLength];
 
-	public RectangleStripOverlapRemover(RrkScratch scratch)
+	public RectangleStripOverlapRemover()
 	{
-		_scratch = scratch;
 		_compareLeftRectangleBorders = CompareLeftRectangleBorders;
 		_compareByYCoordinate = CompareByYCoordinate;
 	}
 
 	/// <summary>
-	/// Starts a removal of the cells' overlaps in the direction, without rectangles. Of the two gaps of <c>withGap</c>,
+	/// Starts a removal of the cells' overlaps in the direction, without rectangles, sorting in the scratch's array. Of the two gaps of <c>withGap</c>,
 	/// the greedy strategy reads only the vertical one.
 	/// </summary>
-	public void Start(CellSystem cells, OverlapRemovalDirection direction, double verticalGap, double startCoordinate)
+	public void Start(RrkScratch scratch, CellSystem cells, OverlapRemovalDirection direction, double verticalGap, double startCoordinate)
 	{
+		_scratch = scratch;
 		_cells = cells;
 		_direction = direction;
 		_gapVertical = verticalGap;
@@ -108,7 +108,7 @@ internal sealed class RectangleStripOverlapRemover
 	public double RemoveOverlaps()
 	{
 		var count = _count;
-		_scratch.Sort(_nodes.AsSpan(0, count), _compareLeftRectangleBorders);
+		_scratch!.Sort(_nodes.AsSpan(0, count), _compareLeftRectangleBorders);
 		ComputeOverlaps();
 		var stripSize = RemoveOverlapsGreedily();
 		for (var i = 0; i < count; i++)
@@ -188,7 +188,7 @@ internal sealed class RectangleStripOverlapRemover
 			var currNode = _nodes[i];
 			var yPos = 0.0;
 			var overlapping = _overlapping[currNode];
-			_scratch.SortList(_lists, overlapping, _compareByYCoordinate);
+			_scratch!.SortList(_lists, overlapping, _compareByYCoordinate);
 			for (var k = 0; k < _lists.Count(overlapping); k++)
 			{
 				var overlapNode = _lists.Get(overlapping, k);

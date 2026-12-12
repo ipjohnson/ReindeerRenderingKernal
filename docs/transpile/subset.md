@@ -21,7 +21,8 @@ and constraint resolver of crossing minimisation, its layer sweep of `LayerSweep
 and Köpf's four layouts of `BKNodePlacer` with `NeighborhoodInformation`, `BKAligner`, `BKAlignedLayout`,
 `BKCompactor` and `ThresholdStrategy`, the tracks between two layers of `OrthogonalRoutingGenerator` with
 `HyperEdgeSegments`, `HyperEdgeCycleDetector`, `HyperEdgeSegmentSplitter` and the routing direction strategies, P5,
-`OrthogonalEdgeRouter`, and the end labels of `EndLabelPreprocessor` with `RectangleStripOverlapRemover`,
+`OrthogonalEdgeRouter`, the centre label processors `LabelDummySwitcher`, `LabelSideSelector` and
+`LabelDummyRemover`, and the end labels of `EndLabelPreprocessor` with `RectangleStripOverlapRemover`,
 `EndLabelSorter` and `EndLabelPostprocessor`, so far.
 `tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and a sample of each
 construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
@@ -297,7 +298,8 @@ Each of these has a lowering to write here and to emit before code uses it. The 
 self loop hidden first, without model order and with it, on one scratch, the four layouts of Brandes and Köpf and each fixed alignment of a graph with a type 1
   conflict, two classes and an inline label dummy, with and without edge straightening, on one scratch, and the tracks
   of a layer gap with a straight edge, a crossing, a critical cycle that a random draw and a split break and a segment
-  of west ports alone, twice on one generator, and the end labels of a vertical graph whose cells move apart, one
+  of west ports alone, twice on one generator, the layer, sides, ports and label boxes of the centre label processors
+  left to right and upwards, twice on one model, and the end labels of a vertical graph whose cells move apart, one
   ending where another ends, and of a horizontal graph whose two edges' head labels meet at one port and are sorted,
   each twice on one scratch. The Java test also holds the transpiled `JavaRandom` to the JDK's own
   `java.util.Random`, `nextLong` and `setSeed` included.

@@ -12,9 +12,11 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <see cref="LongEdgeSplitter"/>, <see cref="PortSideProcessor"/>, <see cref="PortListSorter"/>,
 /// <see cref="SortByInputModelProcessor"/>, <see cref="InLayerConstraintProcessor"/>, <see cref="LongEdgeJoiner"/>,
 /// <see cref="LabelAndNodeSizeProcessor"/>, <see cref="InnermostNodeMarginCalculator"/>,
-/// <see cref="LayerSizeAndGraphHeightCalculator"/>, P5, <see cref="OrthogonalEdgeRouter"/>, the end label processors
-/// <see cref="EndLabelPreprocessor"/>, <see cref="EndLabelSorter"/> and <see cref="EndLabelPostprocessor"/>, and P1
-/// and P2 with the processors round them: <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
+/// <see cref="LayerSizeAndGraphHeightCalculator"/>, the centre label processors <see cref="LabelDummySwitcher"/>,
+/// <see cref="LabelSideSelector"/> and <see cref="LabelDummyRemover"/>, P5, <see cref="OrthogonalEdgeRouter"/>, the end
+/// label processors <see cref="EndLabelPreprocessor"/>, <see cref="EndLabelSorter"/> and
+/// <see cref="EndLabelPostprocessor"/>, and P1 and P2 with the processors round them:
+/// <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
 /// <see cref="LabelDummyInserter"/>, <see cref="LayerConstraintPreprocessor"/>, <see cref="NetworkSimplexLayerer"/>,
 /// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>, the hiding half of
 /// <see cref="SelfLoopPreProcessor"/>, P3, <see cref="LayerSweepCrossingMinimizer"/>, and P4, <see cref="BKNodePlacer"/>.
@@ -39,6 +41,8 @@ internal sealed class ElkLayered
 	private readonly InnermostNodeMarginCalculator _innermostNodeMargins = new InnermostNodeMarginCalculator();
 	private readonly PortListSorter _portListSorter;
 	private readonly InLayerConstraintProcessor _inLayerConstraints = new InLayerConstraintProcessor();
+	private readonly LabelDummySwitcher _labelDummySwitcher = new LabelDummySwitcher();
+	private readonly LabelSideSelector _labelSideSelector = new LabelSideSelector();
 	private readonly EdgeAndLayerConstraintEdgeReverser _edgeReverser = new EdgeAndLayerConstraintEdgeReverser();
 	private readonly DepthFirstCycleBreaker _cycleBreaker = new DepthFirstCycleBreaker();
 	private readonly LabelDummyInserter _labelDummyInserter = new LabelDummyInserter();
@@ -48,7 +52,8 @@ internal sealed class ElkLayered
 	private readonly ReversedEdgeRestorer _reversedEdgeRestorer = new ReversedEdgeRestorer();
 	private readonly SelfLoopPreProcessor _selfLoopPreProcessor = new SelfLoopPreProcessor();
 	private readonly OrthogonalEdgeRouter _edgeRouter;
-	private readonly EndLabelPreprocessor _endLabelPreprocessor;
+	private readonly RrkScratch _scratch;
+	private readonly EndLabelPreprocessor _endLabelPreprocessor = new EndLabelPreprocessor();
 	private readonly EndLabelSorter _endLabelSorter;
 	private readonly EndLabelPostprocessor _endLabelPostprocessor;
 
@@ -77,9 +82,9 @@ internal sealed class ElkLayered
 
 	public ElkLayered(RrkScratch scratch)
 	{
+		_scratch = scratch;
 		_portListSorter = new PortListSorter(scratch);
 		_edgeRouter = new OrthogonalEdgeRouter(scratch);
-		_endLabelPreprocessor = new EndLabelPreprocessor(scratch);
 		_endLabelSorter = new EndLabelSorter(scratch);
 		_endLabelPostprocessor = new EndLabelPostprocessor(scratch);
 		SortByInputModel = new SortByInputModelProcessor(scratch);
@@ -316,14 +321,23 @@ internal sealed class ElkLayered
 			case LayoutProcessor.InLayerConstraintProcessor:
 				_inLayerConstraints.Process(model, graph);
 				break;
+			case LayoutProcessor.LabelDummySwitcher:
+				_labelDummySwitcher.Process(model, graph);
+				break;
+			case LayoutProcessor.LabelSideSelector:
+				_labelSideSelector.Process(model, graph);
+				break;
 			case LayoutProcessor.OrthogonalEdgeRouter:
 				_edgeRouter.Process(model, graph, model.GraphRandom(graph));
 				break;
 			case LayoutProcessor.LongEdgeJoiner:
 				LongEdgeJoiner.Process(model, graph);
 				break;
+			case LayoutProcessor.LabelDummyRemover:
+				LabelDummyRemover.Process(model, graph);
+				break;
 			case LayoutProcessor.EndLabelPreprocessor:
-				_endLabelPreprocessor.Process(graph);
+				_endLabelPreprocessor.Process(_scratch, graph);
 				break;
 			case LayoutProcessor.EndLabelSorter:
 				_endLabelSorter.Process(graph);
