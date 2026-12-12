@@ -25,7 +25,7 @@ public sealed class OrthogonalRoutingTests
 		public Gap()
 		{
 			Generator = new OrthogonalRoutingGenerator(Scratch);
-			Generator.Configure(Spacing);
+			Generator.Configure(RoutingDirection.WestToEast, Spacing);
 			var model = Model;
 			model.Reset();
 			Graph = model.AddGraph(-1);
