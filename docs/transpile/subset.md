@@ -16,8 +16,9 @@ round the layering, `DepthFirstCycleBreaker`, `EdgeAndLayerConstraintEdgeReverse
 `LayerConstraintPostprocessor` and `ReversedEdgeRestorer`, the processors before crossing minimisation, and the node
 sizes, ports and margins of `LabelAndNodeSizeProcessor` with its `CellSystem`, `InnermostNodeMarginCalculator`,
 `LayerSizeAndGraphHeightCalculator` and `LGraphUtil`, the crossing counters and port distributors of crossing
-minimisation, and the tracks between two layers of `OrthogonalRoutingGenerator` with `HyperEdgeSegments`,
-`HyperEdgeCycleDetector`, `HyperEdgeSegmentSplitter` and `WestToEastRoutingStrategy`, so far.
+minimisation, the tracks between two layers of `OrthogonalRoutingGenerator` with `HyperEdgeSegments`,
+`HyperEdgeCycleDetector`, `HyperEdgeSegmentSplitter` and the routing direction strategies, and P5,
+`OrthogonalEdgeRouter`, so far.
 `tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and a sample of each
 construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
 results.

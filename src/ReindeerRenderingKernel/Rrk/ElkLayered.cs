@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
+using SplashTheMusical.Common;
+
 namespace SplashTheMusical.Layout.Rrk;
 
 /// <summary>
@@ -11,8 +13,8 @@ namespace SplashTheMusical.Layout.Rrk;
 /// the built ones are <see cref="GraphTransformer"/>, the graph properties of <see cref="CompoundGraphPreprocessor"/>,
 /// <see cref="LongEdgeSplitter"/>, <see cref="PortSideProcessor"/>, <see cref="PortListSorter"/>,
 /// <see cref="SortByInputModelProcessor"/>, <see cref="InLayerConstraintProcessor"/>, <see cref="LongEdgeJoiner"/>,
-/// <see cref="LabelAndNodeSizeProcessor"/>, <see cref="InnermostNodeMarginCalculator"/> and
-/// <see cref="LayerSizeAndGraphHeightCalculator"/>, and P1 and P2 with the processors round them:
+/// <see cref="LabelAndNodeSizeProcessor"/>, <see cref="InnermostNodeMarginCalculator"/>,
+/// <see cref="LayerSizeAndGraphHeightCalculator"/> and P5, <see cref="OrthogonalEdgeRouter"/>, and P1 and P2 with the processors round them:
 /// <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
 /// <see cref="LabelDummyInserter"/>, <see cref="LayerConstraintPreprocessor"/>, <see cref="NetworkSimplexLayerer"/>,
 /// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>. Those seven run only on a flat
@@ -21,11 +23,15 @@ namespace SplashTheMusical.Layout.Rrk;
 /// simplex needs a graph without such edges. <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of
 /// <see cref="DoLayout"/> are gaps too. So is <c>HierarchicalNodeResizingProcessor</c>, which in ELK moves a compound
 /// run's nodes back from their layers before the export, so the export of a flat compound run after P2 writes none of
-/// its nodes.
+/// its nodes. <see cref="OrthogonalEdgeRouter"/> draws from a source seeded with 1, the graph's <c>Random</c> without
+/// the draws of <c>LayerSweepCrossingMinimizer</c>, which is not built yet.
 /// </remarks>
 internal sealed class ElkLayered
 {
 	private const int FirstLength = 16;
+
+	/// <summary>The default of <c>randomSeed</c>, which mermaid does not set.</summary>
+	private const int RandomSeed = 1;
 
 	private readonly GraphConfigurator _configurator = new GraphConfigurator();
 	private readonly ComponentsProcessor _components = new ComponentsProcessor();
@@ -42,6 +48,8 @@ internal sealed class ElkLayered
 	private readonly NetworkSimplexLayerer _layerer = new NetworkSimplexLayerer();
 	private readonly LayerConstraintPostprocessor _layerConstraintPostprocessor = new LayerConstraintPostprocessor();
 	private readonly ReversedEdgeRestorer _reversedEdgeRestorer = new ReversedEdgeRestorer();
+	private readonly OrthogonalEdgeRouter _edgeRouter;
+	private readonly JavaRandom _random = new JavaRandom(RandomSeed);
 
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
 	public readonly SortByInputModelProcessor SortByInputModel;
@@ -63,6 +71,7 @@ internal sealed class ElkLayered
 	public ElkLayered(RrkScratch scratch)
 	{
 		_portListSorter = new PortListSorter(scratch);
+		_edgeRouter = new OrthogonalEdgeRouter(scratch);
 		SortByInputModel = new SortByInputModelProcessor(scratch);
 	}
 
@@ -294,6 +303,10 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.InLayerConstraintProcessor:
 				_inLayerConstraints.Process(model, graph);
+				break;
+			case LayoutProcessor.OrthogonalEdgeRouter:
+				_random.SetSeed(RandomSeed);
+				_edgeRouter.Process(model, graph, _random);
 				break;
 			case LayoutProcessor.LongEdgeJoiner:
 				LongEdgeJoiner.Process(model, graph);
