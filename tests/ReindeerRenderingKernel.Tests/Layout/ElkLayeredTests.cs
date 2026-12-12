@@ -498,4 +498,42 @@ public sealed class ElkLayeredTests
 		(model.NodeX[n], model.NodeY[n]).Should().Be((10.0, 20.0));
 		model.Side(p).Should().Be(PortSide.East);
 	}
+
+	[Test]
+	public void TheResizerMovesEachLayersNodesToTheLayerlessNodesAndTakesThePaddingOffTheActualSizeAgain()
+	{
+		var model = new RrkModel();
+		var graph = model.AddGraph(-1);
+		var nodes = new int[3];
+		for (var l = 0; l < 2; l++)
+		{
+			var layer = model.AddLayer(graph);
+			model.Lists.Add(model.Layers(graph), layer);
+		}
+
+		var layers = Items(model, model.Layers(graph));
+		for (var i = 0; i < nodes.Length; i++)
+		{
+			nodes[i] = model.AddNode(graph);
+			model.SetLayer(nodes[i], layers[i == 0 ? 0 : 1]);
+		}
+
+		model.GraphWidth[graph] = 0.1;
+		model.GraphHeight[graph] = 10.3;
+		model.GraphPadding[graph * 4 + RrkModel.Left] = 12;
+		model.GraphPadding[graph * 4 + RrkModel.Right] = 12;
+		model.GraphPadding[graph * 4 + RrkModel.Top] = 12.3;
+		model.GraphPadding[graph * 4 + RrkModel.Bottom] = 12.7;
+
+		HierarchicalNodeResizingProcessor.Process(model, graph);
+
+		VerifyEquivalent(Items(model, model.LayerlessNodes(graph)), nodes);
+		VerifyEquivalent(nodes.Select(model.Layer).ToArray(), new[] { -1, -1, -1 });
+		model.Lists.Count(model.Layers(graph)).Should().Be(0);
+		VerifyEquivalent(layers.Select(l => model.Lists.Count(model.LayerNodes(l))).ToArray(), new[] { 0, 0 });
+
+		// (0.1 + 12 + 12) - 12 - 12 and (10.3 + 12.3 + 12.7) - 12.3 - 12.7 round away from the sizes they started from.
+		model.GraphWidth[graph].Should().Be(0.10000000000000142);
+		model.GraphHeight[graph].Should().Be(10.299999999999997);
+	}
 }
