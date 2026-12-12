@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 25;
+	public const int Count = 26;
 
 	public static int Run(int index) => index switch
 	{
@@ -39,7 +39,8 @@ internal static class TranspileProbe
 		21 => Driver(),
 		22 => PreOrder(),
 		23 => Sizes(),
-		_ => Cycles(),
+		24 => Cycles(),
+		_ => Counters(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -959,6 +960,142 @@ internal static class TranspileProbe
 		}
 
 		return sum;
+	}
+
+	/// <summary>
+	/// The crossing counters and both port distributors on a graph of four layers with in-layer edges, swept forwards and
+	/// backwards, with the counts in both orders of two ports and two nodes.
+	/// </summary>
+	private static int Counters()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var lists = model.Lists;
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			var layerCount = 4;
+			for (var l = 0; l < layerCount; l++)
+			{
+				var layer = model.AddLayer(graph);
+				lists.Add(model.Layers(graph), layer);
+				var nodes = 3 + (l + round) % 3;
+				for (var n = 0; n < nodes; n++)
+				{
+					var node = model.AddNode(graph);
+					model.SetPortConstraints(node, PortConstraints.FixedSide);
+					model.SetLayer(node, layer);
+					var east = (n + l) % 3 + 1;
+					var west = (n * 2 + l + round) % 3 + 1;
+					for (var p = 0; p < east + west; p++)
+					{
+						var port = model.AddPort();
+						model.SetSide(port, p < east ? PortSide.East : PortSide.West);
+						model.SetNode(port, node);
+					}
+				}
+			}
+
+			var layers = model.Layers(graph);
+			var arcLayer = model.LayerNodes(lists.Get(layers, 1 + round));
+			var arc = model.AddEdge();
+			model.SetSource(arc, lists.Get(model.Ports(lists.Get(arcLayer, 0)), 0));
+			model.SetTarget(arc, lists.Get(model.Ports(lists.Get(arcLayer, lists.Count(arcLayer) - 1)), 0));
+			for (var l = 0; l + 1 < layerCount; l++)
+			{
+				var right = model.LayerNodes(lists.Get(layers, l + 1));
+				var left = model.LayerNodes(lists.Get(layers, l));
+				var k = 0;
+				for (var n = 0; n < lists.Count(left); n++)
+				{
+					var ports = model.Ports(lists.Get(left, n));
+					for (var p = 0; p < lists.Count(ports); p++)
+					{
+						var source = lists.Get(ports, p);
+						if (model.Side(source) != PortSide.East || model.Degree(source) > 0)
+							continue;
+						k++;
+						var targetNode = lists.Get(right, (k * 7 + round) % lists.Count(right));
+						var target = lists.Get(model.Ports(targetNode), lists.Count(model.Ports(targetNode)) - 1 - (k % 2));
+						if (model.Side(target) != PortSide.West || model.Degree(target) > 0 || k % 5 == 0)
+							continue;
+						var edge = model.AddEdge();
+						model.SetSource(edge, source);
+						model.SetTarget(edge, target);
+					}
+				}
+			}
+
+			var order = model.ToNodeArray(graph);
+			var counter = new AllCrossingsCounter(scratch, order);
+			var distributor = round == 0 ? NodeRelativePortDistributor.Create(scratch, layerCount) : LayerTotalPortDistributor.Create(scratch, layerCount);
+			InitializeCounting(model, order, counter, distributor);
+			sum = Mix(sum, counter.CountAllCrossings(order));
+			for (var i = 1; i < layerCount; i++)
+			{
+				distributor.DistributePortsWhileSweeping(order, i, true);
+				sum = Mix(sum, counter.CountAllCrossings(order));
+			}
+
+			for (var i = layerCount - 2; i >= 0; i--)
+			{
+				distributor.DistributePortsWhileSweeping(order, i, false);
+				sum = Mix(sum, counter.CountAllCrossings(order));
+			}
+
+			for (var port = 0; port < model.PortCount; port++)
+			{
+				sum = Mix(sum, Code(distributor.PortRanks[model.PortId[port]]));
+				sum = Mix(sum, model.PortIndex(port));
+			}
+
+			var pair = new CrossingsCounter(scratch, new int[model.PortCount]);
+			var first = lists.Get(order, 0);
+			pair.InitForCountingBetween(first, lists.Get(order, 1));
+			var upper = lists.Get(model.Ports(lists.Get(first, 0)), 0);
+			var lower = lists.Get(model.Ports(lists.Get(first, 1)), 0);
+			pair.CountCrossingsBetweenPortsInBothOrders(upper, lower);
+			sum = Mix(sum, pair.UpperLowerCrossings * 100 + pair.LowerUpperCrossings);
+			var middle = lists.Get(order, 1 + round);
+			pair.InitPortPositionsForInLayerCrossings(middle, PortSide.East);
+			pair.CountInLayerCrossingsBetweenNodesInBothOrders(lists.Get(middle, 0), lists.Get(middle, 1), PortSide.East);
+			sum = Mix(sum, pair.UpperLowerCrossings * 100 + pair.LowerUpperCrossings);
+			sum = Mix(sum, pair.CountInLayerCrossingsOnSide(middle, PortSide.East));
+			sum = Mix(sum, pair.CountCrossingsBetweenLayers(lists.Get(order, 2), lists.Get(order, 3)));
+		}
+
+		return sum;
+	}
+
+	/// <summary>Walks the node order as ELK's <c>IInitializable.init</c> does for the counter and then the distributor.</summary>
+	private static void InitializeCounting(RrkModel model, int order, AllCrossingsCounter counter, AbstractBarycenterPortDistributor distributor)
+	{
+		var lists = model.Lists;
+		for (var l = 0; l < lists.Count(order); l++)
+		{
+			var layer = lists.Get(order, l);
+			model.LayerId[model.Layer(lists.Get(layer, 0))] = l;
+			distributor.InitAtLayerLevel(l, order);
+			for (var n = 0; n < lists.Count(layer); n++)
+			{
+				counter.InitAtNodeLevel(l, n, order);
+				distributor.InitAtNodeLevel(l, n, order);
+				var ports = model.Ports(lists.Get(layer, n));
+				for (var p = 0; p < lists.Count(ports); p++)
+				{
+					counter.InitAtPortLevel(l, n, p, order);
+					distributor.InitAtPortLevel(l, n, p, order);
+					var port = lists.Get(ports, p);
+					for (var e = 0; e < model.Degree(port); e++)
+						counter.InitAtEdgeLevel(l, n, p, e, model.ConnectedEdge(port, e), order);
+				}
+			}
+		}
+
+		counter.InitAfterTraversal();
+		distributor.InitAfterTraversal();
 	}
 }
 

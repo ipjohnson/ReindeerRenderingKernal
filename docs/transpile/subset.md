@@ -15,7 +15,8 @@ layering, `LabelDummyInserter`, `NetworkSimplex` and `NetworkSimplexLayerer`, th
 round the layering, `DepthFirstCycleBreaker`, `EdgeAndLayerConstraintEdgeReverser`, `LayerConstraintPreprocessor`,
 `LayerConstraintPostprocessor` and `ReversedEdgeRestorer`, the processors before crossing minimisation, and the node
 sizes, ports and margins of `LabelAndNodeSizeProcessor` with its `CellSystem`, `InnermostNodeMarginCalculator`,
-`LayerSizeAndGraphHeightCalculator` and `LGraphUtil`, so far.
+`LayerSizeAndGraphHeightCalculator` and `LGraphUtil`, and the crossing counters and port distributors of crossing
+minimisation, so far.
 `tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and a sample of each
 construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
 results.
@@ -283,8 +284,9 @@ Each of these has a lowering to write here and to emit before code uses it. The 
   and on a graph whose feasible tree it improves, with the label dummies and layers of a graph of two components, the
   reversed edges and layers of a graph with a cycle, a `FIRST` node and two separate dummies, twice on one model,
   the processors before crossing minimisation from the layers to the join of long edges, on a graph of 9 nodes and
-  one of 49, and the sizes, ports, margins and places of a layer's nodes, twice on one model. The Java test also
-  holds the transpiled `JavaRandom` to the JDK's own `java.util.Random`, `nextLong` and `setSeed` included.
+  one of 49, the sizes, ports, margins and places of a layer's nodes, twice on one model, and the crossing counters
+  and both port distributors on a graph of four layers with an in-layer edge, swept forwards and backwards. The Java
+  test also holds the transpiled `JavaRandom` to the JDK's own `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one
   number nothing. A typed array per `stackalloc` allocated and was the slowest form on Node by a wide margin, and the

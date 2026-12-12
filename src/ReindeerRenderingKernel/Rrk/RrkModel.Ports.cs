@@ -22,6 +22,9 @@ internal sealed partial class RrkModel
 	public double[] PortAnchorY = new double[FirstLength];
 	public double[] PortMargin = new double[FirstLength * 4];
 
+	/// <summary>Each port's <c>id</c>, a number a processor sets for its own use, 0 for a new port as in Java.</summary>
+	public int[] PortId = new int[FirstLength];
+
 	public int PortCount => _portCount;
 
 	/// <summary>A new <c>LPort</c> on no node, of side <see cref="PortSide.Undefined"/>, without edges.</summary>
@@ -46,6 +49,7 @@ internal sealed partial class RrkModel
 		PortAnchorX[port] = 0.0;
 		PortAnchorY[port] = 0.0;
 		Array.Fill(PortMargin, 0.0, port * 4, 4);
+		PortId[port] = 0;
 		_portCount = port + 1;
 		return port;
 	}
@@ -131,6 +135,66 @@ internal sealed partial class RrkModel
 
 	public int NetFlow(int port) => Lists.Count(_portIncoming[port]) - Lists.Count(_portOutgoing[port]);
 
+	/// <summary>
+	/// The edge at <paramref name="index"/> of the port's incoming edges followed by its outgoing ones, the order of
+	/// <c>LPort.getConnectedEdges</c>, for an index under <see cref="Degree"/>.
+	/// </summary>
+	public int ConnectedEdge(int port, int index)
+	{
+		var incoming = _portIncoming[port];
+		var incomingCount = Lists.Count(incoming);
+		return index < incomingCount ? Lists.Get(incoming, index) : Lists.Get(_portOutgoing[port], index - incomingCount);
+	}
+
+	/// <summary>
+	/// The index in the node's port list of the first port of the side's view, as <c>LNode.getPortSideView</c> finds it:
+	/// the last run of ports of that side, or an empty view at 0 when there is none.
+	/// </summary>
+	public int PortSideStart(int node, PortSide side)
+	{
+		var ports = _nodePorts[node];
+		var count = Lists.Count(ports);
+		var start = 0;
+		var first = 0;
+		var current = PortSide.North;
+		for (var i = 0; i < count; i++)
+		{
+			var portSide = Side(Lists.Get(ports, i));
+			if (portSide != current)
+			{
+				if (first != i && current == side)
+					start = first;
+				current = portSide;
+				first = i;
+			}
+		}
+
+		return current == side ? first : start;
+	}
+
+	/// <summary>The index after the last port of the side's view that <see cref="PortSideStart"/> begins.</summary>
+	public int PortSideEnd(int node, PortSide side)
+	{
+		var ports = _nodePorts[node];
+		var count = Lists.Count(ports);
+		var end = 0;
+		var first = 0;
+		var current = PortSide.North;
+		for (var i = 0; i < count; i++)
+		{
+			var portSide = Side(Lists.Get(ports, i));
+			if (portSide != current)
+			{
+				if (first != i && current == side)
+					end = i;
+				current = portSide;
+				first = i;
+			}
+		}
+
+		return current == side ? count : end;
+	}
+
 	/// <summary>The port's index in its node's port list, or -1, as <c>LPort.getIndex</c>.</summary>
 	public int PortIndex(int port)
 	{
@@ -156,5 +220,6 @@ internal sealed partial class RrkModel
 		PortAnchorX = RrkScratch.GrowDoubles(PortAnchorX, length);
 		PortAnchorY = RrkScratch.GrowDoubles(PortAnchorY, length);
 		PortMargin = RrkScratch.GrowDoubles(PortMargin, length * 4);
+		PortId = RrkScratch.GrowInts(PortId, length);
 	}
 }

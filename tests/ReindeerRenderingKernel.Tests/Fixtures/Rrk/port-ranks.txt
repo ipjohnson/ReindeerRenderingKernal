@@ -1,0 +1,115 @@
+# The port ranks and port orders of NodeRelativePortDistributor and LayerTotalPortDistributor on the probes
+# order-tie.txt and ports.txt of tests/SplashTheMusical.Conformance/Fixtures/elk-probes. A probe's layers and port lists
+# are ELK's after SortByInputModelProcessor, as `node tools/oracle/elk-probe.mjs --log --layout N <probe>` prints them.
+# Port i of node x is written xi. The ranks and orders were computed by hand from ELK's arithmetic in doubles, as elkjs
+# runs it, and are written as the shortest text that reads back as the double.
+#
+# probe	<file>	<layout>
+# layer	<the layer's nodes in order>
+# ports	<node>	<the side of each port in its list>
+# edge	<source port>	<target port>
+# ranks	<distributor>	<port type>	<layer index>	<port>=<rank>...
+# sweep	<distributor>	<forward or backward>	<free layer index>	<node>=<its ports after the sweep>...
+
+probe	order-tie.txt	1
+layer	a
+layer	b	c
+ports	a	east	east
+ports	b	west
+ports	c	west
+edge	a0	c0
+edge	a1	b0
+ranks	node-relative	output	0	a0=0.3333333333333333	a1=0.6666666666666666
+ranks	node-relative	input	1	b0=0.5	c0=1.5
+ranks	layer-total	output	0	a0=1	a1=2
+ranks	layer-total	input	1	b0=1	c0=2
+sweep	node-relative	forward	1	a=a1,a0	b=b0	c=c0
+sweep	node-relative	backward	0	a=a1,a0	b=b0	c=c0
+sweep	layer-total	forward	1	a=a1,a0	b=b0	c=c0
+sweep	layer-total	backward	0	a=a1,a0	b=b0	c=c0
+
+probe	order-tie.txt	2
+layer	a
+layer	c	b
+ports	a	east	east
+ports	c	west
+ports	b	west
+edge	a0	b0
+edge	a1	c0
+ranks	node-relative	output	0	a0=0.3333333333333333	a1=0.6666666666666666
+ranks	node-relative	input	1	c0=0.5	b0=1.5
+ranks	layer-total	output	0	a0=1	a1=2
+ranks	layer-total	input	1	c0=1	b0=2
+sweep	node-relative	forward	1	a=a1,a0	c=c0	b=b0
+sweep	node-relative	backward	0	a=a1,a0	c=c0	b=b0
+sweep	layer-total	forward	1	a=a1,a0	c=c0	b=b0
+sweep	layer-total	backward	0	a=a1,a0	c=c0	b=b0
+
+probe	order-tie.txt	3
+layer	a	b
+layer	c	d
+ports	a	east	east
+ports	b	east	east
+ports	c	west	west
+ports	d	west	west
+edge	a0	c1
+edge	a1	d1
+edge	b0	d0
+edge	b1	c0
+ranks	node-relative	output	0	a0=0.3333333333333333	a1=0.6666666666666666	b0=1.3333333333333333	b1=1.6666666666666665
+ranks	node-relative	input	1	c0=0.6666666666666667	c1=0.3333333333333334	d0=1.6666666666666667	d1=1.3333333333333335
+ranks	layer-total	output	0	a0=1	a1=2	b0=3	b1=4
+ranks	layer-total	input	1	c0=2	c1=1	d0=4	d1=3
+sweep	node-relative	forward	1	a=a0,a1	b=b1,b0	c=c0,c1	d=d0,d1
+sweep	node-relative	backward	0	a=a0,a1	b=b1,b0	c=c0,c1	d=d0,d1
+sweep	layer-total	forward	1	a=a0,a1	b=b1,b0	c=c0,c1	d=d0,d1
+sweep	layer-total	backward	0	a=a0,a1	b=b1,b0	c=c0,c1	d=d0,d1
+
+probe	ports.txt	1
+layer	a
+layer	b	c	d
+ports	a	east	east	east
+ports	b	west
+ports	c	west
+ports	d	west
+edge	a0	b0
+edge	a1	c0
+edge	a2	d0
+ranks	node-relative	output	0	a0=0.25	a1=0.5	a2=0.75
+ranks	node-relative	input	1	b0=0.5	c0=1.5	d0=2.5
+ranks	layer-total	output	0	a0=1	a1=2	a2=3
+ranks	layer-total	input	1	b0=1	c0=2	d0=3
+sweep	node-relative	forward	1	a=a0,a1,a2	b=b0	c=c0	d=d0
+sweep	layer-total	backward	0	a=a0,a1,a2	b=b0	c=c0	d=d0
+
+probe	ports.txt	2
+layer	a
+layer	b	c
+ports	a	east	east
+ports	b	west
+ports	c	west
+edge	a0	b0
+edge	a1	c0
+ranks	node-relative	output	0	a0=0.3333333333333333	a1=0.6666666666666666
+ranks	node-relative	input	1	b0=0.5	c0=1.5
+ranks	layer-total	output	0	a0=1	a1=2
+ranks	layer-total	input	1	b0=1	c0=2
+sweep	node-relative	forward	1	a=a0,a1	b=b0	c=c0
+sweep	layer-total	backward	0	a=a0,a1	b=b0	c=c0
+
+probe	ports.txt	3
+layer	a
+layer	b	c	d
+ports	a	east	east	east
+ports	b	west
+ports	c	west
+ports	d	west
+edge	a0	b0
+edge	a1	c0
+edge	a2	d0
+ranks	node-relative	output	0	a0=0.25	a1=0.5	a2=0.75
+ranks	node-relative	input	1	b0=0.5	c0=1.5	d0=2.5
+ranks	layer-total	output	0	a0=1	a1=2	a2=3
+ranks	layer-total	input	1	b0=1	c0=2	d0=3
+sweep	node-relative	backward	0	a=a0,a1,a2	b=b0	c=c0	d=d0
+sweep	layer-total	forward	1	a=a0,a1,a2	b=b0	c=c0	d=d0

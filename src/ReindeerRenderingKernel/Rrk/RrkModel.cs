@@ -263,6 +263,27 @@ internal sealed partial class RrkModel
 	/// <summary>The list of the layer's nodes in their order.</summary>
 	public int LayerNodes(int layer) => _layerNodes[layer];
 
+	/// <summary>
+	/// A new list of new lists, one per layer of the graph in its order, each with the layer's nodes in their order, as
+	/// <c>LGraph.toNodeArray</c> makes an <c>LNode[][]</c>. A change to it leaves the layers as they are.
+	/// </summary>
+	public int ToNodeArray(int graph)
+	{
+		var lists = Lists;
+		var layers = _graphLayers[graph];
+		var array = lists.Create();
+		for (var l = 0; l < lists.Count(layers); l++)
+		{
+			var nodes = _layerNodes[lists.Get(layers, l)];
+			var copy = lists.Create();
+			for (var n = 0; n < lists.Count(nodes); n++)
+				lists.Add(copy, lists.Get(nodes, n));
+			lists.Add(array, copy);
+		}
+
+		return array;
+	}
+
 	/// <summary>The layer's index in its graph's layers, or -1, as <c>Layer.getIndex</c>.</summary>
 	public int LayerIndex(int layer) => Lists.IndexOf(_graphLayers[_layerGraph[layer]], layer);
 
