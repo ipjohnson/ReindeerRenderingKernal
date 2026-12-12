@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 29;
+	public const int Count = 30;
 
 	public static int Run(int index) => index switch
 	{
@@ -43,7 +43,8 @@ internal static class TranspileProbe
 		25 => Counters(),
 		26 => Alignments(),
 		27 => Tracks(),
-		_ => Barycenter(),
+		28 => Barycenter(),
+		_ => Sweep(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1154,6 +1155,81 @@ internal static class TranspileProbe
 		sum = Mix(sum, log.Count);
 		for (var i = 0; i < log.Count; i++)
 			sum = Mix(sum, (int)log.Draw(i) + log.Source(i) * 10);
+		return sum;
+	}
+
+	/// <summary>
+	/// The layer sweep on a graph of three layers with an in-layer edge and a self loop, which the self-loop
+	/// preprocessor hides first: without model order and seed 5, then with model order and seed 2, on one scratch.
+	/// </summary>
+	private static int Sweep()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var log = new JavaRandomLog();
+		model.RandomLog = log;
+		var sum = 0;
+		for (var run = 0; run < 2; run++)
+		{
+			model.Reset();
+			log.Clear();
+			var lists = model.Lists;
+			var graph = model.AddGraph(-1);
+			model.SetGraphHierarchy(graph, HierarchyHandling.IncludeChildren);
+			model.SetConsidersModelOrder(graph, run == 1);
+			model.SetThoroughness(graph, 5 + run);
+			for (var l = 0; l < 3; l++)
+			{
+				var layer = model.AddLayer(graph);
+				lists.Add(model.Layers(graph), layer);
+				for (var n = 0; n < 4; n++)
+				{
+					var node = model.AddNode(graph);
+					model.SetPortConstraints(node, PortConstraints.Free);
+					lists.Add(model.LayerlessNodes(graph), node);
+					model.SetLayer(node, layer);
+				}
+			}
+
+			var layers = model.Layers(graph);
+			for (var l = 0; l < 2; l++)
+			{
+				var left = model.LayerNodes(lists.Get(layers, l));
+				var right = model.LayerNodes(lists.Get(layers, l + 1));
+				for (var n = 0; n < 4; n++)
+				{
+					BarycenterEdge(model, lists.Get(left, n), lists.Get(right, (n * 3 + l + 1) % 4));
+					BarycenterEdge(model, lists.Get(left, n), lists.Get(right, (n + 2 + l) % 4));
+				}
+			}
+
+			var middle = model.LayerNodes(lists.Get(layers, 1));
+			BarycenterEdge(model, lists.Get(middle, 0), lists.Get(middle, 3));
+			BarycenterEdge(model, lists.Get(middle, 1), lists.Get(middle, 1));
+			new SelfLoopPreProcessor().Process(model, graph);
+			model.NewGraphRandom(graph, run == 0 ? 5 : 2);
+			new LayerSweepCrossingMinimizer(scratch).Process(graph);
+
+			for (var l = 0; l < 3; l++)
+			{
+				var nodes = model.LayerNodes(lists.Get(layers, l));
+				for (var n = 0; n < lists.Count(nodes); n++)
+				{
+					var node = lists.Get(nodes, n);
+					sum = Mix(sum, node);
+					sum = Mix(sum, model.NodeId[node]);
+					sum = Mix(sum, (int)model.NodePortConstraints(node));
+					var ports = model.Ports(node);
+					for (var p = 0; p < lists.Count(ports); p++)
+						sum = Mix(sum, lists.Get(ports, p));
+				}
+			}
+
+			sum = Mix(sum, log.Count);
+			for (var i = 0; i < log.Count; i++)
+				sum = Mix(sum, (int)log.Draw(i));
+		}
+
 		return sum;
 	}
 

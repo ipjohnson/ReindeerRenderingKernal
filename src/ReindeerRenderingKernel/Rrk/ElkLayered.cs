@@ -15,10 +15,11 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <see cref="LayerSizeAndGraphHeightCalculator"/>, and P1 and P2 with the processors round them:
 /// <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
 /// <see cref="LabelDummyInserter"/>, <see cref="LayerConstraintPreprocessor"/>, <see cref="NetworkSimplexLayerer"/>,
-/// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>. Those seven run only on a flat
-/// run, a separate container's or one whose root has no nested graph. On a nested run they are gaps still, because the
-/// compound graph preprocessor does not yet cut the edges across a container's border into segments, and the network
-/// simplex needs a graph without such edges. <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of
+/// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>, the hiding half of
+/// <see cref="SelfLoopPreProcessor"/>, and P3, <see cref="LayerSweepCrossingMinimizer"/>. Those nine run only on a flat run, a separate container's or one whose
+/// root has no nested graph. On a nested run they are gaps still, because the compound graph preprocessor does not yet
+/// cut the edges across a container's border into segments, and the network simplex needs a graph without such edges.
+/// The greedy switch of a separate run is a gap too. <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of
 /// <see cref="DoLayout"/> are gaps too. So is <c>HierarchicalNodeResizingProcessor</c>, which in ELK moves a compound
 /// run's nodes back from their layers before the export, so the export of a flat compound run after P2 writes none of
 /// its nodes.
@@ -42,9 +43,13 @@ internal sealed class ElkLayered
 	private readonly NetworkSimplexLayerer _layerer = new NetworkSimplexLayerer();
 	private readonly LayerConstraintPostprocessor _layerConstraintPostprocessor = new LayerConstraintPostprocessor();
 	private readonly ReversedEdgeRestorer _reversedEdgeRestorer = new ReversedEdgeRestorer();
+	private readonly SelfLoopPreProcessor _selfLoopPreProcessor = new SelfLoopPreProcessor();
 
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
 	public readonly SortByInputModelProcessor SortByInputModel;
+
+	/// <summary>P3, which a test reads the holders of.</summary>
+	public readonly LayerSweepCrossingMinimizer CrossingMinimizer;
 
 	/// <summary>The layouts of <c>BKNodePlacer</c>, which no processor of the driver runs yet.</summary>
 	public readonly BKNodePlacer NodePlacer;
@@ -68,6 +73,7 @@ internal sealed class ElkLayered
 		_portListSorter = new PortListSorter(scratch);
 		SortByInputModel = new SortByInputModelProcessor(scratch);
 		NodePlacer = new BKNodePlacer(scratch);
+		CrossingMinimizer = new LayerSweepCrossingMinimizer(scratch);
 	}
 
 	/// <summary>The number of processors run since <see cref="StartTrace"/>.</summary>
@@ -316,6 +322,9 @@ internal sealed class ElkLayered
 			case LayoutProcessor.EdgeAndLayerConstraintEdgeReverser:
 				_edgeReverser.Process(model, graph);
 				break;
+			case LayoutProcessor.SelfLoopPreprocessor:
+				_selfLoopPreProcessor.Process(model, graph);
+				break;
 			case LayoutProcessor.DepthFirstCycleBreaker:
 				_cycleBreaker.Process(model, graph);
 				break;
@@ -330,6 +339,9 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.LayerConstraintPostprocessor:
 				_layerConstraintPostprocessor.Process(model, graph);
+				break;
+			case LayoutProcessor.LayerSweepCrossingMinimizer:
+				CrossingMinimizer.Process(graph);
 				break;
 			case LayoutProcessor.ReversedEdgeRestorer:
 				_reversedEdgeRestorer.Process(model, graph);
