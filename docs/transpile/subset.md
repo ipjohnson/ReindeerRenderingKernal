@@ -6,8 +6,8 @@ construct. The owner set the direction on 2026-12-10: C# stays the source and ke
 `stackalloc` are in the subset.
 
 `src/SplashTheMusical.Common` holds the helpers of the layered engine of
-[the ELK port's design](../layered-layout/elk-port-design.md): `JavaRandom` with `JavaLong`, `StableSort` and
-`JavaMath`. The engine itself is written in the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, which holds
+[the ELK port's design](../layered-layout/elk-port-design.md): `JavaRandom` with `JavaLong` and the log of its draws,
+`StableSort` and `JavaMath`. The engine itself is written in the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, which holds
 `RrkScratch`, the graph model it owns, `RrkModel` with its lists and `Spacings`, ELK's graph as mermaid gives it,
 `RrkGraph`, its import and export, `ElkGraphImporter` and `ElkGraphLayoutTransferrer`, the drivers that pick and
 run each graph's processors, `GraphConfigurator`, `AlgorithmAssembler`, `ElkLayered` and `GraphTransformer`, the
@@ -15,11 +15,11 @@ layering, `LabelDummyInserter`, `NetworkSimplex` and `NetworkSimplexLayerer`, th
 round the layering, `DepthFirstCycleBreaker`, `EdgeAndLayerConstraintEdgeReverser`, `LayerConstraintPreprocessor`,
 `LayerConstraintPostprocessor` and `ReversedEdgeRestorer`, the processors before crossing minimisation, the node
 sizes, ports and margins of `LabelAndNodeSizeProcessor` with its `CellSystem`, `InnermostNodeMarginCalculator`,
-`LayerSizeAndGraphHeightCalculator` and `LGraphUtil`, the crossing counters and port distributors of crossing
-minimisation, Brandes and Köpf's four layouts of `BKNodePlacer` with `NeighborhoodInformation`, `BKAligner`,
-`BKAlignedLayout`, `BKCompactor` and `ThresholdStrategy`, the tracks between two layers of
-`OrthogonalRoutingGenerator` with `HyperEdgeSegments`, `HyperEdgeCycleDetector`, `HyperEdgeSegmentSplitter` and the
-routing direction strategies, and P5, `OrthogonalEdgeRouter`, so far.
+`LayerSizeAndGraphHeightCalculator` and `LGraphUtil`, the crossing counters, port distributors, barycenter heuristic
+and constraint resolver of crossing minimisation, Brandes and Köpf's four layouts of `BKNodePlacer` with
+`NeighborhoodInformation`, `BKAligner`, `BKAlignedLayout`, `BKCompactor` and `ThresholdStrategy`, the tracks between
+two layers of `OrthogonalRoutingGenerator` with `HyperEdgeSegments`, `HyperEdgeCycleDetector`,
+`HyperEdgeSegmentSplitter` and the routing direction strategies, and P5, `OrthogonalEdgeRouter`, so far.
 `tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and a sample of each
 construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
 results.
@@ -288,12 +288,13 @@ Each of these has a lowering to write here and to emit before code uses it. The 
   reversed edges and layers of a graph with a cycle, a `FIRST` node and two separate dummies, twice on one model,
   the processors before crossing minimisation from the layers to the join of long edges, on a graph of 9 nodes and
   one of 49, the sizes, ports, margins and places of a layer's nodes, twice on one model, the crossing counters and
-  both port distributors on a graph of four layers with an in-layer edge, swept forwards and backwards, the four
-  layouts of Brandes and Köpf and each fixed alignment of a graph with a type 1 conflict, two classes and an inline
-  label dummy, with and without edge straightening, on one scratch, and the tracks of a layer gap with a straight
-  edge, a crossing, a critical cycle that a random draw and a split break and a segment of west ports alone, twice on
-  one generator. The Java test also holds the transpiled `JavaRandom` to the JDK's own `java.util.Random`, `nextLong`
-  and `setSeed` included.
+  both port distributors on a graph of four layers with an in-layer edge, swept forwards and backwards, the barycenter
+  heuristic and constraint resolver with their draws on a graph of three layers with an in-layer edge, a self loop and
+  two successor constraints, the four layouts of Brandes and Köpf and each fixed alignment of a graph with a type 1
+  conflict, two classes and an inline label dummy, with and without edge straightening, on one scratch, and the tracks
+  of a layer gap with a straight edge, a crossing, a critical cycle that a random draw and a split break and a segment
+  of west ports alone, twice on one generator. The Java test also holds the transpiled `JavaRandom` to the JDK's own
+  `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one
   number nothing. A typed array per `stackalloc` allocated and was the slowest form on Node by a wide margin, and the
