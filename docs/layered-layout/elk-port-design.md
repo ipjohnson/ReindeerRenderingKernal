@@ -473,7 +473,7 @@ comment and not an `import`. The new engine drops the branches for options merma
 | Node sizes and margins | 3,069 | inside labels, minimum size, free and fixed-side ports | 900 |
 | P4 Brandes and Köpf | 1,078 | all | 1,050 |
 | P5 orthogonal routing | 1,237 | all | 1,150 |
-| Self loops | 1,797 | orthogonal, `EQUALLY` | 1,350 |
+| Self loops | 1,797 | orthogonal, the three distributions | 1,350 |
 | Labels | 1,045 | all | 1,000 |
 | Subset helpers: `JavaRandom`, `StableSort`, `JavaMath`, scratch | none | new | 400 |
 | **Total** | **20,354** | | **about 15,000** |
@@ -667,6 +667,15 @@ external ports to row 21. The calls `rrk-exact.txt` lists under #720 without a s
 runs whole, because the offset of `BKNodePlacer`'s balanced layout is then the engine's own. They stay listed for the
 tests that hold stages at ELK's logged state.
 
+Row 19 met its target on the flat calls: on all 49 flat calls with a self loop, each end of each self loop is on ELK's
+side of its node at ELK's place along it. Of the 39 upstream and hand-written calls with a self loop, 31 are flat and 8
+nested, and of the 21 third-party ones, 18 are flat and 3 nested. The nested calls wait for rows 21 and 24, as the driver
+does not yet layer a nested run. Mermaid sets
+`edgeRouting.selfLoopDistribution` to `EQUALLY` on the root only. It is an option of nodes, and ELK reads it from the
+node, so every node of mermaid's graphs has the default, `NORTH`, and `STACKED` ordering. The recordings agree: the four
+loops of `state/mermaider-compat-state-multiple-self-loops` are stacked on one side. Row 19 ports all three
+distributions and all three orderings, and the unit tests hold the ones mermaid does not reach.
+
 Row 21 met its targets on the 490 recorded nested calls without a separate run. Every node of every graph is in ELK's
 layer: the root's held to the logs after `SortByInputModelProcessor`, and a nested graph's, which ELK does not log, to
 the layers its children and centre labels take in the recording after `LabelDummySwitcher`. S1 holds on every call with
@@ -678,4 +687,3 @@ ELK's layout test does, so the test sees the segments. ELK transposes a node's `
 direction and not a graph's, so in a graph laid out `DOWN` or `UP` the resizer bounds the internal x, the input's
 height, by the minimum width, and the port keeps that. The row also fixed `TransitiveOrdering`, which read its rows
 before a lookup could grow them and failed on a sort of more than 16 ports.
-

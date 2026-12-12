@@ -36,6 +36,15 @@ internal sealed partial class RrkModel
 	/// <summary>The spacings between nodes by their types, which <c>GraphConfigurator</c> gives every graph.</summary>
 	public readonly Spacings NodeTypeSpacings;
 
+	/// <summary>The self loops of the nodes that have any, which <see cref="SelfLoopPreProcessor"/> takes out of the graph.</summary>
+	public readonly SelfLoopHolder SelfLoopHolders;
+
+	public readonly SelfHyperLoop SelfHyperLoops;
+
+	public readonly SelfLoopPort SelfLoopPorts;
+
+	public readonly SelfLoopEdge SelfLoopEdges;
+
 	private int _graphCount;
 	private int[] _graphParentNode = new int[FirstLength];
 	private int[] _graphLayerlessNodes = new int[FirstLength];
@@ -91,6 +100,10 @@ internal sealed partial class RrkModel
 	public RrkModel()
 	{
 		NodeTypeSpacings = new Spacings(this);
+		SelfLoopHolders = new SelfLoopHolder(this);
+		SelfHyperLoops = new SelfHyperLoop(this);
+		SelfLoopPorts = new SelfLoopPort(this);
+		SelfLoopEdges = new SelfLoopEdge(this);
 	}
 
 	public int GraphCount => _graphCount;
@@ -116,6 +129,10 @@ internal sealed partial class RrkModel
 		_randomCount = 0;
 		Lists.Reset();
 		EndLabelCells.Reset();
+		SelfLoopHolders.Reset();
+		SelfHyperLoops.Reset();
+		SelfLoopPorts.Reset();
+		SelfLoopEdges.Reset();
 	}
 
 	/// <summary>

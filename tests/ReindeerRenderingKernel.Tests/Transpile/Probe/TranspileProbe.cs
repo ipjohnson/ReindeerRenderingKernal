@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 33;
+	public const int Count = 34;
 
 	public static int Run(int index) => index switch
 	{
@@ -47,7 +47,8 @@ internal static class TranspileProbe
 		29 => Routes(),
 		30 => Sweep(),
 		31 => LabelsProbe.Run(23),
-		_ => EndLabels(),
+		32 => EndLabels(),
+		_ => SelfLoops(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1410,6 +1411,79 @@ internal static class TranspileProbe
 		}
 
 		return sum;
+	}
+
+	/// <summary>
+	/// The self loop ports of a node with a hyper loop of three ports, six loops of two and an east and a west port, each
+	/// loop hidden and restored under <c>EQUALLY</c>, <c>NORTH</c> with <c>SEQUENCED</c>, and <c>NORTH_SOUTH</c> with
+	/// <c>REVERSE_STACKED</c>, on one scratch.
+	/// </summary>
+	private static int SelfLoops()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var preProcessor = new SelfLoopPreProcessor();
+		var restorer = new SelfLoopPortRestorer(scratch);
+		var sum = 0;
+		for (var run = 0; run < 3; run++)
+		{
+			model.Reset();
+			var lists = model.Lists;
+			var graph = model.AddGraph(-1);
+			var node = model.AddNode(graph);
+			var other = model.AddNode(graph);
+			lists.Add(model.LayerlessNodes(graph), node);
+			lists.Add(model.LayerlessNodes(graph), other);
+			model.SetPortConstraints(node, PortConstraints.Free);
+			model.SetOriginalPortConstraints(node, PortConstraints.Free);
+			model.SetNodeSelfLoopDistribution(node, run == 0 ? SelfLoopDistributionStrategy.Equally : run == 1 ? SelfLoopDistributionStrategy.North : SelfLoopDistributionStrategy.NorthSouth);
+			model.SetNodeSelfLoopOrdering(node, run == 1 ? SelfLoopOrderingStrategy.Sequenced : run == 2 ? SelfLoopOrderingStrategy.ReverseStacked : SelfLoopOrderingStrategy.Stacked);
+			var first = model.PortCount;
+			for (var i = 0; i < 15; i++)
+				SelfLoopPort(model, node, PortSide.Undefined);
+			for (var i = 0; i < 6; i++)
+				SelfLoopEdge(model, first + 2 * i, first + 2 * i + 1);
+			SelfLoopEdge(model, first + 12, first + 13);
+			SelfLoopEdge(model, first + 13, first + 14);
+			SelfLoopEdge(model, SelfLoopPort(model, node, PortSide.East), SelfLoopPort(model, other, PortSide.West));
+			SelfLoopEdge(model, SelfLoopPort(model, other, PortSide.East), SelfLoopPort(model, node, PortSide.West));
+
+			preProcessor.Process(model, graph);
+			var layer = model.AddLayer(graph);
+			lists.Add(model.Layers(graph), layer);
+			model.SetLayer(node, layer);
+			model.SetLayer(other, layer);
+			restorer.Process(graph);
+
+			var ports = model.Ports(node);
+			for (var p = 0; p < lists.Count(ports); p++)
+			{
+				var port = lists.Get(ports, p);
+				sum = Mix(sum, port);
+				sum = Mix(sum, (int)model.Side(port));
+			}
+
+			var loops = model.SelfLoopHolders.SLHyperLoops(model.NodeSelfLoopHolder(node));
+			for (var l = 0; l < lists.Count(loops); l++)
+				sum = Mix(sum, (int)model.SelfHyperLoops.SelfLoopTypeOf(lists.Get(loops, l)));
+		}
+
+		return sum;
+	}
+
+	private static int SelfLoopPort(RrkModel model, int node, PortSide side)
+	{
+		var port = model.AddPort();
+		model.SetSide(port, side);
+		model.SetNode(port, node);
+		return port;
+	}
+
+	private static void SelfLoopEdge(RrkModel model, int source, int target)
+	{
+		var edge = model.AddEdge();
+		model.SetSource(edge, source);
+		model.SetTarget(edge, target);
 	}
 
 	/// <summary>

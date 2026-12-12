@@ -8,11 +8,11 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </summary>
 /// <remarks>
 /// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. The
-/// gaps are the hierarchical port processors, <c>InvertedPortProcessor</c>, the self loop processors after
-/// <see cref="SelfLoopPreProcessor"/>, the greedy switch of a separate run, and <c>ComponentsProcessor.combine</c> and
-/// <c>resizeGraph</c> of <see cref="DoLayout"/>. P3, <see cref="LayerSweepCrossingMinimizer"/>, runs only on a flat
-/// run, a separate container's or one whose root has no nested graph: on a nested run it sweeps into the nested graphs,
-/// which is not built yet, so each graph keeps the order the processors before it leave.
+/// gaps are the hierarchical port processors, <c>InvertedPortProcessor</c>, the self loop router and postprocessor,
+/// the greedy switch of a separate run, and <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of
+/// <see cref="DoLayout"/>. P3, <see cref="LayerSweepCrossingMinimizer"/>, runs only on a flat run, a separate
+/// container's or one whose root has no nested graph: on a nested run it sweeps into the nested graphs, which is not
+/// built yet, so each graph keeps the order the processors before it leave.
 /// <see cref="OrthogonalEdgeRouter"/> draws from the graph's <see cref="RrkModel.GraphRandom"/>, after the draws of
 /// <see cref="LayerSweepCrossingMinimizer"/> on a flat run.
 /// </remarks>
@@ -39,6 +39,7 @@ internal sealed class ElkLayered
 	private readonly LayerConstraintPostprocessor _layerConstraintPostprocessor = new LayerConstraintPostprocessor();
 	private readonly ReversedEdgeRestorer _reversedEdgeRestorer = new ReversedEdgeRestorer();
 	private readonly SelfLoopPreProcessor _selfLoopPreProcessor = new SelfLoopPreProcessor();
+	private readonly SelfLoopPortRestorer _selfLoopPortRestorer;
 	private readonly OrthogonalEdgeRouter _edgeRouter;
 	private readonly RrkScratch _scratch;
 	private readonly EndLabelPreprocessor _endLabelPreprocessor = new EndLabelPreprocessor();
@@ -78,6 +79,7 @@ internal sealed class ElkLayered
 		_compoundPostprocessor = new CompoundGraphPostprocessor(_compoundPreprocessor);
 		_portListSorter = new PortListSorter(scratch);
 		_edgeRouter = new OrthogonalEdgeRouter(scratch);
+		_selfLoopPortRestorer = new SelfLoopPortRestorer(scratch);
 		_endLabelSorter = new EndLabelSorter(scratch);
 		_endLabelPostprocessor = new EndLabelPostprocessor(scratch);
 		SortByInputModel = new SortByInputModelProcessor(scratch);
@@ -374,6 +376,9 @@ internal sealed class ElkLayered
 			case LayoutProcessor.LayerSweepCrossingMinimizer:
 				if (_flat)
 					CrossingMinimizer.Process(graph);
+				break;
+			case LayoutProcessor.SelfLoopPortRestorer:
+				_selfLoopPortRestorer.Process(graph);
 				break;
 			case LayoutProcessor.ReversedEdgeRestorer:
 				_reversedEdgeRestorer.Process(model, graph);
