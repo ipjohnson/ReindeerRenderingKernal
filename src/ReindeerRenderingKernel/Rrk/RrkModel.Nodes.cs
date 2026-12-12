@@ -31,6 +31,10 @@ internal sealed partial class RrkModel
 	private int[] _nodeLabelSide = new int[FirstLength];
 	private bool[] _nodeCompound = new bool[FirstLength];
 	private bool[] _nodeHasEndLabels = new bool[FirstLength];
+	private int[] _nodeOriginalPortConstraints = new int[FirstLength];
+	private int[] _nodeSelfLoopHolder = new int[FirstLength];
+	private int[] _nodeSelfLoopDistribution = new int[FirstLength];
+	private int[] _nodeSelfLoopOrdering = new int[FirstLength];
 	public double[] NodeX = new double[FirstLength];
 	public double[] NodeY = new double[FirstLength];
 	public double[] NodeWidth = new double[FirstLength];
@@ -83,6 +87,10 @@ internal sealed partial class RrkModel
 		_nodeLongEdgeBeforeLabelDummy[node] = false;
 		_nodeLabelSide[node] = (int)LabelSide.Unknown;
 		_nodeCompound[node] = false;
+		_nodeOriginalPortConstraints[node] = (int)PortConstraints.Undefined;
+		_nodeSelfLoopHolder[node] = -1;
+		_nodeSelfLoopDistribution[node] = (int)SelfLoopDistributionStrategy.North;
+		_nodeSelfLoopOrdering[node] = (int)SelfLoopOrderingStrategy.Stacked;
 		NodeX[node] = 0.0;
 		NodeY[node] = 0.0;
 		NodeWidth[node] = 0.0;
@@ -264,6 +272,29 @@ internal sealed partial class RrkModel
 
 	public void SetNodeLabelSide(int node, LabelSide side) => _nodeLabelSide[node] = (int)side;
 
+	/// <summary>The node's port constraints when its graph was prepared, ELK's <c>ORIGINAL_PORT_CONSTRAINTS</c>, which <see cref="GraphConfigurator"/> sets.</summary>
+	public PortConstraints OriginalPortConstraints(int node) => (PortConstraints)_nodeOriginalPortConstraints[node];
+
+	public void SetOriginalPortConstraints(int node, PortConstraints constraints) => _nodeOriginalPortConstraints[node] = (int)constraints;
+
+	/// <summary>The node's holder of <see cref="SelfLoopHolder"/>, ELK's <c>SELF_LOOP_HOLDER</c>, or -1.</summary>
+	public int NodeSelfLoopHolder(int node) => _nodeSelfLoopHolder[node];
+
+	public void SetNodeSelfLoopHolder(int node, int holder) => _nodeSelfLoopHolder[node] = holder;
+
+	/// <summary>
+	/// The node's <c>edgeRouting.selfLoopDistribution</c>, <see cref="SelfLoopDistributionStrategy.North"/> by default.
+	/// Mermaid sets the option on the root only, and it is an option of nodes, so no node of its graphs has another.
+	/// </summary>
+	public SelfLoopDistributionStrategy NodeSelfLoopDistribution(int node) => (SelfLoopDistributionStrategy)_nodeSelfLoopDistribution[node];
+
+	public void SetNodeSelfLoopDistribution(int node, SelfLoopDistributionStrategy strategy) => _nodeSelfLoopDistribution[node] = (int)strategy;
+
+	/// <summary>The node's <c>edgeRouting.selfLoopOrdering</c>, <see cref="SelfLoopOrderingStrategy.Stacked"/> by default, which mermaid does not set.</summary>
+	public SelfLoopOrderingStrategy NodeSelfLoopOrdering(int node) => (SelfLoopOrderingStrategy)_nodeSelfLoopOrdering[node];
+
+	public void SetNodeSelfLoopOrdering(int node, SelfLoopOrderingStrategy strategy) => _nodeSelfLoopOrdering[node] = (int)strategy;
+
 	/// <summary>
 	/// The first edge that enters the node, over its ports in their order, as <c>getIncomingEdges().iterator().next()</c>,
 	/// which fails when there is none.
@@ -347,6 +378,10 @@ internal sealed partial class RrkModel
 		_nodeLongEdgeBeforeLabelDummy = RrkScratch.GrowBools(_nodeLongEdgeBeforeLabelDummy, length);
 		_nodeLabelSide = RrkScratch.GrowInts(_nodeLabelSide, length);
 		_nodeCompound = RrkScratch.GrowBools(_nodeCompound, length);
+		_nodeOriginalPortConstraints = RrkScratch.GrowInts(_nodeOriginalPortConstraints, length);
+		_nodeSelfLoopHolder = RrkScratch.GrowInts(_nodeSelfLoopHolder, length);
+		_nodeSelfLoopDistribution = RrkScratch.GrowInts(_nodeSelfLoopDistribution, length);
+		_nodeSelfLoopOrdering = RrkScratch.GrowInts(_nodeSelfLoopOrdering, length);
 		NodeX = RrkScratch.GrowDoubles(NodeX, length);
 		NodeY = RrkScratch.GrowDoubles(NodeY, length);
 		NodeWidth = RrkScratch.GrowDoubles(NodeWidth, length);
