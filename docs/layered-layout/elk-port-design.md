@@ -652,3 +652,9 @@ and updates the provenance table of elk-port.md.
 | 27 | `elk.box`: the `placeBoxes` path of `BoxLayoutProvider` | The two `elk.box` flowcharts pass L3 and leave their ledger | 18 |
 | 28 | The budget: the new engine's arrays in `RrkScratch`, its stages in `LayeredStages` and its rows in `mise run bench-layered` | `mise run layered-budget` passes with the new engine in place of the current one: no row over the dagre port's bytes or time but those `layered-over-budget.txt` lists with a cause | 20, 24, 26 |
 | 29 | The switch: `LayeredEngine.Run` runs the new engine, the current engine's files and their tests are deleted, `ElkLayoutComparer` gains "Same numbers", and the ledgers and lists are rewritten | "Same numbers" on 90% of the 3,059 layered calls, with each other call listed in `rrk-exact.txt` under its issue. `elk-order.txt`, `elk-layers-and-bends.txt`, `elk-placement.txt` and the ledgers are rewritten from the new engine, and each case they still list keeps its issue | 23, 27, 28 |
+
+Row 11 met its target on the flat calls. It also ported the hiding half of `SelfLoopPreProcessor`, because P3 counts a
+self loop's ports otherwise, and leaves the restoring half to row 19. 14 of the 36 cases of #418 are nested, so their
+order at seeds 1 to 9 waits for rows 21 and 24. `RrkOrderTests` compares P3's order with the order `BKNodePlacer` logs,
+and counts a label dummy and a long-edge dummy as one on a call where `LabelDummySwitcher` runs, because it swaps the
+two.

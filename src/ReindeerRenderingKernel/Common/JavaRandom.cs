@@ -26,6 +26,9 @@ internal sealed class JavaRandom
 		_logSource = source;
 	}
 
+	/// <summary>Records nothing more, as before <see cref="RecordIn"/>.</summary>
+	public void StopRecording() => _log = null;
+
 	/// <summary>Java's <c>setSeed</c> of an <c>int</c>, which Java widens to a <c>long</c>.</summary>
 	public void SetSeed(int seed)
 	{
