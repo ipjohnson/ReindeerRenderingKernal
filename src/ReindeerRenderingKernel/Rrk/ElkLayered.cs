@@ -17,10 +17,10 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <see cref="LayerSizeAndGraphHeightCalculator"/> and P5, <see cref="OrthogonalEdgeRouter"/>, and P1 and P2 with the processors round them:
 /// <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
 /// <see cref="LabelDummyInserter"/>, <see cref="LayerConstraintPreprocessor"/>, <see cref="NetworkSimplexLayerer"/>,
-/// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>. Those seven run only on a flat
-/// run, a separate container's or one whose root has no nested graph. On a nested run they are gaps still, because the
-/// compound graph preprocessor does not yet cut the edges across a container's border into segments, and the network
-/// simplex needs a graph without such edges. <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of
+/// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>, and P4, <see cref="BKNodePlacer"/>.
+/// Those eight run only on a flat run, a separate container's or one whose root has no nested graph. On a nested run
+/// they are gaps still, because the compound graph preprocessor does not yet cut the edges across a container's border
+/// into segments, and the network simplex needs a graph without such edges. <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of
 /// <see cref="DoLayout"/> are gaps too. So is <c>HierarchicalNodeResizingProcessor</c>, which in ELK moves a compound
 /// run's nodes back from their layers before the export, so the export of a flat compound run after P2 writes none of
 /// its nodes. <see cref="OrthogonalEdgeRouter"/> draws from a source seeded with 1, the graph's <c>Random</c> without
@@ -54,7 +54,7 @@ internal sealed class ElkLayered
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
 	public readonly SortByInputModelProcessor SortByInputModel;
 
-	/// <summary>The layouts of <c>BKNodePlacer</c>, which no processor of the driver runs yet.</summary>
+	/// <summary>P4, whose layouts a test reads.</summary>
 	public readonly BKNodePlacer NodePlacer;
 
 	private int[] _graphs = new int[FirstLength];
@@ -346,6 +346,9 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.ReversedEdgeRestorer:
 				_reversedEdgeRestorer.Process(model, graph);
+				break;
+			case LayoutProcessor.BKNodePlacer:
+				NodePlacer.Process(model, graph);
 				break;
 		}
 	}

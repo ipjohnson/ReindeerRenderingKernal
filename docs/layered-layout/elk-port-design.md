@@ -592,6 +592,12 @@ dummies take the log's places in the order their edges' routes cross the layer. 
 with a self loop or an end label, so row 6 widens them to the recorded bends and label boxes. With those margins every
 layout of the calls with such a node is exact.
 
+Row 7 holds the state of row 6, runs `BKNodePlacer` and `LayerSizeAndGraphHeightCalculator`, and turns the graph back to
+its direction. A node's place along the layers is `OrthogonalEdgeRouter`'s, so `RrkPlacementTests` compares every box,
+every route end and the graph's size across the layers with `==`, each with the sums of `ElkGraphLayoutTransferrer`.
+With the balanced layout's places the offset across the layers is ELK's, so the calls that `RrkSizeTests` holds only to
+their rounding are exact there. A margin held for a self loop can still miss ELK's in its last place.
+
 **Tightening.** Each row of the rollout scores its stage exactly, with `==`, on the cases its target names. A case its
 stage cannot yet match is listed in `Fixtures/rrk-exact.txt` under its issue, and the test fails when a listed case
 becomes exact, as the other lists do. Row 29 switches `ElkLayoutComparer`'s boxes and bends measures to "Same numbers"
@@ -623,7 +629,7 @@ and updates the provenance table of elk-port.md.
 | 4 | `GraphConfigurator`, `AlgorithmAssembler`, the `ElkLayered` drivers and `GraphTransformer` | The list of processors built for each graph equals the log's on 100% of the calls. `GraphTransformer` there and back gives every recorded layout unchanged | 2, 3 |
 | 5 | Node sizes, ports and margins: `LabelAndNodeSizeProcessor` with the subset of `nodespacing` mermaid needs, `InnermostNodeMarginCalculator`, `LayerSizeAndGraphHeightCalculator` and `LGraphUtil.placeNodesHorizontally` | Port positions, node sizes and margins exact on 100% of the flat calls, scored on the route ends with ELK's layers and order. The four class cases of #643 sized 60 by 110 | 4 |
 | 6 | Brandes and Köpf's alignments: `NeighborhoodInformation`, `BKAligner` with `insideBlockShift` on `BKNodePlacer.getEdge`, `BKAlignedLayout`, `BKCompactor` and `ThresholdStrategy` | Each of the four alignments exact against ELK's fixed-alignment layout from the logs on 99% of the flat calls | 5 |
-| 7 | `BKNodePlacer`: the balanced combination, the order check and edge straightening | S5 "Same numbers" with ELK's layers and order on 99% of the flat calls. The 7 flat cases of #602, the flat cases of #584 and the flat case of `elk-placement.txt` exact | 6 |
+| 7 | `BKNodePlacer`: the balanced combination, the order check and edge straightening | S5 "Same numbers" with ELK's layers and order on 99% of the flat calls. The 7 flat cases of #602, the flat cases of #584 and the flat case of `elk-placement.txt` exact. The three cases `elk-placement.txt` lists are nested, so it adds none | 6 |
 | 8 | Before P3: `LongEdgeSplitter`, `LongEdgeJoiner`, `PortSideProcessor`, `PortListSorter`, `SortByInputModelProcessor`, `ModelOrderNodeComparator`, `ModelOrderPortComparator` and `InLayerConstraintProcessor` | Each layer's order and each node's port order after `SortByInputModelProcessor` equal the logs' on 100% of the flat calls | 4 |
 | 9 | The crossing counters and port distributors: `AllCrossingsCounter`, `CrossingsCounter`, `BinaryIndexedTree`, `AbstractBarycenterPortDistributor`, `NodeRelativePortDistributor` and `LayerTotalPortDistributor` | A CsCheck property: the counters equal a count by brute force on random layered graphs with ports. The distributors' port ranks equal a hand-computed fixture on the probes of `order-tie.txt` and `ports.txt` | 8 |
 | 10 | `BarycenterHeuristic` and `ForsterConstraintResolver`, with the random draws of this design | The draws on `flowchart/parser-subgraph-037` and `er/mermaider-compat-er-blog-schema` come in the order this design lists, checked by a test that records them | 9 |

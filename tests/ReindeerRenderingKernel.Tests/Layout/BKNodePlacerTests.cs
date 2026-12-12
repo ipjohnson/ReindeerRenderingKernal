@@ -328,6 +328,115 @@ public sealed class BKNodePlacerTests
 		LabelSideSelector.IsInlineEdgeLabel(model, source).Should().BeFalse();
 	}
 
+	/// <summary>Five nodes in three layers whose four layouts differ.</summary>
+	private static (Graph Graph, int[] Nodes) FiveNodes()
+	{
+		var g = new Graph(3);
+		var a = g.Node(0, 20);
+		var b = g.Node(0, 35);
+		var c = g.Node(1, 15);
+		var d = g.Node(1, 25);
+		var e = g.Node(2, 30);
+		g.Connect(a, 10, c, 5);
+		g.Connect(a, 15, d, 5);
+		g.Connect(b, 20, d, 20);
+		g.Connect(c, 7, e, 4);
+		g.Connect(d, 12, e, 26);
+		return (g, [a, b, c, d, e]);
+	}
+
+	[Test]
+	public void TheBalancedLayoutPlacesEachNodeAtTheMeanOfItsMiddleTwoPlaces()
+	{
+		var (g, nodes) = FiveNodes();
+		g.Model.SetGraphFixedAlignment(g.Root, FixedAlignment.Balanced);
+
+		g.Placer.Process(g.Model, g.Root);
+
+		var placer = g.Placer;
+		ReferenceEquals(placer.Chosen, placer.Balanced).Should().BeTrue();
+		var layouts = Enumerable.Range(0, 4).Select(placer.Layout).ToList();
+		var sizes = layouts.Select(l => l.LayoutSize()).ToList();
+		var smallest = sizes.IndexOf(sizes.Min());
+
+		// Each layout is shifted onto the smallest by its least top, or by its greatest bottom where it was made upwards.
+		double Top(BKAlignedLayout l) => nodes.Min(n => g.Y(l, n) + g.InnerShift(l, n));
+		double Bottom(BKAlignedLayout l) => nodes.Max(n => g.Y(l, n) + g.InnerShift(l, n) + g.Model.NodeHeight[n]);
+		var shifts = layouts.Select(l => l.VDir == BKVDirection.Down
+			? Top(layouts[smallest]) - Top(l)
+			: Bottom(layouts[smallest]) - Bottom(l)).ToList();
+		var spread = 0;
+		foreach (var n in nodes)
+		{
+			var places = layouts.Select((l, i) => g.Y(l, n) + g.InnerShift(l, n) + shifts[i]).Order().ToList();
+			g.Model.NodeY[n].Should().Be((places[1] + places[2]) / 2.0);
+			g.InnerShift(placer.Balanced, n).Should().Be(0);
+			spread += places[0] != places[3] ? 1 : 0;
+		}
+
+		spread.Should().BeGreaterThan(0);
+
+		placer.Balanced.VDir.Should().Be(BKVDirection.None);
+		placer.Balanced.HDir.Should().Be(BKHDirection.None);
+	}
+
+	[Test]
+	public void WithoutTheBalancedLayoutTheSmallestLayoutThatKeepsTheOrderIsChosen()
+	{
+		var (g, nodes) = FiveNodes();
+		g.Model.SetGraphFixedAlignment(g.Root, FixedAlignment.None);
+		g.Model.SetFavorStraightEdges(g.Root, true);
+
+		g.Placer.Process(g.Model, g.Root);
+
+		var layouts = Enumerable.Range(0, 4).Select(g.Placer.Layout).ToList();
+		var sizes = layouts.Select(l => l.LayoutSize()).ToList();
+		var chosen = layouts[sizes.IndexOf(sizes.Min())];
+		ReferenceEquals(g.Placer.Chosen, chosen).Should().BeTrue();
+		foreach (var n in nodes)
+			g.Model.NodeY[n].Should().Be(g.Y(chosen, n) + g.InnerShift(chosen, n));
+
+		// Without favorStraightEdges, NONE asks for the balanced layout.
+		g.Model.SetFavorStraightEdges(g.Root, false);
+		g.Placer.Process(g.Model, g.Root);
+		ReferenceEquals(g.Placer.Chosen, g.Placer.Balanced).Should().BeTrue();
+	}
+
+	[Test]
+	public void AFixedAlignmentPlacesTheNodesByItsOneLayout()
+	{
+		var (g, nodes) = FiveNodes();
+		g.Model.SetGraphFixedAlignment(g.Root, FixedAlignment.LeftUp);
+
+		g.Placer.Process(g.Model, g.Root);
+
+		g.Placer.LayoutCount.Should().Be(1);
+		var layout = g.Placer.Layout(0);
+		layout.VDir.Should().Be(BKVDirection.Up);
+		layout.HDir.Should().Be(BKHDirection.Left);
+		ReferenceEquals(g.Placer.Chosen, layout).Should().BeTrue();
+		foreach (var n in nodes)
+			g.Model.NodeY[n].Should().Be(g.Y(layout, n) + g.InnerShift(layout, n));
+	}
+
+	[Test]
+	public void WhenNoLayoutKeepsTheOrderTheFirstIsChosen()
+	{
+		// With no spacing, the second node's top is the first one's bottom, which the order check does not take.
+		var g = new Graph(1);
+		g.Model.SetSpacing(g.Root, SpacingOption.NodeNode, 0);
+		g.Model.SetGraphFixedAlignment(g.Root, FixedAlignment.Balanced);
+		var a = g.Node(0, 10);
+		var b = g.Node(0, 10);
+
+		g.Placer.Process(g.Model, g.Root);
+
+		var first = g.Placer.Layout(0);
+		ReferenceEquals(g.Placer.Chosen, first).Should().BeTrue();
+		(g.Model.NodeY[b] - g.Model.NodeY[a]).Should().Be(10);
+		g.Model.NodeY[a].Should().Be(g.Y(first, a) + g.InnerShift(first, a));
+	}
+
 	[Test]
 	public void PlacingTwiceOnOneScratchGivesTheSameLayouts()
 	{

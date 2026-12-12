@@ -13,8 +13,8 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <c>considerModelOrder.strategy</c>: no feedback edges, label manager, interactive layout, comments, node promotion,
 /// partitions, compaction, high degree nodes, semi-interactive crossing minimisation, layer unzipping, wrapping or node
 /// flexibility. <c>crossingMinimization.greedySwitch.type</c> keeps <c>TWO_SIDED</c> and its threshold 40, and
-/// <c>greedySwitchHierarchical.type</c> keeps <c>OFF</c>. <c>configureGraphProperties</c>'s random source and
-/// <c>favorStraightEdges</c> come with the phases that read them.
+/// <c>greedySwitchHierarchical.type</c> keeps <c>OFF</c>. <c>configureGraphProperties</c>'s random source comes with
+/// the phase that reads it.
 /// </remarks>
 internal sealed class GraphConfigurator
 {
@@ -58,14 +58,16 @@ internal sealed class GraphConfigurator
 	}
 
 	/// <summary>
-	/// What <c>configureGraphProperties</c> does for mermaid's options: raises <c>spacing.edgeEdge</c> to 2, and gives a
-	/// graph without a direction <c>LGraphUtil.getDirection</c>'s.
+	/// What <c>configureGraphProperties</c> does for mermaid's options: raises <c>spacing.edgeEdge</c> to 2, gives a
+	/// graph without a direction <c>LGraphUtil.getDirection</c>'s, and sets <c>favorStraightEdges</c>, which mermaid
+	/// leaves unset, to whether the edge routing is <c>ORTHOGONAL</c>, which it always is.
 	/// </summary>
 	private static void ConfigureGraphProperties(RrkModel model, int graph)
 	{
 		model.NodeTypeSpacings.Prepare(graph);
 		if (model.GraphDirection(graph) == Direction.Undefined)
 			model.SetGraphDirection(graph, Direction.Right);
+		model.SetFavorStraightEdges(graph, true);
 	}
 
 	/// <summary><c>DepthFirstCycleBreaker.getLayoutProcessorConfiguration</c>.</summary>
