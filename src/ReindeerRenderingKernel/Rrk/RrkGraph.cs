@@ -38,6 +38,7 @@ internal sealed partial class RrkGraph
 	private bool[] _layered = new bool[FirstLength];
 	private bool[] _considerModelOrder = new bool[FirstLength];
 	private bool[] _unnecessaryBendpoints = new bool[FirstLength];
+	private int[] _fixedAlignment = new int[FirstLength];
 	private bool[] _hasSpacingBase = new bool[FirstLength];
 	private bool[] _spacingSet = new bool[FirstLength * RrkModel.SpacingOptions];
 	private bool[] _minimumSizeConstraint = new bool[FirstLength];
@@ -104,6 +105,7 @@ internal sealed partial class RrkGraph
 		_layered[node] = true;
 		_considerModelOrder[node] = false;
 		_unnecessaryBendpoints[node] = false;
+		_fixedAlignment[node] = (int)FixedAlignment.None;
 		_hasSpacingBase[node] = false;
 		_minimumSizeConstraint[node] = false;
 		_nodeLabelsConstraint[node] = false;
@@ -182,6 +184,11 @@ internal sealed partial class RrkGraph
 	public bool UnnecessaryBendpoints(int node) => _unnecessaryBendpoints[node];
 
 	public void SetUnnecessaryBendpoints(int node, bool add) => _unnecessaryBendpoints[node] = add;
+
+	/// <summary>The node's <c>layered.nodePlacement.bk.fixedAlignment</c>, ELK's default <c>NONE</c> unless set.</summary>
+	public FixedAlignment FixedAlignmentOf(int node) => (FixedAlignment)_fixedAlignment[node];
+
+	public void SetFixedAlignment(int node, FixedAlignment alignment) => _fixedAlignment[node] = (int)alignment;
 
 	/// <summary>Whether the node sets <c>spacing.baseValue</c>.</summary>
 	public bool HasSpacingBase(int node) => _hasSpacingBase[node];
@@ -359,6 +366,7 @@ internal sealed partial class RrkGraph
 		_layered = RrkScratch.GrowBools(_layered, length);
 		_considerModelOrder = RrkScratch.GrowBools(_considerModelOrder, length);
 		_unnecessaryBendpoints = RrkScratch.GrowBools(_unnecessaryBendpoints, length);
+		_fixedAlignment = RrkScratch.GrowInts(_fixedAlignment, length);
 		_hasSpacingBase = RrkScratch.GrowBools(_hasSpacingBase, length);
 		_spacingSet = RrkScratch.GrowBools(_spacingSet, length * RrkModel.SpacingOptions);
 		_minimumSizeConstraint = RrkScratch.GrowBools(_minimumSizeConstraint, length);

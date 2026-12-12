@@ -1581,7 +1581,9 @@ internal static class AlignmentsProbe
 	/// <summary>
 	/// Builds the four layouts of a graph of four layers twice on one scratch, then each fixed alignment alone: a long
 	/// edge of dummies crossed by a short edge, which is marked, two classes, an inline label dummy, and a node whose
-	/// two edges to one neighbour leave in port order. The second round turns edge straightening off.
+	/// two edges to one neighbour leave in port order. The second round turns edge straightening off. Each round then
+	/// places the nodes under each fixed alignment, with <c>favorStraightEdges</c> in the first round and without it in
+	/// the second.
 	/// </summary>
 	public static int Run(int sum)
 	{
@@ -1658,6 +1660,16 @@ internal static class AlignmentsProbe
 			}
 
 			sum = Mix(sum, BKNodePlacer.GetEdge(model, a, c));
+
+			for (var alignment = 0; alignment < 6; alignment++)
+			{
+				model.SetGraphFixedAlignment(graph, (FixedAlignment)alignment);
+				model.SetFavorStraightEdges(graph, round == 0);
+				placer.Process(model, graph);
+				sum = Mix(sum, placer.Chosen == placer.Balanced ? 1 : 0);
+				for (var node = 0; node < model.NodeCount; node++)
+					sum = Mix(sum, Code(model.NodeY[node]));
+			}
 		}
 
 		return sum;

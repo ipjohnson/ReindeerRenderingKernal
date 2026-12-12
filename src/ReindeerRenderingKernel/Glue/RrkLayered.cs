@@ -98,6 +98,9 @@ internal static class RrkLayered
 				_ => Direction.Down,
 			});
 			graph.SetSpacingBase(id, options.SpacingBase);
+
+			// Mermaid's default preset sets nodePlacement.bk.fixedAlignment BALANCED on the root and on every container.
+			graph.SetFixedAlignment(id, FixedAlignment.Balanced);
 			if (options.NodeNode is { } nodeNode)
 				graph.SetSpacing(id, SpacingOption.NodeNode, nodeNode);
 			if (options.EdgeEdge is { } edgeEdge)

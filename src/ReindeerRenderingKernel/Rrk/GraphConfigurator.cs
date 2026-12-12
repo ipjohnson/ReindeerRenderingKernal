@@ -13,8 +13,7 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <c>considerModelOrder.strategy</c>: no feedback edges, label manager, interactive layout, comments, node promotion,
 /// partitions, compaction, high degree nodes, semi-interactive crossing minimisation, layer unzipping, wrapping or node
 /// flexibility. <c>crossingMinimization.greedySwitch.type</c> keeps <c>TWO_SIDED</c> and its threshold 40, and
-/// <c>greedySwitchHierarchical.type</c> keeps <c>OFF</c>. <c>configureGraphProperties</c>'s <c>favorStraightEdges</c>
-/// comes with the phase that reads it.
+/// <c>greedySwitchHierarchical.type</c> keeps <c>OFF</c>.
 /// </remarks>
 internal sealed class GraphConfigurator
 {
@@ -59,8 +58,9 @@ internal sealed class GraphConfigurator
 
 	/// <summary>
 	/// What <c>configureGraphProperties</c> does for mermaid's options: raises <c>spacing.edgeEdge</c> to 2, gives a
-	/// graph without a direction <c>LGraphUtil.getDirection</c>'s, and gives the graph a random source of its own seeded
-	/// with its <c>randomSeed</c>. ELK seeds a source of the seed 0 from the clock, and this one with 0.
+	/// graph without a direction <c>LGraphUtil.getDirection</c>'s, gives the graph a random source of its own seeded with
+	/// its <c>randomSeed</c>, and sets <c>favorStraightEdges</c>, which mermaid leaves unset, to whether the edge routing is
+	/// <c>ORTHOGONAL</c>, which it always is. ELK seeds a source of the seed 0 from the clock, and this one with 0.
 	/// </summary>
 	private static void ConfigureGraphProperties(RrkModel model, int graph)
 	{
@@ -68,6 +68,7 @@ internal sealed class GraphConfigurator
 		if (model.GraphDirection(graph) == Direction.Undefined)
 			model.SetGraphDirection(graph, Direction.Right);
 		model.NewGraphRandom(graph, model.RandomSeed(graph));
+		model.SetFavorStraightEdges(graph, true);
 	}
 
 	/// <summary><c>DepthFirstCycleBreaker.getLayoutProcessorConfiguration</c>.</summary>
