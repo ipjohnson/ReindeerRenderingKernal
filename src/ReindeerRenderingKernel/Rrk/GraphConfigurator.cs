@@ -59,8 +59,9 @@ internal sealed class GraphConfigurator
 	/// <summary>
 	/// What <c>configureGraphProperties</c> does for mermaid's options: raises <c>spacing.edgeEdge</c> to 2, gives a
 	/// graph without a direction <c>LGraphUtil.getDirection</c>'s, gives the graph a random source of its own seeded with
-	/// its <c>randomSeed</c>, and sets <c>favorStraightEdges</c>, which mermaid leaves unset, to whether the edge routing is
-	/// <c>ORTHOGONAL</c>, which it always is. ELK seeds a source of the seed 0 from the clock, and this one with 0.
+	/// its <c>randomSeed</c>, sets <c>favorStraightEdges</c>, which mermaid leaves unset, to whether the edge routing is
+	/// <c>ORTHOGONAL</c>, which it always is, and keeps each node's port constraints as its original ones. ELK seeds a
+	/// source of the seed 0 from the clock, and this one with 0.
 	/// </summary>
 	private static void ConfigureGraphProperties(RrkModel model, int graph)
 	{
@@ -69,6 +70,34 @@ internal sealed class GraphConfigurator
 			model.SetGraphDirection(graph, Direction.Right);
 		model.NewGraphRandom(graph, model.RandomSeed(graph));
 		model.SetFavorStraightEdges(graph, true);
+		CopyPortConstraints(model, graph);
+	}
+
+	/// <summary>
+	/// Sets each node's <see cref="RrkModel.OriginalPortConstraints"/> to its port constraints, the layerless nodes first
+	/// and then those of the layers, and the same in each nested graph, as <c>copyPortContraints</c>.
+	/// </summary>
+	private static void CopyPortConstraints(RrkModel model, int graph)
+	{
+		var lists = model.Lists;
+		var nodes = model.LayerlessNodes(graph);
+		for (var n = 0; n < lists.Count(nodes); n++)
+			CopyNodePortConstraints(model, lists.Get(nodes, n));
+		var layers = model.Layers(graph);
+		for (var l = 0; l < lists.Count(layers); l++)
+		{
+			var layerNodes = model.LayerNodes(lists.Get(layers, l));
+			for (var n = 0; n < lists.Count(layerNodes); n++)
+				CopyNodePortConstraints(model, lists.Get(layerNodes, n));
+		}
+	}
+
+	private static void CopyNodePortConstraints(RrkModel model, int node)
+	{
+		model.SetOriginalPortConstraints(node, model.NodePortConstraints(node));
+		var nested = model.NestedGraph(node);
+		if (nested >= 0)
+			CopyPortConstraints(model, nested);
 	}
 
 	/// <summary><c>DepthFirstCycleBreaker.getLayoutProcessorConfiguration</c>.</summary>
