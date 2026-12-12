@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 28;
+	public const int Count = 29;
 
 	public static int Run(int index) => index switch
 	{
@@ -42,7 +42,8 @@ internal static class TranspileProbe
 		24 => Cycles(),
 		25 => Counters(),
 		26 => Alignments(),
-		_ => Tracks(),
+		27 => Tracks(),
+		_ => Barycenter(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1071,6 +1072,126 @@ internal static class TranspileProbe
 		}
 
 		return sum;
+	}
+
+	/// <summary>
+	/// The barycenter heuristic and the constraint resolver on a graph of three layers of four nodes, with an in-layer
+	/// edge, a self loop, nodes without edges and two successor constraints: a randomised first layer, a first sweep
+	/// forwards and a later one backwards, with the order, each barycenter and each draw the log records.
+	/// </summary>
+	private static int Barycenter()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var lists = model.Lists;
+		var log = new JavaRandomLog();
+		var random = new JavaRandom(3);
+		random.RecordIn(log, 0);
+		var graph = model.AddGraph(-1);
+		var layerCount = 3;
+		for (var l = 0; l < layerCount; l++)
+		{
+			var layer = model.AddLayer(graph);
+			lists.Add(model.Layers(graph), layer);
+			for (var n = 0; n < 4; n++)
+			{
+				var node = model.AddNode(graph);
+				model.SetPortConstraints(node, PortConstraints.FixedSide);
+				model.SetLayer(node, layer);
+			}
+		}
+
+		var layers = model.Layers(graph);
+		for (var l = 0; l + 1 < layerCount; l++)
+		{
+			var left = model.LayerNodes(lists.Get(layers, l));
+			var right = model.LayerNodes(lists.Get(layers, l + 1));
+			for (var n = 0; n < 3; n++)
+			{
+				BarycenterEdge(model, lists.Get(left, n), lists.Get(right, (n * 3 + l + 1) % 3));
+				if (n != l)
+					BarycenterEdge(model, lists.Get(left, n), lists.Get(right, (n + 2) % 3));
+			}
+		}
+
+		var middle = model.LayerNodes(lists.Get(layers, 1));
+		var last = model.LayerNodes(lists.Get(layers, 2));
+		BarycenterEdge(model, lists.Get(middle, 0), lists.Get(middle, 2));
+		BarycenterEdge(model, lists.Get(last, 1), lists.Get(last, 1));
+		model.AddInLayerSuccessor(lists.Get(middle, 3), lists.Get(middle, 0));
+		model.AddInLayerSuccessor(lists.Get(last, 2), lists.Get(last, 0));
+
+		var order = model.ToNodeArray(graph);
+		var distributor = NodeRelativePortDistributor.Create(scratch, layerCount);
+		var resolver = new ForsterConstraintResolver(model, layerCount);
+		var heuristic = new BarycenterHeuristic(scratch, resolver, random, distributor);
+		InitializeBarycenter(model, order, distributor, resolver, heuristic);
+		var sum = 0;
+		heuristic.SetFirstLayerOrder(order, true);
+		for (var i = 1; i < layerCount; i++)
+		{
+			heuristic.MinimizeCrossings(order, i, true, true);
+			distributor.DistributePortsWhileSweeping(order, i, true);
+		}
+
+		for (var i = layerCount - 2; i >= 0; i--)
+		{
+			heuristic.MinimizeCrossings(order, i, false, false);
+			distributor.DistributePortsWhileSweeping(order, i, false);
+		}
+
+		for (var l = 0; l < layerCount; l++)
+		{
+			var layer = lists.Get(order, l);
+			for (var n = 0; n < lists.Count(layer); n++)
+			{
+				var node = lists.Get(layer, n);
+				sum = Mix(sum, node);
+				sum = Mix(sum, Code(resolver.Barycenter[resolver.StateOf(node)] * 1024.0));
+			}
+		}
+
+		sum = Mix(sum, log.Count);
+		for (var i = 0; i < log.Count; i++)
+			sum = Mix(sum, (int)log.Draw(i) + log.Source(i) * 10);
+		return sum;
+	}
+
+	private static void BarycenterEdge(RrkModel model, int source, int target)
+	{
+		var sourcePort = model.AddPort();
+		model.SetSide(sourcePort, PortSide.East);
+		model.SetNode(sourcePort, source);
+		var targetPort = model.AddPort();
+		model.SetSide(targetPort, PortSide.West);
+		model.SetNode(targetPort, target);
+		var edge = model.AddEdge();
+		model.SetSource(edge, sourcePort);
+		model.SetTarget(edge, targetPort);
+	}
+
+	/// <summary>Walks the node order as ELK's <c>IInitializable.init</c> does for the distributor, the resolver and the heuristic.</summary>
+	private static void InitializeBarycenter(RrkModel model, int order, AbstractBarycenterPortDistributor distributor, ForsterConstraintResolver resolver, BarycenterHeuristic heuristic)
+	{
+		var lists = model.Lists;
+		for (var l = 0; l < lists.Count(order); l++)
+		{
+			var layer = lists.Get(order, l);
+			distributor.InitAtLayerLevel(l, order);
+			resolver.InitAtLayerLevel(l, order);
+			heuristic.InitAtLayerLevel(l, order);
+			for (var n = 0; n < lists.Count(layer); n++)
+			{
+				distributor.InitAtNodeLevel(l, n, order);
+				resolver.InitAtNodeLevel(l, n, order);
+				var ports = model.Ports(lists.Get(layer, n));
+				for (var p = 0; p < lists.Count(ports); p++)
+					distributor.InitAtPortLevel(l, n, p, order);
+			}
+		}
+
+		distributor.InitAfterTraversal();
+		heuristic.InitAfterTraversal();
 	}
 
 	/// <summary>Walks the node order as ELK's <c>IInitializable.init</c> does for the counter and then the distributor.</summary>

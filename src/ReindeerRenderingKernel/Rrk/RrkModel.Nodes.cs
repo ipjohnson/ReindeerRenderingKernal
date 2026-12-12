@@ -18,6 +18,7 @@ internal sealed partial class RrkModel
 	private int[] _nodeLayerConstraint = new int[FirstLength];
 	private bool[] _nodeHasLayerConstraint = new bool[FirstLength];
 	private int[] _nodeInLayerConstraint = new int[FirstLength];
+	private int[] _nodeInLayerSuccessors = new int[FirstLength];
 	private int[] _nodeExtPortSide = new int[FirstLength];
 	private int[] _nodeLabelPlacement = new int[FirstLength];
 	private int[] _nodeSizeConstraints = new int[FirstLength];
@@ -66,6 +67,7 @@ internal sealed partial class RrkModel
 		_nodeLayerConstraint[node] = (int)LayerConstraint.None;
 		_nodeHasLayerConstraint[node] = false;
 		_nodeInLayerConstraint[node] = (int)InLayerConstraint.None;
+		_nodeInLayerSuccessors[node] = -1;
 		_nodeExtPortSide[node] = (int)PortSide.Undefined;
 		_nodeLabelPlacement[node] = 0;
 		_nodeSizeConstraints[node] = 0;
@@ -179,6 +181,19 @@ internal sealed partial class RrkModel
 
 	public void SetInLayerConstraint(int node, InLayerConstraint constraint) => _nodeInLayerConstraint[node] = (int)constraint;
 
+	/// <summary>
+	/// The list of the nodes of its layer the node must come before, ELK's <c>IN_LAYER_SUCCESSOR_CONSTRAINTS</c>, or -1
+	/// for none.
+	/// </summary>
+	public int InLayerSuccessors(int node) => _nodeInLayerSuccessors[node];
+
+	public void AddInLayerSuccessor(int node, int successor)
+	{
+		if (_nodeInLayerSuccessors[node] < 0)
+			_nodeInLayerSuccessors[node] = Lists.Create();
+		Lists.Add(_nodeInLayerSuccessors[node], successor);
+	}
+
 	/// <summary>The side of its container an external port dummy stands for, ELK's <c>EXT_PORT_SIDE</c>.</summary>
 	public PortSide ExtPortSide(int node) => (PortSide)_nodeExtPortSide[node];
 
@@ -260,6 +275,7 @@ internal sealed partial class RrkModel
 		_nodeLayerConstraint = RrkScratch.GrowInts(_nodeLayerConstraint, length);
 		_nodeHasLayerConstraint = RrkScratch.GrowBools(_nodeHasLayerConstraint, length);
 		_nodeInLayerConstraint = RrkScratch.GrowInts(_nodeInLayerConstraint, length);
+		_nodeInLayerSuccessors = RrkScratch.GrowInts(_nodeInLayerSuccessors, length);
 		_nodeExtPortSide = RrkScratch.GrowInts(_nodeExtPortSide, length);
 		_nodeLabelPlacement = RrkScratch.GrowInts(_nodeLabelPlacement, length);
 		_nodeSizeConstraints = RrkScratch.GrowInts(_nodeSizeConstraints, length);
