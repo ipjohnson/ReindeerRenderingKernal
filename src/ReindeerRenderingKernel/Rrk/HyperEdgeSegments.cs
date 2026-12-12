@@ -173,12 +173,12 @@ internal sealed partial class HyperEdgeSegments
 	/// segment, with their coordinates on its source or target side, as <c>addPortPositions</c>.
 	/// <paramref name="portSegment"/> maps each port to its segment, or to -1.
 	/// </summary>
-	public void AddPortPositions(RrkModel model, int port, int segment, int[] portSegment)
+	public void AddPortPositions(RoutingDirection direction, RrkModel model, int port, int segment, int[] portSegment)
 	{
 		portSegment[port] = segment;
 		Lists.Add(_ports[segment], port);
-		var portPos = WestToEastRoutingStrategy.PortPositionOnHyperNode(model, port);
-		if (model.Side(port) == WestToEastRoutingStrategy.SourcePortSide)
+		var portPos = BaseRoutingDirectionStrategy.PortPositionOnHyperNode(direction, model, port);
+		if (model.Side(port) == BaseRoutingDirectionStrategy.SourcePortSide(direction))
 			InsertSorted(_incoming[segment], portPos);
 		else
 			InsertSorted(_outgoing[segment], portPos);
@@ -190,7 +190,7 @@ internal sealed partial class HyperEdgeSegments
 		{
 			var other = model.Source(lists.Get(incoming, i));
 			if (portSegment[other] < 0)
-				AddPortPositions(model, other, segment, portSegment);
+				AddPortPositions(direction, model, other, segment, portSegment);
 		}
 
 		var outgoing = model.Outgoing(port);
@@ -198,7 +198,7 @@ internal sealed partial class HyperEdgeSegments
 		{
 			var other = model.Target(lists.Get(outgoing, i));
 			if (portSegment[other] < 0)
-				AddPortPositions(model, other, segment, portSegment);
+				AddPortPositions(direction, model, other, segment, portSegment);
 		}
 	}
 

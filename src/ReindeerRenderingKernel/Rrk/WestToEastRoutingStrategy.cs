@@ -4,14 +4,10 @@ using SplashTheMusical.Common;
 namespace SplashTheMusical.Layout.Rrk;
 
 /// <summary>
-/// ELK's <c>p5edges.orthogonal.direction.WestToEastRoutingStrategy</c> with what it takes from
-/// <c>BaseRoutingDirectionStrategy</c>: edges leave the east side of the left layer and enter the west side of the
-/// right one, a segment's coordinates are the ports' y, and its routing slot gives the x of its vertical part.
+/// ELK's <c>p5edges.orthogonal.direction.WestToEastRoutingStrategy</c>: edges leave the east side of the left layer and
+/// enter the west side of the right one, a segment's coordinates are the ports' y, and its routing slot gives the x of
+/// its vertical part.
 /// </summary>
-/// <remarks>
-/// <c>addJunctionPointIfNecessary</c> is left out. It marks a bend inside a segment that joins more than two ports, and
-/// mermaid's input gives no port more than one edge, so none of its segments does.
-/// </remarks>
 internal static class WestToEastRoutingStrategy
 {
 	public const PortSide SourcePortSide = PortSide.East;
@@ -48,22 +44,19 @@ internal static class WestToEastRoutingStrategy
 				if (JavaMath.Abs(sourceY - targetY) > OrthogonalRoutingGenerator.Tolerance)
 				{
 					var currentX = segmentX;
-					AddBend(model, edge, currentX, sourceY);
+					BaseRoutingDirectionStrategy.AddBend(model, edge, currentX, sourceY);
 					var splitPartner = segments.SplitPartner(segment);
 					if (splitPartner >= 0)
 					{
 						var splitY = segments.ValueAt(segments.IncomingCoordinates(splitPartner), 0);
-						AddBend(model, edge, currentX, splitY);
+						BaseRoutingDirectionStrategy.AddBend(model, edge, currentX, splitY);
 						currentX = startPos + segments.RoutingSlot(splitPartner) * edgeSpacing;
-						AddBend(model, edge, currentX, splitY);
+						BaseRoutingDirectionStrategy.AddBend(model, edge, currentX, splitY);
 					}
 
-					AddBend(model, edge, currentX, targetY);
+					BaseRoutingDirectionStrategy.AddBend(model, edge, currentX, targetY);
 				}
 			}
 		}
 	}
-
-	private static void AddBend(RrkModel model, int edge, double x, double y) =>
-		model.Lists.Add(model.BendPoints(edge), model.AddPoint(x, y));
 }

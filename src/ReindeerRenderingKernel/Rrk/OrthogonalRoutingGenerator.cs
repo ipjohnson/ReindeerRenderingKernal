@@ -8,12 +8,10 @@ namespace SplashTheMusical.Layout.Rrk;
 /// Sander's "Layout of Directed Hypergraphs with Orthogonal Hyperedges". Each set of joined ports is a
 /// <see cref="HyperEdgeSegments"/> segment, the segments depend on each other where an order of two causes fewer
 /// conflicts and crossings, cycles of critical dependencies are split and the others broken, and a topological
-/// numbering gives each segment its routing slot, which <see cref="WestToEastRoutingStrategy"/> turns into bend points.
+/// numbering gives each segment its routing slot, which the strategy of its <see cref="RoutingDirection"/> turns into
+/// bend points.
 /// </summary>
-/// <remarks>
-/// It routes from west to east, the one direction <c>OrthogonalEdgeRouter</c> asks for. The debug output of the
-/// dependency graph is left out, as elkjs leaves it out.
-/// </remarks>
+/// <remarks>The debug output of the dependency graph is left out, as elkjs leaves it out.</remarks>
 internal sealed class OrthogonalRoutingGenerator
 {
 	/// <summary>Differences below this are taken as zero, ELK's <c>TOLERANCE</c>.</summary>
@@ -35,6 +33,7 @@ internal sealed class OrthogonalRoutingGenerator
 	private readonly RrkScratch _scratch;
 	private readonly HyperEdgeSegmentSplitter _segmentSplitter;
 
+	private RoutingDirection _direction;
 	private double _edgeSpacing;
 	private double _conflictThreshold;
 	private double _criticalConflictThreshold;
@@ -57,9 +56,10 @@ internal sealed class OrthogonalRoutingGenerator
 	/// <summary>The threshold below which two horizontal segments overlap, set by each <see cref="RouteEdges"/>.</summary>
 	public double CriticalConflictThreshold => _criticalConflictThreshold;
 
-	/// <summary>Sets the space between edges and the threshold of conflicts from it, as the constructor does.</summary>
-	public void Configure(double edgeSpacing)
+	/// <summary>Sets the direction, the space between edges and the threshold of conflicts from it, as the constructor does.</summary>
+	public void Configure(RoutingDirection direction, double edgeSpacing)
 	{
+		_direction = direction;
 		_edgeSpacing = edgeSpacing;
 		_conflictThreshold = ConflictThresholdFactor * edgeSpacing;
 	}
@@ -83,8 +83,8 @@ internal sealed class OrthogonalRoutingGenerator
 
 		var edgeSegments = lists.Create();
 		_edgeSegments = edgeSegments;
-		CreateHyperEdgeSegments(model, sourceLayer, WestToEastRoutingStrategy.SourcePortSide, edgeSegments);
-		CreateHyperEdgeSegments(model, targetLayer, WestToEastRoutingStrategy.TargetPortSide, edgeSegments);
+		CreateHyperEdgeSegments(model, sourceLayer, BaseRoutingDirectionStrategy.SourcePortSide(_direction), edgeSegments);
+		CreateHyperEdgeSegments(model, targetLayer, BaseRoutingDirectionStrategy.TargetPortSide(_direction), edgeSegments);
 		_criticalConflictThreshold = CriticalConflictThresholdFactor * MinimumHorizontalSegmentDistance(edgeSegments);
 
 		var criticalDependencyCount = 0;
@@ -107,7 +107,7 @@ internal sealed class OrthogonalRoutingGenerator
 			if (JavaMath.Abs(segments.StartCoordinate(node) - segments.EndCoordinate(node)) < Tolerance)
 				continue;
 			rankCount = JavaMath.MaxInt(rankCount, segments.RoutingSlot(node));
-			WestToEastRoutingStrategy.CalculateBendPoints(model, segments, node, startPos, _edgeSpacing);
+			BaseRoutingDirectionStrategy.CalculateBendPoints(_direction, model, segments, node, startPos, _edgeSpacing);
 		}
 
 		for (var i = 0; i < lists.Count(edgeSegments); i++)
@@ -191,7 +191,7 @@ internal sealed class OrthogonalRoutingGenerator
 					continue;
 				var hyperEdge = Segments.Create();
 				Segments.Lists.Add(hyperEdges, hyperEdge);
-				Segments.AddPortPositions(model, port, hyperEdge, _portSegment);
+				Segments.AddPortPositions(_direction, model, port, hyperEdge, _portSegment);
 			}
 		}
 	}

@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 30;
+	public const int Count = 31;
 
 	public static int Run(int index) => index switch
 	{
@@ -44,6 +44,7 @@ internal static class TranspileProbe
 		26 => Alignments(),
 		27 => Tracks(),
 		28 => Barycenter(),
+		29 => Routes(),
 		_ => Sweep(),
 	};
 
@@ -1308,7 +1309,7 @@ internal static class TranspileProbe
 		var scratch = new RrkScratch();
 		var model = scratch.Model;
 		var generator = new OrthogonalRoutingGenerator(scratch);
-		generator.Configure(20);
+		generator.Configure(RoutingDirection.WestToEast, 20);
 		var sum = 0;
 		for (var round = 0; round < 2; round++)
 		{
@@ -1343,6 +1344,95 @@ internal static class TranspileProbe
 		}
 
 		return sum;
+	}
+
+	/// <summary>
+	/// Places and routes a graph of three layers with <c>OrthogonalEdgeRouter</c>: a straight edge, two edges that take
+	/// two slots and a layer of external port dummies. Then routes one gap of two edges north to south and south to
+	/// north.
+	/// </summary>
+	private static int Routes()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var router = new OrthogonalEdgeRouter(scratch);
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			model.GraphSpacing[graph * RrkModel.SpacingOptions + (int)SpacingOption.NodeNodeBetweenLayers] = 20 + round * 5;
+			var layers = new int[4];
+			for (var l = 0; l < 4; l++)
+			{
+				layers[l] = model.AddLayer(graph);
+				model.Lists.Add(model.Layers(graph), layers[l]);
+			}
+
+			var external = TrackNode(model, graph, layers[0], 0);
+			model.SetType(external, NodeType.ExternalPort);
+			model.SetExtPortSide(external, PortSide.West);
+			var a = RouteNode(model, graph, layers[1], 30, 0);
+			var b = RouteNode(model, graph, layers[2], 40.5, 0);
+			var c = RouteNode(model, graph, layers[3], 50, 0);
+			var d = RouteNode(model, graph, layers[3], 50, 100);
+			TrackEdge(model, TrackPort(model, external, PortSide.East, 10), TrackPort(model, a, PortSide.West, 10));
+			TrackEdge(model, RoutePort(model, a, PortSide.East, 30, 10), TrackPort(model, b, PortSide.West, 10));
+			TrackEdge(model, RoutePort(model, b, PortSide.East, 40.5, 10), TrackPort(model, c, PortSide.West, 50));
+			TrackEdge(model, RoutePort(model, b, PortSide.East, 40.5, 20), TrackPort(model, d, PortSide.West, 10));
+			router.Process(model, graph, new JavaRandom(1));
+			sum = Mix(sum, Code(model.GraphWidth[graph]));
+			for (var node = 0; node < model.NodeCount; node++)
+				sum = Mix(sum, Code(model.NodeX[node]));
+			sum = MixBends(model, sum);
+		}
+
+		for (var direction = 1; direction <= 2; direction++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			var upper = model.AddLayer(graph);
+			var lower = model.AddLayer(graph);
+			var a = TrackNode(model, graph, upper, 0);
+			var b = TrackNode(model, graph, lower, 0);
+			var sourceSide = direction == 1 ? PortSide.South : PortSide.North;
+			var targetSide = direction == 1 ? PortSide.North : PortSide.South;
+			TrackEdge(model, RoutePort(model, a, sourceSide, 0, 0), RoutePort(model, b, targetSide, 40, 0));
+			TrackEdge(model, RoutePort(model, a, sourceSide, 10, 0), RoutePort(model, b, targetSide, 50, 0));
+			var generator = router.RoutingGenerator;
+			generator.Configure(direction == 1 ? RoutingDirection.NorthToSouth : RoutingDirection.SouthToNorth, 20);
+			sum = Mix(sum, generator.RouteEdges(model, upper, lower, new JavaRandom(1), 10));
+			sum = MixBends(model, sum);
+		}
+
+		return sum;
+	}
+
+	private static int MixBends(RrkModel model, int sum)
+	{
+		for (var edge = 0; edge < model.EdgeCount; edge++)
+		{
+			var points = model.BendPoints(edge);
+			for (var p = 0; p < model.Lists.Count(points); p++)
+				sum = Mix(sum, Code(model.PointX[model.Lists.Get(points, p)]) + Code(model.PointY[model.Lists.Get(points, p)]));
+		}
+
+		return sum;
+	}
+
+	private static int RouteNode(RrkModel model, int graph, int layer, double width, double y)
+	{
+		var node = TrackNode(model, graph, layer, y);
+		model.NodeWidth[node] = width;
+		model.LayerWidth[layer] = JavaMath.Max(model.LayerWidth[layer], width);
+		return node;
+	}
+
+	private static int RoutePort(RrkModel model, int node, PortSide side, double x, double y)
+	{
+		var port = TrackPort(model, node, side, y);
+		model.PortX[port] = x;
+		return port;
 	}
 
 	private static int TrackNode(RrkModel model, int graph, int layer, double y)
