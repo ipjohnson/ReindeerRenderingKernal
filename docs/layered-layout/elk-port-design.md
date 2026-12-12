@@ -586,6 +586,9 @@ becomes exact, as the other lists do. Row 29 switches `ElkLayoutComparer`'s boxe
 for the engine, keeps the overlap and bend measures for the dagre port and Mermaider's Sugiyama, and leaves only listed
 cases.
 
+The switch needs "Same numbers" on 90% of the layered calls, not all of them, as the owner decided on 2026-12-12. STM
+draws with the new engine once it reaches 90%, and later pull requests clear the listed calls under their issues.
+
 ## Rollout
 
 Each row is one pull request of up to about 800 changed lines, tests included. Rows 1 to 4 build the model, the
@@ -630,4 +633,4 @@ and updates the provenance table of elk-port.md.
 | 26 | The two-sided greedy switch of a separate run: `GreedySwitchHeuristic`, `SwitchDecider`, `CrossingMatrixFiller` and `BetweenLayerEdgeTwoNodeCrossingsCounter` | "Same numbers" on 99% of the 124 calls with a separate container | 25 |
 | 27 | `elk.box`: the `placeBoxes` path of `BoxLayoutProvider` | The two `elk.box` flowcharts pass L3 and leave their ledger | 18 |
 | 28 | The budget: the new engine's arrays in `RrkScratch`, its stages in `LayeredStages` and its rows in `mise run bench-layered` | `mise run layered-budget` passes with the new engine in place of the current one: no row over the dagre port's bytes or time but those `layered-over-budget.txt` lists with a cause | 20, 24, 26 |
-| 29 | The switch: `LayeredEngine.Run` runs the new engine, the current engine's files and their tests are deleted, `ElkLayoutComparer` gains "Same numbers", and the ledgers and lists are rewritten | "Same numbers" on 99.5% of the 3,059 layered calls. `elk-order.txt`, `elk-layers-and-bends.txt` and `elk-placement.txt` are empty, and no ledger lists a case under #418, #436, #452, #584, #590, #602 or #643 | 23, 27, 28 |
+| 29 | The switch: `LayeredEngine.Run` runs the new engine, the current engine's files and their tests are deleted, `ElkLayoutComparer` gains "Same numbers", and the ledgers and lists are rewritten | "Same numbers" on 90% of the 3,059 layered calls, with each other call listed in `rrk-exact.txt` under its issue. `elk-order.txt`, `elk-layers-and-bends.txt`, `elk-placement.txt` and the ledgers are rewritten from the new engine, and each case they still list keeps its issue | 23, 27, 28 |
