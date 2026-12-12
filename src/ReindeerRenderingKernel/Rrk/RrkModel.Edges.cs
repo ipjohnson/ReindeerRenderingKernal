@@ -23,6 +23,7 @@ internal sealed partial class RrkModel
 	private int[] _labelOrigin = new int[FirstLength];
 	private int[] _labelPlacement = new int[FirstLength];
 	private int[] _labelEndLabelEdge = new int[FirstLength];
+	private bool[] _labelInline = new bool[FirstLength];
 	public double[] LabelX = new double[FirstLength];
 	public double[] LabelY = new double[FirstLength];
 	public double[] LabelWidth = new double[FirstLength];
@@ -225,6 +226,9 @@ internal sealed partial class RrkModel
 		return _portNode[source] >= 0 && _portNode[source] == _portNode[target];
 	}
 
+	/// <summary>Whether the edge joins two nodes of one layer and is not a self loop, as <c>LEdge.isInLayerEdge</c>.</summary>
+	public bool IsInLayerEdge(int edge) => !IsSelfLoop(edge) && _nodeLayer[_portNode[_edgeSource[edge]]] == _nodeLayer[_portNode[_edgeTarget[edge]]];
+
 	/// <summary>The node at the other end of the edge from <paramref name="node"/>, as <c>LEdge.getOther(LNode)</c>.</summary>
 	public int OtherNode(int edge, int node)
 	{
@@ -250,11 +254,13 @@ internal sealed partial class RrkModel
 			_labelOrigin = RrkScratch.GrowInts(_labelOrigin, label + 1);
 			_labelPlacement = RrkScratch.GrowInts(_labelPlacement, label + 1);
 			_labelEndLabelEdge = RrkScratch.GrowInts(_labelEndLabelEdge, label + 1);
+			_labelInline = RrkScratch.GrowBools(_labelInline, label + 1);
 		}
 
 		_labelOrigin[label] = -1;
 		_labelPlacement[label] = (int)EdgeLabelPlacement.Center;
 		_labelEndLabelEdge[label] = -1;
+		_labelInline[label] = false;
 		LabelX[label] = 0.0;
 		LabelY[label] = 0.0;
 		LabelWidth[label] = 0.0;
@@ -277,6 +283,11 @@ internal sealed partial class RrkModel
 	public int EndLabelEdge(int label) => _labelEndLabelEdge[label];
 
 	public void SetEndLabelEdge(int label, int edge) => _labelEndLabelEdge[label] = edge;
+
+	/// <summary>The label's <c>edgeLabels.inline</c>.</summary>
+	public bool IsInline(int label) => _labelInline[label];
+
+	public void SetInline(int label, bool inline) => _labelInline[label] = inline;
 
 	/// <summary>A new point of a <c>KVectorChain</c>, such as an edge's bend point.</summary>
 	public int AddPoint(double x, double y)

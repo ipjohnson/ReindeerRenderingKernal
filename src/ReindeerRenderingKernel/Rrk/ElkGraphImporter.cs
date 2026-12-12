@@ -393,6 +393,7 @@ internal sealed class ElkGraphImporter
 		var llabel = model.AddLabel();
 		model.SetLabelOrigin(llabel, elklabel);
 		model.SetLabelPlacement(llabel, elk.Placement(elklabel));
+		model.SetInline(llabel, elk.IsInline(elklabel));
 		model.LabelWidth[llabel] = elk.LabelWidth[elklabel];
 		model.LabelHeight[llabel] = elk.LabelHeight[elklabel];
 		model.LabelX[llabel] = elk.LabelX[elklabel];

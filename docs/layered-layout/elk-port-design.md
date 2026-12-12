@@ -580,6 +580,13 @@ balanced layout of `BKNodePlacer` that offset is a value the recording does not 
 `er/docs-entityRelationshipDiagram-023`. So a stage scored on route ends before row 7 holds the ends across the layers
 exactly only where some offset gives every recorded end, and lists the other calls in `Fixtures/rrk-exact.txt`.
 
+The log gives the sizes of the four layouts of `BKNodePlacer` and nothing of their places, so row 6 scores each
+layout by `BKAlignedLayout.layoutSize`. Its dummies come from the recording: the log names them by place, so a layer's
+dummies take the log's places in the order their edges' routes cross the layer. Two processors that run before
+`BKNodePlacer` and are not ported by then, `SelfLoopRouter` and `EndLabelPreprocessor`, widen the margins of a node
+with a self loop or an end label, so row 6 widens them to the recorded bends and label boxes. With those margins every
+layout of the calls with such a node is exact.
+
 **Tightening.** Each row of the rollout scores its stage exactly, with `==`, on the cases its target names. A case its
 stage cannot yet match is listed in `Fixtures/rrk-exact.txt` under its issue, and the test fails when a listed case
 becomes exact, as the other lists do. Row 29 switches `ElkLayoutComparer`'s boxes and bends measures to "Same numbers"
