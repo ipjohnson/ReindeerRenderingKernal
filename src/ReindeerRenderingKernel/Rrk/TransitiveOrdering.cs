@@ -56,10 +56,21 @@ internal sealed class TransitiveOrdering
 	}
 
 	/// <summary>Whether <paramref name="id"/>'s set of smaller elements holds <paramref name="other"/>.</summary>
-	public bool IsBigger(int id, int other) => _bigger[Slot(id) * _room + Slot(other)];
+	public bool IsBigger(int id, int other)
+	{
+		// Either slot may grow the rows, so both are taken before the rows are read.
+		var slot = Slot(id);
+		var otherSlot = Slot(other);
+		return _bigger[slot * _room + otherSlot];
+	}
 
 	/// <summary>Whether <paramref name="id"/>'s set of bigger elements holds <paramref name="other"/>.</summary>
-	public bool IsSmaller(int id, int other) => _smaller[Slot(id) * _room + Slot(other)];
+	public bool IsSmaller(int id, int other)
+	{
+		var slot = Slot(id);
+		var otherSlot = Slot(other);
+		return _smaller[slot * _room + otherSlot];
+	}
 
 	/// <summary>
 	/// Records that <paramref name="bigger"/> is bigger than <paramref name="smaller"/>, with what follows from the

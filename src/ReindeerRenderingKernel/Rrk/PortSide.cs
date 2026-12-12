@@ -10,3 +10,27 @@ internal enum PortSide
 	South,
 	West,
 }
+
+/// <summary>The methods of ELK's <c>PortSide</c>.</summary>
+internal static class PortSides
+{
+	/// <summary><c>PortSide.fromDirection</c>: the side a graph's direction points to.</summary>
+	public static PortSide FromDirection(Direction direction) => direction switch
+	{
+		Direction.Up => PortSide.North,
+		Direction.Right => PortSide.East,
+		Direction.Down => PortSide.South,
+		Direction.Left => PortSide.West,
+		_ => PortSide.Undefined,
+	};
+
+	/// <summary><c>PortSide.opposed</c>.</summary>
+	public static PortSide Opposed(PortSide side) => side switch
+	{
+		PortSide.North => PortSide.South,
+		PortSide.East => PortSide.West,
+		PortSide.South => PortSide.North,
+		PortSide.West => PortSide.East,
+		_ => PortSide.Undefined,
+	};
+}

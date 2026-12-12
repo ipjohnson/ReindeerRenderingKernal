@@ -666,3 +666,16 @@ ports it for a graph without a parent node and leaves `graphLayoutToNode`, a nes
 external ports to row 21. The calls `rrk-exact.txt` lists under #720 without a self loop are exact when the engine
 runs whole, because the offset of `BKNodePlacer`'s balanced layout is then the engine's own. They stay listed for the
 tests that hold stages at ELK's logged state.
+
+Row 21 met its targets on the 490 recorded nested calls without a separate run. Every node of every graph is in ELK's
+layer: the root's held to the logs after `SortByInputModelProcessor`, and a nested graph's, which ELK does not log, to
+the layers its children and centre labels take in the recording after `LabelDummySwitcher`. S1 holds on every call with
+a reversed edge, so #757 closes with it. 698 of the 701 containers whose children have ELK's boxes have ELK's size. The
+other 3 keep the order the processors before P3 leave their external port dummies, because P3 does not sweep into a
+nested graph until row 24, and `rrk-exact.txt` lists their 2 calls under #725. The driver now runs every built
+processor on a nested run and skips only P3 there. A run that a test stops skips the compound graph postprocessor, as
+ELK's layout test does, so the test sees the segments. ELK transposes a node's `nodeSize.minimum` with its graph's
+direction and not a graph's, so in a graph laid out `DOWN` or `UP` the resizer bounds the internal x, the input's
+height, by the minimum width, and the port keeps that. The row also fixed `TransitiveOrdering`, which read its rows
+before a lookup could grow them and failed on a sort of more than 16 ports.
+

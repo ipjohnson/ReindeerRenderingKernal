@@ -58,4 +58,299 @@ internal static class LGraphUtil
 			model.NodeX[node] = xoffset + xpos;
 		}
 	}
+
+	/// <summary>
+	/// <c>getDirection</c>: the graph's direction, or <c>RIGHT</c> for an undefined one, as the default aspect ratio of
+	/// 1.6 gives it. Mermaid sets another aspect ratio only for <c>elk.box</c>.
+	/// </summary>
+	public static Direction GetDirection(RrkModel model, int graph)
+	{
+		var direction = model.GraphDirection(graph);
+		return direction == Direction.Undefined ? Direction.Right : direction;
+	}
+
+	/// <summary>
+	/// <c>createExternalPortDummy</c>: a new node of type <see cref="NodeType.ExternalPort"/> in
+	/// <paramref name="graph"/>, not yet in its layerless nodes, with one port that stands for an external port of the
+	/// given size. Where the constraints leave the side free, the side is the direction's for a net flow of 0 or more and
+	/// the opposite side otherwise. A west dummy is <see cref="LayerConstraint.FirstSeparate"/> and an east dummy
+	/// <see cref="LayerConstraint.LastSeparate"/>, a north dummy at the top of its layer and a south dummy at the bottom.
+	/// </summary>
+	/// <remarks>
+	/// Mermaid gives no port anchors, so the anchor is the port's middle moved to its side. ELK keeps the anchor as
+	/// <c>PORT_ANCHOR</c> and the size as <c>EXT_PORT_SIZE</c> on the dummy for the hierarchical port processors, which
+	/// are not built yet. Its <c>EDGE_CONSTRAINT</c> is read by no processor mermaid runs. Mermaid's containers have free
+	/// ports while their edges are cut, so the ratio or position of a port whose order is fixed is refused.
+	/// </remarks>
+	public static int CreateExternalPortDummy(RrkModel model, double portBorderOffset, PortConstraints portConstraints,
+		PortSide portSide, int netFlow, double portWidth, double portHeight, Direction layoutDirection, int graph)
+	{
+		var finalExternalPortSide = portSide;
+		var dummy = model.AddNode(graph);
+		model.SetType(dummy, NodeType.ExternalPort);
+		model.SetPortConstraints(dummy, PortConstraints.FixedPos);
+		model.NodePortBorderOffset[dummy] = portBorderOffset;
+		var dummyPort = model.AddPort();
+		model.SetNode(dummyPort, dummy);
+
+		if (!PortConstraintsPredicates.IsSideFixed(portConstraints))
+		{
+			finalExternalPortSide = netFlow >= 0
+				? PortSides.FromDirection(layoutDirection)
+				: PortSides.Opposed(PortSides.FromDirection(layoutDirection));
+		}
+
+		var anchorX = portWidth / 2;
+		var anchorY = portHeight / 2;
+		switch (finalExternalPortSide)
+		{
+			case PortSide.West:
+				model.SetLayerConstraint(dummy, LayerConstraint.FirstSeparate);
+				model.NodeHeight[dummy] = portHeight;
+				if (portBorderOffset < 0)
+					model.NodeWidth[dummy] = -portBorderOffset;
+				model.SetSide(dummyPort, PortSide.East);
+				anchorX = portWidth;
+				anchorX -= portWidth;
+				break;
+			case PortSide.East:
+				model.SetLayerConstraint(dummy, LayerConstraint.LastSeparate);
+				model.NodeHeight[dummy] = portHeight;
+				if (portBorderOffset < 0)
+					model.NodeWidth[dummy] = -portBorderOffset;
+				model.SetSide(dummyPort, PortSide.West);
+				anchorX = 0;
+				break;
+			case PortSide.North:
+				model.SetInLayerConstraint(dummy, InLayerConstraint.Top);
+				model.NodeWidth[dummy] = portWidth;
+				if (portBorderOffset < 0)
+					model.NodeHeight[dummy] = -portBorderOffset;
+				model.SetSide(dummyPort, PortSide.South);
+				anchorY = portHeight;
+				anchorY -= portHeight;
+				break;
+			case PortSide.South:
+				model.SetInLayerConstraint(dummy, InLayerConstraint.Bottom);
+				model.NodeWidth[dummy] = portWidth;
+				if (portBorderOffset < 0)
+					model.NodeHeight[dummy] = -portBorderOffset;
+				model.SetSide(dummyPort, PortSide.North);
+				anchorY = 0;
+				break;
+			default:
+				throw new InvalidOperationException("An external port dummy needs a port side.");
+		}
+
+		model.PortX[dummyPort] = anchorX;
+		model.PortY[dummyPort] = anchorY;
+		if (PortConstraintsPredicates.IsOrderFixed(portConstraints))
+			throw new InvalidOperationException("The ratio or position of an external port whose order is fixed is not ported.");
+		model.SetExtPortSide(dummy, finalExternalPortSide);
+		return dummy;
+	}
+
+	/// <summary>
+	/// <c>getExternalPortPosition</c>, with the result given to <paramref name="port"/> as <c>graphLayoutToNode</c> does:
+	/// the position of the external port <paramref name="portDummy"/> stands for on the border of the graph's parent node,
+	/// from the dummy's middle and the graph's size, padding and offset. The dummy moves to the border too.
+	/// </summary>
+	public static void SetExternalPortPosition(RrkModel model, int graph, int portDummy, int port)
+	{
+		var portWidth = model.PortWidth[port];
+		var portHeight = model.PortHeight[port];
+		var x = model.NodeX[portDummy];
+		var y = model.NodeY[portDummy];
+		x += model.NodeWidth[portDummy] / 2.0;
+		y += model.NodeHeight[portDummy] / 2.0;
+		var portOffset = model.NodePortBorderOffset[portDummy];
+
+		var padding = graph * 4;
+		var paddingTop = model.GraphPadding[padding + RrkModel.Top];
+		var paddingBottom = model.GraphPadding[padding + RrkModel.Bottom];
+		var paddingLeft = model.GraphPadding[padding + RrkModel.Left];
+		var paddingRight = model.GraphPadding[padding + RrkModel.Right];
+		var offsetX = model.GraphOffsetX[graph];
+		var offsetY = model.GraphOffsetY[graph];
+		switch (model.ExtPortSide(portDummy))
+		{
+			case PortSide.North:
+				x += paddingLeft + offsetX - (portWidth / 2.0);
+				y = -portHeight - portOffset;
+				model.NodeY[portDummy] = -(paddingTop + portOffset + offsetY);
+				break;
+			case PortSide.East:
+				x = model.GraphWidth[graph] + paddingLeft + paddingRight + portOffset;
+				y += paddingTop + offsetY - (portHeight / 2.0);
+				model.NodeX[portDummy] = model.GraphWidth[graph] + paddingRight + portOffset - offsetX;
+				break;
+			case PortSide.South:
+				x += paddingLeft + offsetX - (portWidth / 2.0);
+				y = model.GraphHeight[graph] + paddingTop + paddingBottom + portOffset;
+				model.NodeY[portDummy] = model.GraphHeight[graph] + paddingBottom + portOffset - offsetY;
+				break;
+			case PortSide.West:
+				x = -portWidth - portOffset;
+				y += paddingTop + offsetY - (portHeight / 2.0);
+				model.NodeX[portDummy] = -(paddingLeft + portOffset + offsetX);
+				break;
+		}
+
+		model.PortX[port] = x;
+		model.PortY[port] = y;
+	}
+
+	/// <summary>
+	/// <c>resizeNode</c>: gives the node the new size, moves its east and south ports by the growth and scales the others
+	/// along their side unless their positions are fixed, moves a label right of or below the node's diagonal by the
+	/// growth, and fixes the node's size by emptying its size constraints. ELK computes the ratios and growths as
+	/// <c>float</c>s, which elkjs does not round.
+	/// </summary>
+	public static void ResizeNode(RrkModel model, int node, double newWidth, double newHeight, bool movePorts, bool moveLabels)
+	{
+		var lists = model.Lists;
+		var oldWidth = model.NodeWidth[node];
+		var oldHeight = model.NodeHeight[node];
+		var widthRatio = newWidth / oldWidth;
+		var heightRatio = newHeight / oldHeight;
+		var widthDiff = newWidth - oldWidth;
+		var heightDiff = newHeight - oldHeight;
+
+		if (movePorts)
+		{
+			var fixedPorts = model.NodePortConstraints(node) == PortConstraints.FixedPos;
+			var ports = model.Ports(node);
+			for (var p = 0; p < lists.Count(ports); p++)
+			{
+				var port = lists.Get(ports, p);
+				switch (model.Side(port))
+				{
+					case PortSide.North:
+						if (!fixedPorts)
+							model.PortX[port] *= widthRatio;
+						break;
+					case PortSide.East:
+						model.PortX[port] += widthDiff;
+						if (!fixedPorts)
+							model.PortY[port] *= heightRatio;
+						break;
+					case PortSide.South:
+						if (!fixedPorts)
+							model.PortX[port] *= widthRatio;
+						model.PortY[port] += heightDiff;
+						break;
+					case PortSide.West:
+						if (!fixedPorts)
+							model.PortY[port] *= heightRatio;
+						break;
+				}
+			}
+		}
+
+		if (moveLabels)
+		{
+			var labels = model.NodeLabels(node);
+			for (var i = 0; i < lists.Count(labels); i++)
+			{
+				var label = lists.Get(labels, i);
+				var midx = model.LabelX[label] + model.LabelWidth[label] / 2;
+				var midy = model.LabelY[label] + model.LabelHeight[label] / 2;
+				var widthPercent = midx / oldWidth;
+				var heightPercent = midy / oldHeight;
+				if (widthPercent + heightPercent >= 1)
+				{
+					if (widthPercent - heightPercent > 0 && midy >= 0)
+					{
+						model.LabelX[label] += widthDiff;
+						model.LabelY[label] += heightDiff * heightPercent;
+					}
+					else if (widthPercent - heightPercent < 0 && midx >= 0)
+					{
+						model.LabelX[label] += widthDiff * widthPercent;
+						model.LabelY[label] += heightDiff;
+					}
+				}
+			}
+		}
+
+		model.NodeWidth[node] = newWidth;
+		model.NodeHeight[node] = newHeight;
+		model.SetSizeConstraintBits(node, 0);
+	}
+
+	/// <summary>
+	/// The x of <c>changeCoordSystem</c>: <paramref name="x"/> in the coordinates of <paramref name="oldGraph"/> made
+	/// absolute by each graph's offset, padding and parent node on the way up, then relative to
+	/// <paramref name="newGraph"/> on its way up.
+	/// </summary>
+	public static double ChangeCoordSystemX(RrkModel model, double x, int oldGraph, int newGraph)
+	{
+		if (oldGraph == newGraph)
+			return x;
+		var graph = oldGraph;
+		int node;
+		do
+		{
+			x += model.GraphOffsetX[graph];
+			node = model.ParentNode(graph);
+			if (node >= 0)
+			{
+				x += model.GraphPadding[graph * 4 + RrkModel.Left];
+				x += model.NodeX[node];
+				graph = model.NodeGraph(node);
+			}
+		}
+		while (node >= 0);
+
+		graph = newGraph;
+		do
+		{
+			x -= model.GraphOffsetX[graph];
+			node = model.ParentNode(graph);
+			if (node >= 0)
+			{
+				x -= model.GraphPadding[graph * 4 + RrkModel.Left];
+				x -= model.NodeX[node];
+				graph = model.NodeGraph(node);
+			}
+		}
+		while (node >= 0);
+		return x;
+	}
+
+	/// <summary>The y of <c>changeCoordSystem</c>, with each graph's top padding.</summary>
+	public static double ChangeCoordSystemY(RrkModel model, double y, int oldGraph, int newGraph)
+	{
+		if (oldGraph == newGraph)
+			return y;
+		var graph = oldGraph;
+		int node;
+		do
+		{
+			y += model.GraphOffsetY[graph];
+			node = model.ParentNode(graph);
+			if (node >= 0)
+			{
+				y += model.GraphPadding[graph * 4 + RrkModel.Top];
+				y += model.NodeY[node];
+				graph = model.NodeGraph(node);
+			}
+		}
+		while (node >= 0);
+
+		graph = newGraph;
+		do
+		{
+			y -= model.GraphOffsetY[graph];
+			node = model.ParentNode(graph);
+			if (node >= 0)
+			{
+				y -= model.GraphPadding[graph * 4 + RrkModel.Top];
+				y -= model.NodeY[node];
+				graph = model.NodeGraph(node);
+			}
+		}
+		while (node >= 0);
+		return y;
+	}
 }

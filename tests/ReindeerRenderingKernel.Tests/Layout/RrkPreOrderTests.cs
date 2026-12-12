@@ -413,6 +413,21 @@ public sealed class RrkPreOrderTests
 	}
 
 	[Test]
+	public void TransitiveOrderingAsksAboutAnElementThatGrowsItsRows()
+	{
+		var ordering = new TransitiveOrdering();
+		ordering.Ensure(40);
+		for (var i = 0; i < 16; i++)
+			ordering.Slot(i);
+
+		ordering.IsBigger(15, 16).Should().BeFalse();
+		ordering.IsSmaller(17, 15).Should().BeFalse();
+		ordering.Update(16, 15);
+		ordering.IsBigger(16, 15).Should().BeTrue();
+		ordering.Count.Should().Be(18);
+	}
+
+	[Test]
 	public void TransitiveOrderingRemembersWhatFollowsFromEachDecisionAndForgetsItOnClear()
 	{
 		var ordering = new TransitiveOrdering();
