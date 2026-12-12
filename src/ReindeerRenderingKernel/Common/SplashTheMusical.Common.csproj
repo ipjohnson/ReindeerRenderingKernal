@@ -9,5 +9,6 @@
   <ItemGroup>
     <InternalsVisibleTo Include="SplashTheMusical.ReindeerRenderingKernel" />
     <InternalsVisibleTo Include="SplashTheMusical.Tests" />
+    <InternalsVisibleTo Include="SplashTheMusical.Conformance" />
   </ItemGroup>
 </Project>

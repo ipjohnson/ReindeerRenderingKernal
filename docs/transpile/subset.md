@@ -6,8 +6,8 @@ construct. The owner set the direction on 2026-12-10: C# stays the source and ke
 `stackalloc` are in the subset.
 
 `src/SplashTheMusical.Common` holds the helpers of the layered engine of
-[the ELK port's design](../layered-layout/elk-port-design.md): `JavaRandom` with `JavaLong`, `StableSort` and
-`JavaMath`. The engine itself is written in the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, which holds
+[the ELK port's design](../layered-layout/elk-port-design.md): `JavaRandom` with `JavaLong` and the log of its draws,
+`StableSort` and `JavaMath`. The engine itself is written in the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, which holds
 `RrkScratch`, the graph model it owns, `RrkModel` with its lists and `Spacings`, ELK's graph as mermaid gives it,
 `RrkGraph`, its import and export, `ElkGraphImporter` and `ElkGraphLayoutTransferrer`, the drivers that pick and
 run each graph's processors, `GraphConfigurator`, `AlgorithmAssembler`, `ElkLayered` and `GraphTransformer`, the
@@ -15,8 +15,8 @@ layering, `LabelDummyInserter`, `NetworkSimplex` and `NetworkSimplexLayerer`, th
 round the layering, `DepthFirstCycleBreaker`, `EdgeAndLayerConstraintEdgeReverser`, `LayerConstraintPreprocessor`,
 `LayerConstraintPostprocessor` and `ReversedEdgeRestorer`, the processors before crossing minimisation, and the node
 sizes, ports and margins of `LabelAndNodeSizeProcessor` with its `CellSystem`, `InnermostNodeMarginCalculator`,
-`LayerSizeAndGraphHeightCalculator` and `LGraphUtil`, and the crossing counters and port distributors of crossing
-minimisation, so far.
+`LayerSizeAndGraphHeightCalculator` and `LGraphUtil`, and the crossing counters, port distributors, barycenter
+heuristic and constraint resolver of crossing minimisation, so far.
 `tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and a sample of each
 construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
 results.
@@ -285,7 +285,9 @@ Each of these has a lowering to write here and to emit before code uses it. The 
   reversed edges and layers of a graph with a cycle, a `FIRST` node and two separate dummies, twice on one model,
   the processors before crossing minimisation from the layers to the join of long edges, on a graph of 9 nodes and
   one of 49, the sizes, ports, margins and places of a layer's nodes, twice on one model, and the crossing counters
-  and both port distributors on a graph of four layers with an in-layer edge, swept forwards and backwards. The Java
+  and both port distributors on a graph of four layers with an in-layer edge, swept forwards and backwards, and the
+  barycenter heuristic and constraint resolver with their draws on a graph of three layers with an in-layer edge, a
+  self loop and two successor constraints. The Java
   test also holds the transpiled `JavaRandom` to the JDK's own `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one

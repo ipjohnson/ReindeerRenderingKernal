@@ -11,15 +11,25 @@ internal sealed class JavaRandom
 	private const int MultiplierLow = 0xECE66D;
 	private double _high;
 	private double _low;
+	private JavaRandomLog? _log;
+	private int _logSource;
 
 	public JavaRandom(int seed)
 	{
 		SetSeed(seed);
 	}
 
+	/// <summary>Records each later seed and draw in <paramref name="log"/> under <paramref name="source"/>.</summary>
+	public void RecordIn(JavaRandomLog log, int source)
+	{
+		_log = log;
+		_logSource = source;
+	}
+
 	/// <summary>Java's <c>setSeed</c> of an <c>int</c>, which Java widens to a <c>long</c>.</summary>
 	public void SetSeed(int seed)
 	{
+		Record(JavaRandomDraw.SetSeed);
 		var low = seed & 0xFFFFFF;
 		var high = (seed >> 24) & 0xFF;
 		if (seed < 0)
@@ -31,6 +41,7 @@ internal sealed class JavaRandom
 	/// <summary>Java's <c>setSeed</c> of a <c>long</c>, of which the generator keeps the low 48 bits.</summary>
 	public void SetSeedLong(JavaLong seed)
 	{
+		Record(JavaRandomDraw.SetSeed);
 		_high = (((seed.High & 0xFFFF) << 8) | ((seed.Low >> 24) & 0xFF)) ^ MultiplierHigh;
 		_low = (seed.Low & 0xFFFFFF) ^ MultiplierLow;
 	}
@@ -41,13 +52,73 @@ internal sealed class JavaRandom
 	/// </summary>
 	public JavaLong NextLong()
 	{
-		var high = NextBits(32);
-		var low = NextBits(32);
+		Record(JavaRandomDraw.NextLong);
+		var high = Next(32);
+		var low = Next(32);
 		return new JavaLong(low < 0 ? unchecked(high - 1) : high, low);
 	}
 
 	/// <summary>Java's <c>next(bits)</c>, for 1 to 32 bits.</summary>
 	public int NextBits(int bits)
+	{
+		Record(JavaRandomDraw.NextBits);
+		return Next(bits);
+	}
+
+	public int NextInt()
+	{
+		Record(JavaRandomDraw.NextInt);
+		return Next(32);
+	}
+
+	/// <summary>Java's <c>nextInt(bound)</c>.</summary>
+	public int NextIntBounded(int bound)
+	{
+		Record(JavaRandomDraw.NextIntBounded);
+		if (bound <= 0)
+			throw new ArgumentOutOfRangeException(nameof(bound));
+		var r = Next(31);
+		var m = bound - 1;
+		if ((bound & m) == 0)
+			return (int)Math.Floor(bound * (double)r / 2147483648.0);
+		var u = r;
+		r = u % bound;
+		while (unchecked(u - r + m) < 0)
+		{
+			u = Next(31);
+			r = u % bound;
+		}
+		return r;
+	}
+
+	public bool NextBoolean()
+	{
+		Record(JavaRandomDraw.NextBoolean);
+		return Next(1) != 0;
+	}
+
+	public double NextDouble()
+	{
+		Record(JavaRandomDraw.NextDouble);
+		var high = Next(26);
+		var low = Next(27);
+		return (high * 134217728.0 + low) / 9007199254740992.0;
+	}
+
+	/// <summary>Java's <c>nextFloat</c>, whose 24 bits a double holds exactly.</summary>
+	public double NextFloat()
+	{
+		Record(JavaRandomDraw.NextFloat);
+		return Next(24) / Half;
+	}
+
+	private void Record(JavaRandomDraw draw)
+	{
+		if (_log != null)
+			_log.Add(_logSource, draw);
+	}
+
+	private int Next(int bits)
 	{
 		var product = _low * MultiplierLow + 11.0;
 		var carry = Math.Floor(product / Half);
@@ -61,39 +132,6 @@ internal sealed class JavaRandom
 			value -= 4294967296.0;
 		return (int)value;
 	}
-
-	public int NextInt() => NextBits(32);
-
-	/// <summary>Java's <c>nextInt(bound)</c>.</summary>
-	public int NextIntBounded(int bound)
-	{
-		if (bound <= 0)
-			throw new ArgumentOutOfRangeException(nameof(bound));
-		var r = NextBits(31);
-		var m = bound - 1;
-		if ((bound & m) == 0)
-			return (int)Math.Floor(bound * (double)r / 2147483648.0);
-		var u = r;
-		r = u % bound;
-		while (unchecked(u - r + m) < 0)
-		{
-			u = NextBits(31);
-			r = u % bound;
-		}
-		return r;
-	}
-
-	public bool NextBoolean() => NextBits(1) != 0;
-
-	public double NextDouble()
-	{
-		var high = NextBits(26);
-		var low = NextBits(27);
-		return (high * 134217728.0 + low) / 9007199254740992.0;
-	}
-
-	/// <summary>Java's <c>nextFloat</c>, whose 24 bits a double holds exactly.</summary>
-	public double NextFloat() => NextBits(24) / Half;
 
 	private static double PowerOfTwo(int exponent)
 	{
