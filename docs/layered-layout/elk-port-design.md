@@ -658,3 +658,11 @@ self loop's ports otherwise, and leaves the restoring half to row 19. 14 of the 
 order at seeds 1 to 9 waits for rows 21 and 24. `RrkOrderTests` compares P3's order with the order `BKNodePlacer` logs,
 and counts a label dummy and a long-edge dummy as one on a call where `LabelDummySwitcher` runs, because it swaps the
 two.
+
+Row 18 met its target with every flat call without a self loop exact, 2,352 calls. The stages of rows 5 to 17 needed
+no change once run together. The one gap was `HierarchicalNodeResizingProcessor`, which a flat run of mermaid's
+`INCLUDE_CHILDREN` root runs after P5 to move its nodes out of their layers, so that the export writes them. Row 18
+ports it for a graph without a parent node and leaves `graphLayoutToNode`, a nested graph's minimum size and its
+external ports to row 21. The calls `rrk-exact.txt` lists under #720 without a self loop are exact when the engine
+runs whole, because the offset of `BKNodePlacer`'s balanced layout is then the engine's own. They stay listed for the
+tests that hold stages at ELK's logged state.
