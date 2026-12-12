@@ -46,6 +46,9 @@ internal sealed class ElkLayered
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
 	public readonly SortByInputModelProcessor SortByInputModel;
 
+	/// <summary>The layouts of <c>BKNodePlacer</c>, which no processor of the driver runs yet.</summary>
+	public readonly BKNodePlacer NodePlacer;
+
 	private int[] _graphs = new int[FirstLength];
 	private int[] _search = new int[FirstLength];
 	private int[] _positions = new int[FirstLength];
@@ -64,6 +67,7 @@ internal sealed class ElkLayered
 	{
 		_portListSorter = new PortListSorter(scratch);
 		SortByInputModel = new SortByInputModelProcessor(scratch);
+		NodePlacer = new BKNodePlacer(scratch);
 	}
 
 	/// <summary>The number of processors run since <see cref="StartTrace"/>.</summary>

@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 28;
+	public const int Count = 29;
 
 	public static int Run(int index) => index switch
 	{
@@ -41,7 +41,8 @@ internal static class TranspileProbe
 		23 => Sizes(),
 		24 => Cycles(),
 		25 => Counters(),
-		26 => Tracks(),
+		26 => Alignments(),
+		27 => Tracks(),
 		_ => Barycenter(),
 	};
 
@@ -406,6 +407,8 @@ internal static class TranspileProbe
 	}
 
 	private static int Sizes() => SizesProbe.Run(17);
+
+	private static int Alignments() => AlignmentsProbe.Run(19);
 
 	/// <summary>ELK's use of the generator: nextLong from the root graph's Random, then setSeed of it before each try.</summary>
 	private static int RandomLongs()
@@ -1387,6 +1390,137 @@ internal static class SizesProbe
 		var port = model.AddPort();
 		model.SetNode(port, node);
 		model.SetSide(port, side);
+	}
+
+	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
+
+	/// <summary>A double as an int with a sixteenth's precision, the zeros, NaN and the infinities told apart.</summary>
+	private static int Code(double value)
+	{
+		if (double.IsNaN(value))
+			return 7777777;
+		if (value == double.PositiveInfinity)
+			return 8888888;
+		if (value == double.NegativeInfinity)
+			return -8888888;
+		if (value == 0.0)
+			return 1.0 / value > 0.0 ? 0 : -9999999;
+		return (int)Math.Floor(value * 1048576.0);
+	}
+}
+
+/// <summary>The probes of the Brandes and Köpf layouts of the new engine.</summary>
+internal static class AlignmentsProbe
+{
+	/// <summary>
+	/// Builds the four layouts of a graph of four layers twice on one scratch, then each fixed alignment alone: a long
+	/// edge of dummies crossed by a short edge, which is marked, two classes, an inline label dummy, and a node whose
+	/// two edges to one neighbour leave in port order. The second round turns edge straightening off.
+	/// </summary>
+	public static int Run(int sum)
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var placer = scratch.Layered.NodePlacer;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			model.SetGraphDirection(graph, Direction.Right);
+			model.SetSpacing(graph, SpacingOption.EdgeLabel, 2);
+			if (round == 1)
+				model.SetEdgeStraightening(graph, EdgeStraighteningStrategy.None);
+			var layers = new int[4];
+			for (var l = 0; l < 4; l++)
+			{
+				layers[l] = model.AddLayer(graph);
+				model.Lists.Add(model.Layers(graph), layers[l]);
+			}
+
+			var a = AddNode(model, graph, layers[0], 30, NodeType.Normal);
+			var b = AddNode(model, graph, layers[0], 12.5, NodeType.Normal);
+			var d1 = AddNode(model, graph, layers[1], 1, NodeType.LongEdge);
+			var c = AddNode(model, graph, layers[1], 41.25, NodeType.Normal);
+			var label = AddNode(model, graph, layers[1], 22.5, NodeType.Label);
+			var x = AddNode(model, graph, layers[2], 17, NodeType.Normal);
+			var d2 = AddNode(model, graph, layers[2], 1, NodeType.LongEdge);
+			var y = AddNode(model, graph, layers[2], 60, NodeType.Normal);
+			var z = AddNode(model, graph, layers[3], 25, NodeType.Normal);
+			var w = AddNode(model, graph, layers[3], 8, NodeType.Normal);
+			model.NodeMargin[c * 4 + RrkModel.Top] = 4.4;
+			model.NodeMargin[y * 4 + RrkModel.Bottom] = 2.75;
+
+			Connect(model, a, 5, d1, 0);
+			Connect(model, d1, 0, d2, 0);
+			Connect(model, d2, 0, z, 12);
+			Connect(model, c, 20, x, 8);
+			Connect(model, a, 25, c, 3);
+			Connect(model, a, 28, c, 38);
+			var labelled = Connect(model, b, 6, label, 0);
+			Connect(model, label, 0, y, 50);
+			Connect(model, y, 10, w, 4);
+			Connect(model, x, 9, w, 6);
+
+			var labels = model.Lists.Create();
+			model.SetRepresentedLabels(label, labels);
+			var text = model.AddLabel();
+			model.SetInline(text, true);
+			model.Lists.Add(labels, text);
+			model.SetNodeOriginEdge(label, labelled);
+			model.EdgeThickness[labelled] = 1;
+			LabelSideSelector.ApplyLabelSide(model, label, LabelSide.Below);
+
+			for (var alignment = 0; alignment < 6; alignment++)
+			{
+				placer.PlaceLayouts(model, graph, (FixedAlignment)alignment);
+				for (var i = 0; i < placer.LayoutCount; i++)
+				{
+					var bal = placer.Layout(i);
+					sum = Mix(sum, Code(bal.LayoutSize()));
+					for (var node = 0; node < model.NodeCount; node++)
+					{
+						var id = model.NodeId[node];
+						sum = Mix(sum, Code(bal.Y[id]));
+						sum = Mix(sum, Code(bal.InnerShift[id]));
+						sum = Mix(sum, model.NodeId[bal.Root[id]]);
+						sum = Mix(sum, bal.Su[id] ? 1 : 0);
+					}
+				}
+
+				for (var edge = 0; edge < model.EdgeCount; edge++)
+					sum = Mix(sum, placer.IsMarked(edge) ? edge + 1 : 0);
+			}
+
+			sum = Mix(sum, BKNodePlacer.GetEdge(model, a, c));
+		}
+
+		return sum;
+	}
+
+	private static int AddNode(RrkModel model, int graph, int layer, double height, NodeType type)
+	{
+		var node = model.AddNode(graph);
+		model.SetType(node, type);
+		model.NodeWidth[node] = 10;
+		model.NodeHeight[node] = height;
+		model.SetLayer(node, layer);
+		return node;
+	}
+
+	private static int Connect(RrkModel model, int source, double sourceY, int target, double targetY)
+	{
+		var sourcePort = model.AddPort();
+		model.SetNode(sourcePort, source);
+		model.SetSide(sourcePort, PortSide.East);
+		model.PortY[sourcePort] = sourceY;
+		var targetPort = model.AddPort();
+		model.SetNode(targetPort, target);
+		model.SetSide(targetPort, PortSide.West);
+		model.PortY[targetPort] = targetY;
+		var edge = model.AddEdge();
+		model.SetSource(edge, sourcePort);
+		model.SetTarget(edge, targetPort);
+		return edge;
 	}
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);

@@ -43,6 +43,7 @@ internal sealed partial class RrkModel
 	private int[] _graphEdgeLabelSideSelection = new int[FirstLength];
 	private int[] _graphProcessors = new int[FirstLength];
 	private int[] _graphHiddenNodes = new int[FirstLength];
+	private int[] _graphEdgeStraightening = new int[FirstLength];
 	private bool[] _graphConsidersModelOrder = new bool[FirstLength];
 	private bool[] _graphUnnecessaryBendpoints = new bool[FirstLength];
 	private bool[] _graphSpacingSet = new bool[FirstLength * SpacingOptions];
@@ -109,6 +110,7 @@ internal sealed partial class RrkModel
 		_graphEdgeLabelSideSelection[graph] = (int)EdgeLabelSideSelection.SmartDown;
 		_graphProcessors[graph] = Lists.Create();
 		_graphHiddenNodes[graph] = -1;
+		_graphEdgeStraightening[graph] = (int)EdgeStraighteningStrategy.ImproveStraightness;
 		_graphConsidersModelOrder[graph] = false;
 		_graphUnnecessaryBendpoints[graph] = false;
 		GraphWidth[graph] = 0.0;
@@ -176,6 +178,11 @@ internal sealed partial class RrkModel
 
 	public void SetUnnecessaryBendpoints(int graph, bool add) => _graphUnnecessaryBendpoints[graph] = add;
 
+	/// <summary>The graph's <c>layered.nodePlacement.bk.edgeStraightening</c>, which <see cref="BKCompactor"/> reads.</summary>
+	public EdgeStraighteningStrategy EdgeStraightening(int graph) => (EdgeStraighteningStrategy)_graphEdgeStraightening[graph];
+
+	public void SetEdgeStraightening(int graph, EdgeStraighteningStrategy strategy) => _graphEdgeStraightening[graph] = (int)strategy;
+
 	/// <summary>The graph's <c>edgeLabels.sideSelection</c>, which <see cref="GraphTransformer"/> transposes.</summary>
 	public EdgeLabelSideSelection GraphEdgeLabelSideSelection(int graph) => (EdgeLabelSideSelection)_graphEdgeLabelSideSelection[graph];
 
@@ -211,6 +218,7 @@ internal sealed partial class RrkModel
 		_graphEdgeLabelSideSelection[target] = _graphEdgeLabelSideSelection[source];
 		_graphProcessors[target] = _graphProcessors[source];
 		_graphHiddenNodes[target] = _graphHiddenNodes[source];
+		_graphEdgeStraightening[target] = _graphEdgeStraightening[source];
 		_graphConsidersModelOrder[target] = _graphConsidersModelOrder[source];
 		_graphUnnecessaryBendpoints[target] = _graphUnnecessaryBendpoints[source];
 		Array.Copy(GraphPadding, source * 4, GraphPadding, target * 4, 4);
@@ -300,6 +308,7 @@ internal sealed partial class RrkModel
 		_graphEdgeLabelSideSelection = RrkScratch.GrowInts(_graphEdgeLabelSideSelection, length);
 		_graphProcessors = RrkScratch.GrowInts(_graphProcessors, length);
 		_graphHiddenNodes = RrkScratch.GrowInts(_graphHiddenNodes, length);
+		_graphEdgeStraightening = RrkScratch.GrowInts(_graphEdgeStraightening, length);
 		_graphConsidersModelOrder = RrkScratch.GrowBools(_graphConsidersModelOrder, length);
 		_graphUnnecessaryBendpoints = RrkScratch.GrowBools(_graphUnnecessaryBendpoints, length);
 		_graphSpacingSet = RrkScratch.GrowBools(_graphSpacingSet, length * SpacingOptions);
