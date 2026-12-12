@@ -12,8 +12,10 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <see cref="LongEdgeSplitter"/>, <see cref="PortSideProcessor"/>, <see cref="PortListSorter"/>,
 /// <see cref="SortByInputModelProcessor"/>, <see cref="InLayerConstraintProcessor"/>, <see cref="LongEdgeJoiner"/>,
 /// <see cref="LabelAndNodeSizeProcessor"/>, <see cref="InnermostNodeMarginCalculator"/>,
-/// <see cref="LayerSizeAndGraphHeightCalculator"/> and P5, <see cref="OrthogonalEdgeRouter"/>, and P1 and P2 with the
-/// processors round them: <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
+/// <see cref="LayerSizeAndGraphHeightCalculator"/>, the centre label processors <see cref="LabelDummySwitcher"/>,
+/// <see cref="LabelSideSelector"/> and <see cref="LabelDummyRemover"/>, and P5, <see cref="OrthogonalEdgeRouter"/>, and
+/// P1 and P2 with the processors round them: <see cref="EdgeAndLayerConstraintEdgeReverser"/>,
+/// <see cref="DepthFirstCycleBreaker"/>,
 /// <see cref="LabelDummyInserter"/>, <see cref="LayerConstraintPreprocessor"/>, <see cref="NetworkSimplexLayerer"/>,
 /// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>, the hiding half of
 /// <see cref="SelfLoopPreProcessor"/>, P3, <see cref="LayerSweepCrossingMinimizer"/>, and P4, <see cref="BKNodePlacer"/>.
@@ -38,6 +40,8 @@ internal sealed class ElkLayered
 	private readonly InnermostNodeMarginCalculator _innermostNodeMargins = new InnermostNodeMarginCalculator();
 	private readonly PortListSorter _portListSorter;
 	private readonly InLayerConstraintProcessor _inLayerConstraints = new InLayerConstraintProcessor();
+	private readonly LabelDummySwitcher _labelDummySwitcher = new LabelDummySwitcher();
+	private readonly LabelSideSelector _labelSideSelector = new LabelSideSelector();
 	private readonly EdgeAndLayerConstraintEdgeReverser _edgeReverser = new EdgeAndLayerConstraintEdgeReverser();
 	private readonly DepthFirstCycleBreaker _cycleBreaker = new DepthFirstCycleBreaker();
 	private readonly LabelDummyInserter _labelDummyInserter = new LabelDummyInserter();
@@ -309,11 +313,20 @@ internal sealed class ElkLayered
 			case LayoutProcessor.InLayerConstraintProcessor:
 				_inLayerConstraints.Process(model, graph);
 				break;
+			case LayoutProcessor.LabelDummySwitcher:
+				_labelDummySwitcher.Process(model, graph);
+				break;
+			case LayoutProcessor.LabelSideSelector:
+				_labelSideSelector.Process(model, graph);
+				break;
 			case LayoutProcessor.OrthogonalEdgeRouter:
 				_edgeRouter.Process(model, graph, model.GraphRandom(graph));
 				break;
 			case LayoutProcessor.LongEdgeJoiner:
 				LongEdgeJoiner.Process(model, graph);
+				break;
+			case LayoutProcessor.LabelDummyRemover:
+				LabelDummyRemover.Process(model, graph);
 				break;
 		}
 

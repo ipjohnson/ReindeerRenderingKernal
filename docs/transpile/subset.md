@@ -20,8 +20,9 @@ and constraint resolver of crossing minimisation, its layer sweep of `LayerSweep
 `GraphInfoHolder`, `LayerSweepTypeDecider` and `SweepCopy`, the hiding of self loops of `SelfLoopPreProcessor`, Brandes
 and Köpf's four layouts of `BKNodePlacer` with `NeighborhoodInformation`, `BKAligner`, `BKAlignedLayout`,
 `BKCompactor` and `ThresholdStrategy`, the tracks between two layers of `OrthogonalRoutingGenerator` with
-`HyperEdgeSegments`, `HyperEdgeCycleDetector`, `HyperEdgeSegmentSplitter` and the routing direction strategies, and
-P5, `OrthogonalEdgeRouter`, so far.
+`HyperEdgeSegments`, `HyperEdgeCycleDetector`, `HyperEdgeSegmentSplitter` and the routing direction strategies, P5,
+`OrthogonalEdgeRouter`, and the centre label processors `LabelDummySwitcher`, `LabelSideSelector` and
+`LabelDummyRemover`, so far.
 `tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and a sample of each
 construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
 results.
@@ -296,8 +297,9 @@ Each of these has a lowering to write here and to emit before code uses it. The 
 self loop hidden first, without model order and with it, on one scratch, the four layouts of Brandes and Köpf and each fixed alignment of a graph with a type 1
   conflict, two classes and an inline label dummy, with and without edge straightening, on one scratch, and the tracks
   of a layer gap with a straight edge, a crossing, a critical cycle that a random draw and a split break and a segment
-  of west ports alone, twice on one generator. The Java test also holds the transpiled `JavaRandom` to the JDK's own
-  `java.util.Random`, `nextLong` and `setSeed` included.
+  of west ports alone, twice on one generator, and the layer, sides, ports and label boxes of the centre label
+  processors left to right and upwards, twice on one model. The Java test also holds the transpiled `JavaRandom` to the
+  JDK's own `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one
   number nothing. A typed array per `stackalloc` allocated and was the slowest form on Node by a wide margin, and the

@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 31;
+	public const int Count = 32;
 
 	public static int Run(int index) => index switch
 	{
@@ -45,7 +45,8 @@ internal static class TranspileProbe
 		27 => Tracks(),
 		28 => Barycenter(),
 		29 => Routes(),
-		_ => Sweep(),
+		30 => Sweep(),
+		_ => LabelsProbe.Run(23),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1745,4 +1746,129 @@ internal sealed class AskedComparisons
 		var b = _keys[right] % 3;
 		return a == b ? 0 : (a + 1) % 3 == b ? -1 : 1;
 	}
+}
+
+/// <summary>The probe of the centre label processors of the new engine.</summary>
+internal static class LabelsProbe
+{
+	/// <summary>
+	/// Twice on one model and one set of processors, once left to right and once upwards: an edge over four layers with
+	/// a label dummy of two labels in its first, which <c>LabelDummySwitcher</c> moves to the middle, a run of two label
+	/// dummies, and end labels at two ports of one node; then the sides <c>LabelSideSelector</c> gives them, and the
+	/// boxes <c>LabelDummyRemover</c> gives the labels.
+	/// </summary>
+	public static int Run(int sum)
+	{
+		var model = new RrkModel();
+		var switcher = new LabelDummySwitcher();
+		var selector = new LabelSideSelector();
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			model.SetGraphDirection(graph, round == 0 ? Direction.Right : Direction.Up);
+			model.SetSpacing(graph, SpacingOption.EdgeLabel, 2);
+			model.SetSpacing(graph, SpacingOption.LabelLabel, 3 + round);
+			var layers = new int[5];
+			for (var l = 0; l < 5; l++)
+			{
+				layers[l] = model.AddLayer(graph);
+				model.Lists.Add(model.Layers(graph), layers[l]);
+			}
+
+			var a = AddNode(model, graph, layers[0], NodeType.Normal);
+			var b = AddNode(model, graph, layers[4], NodeType.Normal);
+			var c = AddNode(model, graph, layers[2], NodeType.Normal);
+			var edge = Connect(model, a, b);
+			var first = AddLabel(model, 30 + round, 10, true, EdgeLabelPlacement.Center);
+			var second = AddLabel(model, 20, 6 + round, true, EdgeLabelPlacement.Center);
+			var labelDummy = AddNode(model, graph, layers[1], NodeType.Label);
+			model.SetNodeOriginEdge(labelDummy, edge);
+			model.SetRepresentedLabels(labelDummy, model.Lists.Create());
+			model.Lists.Add(model.RepresentedLabels(labelDummy), first);
+			model.Lists.Add(model.RepresentedLabels(labelDummy), second);
+			var rest = LongEdgeSplitter.SplitEdge(model, edge, labelDummy);
+			model.NodeHeight[labelDummy] = 19 + round;
+			model.NodeWidth[labelDummy] = 30 + round;
+			rest = LongEdgeSplitter.SplitEdge(model, rest, AddNode(model, graph, layers[2], NodeType.LongEdge));
+			LongEdgeSplitter.SplitEdge(model, rest, AddNode(model, graph, layers[3], NodeType.LongEdge));
+
+			var upper = Pair(model, graph, layers, a, c);
+			var lower = Pair(model, graph, layers, a, c);
+			var tail = AddLabel(model, 5, 5, false, EdgeLabelPlacement.Tail);
+			model.Lists.Add(model.EdgeLabels(Connect(model, a, c)), tail);
+			var otherTail = AddLabel(model, 5, 5, false, EdgeLabelPlacement.Tail);
+			model.Lists.Add(model.EdgeLabels(Connect(model, a, c)), otherTail);
+
+			switcher.Process(model, graph);
+			selector.Process(model, graph);
+			sum = Mix(sum, model.LayerIndex(model.Layer(labelDummy)));
+			sum = Mix(sum, (int)model.NodeLabelSide(labelDummy));
+			sum = Mix(sum, (int)model.NodeLabelSide(upper));
+			sum = Mix(sum, (int)model.NodeLabelSide(lower));
+			sum = Mix(sum, (int)model.LabelSideOf(tail));
+			sum = Mix(sum, (int)model.LabelSideOf(otherTail));
+			sum = Mix(sum, Code(model.NodeHeight[labelDummy]));
+			sum = Mix(sum, Code(model.PortY[model.Lists.Get(model.Ports(labelDummy), 0)]));
+
+			model.NodeX[labelDummy] = 100.25;
+			model.NodeY[labelDummy] = 50.5;
+			LabelDummyRemover.Process(model, graph);
+			sum = Mix(sum, Code(model.LabelX[first]) + Code(model.LabelY[first]));
+			sum = Mix(sum, Code(model.LabelX[second]) + Code(model.LabelY[second]));
+			sum = Mix(sum, model.Lists.Count(model.EdgeLabels(edge)));
+			sum = Mix(sum, model.Lists.Count(model.LayerNodes(model.Layer(labelDummy))));
+		}
+
+		return sum;
+	}
+
+	/// <summary>A label dummy of a new edge from <paramref name="source"/> to <paramref name="target"/> in the layer between them, with one label that is not inline.</summary>
+	private static int Pair(RrkModel model, int graph, int[] layers, int source, int target)
+	{
+		var edge = Connect(model, source, target);
+		var dummy = AddNode(model, graph, layers[1], NodeType.Label);
+		model.SetNodeOriginEdge(dummy, edge);
+		model.SetRepresentedLabels(dummy, model.Lists.Create());
+		model.Lists.Add(model.RepresentedLabels(dummy), AddLabel(model, 12, 8, false, EdgeLabelPlacement.Center));
+		LongEdgeSplitter.SplitEdge(model, edge, dummy);
+		model.NodeHeight[dummy] = 12;
+		return dummy;
+	}
+
+	private static int AddNode(RrkModel model, int graph, int layer, NodeType type)
+	{
+		var node = model.AddNode(graph);
+		model.SetType(node, type);
+		model.SetLayer(node, layer);
+		return node;
+	}
+
+	private static int Connect(RrkModel model, int source, int target)
+	{
+		var sourcePort = model.AddPort();
+		model.SetSide(sourcePort, PortSide.East);
+		model.SetNode(sourcePort, source);
+		var targetPort = model.AddPort();
+		model.SetSide(targetPort, PortSide.West);
+		model.SetNode(targetPort, target);
+		var edge = model.AddEdge();
+		model.SetSource(edge, sourcePort);
+		model.SetTarget(edge, targetPort);
+		return edge;
+	}
+
+	private static int AddLabel(RrkModel model, double width, double height, bool inline, EdgeLabelPlacement placement)
+	{
+		var label = model.AddLabel();
+		model.LabelWidth[label] = width;
+		model.LabelHeight[label] = height;
+		model.SetInline(label, inline);
+		model.SetLabelPlacement(label, placement);
+		return label;
+	}
+
+	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
+
+	private static int Code(double value) => (int)Math.Floor(value * 1048576.0);
 }
