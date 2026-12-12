@@ -14,7 +14,9 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <see cref="LongEdgeSplitter"/>, <see cref="PortSideProcessor"/>, <see cref="PortListSorter"/>,
 /// <see cref="SortByInputModelProcessor"/>, <see cref="InLayerConstraintProcessor"/>, <see cref="LongEdgeJoiner"/>,
 /// <see cref="LabelAndNodeSizeProcessor"/>, <see cref="InnermostNodeMarginCalculator"/>,
-/// <see cref="LayerSizeAndGraphHeightCalculator"/> and P5, <see cref="OrthogonalEdgeRouter"/>, and P1 and P2 with the processors round them:
+/// <see cref="LayerSizeAndGraphHeightCalculator"/>, P5, <see cref="OrthogonalEdgeRouter"/>, the end label processors
+/// <see cref="EndLabelPreprocessor"/>, <see cref="EndLabelSorter"/> and <see cref="EndLabelPostprocessor"/>, and P1
+/// and P2 with the processors round them:
 /// <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
 /// <see cref="LabelDummyInserter"/>, <see cref="LayerConstraintPreprocessor"/>, <see cref="NetworkSimplexLayerer"/>,
 /// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>. Those seven run only on a flat
@@ -49,6 +51,9 @@ internal sealed class ElkLayered
 	private readonly LayerConstraintPostprocessor _layerConstraintPostprocessor = new LayerConstraintPostprocessor();
 	private readonly ReversedEdgeRestorer _reversedEdgeRestorer = new ReversedEdgeRestorer();
 	private readonly OrthogonalEdgeRouter _edgeRouter;
+	private readonly EndLabelPreprocessor _endLabelPreprocessor;
+	private readonly EndLabelSorter _endLabelSorter;
+	private readonly EndLabelPostprocessor _endLabelPostprocessor;
 	private readonly JavaRandom _random = new JavaRandom(RandomSeed);
 
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
@@ -75,6 +80,9 @@ internal sealed class ElkLayered
 	{
 		_portListSorter = new PortListSorter(scratch);
 		_edgeRouter = new OrthogonalEdgeRouter(scratch);
+		_endLabelPreprocessor = new EndLabelPreprocessor(scratch);
+		_endLabelSorter = new EndLabelSorter(scratch);
+		_endLabelPostprocessor = new EndLabelPostprocessor(scratch);
 		SortByInputModel = new SortByInputModelProcessor(scratch);
 		NodePlacer = new BKNodePlacer(scratch);
 	}
@@ -314,6 +322,15 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.LongEdgeJoiner:
 				LongEdgeJoiner.Process(model, graph);
+				break;
+			case LayoutProcessor.EndLabelPreprocessor:
+				_endLabelPreprocessor.Process(graph);
+				break;
+			case LayoutProcessor.EndLabelSorter:
+				_endLabelSorter.Process(graph);
+				break;
+			case LayoutProcessor.EndLabelPostprocessor:
+				_endLabelPostprocessor.Process(graph);
 				break;
 		}
 

@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 30;
+	public const int Count = 31;
 
 	public static int Run(int index) => index switch
 	{
@@ -44,7 +44,8 @@ internal static class TranspileProbe
 		26 => Alignments(),
 		27 => Tracks(),
 		28 => Barycenter(),
-		_ => Routes(),
+		29 => Routes(),
+		_ => EndLabels(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1330,6 +1331,75 @@ internal static class TranspileProbe
 		}
 
 		return sum;
+	}
+
+	/// <summary>
+	/// The end labels of two graphs on one scratch, each twice: a vertical one whose east cells move apart, one of them
+	/// ending where another ends, and a horizontal one where the head labels of two edges meet at one port and are sorted.
+	/// </summary>
+	private static int EndLabels()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var preprocessor = new EndLabelPreprocessor(scratch);
+		var sorter = new EndLabelSorter(scratch);
+		var postprocessor = new EndLabelPostprocessor(scratch);
+		var sum = 0;
+		for (var round = 0; round < 4; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			model.SetGraphDirection(graph, round % 2 == 0 ? Direction.Down : Direction.Right);
+			model.GraphSpacing[graph * RrkModel.SpacingOptions + (int)SpacingOption.EdgeLabel] = 2 + round;
+			model.GraphSpacing[graph * RrkModel.SpacingOptions + (int)SpacingOption.LabelLabel] = 1;
+			var first = model.AddLayer(graph);
+			var second = model.AddLayer(graph);
+			model.Lists.Add(model.Layers(graph), first);
+			model.Lists.Add(model.Layers(graph), second);
+			var a = RouteNode(model, graph, first, 40, 0);
+			model.NodeHeight[a] = 30;
+			var b = RouteNode(model, graph, second, 40, 10.5);
+			model.NodeHeight[b] = 30;
+			if (round % 2 == 0)
+			{
+				for (var i = 0; i < 3; i++)
+					EndLabelEdge(model, RoutePort(model, a, PortSide.East, 40, i), RoutePort(model, b, PortSide.West, 0, i), EdgeLabelPlacement.Tail, 10, 5 - i * 2);
+			}
+			else
+			{
+				var c = RouteNode(model, graph, first, 40, 50);
+				var target = RoutePort(model, b, PortSide.West, 0, 15);
+				EndLabelEdge(model, RoutePort(model, c, PortSide.East, 40, 10), target, EdgeLabelPlacement.Head, 8, 6);
+				EndLabelEdge(model, RoutePort(model, a, PortSide.East, 40, 10), target, EdgeLabelPlacement.Head, 12.25, 4);
+			}
+
+			preprocessor.Process(graph);
+			for (var node = 0; node < model.NodeCount; node++)
+			{
+				for (var side = 0; side < 4; side++)
+					sum = Mix(sum, Code(model.NodeMargin[node * 4 + side]));
+			}
+
+			model.NodeX[b] = 100;
+			sorter.Process(graph);
+			postprocessor.Process(graph);
+			for (var label = 0; label < model.LabelCount; label++)
+				sum = Mix(sum, Code(model.LabelX[label]) + Code(model.LabelY[label]));
+		}
+
+		return sum;
+	}
+
+	private static void EndLabelEdge(RrkModel model, int source, int target, EdgeLabelPlacement placement, double width, double height)
+	{
+		var edge = model.AddEdge();
+		model.SetSource(edge, source);
+		model.SetTarget(edge, target);
+		var label = model.AddLabel();
+		model.SetLabelPlacement(label, placement);
+		model.LabelWidth[label] = width;
+		model.LabelHeight[label] = height;
+		model.Lists.Add(model.EdgeLabels(edge), label);
 	}
 
 	private static int MixBends(RrkModel model, int sum)

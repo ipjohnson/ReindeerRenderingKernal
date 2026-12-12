@@ -110,6 +110,12 @@ internal sealed class CellSystem
 
 	public int LabelCount(int cell) => _labelCount[cell];
 
+	/// <summary>A label cell's <c>setHorizontalAlignment</c>.</summary>
+	public void SetHorizontalAlignment(int cell, int alignment) => _horizontalAlignment[cell] = alignment;
+
+	/// <summary>A label cell's <c>setVerticalAlignment</c>.</summary>
+	public void SetVerticalAlignment(int cell, int alignment) => _verticalAlignment[cell] = alignment;
+
 	/// <summary>Grows a label cell's content area by a label of that size, as <c>LabelCell.addLabel</c>.</summary>
 	public void AddLabel(int cell, double labelWidth, double labelHeight)
 	{

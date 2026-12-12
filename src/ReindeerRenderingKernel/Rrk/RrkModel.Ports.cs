@@ -14,6 +14,8 @@ internal sealed partial class RrkModel
 	private bool[] _portConnectedToExternalNodes = new bool[FirstLength];
 	private int[] _portDummy = new int[FirstLength];
 	private int[] _portLongEdgeTargetNode = new int[FirstLength];
+	private int[] _portEndLabelCell = new int[FirstLength];
+	private int[] _portEndLabels = new int[FirstLength];
 	public double[] PortX = new double[FirstLength];
 	public double[] PortY = new double[FirstLength];
 	public double[] PortWidth = new double[FirstLength];
@@ -21,6 +23,9 @@ internal sealed partial class RrkModel
 	public double[] PortAnchorX = new double[FirstLength];
 	public double[] PortAnchorY = new double[FirstLength];
 	public double[] PortMargin = new double[FirstLength * 4];
+
+	/// <summary>The thickest edge at a port with end labels, ELK's <c>MAX_EDGE_THICKNESS</c>, which <c>gatherLabels</c> sets.</summary>
+	public double[] PortMaxEdgeThickness = new double[FirstLength];
 
 	/// <summary>Each port's <c>id</c>, a number a processor sets for its own use, 0 for a new port as in Java.</summary>
 	public int[] PortId = new int[FirstLength];
@@ -42,6 +47,9 @@ internal sealed partial class RrkModel
 		_portConnectedToExternalNodes[port] = true;
 		_portDummy[port] = -1;
 		_portLongEdgeTargetNode[port] = -1;
+		_portEndLabelCell[port] = -1;
+		_portEndLabels[port] = -1;
+		PortMaxEdgeThickness[port] = 0.0;
 		PortX[port] = 0.0;
 		PortY[port] = 0.0;
 		PortWidth[port] = 0.0;
@@ -117,6 +125,16 @@ internal sealed partial class RrkModel
 	public int LongEdgeTargetNode(int port) => _portLongEdgeTargetNode[port];
 
 	public void SetLongEdgeTargetNode(int port, int node) => _portLongEdgeTargetNode[port] = node;
+
+	/// <summary>The label cell of <see cref="EndLabelCells"/> that holds the port's end labels, the port's entry of its node's <c>END_LABELS</c>, or -1.</summary>
+	public int PortEndLabelCell(int port) => _portEndLabelCell[port];
+
+	public void SetPortEndLabelCell(int port, int cell) => _portEndLabelCell[port] = cell;
+
+	/// <summary>The list of the labels in the port's end label cell, in the order the cell places them, or -1.</summary>
+	public int PortEndLabels(int port) => _portEndLabels[port];
+
+	public void SetPortEndLabels(int port, int list) => _portEndLabels[port] = list;
 
 	/// <summary>The anchor in its node's graph, as <c>LPort.getAbsoluteAnchor</c> sums the node's position, the port's and the anchor.</summary>
 	public double AbsoluteAnchorX(int port) => 0.0 + NodeX[_portNode[port]] + PortX[port] + PortAnchorX[port];
@@ -213,6 +231,9 @@ internal sealed partial class RrkModel
 		_portConnectedToExternalNodes = RrkScratch.GrowBools(_portConnectedToExternalNodes, length);
 		_portDummy = RrkScratch.GrowInts(_portDummy, length);
 		_portLongEdgeTargetNode = RrkScratch.GrowInts(_portLongEdgeTargetNode, length);
+		_portEndLabelCell = RrkScratch.GrowInts(_portEndLabelCell, length);
+		_portEndLabels = RrkScratch.GrowInts(_portEndLabels, length);
+		PortMaxEdgeThickness = RrkScratch.GrowDoubles(PortMaxEdgeThickness, length);
 		PortX = RrkScratch.GrowDoubles(PortX, length);
 		PortY = RrkScratch.GrowDoubles(PortY, length);
 		PortWidth = RrkScratch.GrowDoubles(PortWidth, length);

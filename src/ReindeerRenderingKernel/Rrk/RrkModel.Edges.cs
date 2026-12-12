@@ -24,6 +24,7 @@ internal sealed partial class RrkModel
 	private int[] _labelPlacement = new int[FirstLength];
 	private int[] _labelEndLabelEdge = new int[FirstLength];
 	private bool[] _labelInline = new bool[FirstLength];
+	private int[] _labelSide = new int[FirstLength];
 	public double[] LabelX = new double[FirstLength];
 	public double[] LabelY = new double[FirstLength];
 	public double[] LabelWidth = new double[FirstLength];
@@ -255,12 +256,14 @@ internal sealed partial class RrkModel
 			_labelPlacement = RrkScratch.GrowInts(_labelPlacement, label + 1);
 			_labelEndLabelEdge = RrkScratch.GrowInts(_labelEndLabelEdge, label + 1);
 			_labelInline = RrkScratch.GrowBools(_labelInline, label + 1);
+			_labelSide = RrkScratch.GrowInts(_labelSide, label + 1);
 		}
 
 		_labelOrigin[label] = -1;
 		_labelPlacement[label] = (int)EdgeLabelPlacement.Center;
 		_labelEndLabelEdge[label] = -1;
 		_labelInline[label] = false;
+		_labelSide[label] = (int)LabelSide.Unknown;
 		LabelX[label] = 0.0;
 		LabelY[label] = 0.0;
 		LabelWidth[label] = 0.0;
@@ -288,6 +291,11 @@ internal sealed partial class RrkModel
 	public bool IsInline(int label) => _labelInline[label];
 
 	public void SetInline(int label, bool inline) => _labelInline[label] = inline;
+
+	/// <summary>The side of its edge the label goes on, ELK's <c>LABEL_SIDE</c>, <see cref="LabelSide.Unknown"/> until <c>LabelSideSelector</c> sets it.</summary>
+	public LabelSide LabelSideOf(int label) => (LabelSide)_labelSide[label];
+
+	public void SetLabelSide(int label, LabelSide side) => _labelSide[label] = (int)side;
 
 	/// <summary>A new point of a <c>KVectorChain</c>, such as an edge's bend point.</summary>
 	public int AddPoint(double x, double y)

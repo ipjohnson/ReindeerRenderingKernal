@@ -28,6 +28,9 @@ internal sealed partial class RrkModel
 
 	public readonly RrkLists Lists = new RrkLists();
 
+	/// <summary>The label cells of the nodes' <c>END_LABELS</c>, which <see cref="EndLabelPreprocessor"/> makes.</summary>
+	public readonly CellSystem EndLabelCells = new CellSystem();
+
 	/// <summary>The spacings between nodes by their types, which <c>GraphConfigurator</c> gives every graph.</summary>
 	public readonly Spacings NodeTypeSpacings;
 
@@ -88,6 +91,7 @@ internal sealed partial class RrkModel
 		_labelCount = 0;
 		_pointCount = 0;
 		Lists.Reset();
+		EndLabelCells.Reset();
 	}
 
 	/// <summary>
