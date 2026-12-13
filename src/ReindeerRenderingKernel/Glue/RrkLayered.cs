@@ -18,14 +18,14 @@ internal static class RrkLayered
 	/// <see cref="LayeredLayoutProvider"/>. The result is the same with and without <paramref name="scratch"/>.
 	/// </summary>
 	/// <param name="scratch">
-	/// The caller's buffers, whose <see cref="LayeredScratch.Rrk"/> the engine reuses, or null for new ones. One instance
-	/// serves one layout at a time.
+	/// The caller's buffers, whose <see cref="RrkBuffers"/> the engine reuses, or null for new ones. One instance serves
+	/// one layout at a time.
 	/// </param>
 	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null)
 	{
-		var buffers = scratch?.Layered;
-		var rrk = buffers?.Rrk ?? new RrkScratch();
-		var nodes = buffers?.RrkNodes ?? [];
+		var buffers = scratch?.Rrk;
+		var rrk = buffers?.Scratch ?? new RrkScratch();
+		var nodes = buffers?.Nodes ?? [];
 		var index = buffers?.Index ?? new Dictionary<string, int>(StringComparer.Ordinal);
 		var graph = rrk.Graph;
 		Fill(graph, input, nodes, index);

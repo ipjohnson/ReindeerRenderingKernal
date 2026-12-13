@@ -512,8 +512,10 @@ The engine keeps these rules of its own, which the subset alone does not hold. R
 
 ### Memory
 
-The engine reuses its memory through one object, `RrkScratch`, that `LayeredScratch` holds and that a `DagreScratch`
-carries as today, so the caller's `MermaidBufferPool` keeps it between calls. The model is held as arrays indexed by
+The engine reuses its memory through one object, `RrkScratch`, that `RrkBuffers` holds in a `DagreScratch`'s engine
+slot, so the caller's `MermaidBufferPool` keeps it between calls. It is not a field of the current engine's
+`LayeredScratch`, because a render whose scratch the pool trims makes that one again, and its bytes are held to the
+line. The model is held as arrays indexed by
 element id: the nodes' types, layers, positions, sizes and margins in `int[]` and `double[]`, the ports and edges the
 same way, and each list as an `int[]` with a count. An array starts as one of the empty arrays `RrkScratch.NoInts`,
 `NoDoubles` and `NoBools`, first grows to 4, and then grows by doubling and never shrinks. An array of several values
@@ -785,8 +787,9 @@ round them on the current one. It makes an `RrkScratch` per call, which row 28 m
 
 Row 28 met its target for bytes: with the new engine in place of the current one, every row of `mise run
 layered-budget` allocates fewer bytes than the dagre port under JIT and native AOT, and the two `flowchart-medium`
-bytes rows of `layered-over-budget.txt` are gone. `RrkLayered.Run` lays out an input whole on the `RrkScratch` that a
-`DagreScratch`'s `LayeredScratch` holds, and `RrkBoxRuns` uses the same one. With a reused scratch a layout allocates
+bytes rows of `layered-over-budget.txt` are gone. `RrkLayered.Run` lays out an input whole on the `RrkBuffers` of a
+`DagreScratch`'s engine slot. A slot that holds the other engine's buffers gives null, and that engine lays out with
+new buffers, so `RrkBoxRuns`, which runs both engines on one scratch, keeps an `RrkScratch` per call until row 29. With a reused scratch a layout allocates
 only its output, the boxed enumerators of the input and a few delegates and `JavaLong`s: 688 B on `nodes-2` against
 the dagre port's 2,728 B, and 363,512 B on `graph-1000` against 3,488,880 B under AOT. P3 keeps each graph's
 `GraphInfoHolder`, with its counter, decider, distributor, resolver and heuristic, at its index from one call to the

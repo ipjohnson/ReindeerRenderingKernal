@@ -75,18 +75,33 @@ public class LayeredScratchTests
 		var input = LayoutCases.Get("graph-10").Layered[0];
 		var expected = RrkLayered.Run(input);
 		var first = RrkLayered.Run(input, scratch);
-		var rrk = scratch.Layered!.Rrk;
+		var rrk = scratch.Rrk!.Scratch;
 		var second = RrkLayered.Run(input, scratch);
 
-		scratch.Layered!.Rrk.Should().BeSameAs(rrk);
-		scratch.Layered!.RrkNodes.Should().HaveCount(11);
+		scratch.Rrk!.Scratch.Should().BeSameAs(rrk);
+		scratch.Rrk!.Nodes.Should().HaveCount(11);
 		first.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
 		second.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
 		scratch.Release();
-		scratch.Layered!.RrkNodes.Should().BeEmpty();
+		scratch.Rrk!.Nodes.Should().BeEmpty();
 		scratch.HoldsNoGraph.Should().BeTrue();
-		DagreScratch.Unpooled().Layered.Should().BeNull();
+		DagreScratch.Unpooled().Rrk.Should().BeNull();
 		RrkLayered.Run(input, DagreScratch.Unpooled()).Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
+	}
+
+	[Test]
+	public void AnEngineWhoseSlotHoldsTheOthersBuffersLaysOutWithNewOnes()
+	{
+		var input = LayoutCases.Get("graph-10").Layered[0];
+		var current = new DagreScratch();
+		_ = LayeredEngine.Run(input, current);
+		var fresh = new DagreScratch();
+		_ = RrkLayered.Run(input, fresh);
+
+		current.Rrk.Should().BeNull();
+		fresh.Layered.Should().BeNull();
+		RrkLayered.Run(input, current).Nodes.SequenceEqual(RrkLayered.Run(input).Nodes).Should().BeTrue();
+		LayeredEngine.Run(input, fresh).Nodes.SequenceEqual(LayeredEngine.Run(input).Nodes).Should().BeTrue();
 	}
 
 	[Test]

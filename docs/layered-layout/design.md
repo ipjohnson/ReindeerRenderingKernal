@@ -1312,7 +1312,7 @@ process per row, and the row is over when the median ratio of the engine's time 
 counted once both have warmed up, with `GC.GetAllocatedBytesForCurrentThread`.
 
 Since row 28 of [the port's rollout](elk-port-design.md#rollout), the engine the budget measures is the new engine of
-the folder `Rrk`, whole, through `RrkLayered.Run` with the `RrkScratch` that a `DagreScratch`'s `LayeredScratch` holds.
+the folder `Rrk`, whole, through `RrkLayered.Run` with the `RrkBuffers` that a `DagreScratch` holds in its engine slot.
 The rest of this section describes the current engine of the folder `Layered`, which row 29 deletes.
 
 The graphs are those of `LayoutCases` in `tests/SplashTheMusical.Benchmarks.Layouts`: the seeded graphs of

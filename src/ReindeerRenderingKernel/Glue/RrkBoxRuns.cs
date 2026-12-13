@@ -25,10 +25,9 @@ internal static class RrkBoxRuns
 	/// <exception cref="LayeredException">The layered engine refuses a part of the graph.</exception>
 	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch, LayoutCheck? check)
 	{
-		var buffers = scratch?.Layered;
-		var rrk = buffers?.Rrk ?? new RrkScratch();
+		var rrk = new RrkScratch();
 		var graph = rrk.Graph;
-		var nodes = buffers?.RrkNodes ?? [];
+		var nodes = new List<LayeredNode>();
 		RrkLayered.Fill(graph, input, nodes);
 		var index = new Dictionary<string, int>(nodes.Count, StringComparer.Ordinal);
 		for (var node = 0; node < nodes.Count; node++)
