@@ -11,12 +11,13 @@ internal delegate void ProcessorObserver(int graph, LayoutProcessor processor);
 /// </summary>
 /// <remarks>
 /// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. The
-/// gaps are <c>HierarchicalPortOrthogonalEdgeRouter</c> and the greedy switch of a separate run. P3,
+/// gap is the greedy switch of a separate run. P3,
 /// <see cref="LayerSweepCrossingMinimizer"/>, runs only on a flat run, a separate container's or one whose root has no
 /// nested graph: on a nested run it sweeps into the nested graphs, which is not built yet, so each graph keeps the order
 /// the processors before it leave.
-/// <see cref="SelfLoopRouter"/> and <see cref="OrthogonalEdgeRouter"/> draw from the graph's
-/// <see cref="RrkModel.GraphRandom"/>, after the draws of <see cref="LayerSweepCrossingMinimizer"/> on a flat run.
+/// <see cref="SelfLoopRouter"/>, <see cref="OrthogonalEdgeRouter"/> and <see cref="HierarchicalPortOrthogonalEdgeRouter"/>
+/// draw from the graph's <see cref="RrkModel.GraphRandom"/>, after the draws of
+/// <see cref="LayerSweepCrossingMinimizer"/> on a flat run.
 /// </remarks>
 internal sealed class ElkLayered
 {
@@ -52,6 +53,7 @@ internal sealed class ElkLayered
 	private readonly InvertedPortProcessor _invertedPorts = new InvertedPortProcessor();
 	private readonly HyperedgeDummyMerger _hyperedgeDummyMerger = new HyperedgeDummyMerger();
 	private readonly HierarchicalPortDummySizeProcessor _hierarchicalPortDummySizes = new HierarchicalPortDummySizeProcessor();
+	private readonly HierarchicalPortOrthogonalEdgeRouter _hierarchicalPortRouter;
 
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
 	public readonly SortByInputModelProcessor SortByInputModel;
@@ -95,6 +97,7 @@ internal sealed class ElkLayered
 		_endLabelSorter = new EndLabelSorter(scratch);
 		_endLabelPostprocessor = new EndLabelPostprocessor(scratch);
 		_hierarchicalPortConstraints = new HierarchicalPortConstraintProcessor(scratch);
+		_hierarchicalPortRouter = new HierarchicalPortOrthogonalEdgeRouter(scratch);
 		_observer = Ignore;
 		SortByInputModel = new SortByInputModelProcessor(scratch);
 		NodePlacer = new BKNodePlacer(scratch);
@@ -456,6 +459,9 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.HierarchicalPortPositionProcessor:
 				HierarchicalPortPositionProcessor.Process(model, graph);
+				break;
+			case LayoutProcessor.HierarchicalPortOrthogonalEdgeRouter:
+				_hierarchicalPortRouter.Process(graph, model.GraphRandom(graph));
 				break;
 		}
 

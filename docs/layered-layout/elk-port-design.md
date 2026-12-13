@@ -713,6 +713,19 @@ so a node's free ports keep the order of the import. Swapping the two ports of `
 gives ELK's four sizes. The cause is outside the dummies, which are 0 by 0 in both engines. `ElkLayered.Observe` lets a test see each graph after each
 processor.
 
+Row 23 met its target: of the 490 recorded nested calls without a separate run, 351 have ELK's nodes in ELK's order in
+every graph when `BKNodePlacer` reads them, and 344 of those have ELK's numbers, 98.0%. The three state cases of #590
+are among them, with every centre label box exact. The other 139 calls wait for P3 to sweep into nested graphs (#725),
+and are not scored. ELK logs no port list of a nested graph, so `RrkHierarchicalRouteTests` holds each node's free
+ports at the order of the recording after P3, from where their edges end. A container's ports are left out, because
+their recorded places come from its nested graph's dummies and not from its port list. The held order is the engine's
+own on all 322 calls the engine lays out exactly without it. The 7 listed calls under #725 have two long-edge or label
+dummies of one type swapped in a layer, which the log, naming a dummy by its type and index, does not show.
+`HierarchicalPortOrthogonalEdgeRouter` changes no number of a recorded call. Mermaid's nested graphs have free port
+constraints, so no north or south dummy is replaced. The west and east dummies it moves to the border are moved there
+again by `graphLayoutToNode`, and their first and last bend points already have their port's y. The unit tests and the
+probe hold the north and south routing and the fixed positions and ratios mermaid does not reach.
+
 Row 25 met its target: 120 of the 124 calls with an edge and a separate container have ELK's numbers, 96.8%, and 140
 of the 145 with the third-party cases. `RrkGraph.LayoutRuns` has walked the runs in `RecursiveGraphLayoutEngine`'s
 order since row 3. The row adds `ComponentsProcessor.combine` with `SimpleRowGraphPlacer` and `ComponentGroupGraphPlacer`,

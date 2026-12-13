@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 38;
+	public const int Count = 39;
 
 	public static int Run(int index) => index switch
 	{
@@ -52,7 +52,8 @@ internal static class TranspileProbe
 		34 => SelfLoopRoutes(),
 		35 => Box(),
 		36 => Components(),
-		_ => HierarchicalPorts(),
+		37 => HierarchicalPorts(),
+		_ => HierarchicalRoutes(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1805,6 +1806,105 @@ internal static class TranspileProbe
 			}
 
 			sum = Mix(sum, model.Lists.Count(model.ExtPortReplacedDummies(graph)));
+		}
+
+		return sum;
+	}
+
+	/// <summary>
+	/// The hierarchical port router on one scratch, twice: under fixed sides and then fixed positions, a north and a south
+	/// dummy replaced next to their nodes, put back on the graph's border with their edges routed above and below it, and
+	/// a west and an east dummy moved to the border with their slanted segments straightened.
+	/// </summary>
+	private static int HierarchicalRoutes()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var constraints = new HierarchicalPortConstraintProcessor(scratch);
+		var router = new HierarchicalPortOrthogonalEdgeRouter(scratch);
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			var l0 = PortsLayer(model, graph);
+			var l1 = PortsLayer(model, graph);
+			var l2 = PortsLayer(model, graph);
+			model.SetGraphPortConstraints(graph, round == 0 ? PortConstraints.FixedSide : PortConstraints.FixedPos);
+			model.SetSpacing(graph, SpacingOption.NodeNode, 20);
+			model.SetSpacing(graph, SpacingOption.EdgeEdge, 10 + round);
+			model.SetSpacing(graph, SpacingOption.PortPort, 10);
+			model.GraphWidth[graph] = 100;
+			model.GraphHeight[graph] = 60;
+			model.GraphPadding[graph * 4 + RrkModel.Top] = 5;
+			model.GraphPadding[graph * 4 + RrkModel.Right] = 4;
+			model.GraphOffsetX[graph] = 2;
+
+			var west = PortsNode(model, graph, l0, NodeType.ExternalPort);
+			model.SetExtPortSide(west, PortSide.West);
+			model.NodeY[west] = 20;
+			var a = PortsNode(model, graph, l1, NodeType.Normal);
+			model.NodeX[a] = 30;
+			var b = PortsNode(model, graph, l2, NodeType.Normal);
+			model.NodeX[b] = 70;
+			model.NodeY[b] = 40;
+			var east = PortsNode(model, graph, l2, NodeType.ExternalPort);
+			model.SetExtPortSide(east, PortSide.East);
+			model.NodeY[east] = 30;
+			model.NodePortRatioOrPosition[east] = 50 + round;
+			model.NodePortAnchorY[east] = 1;
+			model.NodeExtPortHeight[east] = 8;
+
+			var toA = model.AddEdge();
+			model.SetSource(toA, PortOf(model, west, PortSide.East));
+			model.SetTarget(toA, PortOf(model, a, PortSide.West));
+			model.Lists.Add(model.BendPoints(toA), model.AddPoint(15, 25));
+			var toEast = model.AddEdge();
+			model.SetSource(toEast, PortOf(model, b, PortSide.East));
+			model.SetTarget(toEast, PortOf(model, east, PortSide.West));
+			model.Lists.Add(model.BendPoints(toEast), model.AddPoint(85, 33));
+
+			var north = PortsNode(model, graph, l2, NodeType.ExternalPort);
+			model.SetExtPortSide(north, PortSide.North);
+			model.SetOriginPort(north, model.AddPort());
+			model.NodePortAnchorX[north] = 3;
+			model.NodePortRatioOrPosition[north] = 40;
+			PortsEdge(model, PortOf(model, a, PortSide.East), PortOf(model, north, PortSide.South));
+			var south = PortsNode(model, graph, l0, NodeType.ExternalPort);
+			model.SetExtPortSide(south, PortSide.South);
+			model.SetOriginPort(south, model.AddPort());
+			model.NodePortAnchorX[south] = 1;
+			model.NodePortRatioOrPosition[south] = 20;
+			PortsEdge(model, PortOf(model, south, PortSide.North), PortOf(model, a, PortSide.West));
+
+			constraints.Process(graph);
+			for (var node = 0; node < model.NodeCount; node++)
+			{
+				if (model.ExtPortReplacedDummy(node) < 0)
+					continue;
+				model.NodeX[node] = 50 + node;
+				model.NodeY[node] = 10 + node;
+			}
+
+			router.Process(graph, new JavaRandom(round + 1));
+
+			var layers = model.Layers(graph);
+			for (var l = 0; l < model.Lists.Count(layers); l++)
+			{
+				var nodes = model.LayerNodes(model.Lists.Get(layers, l));
+				sum = Mix(sum, model.Lists.Count(nodes));
+				for (var n = 0; n < model.Lists.Count(nodes); n++)
+				{
+					var node = model.Lists.Get(nodes, n);
+					sum = Mix(sum, node);
+					sum = Mix(sum, Code(model.NodeX[node]) + Code(model.NodeY[node]));
+				}
+			}
+
+			sum = Mix(sum, Code(model.GraphWidth[graph]) + Code(model.GraphHeight[graph]) + Code(model.GraphOffsetY[graph]));
+			for (var edge = 0; edge < model.EdgeCount; edge++)
+				sum = Mix(sum, model.Source(edge) * 7 + model.Target(edge));
+			sum = MixBends(model, sum);
 		}
 
 		return sum;

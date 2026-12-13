@@ -78,8 +78,8 @@ internal static class LGraphUtil
 	/// </summary>
 	/// <remarks>
 	/// Mermaid gives no port anchors, so the anchor is the port's middle moved to its side, kept as the dummy's
-	/// <see cref="RrkModel.NodePortAnchorX"/>. Its <c>EXT_PORT_SIZE</c> and <c>EDGE_CONSTRAINT</c> are read by no
-	/// processor mermaid runs. Where the order is fixed, the dummy's <see cref="RrkModel.NodePortRatioOrPosition"/> is the
+	/// <see cref="RrkModel.NodePortAnchorX"/>. Its <c>EDGE_CONSTRAINT</c> is read by no processor mermaid runs, and of its
+	/// <c>EXT_PORT_SIZE</c> only the height, <see cref="RrkModel.NodeExtPortHeight"/>, is read. Where the order is fixed, the dummy's <see cref="RrkModel.NodePortRatioOrPosition"/> is the
 	/// port's place along its side, <paramref name="portX"/> or <paramref name="portY"/>. Mermaid sets no
 	/// <c>port.index</c>, so the index of a <see cref="PortConstraints.FixedOrder"/> port is never read. ELK's callers
 	/// give no size of the port's node, which a ratio divides by, so a <see cref="PortConstraints.FixedRatio"/> port fails
@@ -150,6 +150,7 @@ internal static class LGraphUtil
 		model.PortY[dummyPort] = anchorY;
 		model.NodePortAnchorX[dummy] = anchorX;
 		model.NodePortAnchorY[dummy] = anchorY;
+		model.NodeExtPortHeight[dummy] = portHeight;
 		if (PortConstraintsPredicates.IsOrderFixed(portConstraints))
 		{
 			if (PortConstraintsPredicates.IsRatioFixed(portConstraints))
