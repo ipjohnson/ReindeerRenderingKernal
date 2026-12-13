@@ -219,7 +219,7 @@ public sealed class RrkCrossingsTests
 	private static readonly Gen<(int Seed, int Layers, int Nodes, int Edges)> Graphs =
 		Gen.Select(Gen.Int, Gen.Int[1, 5], Gen.Int[1, 5], Gen.Int[0, 40]);
 
-	[Test]
+	[VerifyTest]
 	public void AllCrossingsEqualTheBruteForceOnRandomGraphsWithoutHyperedges() =>
 		Graphs.Sample(g =>
 		{
@@ -231,7 +231,7 @@ public sealed class RrkCrossingsTests
 			counter.CountAllCrossings(built.Order).Should().Be(Pairs(model, Edges(model)));
 		});
 
-	[Test]
+	[VerifyTest]
 	public void CrossingsBetweenLayersAndOnEachSideEqualTheBruteForceWithHyperedges() =>
 		Graphs.Sample(g =>
 		{
@@ -264,7 +264,7 @@ public sealed class RrkCrossingsTests
 			}
 		});
 
-	[Test]
+	[VerifyTest]
 	public void CrossingsOfTwoPortsInBothOrdersEqualTheBruteForce() =>
 		Graphs.Sample(g =>
 		{
@@ -292,7 +292,7 @@ public sealed class RrkCrossingsTests
 			}
 		});
 
-	[Test]
+	[VerifyTest]
 	public void InLayerCrossingsOfTwoNeighboursInBothOrdersEqualTheBruteForce() =>
 		Graphs.Sample(g =>
 		{
@@ -325,7 +325,7 @@ public sealed class RrkCrossingsTests
 			}
 		});
 
-	[Test]
+	[VerifyTest]
 	public void TheTreeCountsEntriesBeforeAnIndexAndForgetsThemOnRemoveAndReset()
 	{
 		var tree = new BinaryIndexedTree(8);
@@ -351,7 +351,7 @@ public sealed class RrkCrossingsTests
 		tree.Size.Should().Be(1);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASideViewIsTheLastRunOfItsSideAndEmptyWithoutOne()
 	{
 		var scratch = new RrkScratch();
@@ -373,7 +373,7 @@ public sealed class RrkCrossingsTests
 		(model.PortSideStart(node, PortSide.North), model.PortSideEnd(node, PortSide.North)).Should().Be((0, 0));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ConnectedEdgesAreTheIncomingThenTheOutgoingAndANodeArrayIsACopy()
 	{
 		var built = Build(1, 2, 1, 0, degreeOne: false, arcs: false);
@@ -400,7 +400,7 @@ public sealed class RrkCrossingsTests
 		Items(model, model.LayerNodes(built.Layers[1])).Should().Equal([b]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEmptyOrderHasNoCrossings()
 	{
 		var scratch = new RrkScratch();
@@ -412,7 +412,7 @@ public sealed class RrkCrossingsTests
 		counter.CountAllCrossings(order).Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void APortWithTwoEdgesOrANorthSouthDummyIsRefused()
 	{
 		var hyper = Build(3, 2, 1, 0, degreeOne: false, arcs: false);
@@ -445,7 +445,7 @@ public sealed class RrkCrossingsTests
 		Throws<InvalidOperationException>(() => dummyCounter.CountAllCrossings(northSouth.Order));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TwoEdgesThatSwapTheirEndsCrossOnceAndTheirSwitchedPortsNotAtAll()
 	{
 		var built = Build(5, 2, 1, 0, degreeOne: false, arcs: false);

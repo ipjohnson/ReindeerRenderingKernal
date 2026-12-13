@@ -15,7 +15,7 @@ public sealed class NetworkSimplexTests
 	private static int[] Items(RrkModel model, int list) =>
 		[.. Enumerable.Range(0, model.Lists.Count(list)).Select(index => model.Lists.Get(list, index))];
 
-	[Test]
+	[VerifyTest]
 	public void AShortcutDoesNotPullAChainTogether()
 	{
 		var simplex = new NetworkSimplex();
@@ -32,7 +32,7 @@ public sealed class NetworkSimplexTests
 		simplex.Origin(b).Should().Be(11);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheFeasibleTreeShiftsToMakeTheEdgeOfLeastSlackTight()
 	{
 		// The topological numbering puts both sources in layer 0 and c in layer 2. The tight tree from a holds a, b and
@@ -51,7 +51,7 @@ public sealed class NetworkSimplexTests
 		VerifyEquivalent(Layers(simplex, 4), new[] { 0, 1, 2, 1 });
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheBalanceMovesANodeWithAsManyInAsOutEdgesToTheLeastFilledLayerItsEdgesAllow()
 	{
 		// s reaches t in three steps through a and b, and in two through c. The network simplex puts c in layer 1
@@ -79,7 +79,7 @@ public sealed class NetworkSimplexTests
 		VerifyEquivalent(Run(true), new[] { 0, 1, 2, 3, 2 });
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ThePreviousLayeringCountsInTheBalance()
 	{
 		// Alone, c would move to layer 2. With two nodes already in layer 2 and none in layer 1, it stays in layer 1.
@@ -102,7 +102,7 @@ public sealed class NetworkSimplexTests
 		simplex.Layer(c).Should().Be(1);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AGraphOfFortyNodesOrMoreLosesItsSubtreesAndGetsThemBackInReverse()
 	{
 		var simplex = new NetworkSimplex();
@@ -122,7 +122,7 @@ public sealed class NetworkSimplexTests
 		simplex.NodeAt(count - 1).Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheExchangesShortenTheEdgesThatTheFeasibleTreeLeftLong()
 	{
 		// The topological numbering, 0 1 1 2 3 4, is a tight spanning tree from node 0, so an iteration limit of 0 keeps
@@ -146,7 +146,7 @@ public sealed class NetworkSimplexTests
 		VerifyEquivalent(Run(-1), new[] { 0, 2, 1, 2, 3, 4 });
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ResetEmptiesTheGraph()
 	{
 		var simplex = new NetworkSimplex();
@@ -158,7 +158,7 @@ public sealed class NetworkSimplexTests
 		simplex.NodeCount.Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEdgeWithoutBothEndsOrOfOneNodeIsRefused()
 	{
 		var simplex = new NetworkSimplex();
@@ -168,7 +168,7 @@ public sealed class NetworkSimplexTests
 		Throws<InvalidOperationException>(() => simplex.AddEdge(1, 1, a, -1));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheLayererPutsTheLargestComponentFirstAndBalancesTheNextAgainstIt()
 	{
 		var model = new RrkModel();
@@ -191,7 +191,7 @@ public sealed class NetworkSimplexTests
 		model.IsSelfLoop(self).Should().BeTrue();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEdgeToANodeOutsideTheGraphIsRefused()
 	{
 		var model = new RrkModel();
@@ -204,7 +204,7 @@ public sealed class NetworkSimplexTests
 		Throws<InvalidOperationException>(() => new NetworkSimplexLayerer().Process(model, graph));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ACentreLabelGetsADummyOfItsSizeBetweenTheEdgesEnds()
 	{
 		foreach (var direction in new[] { Direction.Right, Direction.Down })
@@ -252,7 +252,7 @@ public sealed class NetworkSimplexTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASelfLoopAndAnEdgeWithoutACentreLabelKeepTheirEnds()
 	{
 		var model = new RrkModel();

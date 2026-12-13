@@ -11,7 +11,7 @@ public sealed class RrkComponentsTests
 {
 	private const double Spacing = 20;
 
-	[Test]
+	[VerifyTest]
 	public void TheRowPlacerSortsBySmallerAreaAndFillsRowsBoundedByTheAspectRatio()
 	{
 		// a 100 by 10, b 30 by 30, c 50 by 50: sorted b, a, c. The rows are bounded by
@@ -43,7 +43,7 @@ public sealed class RrkComponentsTests
 		model.Processors(target).Should().Be(model.Processors(b));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheRowPlacerMovesASoleComponentByItsOffsetWithItsPropertiesPaddingAndSize()
 	{
 		var scratch = new RrkScratch();
@@ -66,7 +66,7 @@ public sealed class RrkComponentsTests
 		(model.GraphOffsetX[target], model.GraphOffsetY[target]).Should().Be((0.0, 0.0));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheRowPlacerGivesNoComponentsNoSizeAndNoNodes()
 	{
 		var scratch = new RrkScratch();
@@ -82,7 +82,7 @@ public sealed class RrkComponentsTests
 		(model.GraphWidth[target], model.GraphHeight[target]).Should().Be((0.0, 0.0));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheGroupPlacerPutsAComponentWithConflictingSidesInANewGroupAndPlacesTheGroupsDiagonally()
 	{
 		// Group 0: c0 without sides 10 by 10 in rows, c1 west 20 by 20 in its column, c2 north 30 by 5 in its row.
@@ -114,7 +114,7 @@ public sealed class RrkComponentsTests
 		model.NodeGraph(Node(model, c3)).Should().Be(target);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void SplitRecordsTheSidesOfEachComponentsExternalPortsAndGroupsAGraphWithExternalPorts()
 	{
 		foreach (var external in new[] { true, false })
@@ -143,7 +143,7 @@ public sealed class RrkComponentsTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASeparateRunPacksItsComponentsInRowsAndTakesItsLabelsMinimumWidth()
 	{
 		// Two unconnected 10 by 10 nodes are two components of inner size 10 by 10. The rows are bounded by
@@ -182,7 +182,7 @@ public sealed class RrkComponentsTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AStoppedSeparateRunLeavesItsComponentsApart()
 	{
 		var scratch = new RrkScratch();

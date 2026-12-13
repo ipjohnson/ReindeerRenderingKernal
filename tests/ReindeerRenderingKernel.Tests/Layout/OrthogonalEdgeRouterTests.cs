@@ -81,7 +81,7 @@ public sealed class OrthogonalEdgeRouterTests
 	/// two slots, so their gap is 10 + 10 + 10, with the first slot 10 past b. The edge to d goes first, where it crosses
 	/// nothing.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void EachGapIsAsWideAsItsSlotsAskOrTheNodeSpacing()
 	{
 		var graph = new Graph(3);
@@ -105,7 +105,7 @@ public sealed class OrthogonalEdgeRouterTests
 	}
 
 	/// <summary>One slot between two layers is 10 + 10 wide, under the node spacing of 25, which it is raised to.</summary>
-	[Test]
+	[VerifyTest]
 	public void AGapOfOneSlotBetweenTwoLayersIsAtLeastTheNodeSpacing()
 	{
 		var graph = new Graph(2);
@@ -123,7 +123,7 @@ public sealed class OrthogonalEdgeRouterTests
 	/// Before the first layer and after the last there is no neighbour to keep the node spacing from: a gap with a slot
 	/// there is its slots and one edge node spacing, and one without a slot is nothing.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void TheGapsBeforeTheFirstAndAfterTheLastLayerKeepNoNodeSpacing()
 	{
 		var graph = new Graph(1);
@@ -135,7 +135,7 @@ public sealed class OrthogonalEdgeRouterTests
 	}
 
 	/// <summary>A layer of external port dummies on the west side keeps no node spacing from its neighbour where the edges run straight.</summary>
-	[Test]
+	[VerifyTest]
 	public void AnExternalPortLayerKeepsNoNodeSpacing()
 	{
 		var graph = new Graph(2);
@@ -155,9 +155,9 @@ public sealed class OrthogonalEdgeRouterTests
 	/// run along x between the ports' x, and the slots give the y of the horizontal parts, counted down from the start.
 	/// South to north counts them up from the start.
 	/// </summary>
-	[Test]
-	[Arguments(true)]
-	[Arguments(false)]
+	[VerifyTest]
+	[Row(true)]
+	[Row(false)]
 	public void AVerticalDirectionRoutesTheTransposedGap(bool northToSouth)
 	{
 		var direction = northToSouth ? RoutingDirection.NorthToSouth : RoutingDirection.SouthToNorth;
@@ -199,7 +199,7 @@ public sealed class OrthogonalEdgeRouterTests
 		VerifyEquivalent(Bends(model, second), new[] { (10.0, 10.0), (50.0, 10.0) });
 	}
 
-	[Test]
+	[VerifyTest]
 	public void EachDirectionHasItsPortSides()
 	{
 		BaseRoutingDirectionStrategy.SourcePortSide(RoutingDirection.WestToEast).Should().Be(PortSide.East);

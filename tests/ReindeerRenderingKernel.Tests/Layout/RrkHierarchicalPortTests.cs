@@ -62,7 +62,7 @@ public sealed class RrkHierarchicalPortTests
 		return dummy;
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEdgeIntoAnEastPortAndOneOutOfAWestPortRunThroughDummiesInTheNodesLayer()
 	{
 		// a in layer 0, the container c in layer 1 with fixed sides, b in layer 2: a → c's east port, c's west port → b.
@@ -124,7 +124,7 @@ public sealed class RrkHierarchicalPortTests
 		model.Lists.Count(model.LayerNodes(layers[2])).Should().Be(1);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ADummyOfTheLastLayerJoinsItAfterTheLoop()
 	{
 		var (_, model, graph, layers) = Layered(2);
@@ -140,7 +140,7 @@ public sealed class RrkHierarchicalPortTests
 		model.NodeOriginEdge(nodes[1]).Should().Be(edge);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AFixedOrderChainsTheWestAndEastDummiesByTheirPortsPositions()
 	{
 		var (scratch, model, graph, layers) = Layered(2);
@@ -173,7 +173,7 @@ public sealed class RrkHierarchicalPortTests
 		VerifyEquivalent(Items(model, model.ExtPortReplacedDummies(graph)), new[] { north });
 	}
 
-	[Test]
+	[VerifyTest]
 	public void FreePortsLeaveTheDummiesAsTheyAre()
 	{
 		var (scratch, model, graph, layers) = Layered(1);
@@ -186,7 +186,7 @@ public sealed class RrkHierarchicalPortTests
 		model.ExtPortReplacedDummies(graph).Should().Be(-1);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANorthDummyIsReplacedByADummyInTheLayersNextToItsNodes()
 	{
 		// a in layer 0 → north dummy n in layer 1 → b in layer 2, and n → d in layer 0 by an edge that runs back.
@@ -232,7 +232,7 @@ public sealed class RrkHierarchicalPortTests
 		VerifyEquivalent(Items(model, model.ExtPortReplacedDummies(graph)), new[] { n });
 	}
 
-	[Test]
+	[VerifyTest]
 	public void NorthDummiesWidenAndSouthDummiesNarrowByTwiceTheEdgeSpacingBetweenLayers()
 	{
 		var (_, model, graph, layers) = Layered(1);
@@ -257,11 +257,11 @@ public sealed class RrkHierarchicalPortTests
 		model.NodeAlignment(west).Should().Be(Alignment.Automatic);
 	}
 
-	[Test]
-	[Arguments((int)PortConstraints.FixedPos, 40.0, 30.0)]
-	[Arguments((int)PortConstraints.FixedRatio, 0.5, 46.0)]
-	[Arguments((int)PortConstraints.FixedOrder, 40.0, 1.0)]
-	[Arguments((int)PortConstraints.Free, 40.0, 1.0)]
+	[VerifyTest]
+	[Row((int)PortConstraints.FixedPos, 40.0, 30.0)]
+	[Row((int)PortConstraints.FixedRatio, 0.5, 46.0)]
+	[Row((int)PortConstraints.FixedOrder, 40.0, 1.0)]
+	[Row((int)PortConstraints.Free, 40.0, 1.0)]
 	public void FixedPositionsAndRatiosMoveTheWestAndEastDummies(int constraints, double ratioOrPosition, double y)
 	{
 		// Height 100 with padding 5 and 7: a ratio of 0.5 is 56. Less the anchor 2, the top padding 5 and the offset 3.
@@ -290,7 +290,7 @@ public sealed class RrkHierarchicalPortTests
 		model.NodeY[middle].Should().Be(1);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnExternalPortDummyOfAFixedOrderKeepsItsPortsPlaceAndAFixedRatioIsRefused()
 	{
 		var model = new RrkScratch().Model;
@@ -335,7 +335,7 @@ public sealed class RrkHierarchicalPortTests
 		return dummy;
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TwoDummiesOfOneHyperedgeMergeIntoTheFirst()
 	{
 		var (model, graph, layer, first, second, source) = Hyperedge(sharedSource: true);
@@ -356,7 +356,7 @@ public sealed class RrkHierarchicalPortTests
 		model.PortId[source].Should().Be(model.PortId[firstPorts[1]]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void DummiesOfTwoHyperedgesStayApart()
 	{
 		var (model, graph, layer, first, second, _) = Hyperedge(sharedSource: false);
@@ -366,10 +366,10 @@ public sealed class RrkHierarchicalPortTests
 		VerifyEquivalent(Items(model, model.LayerNodes(layer)), new[] { first, second });
 	}
 
-	[Test]
-	[Arguments(true, true, true)]
-	[Arguments(false, true, false)]
-	[Arguments(true, false, false)]
+	[VerifyTest]
+	[Row(true, true, true)]
+	[Row(false, true, false)]
+	[Row(true, false, false)]
 	public void DummiesWithLabelDummiesMergeOnTheirSourceOnlyBeforeTheLabels(bool firstBefore, bool secondBefore, bool merged)
 	{
 		var (model, graph, layer, first, second, _) = Hyperedge(sharedSource: true);

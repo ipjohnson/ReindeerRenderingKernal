@@ -15,7 +15,7 @@ public sealed class ElkLayeredTests
 	private static LayoutProcessor[] Processors(RrkModel model, int graph) =>
 		[.. Items(model, model.Processors(graph)).Select(p => (LayoutProcessor)p)];
 
-	[Test]
+	[VerifyTest]
 	public void TheAssemblerListsEachSlotAsASetInEnumOrderBeforeItsPhase()
 	{
 		var model = new RrkModel();
@@ -53,7 +53,7 @@ public sealed class ElkLayeredTests
 		Throws<InvalidOperationException>(() => assembler.Build(model, list));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AFlatDownGraphWithModelOrderGetsTheProcessorsOfElksLog()
 	{
 		var scratch = new RrkScratch();
@@ -96,7 +96,7 @@ public sealed class ElkLayeredTests
 		});
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASeparateRightGraphRunsTheGreedySwitchUnderFortyNodesAndNoResizerOrTransformer()
 	{
 		foreach (var (nodes, greedy) in new[] { (39, true), (40, false) })
@@ -121,7 +121,7 @@ public sealed class ElkLayeredTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void GraphPropertiesAddTheirProcessorsInTheirSlots()
 	{
 		var model = new RrkModel();
@@ -179,7 +179,7 @@ public sealed class ElkLayeredTests
 		});
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEdgeIntoTwoContainersMarksEachGraphItEntersAndPutsItsLabelsOnItsSegments()
 	{
 		// root ⊃ a, A ⊃ B ⊃ c; the edge a→c has a centre and a head label, and A→b ends on its container.
@@ -209,7 +209,7 @@ public sealed class ElkLayeredTests
 			1 << (int)GraphProperties.ExternalPorts | 1 << (int)GraphProperties.CenterLabels | 1 << (int)GraphProperties.EndLabels);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEdgeOutOfAContainerToItsParentsSiblingAndOneToItsContainerMarkOnlyTheGraphsTheyLeave()
 	{
 		// root ⊃ d, A ⊃ b; b→d leaves A, b→A ends on A, and a tail label of b→d stays in A's graph.
@@ -234,7 +234,7 @@ public sealed class ElkLayeredTests
 			1 << (int)GraphProperties.ExternalPorts | 1 << (int)GraphProperties.CenterLabels | 1 << (int)GraphProperties.EndLabels);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void SplitMakesAComponentForEachFirstUnreachedNodeAndWalksIncomingEdgesFirst()
 	{
 		// a, b, c, d with c→a and d→c: the components are [a, c, d] and [b].
@@ -264,7 +264,7 @@ public sealed class ElkLayeredTests
 		Items(model, model.LayerlessNodes(top)).Should().HaveCount(4);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheCompoundDriverRunsEachGraphUpToTheCrossingMinimizerBottomUpThenTheRestBottomUp()
 	{
 		var scratch = new RrkScratch();
@@ -297,7 +297,7 @@ public sealed class ElkLayeredTests
 		VerifyEquivalent(trace, expected);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheSeparateDriverRunsTheListOnEachComponentAndTheProviderRefusesAnotherAlgorithm()
 	{
 		var scratch = new RrkScratch();
@@ -393,7 +393,7 @@ public sealed class ElkLayeredTests
 		return port;
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALeftGraphMirrorsAlongXAboutItsWidth()
 	{
 		var (model, graph, n, m, p, q, edge, dummy) = Turnable(Direction.Left);
@@ -419,7 +419,7 @@ public sealed class ElkLayeredTests
 		model.NodeLabelPlacementBits(n).Should().Be(1 << (int)NodeLabelPlacement.HCenter | 1 << (int)NodeLabelPlacement.VTop | 1 << (int)NodeLabelPlacement.Inside);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AGraphOfNoWidthMirrorsAboutTheRightOfItsNodesMargins()
 	{
 		var (model, graph, n, m, _, _, _, _) = Turnable(Direction.Left);
@@ -432,7 +432,7 @@ public sealed class ElkLayeredTests
 		model.NodeX[m].Should().Be(79 - 20 - 60);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ADownGraphIsTransposed()
 	{
 		var (model, graph, n, _, p, _, edge, dummy) = Turnable(Direction.Down);
@@ -462,7 +462,7 @@ public sealed class ElkLayeredTests
 		model.NodeInLayerConstraint(dummy).Should().Be(InLayerConstraint.Top);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnUpGraphMirrorsAlongYThenTransposesOneWayAndTheOtherWayBack()
 	{
 		var (model, graph, n, _, p, _, _, dummy) = Turnable(Direction.Up);
@@ -488,7 +488,7 @@ public sealed class ElkLayeredTests
 		model.GraphEdgeLabelSideSelection(graph).Should().Be(EdgeLabelSideSelection.SmartDown);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ARightGraphIsLeftAsItIs()
 	{
 		var (model, graph, n, _, p, _, _, _) = Turnable(Direction.Right);
@@ -499,7 +499,7 @@ public sealed class ElkLayeredTests
 		model.Side(p).Should().Be(PortSide.East);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheResizerMovesEachLayersNodesToTheLayerlessNodesAndTakesThePaddingOffTheActualSizeAgain()
 	{
 		var model = new RrkModel();

@@ -52,7 +52,7 @@ public sealed class RrkCycleBreakingTests
 		return layer;
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ReverseMovesTheEdgeToTheEndOfItsOldEndsListsSwapsEndLabelsAndRunsItsBendPointsBackwards()
 	{
 		var model = new RrkModel();
@@ -99,7 +99,7 @@ public sealed class RrkCycleBreakingTests
 	/// search starts from a, the first node it has not reached. It goes a, b, c, finds c→a into the active a, then goes
 	/// on to d from b and skips d's self loop.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void TheCycleBreakerReversesTheBackEdgesOfASearchFromTheSourcesThenFromTheFirstNodeLeft()
 	{
 		var model = new RrkModel();
@@ -124,7 +124,7 @@ public sealed class RrkCycleBreakingTests
 	/// Nodes x, y, s with edges x→y, y→x and s→y, and a node t with only a self loop. s and t are sources and s goes first,
 	/// so the search reaches y from s and x from y, and x→y is the back edge, though x comes first in the node order.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void TheCycleBreakerStartsFromTheSourcesFirstAndCountsASelfLoopAsNoIncomingEdge()
 	{
 		var model = new RrkModel();
@@ -146,7 +146,7 @@ public sealed class RrkCycleBreakingTests
 		Enumerable.Range(0, model.EdgeCount).Count(model.IsReversed).Should().Be(1, "the graph has no cycle left");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheReverserTurnsEdgesIntoAFirstNodeAndOutOfALastNodeButNotThoseOfALabelOrASeparateNode()
 	{
 		var model = new RrkModel();
@@ -180,7 +180,7 @@ public sealed class RrkCycleBreakingTests
 	/// one outgoing edge, is a feedback node: all four edges turn. Its outgoing edges turn before its incoming ones at each
 	/// port, and an edge turned once is not turned back.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void TheReverserTurnsEveryEdgeOfAFeedbackNodeWithFixedSidesAndNoneWhenAPortFollowsTheFlow()
 	{
 		var model = new RrkModel();
@@ -219,7 +219,7 @@ public sealed class RrkCycleBreakingTests
 	/// A FIRST_SEPARATE dummy f feeds a and b, and a LAST_SEPARATE dummy l takes b's edge. a is left with no edge and only
 	/// f lost, so it gets FIRST. b lost both kinds and gets nothing. c, whose constraint was set to none, is left as it is.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void ThePreprocessorHidesTheSeparateNodesAndGivesANodeLeftAloneTheConstraintOfItsHiddenNeighbours()
 	{
 		var model = new RrkModel();
@@ -259,7 +259,7 @@ public sealed class RrkCycleBreakingTests
 		flat.Lists.Count(flat.LayerlessNodes(g)).Should().Be(2);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ThePreprocessorRefusesASeparateNodeWithAnEdgeAgainstItsSideUnlessBothEndsAreExternalPorts()
 	{
 		var model = new RrkModel();
@@ -293,7 +293,7 @@ public sealed class RrkCycleBreakingTests
 	/// end of layer 0 and last to the last layer, the label dummy of last's outgoing edge to a new label layer after it,
 	/// and the emptied third layer goes.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void ThePostprocessorMovesFirstAndLastNodesWithTheirLabelDummiesAndDropsEmptyLayers()
 	{
 		var model = new RrkModel();
@@ -322,7 +322,7 @@ public sealed class RrkCycleBreakingTests
 		layers.Should().NotContain(l2);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ThePostprocessorPutsTheHiddenNodesBackInSeparateLayersWithTheirEdges()
 	{
 		var model = new RrkModel();
@@ -354,7 +354,7 @@ public sealed class RrkCycleBreakingTests
 		VerifyEquivalent(Items(model, model.Outgoing(bPort)), new[] { bl });
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ThePostprocessorRefusesAFirstNodeWithAnIncomingEdgeOrALastNodeWithAnOutgoingOneFromANodeThatIsNoLabel()
 	{
 		var model = new RrkModel();
@@ -376,7 +376,7 @@ public sealed class RrkCycleBreakingTests
 		Throws<InvalidOperationException>(() => new LayerConstraintPostprocessor().Process(lastModel, g));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheRestorerTurnsBackEveryReversedEdgeOfTheLayersAndLeavesTheOthers()
 	{
 		var model = new RrkModel();
@@ -403,7 +403,7 @@ public sealed class RrkCycleBreakingTests
 	/// and layers a, b, the dummy and c in four layers. Run to the end, the restorer turns c→a back. A nested run leaves
 	/// P1 and P2 as gaps, and its nodes stay without layers.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void TheDriverRunsP1AndP2OnAFlatRunStopsWhereATestAsksAndLeavesANestedRunAlone()
 	{
 		var scratch = new RrkScratch();
@@ -449,7 +449,7 @@ public sealed class RrkCycleBreakingTests
 	}
 
 	/// <summary>A separate run lays out each component, and afterwards every node is back without a layer, as ELK's <c>layout</c> leaves it.</summary>
-	[Test]
+	[VerifyTest]
 	public void TheSeparateDriverLayersEachComponentAndPutsItsNodesBackWithoutLayers()
 	{
 		var scratch = new RrkScratch();

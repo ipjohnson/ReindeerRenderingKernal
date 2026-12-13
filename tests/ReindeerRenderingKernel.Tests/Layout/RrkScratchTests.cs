@@ -4,7 +4,7 @@ namespace SplashTheMusical.Tests.Layout;
 
 public sealed class RrkScratchTests
 {
-	[Test]
+	[VerifyTest]
 	public void GrowIntsKeepsAnArrayLongEnoughAndDoublesOneThatIsNot()
 	{
 		var array = new int[16];
@@ -22,7 +22,7 @@ public sealed class RrkScratchTests
 		RrkScratch.GrowInts([], 1).Length.Should().Be(16);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void GrowDoublesKeepsAnArrayLongEnoughAndDoublesOneThatIsNot()
 	{
 		var array = new double[20];
@@ -36,7 +36,7 @@ public sealed class RrkScratchTests
 		RrkScratch.GrowDoubles([], 0).Length.Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void SortGrowsItsArrayAndNeverShrinksIt()
 	{
 		var scratch = new RrkScratch();

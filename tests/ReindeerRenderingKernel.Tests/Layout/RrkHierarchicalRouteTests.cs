@@ -79,7 +79,7 @@ public sealed class RrkHierarchicalRouteTests
 	private static void Route(RrkScratch scratch, int graph) =>
 		new HierarchicalPortOrthogonalEdgeRouter(scratch).Process(graph, new JavaRandom(1));
 
-	[Test]
+	[VerifyTest]
 	public void WestAndEastDummiesMoveToTheBorderAndTheirEdgesLoseTheirSlant()
 	{
 		var (scratch, model, graph, layers) = Layered(3, PortConstraints.Free);
@@ -110,7 +110,7 @@ public sealed class RrkHierarchicalRouteTests
 		Bends(model, straight).Should().BeEmpty();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void FixedPositionsPlaceEastDummiesAlongTheSideAndGrowTheGraphToHoldThem()
 	{
 		var (scratch, model, graph, layers) = Layered(2, PortConstraints.FixedPos);
@@ -135,7 +135,7 @@ public sealed class RrkHierarchicalRouteTests
 		model.NodeX[inside].Should().Be(100);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AFixedRatioPlacesAWestDummyByTheGraphsActualHeight()
 	{
 		var (scratch, model, graph, layers) = Layered(2, PortConstraints.FixedRatio);
@@ -153,7 +153,7 @@ public sealed class RrkHierarchicalRouteTests
 		model.GraphHeight[graph].Should().Be(60);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANorthDummyComesBackAboveTheGraphWithItsEdgeRoutedOverTheTop()
 	{
 		var (scratch, model, graph, layers) = Layered(2, PortConstraints.FixedSide);
@@ -188,7 +188,7 @@ public sealed class RrkHierarchicalRouteTests
 		model.Side(northPort).Should().Be(PortSide.South);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASouthDummyHandsItsOutgoingEdgeTheReversedRouteBelowTheGraph()
 	{
 		var (scratch, model, graph, layers) = Layered(2, PortConstraints.FixedSide);
@@ -225,9 +225,9 @@ public sealed class RrkHierarchicalRouteTests
 		model.NodeY[south].Should().Be(80);
 	}
 
-	[Test]
-	[Arguments(false, 40.0, 54.0)]
-	[Arguments(true, 56.0, 42.0)]
+	[VerifyTest]
+	[Row(false, 40.0, 54.0)]
+	[Row(true, 56.0, 42.0)]
 	public void NorthDummiesMoveApartInTheOrderOfTheirPlacesOrOfTheirPositions(bool fixedOrder, double first, double second)
 	{
 		var (scratch, model, graph, layers) = Layered(1, fixedOrder ? PortConstraints.FixedOrder : PortConstraints.FixedSide);

@@ -99,7 +99,7 @@ public sealed class TranspileTests
 
 		""";
 
-	[Test]
+	[VerifyTest]
 	public void TheSubsetSourcesLowerWithoutAProblem()
 	{
 		var result = Subset();
@@ -120,7 +120,7 @@ public sealed class TranspileTests
 		result.Files.Keys.Should().Contain("dart/rrk/rrk_scratch.dart");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void EachTypeIsAFileOfItsOwnWithTheImportsItUses()
 	{
 		var source = new SourceFile(
@@ -144,7 +144,7 @@ public sealed class TranspileTests
 	/// The new engine is written in the subset in place: a file of its folder that the transpiler refuses fails here, with
 	/// its path, line and rule, and nothing is written.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void AFileOfTheEngineOutsideTheSubsetIsRefusedWithItsFileLineAndRule()
 	{
 		var path = Path.Combine(EngineFolder(), "Wide.cs");
@@ -159,7 +159,7 @@ public sealed class TranspileTests
 		result.Problems.Where(problem => problem.File != path).Should().BeEmpty($"{string.Join('\n', result.Problems)}");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AUnitTakesTypesOnlyFromTheUnitsItUses()
 	{
 		var below = new SourceFile("Below.cs", "internal static class Below\n{\n\tpublic static int One() => 1;\n}\n");
@@ -178,7 +178,7 @@ public sealed class TranspileTests
 		circular.Files.Should().BeEmpty();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ATypeNameIsItsOwnInAllTheUnits()
 	{
 		var first = new SourceFile("First.cs", "namespace One;\n\ninternal static class Twice\n{\n}\n");
@@ -190,34 +190,34 @@ public sealed class TranspileTests
 		result.Files.Should().BeEmpty();
 	}
 
-	[Test]
-	[Arguments("public static long Twice(long value) => value * 2;", "type", 3)]
-	[Arguments("public static int Sum(int[] values) => System.Linq.Enumerable.Sum(values);", "call", 3)]
-	[Arguments("public static double Sine(double value) => Math.Sin(value);", "call", 3)]
-	[Arguments("public static void Split(int value, out int high) { high = value >> 16; }", "member", 3)]
-	[Arguments("private static int _calls;", "static-state", 3)]
-	[Arguments("public static int Twice(int value) => value * 2;\n\tpublic static double Twice(double value) => value * 2.0;", "overload", 3)]
-	[Arguments("public static string Join(string left, string right) => left + right;", "expression", 3)]
-	[Arguments("public static int Next(int value) => unchecked(value++);", "expression", 3)]
-	[Arguments("public static int Pick(int value)\n\t{\n\t\ttry\n\t\t{\n\t\t\treturn value;\n\t\t}\n\t\tfinally\n\t\t{\n\t\t}\n\t}", "statement", 5)]
-	[Arguments("public static int Pick(string value)\n\t{\n\t\tswitch (value)\n\t\t{\n\t\t\tdefault:\n\t\t\t\treturn 0;\n\t\t}\n\t}", "switch", 5)]
-	[Arguments("public static int Pick(int value)\n\t{\n\t\tvar result = 0;\n\t\tswitch (value)\n\t\t{\n\t\t\tcase 1:\n\t\t\t\tif (result == 0)\n\t\t\t\t\tbreak;\n\t\t\t\tresult = 2;\n\t\t\t\tbreak;\n\t\t}\n\t\treturn result;\n\t}", "switch", 10)]
-	[Arguments("public static int Pick(int value)\n\t{\n\t\tswitch (value)\n\t\t{\n\t\t\tcase 1:\n\t\t\t\tvar held = 2;\n\t\t\t\treturn held;\n\t\t\tdefault:\n\t\t\t\theld = 3;\n\t\t\t\treturn held;\n\t\t}\n\t}", "switch", 11)]
-	[Arguments("public static int Pick(int value) => value switch { 1 => 2, 2 => 3 };", "switch", 3)]
-	[Arguments("public static int Pick(int value) => value switch { > 1 => 2, _ => 3 };", "switch", 3)]
-	[Arguments("public static int Pick(int value) => value switch { 1 when value > 0 => 2, _ => 3 };", "switch", 3)]
-	[Arguments("public static int Pick(int[] values, int at) => values[at++] switch { 1 => 2, _ => 3 };", "switch", 3)]
-	[Arguments("public static int First() => new[] { 1, 2 }[0];", "expression", 3)]
-	[Arguments("private static readonly int[] Table = [1, Environment.ProcessorCount];", "expression", 3)]
-	[Arguments("public static bool Big(int value) => value is > 3;", "expression", 3)]
-	[Arguments("public static int Count(int[]? values) => values?.Length ?? 0;", "expression", 3)]
-	[Arguments("public static bool Infinite(double value) => double.IsInfinity(value);", "call", 3)]
-	[Arguments("public static int Broken() => missing;", "csharp", 3)]
-	[Arguments("public static int Count(ReadOnlySpan<char> text) => text.Length;\n\tpublic static int Use() => Count(\"abc\");", "span", 4)]
-	[Arguments("public static int Skip(ReadOnlySpan<char> text, int at)\n\t{\n\t\tvar rest = text.Slice(at++);\n\t\treturn rest.Length;\n\t}", "span", 5)]
-	[Arguments("public static int Sum(ReadOnlySpan<long> values) => values.Length;", "span", 3)]
-	[Arguments("public static ReadOnlySpan<char> Pick(ReadOnlySpan<char> left, ReadOnlySpan<char> right, bool first)\n\t{\n\t\tif (first)\n\t\t\treturn left;\n\t\treturn right;\n\t}", "span-return", 3)]
-	[Arguments("public static ReadOnlySpan<char> Rest(ReadOnlySpan<char> text) => text.Slice(1);\n\tpublic static int Use(ReadOnlySpan<char> text) => Rest(text).Length;", "span-return", 4)]
+	[VerifyTest]
+	[Row("public static long Twice(long value) => value * 2;", "type", 3)]
+	[Row("public static int Sum(int[] values) => System.Linq.Enumerable.Sum(values);", "call", 3)]
+	[Row("public static double Sine(double value) => Math.Sin(value);", "call", 3)]
+	[Row("public static void Split(int value, out int high) { high = value >> 16; }", "member", 3)]
+	[Row("private static int _calls;", "static-state", 3)]
+	[Row("public static int Twice(int value) => value * 2;\n\tpublic static double Twice(double value) => value * 2.0;", "overload", 3)]
+	[Row("public static string Join(string left, string right) => left + right;", "expression", 3)]
+	[Row("public static int Next(int value) => unchecked(value++);", "expression", 3)]
+	[Row("public static int Pick(int value)\n\t{\n\t\ttry\n\t\t{\n\t\t\treturn value;\n\t\t}\n\t\tfinally\n\t\t{\n\t\t}\n\t}", "statement", 5)]
+	[Row("public static int Pick(string value)\n\t{\n\t\tswitch (value)\n\t\t{\n\t\t\tdefault:\n\t\t\t\treturn 0;\n\t\t}\n\t}", "switch", 5)]
+	[Row("public static int Pick(int value)\n\t{\n\t\tvar result = 0;\n\t\tswitch (value)\n\t\t{\n\t\t\tcase 1:\n\t\t\t\tif (result == 0)\n\t\t\t\t\tbreak;\n\t\t\t\tresult = 2;\n\t\t\t\tbreak;\n\t\t}\n\t\treturn result;\n\t}", "switch", 10)]
+	[Row("public static int Pick(int value)\n\t{\n\t\tswitch (value)\n\t\t{\n\t\t\tcase 1:\n\t\t\t\tvar held = 2;\n\t\t\t\treturn held;\n\t\t\tdefault:\n\t\t\t\theld = 3;\n\t\t\t\treturn held;\n\t\t}\n\t}", "switch", 11)]
+	[Row("public static int Pick(int value) => value switch { 1 => 2, 2 => 3 };", "switch", 3)]
+	[Row("public static int Pick(int value) => value switch { > 1 => 2, _ => 3 };", "switch", 3)]
+	[Row("public static int Pick(int value) => value switch { 1 when value > 0 => 2, _ => 3 };", "switch", 3)]
+	[Row("public static int Pick(int[] values, int at) => values[at++] switch { 1 => 2, _ => 3 };", "switch", 3)]
+	[Row("public static int First() => new[] { 1, 2 }[0];", "expression", 3)]
+	[Row("private static readonly int[] Table = [1, Environment.ProcessorCount];", "expression", 3)]
+	[Row("public static bool Big(int value) => value is > 3;", "expression", 3)]
+	[Row("public static int Count(int[]? values) => values?.Length ?? 0;", "expression", 3)]
+	[Row("public static bool Infinite(double value) => double.IsInfinity(value);", "call", 3)]
+	[Row("public static int Broken() => missing;", "csharp", 3)]
+	[Row("public static int Count(ReadOnlySpan<char> text) => text.Length;\n\tpublic static int Use() => Count(\"abc\");", "span", 4)]
+	[Row("public static int Skip(ReadOnlySpan<char> text, int at)\n\t{\n\t\tvar rest = text.Slice(at++);\n\t\treturn rest.Length;\n\t}", "span", 5)]
+	[Row("public static int Sum(ReadOnlySpan<long> values) => values.Length;", "span", 3)]
+	[Row("public static ReadOnlySpan<char> Pick(ReadOnlySpan<char> left, ReadOnlySpan<char> right, bool first)\n\t{\n\t\tif (first)\n\t\t\treturn left;\n\t\treturn right;\n\t}", "span-return", 3)]
+	[Row("public static ReadOnlySpan<char> Rest(ReadOnlySpan<char> text) => text.Slice(1);\n\tpublic static int Use(ReadOnlySpan<char> text) => Rest(text).Length;", "span-return", 4)]
 	public void AConstructOutsideTheSubsetIsRefusedWithItsLineAndRule(string member, string rule, int line)
 	{
 		var source = "internal static class Sample\n{\n\t" + member + "\n}\n";
@@ -229,18 +229,18 @@ public sealed class TranspileTests
 			.Should().NotBeEmpty($"{string.Join('\n', result.Problems)}");
 	}
 
-	[Test]
-	[Arguments("internal delegate int Step(int value);\n\ninternal static class Sample\n{\n\tpublic static Step Add(int by) => value => value + by;\n}\n", "lambda", 5)]
-	[Arguments(
+	[VerifyTest]
+	[Row("internal delegate int Step(int value);\n\ninternal static class Sample\n{\n\tpublic static Step Add(int by) => value => value + by;\n}\n", "lambda", 5)]
+	[Row(
 		"internal delegate int Step(int value);\n\ninternal sealed class Counter\n{\n\tpublic int Next(int value) => value + 1;\n\n\tpublic static Counter Make() => new Counter();\n\n\tpublic static Step Stepper() => Make().Next;\n}\n",
 		"expression", 9)]
-	[Arguments("internal enum Side\n{\n\tNorth,\n}\n\ninternal sealed class Sample\n{\n\tpublic Sample(int value)\n\t{\n\t}\n\n\tpublic Sample(Side side)\n\t{\n\t}\n}\n", "overload", 12)]
-	[Arguments("internal sealed class Sample\n{\n\tpublic Sample()\n\t\t: this(1)\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n}\n", "overload", 3)]
-	[Arguments("internal sealed class Sample\n{\n\tpublic Sample()\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n\n\tpublic int OfInt() => 1;\n}\n", "overload", 7)]
-	[Arguments("internal enum Wide : long\n{\n\tOne,\n}\n", "type", 1)]
-	[Arguments("internal sealed class Other\n{\n}\n\ninternal static class Sample\n{\n\tprivate static readonly Other Shared = new Other();\n}\n", "load", 7)]
-	[Arguments("internal static partial class Sample\n{\n\tstatic partial void Hook();\n}\n", "member", 3)]
-	[Arguments("internal ref struct Cursor\n{\n\tpublic int At;\n}\n\ninternal static class Sample\n{\n\tpublic static int Read(Cursor cursor) => cursor.At;\n}\n", "struct-copy", 8)]
+	[Row("internal enum Side\n{\n\tNorth,\n}\n\ninternal sealed class Sample\n{\n\tpublic Sample(int value)\n\t{\n\t}\n\n\tpublic Sample(Side side)\n\t{\n\t}\n}\n", "overload", 12)]
+	[Row("internal sealed class Sample\n{\n\tpublic Sample()\n\t\t: this(1)\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n}\n", "overload", 3)]
+	[Row("internal sealed class Sample\n{\n\tpublic Sample()\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n\n\tpublic int OfInt() => 1;\n}\n", "overload", 7)]
+	[Row("internal enum Wide : long\n{\n\tOne,\n}\n", "type", 1)]
+	[Row("internal sealed class Other\n{\n}\n\ninternal static class Sample\n{\n\tprivate static readonly Other Shared = new Other();\n}\n", "load", 7)]
+	[Row("internal static partial class Sample\n{\n\tstatic partial void Hook();\n}\n", "member", 3)]
+	[Row("internal ref struct Cursor\n{\n\tpublic int At;\n}\n\ninternal static class Sample\n{\n\tpublic static int Read(Cursor cursor) => cursor.At;\n}\n", "struct-copy", 8)]
 	public void AConstructOutsideTheSubsetIsRefusedInItsFile(string source, string rule, int line)
 	{
 		var result = Transpiler.Run([new SourceFile("Sample.cs", source)]);
@@ -250,7 +250,7 @@ public sealed class TranspileTests
 			.Should().NotBeEmpty($"{string.Join('\n', result.Problems)}");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void APartialTypeIsMergedFromItsPartsInOneUnit()
 	{
 		var first = new SourceFile("First.cs", "internal static partial class Both\n{\n\tpublic static int One() => 1;\n}\n");
@@ -267,7 +267,7 @@ public sealed class TranspileTests
 		split.Files.Should().BeEmpty();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AStructThatIsNotARefStructIsRefused()
 	{
 		var result = Transpiler.Run([new SourceFile("Point.cs", "internal struct Point\n{\n\tpublic int X;\n}\n")]);
@@ -279,17 +279,17 @@ public sealed class TranspileTests
 	/// The draws, nextLong and setSeed of a long as ELK calls them: nextLong from the root graph's Random, then setSeed
 	/// of that value before each graph's tries, for the seeds 1 to 9 a graph sets.
 	/// </summary>
-	[Test]
-	[Arguments(1)]
-	[Arguments(2)]
-	[Arguments(3)]
-	[Arguments(4)]
-	[Arguments(5)]
-	[Arguments(6)]
-	[Arguments(7)]
-	[Arguments(8)]
-	[Arguments(9)]
-	[Arguments(int.MinValue)]
+	[VerifyTest]
+	[Row(1)]
+	[Row(2)]
+	[Row(3)]
+	[Row(4)]
+	[Row(5)]
+	[Row(6)]
+	[Row(7)]
+	[Row(8)]
+	[Row(9)]
+	[Row(int.MinValue)]
 	public void JavaRandomsLongsAreWhatTheDocumentedAlgorithmGives(int seed)
 	{
 		var expected = new DocumentedRandom(seed);
@@ -322,13 +322,13 @@ public sealed class TranspileTests
 	}
 
 	/// <summary>The algorithm of java.util.Random's documentation, written with the 64-bit integer the subset has none of.</summary>
-	[Test]
-	[Arguments(1)]
-	[Arguments(42)]
-	[Arguments(-7)]
-	[Arguments(2026)]
-	[Arguments(int.MaxValue)]
-	[Arguments(int.MinValue)]
+	[VerifyTest]
+	[Row(1)]
+	[Row(42)]
+	[Row(-7)]
+	[Row(2026)]
+	[Row(int.MaxValue)]
+	[Row(int.MinValue)]
 	public void JavaRandomDrawsWhatTheDocumentedAlgorithmDraws(int seed)
 	{
 		var expected = new DocumentedRandom(seed);
@@ -347,7 +347,7 @@ public sealed class TranspileTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TypeScriptGivesDotNetsResults()
 	{
 		Skip.Unless(Runs("node", "--experimental-strip-types", "-e", "0"), "This needs a node that strips types, 22.6 or later.");
@@ -358,7 +358,7 @@ public sealed class TranspileTests
 		lines.Should().Equal(Expected());
 	}
 
-	[Test]
+	[VerifyTest]
 	public void DartGivesDotNetsResults()
 	{
 		Skip.Unless(Runs("dart", "--version"), "This needs the Dart SDK on the path.");
@@ -369,7 +369,7 @@ public sealed class TranspileTests
 		lines.Should().Equal(Expected());
 	}
 
-	[Test]
+	[VerifyTest]
 	public void JavaGivesDotNetsResultsAndTheJdksRandom()
 	{
 		var javac = JavaTool("javac");

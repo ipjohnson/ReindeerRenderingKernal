@@ -7,7 +7,7 @@ public sealed class RrkModelTests
 	private static int[] Items(RrkModel model, int list) =>
 		[.. Enumerable.Range(0, model.Lists.Count(list)).Select(index => model.Lists.Get(list, index))];
 
-	[Test]
+	[VerifyTest]
 	public void ANodeKeepsItsPortsInTheOrderTheyWereSetAndAMovedPortLeavesItsOldNode()
 	{
 		var model = new RrkModel();
@@ -30,7 +30,7 @@ public sealed class RrkModelTests
 		Items(model, model.Ports(a)).Should().Equal([ports[2], ports[4]]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANodeMovesBetweenLayersAtTheEndOrAtAnIndex()
 	{
 		var model = new RrkModel();
@@ -61,7 +61,7 @@ public sealed class RrkModelTests
 		model.NodeGraph(nodes[3]).Should().Be(graph);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEdgeIsInItsPortsListsAndMovesBetweenThem()
 	{
 		var model = new RrkModel();
@@ -97,11 +97,11 @@ public sealed class RrkModelTests
 		model.IsSelfLoop(second).Should().BeFalse();
 	}
 
-	[Test]
-	[Arguments(1, 3.0, 0.0)]
-	[Arguments(2, 6.0, 2.0)]
-	[Arguments(3, 3.0, 4.0)]
-	[Arguments(4, 0.0, 2.0)]
+	[VerifyTest]
+	[Row(1, 3.0, 0.0)]
+	[Row(2, 6.0, 2.0)]
+	[Row(3, 3.0, 4.0)]
+	[Row(4, 0.0, 2.0)]
 	public void ASideSetsTheAnchorUnlessOneWasGiven(int sideValue, double x, double y)
 	{
 		var side = (PortSide)sideValue;
@@ -125,7 +125,7 @@ public sealed class RrkModelTests
 		model.IsConnectedToExternalNodes(port).Should().BeTrue();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANestedGraphAndItsParentNodePointAtEachOther()
 	{
 		var model = new RrkModel();
@@ -145,7 +145,7 @@ public sealed class RrkModelTests
 	}
 
 	/// <summary>Each kind's arrays grow past their first length with the values kept, and a reset run of the same size keeps every array.</summary>
-	[Test]
+	[VerifyTest]
 	public void TheArraysGrowWithTheirValuesAndAResetRunOfTheSameSizeKeepsThem()
 	{
 		var scratch = new RrkScratch();
@@ -195,7 +195,7 @@ public sealed class RrkModelTests
 		again.Zip(arrays).All(pair => ReferenceEquals(pair.First, pair.Second)).Should().BeTrue();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ABaseValueScalesEveryOptionTheGraphDoesNotSetAsElkMultipliesIt()
 	{
 		var model = new RrkModel();
@@ -210,11 +210,11 @@ public sealed class RrkModelTests
 			[50, 24, 20, 2.4000000000000004, 12, 0, 6, 1.2000000000000002, 1.2000000000000002, 12, 12, 12, 30, 24]);
 	}
 
-	[Test]
-	[Arguments(20.0, false)]
-	[Arguments(20.00009, false)]
-	[Arguments(19.9999, false)]
-	[Arguments(20.001, true)]
+	[VerifyTest]
+	[Row(20.0, false)]
+	[Row(20.00009, false)]
+	[Row(19.9999, false)]
+	[Row(20.001, true)]
 	public void ABaseValueWithinElksEpsilonOfTheDefaultSetsNothing(double baseValue, bool sets)
 	{
 		var model = new RrkModel();
@@ -226,7 +226,7 @@ public sealed class RrkModelTests
 		model.Spacing(graph, SpacingOption.EdgeEdge).Should().Be(sets ? 0.5 * baseValue : 10);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void PrepareRaisesEdgeEdgeToTwo()
 	{
 		var model = new RrkModel();
@@ -246,7 +246,7 @@ public sealed class RrkModelTests
 	/// The options of Spacings between the four node types mermaid's options make, on a graph of base 40, where each
 	/// option has a value of its own: vertical within a layer and horizontal between layers.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void SpacingsGivesEachPairOfMermaidsNodeTypesItsOption()
 	{
 		var model = new RrkModel();
@@ -287,7 +287,7 @@ public sealed class RrkModelTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheSpacingOfTwoNodesIsTheLargerOfTheirGraphs()
 	{
 		var model = new RrkModel();

@@ -14,7 +14,7 @@ public class LayeredScratchTests
 {
 	private static readonly string[] Cases = [.. LayoutCases.Names.Where(n => n is not "graph-1000")];
 
-	[Test]
+	[VerifyTest]
 	public void GivesTheSameValuesWithNewBuffersAndWithAScratchEveryCaseShares()
 	{
 		var shared = new DagreScratch();
@@ -38,7 +38,7 @@ public class LayeredScratchTests
 		problems.Should().BeEmpty($"{string.Join('\n', problems)}");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void LaysOutAGraphWithoutEdgesTheSameWithAndWithoutAScratch()
 	{
 		var scratch = new DagreScratch();
@@ -51,7 +51,7 @@ public class LayeredScratchTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ReleaseEmptiesTheEnginesCollectionsAndClearLetsThemGo()
 	{
 		var scratch = new DagreScratch();
@@ -67,7 +67,7 @@ public class LayeredScratchTests
 		scratch.Size.Should().BeLessThan(used);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnInstanceThatKeepsNothingHasNoCollectionsForTheEngine()
 	{
 		DagreScratch.Unpooled().Layered.Should().BeNull();

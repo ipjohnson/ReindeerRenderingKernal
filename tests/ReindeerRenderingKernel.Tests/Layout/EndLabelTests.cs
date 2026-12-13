@@ -96,7 +96,7 @@ public sealed class EndLabelTests
 	/// spacing, to -8. The postprocessor moves each cell by its node's place and puts the label at the cell's top, at its
 	/// left for an east port and at its right for a west one.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void EachCellGoesBesideItsPortAndWidensTheMargins()
 	{
 		var graph = new Graph(2, Direction.Right);
@@ -136,7 +136,7 @@ public sealed class EndLabelTests
 	/// In a horizontal layout the labels of one port stack in one cell, as wide as the widest and as high as both with
 	/// the label spacing between them. The second label goes below the first by its height and that spacing.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void TheLabelsOfOnePortStackInAHorizontalLayout()
 	{
 		var graph = new Graph(2, Direction.Right);
@@ -161,7 +161,7 @@ public sealed class EndLabelTests
 	/// spacing. The first cell, at y 3 to 8, stays at 42, and the second, at y 5 to 9, overlaps it and moves past it by
 	/// its width and the gap, to 54. The right margin reaches 64.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void TheCellsOfASideAcrossTheLayoutMoveApart()
 	{
 		var graph = new Graph(2, Direction.Down);
@@ -184,7 +184,7 @@ public sealed class EndLabelTests
 	/// the first's does, at 8, never joins the set. The third overlaps both, but only the first is in the set, so it moves
 	/// past the first alone, to the second's place at 54, where a set that kept both would put it at 66.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void ACellEndingWhereAnotherEndsIsNotSeenByTheNextCell()
 	{
 		var graph = new Graph(2, Direction.Down);
@@ -210,7 +210,7 @@ public sealed class EndLabelTests
 	/// from s2 first. The sorter numbers s1 0, its port 1, s2 2 and its port 3, and orders the edges by their source
 	/// ports, so s1's label goes first and the postprocessor places it at the top of the cell.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void TheLabelsOfTwoEdgesAtOnePortAreSortedBySourcePort()
 	{
 		var graph = new Graph(2, Direction.Right);
@@ -233,7 +233,7 @@ public sealed class EndLabelTests
 	}
 
 	/// <summary>A port without an edge gathers nothing, and one with an edge but no end label gathers an empty list and gets no cell.</summary>
-	[Test]
+	[VerifyTest]
 	public void APortWithoutEndLabelsGetsNoCell()
 	{
 		var graph = new Graph(2, Direction.Right);
