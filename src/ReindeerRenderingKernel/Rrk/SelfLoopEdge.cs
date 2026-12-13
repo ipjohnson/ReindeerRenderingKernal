@@ -62,4 +62,21 @@ internal sealed class SelfLoopEdge
 	public int SLSource(int slEdge) => _source[slEdge];
 
 	public int SLTarget(int slEdge) => _target[slEdge];
+
+	/// <summary>Whether a label of the edge is inline, as <c>isInline</c>.</summary>
+	public bool IsInline(int slEdge)
+	{
+		var model = _model;
+		var labels = model.EdgeLabels(_lEdge[slEdge]);
+		for (var i = 0; i < model.Lists.Count(labels); i++)
+		{
+			if (model.IsInline(model.Lists.Get(labels, i)))
+				return true;
+		}
+
+		return false;
+	}
+
+	/// <summary>The side the labels of the edge's hyper loop are placed on, as <c>getLabelSide</c>.</summary>
+	public PortSide LabelSide(int slEdge) => _model.SelfLoopLabels.Side(_model.SelfHyperLoops.SLLabels(_hyperLoop[slEdge]));
 }

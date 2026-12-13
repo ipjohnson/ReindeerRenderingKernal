@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
+using SplashTheMusical.Common;
+
 namespace SplashTheMusical.Layout.Rrk;
 
 /// <summary>
@@ -8,14 +10,15 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </summary>
 /// <remarks>
 /// ELK maps each port to its <see cref="SelfLoopPort"/> in a <c>LinkedHashMap</c>, so the values are a list in the
-/// order the ports were added, and a lookup searches it. The routing slots per side are <c>SelfLoopRouter</c>'s, which
-/// is not ported yet.
+/// order the ports were added, and a lookup searches it. Its number of routing slots per side is four ints per holder,
+/// one per side in the order of <see cref="PortSide"/>.
 /// </remarks>
 internal sealed class SelfLoopHolder
 {
 	private const int FirstLength = 16;
 	private const int Unvisited = 0;
 	private const int Visited = 1;
+	private const int Sides = 4;
 
 	private readonly RrkModel _model;
 	private int _count;
@@ -23,6 +26,7 @@ internal sealed class SelfLoopHolder
 	private int[] _hyperLoops = new int[FirstLength];
 	private int[] _ports = new int[FirstLength];
 	private bool[] _portsHidden = new bool[FirstLength];
+	private int[] _routingSlotCount = new int[FirstLength * Sides];
 	private int[] _queue = new int[FirstLength];
 
 	public SelfLoopHolder(RrkModel model)
@@ -64,6 +68,7 @@ internal sealed class SelfLoopHolder
 			_hyperLoops = RrkScratch.GrowInts(_hyperLoops, holder + 1);
 			_ports = RrkScratch.GrowInts(_ports, holder + 1);
 			_portsHidden = RrkScratch.GrowBools(_portsHidden, holder + 1);
+			_routingSlotCount = RrkScratch.GrowInts(_routingSlotCount, (holder + 1) * Sides);
 		}
 
 		var model = _model;
@@ -71,6 +76,7 @@ internal sealed class SelfLoopHolder
 		_hyperLoops[holder] = model.Lists.Create();
 		_ports[holder] = model.Lists.Create();
 		_portsHidden[holder] = false;
+		Array.Fill(_routingSlotCount, 0, holder * Sides, Sides);
 		_count = holder + 1;
 		model.SetNodeSelfLoopHolder(lNode, holder);
 		Initialize(holder);
@@ -89,6 +95,16 @@ internal sealed class SelfLoopHolder
 	public bool ArePortsHidden(int holder) => _portsHidden[holder];
 
 	public void SetPortsHidden(int holder, bool hidden) => _portsHidden[holder] = hidden;
+
+	/// <summary>The number of routing slots on the side of the holder's node, as <c>getRoutingSlotCount</c>.</summary>
+	public int RoutingSlotCount(int holder, PortSide side) => _routingSlotCount[holder * Sides + (int)side - 1];
+
+	/// <summary>Raises the number of routing slots on the side to <paramref name="count"/> unless it is higher already.</summary>
+	public void RaiseRoutingSlotCount(int holder, PortSide side, int count)
+	{
+		var index = holder * Sides + (int)side - 1;
+		_routingSlotCount[index] = JavaMath.MaxInt(_routingSlotCount[index], count);
+	}
 
 	/// <summary>
 	/// Makes a <see cref="SelfLoopEdge"/> for each outgoing self loop of the node, with the ports at its ends, then gathers

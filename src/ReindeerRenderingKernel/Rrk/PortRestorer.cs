@@ -156,33 +156,32 @@ internal sealed class PortRestorer
 			var slLoop = lists.Get(loops, l);
 			if (model.SelfHyperLoops.SelfLoopTypeOf(slLoop) != type)
 				continue;
-			SortedTwoSideLoopPortSides(slLoop);
+			SortedTwoSideLoopPortSides(model.SelfHyperLoops, slLoop, _sides);
 			AddLoopToTargetArea(slLoop, (PortSide)_sides[0], End, true);
 			AddLoopToTargetArea(slLoop, (PortSide)_sides[1], Start, false);
 		}
 	}
 
 	/// <summary>
-	/// Puts the two sides of the loop's ports in <see cref="_sides"/> clockwise, as <c>sortedTwoSideLoopPortSides</c>:
+	/// Puts the two sides of the loop's ports in <paramref name="sides"/> clockwise, as <c>sortedTwoSideLoopPortSides</c>:
 	/// in the order of <see cref="PortSide"/>, but west before north.
 	/// </summary>
-	private void SortedTwoSideLoopPortSides(int slLoop)
+	public static void SortedTwoSideLoopPortSides(SelfHyperLoop hyperLoops, int slLoop, int[] sides)
 	{
-		var hyperLoops = _model.SelfHyperLoops;
 		var found = 0;
 		for (var side = (int)PortSide.North; side <= (int)PortSide.West; side++)
 		{
 			if (hyperLoops.HasSLPortsOnSide(slLoop, (PortSide)side))
 			{
-				_sides[found] = side;
+				sides[found] = side;
 				found++;
 			}
 		}
 
-		if (_sides[0] == (int)PortSide.North && _sides[1] == (int)PortSide.West)
+		if (sides[0] == (int)PortSide.North && sides[1] == (int)PortSide.West)
 		{
-			_sides[0] = (int)PortSide.West;
-			_sides[1] = (int)PortSide.North;
+			sides[0] = (int)PortSide.West;
+			sides[1] = (int)PortSide.North;
 		}
 	}
 

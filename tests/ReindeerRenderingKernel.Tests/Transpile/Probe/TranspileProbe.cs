@@ -49,7 +49,8 @@ internal static class TranspileProbe
 		31 => LabelsProbe.Run(23),
 		32 => EndLabels(),
 		33 => SelfLoops(),
-		34 => Box(),
+		34 => SelfLoopRoutes(),
+		35 => Box(),
 		_ => Components(),
 	};
 
@@ -1524,6 +1525,88 @@ internal static class TranspileProbe
 		}
 
 		return sum;
+	}
+
+	/// <summary>
+	/// The routes and labels of the self loops of <see cref="SelfLoops"/>'s node in each of its three runs, three of the
+	/// loops with labels and the last run in a vertical layout: the loops routed round the node, put back with the node
+	/// placed, and the node's margins, on one scratch.
+	/// </summary>
+	private static int SelfLoopRoutes()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var preProcessor = new SelfLoopPreProcessor();
+		var restorer = new SelfLoopPortRestorer(scratch);
+		var router = new SelfLoopRouter(scratch);
+		var sum = 0;
+		for (var run = 0; run < 3; run++)
+		{
+			model.Reset();
+			var lists = model.Lists;
+			var graph = model.AddGraph(-1);
+			model.SetGraphDirection(graph, run == 2 ? Direction.Down : Direction.Right);
+			model.NewGraphRandom(graph, 1);
+			var node = model.AddNode(graph);
+			var other = model.AddNode(graph);
+			lists.Add(model.LayerlessNodes(graph), node);
+			lists.Add(model.LayerlessNodes(graph), other);
+			model.SetPortConstraints(node, PortConstraints.Free);
+			model.SetOriginalPortConstraints(node, PortConstraints.Free);
+			model.SetNodeSelfLoopDistribution(node, run == 0 ? SelfLoopDistributionStrategy.Equally : run == 1 ? SelfLoopDistributionStrategy.North : SelfLoopDistributionStrategy.NorthSouth);
+			model.SetNodeSelfLoopOrdering(node, run == 1 ? SelfLoopOrderingStrategy.Sequenced : run == 2 ? SelfLoopOrderingStrategy.ReverseStacked : SelfLoopOrderingStrategy.Stacked);
+			var first = model.PortCount;
+			for (var i = 0; i < 15; i++)
+				SelfLoopPort(model, node, PortSide.Undefined);
+			for (var i = 0; i < 6; i++)
+				SelfLoopEdge(model, first + 2 * i, first + 2 * i + 1);
+			SelfLoopEdge(model, first + 12, first + 13);
+			SelfLoopEdge(model, first + 13, first + 14);
+			SelfLoopEdge(model, SelfLoopPort(model, node, PortSide.East), SelfLoopPort(model, other, PortSide.West));
+			SelfLoopEdge(model, SelfLoopPort(model, other, PortSide.East), SelfLoopPort(model, node, PortSide.West));
+			SelfLoopLabel(model, 0, 30, 12);
+			SelfLoopLabel(model, 3, 18.5, 9);
+			SelfLoopLabel(model, 3, 7, 4);
+			SelfLoopLabel(model, 6, 44, 10);
+
+			preProcessor.Process(model, graph);
+			var layer = model.AddLayer(graph);
+			lists.Add(model.Layers(graph), layer);
+			model.SetLayer(node, layer);
+			model.SetLayer(other, layer);
+			restorer.Process(graph);
+
+			model.NodeWidth[node] = 120;
+			model.NodeHeight[node] = 60;
+			var ports = model.Ports(node);
+			for (var p = 0; p < lists.Count(ports); p++)
+			{
+				var port = lists.Get(ports, p);
+				var side = model.Side(port);
+				model.PortX[port] = side == PortSide.East ? 120 : side == PortSide.West ? 0 : 7.5 * p;
+				model.PortY[port] = side == PortSide.South ? 60 : side == PortSide.North ? 0 : 3.25 * p;
+			}
+
+			router.Process(graph);
+			for (var m = 0; m < 4; m++)
+				sum = Mix(sum, Code(model.NodeMargin[node * 4 + m]));
+			model.NodeX[node] = 11.5;
+			model.NodeY[node] = -4;
+			SelfLoopPostProcessor.Process(model, graph);
+			sum = MixBends(model, sum);
+			for (var label = 0; label < model.LabelCount; label++)
+				sum = Mix(sum, Code(model.LabelX[label]) + Code(model.LabelY[label]));
+		}
+
+		return sum;
+	}
+
+	private static void SelfLoopLabel(RrkModel model, int edge, double width, double height)
+	{
+		var label = model.AddLabel();
+		model.LabelWidth[label] = width;
+		model.LabelHeight[label] = height;
+		model.Lists.Add(model.EdgeLabels(edge), label);
 	}
 
 	private static int SelfLoopPort(RrkModel model, int node, PortSide side)

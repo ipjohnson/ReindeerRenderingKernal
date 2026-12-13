@@ -9,8 +9,8 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <remarks>
 /// ELK keeps the edges in a <c>HashSet</c>, which no step iterates in an order that changes its result, so they are a
 /// list in the order they were added. Its multimap of ports per side is a list per side, each in the order of the
-/// loop's ports, as <c>ArrayListMultimap</c> keeps them. The labels, the leftmost and rightmost ports and the routing
-/// slots are <c>SelfLoopRouter</c>'s, which is not ported yet.
+/// loop's ports, as <c>ArrayListMultimap</c> keeps them. Its <c>EnumSet</c> of occupied sides is a bit per side, so it
+/// iterates in the order of <see cref="PortSide"/> as ELK's does.
 /// </remarks>
 internal sealed class SelfHyperLoop
 {
@@ -24,6 +24,11 @@ internal sealed class SelfHyperLoop
 	private int[] _edges = new int[FirstLength];
 	private int[] _type = new int[FirstLength];
 	private int[] _portsBySide = new int[FirstLength * Sides];
+	private int[] _labels = new int[FirstLength];
+	private int[] _leftmost = new int[FirstLength];
+	private int[] _rightmost = new int[FirstLength];
+	private int[] _occupied = new int[FirstLength];
+	private int[] _routingSlot = new int[FirstLength * Sides];
 
 	public SelfHyperLoop(RrkModel model)
 	{
@@ -45,6 +50,11 @@ internal sealed class SelfHyperLoop
 			_edges = RrkScratch.GrowInts(_edges, slLoop + 1);
 			_type = RrkScratch.GrowInts(_type, slLoop + 1);
 			_portsBySide = RrkScratch.GrowInts(_portsBySide, (slLoop + 1) * Sides);
+			_labels = RrkScratch.GrowInts(_labels, slLoop + 1);
+			_leftmost = RrkScratch.GrowInts(_leftmost, slLoop + 1);
+			_rightmost = RrkScratch.GrowInts(_rightmost, slLoop + 1);
+			_occupied = RrkScratch.GrowInts(_occupied, slLoop + 1);
+			_routingSlot = RrkScratch.GrowInts(_routingSlot, (slLoop + 1) * Sides);
 		}
 
 		_holder[slLoop] = slHolder;
@@ -52,6 +62,11 @@ internal sealed class SelfHyperLoop
 		_edges[slLoop] = _model.Lists.Create();
 		_type[slLoop] = (int)SelfLoopType.OneSide;
 		Array.Fill(_portsBySide, -1, slLoop * Sides, Sides);
+		_labels[slLoop] = -1;
+		_leftmost[slLoop] = -1;
+		_rightmost[slLoop] = -1;
+		_occupied[slLoop] = 0;
+		Array.Fill(_routingSlot, 0, slLoop * Sides, Sides);
 		_count = slLoop + 1;
 		return slLoop;
 	}
@@ -71,9 +86,49 @@ internal sealed class SelfHyperLoop
 
 	public bool HasSLPortsOnSide(int slLoop, PortSide side) => _model.Lists.Count(SLPortsBySide(slLoop, side)) > 0;
 
+	/// <summary>The loop's <see cref="SelfHyperLoopLabels"/>, or -1 when none of its edges has a label.</summary>
+	public int SLLabels(int slLoop) => _labels[slLoop];
+
+	/// <summary>The <see cref="SelfLoopPort"/> the loop's trunk starts at clockwise, which <see cref="RoutingDirector"/> sets.</summary>
+	public int LeftmostPort(int slLoop) => _leftmost[slLoop];
+
+	public void SetLeftmostPort(int slLoop, int slPort) => _leftmost[slLoop] = slPort;
+
+	/// <summary>The <see cref="SelfLoopPort"/> the loop's trunk ends at clockwise, which <see cref="RoutingDirector"/> sets.</summary>
+	public int RightmostPort(int slLoop) => _rightmost[slLoop];
+
+	public void SetRightmostPort(int slLoop, int slPort) => _rightmost[slLoop] = slPort;
+
+	/// <summary>Whether the loop is routed along the side, a member of ELK's <c>occupiedPortSides</c>.</summary>
+	public bool OccupiesPortSide(int slLoop, PortSide side) => (_occupied[slLoop] & (1 << (int)side)) != 0;
+
+	public void AddOccupiedPortSide(int slLoop, PortSide side) => _occupied[slLoop] |= 1 << (int)side;
+
+	/// <summary>The first side the loop is routed along in the order of <see cref="PortSide"/>, as the first of ELK's <c>EnumSet</c>.</summary>
+	public PortSide FirstOccupiedPortSide(int slLoop)
+	{
+		for (var side = (int)PortSide.North; side <= (int)PortSide.West; side++)
+		{
+			if (OccupiesPortSide(slLoop, (PortSide)side))
+				return (PortSide)side;
+		}
+
+		throw new InvalidOperationException("The loop occupies no port side");
+	}
+
+	/// <summary>The routing slot the loop takes on the side.</summary>
+	public int RoutingSlot(int slLoop, PortSide side) => _routingSlot[slLoop * Sides + (int)side - 1];
+
+	/// <summary>Sets the loop's routing slot on the side and raises its holder's number of slots there to hold it, as <c>setRoutingSlot</c>.</summary>
+	public void SetRoutingSlot(int slLoop, PortSide side, int slot)
+	{
+		_routingSlot[slLoop * Sides + (int)side - 1] = slot;
+		_model.SelfLoopHolders.RaiseRoutingSlotCount(_holder[slLoop], side, slot + 1);
+	}
+
 	/// <summary>
-	/// Adds the edge and its ports unless it is in the loop already, as <c>addSelfLoopEdge</c>. The labels it would take
-	/// along are <c>SelfLoopRouter</c>'s.
+	/// Adds the edge and its ports unless it is in the loop already, and the edge's labels to the loop's labels, made for
+	/// the first edge with a label, as <c>addSelfLoopEdge</c>.
 	/// </summary>
 	public void AddSelfLoopEdge(int slLoop, int slEdge)
 	{
@@ -93,6 +148,14 @@ internal sealed class SelfHyperLoop
 		var slTarget = slEdges.SLTarget(slEdge);
 		if (lists.IndexOf(ports, slTarget) < 0)
 			lists.Add(ports, slTarget);
+
+		var lLabels = model.EdgeLabels(slEdges.LEdge(slEdge));
+		if (lists.Count(lLabels) > 0)
+		{
+			if (_labels[slLoop] < 0)
+				_labels[slLoop] = model.SelfLoopLabels.Create(_holder[slLoop]);
+			model.SelfLoopLabels.AddLLabels(_labels[slLoop], lLabels);
+		}
 	}
 
 	/// <summary>
