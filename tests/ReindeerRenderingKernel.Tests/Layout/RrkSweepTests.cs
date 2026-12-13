@@ -94,7 +94,7 @@ public sealed class RrkSweepTests
 		graphs.Edge(a, c);
 		graphs.Edge(b, d);
 
-		new LayerSweepCrossingMinimizer(graphs.Scratch).Process(graph);
+		new LayerSweepCrossingMinimizer(graphs.Scratch, CrossMinType.Barycenter).Process(graph);
 
 		graphs.Draws().Should().Equal([JavaRandomDraw.NextLong, JavaRandomDraw.NextBoolean, JavaRandomDraw.SetSeed, JavaRandomDraw.NextBoolean]);
 		graphs.Layer(layers[0]).Should().Equal([a, b]);
@@ -109,7 +109,7 @@ public sealed class RrkSweepTests
 		{
 			var (graphs, graph, nodes) = Crossed();
 			graphs.Model.SetThoroughness(graph, thoroughness);
-			var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch);
+			var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch, CrossMinType.Barycenter);
 
 			minimizer.Process(graph);
 
@@ -133,7 +133,7 @@ public sealed class RrkSweepTests
 		var (graphs, graph, _) = Crossed();
 		graphs.Model.SetThoroughness(graph, 1);
 
-		new LayerSweepCrossingMinimizer(graphs.Scratch).Process(graph);
+		new LayerSweepCrossingMinimizer(graphs.Scratch, CrossMinType.Barycenter).Process(graph);
 
 		graphs.Draws().Skip(3).Take(3).Should().Equal([JavaRandomDraw.NextBoolean, JavaRandomDraw.NextDouble, JavaRandomDraw.NextDouble]);
 	}
@@ -147,7 +147,7 @@ public sealed class RrkSweepTests
 		var (separate, separateLayers) = graphs.Graph(1);
 		model.SetGraphHierarchy(separate, HierarchyHandling.SeparateChildren);
 		graphs.Node(separate, separateLayers[0]);
-		var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch);
+		var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch, CrossMinType.Barycenter);
 
 		minimizer.Process(empty);
 		minimizer.Process(separate);
@@ -324,7 +324,7 @@ public sealed class RrkSweepTests
 	{
 		var (graphs, root, parent, nested, _) = Hierarchical();
 		var model = graphs.Model;
-		var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch);
+		var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch, CrossMinType.Barycenter);
 
 		minimizer.Process(root);
 
@@ -365,7 +365,7 @@ public sealed class RrkSweepTests
 
 		graphs.Edge(a, dummies[1]);
 		graphs.Edge(b, dummies[0]);
-		var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch);
+		var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch, CrossMinType.Barycenter);
 
 		minimizer.Process(root);
 
@@ -385,7 +385,7 @@ public sealed class RrkSweepTests
 		foreach (var port in ports)
 			graphs.Model.SetInsideConnections(port, false);
 
-		var refused = Throws<InvalidOperationException>(() => new LayerSweepCrossingMinimizer(graphs.Scratch).Process(root));
+		var refused = Throws<InvalidOperationException>(() => new LayerSweepCrossingMinimizer(graphs.Scratch, CrossMinType.Barycenter).Process(root));
 		refused.Message.Should().Contain("Fewer hierarchical ports than external port dummies");
 	}
 

@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 40;
+	public const int Count = 41;
 
 	public static int Run(int index) => index switch
 	{
@@ -54,7 +54,8 @@ internal static class TranspileProbe
 		36 => Components(),
 		37 => HierarchicalPorts(),
 		38 => HierarchicalRoutes(),
-		_ => NestedSweep(),
+		39 => NestedSweep(),
+		_ => GreedySwitch(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1273,7 +1274,7 @@ internal static class TranspileProbe
 			BarycenterEdge(model, lists.Get(middle, 1), lists.Get(middle, 1));
 			new SelfLoopPreProcessor().Process(model, graph);
 			model.NewGraphRandom(graph, run == 0 ? 5 : 2);
-			new LayerSweepCrossingMinimizer(scratch).Process(graph);
+			new LayerSweepCrossingMinimizer(scratch, CrossMinType.Barycenter).Process(graph);
 
 			for (var l = 0; l < 3; l++)
 			{
@@ -2062,7 +2063,7 @@ internal static class TranspileProbe
 				SweepEdge(model, b, d0);
 			}
 
-			new LayerSweepCrossingMinimizer(scratch).Process(root);
+			new LayerSweepCrossingMinimizer(scratch, CrossMinType.Barycenter).Process(root);
 
 			for (var g = 0; g < model.GraphCount; g++)
 			{
@@ -2125,6 +2126,91 @@ internal static class TranspileProbe
 		model.SetPortDummy(port, dummy);
 		model.SetInsideConnections(port, true);
 		return dummy;
+	}
+
+	/// <summary>
+	/// The two-sided greedy switch on a graph of three layers of four nodes laid out on its own, twice on one scratch at
+	/// two seeds: crossing edges, an in-layer edge, a successor constraint, a node kept by a north edge, a long-edge dummy
+	/// and a node with two free ports on one side.
+	/// </summary>
+	private static int GreedySwitch()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var log = new JavaRandomLog();
+		model.RandomLog = log;
+		var sum = 0;
+		for (var run = 0; run < 2; run++)
+		{
+			model.Reset();
+			log.Clear();
+			var lists = model.Lists;
+			var graph = model.AddGraph(-1);
+			model.SetGraphHierarchy(graph, HierarchyHandling.SeparateChildren);
+			for (var l = 0; l < 3; l++)
+			{
+				var layer = model.AddLayer(graph);
+				lists.Add(model.Layers(graph), layer);
+				for (var n = 0; n < 4; n++)
+				{
+					var node = model.AddNode(graph);
+					model.SetPortConstraints(node, PortConstraints.Free);
+					lists.Add(model.LayerlessNodes(graph), node);
+					model.SetLayer(node, layer);
+				}
+			}
+
+			var layers = model.Layers(graph);
+			var first = model.LayerNodes(lists.Get(layers, 0));
+			var middle = model.LayerNodes(lists.Get(layers, 1));
+			var last = model.LayerNodes(lists.Get(layers, 2));
+			var north = model.AddPort();
+			model.SetSide(north, PortSide.North);
+			model.SetNode(north, lists.Get(middle, 2));
+			model.SetPortDummy(north, lists.Get(middle, 3));
+			model.SetType(lists.Get(last, 1), NodeType.LongEdge);
+			for (var l = 0; l < 2; l++)
+			{
+				var left = model.LayerNodes(lists.Get(layers, l));
+				var right = model.LayerNodes(lists.Get(layers, l + 1));
+				for (var n = 0; n < 4; n++)
+					BarycenterEdge(model, lists.Get(left, n), lists.Get(right, (n * 3 + l + 1) % 4));
+			}
+
+			BarycenterEdge(model, lists.Get(first, 0), lists.Get(middle, 0));
+			var inLayerSource = model.AddPort();
+			model.SetSide(inLayerSource, PortSide.East);
+			model.SetNode(inLayerSource, lists.Get(first, 1));
+			var inLayerTarget = model.AddPort();
+			model.SetSide(inLayerTarget, PortSide.East);
+			model.SetNode(inLayerTarget, lists.Get(first, 3));
+			var inLayer = model.AddEdge();
+			model.SetSource(inLayer, inLayerSource);
+			model.SetTarget(inLayer, inLayerTarget);
+			model.AddInLayerSuccessor(lists.Get(last, 2), lists.Get(last, 3));
+			model.NewGraphRandom(graph, run == 0 ? 1 : 4);
+			new LayerSweepCrossingMinimizer(scratch, CrossMinType.TwoSidedGreedySwitch).Process(graph);
+
+			for (var l = 0; l < 3; l++)
+			{
+				var nodes = model.LayerNodes(lists.Get(layers, l));
+				for (var n = 0; n < lists.Count(nodes); n++)
+				{
+					var node = lists.Get(nodes, n);
+					sum = Mix(sum, node);
+					sum = Mix(sum, (int)model.NodePortConstraints(node));
+					var ports = model.Ports(node);
+					for (var p = 0; p < lists.Count(ports); p++)
+						sum = Mix(sum, lists.Get(ports, p));
+				}
+			}
+
+			sum = Mix(sum, log.Count);
+			for (var i = 0; i < log.Count; i++)
+				sum = Mix(sum, (int)log.Draw(i));
+		}
+
+		return sum;
 	}
 
 	private static void SweepEdge(RrkModel model, int source, int target)

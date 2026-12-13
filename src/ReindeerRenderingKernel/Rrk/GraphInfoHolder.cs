@@ -9,14 +9,15 @@ namespace SplashTheMusical.Layout.Rrk;
 /// resolver and barycenter heuristic it sweeps with, initialised by one walk of the node order.
 /// </summary>
 /// <remarks>
-/// Its constructor draws one <c>nextBoolean</c> from the graph's <see cref="RrkModel.GraphRandom"/>, in
-/// <c>ISweepPortDistributor.create</c>, to choose <see cref="NodeRelativePortDistributor"/> or
-/// <see cref="LayerTotalPortDistributor"/>. Mermaid's options make the minimiser's type <c>BARYCENTER</c> and set
-/// <c>crossingMinimization.forceNodeModelOrder</c> to false, so the heuristic is always <see cref="BarycenterHeuristic"/>
-/// with a <see cref="ForsterConstraintResolver"/>, and <c>ModelOrderBarycenterHeuristic</c>, <c>MedianHeuristic</c> and
-/// the greedy switch's heuristic are not ported. ELK's count of the ports for <c>portPositions</c>, which nothing reads,
-/// is left out. <see cref="FirstTryWithInitialOrder"/> is the graph's property of that name, which ELK declares twice
-/// under one key.
+/// For the type <see cref="CrossMinType.Barycenter"/> its constructor draws one <c>nextBoolean</c> from the graph's
+/// <see cref="RrkModel.GraphRandom"/>, in <c>ISweepPortDistributor.create</c>, to choose
+/// <see cref="NodeRelativePortDistributor"/> or <see cref="LayerTotalPortDistributor"/>. Mermaid's options set
+/// <c>crossingMinimization.forceNodeModelOrder</c> to false, so the heuristic is <see cref="BarycenterHeuristic"/> with a
+/// <see cref="ForsterConstraintResolver"/>, and <c>ModelOrderBarycenterHeuristic</c> and <c>MedianHeuristic</c> are not
+/// ported. For <see cref="CrossMinType.TwoSidedGreedySwitch"/> it draws nothing, and sweeps with
+/// <see cref="GreedySwitchHeuristic"/> and <see cref="GreedyPortDistributor"/>. ELK's count of the ports for
+/// <c>portPositions</c>, which nothing reads, is left out. <see cref="FirstTryWithInitialOrder"/> is the graph's
+/// property of that name, which ELK declares twice under one key.
 /// </remarks>
 internal sealed class GraphInfoHolder
 {
@@ -44,8 +45,18 @@ internal sealed class GraphInfoHolder
 	public readonly int ChildGraphs;
 
 	public readonly AllCrossingsCounter CrossCounter;
-	public readonly AbstractBarycenterPortDistributor PortDistributor;
-	public readonly BarycenterHeuristic CrossMinimizer;
+
+	/// <summary>The barycenter type's port distributor, or null.</summary>
+	public readonly AbstractBarycenterPortDistributor? PortDistributor;
+
+	/// <summary>The barycenter type's heuristic, or null.</summary>
+	public readonly BarycenterHeuristic? CrossMinimizer;
+
+	/// <summary>The greedy switch's port distributor, or null.</summary>
+	public readonly GreedyPortDistributor? GreedyDistributor;
+
+	/// <summary>The greedy switch's heuristic, or null.</summary>
+	public readonly GreedySwitchHeuristic? GreedySwitch;
 
 	/// <summary>Whether the graph is swept on its own rather than from its parent's sweep, ELK's <c>dontSweepInto</c>.</summary>
 	public readonly bool DontSweepInto;
@@ -54,7 +65,7 @@ internal sealed class GraphInfoHolder
 	public bool HasBest;
 	public bool FirstTryWithInitialOrder;
 
-	public GraphInfoHolder(RrkScratch scratch, int graph, GraphInfoHolder? parentGraphData)
+	public GraphInfoHolder(RrkScratch scratch, int graph, CrossMinType crossMinType, GraphInfoHolder? parentGraphData)
 	{
 		var model = scratch.Model;
 		var lists = model.Lists;
@@ -69,17 +80,39 @@ internal sealed class GraphInfoHolder
 
 		var layers = lists.Count(CurrentNodeOrder);
 		CrossCounter = new AllCrossingsCounter(scratch, CurrentNodeOrder);
-		var random = model.GraphRandom(graph);
-		PortDistributor = CreatePortDistributor(scratch, random, layers);
 		var typeDecider = new LayerSweepTypeDecider(model, graph, CurrentNodeOrder);
-		var constraintResolver = new ForsterConstraintResolver(model, layers);
-		CrossMinimizer = new BarycenterHeuristic(scratch, constraintResolver, random, PortDistributor);
-		Init(model, typeDecider, constraintResolver);
-		DontSweepInto = typeDecider.UseBottomUp(false);
+		if (crossMinType == CrossMinType.TwoSidedGreedySwitch)
+		{
+			PortDistributor = null;
+			CrossMinimizer = null;
+			GreedyDistributor = new GreedyPortDistributor(scratch);
+			GreedySwitch = new GreedySwitchHeuristic(scratch, this);
+			InitGreedy(model, typeDecider, GreedyDistributor, GreedySwitch);
+		}
+		else
+		{
+			var random = model.GraphRandom(graph);
+			var portDistributor = CreatePortDistributor(scratch, random, layers);
+			var constraintResolver = new ForsterConstraintResolver(model, layers);
+			var crossMinimizer = new BarycenterHeuristic(scratch, constraintResolver, random, portDistributor);
+			PortDistributor = portDistributor;
+			CrossMinimizer = crossMinimizer;
+			GreedyDistributor = null;
+			GreedySwitch = null;
+			Init(model, typeDecider, portDistributor, constraintResolver, crossMinimizer);
+		}
+
+		DontSweepInto = typeDecider.UseBottomUp(CrossMinDeterministic);
 	}
 
-	/// <summary>The copy whose order the run keeps, as <c>getBestSweep</c> gives it for a heuristic that is not deterministic, or null.</summary>
-	public SweepCopy? BestSweep => HasBest ? Best : null;
+	/// <summary>Whether the heuristic is deterministic, as <c>crossMinDeterministic</c>: the greedy switch is, and the barycenter heuristic is not.</summary>
+	public bool CrossMinDeterministic => GreedySwitch != null;
+
+	/// <summary>
+	/// The copy whose order the run keeps, as <c>getBestSweep</c> gives it: the order of the last sweep for a
+	/// deterministic heuristic, and of the try with the fewest crossings for another, or null.
+	/// </summary>
+	public SweepCopy? BestSweep => CrossMinDeterministic ? (HasCurrentlyBest ? CurrentlyBest : null) : (HasBest ? Best : null);
 
 	/// <summary>
 	/// <c>ISweepPortDistributor.create</c> for the type <c>BARYCENTER</c>: a <see cref="NodeRelativePortDistributor"/>
@@ -94,16 +127,17 @@ internal sealed class GraphInfoHolder
 	/// <c>IInitializable.init</c> over this holder, the counter, the type decider, the distributor, the resolver and the
 	/// heuristic, in that order at each layer, node, port and edge, and then after the walk.
 	/// </summary>
-	private void Init(RrkModel model, LayerSweepTypeDecider typeDecider, ForsterConstraintResolver constraintResolver)
+	private void Init(RrkModel model, LayerSweepTypeDecider typeDecider, AbstractBarycenterPortDistributor portDistributor,
+		ForsterConstraintResolver constraintResolver, BarycenterHeuristic crossMinimizer)
 	{
 		var lists = model.Lists;
 		var order = CurrentNodeOrder;
 		for (var l = 0; l < lists.Count(order); l++)
 		{
 			typeDecider.InitAtLayerLevel(l, order);
-			PortDistributor.InitAtLayerLevel(l, order);
+			portDistributor.InitAtLayerLevel(l, order);
 			constraintResolver.InitAtLayerLevel(l, order);
-			CrossMinimizer.InitAtLayerLevel(l, order);
+			crossMinimizer.InitAtLayerLevel(l, order);
 			var layer = lists.Get(order, l);
 			for (var n = 0; n < lists.Count(layer); n++)
 			{
@@ -113,13 +147,13 @@ internal sealed class GraphInfoHolder
 					lists.Add(ChildGraphs, nested);
 				CrossCounter.InitAtNodeLevel(l, n, order);
 				typeDecider.InitAtNodeLevel(l, n, order);
-				PortDistributor.InitAtNodeLevel(l, n, order);
+				portDistributor.InitAtNodeLevel(l, n, order);
 				constraintResolver.InitAtNodeLevel(l, n, order);
 				var ports = model.Ports(node);
 				for (var p = 0; p < lists.Count(ports); p++)
 				{
 					CrossCounter.InitAtPortLevel(l, n, p, order);
-					PortDistributor.InitAtPortLevel(l, n, p, order);
+					portDistributor.InitAtPortLevel(l, n, p, order);
 					var port = lists.Get(ports, p);
 					for (var e = 0; e < model.Degree(port); e++)
 						CrossCounter.InitAtEdgeLevel(l, n, p, e, model.ConnectedEdge(port, e), order);
@@ -128,7 +162,46 @@ internal sealed class GraphInfoHolder
 		}
 
 		CrossCounter.InitAfterTraversal();
-		PortDistributor.InitAfterTraversal();
-		CrossMinimizer.InitAfterTraversal();
+		portDistributor.InitAfterTraversal();
+		crossMinimizer.InitAfterTraversal();
+	}
+
+	/// <summary>
+	/// <c>IInitializable.init</c> for the greedy switch over this holder, the counter, the type decider, the distributor
+	/// and the heuristic, in that order at each layer, node, port and edge, and then after the walk.
+	/// </summary>
+	private void InitGreedy(RrkModel model, LayerSweepTypeDecider typeDecider, GreedyPortDistributor portDistributor, GreedySwitchHeuristic crossMinimizer)
+	{
+		var lists = model.Lists;
+		var order = CurrentNodeOrder;
+		for (var l = 0; l < lists.Count(order); l++)
+		{
+			typeDecider.InitAtLayerLevel(l, order);
+			crossMinimizer.InitAtLayerLevel(l, order);
+			var layer = lists.Get(order, l);
+			for (var n = 0; n < lists.Count(layer); n++)
+			{
+				var node = lists.Get(layer, n);
+				var nested = model.NestedGraph(node);
+				if (nested >= 0)
+					lists.Add(ChildGraphs, nested);
+				CrossCounter.InitAtNodeLevel(l, n, order);
+				typeDecider.InitAtNodeLevel(l, n, order);
+				portDistributor.InitAtNodeLevel(l, n, order);
+				var ports = model.Ports(node);
+				for (var p = 0; p < lists.Count(ports); p++)
+				{
+					CrossCounter.InitAtPortLevel(l, n, p, order);
+					crossMinimizer.InitAtPortLevel();
+					var port = lists.Get(ports, p);
+					for (var e = 0; e < model.Degree(port); e++)
+						CrossCounter.InitAtEdgeLevel(l, n, p, e, model.ConnectedEdge(port, e), order);
+				}
+			}
+		}
+
+		CrossCounter.InitAfterTraversal();
+		portDistributor.InitAfterTraversal();
+		crossMinimizer.InitAfterTraversal();
 	}
 }

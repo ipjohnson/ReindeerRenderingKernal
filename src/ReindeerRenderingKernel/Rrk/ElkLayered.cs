@@ -10,11 +10,12 @@ internal delegate void ProcessorObserver(int graph, LayoutProcessor processor);
 /// <see cref="DoLayout"/> a separate container's run, component by component.
 /// </summary>
 /// <remarks>
-/// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. The
-/// gap is the greedy switch of a separate run. P3, <see cref="LayerSweepCrossingMinimizer"/>, runs once on a run's root
-/// for every graph of the run. <see cref="SelfLoopRouter"/>, <see cref="OrthogonalEdgeRouter"/> and
+/// P3, <see cref="LayerSweepCrossingMinimizer"/>, runs once on a run's root for every graph of the run. The greedy switch
+/// of a separate run is a second <see cref="LayerSweepCrossingMinimizer"/>, of the type
+/// <see cref="CrossMinType.TwoSidedGreedySwitch"/>, which runs on each component after P3.
+/// <see cref="SelfLoopRouter"/>, <see cref="OrthogonalEdgeRouter"/> and
 /// <see cref="HierarchicalPortOrthogonalEdgeRouter"/> draw from the graph's <see cref="RrkModel.GraphRandom"/>, after
-/// the draws of <see cref="LayerSweepCrossingMinimizer"/>.
+/// the draws of the two minimisers.
 /// </remarks>
 internal sealed class ElkLayered
 {
@@ -51,6 +52,7 @@ internal sealed class ElkLayered
 	private readonly HyperedgeDummyMerger _hyperedgeDummyMerger = new HyperedgeDummyMerger();
 	private readonly HierarchicalPortDummySizeProcessor _hierarchicalPortDummySizes = new HierarchicalPortDummySizeProcessor();
 	private readonly HierarchicalPortOrthogonalEdgeRouter _hierarchicalPortRouter;
+	private readonly LayerSweepCrossingMinimizer _greedySwitch;
 
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
 	public readonly SortByInputModelProcessor SortByInputModel;
@@ -95,7 +97,8 @@ internal sealed class ElkLayered
 		_observer = Ignore;
 		SortByInputModel = new SortByInputModelProcessor(scratch);
 		NodePlacer = new BKNodePlacer(scratch);
-		CrossingMinimizer = new LayerSweepCrossingMinimizer(scratch);
+		CrossingMinimizer = new LayerSweepCrossingMinimizer(scratch, CrossMinType.Barycenter);
+		_greedySwitch = new LayerSweepCrossingMinimizer(scratch, CrossMinType.TwoSidedGreedySwitch);
 	}
 
 	/// <summary>The number of processors run since <see cref="StartTrace"/>.</summary>
@@ -417,6 +420,9 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.LayerSweepCrossingMinimizer:
 				CrossingMinimizer.Process(graph);
+				break;
+			case LayoutProcessor.TwoSidedGreedySwitch:
+				_greedySwitch.Process(graph);
 				break;
 			case LayoutProcessor.SelfLoopPortRestorer:
 				_selfLoopPortRestorer.Process(graph);

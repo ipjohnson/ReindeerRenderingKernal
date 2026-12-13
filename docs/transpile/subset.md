@@ -19,7 +19,9 @@ round the layering, `DepthFirstCycleBreaker`, `EdgeAndLayerConstraintEdgeReverse
 sizes, ports and margins of `LabelAndNodeSizeProcessor` with its `CellSystem`, `InnermostNodeMarginCalculator`,
 `LayerSizeAndGraphHeightCalculator` and `LGraphUtil`, the crossing counters, port distributors, barycenter heuristic
 and constraint resolver of crossing minimisation, its layer sweep of `LayerSweepCrossingMinimizer` with
-`GraphInfoHolder`, `LayerSweepTypeDecider` and `SweepCopy`, nested graphs included, the self loop ports of `SelfLoopPreProcessor` with
+`GraphInfoHolder`, `LayerSweepTypeDecider` and `SweepCopy`, nested graphs included, the two-sided greedy switch of
+`GreedySwitchHeuristic` with `SwitchDecider`, `CrossingMatrixFiller`, `BetweenLayerEdgeTwoNodeCrossingsCounter` and
+`GreedyPortDistributor`, the self loop ports of `SelfLoopPreProcessor` with
 `SelfLoopHolder`, `SelfHyperLoop`, `SelfLoopPort` and `SelfLoopEdge`, and of `SelfLoopPortRestorer` with
 `PortSideAssigner` and `PortRestorer`, the self loop routes and labels of `SelfLoopRouter` with `RoutingDirector`,
 `LabelPlacer`, `SelfHyperLoopLabels`, `RoutingSlotAssigner` and `OrthogonalSelfLoopRouter`, and
@@ -317,7 +319,8 @@ self loop hidden first, without model order and with it, on one scratch, the fou
   sides, west dummies of fixed positions, a north dummy and two long edge dummies of one hyperedge, twice on one
   scratch, and the layer sweep into a nested graph whose external port dummies follow its parent's ports and give
   them their order, with a second nested graph swept on its own that orders its parent's east ports, twice on one
-  scratch. The Java test also holds the transpiled `JavaRandom` to the JDK's own
+  scratch, and the two-sided greedy switch on a graph of three layers with crossing edges, an in-layer edge, a
+  successor constraint, a north edge and a long-edge dummy, twice on one scratch. The Java test also holds the transpiled `JavaRandom` to the JDK's own
   `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one

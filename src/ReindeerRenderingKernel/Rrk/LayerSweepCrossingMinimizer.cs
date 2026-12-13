@@ -4,9 +4,11 @@ using SplashTheMusical.Common;
 namespace SplashTheMusical.Layout.Rrk;
 
 /// <summary>
-/// ELK's <c>LayerSweepCrossingMinimizer</c> of the type <c>BARYCENTER</c>, P3: orders the nodes of each layer and the
-/// ports of each node by sweeping the layers back and forth with <see cref="BarycenterHeuristic"/>, over up to
-/// <c>layered.thoroughness</c> randomised tries, and keeps the try with the fewest crossings.
+/// ELK's <c>LayerSweepCrossingMinimizer</c>. Of the type <see cref="CrossMinType.Barycenter"/> it is P3: it orders the
+/// nodes of each layer and the ports of each node by sweeping the layers back and forth with
+/// <see cref="BarycenterHeuristic"/>, over up to <c>layered.thoroughness</c> randomised tries, and keeps the try with the
+/// fewest crossings. Of the type <see cref="CrossMinType.TwoSidedGreedySwitch"/> it is the processor of that name, which
+/// sweeps back and forth with <see cref="GreedySwitchHeuristic"/> until a sweep switches nothing.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -23,8 +25,12 @@ namespace SplashTheMusical.Layout.Rrk;
 /// sweep reaches its node, with its own random source, and its crossings count in its parent's. Once a nested graph
 /// with external ports has its best try, its parent node's east and west ports take the order of its dummies and the
 /// node's port order is fixed. Mermaid sets no <c>crossingCounterNodeInfluence</c> or
-/// <c>crossingCounterPortInfluence</c>, so the tries count crossings only. The minimiser of the other types, which ELK
-/// runs for the greedy switch, is not ported.
+/// <c>crossingCounterPortInfluence</c>, so the tries count crossings only.
+/// </para>
+/// <para>
+/// The greedy switch is deterministic and never adds crossings, so it makes one run, as
+/// <c>minimizeCrossingsNoCounter</c>: it draws the kept seed, which it does not use, and a <c>nextBoolean</c> for its
+/// first direction, with no <c>setSeed</c>, and keeps the order of its last sweep.
 /// </para>
 /// </remarks>
 internal sealed class LayerSweepCrossingMinimizer
@@ -33,6 +39,7 @@ internal sealed class LayerSweepCrossingMinimizer
 
 	private readonly RrkScratch _scratch;
 	private readonly RrkModel _model;
+	private readonly CrossMinType _crossMinType;
 	private GraphInfoHolder[] _graphInfoHolders = new GraphInfoHolder[FirstLength];
 	private int _holderCount;
 	private int[] _holderOfGraph = new int[FirstLength];
@@ -43,10 +50,11 @@ internal sealed class LayerSweepCrossingMinimizer
 	private JavaRandom? _random;
 	private JavaLong? _randomSeed;
 
-	public LayerSweepCrossingMinimizer(RrkScratch scratch)
+	public LayerSweepCrossingMinimizer(RrkScratch scratch, CrossMinType crossMinType)
 	{
 		_scratch = scratch;
 		_model = scratch.Model;
+		_crossMinType = crossMinType;
 	}
 
 	/// <summary>The number of graphs the last <see cref="Process"/> held, ELK's <c>getGraphData</c>.</summary>
@@ -77,12 +85,16 @@ internal sealed class LayerSweepCrossingMinimizer
 			return;
 
 		Initialize(graph);
+		var deterministic = _graphInfoHolders[_graphsToSweepOn[0]]!.CrossMinDeterministic;
 		for (var i = 0; i < _sweepCount; i++)
 		{
 			var gData = _graphInfoHolders[_graphsToSweepOn[i]]!;
 			if (lists.Count(gData.CurrentNodeOrder) > 0)
 			{
-				CompareDifferentRandomizedLayouts(gData);
+				if (deterministic)
+					MinimizeCrossingsNoCounter(gData);
+				else
+					CompareDifferentRandomizedLayouts(gData);
 				if (gData.Parent >= 0)
 					SetPortOrderOnParentGraph(gData);
 			}
@@ -124,7 +136,7 @@ internal sealed class LayerSweepCrossingMinimizer
 		var parent = model.ParentNode(graph);
 		var parentGraphData = parent < 0 ? null : _graphInfoHolders[_holderOfGraph[model.NodeGraph(parent)]];
 		_holderOfGraph[graph] = index;
-		var gData = new GraphInfoHolder(_scratch, graph, parentGraphData);
+		var gData = new GraphInfoHolder(_scratch, graph, _crossMinType, parentGraphData);
 		if (index == _graphInfoHolders.Length)
 		{
 			var grown = new GraphInfoHolder[index * 2];
@@ -135,6 +147,7 @@ internal sealed class LayerSweepCrossingMinimizer
 
 		_graphInfoHolders[index] = gData;
 		_orderChanged = RrkScratch.GrowBools(_orderChanged, index + 1);
+		_orderChanged[index] = false;
 		_holderCount = index + 1;
 		if (gData.DontSweepInto)
 		{
@@ -143,6 +156,24 @@ internal sealed class LayerSweepCrossingMinimizer
 			_graphsToSweepOn[0] = index;
 			_sweepCount++;
 		}
+	}
+
+	/// <summary>
+	/// The run of a heuristic that never adds crossings, as <c>minimizeCrossingsNoCounter</c>: from a drawn direction, the
+	/// first layer and a sweep, then the other way, until a sweep and its first layer change nothing.
+	/// </summary>
+	private void MinimizeCrossingsNoCounter(GraphInfoHolder gData)
+	{
+		var isForwardSweep = _random!.NextBoolean();
+		var improved = true;
+		while (improved)
+		{
+			improved = SetFirstLayerOrder(gData, gData.CurrentNodeOrder, isForwardSweep);
+			improved |= SweepReducingCrossings(gData, isForwardSweep, false);
+			isForwardSweep = !isForwardSweep;
+		}
+
+		SetCurrentlyBestNodeOrders();
 	}
 
 	/// <summary>
@@ -185,7 +216,7 @@ internal sealed class LayerSweepCrossingMinimizer
 		if (initialCrossings == 0 && gData.FirstTryWithInitialOrder)
 			return 0;
 		if (!gData.FirstTryWithInitialOrder || !model.ConsidersModelOrder(gData.Graph))
-			gData.CrossMinimizer.SetFirstLayerOrder(gData.CurrentNodeOrder, isForwardSweep);
+			SetFirstLayerOrder(gData, gData.CurrentNodeOrder, isForwardSweep);
 		else
 			isForwardSweep = true;
 		SweepReducingCrossings(gData, isForwardSweep, true);
@@ -226,38 +257,61 @@ internal sealed class LayerSweepCrossingMinimizer
 
 	/// <summary>
 	/// One sweep over the layers, as <c>sweepReducingCrossings</c>: the ports of the first layer, then for each later
-	/// layer in the sweep's direction its nodes by the heuristic and the ports of it and the layer before it.
+	/// layer in the sweep's direction its nodes by the heuristic and the ports of it and the layer before it. Returns
+	/// whether any of them changed an order.
 	/// </summary>
-	private void SweepReducingCrossings(GraphInfoHolder graph, bool forward, bool firstSweep)
+	private bool SweepReducingCrossings(GraphInfoHolder graph, bool forward, bool firstSweep)
 	{
 		var lists = _model.Lists;
 		var nodes = graph.CurrentNodeOrder;
 		var length = lists.Count(nodes);
 		var first = forward ? 0 : length - 1;
-		graph.PortDistributor.DistributePortsWhileSweeping(nodes, first, forward);
-		SweepInHierarchicalNodes(lists.Get(nodes, first), forward, firstSweep);
+		var improved = DistributePortsWhileSweeping(graph, nodes, first, forward);
+		improved |= SweepInHierarchicalNodes(lists.Get(nodes, first), forward, firstSweep);
 		for (var i = forward ? 1 : length - 2; forward ? i < length : i >= 0; i += forward ? 1 : -1)
 		{
-			graph.CrossMinimizer.MinimizeCrossings(nodes, i, forward, firstSweep && !graph.FirstTryWithInitialOrder);
-			graph.PortDistributor.DistributePortsWhileSweeping(nodes, i, forward);
-			SweepInHierarchicalNodes(lists.Get(nodes, i), forward, firstSweep);
+			improved |= MinimizeCrossings(graph, nodes, i, forward, firstSweep && !graph.FirstTryWithInitialOrder);
+			improved |= DistributePortsWhileSweeping(graph, nodes, i, forward);
+			improved |= SweepInHierarchicalNodes(lists.Get(nodes, i), forward, firstSweep);
 		}
 
 		_orderChanged[_holderOfGraph[graph.Graph]] = true;
+		return improved;
 	}
 
+	/// <summary><c>crossMinimizer().setFirstLayerOrder</c> of the graph's heuristic.</summary>
+	private static bool SetFirstLayerOrder(GraphInfoHolder graph, int order, bool isForwardSweep) =>
+		graph.GreedySwitch != null
+			? graph.GreedySwitch.SetFirstLayerOrder(order, isForwardSweep)
+			: graph.CrossMinimizer!.SetFirstLayerOrder(order, isForwardSweep);
+
+	/// <summary><c>crossMinimizer().minimizeCrossings</c> of the graph's heuristic.</summary>
+	private static bool MinimizeCrossings(GraphInfoHolder graph, int order, int freeLayerIndex, bool forwardSweep, bool isFirstSweep) =>
+		graph.GreedySwitch != null
+			? graph.GreedySwitch.MinimizeCrossings(order, freeLayerIndex)
+			: graph.CrossMinimizer!.MinimizeCrossings(order, freeLayerIndex, forwardSweep, isFirstSweep);
+
+	/// <summary><c>portDistributor().distributePortsWhileSweeping</c> of the graph's distributor.</summary>
+	private static bool DistributePortsWhileSweeping(GraphInfoHolder graph, int order, int freeLayerIndex, bool isForwardSweep) =>
+		graph.GreedyDistributor != null
+			? graph.GreedyDistributor.DistributePortsWhileSweeping(order, freeLayerIndex, isForwardSweep)
+			: graph.PortDistributor!.DistributePortsWhileSweeping(order, freeLayerIndex, isForwardSweep);
+
 	/// <summary>Sweeps into the nested graph of each node of the layer that is not swept on its own, as <c>sweepInHierarchicalNodes</c>.</summary>
-	private void SweepInHierarchicalNodes(int layer, bool isForwardSweep, bool isFirstSweep)
+	private bool SweepInHierarchicalNodes(int layer, bool isForwardSweep, bool isFirstSweep)
 	{
 		var model = _model;
 		var lists = model.Lists;
+		var improved = false;
 		for (var n = 0; n < lists.Count(layer); n++)
 		{
 			var node = lists.Get(layer, n);
 			var nested = model.NestedGraph(node);
 			if (nested >= 0 && !_graphInfoHolders[_holderOfGraph[nested]]!.DontSweepInto)
-				SweepInHierarchicalNode(isForwardSweep, node, isFirstSweep);
+				improved |= SweepInHierarchicalNode(isForwardSweep, node, isFirstSweep);
 		}
+
+		return improved;
 	}
 
 	/// <summary>
@@ -266,7 +320,7 @@ internal sealed class LayerSweepCrossingMinimizer
 	/// layer at random from its own source, then the sweep, then the node's ports on the side it leaves by in the order
 	/// of the dummies of the last layer.
 	/// </summary>
-	private void SweepInHierarchicalNode(bool isForwardSweep, int node, bool isFirstSweep)
+	private bool SweepInHierarchicalNode(bool isForwardSweep, int node, bool isFirstSweep)
 	{
 		var model = _model;
 		var lists = model.Lists;
@@ -278,10 +332,11 @@ internal sealed class LayerSweepCrossingMinimizer
 		if (model.TypeOf(firstNode) == NodeType.ExternalPort)
 			SortPortDummiesByPortPositions(node, startLayer, isForwardSweep ? PortSide.West : PortSide.East);
 		else
-			nestedGraph.CrossMinimizer.SetFirstLayerOrder(nestedGraphNodeOrder, isForwardSweep);
+			SetFirstLayerOrder(nestedGraph, nestedGraphNodeOrder, isForwardSweep);
 
-		SweepReducingCrossings(nestedGraph, isForwardSweep, isFirstSweep);
+		var improved = SweepReducingCrossings(nestedGraph, isForwardSweep, isFirstSweep);
 		SortPortsByDummyPositionsInLastLayer(nestedGraphNodeOrder, null, nestedGraph.Parent, isForwardSweep);
+		return improved;
 	}
 
 	/// <summary>

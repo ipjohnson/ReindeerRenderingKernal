@@ -760,6 +760,22 @@ graph yet (#725), while each of their separate containers is exact. `rrk-exact.t
 Mermaid gives no ports, so ELK's flat import never gives a separate run external ports, and `ComponentGroupGraphPlacer`
 runs in no recorded call. Unit tests and the probe `Components` hold it.
 
+Row 26 met its target: all 124 calls with an edge and a separate container have ELK's numbers, and all 145 with the
+third-party cases. Row 24 had cleared the 5 calls `rrk-exact.txt` listed under #725, which missed in the root's run,
+where no greedy switch runs. The switch is a second `LayerSweepCrossingMinimizer`, of the type
+`TWO_SIDED_GREEDY_SWITCH`, which the driver runs on each component of a separate run after P3 when
+`activateGreedySwitchFor` adds it. It sweeps with `GreedySwitchHeuristic`, `SwitchDecider`, `CrossingMatrixFiller`,
+`BetweenLayerEdgeTwoNodeCrossingsCounter` and `GreedyPortDistributor`, and as a deterministic heuristic that never adds
+crossings it makes one run, as `minimizeCrossingsNoCounter`. It draws a `nextLong` and a `nextBoolean` from the
+component's random source, which the component shares with its graph, so `SelfLoopRouter` and `OrthogonalEdgeRouter`
+now draw after them, and every call stays exact. On every recorded call the switch keeps P3's order, which
+`RrkSeparateTests` now compares with ELK's log after the switch, so `RrkGreedySwitchTests` holds the switches it makes on
+small graphs at both first directions. `GreedyPortDistributor` finds no free node there, because P3 fixes the port
+order of every node it orders. Mermaid's graphs run no `NorthSouthPortPreprocessor`, so every layout unit is null and
+`NorthSouthEdgeNeighbouringNodeCrossingsCounter`, which counts nothing without its dummies, is not ported. A separate
+run is imported flat and has no nested graph, so the crossings a switch causes across a hierarchy are not ported, and a
+graph that would need them is refused.
+
 Row 27 met its target: both `elk.box` calls are exact, and both cases pass L3. `RrkCall` lays out a box run with
 `BoxLayoutProvider` in place of copying it from the recording, so the import and driver tests run it too. Until row 29,
 STM draws a graph with a box node through `RrkBoxRuns`, which runs the box runs on the new engine and the layered parts
