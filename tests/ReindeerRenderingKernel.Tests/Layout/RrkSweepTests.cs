@@ -82,7 +82,7 @@ public sealed class RrkSweepTests
 		return (graphs, graph, nodes);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AGraphWithModelOrderAndNoCrossingKeepsItsOrderAfterOneDirection()
 	{
 		var graphs = new Graphs();
@@ -102,7 +102,7 @@ public sealed class RrkSweepTests
 		model.NodePortConstraints(a).Should().Be(PortConstraints.Free);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void EveryTryDrawsItsDirectionUpToTheGraphsThoroughness()
 	{
 		foreach (var thoroughness in new[] { 1, 3, 7 })
@@ -127,7 +127,7 @@ public sealed class RrkSweepTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ATryWithoutModelOrderOrdersItsFirstLayerAtRandom()
 	{
 		var (graphs, graph, _) = Crossed();
@@ -138,7 +138,7 @@ public sealed class RrkSweepTests
 		graphs.Draws().Skip(3).Take(3).Should().Equal([JavaRandomDraw.NextBoolean, JavaRandomDraw.NextDouble, JavaRandomDraw.NextDouble]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEmptyGraphAndALoneNodeOfASeparateRunAreLeftAlone()
 	{
 		var graphs = new Graphs();
@@ -160,7 +160,7 @@ public sealed class RrkSweepTests
 		model.TypeOf(graphs.Layer(includedLayers[0])[0]).Should().Be(NodeType.Normal);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASweepCopyPutsBackTheNodeAndPortOrdersItCopied()
 	{
 		var graphs = new Graphs();
@@ -246,7 +246,7 @@ public sealed class RrkSweepTests
 		return decider;
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheTypeDeciderSweepsIntoANestedGraphWhosePathsLeadToItsExternalPorts()
 	{
 		var (graphs, root, parent, nested) = Nested();
@@ -264,7 +264,7 @@ public sealed class RrkSweepTests
 		Decider(model, nested).UseBottomUp(false).Should().BeTrue();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheTypeDeciderSweepsANestedGraphOnItsOwnWhosePathsComeFromNodesWithoutWesternPorts()
 	{
 		var (graphs, _, _, nested) = Nested();
@@ -319,7 +319,7 @@ public sealed class RrkSweepTests
 	private static int[] Origins(Graphs graphs, int graph, int layer) =>
 		[.. graphs.Layer(RrkCrossingsTests.Items(graphs.Model, graphs.Model.Layers(graph))[layer]).Select(graphs.Model.OriginPort)];
 
-	[Test]
+	[VerifyTest]
 	public void ASweepIntoANestedGraphOrdersItsDummiesByItsParentsPortsAndThePortsByItsDummies()
 	{
 		var (graphs, root, parent, nested, _) = Hierarchical();
@@ -341,7 +341,7 @@ public sealed class RrkSweepTests
 		model.NodePortConstraints(parent).Should().Be(PortConstraints.FixedOrder);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANestedGraphSweptOnItsOwnWithExternalPortsGivesItsParentTheOrderOfItsDummies()
 	{
 		var graphs = new Graphs();
@@ -378,7 +378,7 @@ public sealed class RrkSweepTests
 		model.NodePortConstraints(parent).Should().Be(PortConstraints.FixedOrder);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASweepIntoANestedGraphWithoutAHierarchicalPortForEachDummyIsRefused()
 	{
 		var (graphs, root, _, _, ports) = Hierarchical();
@@ -389,7 +389,7 @@ public sealed class RrkSweepTests
 		refused.Message.Should().Contain("Fewer hierarchical ports than external port dummies");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AGraphsRandomSourceIsMadeOnceAndSharedWithItsComponents()
 	{
 		var model = new RrkModel();
@@ -411,7 +411,7 @@ public sealed class RrkSweepTests
 		model.GraphRandom(again).NextInt().Should().Be(new JavaRandom(3).NextInt());
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheSelfLoopsOfANodeAndThePortsWithOnlySelfLoopsLeaveTheGraph()
 	{
 		var graphs = new Graphs();
@@ -442,7 +442,7 @@ public sealed class RrkSweepTests
 		model.Source(outgoing).Should().Be(shared);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANodeWithAFixedPortOrderKeepsThePortsOfItsSelfLoops()
 	{
 		var graphs = new Graphs();

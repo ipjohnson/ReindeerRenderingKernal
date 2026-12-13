@@ -6,7 +6,7 @@ namespace SplashTheMusical.Tests.Layout;
 public sealed class RrkListsTests
 {
 	/// <summary>Adds, inserts and removals on four lists at once, which move each other's runs, leave each list as a List would.</summary>
-	[Test]
+	[VerifyTest]
 	public void EveryListHoldsWhatAListWouldThroughTheMovesOfTheOthers() =>
 		Gen.Select(Gen.Int[0, 3], Gen.Int[0, 4], Gen.Int[0, 100], Gen.Int[0, 50]).Array[0, 300].Sample(operations =>
 		{
@@ -54,7 +54,7 @@ public sealed class RrkListsTests
 			}
 		});
 
-	[Test]
+	[VerifyTest]
 	public void AResetKeepsTheItemsSoTheSameListsMadeAgainAllocateNothing()
 	{
 		var lists = new RrkLists();
@@ -82,7 +82,7 @@ public sealed class RrkListsTests
 		lists.Last(29).Should().Be(29);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void SetClearAndTheIndexesOutsideAListThrow()
 	{
 		var lists = new RrkLists();

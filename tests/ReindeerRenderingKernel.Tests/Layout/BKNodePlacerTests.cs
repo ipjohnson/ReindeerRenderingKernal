@@ -81,7 +81,7 @@ public sealed class BKNodePlacerTests
 		public int RootOf(BKAlignedLayout bal, int node) => bal.Root[Model.NodeId[node]];
 	}
 
-	[Test]
+	[VerifyTest]
 	public void NeighboursAreSortedByTheirIndexWithoutSelfLoopsAndInLayerEdges()
 	{
 		var g = new Graph(2);
@@ -110,7 +110,7 @@ public sealed class BKNodePlacerTests
 		Throws<ArgumentOutOfRangeException>(() => ni.LeftNeighbor(c, 2));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void GetEdgeTakesTheFirstEdgeInPortOrderAndTheInnerShiftFollowsIt()
 	{
 		var g = new Graph(2);
@@ -134,7 +134,7 @@ public sealed class BKNodePlacerTests
 		bal.BlockSize[g.Model.NodeId[s]].Should().Be(42);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AShortEdgeThatCrossesAnInnerSegmentIsAType1Conflict()
 	{
 		var g = new Graph(4);
@@ -162,7 +162,7 @@ public sealed class BKNodePlacerTests
 			g.RootOf(g.Placer.Layout(i), x).Should().NotBe(g.RootOf(g.Placer.Layout(i), c));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void BlocksOfTwoClassesAreSeparatedByTheNodeSpacing()
 	{
 		var g = new Graph(2);
@@ -183,7 +183,7 @@ public sealed class BKNodePlacerTests
 		bal.LayoutSize().Should().Be(80);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheSimpleThresholdStrategyStraightensTheEdgeOfALoneBlock()
 	{
 		var straight = TwoIntoOne(EdgeStraighteningStrategy.ImproveStraightness);
@@ -210,11 +210,11 @@ public sealed class BKNodePlacerTests
 		return g.Y(bal, b);
 	}
 
-	[Test]
-	[Arguments("RightDown")]
-	[Arguments("RightUp")]
-	[Arguments("LeftDown")]
-	[Arguments("LeftUp")]
+	[VerifyTest]
+	[Row("RightDown")]
+	[Row("RightUp")]
+	[Row("LeftDown")]
+	[Row("LeftUp")]
 	public void EachAlignmentLinesAChainUpOnItsPorts(string name)
 	{
 		var alignment = Enum.Parse<FixedAlignment>(name);
@@ -236,7 +236,7 @@ public sealed class BKNodePlacerTests
 		bal.HDir.Should().Be(alignment is FixedAlignment.LeftDown or FixedAlignment.LeftUp ? BKHDirection.Left : BKHDirection.Right);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheFourLayoutsComeInElksOrderAndAgreeWithEachAlignmentAlone()
 	{
 		var g = new Graph(3);
@@ -264,7 +264,7 @@ public sealed class BKNodePlacerTests
 		Throws<ArgumentOutOfRangeException>(() => g.Placer.Layout(4));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnInlineLabelDummyHasItsPortsInTheMiddleOfItsLabel()
 	{
 		var model = new RrkModel();
@@ -302,7 +302,7 @@ public sealed class BKNodePlacerTests
 		LabelSideSelector.ApplyLabelSide(model, source, LabelSide.Above).Should().Be(LabelSide.Unknown);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALabelDummyThatIsNotInlineMovesItsPortsBelowItsLabelWhenItGoesAbove()
 	{
 		var model = new RrkModel();
@@ -345,7 +345,7 @@ public sealed class BKNodePlacerTests
 		return (g, [a, b, c, d, e]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheBalancedLayoutPlacesEachNodeAtTheMeanOfItsMiddleTwoPlaces()
 	{
 		var (g, nodes) = FiveNodes();
@@ -380,7 +380,7 @@ public sealed class BKNodePlacerTests
 		placer.Balanced.HDir.Should().Be(BKHDirection.None);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void WithoutTheBalancedLayoutTheSmallestLayoutThatKeepsTheOrderIsChosen()
 	{
 		var (g, nodes) = FiveNodes();
@@ -402,7 +402,7 @@ public sealed class BKNodePlacerTests
 		ReferenceEquals(g.Placer.Chosen, g.Placer.Balanced).Should().BeTrue();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AFixedAlignmentPlacesTheNodesByItsOneLayout()
 	{
 		var (g, nodes) = FiveNodes();
@@ -419,7 +419,7 @@ public sealed class BKNodePlacerTests
 			g.Model.NodeY[n].Should().Be(g.Y(layout, n) + g.InnerShift(layout, n));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void WhenNoLayoutKeepsTheOrderTheFirstIsChosen()
 	{
 		// With no spacing, the second node's top is the first one's bottom, which the order check does not take.
@@ -437,7 +437,7 @@ public sealed class BKNodePlacerTests
 		g.Model.NodeY[a].Should().Be(g.Y(first, a) + g.InnerShift(first, a));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void PlacingTwiceOnOneScratchGivesTheSameLayouts()
 	{
 		var g = new Graph(3);

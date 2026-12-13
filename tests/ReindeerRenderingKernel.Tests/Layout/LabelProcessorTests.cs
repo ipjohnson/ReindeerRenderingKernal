@@ -102,7 +102,7 @@ public sealed class LabelProcessorTests
 		public int Next(int node) => Model.PortNode(Model.Target(Model.FirstOutgoingEdge(node)));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALabelDummyMovesToTheLowerMedianLayerOfItsEdge()
 	{
 		var g = new Graph(6);
@@ -132,7 +132,7 @@ public sealed class LabelProcessorTests
 			g.Model.LayerId[g.Layers[l]].Should().Be(l);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALabelDummyAlreadyInItsMedianLayerStays()
 	{
 		var g = new Graph(5);
@@ -150,7 +150,7 @@ public sealed class LabelProcessorTests
 		g.Model.LongEdgeBeforeLabelDummy(after).Should().BeFalse();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALabelDummyWithoutAnIncomingEdgeFails()
 	{
 		var g = new Graph(2);
@@ -159,7 +159,7 @@ public sealed class LabelProcessorTests
 		Throws<InvalidOperationException>(() => new LabelDummySwitcher().Process(g.Model, g.Root));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALoneLabelDummyAtTheTopOfARunAtTheTopOfItsLayerGoesAbove()
 	{
 		var g = new Graph(3);
@@ -178,7 +178,7 @@ public sealed class LabelProcessorTests
 			g.Model.PortY[port].Should().Be(13);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALoneLabelDummyAtTheBottomOfARunAtTheBottomOfItsLayerGoesBelow()
 	{
 		var g = new Graph(3);
@@ -199,7 +199,7 @@ public sealed class LabelProcessorTests
 			g.Model.PortY[port].Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALabelDummyAloneInItsLayerTakesTheDefaultSide()
 	{
 		var g = new Graph(3);
@@ -213,7 +213,7 @@ public sealed class LabelProcessorTests
 		g.Model.NodeLabelSide(dummies[0]).Should().Be(LabelSide.Above);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void OfARunOfTwoDummiesTheFirstGoesAboveAndTheSecondBelow()
 	{
 		var g = new Graph(3);
@@ -228,7 +228,7 @@ public sealed class LabelProcessorTests
 		g.Model.NodeLabelSide(lower[0]).Should().Be(LabelSide.Below);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TwoLabelDummiesOfOneLoopInALongerRunGoAboveAndBelow()
 	{
 		var g = new Graph(3);
@@ -258,7 +258,7 @@ public sealed class LabelProcessorTests
 		g.Model.NodeLabelSide(third[0]).Should().Be(LabelSide.Below);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnInlineLabelDummyTakesInlineAndShrinksByTheSpacingAndTheEdge()
 	{
 		var g = new Graph(3);
@@ -276,7 +276,7 @@ public sealed class LabelProcessorTests
 			g.Model.PortY[port].Should().Be(5.5);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheEndLabelsOfTwoPortsOfOneSideGoOnOppositeSides()
 	{
 		var g = new Graph(2);
@@ -304,7 +304,7 @@ public sealed class LabelProcessorTests
 		g.Model.LabelSideOf(lowerHead).Should().Be(LabelSide.Below);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheEndLabelsOfTwoWestPortsGoBelowThenAbove()
 	{
 		var g = new Graph(2);
@@ -325,7 +325,7 @@ public sealed class LabelProcessorTests
 		g.Model.LabelSideOf(lowerHead).Should().Be(LabelSide.Above);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheSimpleSelectionsGiveEveryLabelTheirSide()
 	{
 		var g = new Graph(3);
@@ -362,7 +362,7 @@ public sealed class LabelProcessorTests
 		g.Model.LabelSideOf(reversedTail).Should().Be(LabelSide.Above);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void GatheringFindsTheTailLabelsOfOutgoingAndTheHeadLabelsOfIncomingEdges()
 	{
 		var g = new Graph(2);
@@ -399,7 +399,7 @@ public sealed class LabelProcessorTests
 		gather.LabelCount.Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void GatheringAtAPortWithEdgesAndNoEndLabelsLeavesItsThickness()
 	{
 		var g = new Graph(2);
@@ -414,7 +414,7 @@ public sealed class LabelProcessorTests
 		g.Model.PortMaxEdgeThickness[port].Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void RemovingALabelDummyStacksItsLabelsInItsBoxAndJoinsItsEdges()
 	{
 		var g = new Graph(3);
@@ -442,7 +442,7 @@ public sealed class LabelProcessorTests
 		g.Model.Lists.Count(g.Model.LayerNodes(g.Layers[1])).Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void RemovingALabelDummyBelowItsEdgeStartsItsLabelsUnderTheEdge()
 	{
 		var g = new Graph(3);
@@ -459,7 +459,7 @@ public sealed class LabelProcessorTests
 		g.Model.LabelY[label].Should().Be(54);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void RemovingALabelDummyOfAVerticalLayoutPutsItsLabelsSideBySide()
 	{
 		var g = new Graph(3, Direction.Down);
@@ -477,7 +477,7 @@ public sealed class LabelProcessorTests
 		(g.Model.LabelX[second], g.Model.LabelY[second]).Should().Be((18.0, 22.0));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void RemovingALabelDummyOfAnUpwardLayoutPlacesItsLabelsBackwards()
 	{
 		var g = new Graph(3, Direction.Up);

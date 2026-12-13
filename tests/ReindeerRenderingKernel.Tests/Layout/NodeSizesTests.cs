@@ -39,7 +39,7 @@ public sealed class NodeSizesTests
 		return port;
 	}
 
-	[Test]
+	[VerifyTest]
 	public void DistributedPortsShareTheSideLessTheSurroundingSpacing()
 	{
 		var (model, graph, layer) = Graph(12);
@@ -60,7 +60,7 @@ public sealed class NodeSizesTests
 		model.NodeHeight[node].Should().Be(58);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void PortsCrammedOntoASmallNodeStepBackwards()
 	{
 		var (model, graph, layer) = Graph(12);
@@ -74,7 +74,7 @@ public sealed class NodeSizesTests
 		model.PortY[ports[1]].Should().Be(-1);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void CenteredPortsAndALonePortSitInTheMiddle()
 	{
 		var (model, graph, layer) = Graph(12);
@@ -97,7 +97,7 @@ public sealed class NodeSizesTests
 		model.PortY[north].Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnInsideLabelSizesItsNodeAsTheGridOfLabelCellsAsks()
 	{
 		var (model, graph, layer) = Graph(12);
@@ -133,7 +133,7 @@ public sealed class NodeSizesTests
 		model.LabelX[small].Should().Be(35);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void OnlyNormalNodesAreSized()
 	{
 		var (model, graph, layer) = Graph(12);
@@ -147,7 +147,7 @@ public sealed class NodeSizesTests
 		model.PortY[port].Should().Be(7);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheCalculatorRefusesWhatMermaidDoesNotGive()
 	{
 		var (model, graph, layer) = Graph(12);
@@ -174,7 +174,7 @@ public sealed class NodeSizesTests
 		Throws<InvalidOperationException>(() => new LabelAndNodeSizeProcessor().Process(outsideModel, outsideGraph));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void MarginsCoverPortsAndLabelsPastTheNode()
 	{
 		var (model, graph, layer) = Graph(12);
@@ -203,7 +203,7 @@ public sealed class NodeSizesTests
 
 	private static double[] Margins(RrkModel model, int node) => [.. model.NodeMargin.AsSpan(node * 4, 4).ToArray()];
 
-	[Test]
+	[VerifyTest]
 	public void LayersAreSizedByTheirNodesAndTheGraphSpansThem()
 	{
 		var (model, graph, first) = Graph(12);
@@ -238,7 +238,7 @@ public sealed class NodeSizesTests
 		lone.GraphHeight[loneGraph].Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void NodesSitInTheirLayerByTheShareOfTheirOutgoingPorts()
 	{
 		var (model, graph, layer) = Graph(0);
@@ -270,7 +270,7 @@ public sealed class NodeSizesTests
 		model.SetTarget(edge, Port(model, target, PortSide.West));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheImportGivesNodesTheirSizeAndPortOptions()
 	{
 		var scratch = new RrkScratch();

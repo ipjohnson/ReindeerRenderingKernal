@@ -115,7 +115,7 @@ public sealed class RrkSelfLoopTests
 			[.. RrkCrossingsTests.Items(Model, Model.SelfHyperLoops.SLPorts(slLoop)).Select(Model.SelfLoopPorts.LPort)];
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheHolderGathersSelfLoopsThatShareAPortIntoOneHyperLoopAndHidesThePortsWithOnlySelfLoops()
 	{
 		var node = new Node();
@@ -140,7 +140,7 @@ public sealed class RrkSelfLoopTests
 		model.Lists.Count(model.Outgoing(a)).Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ByDefaultTheLoopsAreStackedOnTheNorthSide()
 	{
 		var node = new Node();
@@ -161,9 +161,9 @@ public sealed class RrkSelfLoopTests
 		node.Model.SelfHyperLoops.SelfLoopTypeOf(node.Loops()[1]).Should().Be(SelfLoopType.OneSide);
 	}
 
-	[Test]
-	[Arguments((int)SelfLoopOrderingStrategy.ReverseStacked, new[] { 0, 2, 3, 1 })]
-	[Arguments((int)SelfLoopOrderingStrategy.Sequenced, new[] { 1, 0, 3, 2 })]
+	[VerifyTest]
+	[Row((int)SelfLoopOrderingStrategy.ReverseStacked, new[] { 0, 2, 3, 1 })]
+	[Row((int)SelfLoopOrderingStrategy.Sequenced, new[] { 1, 0, 3, 2 })]
 	public void TheOrderingStrategyOrdersTheLoopsOfOneSide(int ordering, int[] expected)
 	{
 		var node = new Node();
@@ -177,7 +177,7 @@ public sealed class RrkSelfLoopTests
 		node.Ports().Should().Equal([.. expected.Select(i => ports[i])]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void NorthSouthPutsEachLoopOnTheSideWithFewerPorts()
 	{
 		var node = new Node();
@@ -192,7 +192,7 @@ public sealed class RrkSelfLoopTests
 		node.Ports().Should().Equal([ports[4], ports[0], ports[1], ports[5], ports[2], ports[3]]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void EquallyGivesTheLoopsWithTheMostPortsTheTargetsInTurnAndSplitsACornerLoop()
 	{
 		var node = new Node();
@@ -223,7 +223,7 @@ public sealed class RrkSelfLoopTests
 		node.Ports().Should().Equal([t[3], p, r, q, s[4], t[4], s[1], t[1], east, s[0], t[0], s[5], t[5], west, s[2], t[2], s[3]]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void LoopsOnFixedSidesArePlacedByTheirType()
 	{
 		var node = new Node(PortConstraints.FixedSide);
@@ -244,7 +244,7 @@ public sealed class RrkSelfLoopTests
 		node.Ports().Should().Equal([n4, n3, e3, e4, eastEnd, s3, s4, westEnd, w4]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANodeWithAFixedPortOrderKeepsItsPortsAndGetsItsLoopTypes()
 	{
 		var node = new Node(PortConstraints.FixedOrder);
@@ -258,7 +258,7 @@ public sealed class RrkSelfLoopTests
 		node.Model.SelfHyperLoops.SelfLoopTypeOf(node.Loops()[0]).Should().Be(SelfLoopType.TwoSidesCorner);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void StackedLoopsTakeSlotsOutwardsByTheirCrossingsWithRoomForTheirLabels()
 	{
 		var node = new Node();
@@ -294,7 +294,7 @@ public sealed class RrkSelfLoopTests
 		RrkCrossingsTests.Items(node.Model, node.Model.Outgoing(s2)).Should().Equal([outer]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnOpposingLoopRunsPastTheSideWithTheLowerPenalty()
 	{
 		var node = new Node(PortConstraints.FixedSide);
@@ -320,7 +320,7 @@ public sealed class RrkSelfLoopTests
 		node.Margins.Should().Equal([0.0, 10.0, 10.0, 10.0]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void InAVerticalLayoutTheLabelsOfALoopStandSideBySideOnTheirBaseline()
 	{
 		var node = new Node(direction: Direction.Down);
@@ -345,7 +345,7 @@ public sealed class RrkSelfLoopTests
 		node.Margins[0].Should().Be(22.0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AHiddenPortWithoutASideIsRefused()
 	{
 		var node = new Node(PortConstraints.FixedSide);
@@ -354,7 +354,7 @@ public sealed class RrkSelfLoopTests
 		Throws<InvalidOperationException>(node.Run).Message.Should().Be("Port sides must not contain UNDEFINED");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANorthPortWithAPortDummyIsRefused()
 	{
 		var node = new Node();

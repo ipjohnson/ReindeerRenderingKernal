@@ -28,7 +28,7 @@ public sealed class RrkBoxTests
 	private static (double X, double Y, double Width, double Height) Box(RrkGraph graph, int node) =>
 		(graph.X[node], graph.Y[node], graph.Width[node], graph.Height[node]);
 
-	[Test]
+	[VerifyTest]
 	public void TheSmallerBoxesComeFirstInModelOrderAndFillRowsOfTheAspectRatiosWidth()
 	{
 		// The rows are about 133.6 wide: 15 of padding and the root of 1.3 times the area grown by its spread and padding.
@@ -45,7 +45,7 @@ public sealed class RrkBoxTests
 		graph.HasSizeConstraints(0).Should().BeFalse();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnAspectRatioOfZeroIsTheDefaultAndAWideOneMakesOneRow()
 	{
 		var (zero, _, _, _, zeroD) = FourBoxes();
@@ -63,7 +63,7 @@ public sealed class RrkBoxTests
 		Box(wide.Graph, 0).Should().Be((0.0, 0.0, 285.0, 60.0));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ExpandedBoxesTakeTheirRowsHeightAndTheLastOfARowTheBroadestRowAndMoveTheirContentByItsAlignment()
 	{
 		var (scratch, a, b, c, d) = FourBoxes();
@@ -99,7 +99,7 @@ public sealed class RrkBoxTests
 		(graph.LabelX[label], graph.LabelY[label]).Should().Be((70.0, 0.0));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheParentsMinimumSizeGrowsTheLastRowAndAChildWithConstraintsTakesItsMinimumSize()
 	{
 		var scratch = new RrkScratch();
@@ -120,7 +120,7 @@ public sealed class RrkBoxTests
 		graph.HasSizeConstraints(child).Should().BeFalse();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASetPaddingAndSpacingStackMermaidsContainer()
 	{
 		// The numbers of grp in flowchart/e2e-flowchart-nightly-check-elk-container-algorithms-elk-subgraph-with-box-algorithm.
@@ -154,7 +154,7 @@ public sealed class RrkBoxTests
 	private static LayeredEdge Edge(string source, string target, double labelWidth = 0) =>
 		new($"{source}-{target}", source, target, [new LayeredLabel(labelWidth, labelWidth > 0 ? 21 : 0, LabelPlacement.Center, true)]);
 
-	[Test]
+	[VerifyTest]
 	public void ABoxRootPlacesItsChildrenAndRoutesNoEdge()
 	{
 		// The numbers of flowchart/e2e-flowchart-nightly-check-elk-container-algorithms-elk-box-layout-with-edges.
@@ -174,7 +174,7 @@ public sealed class RrkBoxTests
 		layout.Edges["A-C"].Points.Should().BeEmpty();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ABoxContainerIsALeafOfItsSizeToTheLayeredRunRoundIt()
 	{
 		var container = new LayeredBoxOptions(
@@ -207,7 +207,7 @@ public sealed class RrkBoxTests
 		layout.Edges["a-b"].Container.Should().Be("grp");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALayeredContainerInABoxRootIsLaidOutAloneAndPlacedAsOneBox()
 	{
 		var inner = Layered with { Padding = new LayeredPadding(24, 24, 24, 24) };

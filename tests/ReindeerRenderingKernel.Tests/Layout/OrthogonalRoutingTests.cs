@@ -75,7 +75,7 @@ public sealed class OrthogonalRoutingTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AStraightEdgeTakesNoSlotAndGetsNoBends()
 	{
 		var gap = new Gap();
@@ -88,7 +88,7 @@ public sealed class OrthogonalRoutingTests
 		gap.Generator.Segments.SegmentCount.Should().Be(1);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AGapWithoutLayersHasNoSegments()
 	{
 		var gap = new Gap();
@@ -100,7 +100,7 @@ public sealed class OrthogonalRoutingTests
 	/// The segment from 10 to 50 crosses the one from 0 to 40 when it lies right of it, which costs 32, so a regular
 	/// dependency of weight 32 puts it left, in slot 0.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void ASegmentGoesWhereItCrossesNoOther()
 	{
 		var gap = new Gap();
@@ -124,7 +124,7 @@ public sealed class OrthogonalRoutingTests
 	/// higher, so its dependency is removed and the second segment takes slot 0, as ELK routes the two edges out of the
 	/// start state of <c>state/docs-stateDiagram-022</c>, whose crammed port list holds them in this order.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void ATwoCycleOfRegularDependenciesKeepsTheSecondSegmentLeft()
 	{
 		var gap = new Gap();
@@ -150,9 +150,9 @@ public sealed class OrthogonalRoutingTests
 	/// of the free area from 20 to 80 between the coordinates 0 and 100, less the critical threshold of 0.2 times 100.
 	/// The split segment, its cause and its partner take slots 0, 1 and 2.
 	/// </summary>
-	[Test]
-	[Arguments(1)]
-	[Arguments(12345)]
+	[VerifyTest]
+	[Row(1)]
+	[Row(12345)]
 	public void ACriticalCycleSplitsTheSegmentTheDrawLeaves(int seed)
 	{
 		var gap = new Gap();
@@ -179,7 +179,7 @@ public sealed class OrthogonalRoutingTests
 		segments.ValueAt(segments.IncomingCoordinates(partner), 0).Should().Be(50);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void BothDrawsOfTheCriticalCycleAreTested()
 	{
 		VerifyEquivalent(new[] { 1, 12345 }.Select(seed => new JavaRandom(seed).NextIntBounded(2)).ToHashSet(), new HashSet<int> { 0, 1 });
@@ -190,7 +190,7 @@ public sealed class OrthogonalRoutingTests
 	/// conflict and two crossings put the left layer's segment before it, and as a rightward target it takes the last
 	/// slot.
 	/// </summary>
-	[Test]
+	[VerifyTest]
 	public void ASegmentOfWestPortsAloneGoesRight()
 	{
 		var gap = new Gap();
@@ -211,7 +211,7 @@ public sealed class OrthogonalRoutingTests
 	}
 
 	/// <summary>A port with two edges makes one segment of three ports, whose two edges share its slot.</summary>
-	[Test]
+	[VerifyTest]
 	public void APortWithTwoEdgesIsOneSegment()
 	{
 		var gap = new Gap();
@@ -231,7 +231,7 @@ public sealed class OrthogonalRoutingTests
 		VerifyEquivalent(gap.Bends(down), new[] { (10.0, 0.0), (10.0, 60.0) });
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ACoordinateEqualToOneInTheListIsNotAddedTwice()
 	{
 		var gap = new Gap();
@@ -248,7 +248,7 @@ public sealed class OrthogonalRoutingTests
 		segments.RepresentsHyperedge(0).Should().BeFalse();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASecondRouteOnTheSameGeneratorGivesTheSameBends()
 	{
 		var gap = new Gap();
