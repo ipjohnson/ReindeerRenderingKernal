@@ -278,24 +278,115 @@ public sealed class RrkSweepTests
 		Decider(model, nested).UseBottomUp(false).Should().BeTrue();
 	}
 
-	[Test]
-	public void ANestedGraphSweptIntoAndOneWithExternalPortsAndABestOrderAreRefused()
+	/// <summary>
+	/// A top-level graph of one node whose nested graph has an external port dummy for each of the node's two west and
+	/// two east ports, in its first and last layers, and two nodes between them: <c>wa</c> to <c>x</c> to <c>ea</c> and
+	/// <c>wb</c> to <c>y</c> to <c>eb</c>. Each port has inside connections and its dummy, which has the port as its origin.
+	/// </summary>
+	private static (Graphs Graphs, int Root, int Parent, int Nested, int[] Ports) Hierarchical()
 	{
-		var (graphs, root, _, _) = Nested();
+		var graphs = new Graphs();
+		var model = graphs.Model;
+		var (root, rootLayers) = graphs.Graph(1);
+		var parent = graphs.Node(root, rootLayers[0]);
+		int[] ports = [graphs.Port(parent, PortSide.East), graphs.Port(parent, PortSide.East), graphs.Port(parent, PortSide.West), graphs.Port(parent, PortSide.West)];
+		var (nested, layers) = graphs.Graph(3, parent);
+		int[] dummies = new int[4];
+		for (var i = 0; i < 4; i++)
+		{
+			var east = i < 2;
+			dummies[i] = graphs.Node(nested, layers[east ? 2 : 0]);
+			model.SetType(dummies[i], NodeType.ExternalPort);
+			model.SetExtPortSide(dummies[i], east ? PortSide.East : PortSide.West);
+			model.SetOriginPort(dummies[i], ports[i]);
+			model.SetPortDummy(ports[i], dummies[i]);
+			model.SetInsideConnections(ports[i], true);
+		}
 
-		var swept = Throws<InvalidOperationException>(() => new LayerSweepCrossingMinimizer(graphs.Scratch).Process(root));
-		swept.Message.Should().Contain("sweepInHierarchicalNode");
+		var (x, y) = (graphs.Node(nested, layers[1]), graphs.Node(nested, layers[1]));
+		graphs.Edge(dummies[2], x);
+		graphs.Edge(dummies[3], y);
+		graphs.Edge(x, dummies[0]);
+		graphs.Edge(y, dummies[1]);
+		return (graphs, root, parent, nested, ports);
+	}
 
-		var other = new Graphs();
-		var model = other.Model;
-		var (top, topLayers) = other.Graph(1);
-		var parent = other.Node(top, topLayers[0]);
-		var (child, childLayers) = other.Graph(2, parent);
-		model.AddGraphProperty(child, GraphProperties.ExternalPorts);
-		other.Edge(other.Node(child, childLayers[0]), other.Node(child, childLayers[1]));
+	/// <summary>The ports of the node's side, in its port list's order.</summary>
+	private static int[] SidePorts(RrkModel model, int node, PortSide side) =>
+		[.. RrkCrossingsTests.Items(model, model.Ports(node)).Where(p => model.Side(p) == side)];
 
-		var parentOrder = Throws<InvalidOperationException>(() => new LayerSweepCrossingMinimizer(other.Scratch).Process(top));
-		parentOrder.Message.Should().Contain("setPortOrderOnParentGraph");
+	/// <summary>The origin ports of the nodes of the graph's layer, in its order.</summary>
+	private static int[] Origins(Graphs graphs, int graph, int layer) =>
+		[.. graphs.Layer(RrkCrossingsTests.Items(graphs.Model, graphs.Model.Layers(graph))[layer]).Select(graphs.Model.OriginPort)];
+
+	[Test]
+	public void ASweepIntoANestedGraphOrdersItsDummiesByItsParentsPortsAndThePortsByItsDummies()
+	{
+		var (graphs, root, parent, nested, _) = Hierarchical();
+		var model = graphs.Model;
+		var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch);
+
+		minimizer.Process(root);
+
+		minimizer.HolderCount.Should().Be(2);
+		minimizer.Holder(1).DontSweepInto.Should().BeFalse();
+		var draws = graphs.Draws();
+		draws.Take(4).Should().Equal([JavaRandomDraw.NextLong, JavaRandomDraw.NextBoolean, JavaRandomDraw.NextBoolean, JavaRandomDraw.SetSeed]);
+		draws.Count(d => d == JavaRandomDraw.SetSeed).Should().Be(1);
+		Enumerable.Range(0, draws.Count).Where(i => draws[i] == JavaRandomDraw.NextDouble).Select(graphs.Log.Source)
+			.Should().Equal([root], "only the root orders its first layer at random: the nested graph's is external port dummies, which the parent's ports order");
+		graphs.Log.Source(draws.Count - 1).Should().Be(nested, "the nested graph's barycenters draw from its own source");
+		Origins(graphs, nested, 2).Should().Equal(SidePorts(model, parent, PortSide.East));
+		Origins(graphs, nested, 0).Should().Equal(SidePorts(model, parent, PortSide.West).Reverse());
+		model.NodePortConstraints(parent).Should().Be(PortConstraints.FixedOrder);
+	}
+
+	[Test]
+	public void ANestedGraphSweptOnItsOwnWithExternalPortsGivesItsParentTheOrderOfItsDummies()
+	{
+		var graphs = new Graphs();
+		var model = graphs.Model;
+		var (root, rootLayers) = graphs.Graph(1);
+		var parent = graphs.Node(root, rootLayers[0]);
+		model.SetPortConstraints(parent, PortConstraints.FixedOrder);
+		int[] ports = [graphs.Port(parent, PortSide.East), graphs.Port(parent, PortSide.East)];
+		var (nested, layers) = graphs.Graph(2, parent);
+		model.AddGraphProperty(nested, GraphProperties.ExternalPorts);
+		var (a, b) = (graphs.Node(nested, layers[0]), graphs.Node(nested, layers[0]));
+		int[] dummies = [graphs.Node(nested, layers[1]), graphs.Node(nested, layers[1])];
+		for (var i = 0; i < 2; i++)
+		{
+			model.SetType(dummies[i], NodeType.ExternalPort);
+			model.SetExtPortSide(dummies[i], PortSide.East);
+			model.SetOriginPort(dummies[i], ports[i]);
+			model.SetPortDummy(ports[i], dummies[i]);
+			model.SetInsideConnections(ports[i], true);
+		}
+
+		graphs.Edge(a, dummies[1]);
+		graphs.Edge(b, dummies[0]);
+		var minimizer = new LayerSweepCrossingMinimizer(graphs.Scratch);
+
+		minimizer.Process(root);
+
+		minimizer.Holder(1).DontSweepInto.Should().BeTrue();
+		graphs.Draws().Count(d => d == JavaRandomDraw.SetSeed).Should().Be(2);
+		var last = graphs.Layer(layers[1]);
+		var first = graphs.Layer(layers[0]);
+		(first[0] == a ? last[0] == dummies[1] : last[0] == dummies[0]).Should().BeTrue("the nested graph's best order has no crossing");
+		SidePorts(model, parent, PortSide.East).Should().Equal(last.Select(model.OriginPort));
+		model.NodePortConstraints(parent).Should().Be(PortConstraints.FixedOrder);
+	}
+
+	[Test]
+	public void ASweepIntoANestedGraphWithoutAHierarchicalPortForEachDummyIsRefused()
+	{
+		var (graphs, root, _, _, ports) = Hierarchical();
+		foreach (var port in ports)
+			graphs.Model.SetInsideConnections(port, false);
+
+		var refused = Throws<InvalidOperationException>(() => new LayerSweepCrossingMinimizer(graphs.Scratch).Process(root));
+		refused.Message.Should().Contain("Fewer hierarchical ports than external port dummies");
 	}
 
 	[Test]

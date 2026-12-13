@@ -18,10 +18,11 @@ namespace SplashTheMusical.Layout.Rrk;
 /// layer at random.
 /// </para>
 /// <para>
-/// A graph is swept on its own when its <see cref="LayerSweepTypeDecider"/> says so, as a top-level graph always is.
-/// Sweeping into a nested graph from its parent's sweep, <c>sweepInHierarchicalNode</c>, and the port order a nested
-/// graph with external ports gives its parent, <c>setPortOrderOnParentGraph</c>, are not ported and are refused, so a
-/// run whose nested graphs ask for them waits for them. Mermaid sets no <c>crossingCounterNodeInfluence</c> or
+/// A graph is swept on its own when its <see cref="LayerSweepTypeDecider"/> says so, as a top-level graph always is, and
+/// the graphs swept on their own run bottom-up. Any other nested graph is swept from its parent's sweep each time the
+/// sweep reaches its node, with its own random source, and its crossings count in its parent's. Once a nested graph
+/// with external ports has its best try, its parent node's east and west ports take the order of its dummies and the
+/// node's port order is fixed. Mermaid sets no <c>crossingCounterNodeInfluence</c> or
 /// <c>crossingCounterPortInfluence</c>, so the tries count crossings only. The minimiser of the other types, which ELK
 /// runs for the greedy switch, is not ported.
 /// </para>
@@ -38,6 +39,7 @@ internal sealed class LayerSweepCrossingMinimizer
 	private int[] _graphsToSweepOn = new int[FirstLength];
 	private int _sweepCount;
 	private bool[] _orderChanged = new bool[FirstLength];
+	private int[] _sortedDummies = new int[FirstLength];
 	private JavaRandom? _random;
 	private JavaLong? _randomSeed;
 
@@ -233,35 +235,130 @@ internal sealed class LayerSweepCrossingMinimizer
 		var length = lists.Count(nodes);
 		var first = forward ? 0 : length - 1;
 		graph.PortDistributor.DistributePortsWhileSweeping(nodes, first, forward);
-		SweepInHierarchicalNodes(lists.Get(nodes, first));
+		SweepInHierarchicalNodes(lists.Get(nodes, first), forward, firstSweep);
 		for (var i = forward ? 1 : length - 2; forward ? i < length : i >= 0; i += forward ? 1 : -1)
 		{
 			graph.CrossMinimizer.MinimizeCrossings(nodes, i, forward, firstSweep && !graph.FirstTryWithInitialOrder);
 			graph.PortDistributor.DistributePortsWhileSweeping(nodes, i, forward);
-			SweepInHierarchicalNodes(lists.Get(nodes, i));
+			SweepInHierarchicalNodes(lists.Get(nodes, i), forward, firstSweep);
 		}
 
 		_orderChanged[_holderOfGraph[graph.Graph]] = true;
 	}
 
-	/// <summary>Refuses a layer with a node whose nested graph is swept into, as <c>sweepInHierarchicalNodes</c> would sweep it.</summary>
-	private void SweepInHierarchicalNodes(int layer)
+	/// <summary>Sweeps into the nested graph of each node of the layer that is not swept on its own, as <c>sweepInHierarchicalNodes</c>.</summary>
+	private void SweepInHierarchicalNodes(int layer, bool isForwardSweep, bool isFirstSweep)
 	{
 		var model = _model;
 		var lists = model.Lists;
 		for (var n = 0; n < lists.Count(layer); n++)
 		{
-			var nested = model.NestedGraph(lists.Get(layer, n));
+			var node = lists.Get(layer, n);
+			var nested = model.NestedGraph(node);
 			if (nested >= 0 && !_graphInfoHolders[_holderOfGraph[nested]]!.DontSweepInto)
-				throw new InvalidOperationException("Sweeping into a nested graph, sweepInHierarchicalNode, is not ported.");
+				SweepInHierarchicalNode(isForwardSweep, node, isFirstSweep);
 		}
 	}
 
-	/// <summary>Refuses a nested graph with external ports and a best order, whose parent's ports ELK would sort by it.</summary>
-	private static void SetPortOrderOnParentGraph(GraphInfoHolder gData)
+	/// <summary>
+	/// One sweep of the node's nested graph from its parent's sweep, as <c>sweepInHierarchicalNode</c>: the external port
+	/// dummies of its first layer in the order of the node's ports on the side the sweep enters from, or else its first
+	/// layer at random from its own source, then the sweep, then the node's ports on the side it leaves by in the order
+	/// of the dummies of the last layer.
+	/// </summary>
+	private void SweepInHierarchicalNode(bool isForwardSweep, int node, bool isFirstSweep)
 	{
-		if (gData.HasExternalPorts && gData.BestSweep != null)
-			throw new InvalidOperationException("The port order of a nested graph's parent, setPortOrderOnParentGraph, is not ported.");
+		var model = _model;
+		var lists = model.Lists;
+		var nestedGraph = _graphInfoHolders[_holderOfGraph[model.NestedGraph(node)]]!;
+		var nestedGraphNodeOrder = nestedGraph.CurrentNodeOrder;
+		var startIndex = isForwardSweep ? 0 : lists.Count(nestedGraphNodeOrder) - 1;
+		var startLayer = lists.Get(nestedGraphNodeOrder, startIndex);
+		var firstNode = lists.Get(startLayer, 0);
+		if (model.TypeOf(firstNode) == NodeType.ExternalPort)
+			SortPortDummiesByPortPositions(node, startLayer, isForwardSweep ? PortSide.West : PortSide.East);
+		else
+			nestedGraph.CrossMinimizer.SetFirstLayerOrder(nestedGraphNodeOrder, isForwardSweep);
+
+		SweepReducingCrossings(nestedGraph, isForwardSweep, isFirstSweep);
+		SortPortsByDummyPositionsInLastLayer(nestedGraphNodeOrder, null, nestedGraph.Parent, isForwardSweep);
+	}
+
+	/// <summary>
+	/// Puts the external port dummies of the layer in the order of the parent node's ports on the side that have inside
+	/// connections, taken in <c>CrossMinUtil.inNorthSouthEastWestOrder</c>, as <c>sortPortDummiesByPortPositions</c>.
+	/// </summary>
+	private void SortPortDummiesByPortPositions(int parentNode, int layerCloseToNodeEdge, PortSide side)
+	{
+		var model = _model;
+		var lists = model.Lists;
+		var length = lists.Count(layerCloseToNodeEdge);
+		_sortedDummies = RrkScratch.GrowInts(_sortedDummies, length);
+		var ports = model.Ports(parentNode);
+		var start = model.PortSideStart(parentNode, side);
+		var end = side == PortSide.Undefined ? start : model.PortSideEnd(parentNode, side);
+		var inOrder = side == PortSide.East || side == PortSide.North;
+		var i = 0;
+		for (var k = 0; k < end - start; k++)
+		{
+			var port = lists.Get(ports, inOrder ? start + k : end - 1 - k);
+			if (!model.HasInsideConnections(port))
+				continue;
+			if (i == length)
+				throw new InvalidOperationException("More hierarchical ports than external port dummies.");
+			_sortedDummies[i] = model.PortDummy(port);
+			i++;
+		}
+
+		if (i < length)
+			throw new InvalidOperationException("Fewer hierarchical ports than external port dummies.");
+		for (var n = 0; n < length; n++)
+			lists.Set(layerCloseToNodeEdge, n, _sortedDummies[n]);
+	}
+
+	/// <summary>
+	/// Gives the parent's east ports, or west ports, with inside connections the order of the external port dummies of the
+	/// order's last layer, or first, as <c>sortPortsByDummyPositionsInLastLayer</c>. The order is the list
+	/// <paramref name="nodeOrder"/>, or <paramref name="copy"/> when it is not null.
+	/// </summary>
+	private void SortPortsByDummyPositionsInLastLayer(int nodeOrder, SweepCopy? copy, int parent, bool onRightMostLayer)
+	{
+		var model = _model;
+		var lists = model.Lists;
+		var layerCount = copy != null ? copy.LayerCount : lists.Count(nodeOrder);
+		var endIndex = onRightMostLayer ? layerCount - 1 : 0;
+		var lastLayer = copy != null ? -1 : lists.Get(nodeOrder, endIndex);
+		var length = copy != null ? copy.LayerLength(endIndex) : lists.Count(lastLayer);
+		var j = onRightMostLayer ? 0 : length - 1;
+		if (model.TypeOf(copy != null ? copy.Node(endIndex, j) : lists.Get(lastLayer, j)) != NodeType.ExternalPort)
+			return;
+
+		var side = onRightMostLayer ? PortSide.East : PortSide.West;
+		var ports = model.Ports(parent);
+		for (var i = 0; i < lists.Count(ports); i++)
+		{
+			var port = lists.Get(ports, i);
+			if (model.Side(port) == side && model.HasInsideConnections(port))
+			{
+				var dummy = copy != null ? copy.Node(endIndex, j) : lists.Get(lastLayer, j);
+				lists.Set(ports, i, model.OriginPort(dummy));
+				j += onRightMostLayer ? 1 : -1;
+			}
+		}
+	}
+
+	/// <summary>
+	/// Gives the parent node of a graph with external ports the port order of the graph's best try on its east and west
+	/// sides and fixes its port order, as <c>setPortOrderOnParentGraph</c>.
+	/// </summary>
+	private void SetPortOrderOnParentGraph(GraphInfoHolder gData)
+	{
+		var bestSweep = gData.BestSweep;
+		if (!gData.HasExternalPorts || bestSweep == null)
+			return;
+		SortPortsByDummyPositionsInLastLayer(-1, bestSweep, gData.Parent, true);
+		SortPortsByDummyPositionsInLastLayer(-1, bestSweep, gData.Parent, false);
+		_model.SetPortConstraints(gData.Parent, PortConstraints.FixedOrder);
 	}
 
 	private void SaveAllNodeOrdersOfChangedGraphs()

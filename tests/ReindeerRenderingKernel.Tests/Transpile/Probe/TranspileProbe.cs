@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 39;
+	public const int Count = 40;
 
 	public static int Run(int index) => index switch
 	{
@@ -53,7 +53,8 @@ internal static class TranspileProbe
 		35 => Box(),
 		36 => Components(),
 		37 => HierarchicalPorts(),
-		_ => HierarchicalRoutes(),
+		38 => HierarchicalRoutes(),
+		_ => NestedSweep(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -2002,6 +2003,135 @@ internal static class TranspileProbe
 		var edge = model.AddEdge();
 		model.SetSource(edge, source);
 		model.SetTarget(edge, target);
+	}
+
+	/// <summary>
+	/// The layer sweep into a nested graph, twice on one scratch: a node with two ports on each of its east and west sides
+	/// whose nested graph has a dummy for each port and two nodes between them, swept from the top-level graph's sweep,
+	/// and in the second round a second nested graph of a node with a fixed port order swept on its own, whose dummies
+	/// give the node its east ports' order.
+	/// </summary>
+	private static int NestedSweep()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var log = new JavaRandomLog();
+		model.RandomLog = log;
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			log.Clear();
+			var lists = model.Lists;
+			var root = SweepGraph(model, -1, 1);
+			var rootLayer = lists.Get(model.Layers(root), 0);
+			var parent = SweepNode(model, root, rootLayer);
+			var nested = SweepGraph(model, parent, 3);
+			var nestedLayers = model.Layers(nested);
+			for (var i = 0; i < 4; i++)
+			{
+				var east = i < 2;
+				var port = SweepPort(model, parent, east ? PortSide.East : PortSide.West);
+				SweepDummy(model, nested, lists.Get(nestedLayers, east ? 2 : 0), port, east ? PortSide.East : PortSide.West);
+			}
+
+			var middle = lists.Get(nestedLayers, 1);
+			var x = SweepNode(model, nested, middle);
+			var y = SweepNode(model, nested, middle);
+			var first = model.LayerNodes(lists.Get(nestedLayers, 0));
+			var last = model.LayerNodes(lists.Get(nestedLayers, 2));
+			SweepEdge(model, lists.Get(first, 0), x);
+			SweepEdge(model, lists.Get(first, 1), y);
+			SweepEdge(model, x, lists.Get(last, round));
+			SweepEdge(model, y, lists.Get(last, 1 - round));
+
+			if (round == 1)
+			{
+				var fixedNode = SweepNode(model, root, rootLayer);
+				model.SetPortConstraints(fixedNode, PortConstraints.FixedOrder);
+				var child = SweepGraph(model, fixedNode, 2);
+				model.AddGraphProperty(child, GraphProperties.ExternalPorts);
+				var childLayers = model.Layers(child);
+				var a = SweepNode(model, child, lists.Get(childLayers, 0));
+				var b = SweepNode(model, child, lists.Get(childLayers, 0));
+				var p0 = SweepPort(model, fixedNode, PortSide.East);
+				var p1 = SweepPort(model, fixedNode, PortSide.East);
+				var d0 = SweepDummy(model, child, lists.Get(childLayers, 1), p0, PortSide.East);
+				var d1 = SweepDummy(model, child, lists.Get(childLayers, 1), p1, PortSide.East);
+				SweepEdge(model, a, d1);
+				SweepEdge(model, b, d0);
+			}
+
+			new LayerSweepCrossingMinimizer(scratch).Process(root);
+
+			for (var g = 0; g < model.GraphCount; g++)
+			{
+				var layers = model.Layers(g);
+				for (var l = 0; l < lists.Count(layers); l++)
+				{
+					var nodes = model.LayerNodes(lists.Get(layers, l));
+					for (var n = 0; n < lists.Count(nodes); n++)
+					{
+						var node = lists.Get(nodes, n);
+						sum = Mix(sum, node);
+						sum = Mix(sum, (int)model.NodePortConstraints(node));
+						var ports = model.Ports(node);
+						for (var p = 0; p < lists.Count(ports); p++)
+							sum = Mix(sum, lists.Get(ports, p));
+					}
+				}
+			}
+
+			sum = Mix(sum, log.Count);
+			for (var i = 0; i < log.Count; i++)
+				sum = Mix(sum, (int)log.Draw(i) + log.Source(i) * 10);
+		}
+
+		return sum;
+	}
+
+	private static int SweepGraph(RrkModel model, int parentNode, int layerCount)
+	{
+		var graph = model.AddGraph(parentNode);
+		model.SetGraphHierarchy(graph, HierarchyHandling.IncludeChildren);
+		for (var l = 0; l < layerCount; l++)
+			model.Lists.Add(model.Layers(graph), model.AddLayer(graph));
+		model.NewGraphRandom(graph, 1);
+		return graph;
+	}
+
+	private static int SweepNode(RrkModel model, int graph, int layer)
+	{
+		var node = model.AddNode(graph);
+		model.SetPortConstraints(node, PortConstraints.Free);
+		model.SetLayer(node, layer);
+		return node;
+	}
+
+	private static int SweepPort(RrkModel model, int node, PortSide side)
+	{
+		var port = model.AddPort();
+		model.SetSide(port, side);
+		model.SetNode(port, node);
+		return port;
+	}
+
+	private static int SweepDummy(RrkModel model, int graph, int layer, int port, PortSide side)
+	{
+		var dummy = SweepNode(model, graph, layer);
+		model.SetType(dummy, NodeType.ExternalPort);
+		model.SetExtPortSide(dummy, side);
+		model.SetOriginPort(dummy, port);
+		model.SetPortDummy(port, dummy);
+		model.SetInsideConnections(port, true);
+		return dummy;
+	}
+
+	private static void SweepEdge(RrkModel model, int source, int target)
+	{
+		var edge = model.AddEdge();
+		model.SetSource(edge, SweepPort(model, source, PortSide.East));
+		model.SetTarget(edge, SweepPort(model, target, PortSide.West));
 	}
 }
 
