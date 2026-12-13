@@ -9,10 +9,9 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <remarks>
 /// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. The
 /// gaps are the hierarchical port processors, <c>InvertedPortProcessor</c>, the self loop router and postprocessor,
-/// the greedy switch of a separate run, and <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of
-/// <see cref="DoLayout"/>. P3, <see cref="LayerSweepCrossingMinimizer"/>, runs only on a flat run, a separate
-/// container's or one whose root has no nested graph: on a nested run it sweeps into the nested graphs, which is not
-/// built yet, so each graph keeps the order the processors before it leave.
+/// and the greedy switch of a separate run. P3, <see cref="LayerSweepCrossingMinimizer"/>, runs only on a flat run, a
+/// separate container's or one whose root has no nested graph: on a nested run it sweeps into the nested graphs, which
+/// is not built yet, so each graph keeps the order the processors before it leave.
 /// <see cref="OrthogonalEdgeRouter"/> draws from the graph's <see cref="RrkModel.GraphRandom"/>, after the draws of
 /// <see cref="LayerSweepCrossingMinimizer"/> on a flat run.
 /// </remarks>
@@ -21,7 +20,7 @@ internal sealed class ElkLayered
 	private const int FirstLength = 16;
 
 	private readonly GraphConfigurator _configurator = new GraphConfigurator();
-	private readonly ComponentsProcessor _components = new ComponentsProcessor();
+	private readonly ComponentsProcessor _components;
 	private readonly CompoundGraphPreprocessor _compoundPreprocessor;
 	private readonly CompoundGraphPostprocessor _compoundPostprocessor;
 	private readonly GraphTransformer _transformer = new GraphTransformer();
@@ -75,6 +74,7 @@ internal sealed class ElkLayered
 	public ElkLayered(RrkScratch scratch)
 	{
 		_scratch = scratch;
+		_components = new ComponentsProcessor(scratch);
 		_compoundPreprocessor = new CompoundGraphPreprocessor(scratch);
 		_compoundPostprocessor = new CompoundGraphPostprocessor(_compoundPreprocessor);
 		_portListSorter = new PortListSorter(scratch);
@@ -120,18 +120,34 @@ internal sealed class ElkLayered
 	public EdgeLabelSideSelection TraceSideSelection(int index) => (EdgeLabelSideSelection)_traceSideSelection[index];
 
 	/// <summary>
-	/// Lays out a graph that does not include its children, as <c>doLayout</c>: prepares it, splits it into components
-	/// and runs the graph's processors on each.
+	/// Lays out a graph that does not include its children, as <c>doLayout</c>: prepares it, splits it into components,
+	/// runs the graph's processors on each, packs them back into the graph and resizes it. A run that
+	/// <see cref="StopAfter"/> stopped leaves the components apart, so a test sees each as the processor left it.
 	/// </summary>
 	public void DoLayout(RrkModel model, int graph)
 	{
 		_flat = true;
+		_stopped = false;
 		_configurator.PrepareGraphForLayout(model, graph);
 		var lists = model.Lists;
 		var components = _components.Split(model, graph);
 		for (var i = 0; i < lists.Count(components); i++)
 			Layout(model, lists.Get(components, i));
+		if (_stopped)
+			return;
+		_components.Combine(model, components, graph);
+		ResizeGraph(model, graph);
 	}
+
+	/// <summary>The processor that split and packed the components of the last <see cref="DoLayout"/>, which a test reads.</summary>
+	public ComponentsProcessor Components => _components;
+
+	/// <summary>
+	/// <c>resizeGraph</c>: the graph's actual size, raised to its minimum size when it has the constraint, with an east or
+	/// south external port dummy moved by the growth. It is the code of
+	/// <see cref="HierarchicalNodeResizingProcessor.ResizeGraph"/>, which ELK copies into both classes.
+	/// </summary>
+	private static void ResizeGraph(RrkModel model, int graph) => HierarchicalNodeResizingProcessor.ResizeGraph(model, graph);
 
 	/// <summary>
 	/// Lays out a graph and its nested graphs as one, as <c>doCompoundLayout</c>: the compound graph preprocessor, then

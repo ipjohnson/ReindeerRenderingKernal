@@ -252,7 +252,7 @@ public sealed class ElkLayeredTests
 		var top = scratch.Importer.ImportGraph(graph, model, root);
 		model.GraphPadding[top * 4 + RrkModel.Left] = 7;
 
-		var components = Items(model, new ComponentsProcessor().Split(model, top));
+		var components = Items(model, new ComponentsProcessor(scratch).Split(model, top));
 
 		components.Should().HaveCount(2);
 		int L(int node) => scratch.Importer.LNodeOf(node);
