@@ -24,12 +24,12 @@ internal sealed class LayerSweepTypeDecider
 	private const double HierarchicalSweepiness = 0.1;
 
 	private readonly RrkModel _model;
-	private readonly int _graph;
-	private readonly int _nodeOrder;
-	private readonly int[] _layerStart;
-	private int[] _connectedEdges = new int[FirstLength];
-	private int[] _hierarchicalInfluence = new int[FirstLength];
-	private int[] _randomInfluence = new int[FirstLength];
+	private int _graph;
+	private int _nodeOrder;
+	private int[] _layerStart = RrkScratch.NoInts;
+	private int[] _connectedEdges = RrkScratch.NoInts;
+	private int[] _hierarchicalInfluence = RrkScratch.NoInts;
+	private int[] _randomInfluence = RrkScratch.NoInts;
 	private int _nodeCount;
 	private int _pathsToRandom;
 	private int _pathsToHierarchical;
@@ -37,9 +37,26 @@ internal sealed class LayerSweepTypeDecider
 	public LayerSweepTypeDecider(RrkModel model, int graph, int nodeOrder)
 	{
 		_model = model;
+		Reset(graph, nodeOrder);
+	}
+
+	/// <summary>A decider to <see cref="Reset"/> before use.</summary>
+	public LayerSweepTypeDecider(RrkModel model)
+	{
+		_model = model;
+	}
+
+	/// <summary>Readies the decider for <paramref name="graph"/> and its order as a new one, keeping its arrays.</summary>
+	public void Reset(int graph, int nodeOrder)
+	{
 		_graph = graph;
 		_nodeOrder = nodeOrder;
-		_layerStart = new int[model.Lists.Count(nodeOrder)];
+		var layers = _model.Lists.Count(nodeOrder);
+		_layerStart = RrkScratch.GrowInts(_layerStart, layers);
+		Array.Clear(_layerStart, 0, layers);
+		_nodeCount = 0;
+		_pathsToRandom = 0;
+		_pathsToHierarchical = 0;
 	}
 
 	/// <summary>

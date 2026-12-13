@@ -17,8 +17,8 @@ internal sealed class CrossingMatrixFiller
 
 	private readonly RrkModel _model;
 	private readonly BetweenLayerEdgeTwoNodeCrossingsCounter _inBetweenLayerCrossingCounter;
-	private bool[] _isCrossingMatrixFilled = new bool[FirstLength];
-	private int[] _crossingMatrix = new int[FirstLength];
+	private bool[] _isCrossingMatrixFilled = RrkScratch.NoBools;
+	private int[] _crossingMatrix = RrkScratch.NoInts;
 	private int _length;
 
 	public CrossingMatrixFiller(RrkScratch scratch)

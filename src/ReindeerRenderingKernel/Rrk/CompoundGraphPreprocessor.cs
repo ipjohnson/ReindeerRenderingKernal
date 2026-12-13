@@ -38,17 +38,17 @@ internal sealed class CompoundGraphPreprocessor
 	private readonly IntComparison _compareSegments;
 
 	private int _externalPortCount;
-	private int[] _origEdges = new int[FirstLength];
-	private int[] _newEdge = new int[FirstLength];
-	private int[] _dummyNode = new int[FirstLength];
-	private int[] _dummyPort = new int[FirstLength];
-	private int[] _type = new int[FirstLength];
-	private bool[] _exported = new bool[FirstLength];
+	private int[] _origEdges = RrkScratch.NoInts;
+	private int[] _newEdge = RrkScratch.NoInts;
+	private int[] _dummyNode = RrkScratch.NoInts;
+	private int[] _dummyPort = RrkScratch.NoInts;
+	private int[] _type = RrkScratch.NoInts;
+	private bool[] _exported = RrkScratch.NoBools;
 
 	private int _mapCount;
-	private int[] _mapPorts = new int[FirstLength];
+	private int[] _mapPorts = RrkScratch.NoInts;
 
-	private int[] _sorted = new int[FirstLength];
+	private int[] _sorted = RrkScratch.NoInts;
 	private RrkModel? _model;
 	private int _topLevelGraph;
 

@@ -22,10 +22,10 @@ namespace SplashTheMusical.Layout.Rrk;
 internal sealed class GraphInfoHolder
 {
 	/// <summary>The graph, ELK's <c>lGraph</c>.</summary>
-	public readonly int Graph;
+	public int Graph;
 
 	/// <summary>The node order the sweeps change, a list of the layers' lists of nodes, ELK's <c>currentNodeOrder</c>.</summary>
-	public readonly int CurrentNodeOrder;
+	public int CurrentNodeOrder;
 
 	/// <summary>The order after the last sweep of a try that did not add crossings, ELK's <c>currentlyBestNodeAndPortOrder</c>.</summary>
 	public readonly SweepCopy CurrentlyBest;
@@ -34,15 +34,15 @@ internal sealed class GraphInfoHolder
 	public readonly SweepCopy Best;
 
 	/// <summary>The node whose nested graph this is, or -1.</summary>
-	public readonly int Parent;
+	public int Parent;
 
-	public readonly GraphInfoHolder? ParentGraphData;
+	public GraphInfoHolder? ParentGraphData;
 
 	/// <summary>Whether the graph's properties hold <see cref="GraphProperties.ExternalPorts"/>.</summary>
-	public readonly bool HasExternalPorts;
+	public bool HasExternalPorts;
 
 	/// <summary>The list of the nested graphs of the nodes of the order, in its order.</summary>
-	public readonly int ChildGraphs;
+	public int ChildGraphs;
 
 	public readonly AllCrossingsCounter CrossCounter;
 
@@ -59,46 +59,84 @@ internal sealed class GraphInfoHolder
 	public readonly GreedySwitchHeuristic? GreedySwitch;
 
 	/// <summary>Whether the graph is swept on its own rather than from its parent's sweep, ELK's <c>dontSweepInto</c>.</summary>
-	public readonly bool DontSweepInto;
+	public bool DontSweepInto;
 
 	public bool HasCurrentlyBest;
 	public bool HasBest;
 	public bool FirstTryWithInitialOrder;
 
+	private readonly RrkModel _model;
+	private readonly LayerSweepTypeDecider _typeDecider;
+	private readonly ForsterConstraintResolver? _constraintResolver;
+
 	public GraphInfoHolder(RrkScratch scratch, int graph, CrossMinType crossMinType, GraphInfoHolder? parentGraphData)
 	{
 		var model = scratch.Model;
-		var lists = model.Lists;
-		Graph = graph;
-		CurrentNodeOrder = model.ToNodeArray(graph);
+		_model = model;
 		CurrentlyBest = new SweepCopy(model);
 		Best = new SweepCopy(model);
-		Parent = model.ParentNode(graph);
-		ParentGraphData = parentGraphData;
-		HasExternalPorts = model.HasGraphProperty(graph, GraphProperties.ExternalPorts);
-		ChildGraphs = lists.Create();
-
-		var layers = lists.Count(CurrentNodeOrder);
-		CrossCounter = new AllCrossingsCounter(scratch, CurrentNodeOrder);
-		var typeDecider = new LayerSweepTypeDecider(model, graph, CurrentNodeOrder);
+		CrossCounter = new AllCrossingsCounter(scratch);
+		_typeDecider = new LayerSweepTypeDecider(model);
 		if (crossMinType == CrossMinType.TwoSidedGreedySwitch)
 		{
 			PortDistributor = null;
 			CrossMinimizer = null;
+			_constraintResolver = null;
 			GreedyDistributor = new GreedyPortDistributor(scratch);
 			GreedySwitch = new GreedySwitchHeuristic(scratch, this);
-			InitGreedy(model, typeDecider, GreedyDistributor, GreedySwitch);
+		}
+		else
+		{
+			PortDistributor = new AbstractBarycenterPortDistributor(scratch, 0, true);
+			_constraintResolver = new ForsterConstraintResolver(model, 0);
+			CrossMinimizer = new BarycenterHeuristic(scratch, _constraintResolver, model.GraphRandom(graph), PortDistributor);
+			GreedyDistributor = null;
+			GreedySwitch = null;
+		}
+
+		Reset(graph, parentGraphData);
+	}
+
+	/// <summary>
+	/// Readies the holder for <paramref name="graph"/> as ELK's constructor makes one, with the draw it makes, and keeps the
+	/// objects and arrays of the graph it held before.
+	/// </summary>
+	public void Reset(int graph, GraphInfoHolder? parentGraphData)
+	{
+		var model = _model;
+		var lists = model.Lists;
+		Graph = graph;
+		CurrentNodeOrder = model.ToNodeArray(graph);
+		Parent = model.ParentNode(graph);
+		ParentGraphData = parentGraphData;
+		HasExternalPorts = model.HasGraphProperty(graph, GraphProperties.ExternalPorts);
+		ChildGraphs = lists.Create();
+		HasCurrentlyBest = false;
+		HasBest = false;
+		FirstTryWithInitialOrder = false;
+
+		var layers = lists.Count(CurrentNodeOrder);
+		CrossCounter.Reset(CurrentNodeOrder);
+		var typeDecider = _typeDecider;
+		typeDecider.Reset(graph, CurrentNodeOrder);
+		if (GreedySwitch != null)
+		{
+			var greedyDistributor = GreedyDistributor!;
+			greedyDistributor.Reset();
+			GreedySwitch.Reset();
+			InitGreedy(model, typeDecider, greedyDistributor, GreedySwitch);
 		}
 		else
 		{
 			var random = model.GraphRandom(graph);
-			var portDistributor = CreatePortDistributor(scratch, random, layers);
-			var constraintResolver = new ForsterConstraintResolver(model, layers);
-			var crossMinimizer = new BarycenterHeuristic(scratch, constraintResolver, random, portDistributor);
-			PortDistributor = portDistributor;
-			CrossMinimizer = crossMinimizer;
-			GreedyDistributor = null;
-			GreedySwitch = null;
+
+			// ISweepPortDistributor.create draws to choose NodeRelativePortDistributor or LayerTotalPortDistributor.
+			var portDistributor = PortDistributor!;
+			portDistributor.Reset(layers, random.NextBoolean());
+			var constraintResolver = _constraintResolver!;
+			constraintResolver.Reset(layers);
+			var crossMinimizer = CrossMinimizer!;
+			crossMinimizer.Reset(random);
 			Init(model, typeDecider, portDistributor, constraintResolver, crossMinimizer);
 		}
 
@@ -113,15 +151,6 @@ internal sealed class GraphInfoHolder
 	/// deterministic heuristic, and of the try with the fewest crossings for another, or null.
 	/// </summary>
 	public SweepCopy? BestSweep => CrossMinDeterministic ? (HasCurrentlyBest ? CurrentlyBest : null) : (HasBest ? Best : null);
-
-	/// <summary>
-	/// <c>ISweepPortDistributor.create</c> for the type <c>BARYCENTER</c>: a <see cref="NodeRelativePortDistributor"/>
-	/// when the draw is true, and a <see cref="LayerTotalPortDistributor"/> otherwise.
-	/// </summary>
-	private static AbstractBarycenterPortDistributor CreatePortDistributor(RrkScratch scratch, JavaRandom random, int layers) =>
-		random.NextBoolean()
-			? NodeRelativePortDistributor.Create(scratch, layers)
-			: LayerTotalPortDistributor.Create(scratch, layers);
 
 	/// <summary>
 	/// <c>IInitializable.init</c> over this holder, the counter, the type decider, the distributor, the resolver and the

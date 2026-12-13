@@ -39,10 +39,10 @@ internal sealed class NodeLabelAndSizeCalculator
 	private readonly int[] _sideStart = new int[5];
 	private readonly int[] _sideCount = new int[5];
 	private readonly int[] _locationCell = new int[9];
-	private int[] _ports = new int[FirstLength];
-	private double[] _portX = new double[FirstLength];
-	private double[] _portY = new double[FirstLength];
-	private int[] _cellOfLabel = new int[FirstLength];
+	private int[] _ports = RrkScratch.NoInts;
+	private double[] _portX = RrkScratch.NoDoubles;
+	private double[] _portY = RrkScratch.NoDoubles;
+	private int[] _cellOfLabel = RrkScratch.NoInts;
 
 	private double _sizeX;
 	private double _sizeY;

@@ -17,20 +17,20 @@ internal sealed class NeighborhoodInformation
 	private readonly RrkScratch _scratch;
 	private readonly IntComparison _compareNeighbors;
 
-	private int[] _layerIndex = new int[FirstLength];
-	private int[] _nodeIndex = new int[FirstLength];
-	private int[] _leftStart = new int[FirstLength];
-	private int[] _leftCount = new int[FirstLength];
-	private int[] _rightStart = new int[FirstLength];
-	private int[] _rightCount = new int[FirstLength];
-	private int[] _leftNode = new int[FirstLength];
-	private int[] _leftEdge = new int[FirstLength];
-	private int[] _rightNode = new int[FirstLength];
-	private int[] _rightEdge = new int[FirstLength];
-	private int[] _order = new int[FirstLength];
-	private int[] _heldNodes = new int[FirstLength];
-	private int[] _heldEdges = new int[FirstLength];
-	private int[] _sortNodes = new int[FirstLength];
+	private int[] _layerIndex = RrkScratch.NoInts;
+	private int[] _nodeIndex = RrkScratch.NoInts;
+	private int[] _leftStart = RrkScratch.NoInts;
+	private int[] _leftCount = RrkScratch.NoInts;
+	private int[] _rightStart = RrkScratch.NoInts;
+	private int[] _rightCount = RrkScratch.NoInts;
+	private int[] _leftNode = RrkScratch.NoInts;
+	private int[] _leftEdge = RrkScratch.NoInts;
+	private int[] _rightNode = RrkScratch.NoInts;
+	private int[] _rightEdge = RrkScratch.NoInts;
+	private int[] _order = RrkScratch.NoInts;
+	private int[] _heldNodes = RrkScratch.NoInts;
+	private int[] _heldEdges = RrkScratch.NoInts;
+	private int[] _sortNodes = RrkScratch.NoInts;
 	private RrkModel? _model;
 
 	/// <summary>The number of nodes in the graph's layers.</summary>

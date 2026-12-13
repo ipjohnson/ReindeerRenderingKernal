@@ -14,34 +14,34 @@ internal sealed class BKAlignedLayout
 	private const int FirstLength = 16;
 
 	/// <summary>The root node of each node's block.</summary>
-	public int[] Root = new int[FirstLength];
+	public int[] Root = RrkScratch.NoInts;
 
 	/// <summary>The size of a block, by its root.</summary>
-	public double[] BlockSize = new double[FirstLength];
+	public double[] BlockSize = RrkScratch.NoDoubles;
 
 	/// <summary>The next node in a block, or the root after the last, forming a ring.</summary>
-	public int[] Align = new int[FirstLength];
+	public int[] Align = RrkScratch.NoInts;
 
 	/// <summary>How far a node is shifted inside its block to keep its block's edges straight.</summary>
-	public double[] InnerShift = new double[FirstLength];
+	public double[] InnerShift = RrkScratch.NoDoubles;
 
 	/// <summary>The root node of a block's class, by the block's root.</summary>
-	public int[] Sink = new int[FirstLength];
+	public int[] Sink = RrkScratch.NoInts;
 
 	/// <summary>How far a class is shifted for a more compact placement, by its sink.</summary>
-	public double[] Shift = new double[FirstLength];
+	public double[] Shift = RrkScratch.NoDoubles;
 
 	/// <summary>The y coordinate of every node.</summary>
-	public double[] Y = new double[FirstLength];
+	public double[] Y = RrkScratch.NoDoubles;
 
 	/// <summary>Whether a block, by its root, has a place in <see cref="Y"/> yet.</summary>
-	public bool[] Placed = new bool[FirstLength];
+	public bool[] Placed = RrkScratch.NoBools;
 
 	/// <summary>Blocks, by their root, that are part of a straightened edge.</summary>
-	public bool[] Su = new bool[FirstLength];
+	public bool[] Su = RrkScratch.NoBools;
 
 	/// <summary>Blocks, by their root, made only of dummy nodes.</summary>
-	public bool[] Od = new bool[FirstLength];
+	public bool[] Od = RrkScratch.NoBools;
 
 	public BKVDirection VDir;
 	public BKHDirection HDir;

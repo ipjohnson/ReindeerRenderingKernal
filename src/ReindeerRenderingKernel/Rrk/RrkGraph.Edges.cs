@@ -4,37 +4,37 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <summary>The edges of ELK's <c>ElkEdge</c>, each with its labels and the section ELK's result gives it.</summary>
 internal sealed partial class RrkGraph
 {
-	private int[] _firstContainedEdge = new int[FirstLength];
-	private int[] _lastContainedEdge = new int[FirstLength];
+	private int[] _firstContainedEdge = RrkScratch.NoInts;
+	private int[] _lastContainedEdge = RrkScratch.NoInts;
 
 	private int _edgeCount;
-	private int[] _edgeSource = new int[FirstLength];
-	private int[] _edgeTarget = new int[FirstLength];
-	private int[] _edgeContainer = new int[FirstLength];
-	private int[] _nextContainedEdge = new int[FirstLength];
-	private int[] _edgeFirstLabel = new int[FirstLength];
-	private int[] _edgeLabelCount = new int[FirstLength];
-	private int[] _edgePointStart = new int[FirstLength];
-	private int[] _edgePointCount = new int[FirstLength];
+	private int[] _edgeSource = RrkScratch.NoInts;
+	private int[] _edgeTarget = RrkScratch.NoInts;
+	private int[] _edgeContainer = RrkScratch.NoInts;
+	private int[] _nextContainedEdge = RrkScratch.NoInts;
+	private int[] _edgeFirstLabel = RrkScratch.NoInts;
+	private int[] _edgeLabelCount = RrkScratch.NoInts;
+	private int[] _edgePointStart = RrkScratch.NoInts;
+	private int[] _edgePointCount = RrkScratch.NoInts;
 
 	private int _labelCount;
-	private int[] _labelPlacement = new int[FirstLength];
-	private bool[] _labelInline = new bool[FirstLength];
-	private bool[] _labelText = new bool[FirstLength];
+	private int[] _labelPlacement = RrkScratch.NoInts;
+	private bool[] _labelInline = RrkScratch.NoBools;
+	private bool[] _labelText = RrkScratch.NoBools;
 
 	private int _pointCount;
 
 	/// <summary>The label's box: the input's size, then ELK's result, relative to its edge's <see cref="Container"/>.</summary>
-	public double[] LabelX = new double[FirstLength];
+	public double[] LabelX = RrkScratch.NoDoubles;
 
-	public double[] LabelY = new double[FirstLength];
-	public double[] LabelWidth = new double[FirstLength];
-	public double[] LabelHeight = new double[FirstLength];
+	public double[] LabelY = RrkScratch.NoDoubles;
+	public double[] LabelWidth = RrkScratch.NoDoubles;
+	public double[] LabelHeight = RrkScratch.NoDoubles;
 
 	/// <summary>The points of every edge's section, each edge's a run of <see cref="SectionPointCount"/> from <see cref="SectionStart"/>.</summary>
-	public double[] PointX = new double[FirstLength];
+	public double[] PointX = RrkScratch.NoDoubles;
 
-	public double[] PointY = new double[FirstLength];
+	public double[] PointY = RrkScratch.NoDoubles;
 
 	public int EdgeCount => _edgeCount;
 

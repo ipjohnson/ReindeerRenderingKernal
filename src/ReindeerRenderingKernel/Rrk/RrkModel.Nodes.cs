@@ -5,73 +5,73 @@ namespace SplashTheMusical.Layout.Rrk;
 internal sealed partial class RrkModel
 {
 	private int _nodeCount;
-	private int[] _nodeGraph = new int[FirstLength];
-	private int[] _nodeLayer = new int[FirstLength];
-	private int[] _nodeType = new int[FirstLength];
-	private int[] _nodePorts = new int[FirstLength];
-	private int[] _nodeLabels = new int[FirstLength];
-	private int[] _nodeNestedGraph = new int[FirstLength];
-	private int[] _nodeOrigin = new int[FirstLength];
-	private int[] _nodeOriginEdge = new int[FirstLength];
-	private int[] _nodeOriginPort = new int[FirstLength];
-	private int[] _nodeRepresentedLabels = new int[FirstLength];
-	private int[] _nodeModelOrder = new int[FirstLength];
-	private int[] _nodeLayerConstraint = new int[FirstLength];
-	private bool[] _nodeHasLayerConstraint = new bool[FirstLength];
-	private int[] _nodeInLayerConstraint = new int[FirstLength];
-	private int[] _nodeInLayerSuccessors = new int[FirstLength];
-	private int[] _nodeExtPortSide = new int[FirstLength];
-	private int[] _nodeLabelPlacement = new int[FirstLength];
-	private int[] _nodeSizeConstraints = new int[FirstLength];
-	private int[] _nodePortConstraints = new int[FirstLength];
-	private int[] _nodePortAlignment = new int[FirstLength];
-	private int[] _nodeLongEdgeSource = new int[FirstLength];
-	private int[] _nodeLongEdgeTarget = new int[FirstLength];
-	private bool[] _nodeLongEdgeHasLabelDummies = new bool[FirstLength];
-	private bool[] _nodeLongEdgeBeforeLabelDummy = new bool[FirstLength];
-	private int[] _nodeLabelSide = new int[FirstLength];
-	private bool[] _nodeCompound = new bool[FirstLength];
-	private bool[] _nodeHasEndLabels = new bool[FirstLength];
-	private int[] _nodeOriginalPortConstraints = new int[FirstLength];
-	private int[] _nodeSelfLoopHolder = new int[FirstLength];
-	private int[] _nodeSelfLoopDistribution = new int[FirstLength];
-	private int[] _nodeSelfLoopOrdering = new int[FirstLength];
-	private int[] _nodeAlignment = new int[FirstLength];
-	private int[] _nodeExtPortReplacedDummy = new int[FirstLength];
-	public double[] NodeX = new double[FirstLength];
-	public double[] NodeY = new double[FirstLength];
-	public double[] NodeWidth = new double[FirstLength];
-	public double[] NodeHeight = new double[FirstLength];
-	public double[] NodeMargin = new double[FirstLength * 4];
-	public double[] NodePadding = new double[FirstLength * 4];
+	private int[] _nodeGraph = RrkScratch.NoInts;
+	private int[] _nodeLayer = RrkScratch.NoInts;
+	private int[] _nodeType = RrkScratch.NoInts;
+	private int[] _nodePorts = RrkScratch.NoInts;
+	private int[] _nodeLabels = RrkScratch.NoInts;
+	private int[] _nodeNestedGraph = RrkScratch.NoInts;
+	private int[] _nodeOrigin = RrkScratch.NoInts;
+	private int[] _nodeOriginEdge = RrkScratch.NoInts;
+	private int[] _nodeOriginPort = RrkScratch.NoInts;
+	private int[] _nodeRepresentedLabels = RrkScratch.NoInts;
+	private int[] _nodeModelOrder = RrkScratch.NoInts;
+	private int[] _nodeLayerConstraint = RrkScratch.NoInts;
+	private bool[] _nodeHasLayerConstraint = RrkScratch.NoBools;
+	private int[] _nodeInLayerConstraint = RrkScratch.NoInts;
+	private int[] _nodeInLayerSuccessors = RrkScratch.NoInts;
+	private int[] _nodeExtPortSide = RrkScratch.NoInts;
+	private int[] _nodeLabelPlacement = RrkScratch.NoInts;
+	private int[] _nodeSizeConstraints = RrkScratch.NoInts;
+	private int[] _nodePortConstraints = RrkScratch.NoInts;
+	private int[] _nodePortAlignment = RrkScratch.NoInts;
+	private int[] _nodeLongEdgeSource = RrkScratch.NoInts;
+	private int[] _nodeLongEdgeTarget = RrkScratch.NoInts;
+	private bool[] _nodeLongEdgeHasLabelDummies = RrkScratch.NoBools;
+	private bool[] _nodeLongEdgeBeforeLabelDummy = RrkScratch.NoBools;
+	private int[] _nodeLabelSide = RrkScratch.NoInts;
+	private bool[] _nodeCompound = RrkScratch.NoBools;
+	private bool[] _nodeHasEndLabels = RrkScratch.NoBools;
+	private int[] _nodeOriginalPortConstraints = RrkScratch.NoInts;
+	private int[] _nodeSelfLoopHolder = RrkScratch.NoInts;
+	private int[] _nodeSelfLoopDistribution = RrkScratch.NoInts;
+	private int[] _nodeSelfLoopOrdering = RrkScratch.NoInts;
+	private int[] _nodeAlignment = RrkScratch.NoInts;
+	private int[] _nodeExtPortReplacedDummy = RrkScratch.NoInts;
+	public double[] NodeX = RrkScratch.NoDoubles;
+	public double[] NodeY = RrkScratch.NoDoubles;
+	public double[] NodeWidth = RrkScratch.NoDoubles;
+	public double[] NodeHeight = RrkScratch.NoDoubles;
+	public double[] NodeMargin = RrkScratch.NoDoubles;
+	public double[] NodePadding = RrkScratch.NoDoubles;
 
 	/// <summary>The node's <c>nodeSize.minimum</c>, which <see cref="GraphTransformer"/> transposes.</summary>
-	public double[] NodeMinimumWidth = new double[FirstLength];
+	public double[] NodeMinimumWidth = RrkScratch.NoDoubles;
 
-	public double[] NodeMinimumHeight = new double[FirstLength];
+	public double[] NodeMinimumHeight = RrkScratch.NoDoubles;
 
 	/// <summary>The node's <c>port.borderOffset</c>, which <see cref="LGraphUtil.CreateExternalPortDummy"/> gives an external port dummy.</summary>
-	public double[] NodePortBorderOffset = new double[FirstLength];
+	public double[] NodePortBorderOffset = RrkScratch.NoDoubles;
 
 	/// <summary>
 	/// An external port dummy's <c>PORT_RATIO_OR_POSITION</c>: where its port lies along its container's side, as a
 	/// position or a ratio of the side, set only where the container's port order is fixed.
 	/// </summary>
-	public double[] NodePortRatioOrPosition = new double[FirstLength];
+	public double[] NodePortRatioOrPosition = RrkScratch.NoDoubles;
 
 	/// <summary>An external port dummy's <c>portAnchor</c>, which <see cref="GraphTransformer"/> does not turn, as ELK does not.</summary>
-	public double[] NodePortAnchorX = new double[FirstLength];
+	public double[] NodePortAnchorX = RrkScratch.NoDoubles;
 
-	public double[] NodePortAnchorY = new double[FirstLength];
+	public double[] NodePortAnchorY = RrkScratch.NoDoubles;
 
 	/// <summary>
 	/// The height of the port an external port dummy stands for, the y of its <c>EXT_PORT_SIZE</c>, which
 	/// <see cref="GraphTransformer"/> does not turn, as ELK does not. Its x is read by no processor.
 	/// </summary>
-	public double[] NodeExtPortHeight = new double[FirstLength];
+	public double[] NodeExtPortHeight = RrkScratch.NoDoubles;
 
 	/// <summary>Each node's <c>id</c>, a number a processor sets for its own use, 0 for a new node as in Java.</summary>
-	public int[] NodeId = new int[FirstLength];
+	public int[] NodeId = RrkScratch.NoInts;
 
 	public int NodeCount => _nodeCount;
 
@@ -482,8 +482,8 @@ internal sealed partial class RrkModel
 		NodeY = RrkScratch.GrowDoubles(NodeY, length);
 		NodeWidth = RrkScratch.GrowDoubles(NodeWidth, length);
 		NodeHeight = RrkScratch.GrowDoubles(NodeHeight, length);
-		NodeMargin = RrkScratch.GrowDoubles(NodeMargin, length * 4);
-		NodePadding = RrkScratch.GrowDoubles(NodePadding, length * 4);
+		NodeMargin = RrkScratch.GrowDoubles(NodeMargin, _nodeGraph.Length * 4);
+		NodePadding = RrkScratch.GrowDoubles(NodePadding, _nodeGraph.Length * 4);
 		NodeMinimumWidth = RrkScratch.GrowDoubles(NodeMinimumWidth, length);
 		NodeMinimumHeight = RrkScratch.GrowDoubles(NodeMinimumHeight, length);
 		NodePortBorderOffset = RrkScratch.GrowDoubles(NodePortBorderOffset, length);

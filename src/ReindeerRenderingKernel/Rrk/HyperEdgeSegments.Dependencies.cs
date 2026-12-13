@@ -8,10 +8,10 @@ internal sealed partial class HyperEdgeSegments
 	public const int CriticalDependencyWeight = 1;
 
 	private int _dependencyCount;
-	private bool[] _dependencyCritical = new bool[FirstLength];
-	private int[] _dependencySource = new int[FirstLength];
-	private int[] _dependencyTarget = new int[FirstLength];
-	private int[] _dependencyWeight = new int[FirstLength];
+	private bool[] _dependencyCritical = RrkScratch.NoBools;
+	private int[] _dependencySource = RrkScratch.NoInts;
+	private int[] _dependencyTarget = RrkScratch.NoInts;
+	private int[] _dependencyWeight = RrkScratch.NoInts;
 
 	/// <summary>The number of dependencies made since the last <see cref="Reset"/>, removed ones included.</summary>
 	public int DependencyCount => _dependencyCount;

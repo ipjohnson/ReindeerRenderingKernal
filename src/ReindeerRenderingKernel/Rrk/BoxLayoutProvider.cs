@@ -29,9 +29,9 @@ internal sealed class BoxLayoutProvider
 	private readonly RrkScratch _scratch;
 	private readonly IntComparison _compare;
 	private RrkGraph _elk;
-	private int[] _boxes = new int[16];
-	private int[] _rowIndices = new int[16];
-	private double[] _rowHeights = new double[16];
+	private int[] _boxes = RrkScratch.NoInts;
+	private int[] _rowIndices = RrkScratch.NoInts;
+	private double[] _rowHeights = RrkScratch.NoDoubles;
 	private int _rowIndexCount;
 	private int _rowHeightCount;
 

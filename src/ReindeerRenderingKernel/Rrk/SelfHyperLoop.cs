@@ -19,16 +19,16 @@ internal sealed class SelfHyperLoop
 
 	private readonly RrkModel _model;
 	private int _count;
-	private int[] _holder = new int[FirstLength];
-	private int[] _ports = new int[FirstLength];
-	private int[] _edges = new int[FirstLength];
-	private int[] _type = new int[FirstLength];
-	private int[] _portsBySide = new int[FirstLength * Sides];
-	private int[] _labels = new int[FirstLength];
-	private int[] _leftmost = new int[FirstLength];
-	private int[] _rightmost = new int[FirstLength];
-	private int[] _occupied = new int[FirstLength];
-	private int[] _routingSlot = new int[FirstLength * Sides];
+	private int[] _holder = RrkScratch.NoInts;
+	private int[] _ports = RrkScratch.NoInts;
+	private int[] _edges = RrkScratch.NoInts;
+	private int[] _type = RrkScratch.NoInts;
+	private int[] _portsBySide = RrkScratch.NoInts;
+	private int[] _labels = RrkScratch.NoInts;
+	private int[] _leftmost = RrkScratch.NoInts;
+	private int[] _rightmost = RrkScratch.NoInts;
+	private int[] _occupied = RrkScratch.NoInts;
+	private int[] _routingSlot = RrkScratch.NoInts;
 
 	public SelfHyperLoop(RrkModel model)
 	{
@@ -49,12 +49,12 @@ internal sealed class SelfHyperLoop
 			_ports = RrkScratch.GrowInts(_ports, slLoop + 1);
 			_edges = RrkScratch.GrowInts(_edges, slLoop + 1);
 			_type = RrkScratch.GrowInts(_type, slLoop + 1);
-			_portsBySide = RrkScratch.GrowInts(_portsBySide, (slLoop + 1) * Sides);
+			_portsBySide = RrkScratch.GrowInts(_portsBySide, _holder.Length * Sides);
 			_labels = RrkScratch.GrowInts(_labels, slLoop + 1);
 			_leftmost = RrkScratch.GrowInts(_leftmost, slLoop + 1);
 			_rightmost = RrkScratch.GrowInts(_rightmost, slLoop + 1);
 			_occupied = RrkScratch.GrowInts(_occupied, slLoop + 1);
-			_routingSlot = RrkScratch.GrowInts(_routingSlot, (slLoop + 1) * Sides);
+			_routingSlot = RrkScratch.GrowInts(_routingSlot, _holder.Length * Sides);
 		}
 
 		_holder[slLoop] = slHolder;

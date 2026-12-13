@@ -28,16 +28,16 @@ internal sealed class NetworkSimplexLayerer
 
 	private readonly NetworkSimplex _simplex = new NetworkSimplex();
 
-	private int[] _nodeId = new int[FirstLength];
-	private bool[] _nodeVisited = new bool[FirstLength];
-	private int[] _nnodeOf = new int[FirstLength];
-	private int[] _componentNodes = new int[FirstLength];
+	private int[] _nodeId = RrkScratch.NoInts;
+	private bool[] _nodeVisited = RrkScratch.NoBools;
+	private int[] _nnodeOf = RrkScratch.NoInts;
+	private int[] _componentNodes = RrkScratch.NoInts;
 	private int _componentNodeCount;
-	private int[] _componentStart = new int[FirstLength];
-	private int[] _componentCount = new int[FirstLength];
-	private int[] _components = new int[FirstLength];
+	private int[] _componentStart = RrkScratch.NoInts;
+	private int[] _componentCount = RrkScratch.NoInts;
+	private int[] _components = RrkScratch.NoInts;
 	private int _componentsCount;
-	private int[] _previousLayeringNodeCounts = new int[FirstLength];
+	private int[] _previousLayeringNodeCounts = RrkScratch.NoInts;
 
 	/// <summary>Layers the graph's layerless nodes into new layers of the graph and empties its layerless nodes, as <c>process</c>.</summary>
 	public void Process(RrkModel model, int graph)

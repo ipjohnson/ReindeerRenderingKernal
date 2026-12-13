@@ -10,7 +10,7 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </summary>
 internal sealed class LayerConstraintPostprocessor
 {
-	private int[] _nodes = new int[16];
+	private int[] _nodes = RrkScratch.NoInts;
 
 	public void Process(RrkModel model, int graph)
 	{

@@ -1311,6 +1311,10 @@ Mermaider budget judges the parse rows: the paired program times both engines in
 process per row, and the row is over when the median ratio of the engine's time to the port's is over 1. Bytes are
 counted once both have warmed up, with `GC.GetAllocatedBytesForCurrentThread`.
 
+Since row 28 of [the port's rollout](elk-port-design.md#rollout), the engine the budget measures is the new engine of
+the folder `Rrk`, whole, through `RrkLayered.Run` with the `RrkScratch` that a `DagreScratch`'s `LayeredScratch` holds.
+The rest of this section describes the current engine of the folder `Layered`, which row 29 deletes.
+
 The graphs are those of `LayoutCases` in `tests/SplashTheMusical.Benchmarks.Layouts`: the seeded graphs of
 `DagreGraphs.Flowchart` of 2, 3, 4, 5, 10, 100 and 1,000 nodes, their nodes without their edges, and the calls mermaid.js
 made to dagre and to ELK for `flowchart-small`, `flowchart-medium` and `flowchart-large` of the benchmark set. A graph
@@ -1328,8 +1332,12 @@ bytes on every pull request, on Linux. Bytes are exact on any runner. CI's `benc
 and on a pull request labelled `benchmarks`, also judges the time on its macOS runner, beside the parse budget.
 
 `mise run bench-layered` writes [layered.md](../benchmarks/layered.md): the engine's whole layout beside the dagre
-port's on each graph, and each stage of `LayeredStages` alone with a reused scratch, so a later step sees which stage
-costs what. It is BenchmarkDotNet's measurement and informs. The check does not read it.
+port's on each graph, which is BenchmarkDotNet's measurement, and each stage of `LayeredStages` with a reused scratch,
+so a later step sees which stage costs what. ELK's processors change the graph and cannot run twice on it, so
+`LayeredStages` measures each stage inside whole layouts, from the driver's `Observe` hook: the import, ELK's five
+phases, the intermediate processors in the slot before each phase and after the last, the export and the output. The
+file informs. The check does not read it. `dotnet run --project tests/SplashTheMusical.Benchmarks.Paired -c Release --
+stages` prints each stage's bytes.
 
 **Each rollout step reports its stage's row.** A step that adds a stage adds it to `LayeredStages`, runs `mise run
 bench-layered` and `mise run layered-budget`, and shows its stage's rows and any row of a graph the engine now lays out in

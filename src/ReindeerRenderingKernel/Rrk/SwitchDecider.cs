@@ -36,6 +36,13 @@ internal sealed class SwitchDecider
 		_rightInLayerCounter = new CrossingsCounter(scratch, portPositions);
 	}
 
+	/// <summary>Counts with <paramref name="portPositions"/> from now on, as a new decider over them would.</summary>
+	public void Reset(int[] portPositions)
+	{
+		_leftInLayerCounter.Reset(portPositions);
+		_rightInLayerCounter.Reset(portPositions);
+	}
+
 	/// <summary>Readies the decider for the free layer of the graph's order, as ELK's constructor does.</summary>
 	public void Init(int freeLayerIndex, int graph, CrossingMatrixFiller crossingMatrixFiller, GraphInfoHolder graphData)
 	{

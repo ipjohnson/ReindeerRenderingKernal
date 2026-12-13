@@ -29,11 +29,11 @@ internal sealed class RoutingSlotAssigner
 	private int _labelCount;
 	private PortSide _side;
 	private int _slLoops;
-	private bool[] _activity = new bool[FirstLength];
-	private bool[] _labelCrossingMatrix = new bool[FirstLength];
-	private int[] _nextFreeRoutingSlotAtPort = new int[FirstLength];
-	private int[] _slotAssignedToLabel = new int[FirstLength];
-	private int[] _sideLoops = new int[FirstLength];
+	private bool[] _activity = RrkScratch.NoBools;
+	private bool[] _labelCrossingMatrix = RrkScratch.NoBools;
+	private int[] _nextFreeRoutingSlotAtPort = RrkScratch.NoInts;
+	private int[] _slotAssignedToLabel = RrkScratch.NoInts;
+	private int[] _sideLoops = RrkScratch.NoInts;
 
 	public RoutingSlotAssigner(RrkScratch scratch)
 	{

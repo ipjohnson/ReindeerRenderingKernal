@@ -22,9 +22,9 @@ internal sealed class EndLabelSorter
 	private readonly RrkModel _model;
 	private readonly RrkLists _groupLists = new RrkLists();
 	private readonly IntComparison _compareLabelGroups;
-	private int[] _groupEdge = new int[FirstLength];
-	private int[] _groupLabels = new int[FirstLength];
-	private int[] _groups = new int[FirstLength];
+	private int[] _groupEdge = RrkScratch.NoInts;
+	private int[] _groupLabels = RrkScratch.NoInts;
+	private int[] _groups = RrkScratch.NoInts;
 
 	public EndLabelSorter(RrkScratch scratch)
 	{

@@ -20,14 +20,14 @@ internal sealed class HyperEdgeSegmentSplitter
 	private readonly OrthogonalRoutingGenerator _routingGenerator;
 	private HyperEdgeSegments _segments;
 
-	private double[] _areaStart = new double[FirstLength];
-	private double[] _areaEnd = new double[FirstLength];
-	private double[] _areaSize = new double[FirstLength];
+	private double[] _areaStart = RrkScratch.NoDoubles;
+	private double[] _areaEnd = RrkScratch.NoDoubles;
+	private double[] _areaSize = RrkScratch.NoDoubles;
 	private int _areaCount;
 
-	private double[] _coordinates = new double[FirstLength];
-	private int[] _order = new int[FirstLength];
-	private bool[] _toSplit = new bool[FirstLength];
+	private double[] _coordinates = RrkScratch.NoDoubles;
+	private int[] _order = RrkScratch.NoInts;
+	private bool[] _toSplit = RrkScratch.NoBools;
 
 	private int _ratingDependencies;
 	private int _ratingCrossings;

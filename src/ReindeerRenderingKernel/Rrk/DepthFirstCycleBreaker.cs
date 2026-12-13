@@ -17,11 +17,11 @@ internal sealed class DepthFirstCycleBreaker
 {
 	private const int FirstLength = 16;
 
-	private int[] _index = new int[FirstLength];
-	private bool[] _visited = new bool[FirstLength];
-	private bool[] _active = new bool[FirstLength];
-	private int[] _sources = new int[FirstLength];
-	private int[] _edgesToBeReversed = new int[FirstLength];
+	private int[] _index = RrkScratch.NoInts;
+	private bool[] _visited = RrkScratch.NoBools;
+	private bool[] _active = RrkScratch.NoBools;
+	private int[] _sources = RrkScratch.NoInts;
+	private int[] _edgesToBeReversed = RrkScratch.NoInts;
 	private int _edgesToBeReversedCount;
 
 	public void Process(RrkModel model, int graph)

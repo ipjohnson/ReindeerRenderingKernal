@@ -23,7 +23,7 @@ internal sealed class RoutingDirector
 	private readonly RrkModel _model;
 	private readonly IntComparison _compareById;
 	private readonly int[] _sides = new int[3];
-	private int[] _portPenalties = new int[FirstLength];
+	private int[] _portPenalties = RrkScratch.NoInts;
 	private bool _penaltiesComputed;
 
 	public RoutingDirector(RrkScratch scratch)

@@ -39,9 +39,9 @@ internal sealed class OrthogonalRoutingGenerator
 	private double _criticalConflictThreshold;
 	private int _edgeSegments = -1;
 
-	private int[] _portSegment = new int[FirstLength];
-	private double[] _coordinates = new double[FirstLength];
-	private int[] _order = new int[FirstLength];
+	private int[] _portSegment = RrkScratch.NoInts;
+	private double[] _coordinates = RrkScratch.NoDoubles;
+	private int[] _order = RrkScratch.NoInts;
 
 	public OrthogonalRoutingGenerator(RrkScratch scratch)
 	{

@@ -35,23 +35,23 @@ internal sealed class CellSystem
 	private const int Height = 3;
 
 	private int _count;
-	private int[] _kind = new int[FirstLength];
-	private bool[] _contributesWidth = new bool[FirstLength];
-	private bool[] _contributesHeight = new bool[FirstLength];
-	private bool[] _vertical = new bool[FirstLength];
-	private int[] _horizontalAlignment = new int[FirstLength];
-	private int[] _verticalAlignment = new int[FirstLength];
-	private int[] _labelCount = new int[FirstLength];
-	private double[] _gap = new double[FirstLength];
-	private int[] _children = new int[FirstLength * Children];
+	private int[] _kind = RrkScratch.NoInts;
+	private bool[] _contributesWidth = RrkScratch.NoBools;
+	private bool[] _contributesHeight = RrkScratch.NoBools;
+	private bool[] _vertical = RrkScratch.NoBools;
+	private int[] _horizontalAlignment = RrkScratch.NoInts;
+	private int[] _verticalAlignment = RrkScratch.NoInts;
+	private int[] _labelCount = RrkScratch.NoInts;
+	private double[] _gap = RrkScratch.NoDoubles;
+	private int[] _children = RrkScratch.NoInts;
 
-	public double[] Padding = new double[FirstLength * 4];
-	public double[] Rect = new double[FirstLength * 4];
+	public double[] Padding = RrkScratch.NoDoubles;
+	public double[] Rect = RrkScratch.NoDoubles;
 
 	/// <summary>The minimum size of an atomic or label cell's content area.</summary>
-	public double[] MinContentX = new double[FirstLength];
+	public double[] MinContentX = RrkScratch.NoDoubles;
 
-	public double[] MinContentY = new double[FirstLength];
+	public double[] MinContentY = RrkScratch.NoDoubles;
 
 	/// <summary>Empties the cells and keeps their arrays.</summary>
 	public void Reset() => _count = 0;
@@ -286,9 +286,9 @@ internal sealed class CellSystem
 			_verticalAlignment = RrkScratch.GrowInts(_verticalAlignment, cell + 1);
 			_labelCount = RrkScratch.GrowInts(_labelCount, cell + 1);
 			_gap = RrkScratch.GrowDoubles(_gap, cell + 1);
-			_children = RrkScratch.GrowInts(_children, (cell + 1) * Children);
-			Padding = RrkScratch.GrowDoubles(Padding, (cell + 1) * 4);
-			Rect = RrkScratch.GrowDoubles(Rect, (cell + 1) * 4);
+			_children = RrkScratch.GrowInts(_children, _kind.Length * Children);
+			Padding = RrkScratch.GrowDoubles(Padding, _kind.Length * 4);
+			Rect = RrkScratch.GrowDoubles(Rect, _kind.Length * 4);
 			MinContentX = RrkScratch.GrowDoubles(MinContentX, cell + 1);
 			MinContentY = RrkScratch.GrowDoubles(MinContentY, cell + 1);
 		}

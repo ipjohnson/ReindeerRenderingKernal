@@ -49,57 +49,57 @@ internal sealed partial class RrkModel
 	public readonly SelfHyperLoopLabels SelfLoopLabels;
 
 	private int _graphCount;
-	private int[] _graphParentNode = new int[FirstLength];
-	private int[] _graphLayerlessNodes = new int[FirstLength];
-	private int[] _graphLayers = new int[FirstLength];
-	private int[] _graphOrigin = new int[FirstLength];
-	private int[] _graphDirection = new int[FirstLength];
-	private int[] _graphProperties = new int[FirstLength];
-	private int[] _graphMaxModelOrderNodes = new int[FirstLength];
-	private int[] _graphHierarchy = new int[FirstLength];
-	private int[] _graphEdgeLabelSideSelection = new int[FirstLength];
-	private int[] _graphProcessors = new int[FirstLength];
-	private int[] _graphHiddenNodes = new int[FirstLength];
-	private int[] _graphEdgeStraightening = new int[FirstLength];
-	private int[] _graphRandomSeed = new int[FirstLength];
-	private int[] _graphThoroughness = new int[FirstLength];
-	private int[] _graphRandom = new int[FirstLength];
+	private int[] _graphParentNode = RrkScratch.NoInts;
+	private int[] _graphLayerlessNodes = RrkScratch.NoInts;
+	private int[] _graphLayers = RrkScratch.NoInts;
+	private int[] _graphOrigin = RrkScratch.NoInts;
+	private int[] _graphDirection = RrkScratch.NoInts;
+	private int[] _graphProperties = RrkScratch.NoInts;
+	private int[] _graphMaxModelOrderNodes = RrkScratch.NoInts;
+	private int[] _graphHierarchy = RrkScratch.NoInts;
+	private int[] _graphEdgeLabelSideSelection = RrkScratch.NoInts;
+	private int[] _graphProcessors = RrkScratch.NoInts;
+	private int[] _graphHiddenNodes = RrkScratch.NoInts;
+	private int[] _graphEdgeStraightening = RrkScratch.NoInts;
+	private int[] _graphRandomSeed = RrkScratch.NoInts;
+	private int[] _graphThoroughness = RrkScratch.NoInts;
+	private int[] _graphRandom = RrkScratch.NoInts;
 	private JavaRandom[] _randoms = new JavaRandom[FirstLength];
 	private int _randomCount;
 	private int _randomsMade;
-	private bool[] _graphConsidersModelOrder = new bool[FirstLength];
-	private bool[] _graphUnnecessaryBendpoints = new bool[FirstLength];
-	private int[] _graphFixedAlignment = new int[FirstLength];
-	private bool[] _graphFavorStraightEdges = new bool[FirstLength];
-	private int[] _graphSizeConstraints = new int[FirstLength];
-	private int[] _graphPortConstraints = new int[FirstLength];
-	private int[] _graphExtPortReplacedDummies = new int[FirstLength];
-	private bool[] _graphSpacingSet = new bool[FirstLength * SpacingOptions];
-	public double[] GraphWidth = new double[FirstLength];
-	public double[] GraphHeight = new double[FirstLength];
-	public double[] GraphOffsetX = new double[FirstLength];
-	public double[] GraphOffsetY = new double[FirstLength];
-	public double[] GraphPadding = new double[FirstLength * 4];
+	private bool[] _graphConsidersModelOrder = RrkScratch.NoBools;
+	private bool[] _graphUnnecessaryBendpoints = RrkScratch.NoBools;
+	private int[] _graphFixedAlignment = RrkScratch.NoInts;
+	private bool[] _graphFavorStraightEdges = RrkScratch.NoBools;
+	private int[] _graphSizeConstraints = RrkScratch.NoInts;
+	private int[] _graphPortConstraints = RrkScratch.NoInts;
+	private int[] _graphExtPortReplacedDummies = RrkScratch.NoInts;
+	private bool[] _graphSpacingSet = RrkScratch.NoBools;
+	public double[] GraphWidth = RrkScratch.NoDoubles;
+	public double[] GraphHeight = RrkScratch.NoDoubles;
+	public double[] GraphOffsetX = RrkScratch.NoDoubles;
+	public double[] GraphOffsetY = RrkScratch.NoDoubles;
+	public double[] GraphPadding = RrkScratch.NoDoubles;
 
 	/// <summary>The graph's <c>nodeSize.minimum</c>, its container's, which ELK does not transpose with the graph.</summary>
-	public double[] GraphMinimumWidth = new double[FirstLength];
+	public double[] GraphMinimumWidth = RrkScratch.NoDoubles;
 
-	public double[] GraphMinimumHeight = new double[FirstLength];
+	public double[] GraphMinimumHeight = RrkScratch.NoDoubles;
 
 	/// <summary>The graph's <c>spacing.portsSurrounding</c>, which mermaid sets to one value on every side.</summary>
-	public double[] GraphPortsSurrounding = new double[FirstLength];
+	public double[] GraphPortsSurrounding = RrkScratch.NoDoubles;
 
 	/// <summary>Each graph's value of each <see cref="SpacingOption"/>, at the graph's id times <see cref="SpacingOptions"/>.</summary>
-	public double[] GraphSpacing = new double[FirstLength * SpacingOptions];
+	public double[] GraphSpacing = RrkScratch.NoDoubles;
 
 	private int _layerCount;
-	private int[] _layerGraph = new int[FirstLength];
-	private int[] _layerNodes = new int[FirstLength];
-	public double[] LayerWidth = new double[FirstLength];
-	public double[] LayerHeight = new double[FirstLength];
+	private int[] _layerGraph = RrkScratch.NoInts;
+	private int[] _layerNodes = RrkScratch.NoInts;
+	public double[] LayerWidth = RrkScratch.NoDoubles;
+	public double[] LayerHeight = RrkScratch.NoDoubles;
 
 	/// <summary>Each layer's <c>id</c>, a number a processor sets for its own use, 0 for a new layer as in Java.</summary>
-	public int[] LayerId = new int[FirstLength];
+	public int[] LayerId = RrkScratch.NoInts;
 
 	public RrkModel()
 	{
@@ -473,13 +473,13 @@ internal sealed partial class RrkModel
 		_graphExtPortReplacedDummies = RrkScratch.GrowInts(_graphExtPortReplacedDummies, length);
 		GraphMinimumWidth = RrkScratch.GrowDoubles(GraphMinimumWidth, length);
 		GraphMinimumHeight = RrkScratch.GrowDoubles(GraphMinimumHeight, length);
-		_graphSpacingSet = RrkScratch.GrowBools(_graphSpacingSet, length * SpacingOptions);
+		_graphSpacingSet = RrkScratch.GrowBools(_graphSpacingSet, _graphParentNode.Length * SpacingOptions);
 		GraphWidth = RrkScratch.GrowDoubles(GraphWidth, length);
 		GraphHeight = RrkScratch.GrowDoubles(GraphHeight, length);
 		GraphOffsetX = RrkScratch.GrowDoubles(GraphOffsetX, length);
 		GraphOffsetY = RrkScratch.GrowDoubles(GraphOffsetY, length);
-		GraphPadding = RrkScratch.GrowDoubles(GraphPadding, length * 4);
+		GraphPadding = RrkScratch.GrowDoubles(GraphPadding, _graphParentNode.Length * 4);
 		GraphPortsSurrounding = RrkScratch.GrowDoubles(GraphPortsSurrounding, length);
-		GraphSpacing = RrkScratch.GrowDoubles(GraphSpacing, length * SpacingOptions);
+		GraphSpacing = RrkScratch.GrowDoubles(GraphSpacing, _graphParentNode.Length * SpacingOptions);
 	}
 }

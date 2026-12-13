@@ -23,7 +23,7 @@ internal sealed class OrthogonalSelfLoopRouter
 
 	private readonly RrkModel _model;
 	private readonly int[] _positionStart = new int[Sides];
-	private double[] _positions = new double[FirstLength];
+	private double[] _positions = RrkScratch.NoDoubles;
 	private double _marginTop;
 	private double _marginBottom;
 	private double _marginLeft;

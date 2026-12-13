@@ -18,7 +18,7 @@ internal sealed class HyperedgeDummyMerger
 {
 	private const int FirstLength = 16;
 
-	private int[] _stack = new int[FirstLength];
+	private int[] _stack = RrkScratch.NoInts;
 	private bool _sameSource;
 	private bool _sameTarget;
 
@@ -175,6 +175,7 @@ internal sealed class HyperedgeDummyMerger
 	{
 		var lists = model.Lists;
 		model.PortId[start] = index;
+		_stack = RrkScratch.GrowInts(_stack, 1);
 		_stack[0] = start;
 		var top = 1;
 		while (top > 0)

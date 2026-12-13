@@ -34,8 +34,8 @@ internal sealed class BKNodePlacer
 	private readonly double[] _calculatedYs = new double[4];
 	private int _layoutCount;
 	private BKAlignedLayout? _chosen;
-	private bool[] _markedEdges = new bool[FirstLength];
-	private int[] _layerSize = new int[FirstLength];
+	private bool[] _markedEdges = RrkScratch.NoBools;
+	private int[] _layerSize = RrkScratch.NoInts;
 
 	public BKNodePlacer(RrkScratch scratch)
 	{

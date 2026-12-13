@@ -21,19 +21,19 @@ internal sealed class LabelSideSelector
 	private readonly EndLabelPreprocessor _endLabels = new EndLabelPreprocessor();
 
 	/// <summary>The run of consecutive dummies of the smart strategy, ELK's <c>dummyNodeQueue</c>.</summary>
-	private int[] _dummyNodes = new int[FirstLength];
+	private int[] _dummyNodes = RrkScratch.NoInts;
 
 	private int _dummyNodeCount;
 
 	/// <summary>ELK's <c>labelDummyRun</c>.</summary>
-	private int[] _labelDummyRun = new int[FirstLength];
+	private int[] _labelDummyRun = RrkScratch.NoInts;
 
 	private int _labelDummyRunCount;
 
 	/// <summary>ELK's <c>endLabelQueue</c>: the labels of each of its lists, and where each list starts.</summary>
-	private int[] _endLabelQueue = new int[FirstLength];
+	private int[] _endLabelQueue = RrkScratch.NoInts;
 
-	private int[] _endLabelListStart = new int[FirstLength];
+	private int[] _endLabelListStart = RrkScratch.NoInts;
 	private int _endLabelListCount;
 
 	public void Process(RrkModel model, int graph)

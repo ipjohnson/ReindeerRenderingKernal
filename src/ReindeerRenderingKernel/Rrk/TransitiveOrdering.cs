@@ -4,7 +4,8 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <summary>
 /// The decisions <see cref="ModelOrderNodeComparator"/> and <see cref="ModelOrderPortComparator"/> remember, ELK's
 /// <c>biggerThan</c> and <c>smallerThan</c>: for each element compared since <see cref="Clear"/>, the elements it is
-/// bigger and smaller than. Each element compared gets a slot, and each relation is a row of flags over the slots.
+/// bigger and smaller than. Each element compared gets a slot, and each relation is a row of bits over the slots, 32 to an
+/// <c>int</c>.
 /// </summary>
 /// <remarks>
 /// ELK iterates the sets of a <c>HashSet</c> when it updates them. The result of an update is a union of rows, which
@@ -12,14 +13,17 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </remarks>
 internal sealed class TransitiveOrdering
 {
-	private const int FirstRoom = 16;
+	private const int FirstRoom = 32;
 
 	private int[] _slotOf = new int[FirstRoom];
 	private int[] _idOf = new int[FirstRoom];
 	private int _count;
 	private int _room = FirstRoom;
-	private bool[] _bigger = new bool[FirstRoom * FirstRoom];
-	private bool[] _smaller = new bool[FirstRoom * FirstRoom];
+
+	/// <summary>The words of a row, a 32nd of <see cref="_room"/>.</summary>
+	private int _words = FirstRoom / 32;
+	private int[] _bigger = new int[FirstRoom * FirstRoom / 32];
+	private int[] _smaller = new int[FirstRoom * FirstRoom / 32];
 
 	/// <summary>The number of elements compared since <see cref="Clear"/>.</summary>
 	public int Count => _count;
@@ -30,11 +34,12 @@ internal sealed class TransitiveOrdering
 	/// <summary>Forgets every decision, as <c>clearTransitiveOrdering</c> does.</summary>
 	public void Clear()
 	{
+		var used = UsedWords();
 		for (var slot = 0; slot < _count; slot++)
 		{
 			_slotOf[_idOf[slot]] = 0;
-			Array.Fill(_bigger, false, slot * _room, _count);
-			Array.Fill(_smaller, false, slot * _room, _count);
+			Array.Fill(_bigger, 0, slot * _words, used);
+			Array.Fill(_smaller, 0, slot * _words, used);
 		}
 
 		_count = 0;
@@ -61,7 +66,7 @@ internal sealed class TransitiveOrdering
 		// Either slot may grow the rows, so both are taken before the rows are read.
 		var slot = Slot(id);
 		var otherSlot = Slot(other);
-		return _bigger[slot * _room + otherSlot];
+		return Has(_bigger, slot, otherSlot);
 	}
 
 	/// <summary>Whether <paramref name="id"/>'s set of bigger elements holds <paramref name="other"/>.</summary>
@@ -69,7 +74,7 @@ internal sealed class TransitiveOrdering
 	{
 		var slot = Slot(id);
 		var otherSlot = Slot(other);
-		return _smaller[slot * _room + otherSlot];
+		return Has(_smaller, slot, otherSlot);
 	}
 
 	/// <summary>
@@ -80,53 +85,60 @@ internal sealed class TransitiveOrdering
 	{
 		var big = Slot(bigger);
 		var small = Slot(smaller);
-		var room = _room;
-		_bigger[big * room + small] = true;
-		_smaller[small * room + big] = true;
+		Set(_bigger, big, small);
+		Set(_smaller, small, big);
 		for (var verySmall = 0; verySmall < _count; verySmall++)
 		{
-			if (!_bigger[small * room + verySmall])
+			if (!Has(_bigger, small, verySmall))
 				continue;
-			_bigger[big * room + verySmall] = true;
-			_smaller[verySmall * room + big] = true;
+			Set(_bigger, big, verySmall);
+			Set(_smaller, verySmall, big);
 			OrRow(_smaller, verySmall, big);
 		}
 
 		for (var veryBig = 0; veryBig < _count; veryBig++)
 		{
-			if (!_smaller[big * room + veryBig])
+			if (!Has(_smaller, big, veryBig))
 				continue;
-			_smaller[small * room + veryBig] = true;
-			_bigger[veryBig * room + small] = true;
+			Set(_smaller, small, veryBig);
+			Set(_bigger, veryBig, small);
 			OrRow(_bigger, veryBig, small);
 		}
 	}
 
+	private bool Has(int[] rows, int row, int slot) => (rows[row * _words + (slot >> 5)] & unchecked(1 << (slot & 31))) != 0;
+
+	private void Set(int[] rows, int row, int slot) => rows[row * _words + (slot >> 5)] |= unchecked(1 << (slot & 31));
+
 	/// <summary>Adds row <paramref name="from"/> of <paramref name="rows"/> to row <paramref name="into"/>.</summary>
-	private void OrRow(bool[] rows, int into, int from)
+	private void OrRow(int[] rows, int into, int from)
 	{
-		var room = _room;
-		for (var slot = 0; slot < _count; slot++)
-		{
-			if (rows[from * room + slot])
-				rows[into * room + slot] = true;
-		}
+		var words = _words;
+		var used = UsedWords();
+		for (var word = 0; word < used; word++)
+			rows[into * words + word] |= rows[from * words + word];
 	}
+
+	/// <summary>The words of a row that hold the slots given out.</summary>
+	private int UsedWords() => (_count + 31) >> 5;
 
 	private void Grow()
 	{
 		var room = _room * 2;
-		var bigger = new bool[room * room];
-		var smaller = new bool[room * room];
+		var words = room / 32;
+		var bigger = new int[room * words];
+		var smaller = new int[room * words];
+		var used = UsedWords();
 		for (var slot = 0; slot < _count; slot++)
 		{
-			Array.Copy(_bigger, slot * _room, bigger, slot * room, _count);
-			Array.Copy(_smaller, slot * _room, smaller, slot * room, _count);
+			Array.Copy(_bigger, slot * _words, bigger, slot * words, used);
+			Array.Copy(_smaller, slot * _words, smaller, slot * words, used);
 		}
 
 		_bigger = bigger;
 		_smaller = smaller;
 		_idOf = RrkScratch.GrowInts(_idOf, room);
 		_room = room;
+		_words = words;
 	}
 }

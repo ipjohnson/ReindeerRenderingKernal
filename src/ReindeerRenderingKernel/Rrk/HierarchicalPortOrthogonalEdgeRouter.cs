@@ -27,9 +27,9 @@ internal sealed class HierarchicalPortOrthogonalEdgeRouter
 	private readonly InnermostNodeMarginCalculator _marginCalculator = new InnermostNodeMarginCalculator();
 	private readonly IntComparison _compareX;
 	private readonly IntComparison _compareRatioOrPosition;
-	private int[] _dummies = new int[FirstLength];
-	private int[] _edges = new int[FirstLength];
-	private int[] _nodesToRemove = new int[FirstLength];
+	private int[] _dummies = RrkScratch.NoInts;
+	private int[] _edges = RrkScratch.NoInts;
+	private int[] _nodesToRemove = RrkScratch.NoInts;
 
 	public HierarchicalPortOrthogonalEdgeRouter(RrkScratch scratch)
 	{

@@ -24,16 +24,16 @@ internal sealed class AbstractBarycenterPortDistributor
 
 	private readonly RrkScratch _scratch;
 	private readonly RrkModel _model;
-	private readonly bool _nodeRelative;
-	private readonly int[] _layerStart;
+	private bool _nodeRelative;
+	private int[] _layerStart = RrkScratch.NoInts;
 	private readonly IntComparison _comparePorts;
-	private double[] _portRanks = new double[FirstLength];
+	private double[] _portRanks = RrkScratch.NoDoubles;
 	private double _minBarycenter;
 	private double _maxBarycenter;
-	private int[] _nodePositions = new int[FirstLength];
+	private int[] _nodePositions = RrkScratch.NoInts;
 	private int _nodePositionCount;
-	private double[] _portBarycenter = new double[FirstLength];
-	private int[] _inLayerPorts = new int[FirstLength];
+	private double[] _portBarycenter = RrkScratch.NoDoubles;
+	private int[] _inLayerPorts = RrkScratch.NoInts;
 	private int _inLayerPortCount;
 	private int _nPorts;
 
@@ -42,9 +42,21 @@ internal sealed class AbstractBarycenterPortDistributor
 	{
 		_scratch = scratch;
 		_model = scratch.Model;
-		_nodeRelative = nodeRelative;
-		_layerStart = new int[numLayers];
 		_comparePorts = ComparePorts;
+		Reset(numLayers, nodeRelative);
+	}
+
+	/// <summary>Readies the distributor for a graph of <paramref name="numLayers"/> layers as a new one, keeping its arrays.</summary>
+	public void Reset(int numLayers, bool nodeRelative)
+	{
+		_nodeRelative = nodeRelative;
+		_layerStart = RrkScratch.GrowInts(_layerStart, numLayers);
+		Array.Clear(_layerStart, 0, numLayers);
+		_minBarycenter = 0;
+		_maxBarycenter = 0;
+		_nodePositionCount = 0;
+		_inLayerPortCount = 0;
+		_nPorts = 0;
 	}
 
 	/// <summary>Each port's rank by its <see cref="RrkModel.PortId"/>, as <c>getPortRanks</c>.</summary>

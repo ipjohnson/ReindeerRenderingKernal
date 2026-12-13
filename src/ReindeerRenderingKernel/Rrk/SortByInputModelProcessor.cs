@@ -24,13 +24,13 @@ internal sealed class SortByInputModelProcessor
 
 	private bool _tracing;
 	private int _traceNodeCount;
-	private int[] _traceNode = new int[FirstLength];
-	private int[] _traceFirstPort = new int[FirstLength];
+	private int[] _traceNode = RrkScratch.NoInts;
+	private int[] _traceFirstPort = RrkScratch.NoInts;
 	private int _tracePortCount;
-	private int[] _tracePort = new int[FirstLength];
-	private int[] _traceOtherPort = new int[FirstLength];
-	private int[] _traceOtherPortIndex = new int[FirstLength];
-	private int[] _traceOtherNodeIndex = new int[FirstLength];
+	private int[] _tracePort = RrkScratch.NoInts;
+	private int[] _traceOtherPort = RrkScratch.NoInts;
+	private int[] _traceOtherPortIndex = RrkScratch.NoInts;
+	private int[] _traceOtherNodeIndex = RrkScratch.NoInts;
 
 	public SortByInputModelProcessor(RrkScratch scratch)
 	{

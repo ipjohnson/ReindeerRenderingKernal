@@ -3,6 +3,7 @@ using System.Text;
 using SplashTheMusical.Benchmarks;
 using SplashTheMusical.Layout.Dagre;
 using SplashTheMusical.Layout.Layered;
+using SplashTheMusical.Layout.Rrk;
 
 namespace SplashTheMusical.Tests.Layout;
 
@@ -65,6 +66,27 @@ public class LayeredScratchTests
 		scratch.Size.Should().Be(used);
 		scratch.Clear();
 		scratch.Size.Should().BeLessThan(used);
+	}
+
+	[Test]
+	public void TheNewEngineKeepsItsArraysInTheScratchAndReleaseLetsGoOfTheInput()
+	{
+		var scratch = new DagreScratch();
+		var input = LayoutCases.Get("graph-10").Layered[0];
+		var expected = RrkLayered.Run(input);
+		var first = RrkLayered.Run(input, scratch);
+		var rrk = scratch.Layered!.Rrk;
+		var second = RrkLayered.Run(input, scratch);
+
+		scratch.Layered!.Rrk.Should().BeSameAs(rrk);
+		scratch.Layered!.RrkNodes.Should().HaveCount(11);
+		first.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
+		second.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
+		scratch.Release();
+		scratch.Layered!.RrkNodes.Should().BeEmpty();
+		scratch.HoldsNoGraph.Should().BeTrue();
+		DagreScratch.Unpooled().Layered.Should().BeNull();
+		RrkLayered.Run(input, DagreScratch.Unpooled()).Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
 	}
 
 	[Test]

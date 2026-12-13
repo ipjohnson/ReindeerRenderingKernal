@@ -19,6 +19,7 @@ internal sealed class GreedySwitchHeuristic
 	private readonly GraphInfoHolder _graphData;
 	private readonly CrossingMatrixFiller _crossingMatrixFiller;
 	private SwitchDecider? _switchDecider;
+	private int[] _portPositions = RrkScratch.NoInts;
 	private int _currentNodeOrder;
 	private int _nPorts;
 
@@ -29,6 +30,9 @@ internal sealed class GreedySwitchHeuristic
 		_graphData = graphData;
 		_crossingMatrixFiller = new CrossingMatrixFiller(scratch);
 	}
+
+	/// <summary>Readies the heuristic for a new walk as a new one, keeping its arrays.</summary>
+	public void Reset() => _nPorts = 0;
 
 	/// <summary>
 	/// Switches in the free layer until a walk switches nothing, as <c>minimizeCrossings</c>, which the two-sided type does
@@ -66,7 +70,15 @@ internal sealed class GreedySwitchHeuristic
 	public void InitAtPortLevel() => _nPorts++;
 
 	/// <summary>Makes the port positions the deciders' in-layer counters share, one per port the walk counted.</summary>
-	public void InitAfterTraversal() => _switchDecider = new SwitchDecider(_scratch, new int[_nPorts]);
+	public void InitAfterTraversal()
+	{
+		_portPositions = RrkScratch.GrowInts(_portPositions, _nPorts);
+		Array.Clear(_portPositions, 0, _nPorts);
+		if (_switchDecider == null)
+			_switchDecider = new SwitchDecider(_scratch, _portPositions);
+		else
+			_switchDecider.Reset(_portPositions);
+	}
 
 	private void SetUp(int order, int freeLayerIndex)
 	{

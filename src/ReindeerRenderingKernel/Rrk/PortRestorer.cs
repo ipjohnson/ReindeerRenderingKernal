@@ -34,9 +34,9 @@ internal sealed class PortRestorer
 	private readonly IntComparison _bySLNetFlow;
 	private readonly int[] _targetAreas = new int[4 * Areas];
 	private readonly int[] _sides = new int[3];
-	private int[] _sorted = new int[FirstLength];
-	private int[] _hidden = new int[FirstLength];
-	private int[] _oldPorts = new int[FirstLength];
+	private int[] _sorted = RrkScratch.NoInts;
+	private int[] _hidden = RrkScratch.NoInts;
+	private int[] _oldPorts = RrkScratch.NoInts;
 
 	public PortRestorer(RrkScratch scratch)
 	{

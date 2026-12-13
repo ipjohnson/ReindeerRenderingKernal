@@ -9,8 +9,8 @@ internal sealed class BinaryIndexedTree
 {
 	private const int FirstLength = 16;
 
-	private int[] _binarySums = new int[FirstLength];
-	private int[] _numsPerIndex = new int[FirstLength];
+	private int[] _binarySums = RrkScratch.NoInts;
+	private int[] _numsPerIndex = RrkScratch.NoInts;
 	private int _size;
 	private int _maxNum;
 

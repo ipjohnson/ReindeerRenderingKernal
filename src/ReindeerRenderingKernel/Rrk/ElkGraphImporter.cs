@@ -26,8 +26,8 @@ internal sealed class ElkGraphImporter
 		(1 << (int)NodeLabelPlacement.HCenter) | (1 << (int)NodeLabelPlacement.VTop) | (1 << (int)NodeLabelPlacement.Inside);
 
 	private readonly NodeLabelAndSizeCalculator _sizeCalculator = new NodeLabelAndSizeCalculator();
-	private int[] _nodeAndPortMap = new int[16];
-	private int[] _queue = new int[16];
+	private int[] _nodeAndPortMap = RrkScratch.NoInts;
+	private int[] _queue = RrkScratch.NoInts;
 
 	/// <summary>
 	/// Imports the run whose root is <paramref name="elkgraph"/> into <paramref name="model"/>, which the caller has
@@ -134,6 +134,7 @@ internal sealed class ElkGraphImporter
 
 		index = 0;
 		head = 0;
+		_queue = RrkScratch.GrowInts(_queue, 1);
 		_queue[0] = elkgraph;
 		tail = 1;
 		while (head < tail)

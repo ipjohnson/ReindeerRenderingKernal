@@ -5,38 +5,38 @@ namespace SplashTheMusical.Layout.Rrk;
 internal sealed partial class RrkModel
 {
 	private int _edgeCount;
-	private int[] _edgeSource = new int[FirstLength];
-	private int[] _edgeTarget = new int[FirstLength];
-	private int[] _edgeLabels = new int[FirstLength];
-	private int[] _edgeBendPoints = new int[FirstLength];
-	private int[] _edgeOrigin = new int[FirstLength];
-	private int[] _edgeModelOrder = new int[FirstLength];
-	private int[] _edgeCoordinateOrigin = new int[FirstLength];
-	private bool[] _edgeHasTargetOffset = new bool[FirstLength];
-	private bool[] _edgeReversed = new bool[FirstLength];
-	private int[] _edgeOriginalOppositePort = new int[FirstLength];
-	private int[] _edgeSegments = new int[FirstLength];
-	private int[] _edgeSegmentGraph = new int[FirstLength];
-	private int[] _edgeSegmentType = new int[FirstLength];
-	public double[] EdgeThickness = new double[FirstLength];
-	public double[] EdgeTargetOffsetX = new double[FirstLength];
-	public double[] EdgeTargetOffsetY = new double[FirstLength];
+	private int[] _edgeSource = RrkScratch.NoInts;
+	private int[] _edgeTarget = RrkScratch.NoInts;
+	private int[] _edgeLabels = RrkScratch.NoInts;
+	private int[] _edgeBendPoints = RrkScratch.NoInts;
+	private int[] _edgeOrigin = RrkScratch.NoInts;
+	private int[] _edgeModelOrder = RrkScratch.NoInts;
+	private int[] _edgeCoordinateOrigin = RrkScratch.NoInts;
+	private bool[] _edgeHasTargetOffset = RrkScratch.NoBools;
+	private bool[] _edgeReversed = RrkScratch.NoBools;
+	private int[] _edgeOriginalOppositePort = RrkScratch.NoInts;
+	private int[] _edgeSegments = RrkScratch.NoInts;
+	private int[] _edgeSegmentGraph = RrkScratch.NoInts;
+	private int[] _edgeSegmentType = RrkScratch.NoInts;
+	public double[] EdgeThickness = RrkScratch.NoDoubles;
+	public double[] EdgeTargetOffsetX = RrkScratch.NoDoubles;
+	public double[] EdgeTargetOffsetY = RrkScratch.NoDoubles;
 
 	private int _labelCount;
-	private int[] _labelOrigin = new int[FirstLength];
-	private int[] _labelPlacement = new int[FirstLength];
-	private int[] _labelEndLabelEdge = new int[FirstLength];
-	private bool[] _labelInline = new bool[FirstLength];
-	private int[] _labelSide = new int[FirstLength];
-	private int[] _labelOriginalEdge = new int[FirstLength];
-	public double[] LabelX = new double[FirstLength];
-	public double[] LabelY = new double[FirstLength];
-	public double[] LabelWidth = new double[FirstLength];
-	public double[] LabelHeight = new double[FirstLength];
+	private int[] _labelOrigin = RrkScratch.NoInts;
+	private int[] _labelPlacement = RrkScratch.NoInts;
+	private int[] _labelEndLabelEdge = RrkScratch.NoInts;
+	private bool[] _labelInline = RrkScratch.NoBools;
+	private int[] _labelSide = RrkScratch.NoInts;
+	private int[] _labelOriginalEdge = RrkScratch.NoInts;
+	public double[] LabelX = RrkScratch.NoDoubles;
+	public double[] LabelY = RrkScratch.NoDoubles;
+	public double[] LabelWidth = RrkScratch.NoDoubles;
+	public double[] LabelHeight = RrkScratch.NoDoubles;
 
 	private int _pointCount;
-	public double[] PointX = new double[FirstLength];
-	public double[] PointY = new double[FirstLength];
+	public double[] PointX = RrkScratch.NoDoubles;
+	public double[] PointY = RrkScratch.NoDoubles;
 
 	public int EdgeCount => _edgeCount;
 

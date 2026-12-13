@@ -10,7 +10,7 @@ internal sealed class EndLabelPostprocessor
 	private const int FirstLength = 16;
 
 	private readonly RrkModel _model;
-	private int[] _cellOfLabel = new int[FirstLength];
+	private int[] _cellOfLabel = RrkScratch.NoInts;
 
 	public EndLabelPostprocessor(RrkScratch scratch)
 	{
