@@ -64,6 +64,12 @@ internal sealed partial class RrkModel
 
 	public double[] NodePortAnchorY = new double[FirstLength];
 
+	/// <summary>
+	/// The height of the port an external port dummy stands for, the y of its <c>EXT_PORT_SIZE</c>, which
+	/// <see cref="GraphTransformer"/> does not turn, as ELK does not. Its x is read by no processor.
+	/// </summary>
+	public double[] NodeExtPortHeight = new double[FirstLength];
+
 	/// <summary>Each node's <c>id</c>, a number a processor sets for its own use, 0 for a new node as in Java.</summary>
 	public int[] NodeId = new int[FirstLength];
 
@@ -123,6 +129,7 @@ internal sealed partial class RrkModel
 		NodePortRatioOrPosition[node] = 0.0;
 		NodePortAnchorX[node] = 0.0;
 		NodePortAnchorY[node] = 0.0;
+		NodeExtPortHeight[node] = 0.0;
 		NodeId[node] = 0;
 		_nodeCount = node + 1;
 		return node;
@@ -378,6 +385,7 @@ internal sealed partial class RrkModel
 		NodePortRatioOrPosition[target] = NodePortRatioOrPosition[source];
 		NodePortAnchorX[target] = NodePortAnchorX[source];
 		NodePortAnchorY[target] = NodePortAnchorY[source];
+		NodeExtPortHeight[target] = NodeExtPortHeight[source];
 	}
 
 	/// <summary>
@@ -482,6 +490,7 @@ internal sealed partial class RrkModel
 		NodePortRatioOrPosition = RrkScratch.GrowDoubles(NodePortRatioOrPosition, length);
 		NodePortAnchorX = RrkScratch.GrowDoubles(NodePortAnchorX, length);
 		NodePortAnchorY = RrkScratch.GrowDoubles(NodePortAnchorY, length);
+		NodeExtPortHeight = RrkScratch.GrowDoubles(NodeExtPortHeight, length);
 		NodeId = RrkScratch.GrowInts(NodeId, length);
 	}
 }

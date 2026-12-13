@@ -31,7 +31,7 @@ internal sealed class InnermostNodeMarginCalculator
 	/// <c>NodeMarginCalculator.processNode</c>: the union of the node's box with each label's, each port's and each port
 	/// label's, and the margin on each side as the part of it past the box.
 	/// </summary>
-	private void ProcessNode(RrkModel model, int node)
+	public void ProcessNode(RrkModel model, int node)
 	{
 		var lists = model.Lists;
 		var nodeX = model.NodeX[node];

@@ -69,7 +69,15 @@ internal sealed class OrthogonalRoutingGenerator
 	/// either -1 where there is none, with the first routing slot at <paramref name="startPos"/>, and adds their bend
 	/// points. Returns the number of routing slots, as <c>routeEdges</c>.
 	/// </summary>
-	public int RouteEdges(RrkModel model, int sourceLayer, int targetLayer, JavaRandom random, double startPos)
+	public int RouteEdges(RrkModel model, int sourceLayer, int targetLayer, JavaRandom random, double startPos) =>
+		RouteNodeEdges(model, sourceLayer < 0 ? -1 : model.LayerNodes(sourceLayer), targetLayer < 0 ? -1 : model.LayerNodes(targetLayer), random, startPos);
+
+	/// <summary>
+	/// <c>routeEdges</c> on the nodes of the list <paramref name="sourceNodes"/> and those of the list
+	/// <paramref name="targetNodes"/>, either -1 where there are none, as <c>HierarchicalPortOrthogonalEdgeRouter</c> calls
+	/// it with the nodes of external ports.
+	/// </summary>
+	public int RouteNodeEdges(RrkModel model, int sourceNodes, int targetNodes, JavaRandom random, double startPos)
 	{
 		var segments = Segments;
 		var lists = segments.Lists;
@@ -83,8 +91,8 @@ internal sealed class OrthogonalRoutingGenerator
 
 		var edgeSegments = lists.Create();
 		_edgeSegments = edgeSegments;
-		CreateHyperEdgeSegments(model, sourceLayer, BaseRoutingDirectionStrategy.SourcePortSide(_direction), edgeSegments);
-		CreateHyperEdgeSegments(model, targetLayer, BaseRoutingDirectionStrategy.TargetPortSide(_direction), edgeSegments);
+		CreateHyperEdgeSegments(model, sourceNodes, BaseRoutingDirectionStrategy.SourcePortSide(_direction), edgeSegments);
+		CreateHyperEdgeSegments(model, targetNodes, BaseRoutingDirectionStrategy.TargetPortSide(_direction), edgeSegments);
 		_criticalConflictThreshold = CriticalConflictThresholdFactor * MinimumHorizontalSegmentDistance(edgeSegments);
 
 		var criticalDependencyCount = 0;
@@ -172,15 +180,14 @@ internal sealed class OrthogonalRoutingGenerator
 	private int CompareCoordinates(int left, int right) => JavaMath.Compare(_coordinates[left], _coordinates[right]);
 
 	/// <summary>
-	/// A segment for each port of the layer's nodes on the side that has outgoing edges and no segment yet, in the order
-	/// of the layer and of each node's ports, as <c>createHyperEdgeSegments</c>.
+	/// A segment for each port of the list's nodes on the side that has outgoing edges and no segment yet, in the order
+	/// of the list and of each node's ports, as <c>createHyperEdgeSegments</c>.
 	/// </summary>
-	private void CreateHyperEdgeSegments(RrkModel model, int layer, PortSide portSide, int hyperEdges)
+	private void CreateHyperEdgeSegments(RrkModel model, int nodes, PortSide portSide, int hyperEdges)
 	{
-		if (layer < 0)
+		if (nodes < 0)
 			return;
 		var lists = model.Lists;
-		var nodes = model.LayerNodes(layer);
 		for (var n = 0; n < lists.Count(nodes); n++)
 		{
 			var ports = model.Ports(lists.Get(nodes, n));

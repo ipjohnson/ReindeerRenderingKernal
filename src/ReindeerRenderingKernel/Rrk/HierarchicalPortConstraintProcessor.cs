@@ -14,7 +14,7 @@ namespace SplashTheMusical.Layout.Rrk;
 /// It runs on a graph with <see cref="GraphProperties.ExternalPorts"/>. Mermaid sets no port constraints, so each
 /// nested graph's are <see cref="PortConstraints.Free"/>, as <see cref="CompoundGraphPreprocessor"/> leaves them, and
 /// the processor changes nothing in mermaid's graphs. The dummies it takes out are the graph's
-/// <see cref="RrkModel.ExtPortReplacedDummies"/>, which <c>HierarchicalPortOrthogonalEdgeRouter</c> puts back.
+/// <see cref="RrkModel.ExtPortReplacedDummies"/>, which <see cref="HierarchicalPortOrthogonalEdgeRouter"/> puts back.
 /// </remarks>
 internal sealed class HierarchicalPortConstraintProcessor
 {
