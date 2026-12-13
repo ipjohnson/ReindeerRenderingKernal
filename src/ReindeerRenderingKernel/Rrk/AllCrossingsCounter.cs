@@ -20,12 +20,13 @@ internal sealed class AllCrossingsCounter
 {
 	private readonly RrkScratch _scratch;
 	private readonly RrkModel _model;
-	private readonly bool[] _hasHyperEdgesEastOfIndex;
+	private bool[] _hasHyperEdgesEastOfIndex = RrkScratch.NoBools;
 
 	/// <summary>Each layer's number of in-layer edges, which ELK gives <c>HyperedgeCrossingsCounter</c>.</summary>
-	private readonly int[] _inLayerEdgeCounts;
+	private int[] _inLayerEdgeCounts = RrkScratch.NoInts;
 
-	private readonly bool[] _hasNorthSouthPorts;
+	private bool[] _hasNorthSouthPorts = RrkScratch.NoBools;
+	private int[] _portPositions = RrkScratch.NoInts;
 	private CrossingsCounter? _crossingCounter;
 	private int _nPorts;
 
@@ -34,10 +35,26 @@ internal sealed class AllCrossingsCounter
 	{
 		_scratch = scratch;
 		_model = scratch.Model;
+		Reset(currentOrder);
+	}
+
+	/// <summary>A counter to <see cref="Reset"/> before use.</summary>
+	public AllCrossingsCounter(RrkScratch scratch)
+	{
+		_scratch = scratch;
+		_model = scratch.Model;
+	}
+
+	/// <summary>Readies the counter for <paramref name="currentOrder"/> as a new one, keeping its arrays.</summary>
+	public void Reset(int currentOrder)
+	{
 		var layers = _model.Lists.Count(currentOrder);
-		_inLayerEdgeCounts = new int[layers];
-		_hasNorthSouthPorts = new bool[layers];
-		_hasHyperEdgesEastOfIndex = new bool[layers];
+		_inLayerEdgeCounts = RrkScratch.GrowInts(_inLayerEdgeCounts, layers);
+		_hasNorthSouthPorts = RrkScratch.GrowBools(_hasNorthSouthPorts, layers);
+		_hasHyperEdgesEastOfIndex = RrkScratch.GrowBools(_hasHyperEdgesEastOfIndex, layers);
+		Array.Clear(_inLayerEdgeCounts, 0, layers);
+		Array.Clear(_hasNorthSouthPorts, 0, layers);
+		Array.Clear(_hasHyperEdgesEastOfIndex, 0, layers);
 		_nPorts = 0;
 	}
 
@@ -109,7 +126,11 @@ internal sealed class AllCrossingsCounter
 
 	public void InitAfterTraversal()
 	{
-		var portPos = new int[_nPorts];
-		_crossingCounter = new CrossingsCounter(_scratch, portPos);
+		_portPositions = RrkScratch.GrowInts(_portPositions, _nPorts);
+		Array.Clear(_portPositions, 0, _nPorts);
+		if (_crossingCounter == null)
+			_crossingCounter = new CrossingsCounter(_scratch, _portPositions);
+		else
+			_crossingCounter.Reset(_portPositions);
 	}
 }

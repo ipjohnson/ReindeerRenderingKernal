@@ -21,7 +21,7 @@ internal sealed class HyperEdgeCycleDetector
 {
 	private const int FirstLength = 16;
 
-	private bool[] _unprocessed = new bool[FirstLength];
+	private bool[] _unprocessed = RrkScratch.NoBools;
 	private int _unprocessedCount;
 	private int _sources;
 	private int _sourcesHead;

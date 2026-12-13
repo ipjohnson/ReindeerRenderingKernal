@@ -15,8 +15,8 @@ internal sealed class HierarchicalPortDummySizeProcessor
 {
 	private const int FirstLength = 16;
 
-	private int[] _northernDummies = new int[FirstLength];
-	private int[] _southernDummies = new int[FirstLength];
+	private int[] _northernDummies = RrkScratch.NoInts;
+	private int[] _southernDummies = RrkScratch.NoInts;
 
 	public void Process(RrkModel model, int graph)
 	{

@@ -15,7 +15,7 @@ internal sealed class InvertedPortProcessor
 {
 	private const int FirstLength = 16;
 
-	private int[] _edges = new int[FirstLength];
+	private int[] _edges = RrkScratch.NoInts;
 
 	public void Process(RrkModel model, int graph)
 	{

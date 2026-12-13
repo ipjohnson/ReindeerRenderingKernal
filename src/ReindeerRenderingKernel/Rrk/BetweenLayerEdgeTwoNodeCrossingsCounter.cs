@@ -37,22 +37,22 @@ internal sealed class BetweenLayerEdgeTwoNodeCrossingsCounter
 	private int _lowerUpperCrossings;
 	private int _upperAdjacencies;
 	private int _lowerAdjacencies;
-	private int[] _portPositions = new int[FirstLength];
+	private int[] _portPositions = RrkScratch.NoInts;
 
 	private readonly bool[] _sideMade = new bool[2];
-	private int[] _listStart = new int[FirstLength];
-	private int[] _listEntries = new int[FirstLength];
-	private int[] _listSize = new int[FirstLength];
-	private int[] _listCurrentSize = new int[FirstLength];
-	private int[] _listCurrentIndex = new int[FirstLength];
+	private int[] _listStart = RrkScratch.NoInts;
+	private int[] _listEntries = RrkScratch.NoInts;
+	private int[] _listSize = RrkScratch.NoInts;
+	private int[] _listCurrentSize = RrkScratch.NoInts;
+	private int[] _listCurrentIndex = RrkScratch.NoInts;
 
 	private int _entryCount;
-	private int[] _position = new int[FirstLength];
-	private int[] _cardinality = new int[FirstLength];
-	private int[] _currentCardinality = new int[FirstLength];
-	private int[] _sorted = new int[FirstLength];
-	private int[] _sortedPosition = new int[FirstLength];
-	private int[] _sortedCardinality = new int[FirstLength];
+	private int[] _position = RrkScratch.NoInts;
+	private int[] _cardinality = RrkScratch.NoInts;
+	private int[] _currentCardinality = RrkScratch.NoInts;
+	private int[] _sorted = RrkScratch.NoInts;
+	private int[] _sortedPosition = RrkScratch.NoInts;
+	private int[] _sortedCardinality = RrkScratch.NoInts;
 
 	public BetweenLayerEdgeTwoNodeCrossingsCounter(RrkScratch scratch)
 	{

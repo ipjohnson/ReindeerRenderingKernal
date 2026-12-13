@@ -17,6 +17,7 @@ internal sealed class GreedyPortDistributor
 	private readonly RrkScratch _scratch;
 	private readonly RrkModel _model;
 	private CrossingsCounter? _crossingsCounter;
+	private int[] _portPositions = RrkScratch.NoInts;
 	private int _nPorts;
 
 	public GreedyPortDistributor(RrkScratch scratch)
@@ -24,6 +25,9 @@ internal sealed class GreedyPortDistributor
 		_scratch = scratch;
 		_model = scratch.Model;
 	}
+
+	/// <summary>Readies the distributor for a new walk as a new one, keeping its arrays.</summary>
+	public void Reset() => _nPorts = 0;
 
 	/// <summary>Distributes the ports of the layer's nodes on the side the sweep comes from, as <c>distributePortsWhileSweeping</c>.</summary>
 	public bool DistributePortsWhileSweeping(int nodeOrder, int currentIndex, bool isForwardSweep)
@@ -39,7 +43,15 @@ internal sealed class GreedyPortDistributor
 		_nPorts += lists.Count(model.Ports(lists.Get(lists.Get(nodeOrder, l), n)));
 	}
 
-	public void InitAfterTraversal() => _crossingsCounter = new CrossingsCounter(_scratch, new int[_nPorts]);
+	public void InitAfterTraversal()
+	{
+		_portPositions = RrkScratch.GrowInts(_portPositions, _nPorts);
+		Array.Clear(_portPositions, 0, _nPorts);
+		if (_crossingsCounter == null)
+			_crossingsCounter = new CrossingsCounter(_scratch, _portPositions);
+		else
+			_crossingsCounter.Reset(_portPositions);
+	}
 
 	private bool DistributePortsInLayer(int nodeOrder, int currentIndex, bool isForwardSweep)
 	{

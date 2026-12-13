@@ -19,7 +19,10 @@ public sealed class RrkScratchTests
 		grown[3].Should().Be(7);
 		twice.Length.Should().Be(128);
 		twice[3].Should().Be(7);
-		RrkScratch.GrowInts([], 1).Length.Should().Be(16);
+		RrkScratch.GrowInts(RrkScratch.NoInts, 1).Length.Should().Be(4);
+		RrkScratch.GrowInts(RrkScratch.NoInts, 5).Length.Should().Be(8);
+		RrkScratch.NoInts.Should().BeEmpty();
+		ReferenceEquals(RrkScratch.GrowInts(RrkScratch.NoInts, 0), RrkScratch.NoInts).Should().BeTrue();
 	}
 
 	[VerifyTest]

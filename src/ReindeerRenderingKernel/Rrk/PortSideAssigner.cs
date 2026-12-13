@@ -28,7 +28,7 @@ internal sealed class PortSideAssigner
 	private readonly RrkModel _model;
 	private readonly IntComparison _byPortCountDescending;
 	private readonly IntComparison _byNetFlow;
-	private int[] _loops = new int[FirstLength];
+	private int[] _loops = RrkScratch.NoInts;
 
 	public PortSideAssigner(RrkScratch scratch)
 	{

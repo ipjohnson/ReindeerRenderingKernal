@@ -17,10 +17,10 @@ internal sealed class SweepCopy
 
 	private readonly RrkModel _model;
 	private int _layerCount;
-	private int[] _layerStart = new int[FirstLength];
-	private int[] _nodes = new int[FirstLength];
-	private int[] _portStart = new int[FirstLength];
-	private int[] _ports = new int[FirstLength];
+	private int[] _layerStart = RrkScratch.NoInts;
+	private int[] _nodes = RrkScratch.NoInts;
+	private int[] _portStart = RrkScratch.NoInts;
+	private int[] _ports = RrkScratch.NoInts;
 
 	public SweepCopy(RrkModel model)
 	{

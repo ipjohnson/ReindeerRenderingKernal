@@ -22,25 +22,25 @@ internal sealed partial class HyperEdgeSegments
 	/// <summary>The lists of the segments' ports, coordinates and dependencies, and the lists of their users.</summary>
 	public readonly RrkLists Lists = new RrkLists();
 
-	private double[] _values = new double[FirstLength];
+	private double[] _values = RrkScratch.NoDoubles;
 	private int _valueCount;
 
 	private int _segmentCount;
-	private int[] _ports = new int[FirstLength];
-	private int[] _mark = new int[FirstLength];
-	private int[] _routingSlot = new int[FirstLength];
-	private double[] _start = new double[FirstLength];
-	private double[] _end = new double[FirstLength];
-	private int[] _incoming = new int[FirstLength];
-	private int[] _outgoing = new int[FirstLength];
-	private int[] _outgoingDependencies = new int[FirstLength];
-	private int[] _incomingDependencies = new int[FirstLength];
-	private int[] _outWeight = new int[FirstLength];
-	private int[] _criticalOutWeight = new int[FirstLength];
-	private int[] _inWeight = new int[FirstLength];
-	private int[] _criticalInWeight = new int[FirstLength];
-	private int[] _splitPartner = new int[FirstLength];
-	private int[] _splitBy = new int[FirstLength];
+	private int[] _ports = RrkScratch.NoInts;
+	private int[] _mark = RrkScratch.NoInts;
+	private int[] _routingSlot = RrkScratch.NoInts;
+	private double[] _start = RrkScratch.NoDoubles;
+	private double[] _end = RrkScratch.NoDoubles;
+	private int[] _incoming = RrkScratch.NoInts;
+	private int[] _outgoing = RrkScratch.NoInts;
+	private int[] _outgoingDependencies = RrkScratch.NoInts;
+	private int[] _incomingDependencies = RrkScratch.NoInts;
+	private int[] _outWeight = RrkScratch.NoInts;
+	private int[] _criticalOutWeight = RrkScratch.NoInts;
+	private int[] _inWeight = RrkScratch.NoInts;
+	private int[] _criticalInWeight = RrkScratch.NoInts;
+	private int[] _splitPartner = RrkScratch.NoInts;
+	private int[] _splitBy = RrkScratch.NoInts;
 
 	/// <summary>The number of segments made since the last <see cref="Reset"/>.</summary>
 	public int SegmentCount => _segmentCount;

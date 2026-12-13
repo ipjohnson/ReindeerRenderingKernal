@@ -21,13 +21,13 @@ internal sealed class CrossingsCounter
 
 	private readonly RrkScratch _scratch;
 	private readonly RrkModel _model;
-	private readonly int[] _portPositions;
+	private int[] _portPositions;
 	private readonly BinaryIndexedTree _indexTree = new BinaryIndexedTree(0);
 	private readonly IntComparison _comparePositions;
-	private int[] _ends = new int[FirstLength];
+	private int[] _ends = RrkScratch.NoInts;
 	private int _endCount;
-	private int[] _nodeCardinalities = new int[FirstLength];
-	private int[] _ports = new int[FirstLength];
+	private int[] _nodeCardinalities = RrkScratch.NoInts;
+	private int[] _ports = RrkScratch.NoInts;
 	private int _portCount;
 	private int _upperLowerCrossings;
 	private int _lowerUpperCrossings;
@@ -40,6 +40,9 @@ internal sealed class CrossingsCounter
 		_portPositions = portPositions;
 		_comparePositions = ComparePositions;
 	}
+
+	/// <summary>Counts with <paramref name="portPositions"/> from now on, as a new counter over them would.</summary>
+	public void Reset(int[] portPositions) => _portPositions = portPositions;
 
 	/// <summary>The crossings in the order before the switch of the last count in both orders.</summary>
 	public int UpperLowerCrossings => _upperLowerCrossings;

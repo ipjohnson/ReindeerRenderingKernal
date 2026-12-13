@@ -30,15 +30,15 @@ internal sealed class RectangleStripOverlapRemover
 	private double _startCoordinate;
 
 	private int _count;
-	private int[] _cell = new int[FirstLength];
-	private double[] _x = new double[FirstLength];
-	private double[] _y = new double[FirstLength];
-	private double[] _width = new double[FirstLength];
-	private double[] _height = new double[FirstLength];
-	private int[] _overlapping = new int[FirstLength];
-	private bool[] _placed = new bool[FirstLength];
-	private int[] _nodes = new int[FirstLength];
-	private int[] _intersecting = new int[FirstLength];
+	private int[] _cell = RrkScratch.NoInts;
+	private double[] _x = RrkScratch.NoDoubles;
+	private double[] _y = RrkScratch.NoDoubles;
+	private double[] _width = RrkScratch.NoDoubles;
+	private double[] _height = RrkScratch.NoDoubles;
+	private int[] _overlapping = RrkScratch.NoInts;
+	private bool[] _placed = RrkScratch.NoBools;
+	private int[] _nodes = RrkScratch.NoInts;
+	private int[] _intersecting = RrkScratch.NoInts;
 
 	public RectangleStripOverlapRemover()
 	{

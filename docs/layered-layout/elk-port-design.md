@@ -512,10 +512,14 @@ The engine keeps these rules of its own, which the subset alone does not hold. R
 
 ### Memory
 
-The engine reuses its memory through one object, `RrkScratch`, that `LayeredScratch` holds and that a `DagreScratch`
-carries as today, so the caller's `MermaidBufferPool` keeps it between calls. The model is held as arrays indexed by
+The engine reuses its memory through one object, `RrkScratch`, that `RrkBuffers` holds in a `DagreScratch`'s engine
+slot, so the caller's `MermaidBufferPool` keeps it between calls. It is not a field of the current engine's
+`LayeredScratch`, because a render whose scratch the pool trims makes that one again, and its bytes are held to the
+line. The model is held as arrays indexed by
 element id: the nodes' types, layers, positions, sizes and margins in `int[]` and `double[]`, the ports and edges the
-same way, and each list as an `int[]` with a count. `RrkScratch` grows an array by doubling and never shrinks it. A run
+same way, and each list as an `int[]` with a count. An array starts as one of the empty arrays `RrkScratch.NoInts`,
+`NoDoubles` and `NoBools`, first grows to 4, and then grows by doubling and never shrinks. An array of several values
+per element, such as a node's four margins, grows with the element arrays to their length times that number. A run
 resets the counts, not the arrays. A phase that needs working arrays, such as the four layouts of `BKNodePlacer` or the
 crossing counter's tree, takes them from the scratch. Node and port objects are not allocated per call. The arrays map to
 JavaScript's `Float64Array` and `Int32Array` and Dart's `Float64List` and `Int32List`.
@@ -780,3 +784,28 @@ Row 27 met its target: both `elk.box` calls are exact, and both cases pass L3. `
 `BoxLayoutProvider` in place of copying it from the recording, so the import and driver tests run it too. Until row 29,
 STM draws a graph with a box node through `RrkBoxRuns`, which runs the box runs on the new engine and the layered parts
 round them on the current one. It makes an `RrkScratch` per call, which row 28 moves into the pooled scratch.
+
+Row 28 met its target for bytes: with the new engine in place of the current one, every row of `mise run
+layered-budget` allocates fewer bytes than the dagre port under JIT and native AOT, and the two `flowchart-medium`
+bytes rows of `layered-over-budget.txt` are gone. `RrkLayered.Run` lays out an input whole on the `RrkBuffers` of a
+`DagreScratch`'s engine slot. A slot that holds the other engine's buffers gives null, and that engine lays out with
+new buffers, so `RrkBoxRuns`, which runs both engines on one scratch, keeps an `RrkScratch` per call until row 29. With a reused scratch a layout allocates
+only its output, the boxed enumerators of the input and a few delegates and `JavaLong`s: 688 B on `nodes-2` against
+the dagre port's 2,728 B, and 363,512 B on `graph-1000` against 3,488,880 B under AOT. P3 keeps each graph's
+`GraphInfoHolder`, with its counter, decider, distributor, resolver and heuristic, at its index from one call to the
+next, and resets it as ELK's constructor makes one, with the same draw. A new scratch makes no array until a run asks:
+every array field starts as an empty array of `RrkScratch` and first grows to 4, so `nodes-2` takes 34,280 B under AOT against
+37,576 B. `TransitiveOrdering` holds its rows as bits, 32 to an `int`, so the model order sort of a layer of 100 nodes
+no longer takes the cube of its count in flags. `LayeredStages` measures the import, the five phases, the slots of
+intermediate processors round them, the export and the output inside whole layouts, from `ElkLayered.Observe`. No
+layout number changed: `RrkRunTests` holds every recorded call to the driver's numbers with new buffers and with one
+scratch that every call before it used.
+
+For time the target holds through the list. 28 rows of `layered-over-budget.txt` hold the engine to a ratio over 1,
+each with its cause under #727. The edge-free graphs of 2 to 10 nodes take 1.02 to 1.77 of the dagre port's time,
+because ELK's driver runs every processor of each graph's list whatever the graph's size. `graph-100` with a reused
+scratch takes 1.61 under AOT and 1.84 under JIT, and `flowchart-large` with one about 1.1, because P3's seven
+randomized tries with their crossing counts take most of the layout. `nodes-100` takes about 1.27 with a reused
+scratch, from the model order sort of its one layer. Every other row, `graph-1000` and the three recorded flowcharts
+without a reused scratch among them, is within the dagre port's time. The ratios are those of two runs on a shared
+macOS machine, the larger of the two for each row, and CI's `benchmarks` job judges them on its own runner.

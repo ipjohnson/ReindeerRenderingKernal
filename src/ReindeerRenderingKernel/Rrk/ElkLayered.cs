@@ -63,9 +63,9 @@ internal sealed class ElkLayered
 	/// <summary>P4, whose layouts a test reads.</summary>
 	public readonly BKNodePlacer NodePlacer;
 
-	private int[] _graphs = new int[FirstLength];
-	private int[] _search = new int[FirstLength];
-	private int[] _positions = new int[FirstLength];
+	private int[] _graphs = RrkScratch.NoInts;
+	private int[] _search = RrkScratch.NoInts;
+	private int[] _positions = RrkScratch.NoInts;
 
 	private bool _stopping;
 	private bool _stopped;
@@ -76,9 +76,9 @@ internal sealed class ElkLayered
 
 	private bool _tracing;
 	private int _traceCount;
-	private int[] _traceGraph = new int[FirstLength];
-	private int[] _traceProcessor = new int[FirstLength];
-	private int[] _traceSideSelection = new int[FirstLength];
+	private int[] _traceGraph = RrkScratch.NoInts;
+	private int[] _traceProcessor = RrkScratch.NoInts;
+	private int[] _traceSideSelection = RrkScratch.NoInts;
 
 	public ElkLayered(RrkScratch scratch)
 	{

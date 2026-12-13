@@ -13,11 +13,11 @@ internal sealed class SelfLoopPort
 
 	private readonly RrkModel _model;
 	private int _count;
-	private int[] _lPort = new int[FirstLength];
-	private bool[] _hadOnlySelfLoops = new bool[FirstLength];
-	private bool[] _hidden = new bool[FirstLength];
-	private int[] _incoming = new int[FirstLength];
-	private int[] _outgoing = new int[FirstLength];
+	private int[] _lPort = RrkScratch.NoInts;
+	private bool[] _hadOnlySelfLoops = RrkScratch.NoBools;
+	private bool[] _hidden = RrkScratch.NoBools;
+	private int[] _incoming = RrkScratch.NoInts;
+	private int[] _outgoing = RrkScratch.NoInts;
 
 	public SelfLoopPort(RrkModel model)
 	{

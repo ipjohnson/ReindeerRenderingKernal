@@ -11,6 +11,18 @@ internal sealed class RrkScratch
 {
 	private const int FirstLength = 16;
 
+	/// <summary>The length an empty array first grows to.</summary>
+	private const int FirstGrowth = 4;
+
+	/// <summary>The array of no ints, which an array field holds until <see cref="GrowInts"/> first grows it.</summary>
+	public static readonly int[] NoInts = [];
+
+	/// <summary>The array of no doubles, which an array field holds until <see cref="GrowDoubles"/> first grows it.</summary>
+	public static readonly double[] NoDoubles = [];
+
+	/// <summary>The array of no bools, which an array field holds until <see cref="GrowBools"/> first grows it.</summary>
+	public static readonly bool[] NoBools = [];
+
 	private int[] _sort = new int[FirstLength];
 
 	/// <summary>The graph model of a run, which the run resets and fills.</summary>
@@ -85,7 +97,7 @@ internal sealed class RrkScratch
 
 	private static int GrownLength(int current, int length)
 	{
-		var grown = current < FirstLength ? FirstLength : current;
+		var grown = current < FirstGrowth ? FirstGrowth : current;
 		while (grown < length)
 			grown *= 2;
 		return grown;

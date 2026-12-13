@@ -12,10 +12,10 @@ internal sealed class SelfLoopEdge
 
 	private readonly RrkModel _model;
 	private int _count;
-	private int[] _lEdge = new int[FirstLength];
-	private int[] _hyperLoop = new int[FirstLength];
-	private int[] _source = new int[FirstLength];
-	private int[] _target = new int[FirstLength];
+	private int[] _lEdge = RrkScratch.NoInts;
+	private int[] _hyperLoop = RrkScratch.NoInts;
+	private int[] _source = RrkScratch.NoInts;
+	private int[] _target = RrkScratch.NoInts;
 
 	public SelfLoopEdge(RrkModel model)
 	{

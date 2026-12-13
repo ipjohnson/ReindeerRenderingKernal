@@ -40,13 +40,13 @@ internal sealed class LayerSweepCrossingMinimizer
 	private readonly RrkScratch _scratch;
 	private readonly RrkModel _model;
 	private readonly CrossMinType _crossMinType;
-	private GraphInfoHolder[] _graphInfoHolders = new GraphInfoHolder[FirstLength];
+	private GraphInfoHolder?[] _graphInfoHolders = new GraphInfoHolder?[FirstLength];
 	private int _holderCount;
-	private int[] _holderOfGraph = new int[FirstLength];
-	private int[] _graphsToSweepOn = new int[FirstLength];
+	private int[] _holderOfGraph = RrkScratch.NoInts;
+	private int[] _graphsToSweepOn = RrkScratch.NoInts;
 	private int _sweepCount;
-	private bool[] _orderChanged = new bool[FirstLength];
-	private int[] _sortedDummies = new int[FirstLength];
+	private bool[] _orderChanged = RrkScratch.NoBools;
+	private int[] _sortedDummies = RrkScratch.NoInts;
 	private JavaRandom? _random;
 	private JavaLong? _randomSeed;
 
@@ -136,16 +136,25 @@ internal sealed class LayerSweepCrossingMinimizer
 		var parent = model.ParentNode(graph);
 		var parentGraphData = parent < 0 ? null : _graphInfoHolders[_holderOfGraph[model.NodeGraph(parent)]];
 		_holderOfGraph[graph] = index;
-		var gData = new GraphInfoHolder(_scratch, graph, _crossMinType, parentGraphData);
 		if (index == _graphInfoHolders.Length)
 		{
-			var grown = new GraphInfoHolder[index * 2];
+			var grown = new GraphInfoHolder?[index * 2];
 			for (var g = 0; g < index; g++)
 				grown[g] = _graphInfoHolders[g]!;
 			_graphInfoHolders = grown;
 		}
 
-		_graphInfoHolders[index] = gData;
+		var gData = _graphInfoHolders[index];
+		if (gData == null)
+		{
+			gData = new GraphInfoHolder(_scratch, graph, _crossMinType, parentGraphData);
+			_graphInfoHolders[index] = gData;
+		}
+		else
+		{
+			gData.Reset(graph, parentGraphData);
+		}
+
 		_orderChanged = RrkScratch.GrowBools(_orderChanged, index + 1);
 		_orderChanged[index] = false;
 		_holderCount = index + 1;

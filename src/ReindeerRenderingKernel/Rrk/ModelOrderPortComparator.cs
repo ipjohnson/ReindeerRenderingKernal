@@ -19,13 +19,13 @@ internal sealed class ModelOrderPortComparator
 
 	private readonly RrkModel _model;
 	private readonly TransitiveOrdering _ordering = new TransitiveOrdering();
-	private int[] _previousLayer = new int[FirstLength];
+	private int[] _previousLayer = RrkScratch.NoInts;
 	private int _previousCount;
 
 	private bool _hasTargetNodeModelOrder;
-	private int[] _targetNodeModelOrder = new int[FirstLength];
-	private bool[] _hasTargetNode = new bool[FirstLength];
-	private int[] _targetNodes = new int[FirstLength];
+	private int[] _targetNodeModelOrder = RrkScratch.NoInts;
+	private bool[] _hasTargetNode = RrkScratch.NoBools;
+	private int[] _targetNodes = RrkScratch.NoInts;
 	private int _targetCount;
 
 	public ModelOrderPortComparator(RrkModel model)

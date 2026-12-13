@@ -22,12 +22,12 @@ internal sealed class SelfLoopHolder
 
 	private readonly RrkModel _model;
 	private int _count;
-	private int[] _node = new int[FirstLength];
-	private int[] _hyperLoops = new int[FirstLength];
-	private int[] _ports = new int[FirstLength];
-	private bool[] _portsHidden = new bool[FirstLength];
-	private int[] _routingSlotCount = new int[FirstLength * Sides];
-	private int[] _queue = new int[FirstLength];
+	private int[] _node = RrkScratch.NoInts;
+	private int[] _hyperLoops = RrkScratch.NoInts;
+	private int[] _ports = RrkScratch.NoInts;
+	private bool[] _portsHidden = RrkScratch.NoBools;
+	private int[] _routingSlotCount = RrkScratch.NoInts;
+	private int[] _queue = RrkScratch.NoInts;
 
 	public SelfLoopHolder(RrkModel model)
 	{
@@ -68,7 +68,7 @@ internal sealed class SelfLoopHolder
 			_hyperLoops = RrkScratch.GrowInts(_hyperLoops, holder + 1);
 			_ports = RrkScratch.GrowInts(_ports, holder + 1);
 			_portsHidden = RrkScratch.GrowBools(_portsHidden, holder + 1);
-			_routingSlotCount = RrkScratch.GrowInts(_routingSlotCount, (holder + 1) * Sides);
+			_routingSlotCount = RrkScratch.GrowInts(_routingSlotCount, _node.Length * Sides);
 		}
 
 		var model = _model;

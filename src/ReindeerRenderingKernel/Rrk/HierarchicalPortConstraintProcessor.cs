@@ -29,8 +29,8 @@ internal sealed class HierarchicalPortConstraintProcessor
 	private readonly RrkScratch _scratch;
 	private readonly RrkModel _model;
 	private readonly IntComparison _compareNodes;
-	private int[] _nodes = new int[FirstLength];
-	private int[] _newDummyNodes = new int[FirstLength];
+	private int[] _nodes = RrkScratch.NoInts;
+	private int[] _newDummyNodes = RrkScratch.NoInts;
 
 	public HierarchicalPortConstraintProcessor(RrkScratch scratch)
 	{

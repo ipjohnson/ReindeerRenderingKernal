@@ -27,7 +27,7 @@ internal sealed class BarycenterHeuristic
 	private readonly RrkScratch _scratch;
 	private readonly RrkModel _model;
 	private readonly ForsterConstraintResolver _constraintResolver;
-	private readonly JavaRandom _random;
+	private JavaRandom _random;
 	private readonly AbstractBarycenterPortDistributor _portDistributor;
 	private readonly IntComparison _compareStates;
 	private double[] _portRanks;
@@ -41,6 +41,13 @@ internal sealed class BarycenterHeuristic
 		_portDistributor = portDistributor;
 		_portRanks = portDistributor.PortRanks;
 		_compareStates = CompareStates;
+	}
+
+	/// <summary>Readies the heuristic to draw from <paramref name="random"/> as a new one over its resolver and distributor.</summary>
+	public void Reset(JavaRandom random)
+	{
+		_random = random;
+		_portRanks = _portDistributor.PortRanks;
 	}
 
 	/// <summary>

@@ -24,11 +24,11 @@ internal sealed class EndLabelPreprocessor
 	private readonly RectangleStripOverlapRemover _overlapRemover = new RectangleStripOverlapRemover();
 	private RrkScratch? _scratch;
 	private RrkModel? _model;
-	private int[] _portLabelCells = new int[FirstLength];
-	private int[] _portLabels = new int[FirstLength];
+	private int[] _portLabelCells = RrkScratch.NoInts;
+	private int[] _portLabels = RrkScratch.NoInts;
 
 	/// <summary>The labels the last <see cref="GatherLabels"/> found, the first <see cref="LabelCount"/> of them.</summary>
-	public int[] Labels = new int[FirstLength];
+	public int[] Labels = RrkScratch.NoInts;
 
 	public int LabelCount;
 

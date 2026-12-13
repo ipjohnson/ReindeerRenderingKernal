@@ -10,8 +10,8 @@ internal sealed class InLayerConstraintProcessor
 {
 	private const int FirstLength = 16;
 
-	private int[] _nodes = new int[FirstLength];
-	private int[] _bottom = new int[FirstLength];
+	private int[] _nodes = RrkScratch.NoInts;
+	private int[] _bottom = RrkScratch.NoInts;
 
 	public void Process(RrkModel model, int graph)
 	{

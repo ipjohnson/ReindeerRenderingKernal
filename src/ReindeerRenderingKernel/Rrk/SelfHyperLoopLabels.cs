@@ -20,23 +20,23 @@ internal sealed class SelfHyperLoopLabels
 
 	private readonly RrkModel _model;
 	private int _count;
-	private int[] _labels = new int[FirstLength];
-	private int[] _id = new int[FirstLength];
-	private int[] _direction = new int[FirstLength];
-	private double[] _labelLabelSpacing = new double[FirstLength];
-	private int[] _side = new int[FirstLength];
-	private int[] _alignment = new int[FirstLength];
-	private int[] _alignmentReference = new int[FirstLength];
+	private int[] _labels = RrkScratch.NoInts;
+	private int[] _id = RrkScratch.NoInts;
+	private int[] _direction = RrkScratch.NoInts;
+	private double[] _labelLabelSpacing = RrkScratch.NoDoubles;
+	private int[] _side = RrkScratch.NoInts;
+	private int[] _alignment = RrkScratch.NoInts;
+	private int[] _alignmentReference = RrkScratch.NoInts;
 
 	/// <summary>The width of the box each one needs for its labels.</summary>
-	public double[] SizeX = new double[FirstLength];
+	public double[] SizeX = RrkScratch.NoDoubles;
 
-	public double[] SizeY = new double[FirstLength];
+	public double[] SizeY = RrkScratch.NoDoubles;
 
 	/// <summary>The box's top left corner relative to the node, which the placer and the router set.</summary>
-	public double[] PositionX = new double[FirstLength];
+	public double[] PositionX = RrkScratch.NoDoubles;
 
-	public double[] PositionY = new double[FirstLength];
+	public double[] PositionY = RrkScratch.NoDoubles;
 
 	public SelfHyperLoopLabels(RrkModel model)
 	{

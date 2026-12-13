@@ -19,19 +19,19 @@ internal sealed class BKCompactor
 	private RrkModel? _model;
 	private int _graph;
 
-	private int[] _classOf = new int[FirstLength];
+	private int[] _classOf = RrkScratch.NoInts;
 	private int _classCount;
-	private int[] _classNode = new int[FirstLength];
-	private double[] _classShift = new double[FirstLength];
-	private bool[] _classHasShift = new bool[FirstLength];
-	private int[] _classIndegree = new int[FirstLength];
-	private int[] _classFirstEdge = new int[FirstLength];
-	private int[] _classLastEdge = new int[FirstLength];
+	private int[] _classNode = RrkScratch.NoInts;
+	private double[] _classShift = RrkScratch.NoDoubles;
+	private bool[] _classHasShift = RrkScratch.NoBools;
+	private int[] _classIndegree = RrkScratch.NoInts;
+	private int[] _classFirstEdge = RrkScratch.NoInts;
+	private int[] _classLastEdge = RrkScratch.NoInts;
 	private int _classEdgeCount;
-	private int[] _edgeTarget = new int[FirstLength];
-	private double[] _edgeSeparation = new double[FirstLength];
-	private int[] _edgeNext = new int[FirstLength];
-	private int[] _sinks = new int[FirstLength];
+	private int[] _edgeTarget = RrkScratch.NoInts;
+	private double[] _edgeSeparation = RrkScratch.NoDoubles;
+	private int[] _edgeNext = RrkScratch.NoInts;
+	private int[] _sinks = RrkScratch.NoInts;
 
 	public BKCompactor(NeighborhoodInformation ni)
 	{

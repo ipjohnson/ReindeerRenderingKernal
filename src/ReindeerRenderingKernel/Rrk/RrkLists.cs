@@ -15,11 +15,11 @@ internal sealed class RrkLists
 	/// The items of every list. A list's items start at <see cref="Start"/>. An add may replace the array, so a caller
 	/// reads it again after one.
 	/// </summary>
-	public int[] Items = new int[64];
+	public int[] Items = RrkScratch.NoInts;
 
-	private int[] _start = new int[16];
-	private int[] _count = new int[16];
-	private int[] _room = new int[16];
+	private int[] _start = RrkScratch.NoInts;
+	private int[] _count = RrkScratch.NoInts;
+	private int[] _room = RrkScratch.NoInts;
 	private int _lists;
 	private int _used;
 

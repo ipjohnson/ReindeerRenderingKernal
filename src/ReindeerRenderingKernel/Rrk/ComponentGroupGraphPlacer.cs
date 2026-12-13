@@ -123,7 +123,7 @@ internal sealed class ComponentGroupGraphPlacer
 	];
 
 	/// <summary>The group of the component at each index of the list being combined.</summary>
-	private int[] _groupOf = new int[16];
+	private int[] _groupOf = RrkScratch.NoInts;
 
 	private int _groupCount;
 

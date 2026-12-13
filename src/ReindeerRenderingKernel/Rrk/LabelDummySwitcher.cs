@@ -15,19 +15,19 @@ internal sealed class LabelDummySwitcher
 	private const int FirstLength = 16;
 
 	private int _infoCount;
-	private int[] _labelDummy = new int[FirstLength];
-	private int[] _leftStart = new int[FirstLength];
-	private int[] _leftCount = new int[FirstLength];
-	private int[] _rightStart = new int[FirstLength];
-	private int[] _rightCount = new int[FirstLength];
-	private int[] _leftmostLayerId = new int[FirstLength];
-	private int[] _rightmostLayerId = new int[FirstLength];
+	private int[] _labelDummy = RrkScratch.NoInts;
+	private int[] _leftStart = RrkScratch.NoInts;
+	private int[] _leftCount = RrkScratch.NoInts;
+	private int[] _rightStart = RrkScratch.NoInts;
+	private int[] _rightCount = RrkScratch.NoInts;
+	private int[] _leftmostLayerId = RrkScratch.NoInts;
+	private int[] _rightmostLayerId = RrkScratch.NoInts;
 
 	/// <summary>The long-edge dummies of every info, each info's left ones in layer order and then its right ones.</summary>
 	private int _dummyCount;
 
-	private int[] _dummies = new int[FirstLength];
-	private int[] _edges = new int[FirstLength];
+	private int[] _dummies = RrkScratch.NoInts;
+	private int[] _edges = RrkScratch.NoInts;
 
 	public void Process(RrkModel model, int graph)
 	{

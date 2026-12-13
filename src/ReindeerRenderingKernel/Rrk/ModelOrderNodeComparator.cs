@@ -21,7 +21,7 @@ internal sealed class ModelOrderNodeComparator
 	private readonly RrkModel _model;
 	private readonly TransitiveOrdering _ordering = new TransitiveOrdering();
 	private readonly ModelOrderPortComparator _ports;
-	private int[] _previousLayer = new int[FirstLength];
+	private int[] _previousLayer = RrkScratch.NoInts;
 	private int _previousCount;
 	private bool _beforePorts;
 

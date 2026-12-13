@@ -29,53 +29,53 @@ internal sealed partial class RrkGraph
 	public const int DefaultThoroughness = 7;
 
 	private int _nodeCount;
-	private int[] _parent = new int[FirstLength];
-	private int[] _firstChild = new int[FirstLength];
-	private int[] _lastChild = new int[FirstLength];
-	private int[] _nextSibling = new int[FirstLength];
-	private int[] _hierarchy = new int[FirstLength];
-	private int[] _direction = new int[FirstLength];
-	private int[] _nodeLabel = new int[FirstLength];
-	private int[] _randomSeed = new int[FirstLength];
-	private int[] _thoroughness = new int[FirstLength];
-	private bool[] _layered = new bool[FirstLength];
-	private bool[] _box = new bool[FirstLength];
-	private bool[] _paddingSet = new bool[FirstLength];
-	private bool[] _aspectRatioSet = new bool[FirstLength];
-	private bool[] _expandNodes = new bool[FirstLength];
-	private int[] _contentAlignment = new int[FirstLength];
-	private bool[] _considerModelOrder = new bool[FirstLength];
-	private bool[] _unnecessaryBendpoints = new bool[FirstLength];
-	private int[] _fixedAlignment = new int[FirstLength];
-	private bool[] _hasSpacingBase = new bool[FirstLength];
-	private bool[] _spacingSet = new bool[FirstLength * RrkModel.SpacingOptions];
-	private bool[] _minimumSizeConstraint = new bool[FirstLength];
-	private bool[] _nodeLabelsConstraint = new bool[FirstLength];
-	private bool[] _firstLayer = new bool[FirstLength];
-	private bool[] _centerPorts = new bool[FirstLength];
-	private double[] _spacingBase = new double[FirstLength];
-	private double[] _spacing = new double[FirstLength * RrkModel.SpacingOptions];
-	private double[] _portsSurrounding = new double[FirstLength];
-	private double[] _aspectRatio = new double[FirstLength];
+	private int[] _parent = RrkScratch.NoInts;
+	private int[] _firstChild = RrkScratch.NoInts;
+	private int[] _lastChild = RrkScratch.NoInts;
+	private int[] _nextSibling = RrkScratch.NoInts;
+	private int[] _hierarchy = RrkScratch.NoInts;
+	private int[] _direction = RrkScratch.NoInts;
+	private int[] _nodeLabel = RrkScratch.NoInts;
+	private int[] _randomSeed = RrkScratch.NoInts;
+	private int[] _thoroughness = RrkScratch.NoInts;
+	private bool[] _layered = RrkScratch.NoBools;
+	private bool[] _box = RrkScratch.NoBools;
+	private bool[] _paddingSet = RrkScratch.NoBools;
+	private bool[] _aspectRatioSet = RrkScratch.NoBools;
+	private bool[] _expandNodes = RrkScratch.NoBools;
+	private int[] _contentAlignment = RrkScratch.NoInts;
+	private bool[] _considerModelOrder = RrkScratch.NoBools;
+	private bool[] _unnecessaryBendpoints = RrkScratch.NoBools;
+	private int[] _fixedAlignment = RrkScratch.NoInts;
+	private bool[] _hasSpacingBase = RrkScratch.NoBools;
+	private bool[] _spacingSet = RrkScratch.NoBools;
+	private bool[] _minimumSizeConstraint = RrkScratch.NoBools;
+	private bool[] _nodeLabelsConstraint = RrkScratch.NoBools;
+	private bool[] _firstLayer = RrkScratch.NoBools;
+	private bool[] _centerPorts = RrkScratch.NoBools;
+	private double[] _spacingBase = RrkScratch.NoDoubles;
+	private double[] _spacing = RrkScratch.NoDoubles;
+	private double[] _portsSurrounding = RrkScratch.NoDoubles;
+	private double[] _aspectRatio = RrkScratch.NoDoubles;
 
 	private int _runCount;
-	private int[] _runs = new int[FirstLength];
-	private int[] _queue = new int[FirstLength];
+	private int[] _runs = RrkScratch.NoInts;
+	private int[] _queue = RrkScratch.NoInts;
 
 	/// <summary>The node's x relative to its parent: the input's, then ELK's result.</summary>
-	public double[] X = new double[FirstLength];
+	public double[] X = RrkScratch.NoDoubles;
 
-	public double[] Y = new double[FirstLength];
-	public double[] Width = new double[FirstLength];
-	public double[] Height = new double[FirstLength];
+	public double[] Y = RrkScratch.NoDoubles;
+	public double[] Width = RrkScratch.NoDoubles;
+	public double[] Height = RrkScratch.NoDoubles;
 
 	/// <summary><c>CoreOptions.PADDING</c> of each node, at four times its id in the order of <see cref="RrkModel.Top"/>.</summary>
-	public double[] Padding = new double[FirstLength * 4];
+	public double[] Padding = RrkScratch.NoDoubles;
 
 	/// <summary><c>CoreOptions.NODE_SIZE_MINIMUM</c> of each node.</summary>
-	public double[] MinimumWidth = new double[FirstLength];
+	public double[] MinimumWidth = RrkScratch.NoDoubles;
 
-	public double[] MinimumHeight = new double[FirstLength];
+	public double[] MinimumHeight = RrkScratch.NoDoubles;
 
 	public int NodeCount => _nodeCount;
 
@@ -434,20 +434,20 @@ internal sealed partial class RrkGraph
 		_unnecessaryBendpoints = RrkScratch.GrowBools(_unnecessaryBendpoints, length);
 		_fixedAlignment = RrkScratch.GrowInts(_fixedAlignment, length);
 		_hasSpacingBase = RrkScratch.GrowBools(_hasSpacingBase, length);
-		_spacingSet = RrkScratch.GrowBools(_spacingSet, length * RrkModel.SpacingOptions);
+		_spacingSet = RrkScratch.GrowBools(_spacingSet, _parent.Length * RrkModel.SpacingOptions);
 		_minimumSizeConstraint = RrkScratch.GrowBools(_minimumSizeConstraint, length);
 		_nodeLabelsConstraint = RrkScratch.GrowBools(_nodeLabelsConstraint, length);
 		_firstLayer = RrkScratch.GrowBools(_firstLayer, length);
 		_centerPorts = RrkScratch.GrowBools(_centerPorts, length);
 		_spacingBase = RrkScratch.GrowDoubles(_spacingBase, length);
-		_spacing = RrkScratch.GrowDoubles(_spacing, length * RrkModel.SpacingOptions);
+		_spacing = RrkScratch.GrowDoubles(_spacing, _parent.Length * RrkModel.SpacingOptions);
 		_portsSurrounding = RrkScratch.GrowDoubles(_portsSurrounding, length);
 		_aspectRatio = RrkScratch.GrowDoubles(_aspectRatio, length);
 		X = RrkScratch.GrowDoubles(X, length);
 		Y = RrkScratch.GrowDoubles(Y, length);
 		Width = RrkScratch.GrowDoubles(Width, length);
 		Height = RrkScratch.GrowDoubles(Height, length);
-		Padding = RrkScratch.GrowDoubles(Padding, length * 4);
+		Padding = RrkScratch.GrowDoubles(Padding, _parent.Length * 4);
 		MinimumWidth = RrkScratch.GrowDoubles(MinimumWidth, length);
 		MinimumHeight = RrkScratch.GrowDoubles(MinimumHeight, length);
 	}

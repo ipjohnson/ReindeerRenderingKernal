@@ -17,7 +17,7 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </remarks>
 internal sealed class GraphTransformer
 {
-	private int[] _nodes = new int[16];
+	private int[] _nodes = RrkScratch.NoInts;
 	private int _nodeCount;
 
 	public void Process(RrkModel model, int graph, GraphTransformerMode mode)

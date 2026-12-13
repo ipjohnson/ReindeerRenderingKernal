@@ -16,10 +16,10 @@ internal sealed class ComponentsProcessor
 {
 	private readonly SimpleRowGraphPlacer _simpleRowGraphPlacer;
 	private readonly ComponentGroupGraphPlacer _componentGroupGraphPlacer = new ComponentGroupGraphPlacer();
-	private bool[] _visited = new bool[16];
+	private bool[] _visited = RrkScratch.NoBools;
 
 	/// <summary>ELK's <c>EXT_PORT_CONNECTIONS</c> of each component, the sides of the external ports it connects to, by graph.</summary>
-	private int[] _extPortConnections = new int[16];
+	private int[] _extPortConnections = RrkScratch.NoInts;
 
 	/// <summary>Whether the last <see cref="Split"/> chose <see cref="ComponentGroupGraphPlacer"/>.</summary>
 	private bool _groups;

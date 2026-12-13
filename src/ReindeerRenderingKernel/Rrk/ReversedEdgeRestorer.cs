@@ -7,7 +7,7 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </summary>
 internal sealed class ReversedEdgeRestorer
 {
-	private int[] _edges = new int[16];
+	private int[] _edges = RrkScratch.NoInts;
 
 	public void Process(RrkModel model, int graph)
 	{

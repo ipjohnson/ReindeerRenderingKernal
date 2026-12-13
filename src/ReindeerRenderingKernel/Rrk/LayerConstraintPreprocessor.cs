@@ -21,7 +21,7 @@ internal sealed class LayerConstraintPreprocessor
 	private const int ConnectionsLastSeparate = 2;
 	private const int ConnectionsBoth = 3;
 
-	private int[] _connections = new int[16];
+	private int[] _connections = RrkScratch.NoInts;
 
 	public void Process(RrkModel model, int graph)
 	{

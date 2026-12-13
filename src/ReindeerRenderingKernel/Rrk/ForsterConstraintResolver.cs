@@ -23,33 +23,33 @@ internal sealed class ForsterConstraintResolver
 
 	private readonly RrkModel _model;
 	private readonly RrkLists _groupLists = new RrkLists();
-	private readonly int[] _layerStart;
+	private int[] _layerStart = RrkScratch.NoInts;
 	private int _stateCount;
 
 	/// <summary>Each state's summed weight, by <see cref="StateOf"/>.</summary>
-	public double[] SummedWeight = new double[FirstLength];
+	public double[] SummedWeight = RrkScratch.NoDoubles;
 
 	/// <summary>Each state's number of ports counted in its barycenter.</summary>
-	public int[] Degree = new int[FirstLength];
+	public int[] Degree = RrkScratch.NoInts;
 
 	/// <summary>Each state's barycenter, which counts only where <see cref="HasBarycenter"/> holds.</summary>
-	public double[] Barycenter = new double[FirstLength];
+	public double[] Barycenter = RrkScratch.NoDoubles;
 
 	/// <summary>Whether the state's barycenter is set, where ELK's <c>Double</c> is not null.</summary>
-	public bool[] HasBarycenter = new bool[FirstLength];
+	public bool[] HasBarycenter = RrkScratch.NoBools;
 
-	public bool[] Visited = new bool[FirstLength];
+	public bool[] Visited = RrkScratch.NoBools;
 
 	private int _groupCount;
-	private double[] _groupSummedWeight = new double[FirstLength];
-	private int[] _groupDegree = new int[FirstLength];
-	private int[] _groupNodeStart = new int[FirstLength];
-	private int[] _groupNodeCount = new int[FirstLength];
-	private int[] _groupNodes = new int[FirstLength];
+	private double[] _groupSummedWeight = RrkScratch.NoDoubles;
+	private int[] _groupDegree = RrkScratch.NoInts;
+	private int[] _groupNodeStart = RrkScratch.NoInts;
+	private int[] _groupNodeCount = RrkScratch.NoInts;
+	private int[] _groupNodes = RrkScratch.NoInts;
 	private int _groupNodesUsed;
-	private int[] _outgoing = new int[FirstLength];
-	private int[] _incoming = new int[FirstLength];
-	private int[] _incomingCount = new int[FirstLength];
+	private int[] _outgoing = RrkScratch.NoInts;
+	private int[] _incoming = RrkScratch.NoInts;
+	private int[] _incomingCount = RrkScratch.NoInts;
 	private int _violatedFirst;
 	private int _violatedSecond;
 
@@ -57,7 +57,15 @@ internal sealed class ForsterConstraintResolver
 	public ForsterConstraintResolver(RrkModel model, int numLayers)
 	{
 		_model = model;
-		_layerStart = new int[numLayers];
+		Reset(numLayers);
+	}
+
+	/// <summary>Readies the resolver for a graph of <paramref name="numLayers"/> layers as a new one, keeping its arrays.</summary>
+	public void Reset(int numLayers)
+	{
+		_layerStart = RrkScratch.GrowInts(_layerStart, numLayers);
+		Array.Clear(_layerStart, 0, numLayers);
+		_stateCount = 0;
 	}
 
 	/// <summary>The index of the node's barycenter state, as <c>stateOf</c>.</summary>

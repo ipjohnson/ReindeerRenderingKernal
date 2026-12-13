@@ -12,8 +12,8 @@ internal sealed class BKAligner
 	private const int FirstLength = 16;
 
 	private readonly NeighborhoodInformation _ni;
-	private int[] _blockRoots = new int[FirstLength];
-	private bool[] _isBlockRoot = new bool[FirstLength];
+	private int[] _blockRoots = RrkScratch.NoInts;
+	private bool[] _isBlockRoot = RrkScratch.NoBools;
 
 	public BKAligner(NeighborhoodInformation ni)
 	{

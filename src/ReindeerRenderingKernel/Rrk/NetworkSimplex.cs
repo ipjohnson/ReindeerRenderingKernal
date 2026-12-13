@@ -27,52 +27,52 @@ internal sealed class NetworkSimplex
 
 	private readonly RrkLists _lists = new RrkLists();
 
-	private int[] _previousLayeringNodeCounts = new int[FirstLength];
+	private int[] _previousLayeringNodeCounts = RrkScratch.NoInts;
 	private int _previousLayers;
 	private bool _balance;
 	private int _iterationLimit = int.MaxValue;
 
-	private int[] _nodes = new int[FirstLength];
+	private int[] _nodes = RrkScratch.NoInts;
 	private int _nodeCount;
 
 	private int _nnodeCount;
-	private int[] _nodeOrigin = new int[FirstLength];
-	private int[] _nodeLayer = new int[FirstLength];
-	private int[] _nodeInternalId = new int[FirstLength];
-	private int[] _nodeOutgoing = new int[FirstLength];
-	private int[] _nodeIncoming = new int[FirstLength];
-	private int[] _nodeUnknownCutvalues = new int[FirstLength];
-	private bool[] _nodeTreeNode = new bool[FirstLength];
+	private int[] _nodeOrigin = RrkScratch.NoInts;
+	private int[] _nodeLayer = RrkScratch.NoInts;
+	private int[] _nodeInternalId = RrkScratch.NoInts;
+	private int[] _nodeOutgoing = RrkScratch.NoInts;
+	private int[] _nodeIncoming = RrkScratch.NoInts;
+	private int[] _nodeUnknownCutvalues = RrkScratch.NoInts;
+	private bool[] _nodeTreeNode = RrkScratch.NoBools;
 
 	private int _nedgeCount;
-	private int[] _edgeSource = new int[FirstLength];
-	private int[] _edgeTarget = new int[FirstLength];
-	private int[] _edgeDelta = new int[FirstLength];
-	private int[] _edgeInternalId = new int[FirstLength];
-	private double[] _edgeWeight = new double[FirstLength];
-	private bool[] _edgeTreeEdge = new bool[FirstLength];
+	private int[] _edgeSource = RrkScratch.NoInts;
+	private int[] _edgeTarget = RrkScratch.NoInts;
+	private int[] _edgeDelta = RrkScratch.NoInts;
+	private int[] _edgeInternalId = RrkScratch.NoInts;
+	private double[] _edgeWeight = RrkScratch.NoDoubles;
+	private bool[] _edgeTreeEdge = RrkScratch.NoBools;
 
-	private int[] _edges = new int[FirstLength];
+	private int[] _edges = RrkScratch.NoInts;
 	private int _edgeCount;
 	private int _treeFirst;
 	private int _treeLast;
-	private int[] _treeNext = new int[FirstLength];
-	private int[] _treePrevious = new int[FirstLength];
-	private bool[] _inTreeEdges = new bool[FirstLength];
-	private int[] _sources = new int[FirstLength];
+	private int[] _treeNext = RrkScratch.NoInts;
+	private int[] _treePrevious = RrkScratch.NoInts;
+	private bool[] _inTreeEdges = RrkScratch.NoBools;
+	private int[] _sources = RrkScratch.NoInts;
 	private int _sourceCount;
-	private bool[] _edgeVisited = new bool[FirstLength];
+	private bool[] _edgeVisited = RrkScratch.NoBools;
 	private int _postOrder;
-	private int[] _poId = new int[FirstLength];
-	private int[] _lowestPoId = new int[FirstLength];
-	private double[] _cutvalue = new double[FirstLength];
-	private int[] _subtreeNodes = new int[FirstLength];
-	private int[] _subtreeEdges = new int[FirstLength];
+	private int[] _poId = RrkScratch.NoInts;
+	private int[] _lowestPoId = RrkScratch.NoInts;
+	private double[] _cutvalue = RrkScratch.NoDoubles;
+	private int[] _subtreeNodes = RrkScratch.NoInts;
+	private int[] _subtreeEdges = RrkScratch.NoInts;
 	private int _subtreeCount;
-	private int[] _queue = new int[FirstLength];
-	private int[] _incident = new int[FirstLength];
-	private int[] _leafs = new int[FirstLength];
-	private int[] _filling = new int[FirstLength];
+	private int[] _queue = RrkScratch.NoInts;
+	private int[] _incident = RrkScratch.NoInts;
+	private int[] _leafs = RrkScratch.NoInts;
+	private int[] _filling = RrkScratch.NoInts;
 	private int _minSpanIn;
 	private int _minSpanOut;
 

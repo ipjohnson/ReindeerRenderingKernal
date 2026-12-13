@@ -5,34 +5,34 @@ namespace SplashTheMusical.Layout.Rrk;
 internal sealed partial class RrkModel
 {
 	private int _portCount;
-	private int[] _portNode = new int[FirstLength];
-	private int[] _portSide = new int[FirstLength];
-	private int[] _portIncoming = new int[FirstLength];
-	private int[] _portOutgoing = new int[FirstLength];
-	private int[] _portLabels = new int[FirstLength];
-	private bool[] _portExplicitAnchor = new bool[FirstLength];
-	private bool[] _portConnectedToExternalNodes = new bool[FirstLength];
-	private int[] _portDummy = new int[FirstLength];
-	private bool[] _portInsideConnections = new bool[FirstLength];
-	private int[] _portLongEdgeTargetNode = new int[FirstLength];
-	private int[] _portEndLabelCell = new int[FirstLength];
-	private int[] _portEndLabels = new int[FirstLength];
-	public double[] PortX = new double[FirstLength];
-	public double[] PortY = new double[FirstLength];
-	public double[] PortWidth = new double[FirstLength];
-	public double[] PortHeight = new double[FirstLength];
-	public double[] PortAnchorX = new double[FirstLength];
-	public double[] PortAnchorY = new double[FirstLength];
-	public double[] PortMargin = new double[FirstLength * 4];
+	private int[] _portNode = RrkScratch.NoInts;
+	private int[] _portSide = RrkScratch.NoInts;
+	private int[] _portIncoming = RrkScratch.NoInts;
+	private int[] _portOutgoing = RrkScratch.NoInts;
+	private int[] _portLabels = RrkScratch.NoInts;
+	private bool[] _portExplicitAnchor = RrkScratch.NoBools;
+	private bool[] _portConnectedToExternalNodes = RrkScratch.NoBools;
+	private int[] _portDummy = RrkScratch.NoInts;
+	private bool[] _portInsideConnections = RrkScratch.NoBools;
+	private int[] _portLongEdgeTargetNode = RrkScratch.NoInts;
+	private int[] _portEndLabelCell = RrkScratch.NoInts;
+	private int[] _portEndLabels = RrkScratch.NoInts;
+	public double[] PortX = RrkScratch.NoDoubles;
+	public double[] PortY = RrkScratch.NoDoubles;
+	public double[] PortWidth = RrkScratch.NoDoubles;
+	public double[] PortHeight = RrkScratch.NoDoubles;
+	public double[] PortAnchorX = RrkScratch.NoDoubles;
+	public double[] PortAnchorY = RrkScratch.NoDoubles;
+	public double[] PortMargin = RrkScratch.NoDoubles;
 
 	/// <summary>The largest thickness of an edge at a port with end labels, ELK's <c>MAX_EDGE_THICKNESS</c>, which <see cref="EndLabelPreprocessor.GatherLabels"/> sets.</summary>
-	public double[] PortMaxEdgeThickness = new double[FirstLength];
+	public double[] PortMaxEdgeThickness = RrkScratch.NoDoubles;
 
 	/// <summary>The port's <c>port.borderOffset</c>: how far it stands outside its node's border, 0 where none is set.</summary>
-	public double[] PortBorderOffset = new double[FirstLength];
+	public double[] PortBorderOffset = RrkScratch.NoDoubles;
 
 	/// <summary>Each port's <c>id</c>, a number a processor sets for its own use, 0 for a new port as in Java.</summary>
-	public int[] PortId = new int[FirstLength];
+	public int[] PortId = RrkScratch.NoInts;
 
 	public int PortCount => _portCount;
 
@@ -251,7 +251,7 @@ internal sealed partial class RrkModel
 		PortHeight = RrkScratch.GrowDoubles(PortHeight, length);
 		PortAnchorX = RrkScratch.GrowDoubles(PortAnchorX, length);
 		PortAnchorY = RrkScratch.GrowDoubles(PortAnchorY, length);
-		PortMargin = RrkScratch.GrowDoubles(PortMargin, length * 4);
+		PortMargin = RrkScratch.GrowDoubles(PortMargin, _portNode.Length * 4);
 		PortMaxEdgeThickness = RrkScratch.GrowDoubles(PortMaxEdgeThickness, length);
 		PortBorderOffset = RrkScratch.GrowDoubles(PortBorderOffset, length);
 		PortId = RrkScratch.GrowInts(PortId, length);

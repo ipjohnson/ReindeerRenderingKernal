@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
+using SplashTheMusical.Layout.Dagre;
 using SplashTheMusical.Layout.Layered;
 
 namespace SplashTheMusical.Layout.Rrk;
@@ -12,14 +13,51 @@ namespace SplashTheMusical.Layout.Rrk;
 internal static class RrkLayered
 {
 	/// <summary>
+	/// Lays out <paramref name="input"/> with the new engine whole: each layout run in <c>RecursiveGraphLayoutEngine</c>'s
+	/// order, a run of <c>elk.box</c> by <see cref="BoxLayoutProvider"/> and every other by
+	/// <see cref="LayeredLayoutProvider"/>. The result is the same with and without <paramref name="scratch"/>.
+	/// </summary>
+	/// <param name="scratch">
+	/// The caller's buffers, whose <see cref="RrkBuffers"/> the engine reuses, or null for new ones. One instance serves
+	/// one layout at a time.
+	/// </param>
+	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null)
+	{
+		var buffers = scratch?.Rrk;
+		var rrk = buffers?.Scratch ?? new RrkScratch();
+		var nodes = buffers?.Nodes ?? [];
+		var index = buffers?.Index ?? new Dictionary<string, int>(StringComparer.Ordinal);
+		var graph = rrk.Graph;
+		Fill(graph, input, nodes, index);
+		var runs = graph.LayoutRuns();
+		for (var i = 0; i < runs; i++)
+		{
+			var run = graph.Run(i);
+			if (graph.IsBox(run))
+				rrk.Box.Layout(run);
+			else
+				LayeredLayoutProvider.Layout(rrk, run);
+		}
+
+		return Layout(graph, nodes, input);
+	}
+
+	/// <summary>
 	/// Fills <paramref name="graph"/> with the input's nodes in preorder, the root first, and its edges in order.
 	/// <paramref name="nodes"/> gets each node of the input at its id in the graph.
 	/// </summary>
-	public static void Fill(RrkGraph graph, LayeredInput input, List<LayeredNode> nodes)
+	public static void Fill(RrkGraph graph, LayeredInput input, List<LayeredNode> nodes) =>
+		Fill(graph, input, nodes, new Dictionary<string, int>(StringComparer.Ordinal));
+
+	/// <summary>
+	/// Fills <paramref name="graph"/> as <see cref="Fill(RrkGraph, LayeredInput, List{LayeredNode})"/> does, with
+	/// <paramref name="index"/>, which it empties first, from each node's id to its id in the graph.
+	/// </summary>
+	public static void Fill(RrkGraph graph, LayeredInput input, List<LayeredNode> nodes, Dictionary<string, int> index)
 	{
 		graph.Reset();
 		nodes.Clear();
-		var index = new Dictionary<string, int>(StringComparer.Ordinal);
+		index.Clear();
 		AddNode(graph, input.Root, -1, nodes, index);
 
 		// Mermaid sets considerModelOrder.strategy NODES_AND_EDGES and unnecessaryBendpoints on the root alone.

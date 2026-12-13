@@ -17,17 +17,17 @@ internal sealed class ThresholdStrategy
 	private bool _simple;
 	private BKAlignedLayout? _bal;
 	private NeighborhoodInformation? _ni;
-	private bool[] _blockFinished = new bool[FirstLength];
-	private int[] _queue = new int[FirstLength];
+	private bool[] _blockFinished = RrkScratch.NoBools;
+	private int[] _queue = RrkScratch.NoInts;
 	private int _queueHead;
 	private int _queueCount;
-	private int[] _stack = new int[FirstLength];
+	private int[] _stack = RrkScratch.NoInts;
 	private int _stackCount;
 	private int _postprocessableCount;
-	private int[] _free = new int[FirstLength];
-	private bool[] _isRoot = new bool[FirstLength];
-	private bool[] _hasEdges = new bool[FirstLength];
-	private int[] _edge = new int[FirstLength];
+	private int[] _free = RrkScratch.NoInts;
+	private bool[] _isRoot = RrkScratch.NoBools;
+	private bool[] _hasEdges = RrkScratch.NoBools;
+	private int[] _edge = RrkScratch.NoInts;
 
 	/// <summary>Picks the kind of strategy, as <c>BKCompactor</c>'s constructor does from the option.</summary>
 	public void SetStrategy(EdgeStraighteningStrategy strategy) => _simple = strategy == EdgeStraighteningStrategy.ImproveStraightness;

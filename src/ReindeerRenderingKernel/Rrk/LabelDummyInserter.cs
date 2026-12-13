@@ -10,7 +10,7 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </summary>
 internal sealed class LabelDummyInserter
 {
-	private int[] _newDummyNodes = new int[16];
+	private int[] _newDummyNodes = RrkScratch.NoInts;
 
 	public void Process(RrkModel model, int graph)
 	{
