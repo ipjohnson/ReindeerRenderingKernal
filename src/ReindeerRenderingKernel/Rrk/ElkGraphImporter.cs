@@ -30,14 +30,19 @@ internal sealed class ElkGraphImporter
 	private int[] _queue = new int[16];
 
 	/// <summary>
-	/// Imports the run whose root is <paramref name="elkgraph"/> into <paramref name="model"/> and returns its top-level
-	/// graph, as <c>importGraph</c>.
+	/// Imports the run whose root is <paramref name="elkgraph"/> into <paramref name="model"/>, which the caller has
+	/// reset, and returns its top-level graph, as <c>importGraph</c>.
 	/// </summary>
 	public int ImportGraph(RrkGraph elk, RrkModel model, int elkgraph)
 	{
 		_nodeAndPortMap = RrkScratch.GrowInts(_nodeAndPortMap, elk.NodeCount);
+		var calculateMinimumSize = elk.Parent(elkgraph) >= 0 && elk.HasSizeConstraints(elkgraph);
+		if (calculateMinimumSize)
+			MeasureTopLevelMinimumSize(elk, model, elkgraph);
 		Array.Fill(_nodeAndPortMap, -1, 0, elk.NodeCount);
 		var topLevelGraph = CreateLGraph(elk, model, elkgraph, -1);
+		if (calculateMinimumSize)
+			CalculateTopLevelMinimumGraphSize(elk, model, elkgraph, topLevelGraph);
 		if (elk.HasSpacingBase(elkgraph))
 			LayeredSpacings.ApplyBaseValue(model, topLevelGraph, elk.SpacingBase(elkgraph));
 		if (elk.Hierarchy(elkgraph) == HierarchyHandling.IncludeChildren)
@@ -192,6 +197,35 @@ internal sealed class ElkGraphImporter
 		model.GraphMinimumHeight[lgraph] = JavaMath.Max(_sizeCalculator.Height, model.GraphMinimumHeight[lgraph]);
 		model.NodeMinimumWidth[lnode] = model.GraphMinimumWidth[lgraph];
 		model.NodeMinimumHeight[lnode] = model.GraphMinimumHeight[lgraph];
+	}
+
+	/// <summary>
+	/// The size <see cref="NodeLabelAndSizeCalculator"/> would give a separate run's root on its parent, which
+	/// <c>calculateMinimumGraphSize</c> asks for on the input node. The model has no node for the root in its own run, so
+	/// the root and a graph with its parent's options are made, measured and dropped with a reset of the model, which is
+	/// empty before the import.
+	/// </summary>
+	private void MeasureTopLevelMinimumSize(RrkGraph elk, RrkModel model, int elkgraph)
+	{
+		var parentGraph = CreateLGraph(elk, model, elk.Parent(elkgraph), -1);
+		var lnode = TransformNode(elk, model, elkgraph, parentGraph, -1);
+		_sizeCalculator.MinimumSize(model, parentGraph, lnode);
+		model.Reset();
+	}
+
+	/// <summary>
+	/// <c>calculateMinimumGraphSize</c> of a separate run's root with size constraints: the size
+	/// <see cref="MeasureTopLevelMinimumSize"/> measured raises the graph's minimum size, which gets <c>MINIMUM_SIZE</c>.
+	/// The graph and the input node share ELK's <c>KVector</c> of the minimum, so the input node's grows too, and
+	/// <see cref="ElkGraphLayoutTransferrer"/> resizes the node to it.
+	/// </summary>
+	private void CalculateTopLevelMinimumGraphSize(RrkGraph elk, RrkModel model, int elkgraph, int lgraph)
+	{
+		model.SetGraphSizeConstraintBits(lgraph, model.GraphSizeConstraintBits(lgraph) | (1 << (int)SizeConstraint.MinimumSize));
+		model.GraphMinimumWidth[lgraph] = JavaMath.Max(_sizeCalculator.Width, model.GraphMinimumWidth[lgraph]);
+		model.GraphMinimumHeight[lgraph] = JavaMath.Max(_sizeCalculator.Height, model.GraphMinimumHeight[lgraph]);
+		elk.MinimumWidth[elkgraph] = model.GraphMinimumWidth[lgraph];
+		elk.MinimumHeight[elkgraph] = model.GraphMinimumHeight[lgraph];
 	}
 
 	/// <summary>Whether the node's parent considers model order, which mermaid's options decide alone.</summary>

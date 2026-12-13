@@ -78,7 +78,7 @@ internal static class HierarchicalNodeResizingProcessor
 	}
 
 	/// <summary><c>resizeGraph</c>: the graph's actual size, raised to its minimum size when it has the constraint.</summary>
-	private static void ResizeGraph(RrkModel model, int graph)
+	public static void ResizeGraph(RrkModel model, int graph)
 	{
 		var calculatedWidth = model.ActualWidth(graph);
 		var calculatedHeight = model.ActualHeight(graph);

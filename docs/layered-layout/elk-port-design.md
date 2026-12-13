@@ -170,7 +170,7 @@ direction every row is written anew in the new engine. The verdict says how far 
 | 42 | after P5 | `intermediate.GraphTransformer` (`DIRECTION_POSTPROCESSOR`) | 867 | Turns the left-to-right result back to the input's direction. | not `RIGHT` | each stage | port |
 | 43 | export | `compound.CompoundGraphPostprocessor` | 259 | Joins the segments of each edge across a border into the original edge. | nested | `SeparateRuns`, `Routing` | port |
 | 44 | export | `graph.transform.ElkGraphLayoutTransferrer` | 800 | Writes positions, sizes, sections and label boxes back, relative to each parent. | every call | `LayeredGraph.ToLayout` | equal already |
-| 45 | separate | `components.ComponentsProcessor`, `SimpleRowGraphPlacer`, `ComponentGroupGraphPlacer` | 234 + 166 + 402 | Splits a separate run into components and packs them in model order. | separate | `ConnectedComponents`, `EdgeFreePlacement`, `SeparateRuns` | patch |
+| 45 | separate | `components.ComponentsProcessor`, `SimpleRowGraphPlacer`, `ComponentGroupGraphPlacer` | 234 + 166 + 402 | Splits a separate run into components and packs them in rows, the smaller area first. | separate | `ConnectedComponents`, `EdgeFreePlacement`, `SeparateRuns` | patch |
 
 Row 45 runs only in a separate container's run. Outside one, `ConnectedComponents` and `EdgeFreePlacement` reproduce
 what `doCompoundLayout` gives a graph whose components share layers, or which has no edges: every node is laid out by
@@ -679,8 +679,8 @@ distributions and all three orderings, and the unit tests hold the ones mermaid 
 Row 20 met its target on the flat calls: every one of the 49 flat calls with a self loop, third-party cases included,
 has ELK's numbers when the engine lays it out whole, with the routes of their 84 self loops and the boxes of their 98
 labels among the 60 calls with a self loop. Of the 11 nested calls, 8 upstream and 3 third-party, 5 are exact too
-once row 21 lays out nested runs, and the other 6 are listed in `rrk-exact.txt` under #725 until P3 sweeps into nested
-graphs in row 24. The row needed no change to the stages before it. `SelfLoopRouter` draws from the
+once row 21 lays out nested runs, and 4 more once row 25 packs separate runs. The other 2 are listed in `rrk-exact.txt`
+under #725 until P3 sweeps into nested graphs in row 24. The row needed no change to the stages before it. `SelfLoopRouter` draws from the
 graph's random source only where `RoutingSlotAssigner` breaks a cycle of loops with tied crossings or overlapping
 labels, which no recorded call has. Mermaid sets no label manager and no `edgeRouting`, so `manageLabels` and the
 polyline and spline routers are not ported. The held stage tests still widen a self loop's node's margins from the
@@ -697,6 +697,20 @@ ELK's layout test does, so the test sees the segments. ELK transposes a node's `
 direction and not a graph's, so in a graph laid out `DOWN` or `UP` the resizer bounds the internal x, the input's
 height, by the minimum width, and the port keeps that. The row also fixed `TransitiveOrdering`, which read its rows
 before a lookup could grow them and failed on a sort of more than 16 ports.
+
+Row 25 met its target: 120 of the 124 calls with an edge and a separate container have ELK's numbers, 96.8%, and 140
+of the 145 with the third-party cases. `RrkGraph.LayoutRuns` has walked the runs in `RecursiveGraphLayoutEngine`'s
+order since row 3. The row adds `ComponentsProcessor.combine` with `SimpleRowGraphPlacer` and `ComponentGroupGraphPlacer`,
+`ElkLayered.resizeGraph`, and `ElkGraphImporter.calculateMinimumGraphSize` for a separate run's root, which ELK computes
+on the input node and which gives a container with a wide label its width. ELK drops a component's minimum size, so
+the component's resizer stores the default of 20, which `combine` copies to the run's graph. The input node keeps the
+minimum `calculateMinimumGraphSize` raised, as the two share ELK's `KVector`, and `ElkGraphLayoutTransferrer` resizes
+the node to it. Every component of every separate run has ELK's order before `BKNodePlacer` without the greedy switch,
+so no call waits for row 26. The other 5 calls miss in the root's nested run, where P3 does not sweep into a nested
+graph yet (#725), while each of their separate containers is exact. `rrk-exact.txt` lists them for
+`RrkSeparateTests`. With row 20's `SelfLoopRouter`, the 4 calls with a self loop in or round a separate run are exact.
+Mermaid gives no ports, so ELK's flat import never gives a separate run external ports, and `ComponentGroupGraphPlacer`
+runs in no recorded call. Unit tests and the probe `Components` hold it.
 
 Row 27 met its target: both `elk.box` calls are exact, and both cases pass L3. `RrkCall` lays out a box run with
 `BoxLayoutProvider` in place of copying it from the recording, so the import and driver tests run it too. Until row 29,

@@ -50,7 +50,8 @@ internal static class TranspileProbe
 		32 => EndLabels(),
 		33 => SelfLoops(),
 		34 => SelfLoopRoutes(),
-		_ => Box(),
+		35 => Box(),
+		_ => Components(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -840,6 +841,59 @@ internal static class TranspileProbe
 			{
 				sum = Mix(sum, Code(graph.X[node]));
 				sum = Mix(sum, Code(graph.Y[node]));
+				sum = Mix(sum, Code(graph.Width[node]) + Code(graph.Height[node]));
+			}
+		}
+
+		return sum;
+	}
+
+	/// <summary>
+	/// The two graph placers of a separate run: components with every set of external port sides grouped by
+	/// <see cref="ComponentGroupGraphPlacer"/>, and components of several sizes in rows by <see cref="SimpleRowGraphPlacer"/>.
+	/// </summary>
+	private static int Components()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var lists = model.Lists;
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var target = model.AddGraph(-1);
+			var components = lists.Create();
+			var sides = new int[40];
+			for (var i = 0; i < 20; i++)
+			{
+				var component = model.AddGraph(-1);
+				model.GraphWidth[component] = 10.5 + 7 * (i % 5);
+				model.GraphHeight[component] = 4 + 3.25 * (i % 7);
+				model.GraphOffsetX[component] = i % 3;
+				var node = model.AddNode(component);
+				model.NodeX[node] = 1.5;
+				lists.Add(model.LayerlessNodes(component), node);
+				lists.Add(components, component);
+				sides[component] = (i * 7 % 16) << 1;
+			}
+
+			if (round == 0)
+			{
+				var placer = new ComponentGroupGraphPlacer();
+				placer.Combine(model, components, target, sides);
+				sum = Mix(sum, placer.GroupCount);
+			}
+			else
+			{
+				new SimpleRowGraphPlacer(scratch).Combine(model, components, target);
+			}
+
+			sum = Mix(sum, Code(model.GraphWidth[target]) + Code(model.GraphHeight[target]));
+			for (var node = 0; node < model.NodeCount; node++)
+			{
+				sum = Mix(sum, Code(model.NodeX[node]));
+				sum = Mix(sum, Code(model.NodeY[node]));
+				sum = Mix(sum, model.NodeGraph(node));
 			}
 		}
 
