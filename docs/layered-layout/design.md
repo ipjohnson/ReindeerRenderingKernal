@@ -73,7 +73,7 @@ The option reference pages that back the "Fixed" and "Ignored" rows are listed u
 
 | Option or feature | Cases it affects | Why |
 |---|---:|---|
-| `elk.box` at the root or on a container | 2 flowchart | Not a layered layout. ELK returns no edge sections, and mermaid draws straight lines |
+| `elk.box` at the root or on a container | 2 flowchart | Not a layered layout. ELK returns no edge sections, and mermaid draws straight lines. Rollout row 27 of [elk-port-design.md](elk-port-design.md#rollout) lays it out with the new engine's `BoxLayoutProvider` |
 | `elk.rectpacking` at the root or on a container, with its `aspectRatio`, `contentAlignment`, `expandNodes`, padding 15 and rectpacking options | 1 flowchart, 1 agentflow | Not a layered layout |
 | Ports | 0 | No case gives a port. The engine makes the implicit ports ELK makes, as the [ports stage](#s4-ports) describes |
 | Hyperedges, an edge with more than one source or target | 0 | None recorded |
@@ -1130,7 +1130,7 @@ one core helper, `GraphLayoutChoice`:
 | `layout` | Engine | Diagnostics |
 |---|---|---|
 | a name a host's registered `ILayoutEngine` answers to, `dagre` and `elk` included | The host's engine, through `FlowchartElk.LayOutWith` | none |
-| `elk`, the default | The layered engine, through the ELK glue | none |
+| `elk`, the default, and `elk.box` | The layered engine, through the ELK glue | none |
 | `dagre` | The dagre port, through `FlowchartDagre` as today | none |
 | any other ELK name, `swimlane` or `cose-bilkent` | The dagre port | A warning that STM lays out the name with dagre |
 | a name mermaid does not register | The dagre port | The warning mermaid.js logs |

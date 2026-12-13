@@ -687,3 +687,8 @@ ELK's layout test does, so the test sees the segments. ELK transposes a node's `
 direction and not a graph's, so in a graph laid out `DOWN` or `UP` the resizer bounds the internal x, the input's
 height, by the minimum width, and the port keeps that. The row also fixed `TransitiveOrdering`, which read its rows
 before a lookup could grow them and failed on a sort of more than 16 ports.
+
+Row 27 met its target: both `elk.box` calls are exact, and both cases pass L3. `RrkCall` lays out a box run with
+`BoxLayoutProvider` in place of copying it from the recording, so the import and driver tests run it too. Until row 29,
+STM draws a graph with a box node through `RrkBoxRuns`, which runs the box runs on the new engine and the layered parts
+round them on the current one. It makes an `RrkScratch` per call, which row 28 moves into the pooled scratch.

@@ -15,9 +15,6 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </remarks>
 internal sealed class ElkGraphLayoutTransferrer
 {
-	/// <summary><c>ElkUtil.DEFAULT_MIN_WIDTH</c> and <c>DEFAULT_MIN_HEIGHT</c>, which are <c>float</c>s of 20.</summary>
-	private const double DefaultMinimumSize = 20.0;
-
 	private double _hierarchicalX;
 	private double _hierarchicalY;
 
@@ -254,59 +251,7 @@ internal sealed class ElkGraphLayoutTransferrer
 	{
 		var elknode = model.GraphOrigin(lgraph);
 		if (model.ParentNode(lgraph) < 0)
-			ResizeNode(elk, elknode, model.ActualWidth(lgraph), model.ActualHeight(lgraph));
+			ElkUtil.ResizeNodeTo(elk, elknode, model.ActualWidth(lgraph), model.ActualHeight(lgraph));
 		elk.FixSize(elknode);
-	}
-
-	/// <summary>
-	/// <c>ElkUtil.resizeNode</c> of a node without ports: its new size is at least its minimum size, and its label moves
-	/// with the side it is nearest.
-	/// </summary>
-	private static void ResizeNode(RrkGraph elk, int node, double newWidth, double newHeight)
-	{
-		var oldWidth = elk.Width[node];
-		var oldHeight = elk.Height[node];
-
-		var minimumWidth = 0.0;
-		var minimumHeight = 0.0;
-		if (elk.HasMinimumSizeConstraint(node))
-		{
-			// nodeSize.options keeps its default, DEFAULT_MINIMUM_SIZE.
-			minimumWidth = elk.MinimumWidth[node];
-			minimumHeight = elk.MinimumHeight[node];
-			if (minimumWidth <= 0)
-				minimumWidth = DefaultMinimumSize;
-			if (minimumHeight <= 0)
-				minimumHeight = DefaultMinimumSize;
-		}
-
-		var width = JavaMath.Max(minimumWidth, newWidth);
-		var height = JavaMath.Max(minimumHeight, newHeight);
-		var widthDiff = width - oldWidth;
-		var heightDiff = height - oldHeight;
-		elk.Width[node] = width;
-		elk.Height[node] = height;
-
-		var label = elk.NodeLabel(node);
-		if (label >= 0)
-		{
-			var midx = elk.LabelX[label] + elk.LabelWidth[label] / 2;
-			var midy = elk.LabelY[label] + elk.LabelHeight[label] / 2;
-			var widthPercent = midx / oldWidth;
-			var heightPercent = midy / oldHeight;
-			if (widthPercent + heightPercent >= 1)
-			{
-				if (widthPercent - heightPercent > 0 && midy >= 0)
-				{
-					elk.LabelX[label] = elk.LabelX[label] + widthDiff;
-					elk.LabelY[label] = elk.LabelY[label] + heightDiff * heightPercent;
-				}
-				else if (widthPercent - heightPercent < 0 && midx >= 0)
-				{
-					elk.LabelX[label] = elk.LabelX[label] + widthDiff * widthPercent;
-					elk.LabelY[label] = elk.LabelY[label] + heightDiff;
-				}
-			}
-		}
 	}
 }

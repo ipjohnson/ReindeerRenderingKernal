@@ -26,9 +26,13 @@ internal sealed class RrkScratch
 	/// <summary>The drivers that run each graph's processors, which <see cref="LayeredLayoutProvider"/> calls.</summary>
 	public readonly ElkLayered Layered;
 
+	/// <summary>The layout of a node whose algorithm is <c>elk.box</c>.</summary>
+	public readonly BoxLayoutProvider Box;
+
 	public RrkScratch()
 	{
 		Layered = new ElkLayered(this);
+		Box = new BoxLayoutProvider(this);
 	}
 
 	/// <summary>The length of the array <see cref="Sort"/> works in, which a test reads to see that it grew.</summary>
