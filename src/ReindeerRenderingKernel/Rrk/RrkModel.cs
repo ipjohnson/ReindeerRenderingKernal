@@ -45,6 +45,9 @@ internal sealed partial class RrkModel
 
 	public readonly SelfLoopEdge SelfLoopEdges;
 
+	/// <summary>The labels of the self hyper loops whose edges have any, as <see cref="SelfHyperLoop"/> gathers them.</summary>
+	public readonly SelfHyperLoopLabels SelfLoopLabels;
+
 	private int _graphCount;
 	private int[] _graphParentNode = new int[FirstLength];
 	private int[] _graphLayerlessNodes = new int[FirstLength];
@@ -104,6 +107,7 @@ internal sealed partial class RrkModel
 		SelfHyperLoops = new SelfHyperLoop(this);
 		SelfLoopPorts = new SelfLoopPort(this);
 		SelfLoopEdges = new SelfLoopEdge(this);
+		SelfLoopLabels = new SelfHyperLoopLabels(this);
 	}
 
 	public int GraphCount => _graphCount;
@@ -133,6 +137,7 @@ internal sealed partial class RrkModel
 		SelfHyperLoops.Reset();
 		SelfLoopPorts.Reset();
 		SelfLoopEdges.Reset();
+		SelfLoopLabels.Reset();
 	}
 
 	/// <summary>

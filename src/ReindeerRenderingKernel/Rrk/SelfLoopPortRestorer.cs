@@ -4,7 +4,8 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <summary>
 /// ELK's <c>SelfLoopPortRestorer</c>: for each normal node of the layers with a <see cref="SelfLoopHolder"/>, gives its
 /// hidden self loop ports a side with <see cref="PortSideAssigner"/> when its ports were free, puts them back with
-/// <see cref="PortRestorer"/>, and computes the type of each of its hyper loops. The self loops stay off their ports.
+/// <see cref="PortRestorer"/>, and computes the type of each of its hyper loops. The self loops stay off their ports
+/// until <see cref="SelfLoopPostProcessor"/>.
 /// </summary>
 internal sealed class SelfLoopPortRestorer
 {

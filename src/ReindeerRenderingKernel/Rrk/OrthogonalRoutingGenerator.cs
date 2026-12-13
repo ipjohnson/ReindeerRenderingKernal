@@ -97,7 +97,7 @@ internal sealed class OrthogonalRoutingGenerator
 
 		if (criticalDependencyCount >= 2)
 			BreakCriticalCycles(edgeSegments, random);
-		BreakNonCriticalCycles(segments, edgeSegments, random);
+		BreakNonCriticalCycles(CycleDetector, segments, edgeSegments, random);
 		TopologicalNumbering(edgeSegments);
 
 		var rankCount = -1;
@@ -324,13 +324,13 @@ internal sealed class OrthogonalRoutingGenerator
 	}
 
 	/// <summary>
-	/// Breaks the other cycles: removes each dependency the cycle detector finds that has no weight, and reverses the
-	/// rest, as <c>breakNonCriticalCycles</c>.
+	/// Breaks the other cycles: removes each dependency <paramref name="cycleDetector"/> finds that has no weight, and
+	/// reverses the rest, as <c>breakNonCriticalCycles</c>, which <see cref="RoutingSlotAssigner"/> calls too.
 	/// </summary>
-	public void BreakNonCriticalCycles(HyperEdgeSegments segments, int edgeSegments, JavaRandom random)
+	public static void BreakNonCriticalCycles(HyperEdgeCycleDetector cycleDetector, HyperEdgeSegments segments, int edgeSegments, JavaRandom random)
 	{
 		var lists = segments.Lists;
-		var cycleDependencies = CycleDetector.DetectCycles(segments, edgeSegments, false, random);
+		var cycleDependencies = cycleDetector.DetectCycles(segments, edgeSegments, false, random);
 		for (var i = 0; i < lists.Count(cycleDependencies); i++)
 		{
 			var cycleDependency = lists.Get(cycleDependencies, i);
