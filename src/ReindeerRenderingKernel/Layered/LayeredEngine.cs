@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
 
 using SplashTheMusical.Layout.Dagre;
+using SplashTheMusical.Layout.Rrk;
 
 namespace SplashTheMusical.Layout.Layered;
 
@@ -16,7 +17,8 @@ namespace SplashTheMusical.Layout.Layered;
 /// <see cref="SeparateRuns"/>. The few graphs left, with an edge across the border of a
 /// <see cref="LayeredHierarchy.SeparateChildren"/> container or from a container to a node inside it, go through S1 to
 /// S8 as if flat, with each edge on the leaves <see cref="LayeredGraph.LeafOf"/> gives: 2 of the recorded calls, which
-/// ELK lays out otherwise.
+/// ELK lays out otherwise. A graph with a node whose algorithm is <c>elk.box</c> goes to <see cref="RrkBoxRuns"/>, which
+/// lays out each part ELK Layered lays out here.
 /// </summary>
 internal static class LayeredEngine
 {
@@ -35,6 +37,11 @@ internal static class LayeredEngine
 	/// <exception cref="LayeredException">The graph is one <see cref="LayeredGraph.Build"/> refuses.</exception>
 	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null, LayoutCheck? check = null)
 	{
+		if (RrkBoxRuns.Applies(input))
+		{
+			return RrkBoxRuns.Run(input, scratch, check);
+		}
+
 		var graph = LayeredGraph.Build(input, scratch);
 		var buffers = graph.Buffers;
 		buffers.Check = check ?? LayoutCheck.None;

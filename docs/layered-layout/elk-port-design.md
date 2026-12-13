@@ -684,3 +684,8 @@ graph's random source only where `RoutingSlotAssigner` breaks a cycle of loops w
 labels, which no recorded call has. Mermaid sets no label manager and no `edgeRouting`, so `manageLabels` and the
 polyline and spline routers are not ported. The held stage tests still widen a self loop's node's margins from the
 recording, as they hold ELK's state before P5 with the loops' ports off their nodes, and keep their calls under #724.
+
+Row 27 met its target: both `elk.box` calls are exact, and both cases pass L3. `RrkCall` lays out a box run with
+`BoxLayoutProvider` in place of copying it from the recording, so the import and driver tests run it too. Until row 29,
+STM draws a graph with a box node through `RrkBoxRuns`, which runs the box runs on the new engine and the layered parts
+round them on the current one. It makes an `RrkScratch` per call, which row 28 moves into the pooled scratch.
