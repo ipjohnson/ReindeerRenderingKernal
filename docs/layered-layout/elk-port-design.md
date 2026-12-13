@@ -713,6 +713,22 @@ so a node's free ports keep the order of the import. Swapping the two ports of `
 gives ELK's four sizes. The cause is outside the dummies, which are 0 by 0 in both engines. `ElkLayered.Observe` lets a test see each graph after each
 processor.
 
+Row 24 met its target: every layer of every graph of the 656 recorded nested calls is in the order `BKNodePlacer`
+logs, 1,637 graphs of the runs that include their children, and every component of every separate run keeps ELK's
+order. The 14 nested cases of #418 follow ELK at `randomSeed` 2 to 9 too, 112 calls that `mise run elk-seeds` now
+writes beside the flat ones, among them `flowchart/parser-subgraph-037`, whose `a` and `b` change places with the
+seed. Every case of `elk-order.txt` has ELK's order with the new engine. The list holds the current engine, which
+still draws, so it is rewritten by row 29, as row 12 left its layer lines. The driver now runs P3 on every run. A
+nested graph that `LayerSweepTypeDecider` does not sweep on its own is swept from its parent's sweep each time the
+sweep reaches its node: the external port dummies of its first layer take the order of the node's ports on the side
+the sweep enters by, or else its first layer is ordered at random from its own source, and after its sweep the node's
+ports on the side the sweep leaves by take the order of the dummies of its last layer. A graph swept on its own that
+has external ports gives its parent node the port order of its best try and fixes it. With that, the 32 calls
+`rrk-exact.txt` listed under #725 are exact: 2 by their container sizes, 23 by the four sizes of `BKNodePlacer`'s
+layouts, 2 with a self loop and 5 with a separate container. The self loop sides now hold on the 11 nested calls with
+a self loop as on the flat ones. ELK keeps the graphs whose order changed in a `HashSet`, whose order does not matter,
+as each graph copies only its own order, so the engine keeps a flag per holder.
+
 Row 25 met its target: 120 of the 124 calls with an edge and a separate container have ELK's numbers, 96.8%, and 140
 of the 145 with the third-party cases. `RrkGraph.LayoutRuns` has walked the runs in `RecursiveGraphLayoutEngine`'s
 order since row 3. The row adds `ComponentsProcessor.combine` with `SimpleRowGraphPlacer` and `ComponentGroupGraphPlacer`,

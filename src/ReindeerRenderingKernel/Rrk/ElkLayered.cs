@@ -12,11 +12,9 @@ internal delegate void ProcessorObserver(int graph, LayoutProcessor processor);
 /// <remarks>
 /// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. The
 /// gaps are <c>HierarchicalPortOrthogonalEdgeRouter</c> and the greedy switch of a separate run. P3,
-/// <see cref="LayerSweepCrossingMinimizer"/>, runs only on a flat run, a separate container's or one whose root has no
-/// nested graph: on a nested run it sweeps into the nested graphs, which is not built yet, so each graph keeps the order
-/// the processors before it leave.
+/// <see cref="LayerSweepCrossingMinimizer"/>, runs once on a run's root for every graph of the run.
 /// <see cref="SelfLoopRouter"/> and <see cref="OrthogonalEdgeRouter"/> draw from the graph's
-/// <see cref="RrkModel.GraphRandom"/>, after the draws of <see cref="LayerSweepCrossingMinimizer"/> on a flat run.
+/// <see cref="RrkModel.GraphRandom"/>, after the draws of <see cref="LayerSweepCrossingMinimizer"/>.
 /// </remarks>
 internal sealed class ElkLayered
 {
@@ -65,9 +63,6 @@ internal sealed class ElkLayered
 	private int[] _graphs = new int[FirstLength];
 	private int[] _search = new int[FirstLength];
 	private int[] _positions = new int[FirstLength];
-
-	/// <summary>Whether the run has no nested graph, so that P3 runs on it.</summary>
-	private bool _flat;
 
 	private bool _stopping;
 	private bool _stopped;
@@ -157,7 +152,6 @@ internal sealed class ElkLayered
 	/// </summary>
 	public void DoLayout(RrkModel model, int graph)
 	{
-		_flat = true;
 		_stopped = false;
 		_configurator.PrepareGraphForLayout(model, graph);
 		var lists = model.Lists;
@@ -201,7 +195,6 @@ internal sealed class ElkLayered
 	private void HierarchicalLayout(RrkModel model, int root)
 	{
 		var count = CollectAllGraphsBottomUp(model, root);
-		_flat = count == 1;
 		for (var i = 0; i < count; i++)
 		{
 			_configurator.PrepareGraphForLayout(model, _graphs[i]);
@@ -421,8 +414,7 @@ internal sealed class ElkLayered
 				_layerConstraintPostprocessor.Process(model, graph);
 				break;
 			case LayoutProcessor.LayerSweepCrossingMinimizer:
-				if (_flat)
-					CrossingMinimizer.Process(graph);
+				CrossingMinimizer.Process(graph);
 				break;
 			case LayoutProcessor.SelfLoopPortRestorer:
 				_selfLoopPortRestorer.Process(graph);
