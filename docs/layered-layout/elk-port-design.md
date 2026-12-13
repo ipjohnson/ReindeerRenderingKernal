@@ -791,9 +791,18 @@ only its output, the boxed enumerators of the input and a few delegates and `Jav
 the dagre port's 2,728 B, and 363,512 B on `graph-1000` against 3,488,880 B under AOT. P3 keeps each graph's
 `GraphInfoHolder`, with its counter, decider, distributor, resolver and heuristic, at its index from one call to the
 next, and resets it as ELK's constructor makes one, with the same draw. A new scratch makes no array until a run asks:
-every array field starts as an empty array of `RrkScratch` and first grows to 4, so `nodes-2` takes 34,640 B against
+every array field starts as an empty array of `RrkScratch` and first grows to 4, so `nodes-2` takes 34,280 B under AOT against
 37,576 B. `TransitiveOrdering` holds its rows as bits, 32 to an `int`, so the model order sort of a layer of 100 nodes
 no longer takes the cube of its count in flags. `LayeredStages` measures the import, the five phases, the slots of
 intermediate processors round them, the export and the output inside whole layouts, from `ElkLayered.Observe`. No
 layout number changed: `RrkRunTests` holds every recorded call to the driver's numbers with new buffers and with one
 scratch that every call before it used.
+
+For time the target holds through the list. 28 rows of `layered-over-budget.txt` hold the engine to a ratio over 1,
+each with its cause under #727. The edge-free graphs of 2 to 10 nodes take 1.02 to 1.77 of the dagre port's time,
+because ELK's driver runs every processor of each graph's list whatever the graph's size. `graph-100` with a reused
+scratch takes 1.61 under AOT and 1.84 under JIT, and `flowchart-large` with one about 1.1, because P3's seven
+randomized tries with their crossing counts take most of the layout. `nodes-100` takes about 1.27 with a reused
+scratch, from the model order sort of its one layer. Every other row, `graph-1000` and the three recorded flowcharts
+without a reused scratch among them, is within the dagre port's time. The ratios are those of two runs on a shared
+macOS machine, the larger of the two for each row, and CI's `benchmarks` job judges them on its own runner.
