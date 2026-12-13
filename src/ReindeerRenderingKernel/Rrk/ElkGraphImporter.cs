@@ -11,10 +11,7 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <remarks>
 /// Mermaid gives no ports, sections, partitions, comment boxes, hypernodes, inside self loops or <c>noLayout</c>, and
 /// no port constraints, so the branches of ELK for them are left out, and every node's undefined constraints become
-/// <see cref="PortConstraints.Free"/>. <c>calculateMinimumGraphSize</c>, which raises a container's minimum size to
-/// fit its label with <see cref="NodeLabelAndSizeCalculator"/>, comes with the first reader of that size,
-/// <c>HierarchicalNodeResizingProcessor</c>: until then the graph keeps the container's <c>nodeSize.minimum</c> in
-/// <see cref="RrkGraph"/>.
+/// <see cref="PortConstraints.Free"/>.
 /// </remarks>
 internal sealed class ElkGraphImporter
 {
@@ -28,6 +25,7 @@ internal sealed class ElkGraphImporter
 	private const int MermaidNodeLabelPlacement =
 		(1 << (int)NodeLabelPlacement.HCenter) | (1 << (int)NodeLabelPlacement.VTop) | (1 << (int)NodeLabelPlacement.Inside);
 
+	private readonly NodeLabelAndSizeCalculator _sizeCalculator = new NodeLabelAndSizeCalculator();
 	private int[] _nodeAndPortMap = new int[16];
 	private int[] _queue = new int[16];
 
@@ -113,7 +111,7 @@ internal sealed class ElkGraphImporter
 			if (parentLNode >= 0)
 				parentLGraph = model.NestedGraph(parentLNode);
 
-			// ELK makes the nested graph before the node, and nothing either makes reads the other.
+			// ELK makes the nested graph and its minimum size before the node, and nothing either makes reads the other.
 			var lnode = TransformNode(elk, model, elknode, parentLGraph, order);
 			if (elk.IsLayered(elknode) && elk.Hierarchy(elknode) == HierarchyHandling.IncludeChildren && elk.HasChildren(elknode))
 			{
@@ -121,6 +119,8 @@ internal sealed class ElkGraphImporter
 				model.SetGraphDirection(nestedGraph, parentGraphDirection);
 				if (elk.HasSpacingBase(elknode))
 					LayeredSpacings.ApplyBaseValue(model, nestedGraph, elk.SpacingBase(elknode));
+				if (elk.HasSizeConstraints(elknode))
+					CalculateMinimumGraphSize(model, parentLGraph, lnode, nestedGraph);
 				tail = Enqueue(elk, elknode, tail);
 			}
 		}
@@ -175,6 +175,23 @@ internal sealed class ElkGraphImporter
 				}
 			}
 		}
+	}
+
+	/// <summary>
+	/// <c>calculateMinimumGraphSize</c> of a nested graph whose container has size constraints: the size
+	/// <see cref="NodeLabelAndSizeCalculator"/> would give the container, without applying it, raises the graph's minimum
+	/// size, which gets <c>MINIMUM_SIZE</c>. ELK computes it on the input node, whose spacings are its graph's without
+	/// <c>spacing.baseValue</c>; those that differ are only read for ports, which mermaid's containers do not have here.
+	/// The graph and the container share ELK's <c>KVector</c> of the minimum, so the container's grows too.
+	/// </summary>
+	private void CalculateMinimumGraphSize(RrkModel model, int parentLGraph, int lnode, int lgraph)
+	{
+		_sizeCalculator.MinimumSize(model, parentLGraph, lnode);
+		model.SetGraphSizeConstraintBits(lgraph, model.GraphSizeConstraintBits(lgraph) | (1 << (int)SizeConstraint.MinimumSize));
+		model.GraphMinimumWidth[lgraph] = JavaMath.Max(_sizeCalculator.Width, model.GraphMinimumWidth[lgraph]);
+		model.GraphMinimumHeight[lgraph] = JavaMath.Max(_sizeCalculator.Height, model.GraphMinimumHeight[lgraph]);
+		model.NodeMinimumWidth[lnode] = model.GraphMinimumWidth[lgraph];
+		model.NodeMinimumHeight[lnode] = model.GraphMinimumHeight[lgraph];
 	}
 
 	/// <summary>Whether the node's parent considers model order, which mermaid's options decide alone.</summary>
@@ -235,6 +252,9 @@ internal sealed class ElkGraphImporter
 		model.SetRandomSeed(lgraph, elk.RandomSeed(elkgraph));
 		model.SetThoroughness(lgraph, elk.Thoroughness(elkgraph));
 		model.SetGraphFixedAlignment(lgraph, elk.FixedAlignmentOf(elkgraph));
+		model.SetGraphSizeConstraintBits(lgraph, SizeConstraintBits(elk, elkgraph));
+		model.GraphMinimumWidth[lgraph] = elk.MinimumWidth[elkgraph];
+		model.GraphMinimumHeight[lgraph] = elk.MinimumHeight[elkgraph];
 
 		var labelTop = InsideNodeLabelPaddingTop(elk, elkgraph);
 		var padding = lgraph * 4;
@@ -291,12 +311,7 @@ internal sealed class ElkGraphImporter
 		model.NodeMinimumHeight[lnode] = elk.MinimumHeight[elknode];
 		if (elk.IsFirstLayer(elknode))
 			model.SetLayerConstraint(lnode, LayerConstraint.First);
-		var constraints = 0;
-		if (elk.HasNodeLabelsConstraint(elknode))
-			constraints |= 1 << (int)SizeConstraint.NodeLabels;
-		if (elk.HasMinimumSizeConstraint(elknode))
-			constraints |= 1 << (int)SizeConstraint.MinimumSize;
-		model.SetSizeConstraintBits(lnode, constraints);
+		model.SetSizeConstraintBits(lnode, SizeConstraintBits(elk, elknode));
 		if (elk.CentersPorts(elknode))
 			model.SetPortAlignment(lnode, PortAlignment.Center);
 		if (elk.NodeLabel(elknode) >= 0)
@@ -371,8 +386,8 @@ internal sealed class ElkGraphImporter
 		var direction = GetDirection(model.GraphDirection(lgraph));
 		var port = model.AddPort();
 		model.SetNode(port, node);
-		var defaultSide = FromDirection(direction);
-		model.SetSide(port, output ? defaultSide : Opposed(defaultSide));
+		var defaultSide = PortSides.FromDirection(direction);
+		model.SetSide(port, output ? defaultSide : PortSides.Opposed(defaultSide));
 
 		var portSide = model.Side(port);
 		switch (direction)
@@ -390,6 +405,17 @@ internal sealed class ElkGraphImporter
 		return port;
 	}
 
+	/// <summary>The node's <c>nodeSize.constraints</c> as the bits of <see cref="SizeConstraint"/>.</summary>
+	private static int SizeConstraintBits(RrkGraph elk, int elknode)
+	{
+		var constraints = 0;
+		if (elk.HasNodeLabelsConstraint(elknode))
+			constraints |= 1 << (int)SizeConstraint.NodeLabels;
+		if (elk.HasMinimumSizeConstraint(elknode))
+			constraints |= 1 << (int)SizeConstraint.MinimumSize;
+		return constraints;
+	}
+
 	/// <summary>A new label with the input label's size and position, as <c>transformLabel</c>.</summary>
 	private static int TransformLabel(RrkGraph elk, RrkModel model, int elklabel)
 	{
@@ -403,26 +429,6 @@ internal sealed class ElkGraphImporter
 		model.LabelY[llabel] = elk.LabelY[elklabel];
 		return llabel;
 	}
-
-	/// <summary><c>PortSide.fromDirection</c>.</summary>
-	private static PortSide FromDirection(Direction direction) => direction switch
-	{
-		Direction.Up => PortSide.North,
-		Direction.Right => PortSide.East,
-		Direction.Down => PortSide.South,
-		Direction.Left => PortSide.West,
-		_ => PortSide.Undefined,
-	};
-
-	/// <summary><c>PortSide.opposed</c>.</summary>
-	private static PortSide Opposed(PortSide side) => side switch
-	{
-		PortSide.North => PortSide.South,
-		PortSide.East => PortSide.West,
-		PortSide.South => PortSide.North,
-		PortSide.West => PortSide.East,
-		_ => PortSide.Undefined,
-	};
 
 	/// <summary>Puts the node's children at <paramref name="tail"/> of the queue and returns the new tail.</summary>
 	private int Enqueue(RrkGraph elk, int node, int tail)

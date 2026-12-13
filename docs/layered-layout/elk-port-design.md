@@ -676,6 +676,18 @@ node, so every node of mermaid's graphs has the default, `NORTH`, and `STACKED` 
 loops of `state/mermaider-compat-state-multiple-self-loops` are stacked on one side. Row 19 ports all three
 distributions and all three orderings, and the unit tests hold the ones mermaid does not reach.
 
+Row 21 met its targets on the 490 recorded nested calls without a separate run. Every node of every graph is in ELK's
+layer: the root's held to the logs after `SortByInputModelProcessor`, and a nested graph's, which ELK does not log, to
+the layers its children and centre labels take in the recording after `LabelDummySwitcher`. S1 holds on every call with
+a reversed edge, so #757 closes with it. 698 of the 701 containers whose children have ELK's boxes have ELK's size. The
+other 3 keep the order the processors before P3 leave their external port dummies, because P3 does not sweep into a
+nested graph until row 24, and `rrk-exact.txt` lists their 2 calls under #725. The driver now runs every built
+processor on a nested run and skips only P3 there. A run that a test stops skips the compound graph postprocessor, as
+ELK's layout test does, so the test sees the segments. ELK transposes a node's `nodeSize.minimum` with its graph's
+direction and not a graph's, so in a graph laid out `DOWN` or `UP` the resizer bounds the internal x, the input's
+height, by the minimum width, and the port keeps that. The row also fixed `TransitiveOrdering`, which read its rows
+before a lookup could grow them and failed on a sort of more than 16 ports.
+
 Row 27 met its target: both `elk.box` calls are exact, and both cases pass L3. `RrkCall` lays out a box run with
 `BoxLayoutProvider` in place of copying it from the recording, so the import and driver tests run it too. Until row 29,
 STM draws a graph with a box node through `RrkBoxRuns`, which runs the box runs on the new engine and the layered parts

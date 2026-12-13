@@ -792,6 +792,7 @@ internal static class TranspileProbe
 			graph.AddNode(separate, 5, 5);
 			var container = graph.AddNode(root, 0, 0);
 			graph.SetNodeLabel(container, 9.34375, 19);
+			graph.SetMinimumSize(container, 30 + 40 * round, 0);
 			var child = graph.AddNode(container, 20, 10);
 			graph.X[child] = 1.5;
 			var nested = graph.AddNode(container, 0, 0);
@@ -801,6 +802,7 @@ internal static class TranspileProbe
 			graph.AddEdge(deep, leaf);
 			graph.AddEdgeLabel(3, 4, EdgeLabelPlacement.Head, false, true);
 			graph.AddEdge(child, deep);
+			graph.AddEdge(deep, container);
 			graph.AddEdge(first, second);
 			graph.AddEdge(leaf, leaf);
 

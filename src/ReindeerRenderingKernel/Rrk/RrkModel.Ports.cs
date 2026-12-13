@@ -13,6 +13,7 @@ internal sealed partial class RrkModel
 	private bool[] _portExplicitAnchor = new bool[FirstLength];
 	private bool[] _portConnectedToExternalNodes = new bool[FirstLength];
 	private int[] _portDummy = new int[FirstLength];
+	private bool[] _portInsideConnections = new bool[FirstLength];
 	private int[] _portLongEdgeTargetNode = new int[FirstLength];
 	private int[] _portEndLabelCell = new int[FirstLength];
 	private int[] _portEndLabels = new int[FirstLength];
@@ -26,6 +27,9 @@ internal sealed partial class RrkModel
 
 	/// <summary>The largest thickness of an edge at a port with end labels, ELK's <c>MAX_EDGE_THICKNESS</c>, which <see cref="EndLabelPreprocessor.GatherLabels"/> sets.</summary>
 	public double[] PortMaxEdgeThickness = new double[FirstLength];
+
+	/// <summary>The port's <c>port.borderOffset</c>: how far it stands outside its node's border, 0 where none is set.</summary>
+	public double[] PortBorderOffset = new double[FirstLength];
 
 	/// <summary>Each port's <c>id</c>, a number a processor sets for its own use, 0 for a new port as in Java.</summary>
 	public int[] PortId = new int[FirstLength];
@@ -46,6 +50,7 @@ internal sealed partial class RrkModel
 		_portExplicitAnchor[port] = false;
 		_portConnectedToExternalNodes[port] = true;
 		_portDummy[port] = -1;
+		_portInsideConnections[port] = false;
 		_portLongEdgeTargetNode[port] = -1;
 		_portEndLabelCell[port] = -1;
 		_portEndLabels[port] = -1;
@@ -57,6 +62,7 @@ internal sealed partial class RrkModel
 		PortAnchorY[port] = 0.0;
 		Array.Fill(PortMargin, 0.0, port * 4, 4);
 		PortMaxEdgeThickness[port] = 0.0;
+		PortBorderOffset[port] = 0.0;
 		PortId[port] = 0;
 		_portCount = port + 1;
 		return port;
@@ -117,6 +123,11 @@ internal sealed partial class RrkModel
 	public int PortDummy(int port) => _portDummy[port];
 
 	public void SetPortDummy(int port, int dummy) => _portDummy[port] = dummy;
+
+	/// <summary>Whether an edge of the port runs inside its node, ELK's <c>INSIDE_CONNECTIONS</c>.</summary>
+	public bool HasInsideConnections(int port) => _portInsideConnections[port];
+
+	public void SetInsideConnections(int port, bool inside) => _portInsideConnections[port] = inside;
 
 	/// <summary>
 	/// The node the long edge of the port's first outgoing edge ends at, ELK's <c>LONG_EDGE_TARGET_NODE</c>, which
@@ -230,6 +241,7 @@ internal sealed partial class RrkModel
 		_portExplicitAnchor = RrkScratch.GrowBools(_portExplicitAnchor, length);
 		_portConnectedToExternalNodes = RrkScratch.GrowBools(_portConnectedToExternalNodes, length);
 		_portDummy = RrkScratch.GrowInts(_portDummy, length);
+		_portInsideConnections = RrkScratch.GrowBools(_portInsideConnections, length);
 		_portLongEdgeTargetNode = RrkScratch.GrowInts(_portLongEdgeTargetNode, length);
 		_portEndLabelCell = RrkScratch.GrowInts(_portEndLabelCell, length);
 		_portEndLabels = RrkScratch.GrowInts(_portEndLabels, length);
@@ -241,6 +253,7 @@ internal sealed partial class RrkModel
 		PortAnchorY = RrkScratch.GrowDoubles(PortAnchorY, length);
 		PortMargin = RrkScratch.GrowDoubles(PortMargin, length * 4);
 		PortMaxEdgeThickness = RrkScratch.GrowDoubles(PortMaxEdgeThickness, length);
+		PortBorderOffset = RrkScratch.GrowDoubles(PortBorderOffset, length);
 		PortId = RrkScratch.GrowInts(PortId, length);
 	}
 }

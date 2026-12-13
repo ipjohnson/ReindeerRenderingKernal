@@ -7,24 +7,12 @@ namespace SplashTheMusical.Layout.Rrk;
 /// <see cref="DoLayout"/> a separate container's run, component by component.
 /// </summary>
 /// <remarks>
-/// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. So far
-/// the built ones are <see cref="GraphTransformer"/>, the graph properties of <see cref="CompoundGraphPreprocessor"/>,
-/// <see cref="LongEdgeSplitter"/>, <see cref="PortSideProcessor"/>, <see cref="PortListSorter"/>,
-/// <see cref="SortByInputModelProcessor"/>, <see cref="InLayerConstraintProcessor"/>, <see cref="LongEdgeJoiner"/>,
-/// <see cref="LabelAndNodeSizeProcessor"/>, <see cref="InnermostNodeMarginCalculator"/>,
-/// <see cref="LayerSizeAndGraphHeightCalculator"/>, the centre label processors <see cref="LabelDummySwitcher"/>,
-/// <see cref="LabelSideSelector"/> and <see cref="LabelDummyRemover"/>, P5, <see cref="OrthogonalEdgeRouter"/>, the end
-/// label processors <see cref="EndLabelPreprocessor"/>, <see cref="EndLabelSorter"/> and
-/// <see cref="EndLabelPostprocessor"/>, and P1 and P2 with the processors round them:
-/// <see cref="EdgeAndLayerConstraintEdgeReverser"/>, <see cref="DepthFirstCycleBreaker"/>,
-/// <see cref="LabelDummyInserter"/>, <see cref="LayerConstraintPreprocessor"/>, <see cref="NetworkSimplexLayerer"/>,
-/// <see cref="LayerConstraintPostprocessor"/> and <see cref="ReversedEdgeRestorer"/>, <see cref="SelfLoopPreProcessor"/>,
-/// P3, <see cref="LayerSweepCrossingMinimizer"/>, <see cref="SelfLoopPortRestorer"/>, P4, <see cref="BKNodePlacer"/>, and
-/// <see cref="HierarchicalNodeResizingProcessor"/> for a graph without a parent node. Those twelve run only on a flat
-/// run, a separate container's or one whose root has no nested graph. On a nested run they are gaps still, because the
-/// compound graph preprocessor does not yet cut the edges across a container's border into segments, and the network
-/// simplex needs a graph without such edges. The greedy switch of a separate run is a gap too.
-/// <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of <see cref="DoLayout"/> are gaps too.
+/// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. The
+/// gaps are the hierarchical port processors, <c>InvertedPortProcessor</c>, the self loop router and postprocessor,
+/// the greedy switch of a separate run, and <c>ComponentsProcessor.combine</c> and <c>resizeGraph</c> of
+/// <see cref="DoLayout"/>. P3, <see cref="LayerSweepCrossingMinimizer"/>, runs only on a flat run, a separate
+/// container's or one whose root has no nested graph: on a nested run it sweeps into the nested graphs, which is not
+/// built yet, so each graph keeps the order the processors before it leave.
 /// <see cref="OrthogonalEdgeRouter"/> draws from the graph's <see cref="RrkModel.GraphRandom"/>, after the draws of
 /// <see cref="LayerSweepCrossingMinimizer"/> on a flat run.
 /// </remarks>
@@ -34,7 +22,8 @@ internal sealed class ElkLayered
 
 	private readonly GraphConfigurator _configurator = new GraphConfigurator();
 	private readonly ComponentsProcessor _components = new ComponentsProcessor();
-	private readonly CompoundGraphPreprocessor _compoundPreprocessor = new CompoundGraphPreprocessor();
+	private readonly CompoundGraphPreprocessor _compoundPreprocessor;
+	private readonly CompoundGraphPostprocessor _compoundPostprocessor;
 	private readonly GraphTransformer _transformer = new GraphTransformer();
 	private readonly LabelAndNodeSizeProcessor _labelAndNodeSize = new LabelAndNodeSizeProcessor();
 	private readonly InnermostNodeMarginCalculator _innermostNodeMargins = new InnermostNodeMarginCalculator();
@@ -70,8 +59,11 @@ internal sealed class ElkLayered
 	private int[] _search = new int[FirstLength];
 	private int[] _positions = new int[FirstLength];
 
+	/// <summary>Whether the run has no nested graph, so that P3 runs on it.</summary>
 	private bool _flat;
+
 	private bool _stopping;
+	private bool _stopped;
 	private LayoutProcessor _stopAfter;
 
 	private bool _tracing;
@@ -83,6 +75,8 @@ internal sealed class ElkLayered
 	public ElkLayered(RrkScratch scratch)
 	{
 		_scratch = scratch;
+		_compoundPreprocessor = new CompoundGraphPreprocessor(scratch);
+		_compoundPostprocessor = new CompoundGraphPostprocessor(_compoundPreprocessor);
 		_portListSorter = new PortListSorter(scratch);
 		_edgeRouter = new OrthogonalEdgeRouter(scratch);
 		_selfLoopPortRestorer = new SelfLoopPortRestorer(scratch);
@@ -141,13 +135,16 @@ internal sealed class ElkLayered
 
 	/// <summary>
 	/// Lays out a graph and its nested graphs as one, as <c>doCompoundLayout</c>: the compound graph preprocessor, then
-	/// <c>hierarchicalLayout</c>, then the compound graph postprocessor.
+	/// <c>hierarchicalLayout</c>, then the compound graph postprocessor. A run that <see cref="StopAfter"/> stopped skips
+	/// the postprocessor, as ELK's layout test runs only the graphs' processors, so a test sees the segments.
 	/// </summary>
 	public void DoCompoundLayout(RrkModel model, int graph)
 	{
+		_stopped = false;
 		Process(model, graph, LayoutProcessor.CompoundGraphPreprocessor);
 		HierarchicalLayout(model, graph);
-		Process(model, graph, LayoutProcessor.CompoundGraphPostprocessor);
+		if (!_stopped)
+			Process(model, graph, LayoutProcessor.CompoundGraphPostprocessor);
 	}
 
 	/// <summary>
@@ -277,7 +274,13 @@ internal sealed class ElkLayered
 		lists.Clear(layers);
 	}
 
-	private bool Stops(LayoutProcessor processor) => _stopping && processor == _stopAfter;
+	private bool Stops(LayoutProcessor processor)
+	{
+		if (!_stopping || processor != _stopAfter)
+			return false;
+		_stopped = true;
+		return true;
+	}
 
 	/// <summary>Whether the processor implements <c>IHierarchyAwareLayoutProcessor</c>, as <c>LayerSweepCrossingMinimizer</c> does.</summary>
 	private static bool IsHierarchyAware(LayoutProcessor processor) =>
@@ -291,6 +294,9 @@ internal sealed class ElkLayered
 		{
 			case LayoutProcessor.CompoundGraphPreprocessor:
 				_compoundPreprocessor.Process(model, graph);
+				break;
+			case LayoutProcessor.CompoundGraphPostprocessor:
+				_compoundPostprocessor.Process(model, graph);
 				break;
 			case LayoutProcessor.DirectionPreprocessor:
 				_transformer.Process(model, graph, GraphTransformerMode.ToInputDirection);
@@ -346,17 +352,6 @@ internal sealed class ElkLayered
 			case LayoutProcessor.EndLabelPostprocessor:
 				_endLabelPostprocessor.Process(graph);
 				break;
-		}
-
-		if (_flat)
-			ProcessFlat(model, graph, processor);
-	}
-
-	/// <summary>Runs one of the processors that are built for a flat run only.</summary>
-	private void ProcessFlat(RrkModel model, int graph, LayoutProcessor processor)
-	{
-		switch (processor)
-		{
 			case LayoutProcessor.EdgeAndLayerConstraintEdgeReverser:
 				_edgeReverser.Process(model, graph);
 				break;
@@ -379,7 +374,8 @@ internal sealed class ElkLayered
 				_layerConstraintPostprocessor.Process(model, graph);
 				break;
 			case LayoutProcessor.LayerSweepCrossingMinimizer:
-				CrossingMinimizer.Process(graph);
+				if (_flat)
+					CrossingMinimizer.Process(graph);
 				break;
 			case LayoutProcessor.SelfLoopPortRestorer:
 				_selfLoopPortRestorer.Process(graph);

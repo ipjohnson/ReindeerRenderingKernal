@@ -15,6 +15,9 @@ internal sealed partial class RrkModel
 	private bool[] _edgeHasTargetOffset = new bool[FirstLength];
 	private bool[] _edgeReversed = new bool[FirstLength];
 	private int[] _edgeOriginalOppositePort = new int[FirstLength];
+	private int[] _edgeSegments = new int[FirstLength];
+	private int[] _edgeSegmentGraph = new int[FirstLength];
+	private int[] _edgeSegmentType = new int[FirstLength];
 	public double[] EdgeThickness = new double[FirstLength];
 	public double[] EdgeTargetOffsetX = new double[FirstLength];
 	public double[] EdgeTargetOffsetY = new double[FirstLength];
@@ -25,6 +28,7 @@ internal sealed partial class RrkModel
 	private int[] _labelEndLabelEdge = new int[FirstLength];
 	private bool[] _labelInline = new bool[FirstLength];
 	private int[] _labelSide = new int[FirstLength];
+	private int[] _labelOriginalEdge = new int[FirstLength];
 	public double[] LabelX = new double[FirstLength];
 	public double[] LabelY = new double[FirstLength];
 	public double[] LabelWidth = new double[FirstLength];
@@ -56,6 +60,9 @@ internal sealed partial class RrkModel
 			_edgeHasTargetOffset = RrkScratch.GrowBools(_edgeHasTargetOffset, edge + 1);
 			_edgeReversed = RrkScratch.GrowBools(_edgeReversed, edge + 1);
 			_edgeOriginalOppositePort = RrkScratch.GrowInts(_edgeOriginalOppositePort, edge + 1);
+			_edgeSegments = RrkScratch.GrowInts(_edgeSegments, edge + 1);
+			_edgeSegmentGraph = RrkScratch.GrowInts(_edgeSegmentGraph, edge + 1);
+			_edgeSegmentType = RrkScratch.GrowInts(_edgeSegmentType, edge + 1);
 			EdgeThickness = RrkScratch.GrowDoubles(EdgeThickness, edge + 1);
 			EdgeTargetOffsetX = RrkScratch.GrowDoubles(EdgeTargetOffsetX, edge + 1);
 			EdgeTargetOffsetY = RrkScratch.GrowDoubles(EdgeTargetOffsetY, edge + 1);
@@ -71,6 +78,9 @@ internal sealed partial class RrkModel
 		_edgeHasTargetOffset[edge] = false;
 		_edgeReversed[edge] = false;
 		_edgeOriginalOppositePort[edge] = -1;
+		_edgeSegments[edge] = -1;
+		_edgeSegmentGraph[edge] = -1;
+		_edgeSegmentType[edge] = (int)PortType.Undefined;
 		EdgeThickness[edge] = 1.0;
 		EdgeTargetOffsetX[edge] = 0.0;
 		EdgeTargetOffsetY[edge] = 0.0;
@@ -177,6 +187,26 @@ internal sealed partial class RrkModel
 	public void SetOriginalOppositePort(int edge, int port) => _edgeOriginalOppositePort[edge] = port;
 
 	/// <summary>
+	/// The list of the segments <see cref="CompoundGraphPreprocessor"/> cut the edge across a container's border into,
+	/// its values of <c>CROSS_HIERARCHY_MAP</c> in the order they were made, or -1 for an edge it did not cut.
+	/// </summary>
+	public int Segments(int edge) => _edgeSegments[edge];
+
+	public void SetSegments(int edge, int list) => _edgeSegments[edge] = list;
+
+	/// <summary>The graph of a segment's <c>CrossHierarchyEdge</c>, or -1 for an edge that is no segment.</summary>
+	public int SegmentGraph(int edge) => _edgeSegmentGraph[edge];
+
+	/// <summary>The type of a segment's <c>CrossHierarchyEdge</c>: <see cref="PortType.Output"/> on the way out of the source's containers.</summary>
+	public PortType SegmentType(int edge) => (PortType)_edgeSegmentType[edge];
+
+	public void SetSegment(int edge, int graph, PortType type)
+	{
+		_edgeSegmentGraph[edge] = graph;
+		_edgeSegmentType[edge] = (int)type;
+	}
+
+	/// <summary>
 	/// Turns the edge round, as <c>LEdge.reverse</c> does: its source becomes its target and the other way round, head
 	/// and tail labels swap, <see cref="IsReversed"/> flips and the bend points run backwards. Mermaid's input makes no
 	/// collector ports, so the ports are never adapted.
@@ -257,6 +287,7 @@ internal sealed partial class RrkModel
 			_labelEndLabelEdge = RrkScratch.GrowInts(_labelEndLabelEdge, label + 1);
 			_labelInline = RrkScratch.GrowBools(_labelInline, label + 1);
 			_labelSide = RrkScratch.GrowInts(_labelSide, label + 1);
+			_labelOriginalEdge = RrkScratch.GrowInts(_labelOriginalEdge, label + 1);
 		}
 
 		_labelOrigin[label] = -1;
@@ -264,6 +295,7 @@ internal sealed partial class RrkModel
 		_labelEndLabelEdge[label] = -1;
 		_labelInline[label] = false;
 		_labelSide[label] = (int)LabelSide.Unknown;
+		_labelOriginalEdge[label] = -1;
 		LabelX[label] = 0.0;
 		LabelY[label] = 0.0;
 		LabelWidth[label] = 0.0;
@@ -296,6 +328,11 @@ internal sealed partial class RrkModel
 	public LabelSide LabelSideOf(int label) => (LabelSide)_labelSide[label];
 
 	public void SetLabelSide(int label, LabelSide side) => _labelSide[label] = (int)side;
+
+	/// <summary>The edge across a border whose label moved to one of its segments, ELK's <c>ORIGINAL_LABEL_EDGE</c>, or -1.</summary>
+	public int OriginalLabelEdge(int label) => _labelOriginalEdge[label];
+
+	public void SetOriginalLabelEdge(int label, int edge) => _labelOriginalEdge[label] = edge;
 
 	/// <summary>A new point of a <c>KVectorChain</c>, such as an edge's bend point.</summary>
 	public int AddPoint(double x, double y)
