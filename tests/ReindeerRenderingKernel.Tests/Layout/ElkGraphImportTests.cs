@@ -67,7 +67,7 @@ public sealed class ElkGraphImportTests
 		return graph;
 	}
 
-	[Test]
+	[VerifyTest]
 	public void EachEdgeIsContainedInItsEndsLowestCommonAncestorInTheOrderItWasAdded()
 	{
 		var graph = Graph();
@@ -82,7 +82,7 @@ public sealed class ElkGraphImportTests
 		Throws<InvalidOperationException>(() => graph.SetNodeLabel(D, 1, 1));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheRunsAreLaidOutFromTheSeparateContainersUp()
 	{
 		var graph = Graph();
@@ -105,7 +105,7 @@ public sealed class ElkGraphImportTests
 		Runs(nested).Should().Equal([other, i, t, 0]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheRootRunImportsEachGraphWithItsModelOrdersPortsPaddingAndProperties()
 	{
 		var graph = Graph();
@@ -154,7 +154,7 @@ public sealed class ElkGraphImportTests
 		model.GraphPropertyBits(2).Should().Be(1 << (int)GraphProperties.SelfLoops);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASeparateRunImportsItsChildrenFlatWithoutModelOrdersAndRefusesAnEdgeToANodeOutsideIt()
 	{
 		var graph = Graph();
@@ -176,7 +176,7 @@ public sealed class ElkGraphImportTests
 		Throws<InvalidOperationException>(() => importer.ImportGraph(outside, new RrkModel(), Root));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheExportWritesEachBoxSectionAndLabelInTheCoordinatesOfItsParentOrContainer()
 	{
 		var graph = Graph();
@@ -248,7 +248,7 @@ public sealed class ElkGraphImportTests
 		graph.HasSizeConstraints(ContainerA).Should().BeFalse();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEdgeWithoutASectionAndTheOffsetsTheTestsSolveWithMatchTheExport()
 	{
 		var graph = Graph();

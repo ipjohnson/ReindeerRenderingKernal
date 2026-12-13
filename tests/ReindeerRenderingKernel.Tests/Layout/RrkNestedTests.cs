@@ -13,7 +13,7 @@ public sealed class RrkNestedTests
 	private static int[] Items(RrkModel model, int list) =>
 		[.. Enumerable.Range(0, model.Lists.Count(list)).Select(index => model.Lists.Get(list, index))];
 
-	[Test]
+	[VerifyTest]
 	public void AnEdgeIntoTwoContainersIsCutIntoASegmentInEachGraphJoinedByWestDummies()
 	{
 		// root ⊃ a, A ⊃ B ⊃ c; the edge a→c has a centre and a head label.
@@ -83,7 +83,7 @@ public sealed class RrkNestedTests
 		VerifyEquivalent(labels.Select(model.OriginalLabelEdge).ToArray(), new[] { ledge, ledge });
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEdgeToItsOwnContainerGetsADummyForTheContainersPortThatIsNotExported()
 	{
 		// root ⊃ d, A ⊃ b; b→d leaves A, and b→A ends on A's port, which the import put on its west side.
@@ -129,7 +129,7 @@ public sealed class RrkNestedTests
 		model.Lists.Count(model.LayerlessNodes(graphA)).Should().Be(3);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheDriverJoinsTheSegmentsBackIntoAnOrthogonalRouteBetweenTheEdgesOwnEnds()
 	{
 		// root ⊃ d, A ⊃ b, laid out right; b→d with a tail label leaves A through its east border.
@@ -171,7 +171,7 @@ public sealed class RrkNestedTests
 			(Math.Abs(points[i].X - points[i - 1].X) < 1e-9 || Math.Abs(points[i].Y - points[i - 1].Y) < 1e-9).Should().BeTrue($"{points[i - 1]} to {points[i]}");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheResizerGivesANestedGraphItsMinimumSizeAndItsParentNodeTheSizeAndBorderPorts()
 	{
 		var model = new RrkModel();
@@ -215,7 +215,7 @@ public sealed class RrkNestedTests
 		model.HasGraphProperty(root, GraphProperties.NonFreePorts).Should().BeTrue();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AContainersMinimumSizeFitsItsLabelWithTheLabelsPadding()
 	{
 		var scratch = new RrkScratch();
@@ -247,7 +247,7 @@ public sealed class RrkNestedTests
 		model.GraphSizeConstraintBits(top).Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void FixedPositionPortsKeepTheirPlaceAlongTheirSideAndStandTheirBorderOffsetOutside()
 	{
 		var model = new RrkModel();

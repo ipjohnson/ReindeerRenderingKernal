@@ -105,7 +105,7 @@ public sealed class RrkBarycenterTests
 
 	private static double Perturbation(double draw) => draw * Amount - Amount / 2;
 
-	[Test]
+	[VerifyTest]
 	public void TheFirstLayerOfASweepIsOrderedByADoubleDrawnForEachNode()
 	{
 		var graph = new Graph(2);
@@ -133,7 +133,7 @@ public sealed class RrkBarycenterTests
 		Draws(log).Should().Equal(Enumerable.Repeat(JavaRandomDraw.NextDouble, 5));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ABarycenterIsTheMeanRankWithAFloatAddedAsElkjsComputesIt()
 	{
 		var graph = new Graph(2);
@@ -168,7 +168,7 @@ public sealed class RrkBarycenterTests
 		Draws(log).Should().Equal([JavaRandomDraw.NextFloat, JavaRandomDraw.NextFloat]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnInLayerNeighbourDrawsFirstAndASelfLoopCountsNothing()
 	{
 		var graph = new Graph(2);
@@ -195,7 +195,7 @@ public sealed class RrkBarycenterTests
 		Draws(log).Should().Equal([JavaRandomDraw.NextFloat, JavaRandomDraw.NextFloat]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ABackwardSweepReadsTheRanksOfTheInputPortsAfter()
 	{
 		var graph = new Graph(2);
@@ -216,7 +216,7 @@ public sealed class RrkBarycenterTests
 		Draws(log).Should().HaveCount(2);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALayerNotOrderedBeforeDrawsAFloatForEachNodeWithoutABarycenter()
 	{
 		var graph = new Graph(2);
@@ -237,7 +237,7 @@ public sealed class RrkBarycenterTests
 		Draws(log).Should().Equal([JavaRandomDraw.NextFloat, JavaRandomDraw.NextFloat]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALayerThatStartsWithAnExternalPortDummyCountsAsOrderedBefore()
 	{
 		var graph = new Graph(2);
@@ -285,7 +285,7 @@ public sealed class RrkBarycenterTests
 		return string.Join(' ', RrkCrossingsTests.Items(graph.Model, layer).Select(node => FormattableString.Invariant($"{(char)('a' + Array.IndexOf(nodes, node))}={Bary(resolver, node)}")));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AConstraintTheBarycentersBreakMergesTheTwoAtTheirMean()
 	{
 		var built = Constrained(0.1, 0.5, 0.9);
@@ -294,7 +294,7 @@ public sealed class RrkBarycenterTests
 		Resolved(built).Should().Be("b=0.5 c=0.5 a=0.5");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEqualBarycenterBreaksAConstraintWhenThePredecessorComesLater()
 	{
 		var built = Constrained(0.3, 0.3);
@@ -303,7 +303,7 @@ public sealed class RrkBarycenterTests
 		Resolved(built).Should().Be("b=0.3 a=0.3");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AKeptConstraintChangesNothing()
 	{
 		var built = Constrained(0.1, 0.2);
@@ -312,7 +312,7 @@ public sealed class RrkBarycenterTests
 		Resolved(built).Should().Be("a=0.1 b=0.2");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AMergedGroupKeepsTheOtherSuccessorsAndIsMergedAgain()
 	{
 		var built = Constrained(0.1, 0.2, 0.3);
@@ -323,7 +323,7 @@ public sealed class RrkBarycenterTests
 		Resolved(built).Should().Be("c=0.2 a=0.2 b=0.2");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AMergedGroupGoesBeforeTheFirstGreaterBarycenterAndTakesTheConstraintsIntoTheTwo()
 	{
 		var built = Constrained(0.1, 0.2, 0.35, 0.4);
@@ -334,7 +334,7 @@ public sealed class RrkBarycenterTests
 		Resolved(built).Should().Be(FormattableString.Invariant($"a=0.1 d={(0.4 + 0.2) / 2} b={(0.4 + 0.2) / 2} c=0.35"));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASuccessorOfBothMergedGroupsCountsTheMergeOnce()
 	{
 		var built = Constrained(0.1, 0.5, 0.9);

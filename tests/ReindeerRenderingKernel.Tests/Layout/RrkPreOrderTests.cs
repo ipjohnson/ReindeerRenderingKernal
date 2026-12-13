@@ -54,7 +54,7 @@ public sealed class RrkPreOrderTests
 		return edge;
 	}
 
-	[Test]
+	[VerifyTest]
 	public void SplitEdgeGivesTheDummyTheEdgesThicknessAndPortsAtHalfOfItRoundedDown()
 	{
 		var (model, graph, layers) = Layered(3);
@@ -88,7 +88,7 @@ public sealed class RrkPreOrderTests
 		model.LongEdgeTarget(dummy).Should().Be(oldTarget);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void SplitEdgeMakesANegativeThicknessZero()
 	{
 		var (model, graph, layers) = Layered(3);
@@ -102,7 +102,7 @@ public sealed class RrkPreOrderTests
 		model.NodeHeight[dummy].Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheSplitterLeavesTwoLayersAloneAndSplitsALongEdgeOncePerLayerItCrosses()
 	{
 		var (two, twoGraph, twoLayers) = Layered(2);
@@ -132,7 +132,7 @@ public sealed class RrkPreOrderTests
 		model.PortNode(model.LongEdgeTarget(second[0])).Should().Be(b);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheJoinerJoinsTheEdgesOfEachLongEdgeWithTheirBendPointsAndTakesTheDummiesOut()
 	{
 		foreach (var unnecessary in new[] { true, false })
@@ -168,7 +168,7 @@ public sealed class RrkPreOrderTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void JoiningADummyWithoutAWestPortFails()
 	{
 		var (model, graph, layers) = Layered(1);
@@ -181,7 +181,7 @@ public sealed class RrkPreOrderTests
 		Throws<InvalidOperationException>(() => LongEdgeJoiner.JoinAt(model, dummy, false));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheLabelDummyInserterSplitsEachEdgeWithACentreLabelWithADummyOfItsLabelsSize()
 	{
 		var (model, graph, _) = Layered(0);
@@ -220,7 +220,7 @@ public sealed class RrkPreOrderTests
 		Items(model, model.Ports(dummy)).Select(p => model.PortY[p]).Should().Equal([0.0, 0.0]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void PortSidesFollowTheNetFlowAndAFixedSideIsKept()
 	{
 		var (model, graph, layers) = Layered(2);
@@ -247,7 +247,7 @@ public sealed class RrkPreOrderTests
 		model.Side(external).Should().Be(PortSide.South);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ThePortListSorterSortsBySideAndTurnsTheWestRunRoundButItsLastPort()
 	{
 		var scratch = new RrkScratch();
@@ -268,7 +268,7 @@ public sealed class RrkPreOrderTests
 		Items(model, model.Ports(node)).Should().Equal([ports[1], ports[4], ports[3], ports[2], ports[0], ports[5]]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ThePortListSorterOrdersTheFixedPortsOfEachSideClockwise()
 	{
 		var scratch = new RrkScratch();
@@ -295,7 +295,7 @@ public sealed class RrkPreOrderTests
 		Throws<InvalidOperationException>(() => sorter.CompareFixedOrderAndFixedPos(undefined, undefined));
 	}
 
-	[Test]
+	[VerifyTest]
 	public void SortByInputModelSortsALayerByModelOrderAndPortsOutgoingFirstByEdgeOrder()
 	{
 		var scratch = new RrkScratch();
@@ -328,7 +328,7 @@ public sealed class RrkPreOrderTests
 		sorter.TraceOtherPortIndex(start).Should().Be(0);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ADummyIsSortedByThePlaceOfItsSourceInThePreviousLayer()
 	{
 		var scratch = new RrkScratch();
@@ -350,7 +350,7 @@ public sealed class RrkPreOrderTests
 		model.LongEdgeTargetNode(Items(model, model.Ports(a))[0]).Should().Be(far);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void GetTargetNodeFollowsDummiesToTheEndOfTheLongEdge()
 	{
 		var (model, graph, layers) = Layered(4);
@@ -368,7 +368,7 @@ public sealed class RrkPreOrderTests
 		SortByInputModelProcessor.GetTargetNode(model, model.Source(toDangling)).Should().Be(-1);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheInLayerConstraintProcessorMovesTopNodesUpAndBottomNodesToTheEnd()
 	{
 		var (model, graph, layers) = Layered(1);
@@ -382,7 +382,7 @@ public sealed class RrkPreOrderTests
 		Items(model, model.LayerNodes(layers[0])).Should().Equal([nodes[0], nodes[3], nodes[2], nodes[4], nodes[1]]);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ReverseTurnsAnEdgeRoundWithItsEndLabelsAndBendPoints()
 	{
 		var (model, graph, layers) = Layered(2);
@@ -412,7 +412,7 @@ public sealed class RrkPreOrderTests
 		model.IsReversed(edge).Should().BeFalse();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TransitiveOrderingAsksAboutAnElementThatGrowsItsRows()
 	{
 		var ordering = new TransitiveOrdering();
@@ -427,7 +427,7 @@ public sealed class RrkPreOrderTests
 		ordering.Count.Should().Be(18);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TransitiveOrderingRemembersWhatFollowsFromEachDecisionAndForgetsItOnClear()
 	{
 		var ordering = new TransitiveOrdering();

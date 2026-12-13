@@ -101,7 +101,7 @@ public sealed class RrkPortDistributorTests
 		return distributor;
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheRanksAndPortOrdersOfBothDistributorsAreTheFixturesOnTheProbes()
 	{
 		var problems = new List<string>();
@@ -199,7 +199,7 @@ public sealed class RrkPortDistributorTests
 		return (scratch, model.ToNodeArray(graph), yPorts, wPorts, graph);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void APortWithAnInLayerEdgeGoesAboveOrBelowTheOthersByWhereItsNeighboursAre()
 	{
 		var (scratch, order, y, w, _) = InLayer();
@@ -216,7 +216,7 @@ public sealed class RrkPortDistributorTests
 		distributor.PortRanks[model.PortId[y[0]]].Should().Be(1 + 1.0 / 3 + 1.0 / 3);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANodeWithANestedGraphOrAFixedOrderKeepsItsPorts()
 	{
 		var (scratch, order, y, w, _) = InLayer();
@@ -232,7 +232,7 @@ public sealed class RrkPortDistributorTests
 		RrkCrossingsTests.Items(model, model.Ports(model.PortNode(w[0]))).Should().Equal(w);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheFirstLayerOfASweepIsSortedBySideAndANorthPortWithoutADummyIsSkipped()
 	{
 		var (scratch, order, y, _, _) = InLayer();
@@ -256,7 +256,7 @@ public sealed class RrkPortDistributorTests
 		distributor.PortRanks.Take(model.PortCount).Where(rank => rank != 0).Should().BeEmpty();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ANorthPortWithAPortDummyAndAnUndefinedPortTypeAreRefused()
 	{
 		var (scratch, order, y, _, graph) = InLayer();

@@ -99,7 +99,7 @@ public sealed class RrkGreedySwitchTests
 		return (graphs, graph, layers, a, b, c, d);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheSwitchSwapsTwoNodesWhoseEdgesCrossInTheLayerItSweepsFirst()
 	{
 		var directions = new HashSet<bool>();
@@ -131,7 +131,7 @@ public sealed class RrkGreedySwitchTests
 	}
 
 	/// <summary>Two edges into one port meet there in either order, so the two nodes they leave have no crossing to switch away.</summary>
-	[Test]
+	[VerifyTest]
 	public void TwoNodesWithAsManyCrossingsEitherWayKeepTheirOrder()
 	{
 		for (var seed = 1; seed <= Seeds; seed++)
@@ -149,7 +149,7 @@ public sealed class RrkGreedySwitchTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ASuccessorConstraintKeepsTwoNodesInTheirOrder()
 	{
 		for (var seed = 1; seed <= Seeds; seed++)
@@ -165,7 +165,7 @@ public sealed class RrkGreedySwitchTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnUpperNodesNorthEdgeOrALowerNodesSouthEdgeKeepsTwoNodesInTheirOrder()
 	{
 		for (var seed = 1; seed <= Seeds; seed++)
@@ -187,7 +187,7 @@ public sealed class RrkGreedySwitchTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALongEdgeDummyIsNotKeptByANorthEdge()
 	{
 		for (var seed = 1; seed <= Seeds; seed++)
@@ -213,7 +213,7 @@ public sealed class RrkGreedySwitchTests
 	}
 
 	/// <summary>The in-layer edge from <c>a</c> to <c>c</c> runs round <c>b</c> and crosses its edge, so either sweep switches <c>a</c> and <c>b</c>.</summary>
-	[Test]
+	[VerifyTest]
 	public void AnInLayerEdgeCountsTowardsASwitch()
 	{
 		for (var seed = 1; seed <= Seeds; seed++)
@@ -231,7 +231,7 @@ public sealed class RrkGreedySwitchTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheDistributorSwitchesTheFreePortsOfANodeWhoseEdgesCross()
 	{
 		var directions = new HashSet<bool>();
@@ -258,7 +258,7 @@ public sealed class RrkGreedySwitchTests
 		directions.Count.Should().Be(2, "the seeds draw both directions");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheDistributorLeavesAFixedPortOrder()
 	{
 		for (var seed = 1; seed <= Seeds; seed++)
@@ -280,7 +280,7 @@ public sealed class RrkGreedySwitchTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ALoneNodeIsLeftAloneWithoutADraw()
 	{
 		var graphs = new Graphs();
@@ -292,7 +292,7 @@ public sealed class RrkGreedySwitchTests
 		graphs.Draws().Should().BeEmpty();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AFreeNodeWithANestedGraphIsRefusedOnTheSideItsPortsAreOn()
 	{
 		var refused = 0;

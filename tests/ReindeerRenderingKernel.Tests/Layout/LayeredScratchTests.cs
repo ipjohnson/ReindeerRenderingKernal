@@ -15,7 +15,7 @@ public class LayeredScratchTests
 {
 	private static readonly string[] Cases = [.. LayoutCases.Names.Where(n => n is not "graph-1000")];
 
-	[Test]
+	[VerifyTest]
 	public void GivesTheSameValuesWithNewBuffersAndWithAScratchEveryCaseShares()
 	{
 		var shared = new DagreScratch();
@@ -39,7 +39,7 @@ public class LayeredScratchTests
 		problems.Should().BeEmpty($"{string.Join('\n', problems)}");
 	}
 
-	[Test]
+	[VerifyTest]
 	public void LaysOutAGraphWithoutEdgesTheSameWithAndWithoutAScratch()
 	{
 		var scratch = new DagreScratch();
@@ -52,7 +52,7 @@ public class LayeredScratchTests
 		}
 	}
 
-	[Test]
+	[VerifyTest]
 	public void ReleaseEmptiesTheEnginesCollectionsAndClearLetsThemGo()
 	{
 		var scratch = new DagreScratch();
@@ -68,7 +68,7 @@ public class LayeredScratchTests
 		scratch.Size.Should().BeLessThan(used);
 	}
 
-	[Test]
+	[VerifyTest]
 	public void TheNewEngineKeepsItsArraysInTheScratchAndReleaseLetsGoOfTheInput()
 	{
 		var scratch = new DagreScratch();
@@ -89,7 +89,7 @@ public class LayeredScratchTests
 		RrkLayered.Run(input, DagreScratch.Unpooled()).Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnEngineWhoseSlotHoldsTheOthersBuffersLaysOutWithNewOnes()
 	{
 		var input = LayoutCases.Get("graph-10").Layered[0];
@@ -104,7 +104,7 @@ public class LayeredScratchTests
 		LayeredEngine.Run(input, fresh).Nodes.SequenceEqual(LayeredEngine.Run(input).Nodes).Should().BeTrue();
 	}
 
-	[Test]
+	[VerifyTest]
 	public void AnInstanceThatKeepsNothingHasNoCollectionsForTheEngine()
 	{
 		DagreScratch.Unpooled().Layered.Should().BeNull();
