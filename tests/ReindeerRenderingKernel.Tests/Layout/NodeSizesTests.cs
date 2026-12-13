@@ -158,7 +158,7 @@ public sealed class NodeSizesTests
 
 		var (fixedModel, fixedGraph, fixedLayer) = Graph(12);
 		var positioned = Node(fixedModel, fixedGraph, fixedLayer, 10, 10);
-		fixedModel.SetPortConstraints(positioned, PortConstraints.FixedPos);
+		fixedModel.SetPortConstraints(positioned, PortConstraints.FixedRatio);
 		Throws<InvalidOperationException>(() => new LabelAndNodeSizeProcessor().Process(fixedModel, fixedGraph));
 
 		var (portsModel, portsGraph, portsLayer) = Graph(12);

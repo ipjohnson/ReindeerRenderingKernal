@@ -199,7 +199,7 @@ public sealed class ElkLayeredTests
 		var graphB = model.NestedGraph(scratch.Importer.LNodeOf(containerB));
 		model.GraphPropertyBits(top).Should().Be(1 << (int)GraphProperties.CenterLabels | 1 << (int)GraphProperties.EndLabels);
 
-		new CompoundGraphPreprocessor().Process(model, top);
+		new CompoundGraphPreprocessor(scratch).Process(model, top);
 
 		// The segments are the input ones from the shallowest: in the root, in A and in B.
 		model.GraphPropertyBits(top).Should().Be(
@@ -227,7 +227,7 @@ public sealed class ElkLayeredTests
 		var graphA = model.NestedGraph(scratch.Importer.LNodeOf(containerA));
 		model.GraphPropertyBits(top).Should().Be(1 << (int)GraphProperties.EndLabels);
 
-		new CompoundGraphPreprocessor().Process(model, top);
+		new CompoundGraphPreprocessor(scratch).Process(model, top);
 
 		model.GraphPropertyBits(top).Should().Be(1 << (int)GraphProperties.NonFreePorts | 1 << (int)GraphProperties.EndLabels);
 		model.GraphPropertyBits(graphA).Should().Be(

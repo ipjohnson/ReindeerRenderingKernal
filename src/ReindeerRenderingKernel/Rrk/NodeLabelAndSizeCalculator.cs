@@ -12,12 +12,13 @@ namespace SplashTheMusical.Layout.Rrk;
 /// ELK's order. It places the node's ports and inside labels and sizes the node.
 /// </summary>
 /// <remarks>
-/// Mermaid gives no port labels, no port border offsets, no individual spacings and no <c>nodeSize.options</c>, puts
+/// Mermaid gives no port labels, no individual spacings and no <c>nodeSize.options</c>, puts
 /// every node label inside its node, and sets <c>nodeSize.constraints</c> to nothing or to <c>NODE_LABELS</c> with
 /// <c>MINIMUM_SIZE</c>. So the port label cells stay empty, <c>PortLabelPlacementCalculator</c> changes nothing, the
 /// outside label containers have no size, and the node keeps its padding. The ports of a node are <c>FREE</c>,
-/// <c>FIXED_SIDE</c> or <c>FIXED_ORDER</c>, which ELK places alike. The branches for other options are left out, and
-/// a node outside them is refused.
+/// <c>FIXED_SIDE</c> or <c>FIXED_ORDER</c>, which ELK places alike, or <c>FIXED_POS</c> on a container with external
+/// ports, whose ports stand their border offset outside it. The branches for other options are left out, and a node
+/// outside them is refused.
 /// </remarks>
 internal sealed class NodeLabelAndSizeCalculator
 {
@@ -60,15 +61,62 @@ internal sealed class NodeLabelAndSizeCalculator
 	/// <summary>The cells of the last node, which a test reads.</summary>
 	public CellSystem Cells => _cells;
 
+	/// <summary>The node's width the last <see cref="Process"/> or <see cref="MinimumSize"/> calculated.</summary>
+	public double Width => _sizeX;
+
+	/// <summary>The node's height the last <see cref="Process"/> or <see cref="MinimumSize"/> calculated.</summary>
+	public double Height => _sizeY;
+
 	/// <summary>
 	/// Places the ports and inside labels of a node of <paramref name="graph"/> and sizes it, as
 	/// <c>process(graph, node, true, false)</c>.
 	/// </summary>
 	public void Process(RrkModel model, int graph, int node)
 	{
+		Calculate(model, graph, node);
+
+		var south = _sideStart[(int)PortSide.South];
+		for (var k = south; k < south + _sideCount[(int)PortSide.South]; k++)
+			_portY[k] += _sizeY;
+		if (model.NodePortConstraints(node) == PortConstraints.FixedPos)
+		{
+			PlaceVerticalFixedPosPorts(model, PortSide.East);
+			PlaceVerticalFixedPosPorts(model, PortSide.West);
+		}
+		else
+		{
+			PlaceVerticalFreePorts(model, node, PortSide.East, _east);
+			PlaceVerticalFreePorts(model, node, PortSide.West, _west);
+		}
+
+		var labels = model.NodeLabels(node);
+		for (var location = 0; location < 9; location++)
+		{
+			if (_locationCell[location] >= 0)
+				_cells.ApplyLabelLayout(_locationCell[location], model, labels, _cellOfLabel);
+		}
+
+		model.NodeWidth[node] = _sizeX;
+		model.NodeHeight[node] = _sizeY;
+		for (var k = 0; k < model.Lists.Count(model.Ports(node)); k++)
+		{
+			model.PortX[_ports[k]] = _portX[k];
+			model.PortY[_ports[k]] = _portY[k];
+		}
+	}
+
+	/// <summary>
+	/// The size ELK's <c>process(graph, node, false, true)</c> returns, in <see cref="Width"/> and <see cref="Height"/>,
+	/// with nothing applied to the node, as <c>ElkGraphImporter.calculateMinimumGraphSize</c> asks it for a container.
+	/// </summary>
+	public void MinimumSize(RrkModel model, int graph, int node) => Calculate(model, graph, node);
+
+	/// <summary>The phases of <c>process</c> up to the node's height, the last before ELK applies anything.</summary>
+	private void Calculate(RrkModel model, int graph, int node)
+	{
 		var portConstraints = model.NodePortConstraints(node);
-		if (portConstraints == PortConstraints.FixedRatio || portConstraints == PortConstraints.FixedPos)
-			throw new InvalidOperationException("The ports of a node with fixed ratios or positions are not placed by this port.");
+		if (portConstraints == PortConstraints.FixedRatio)
+			throw new InvalidOperationException("The ports of a node with fixed ratios are not placed by this port.");
 		var sizeConstraintsOutside = (1 << (int)SizeConstraint.Ports) | (1 << (int)SizeConstraint.PortLabels);
 		if ((model.SizeConstraintBits(node) & sizeConstraintsOutside) != 0)
 			throw new InvalidOperationException("A node sized by its ports or port labels is not sized by this port.");
@@ -92,40 +140,38 @@ internal sealed class NodeLabelAndSizeCalculator
 		CreateNodeLabelCells(model, graph, node, horizontalLayoutMode);
 		CreateInsidePortLabelCells(model, graph);
 
-		CalculateHorizontalPortPlacementSize(model, node, PortSide.North, _north);
-		CalculateHorizontalPortPlacementSize(model, node, PortSide.South, _south);
-		CalculateVerticalPortPlacementSize(model, node, PortSide.East, _east);
-		CalculateVerticalPortPlacementSize(model, node, PortSide.West, _west);
+		var fixedPos = portConstraints == PortConstraints.FixedPos;
+		if (fixedPos)
+		{
+			CalculateHorizontalNodeSizeRequiredByFixedPosPorts(model, PortSide.North, _north);
+			CalculateHorizontalNodeSizeRequiredByFixedPosPorts(model, PortSide.South, _south);
+			CalculateVerticalNodeSizeRequiredByFixedPosPorts(model, PortSide.East, _east);
+			CalculateVerticalNodeSizeRequiredByFixedPosPorts(model, PortSide.West, _west);
+		}
+		else
+		{
+			CalculateHorizontalPortPlacementSize(model, node, PortSide.North, _north);
+			CalculateHorizontalPortPlacementSize(model, node, PortSide.South, _south);
+			CalculateVerticalPortPlacementSize(model, node, PortSide.East, _east);
+			CalculateVerticalPortPlacementSize(model, node, PortSide.West, _west);
+		}
 
 		ConfigureCellSystemSizeContributions();
 
 		SetNodeWidth(model, node);
-		PlaceHorizontalFreePorts(model, node, PortSide.North, _north);
-		PlaceHorizontalFreePorts(model, node, PortSide.South, _south);
+		if (fixedPos)
+		{
+			PlaceHorizontalFixedPosPorts(model, PortSide.North);
+			PlaceHorizontalFixedPosPorts(model, PortSide.South);
+		}
+		else
+		{
+			PlaceHorizontalFreePorts(model, node, PortSide.North, _north);
+			PlaceHorizontalFreePorts(model, node, PortSide.South, _south);
+		}
 
 		UpdateVerticalInsidePortLabelCellPadding();
 		SetNodeHeight(model, node);
-
-		var south = _sideStart[(int)PortSide.South];
-		for (var k = south; k < south + _sideCount[(int)PortSide.South]; k++)
-			_portY[k] += _sizeY;
-		PlaceVerticalFreePorts(model, node, PortSide.East, _east);
-		PlaceVerticalFreePorts(model, node, PortSide.West, _west);
-
-		var labels = model.NodeLabels(node);
-		for (var location = 0; location < 9; location++)
-		{
-			if (_locationCell[location] >= 0)
-				_cells.ApplyLabelLayout(_locationCell[location], model, labels, _cellOfLabel);
-		}
-
-		model.NodeWidth[node] = _sizeX;
-		model.NodeHeight[node] = _sizeY;
-		for (var k = 0; k < model.Lists.Count(model.Ports(node)); k++)
-		{
-			model.PortX[_ports[k]] = _portX[k];
-			model.PortY[_ports[k]] = _portY[k];
-		}
 	}
 
 	/// <summary>
@@ -560,6 +606,60 @@ internal sealed class NodeLabelAndSizeCalculator
 			_portX[k] = side == PortSide.West ? -model.PortWidth[port] : nodeWidth;
 			_portY[k] = currentYPos + NoPortMargin;
 			currentYPos += NoPortMargin + model.PortHeight[port] + NoPortMargin + spaceBetweenPorts;
+		}
+	}
+
+	/// <summary>
+	/// <c>HorizontalPortPlacementSizeCalculator.calculateHorizontalNodeSizeRequiredByFixedPosPorts</c>: the side's cell is
+	/// as wide as the right border of its rightmost port, without the space at its start.
+	/// </summary>
+	private void CalculateHorizontalNodeSizeRequiredByFixedPosPorts(RrkModel model, PortSide side, int cell)
+	{
+		var rightmostPortBorder = 0.0;
+		var start = _sideStart[(int)side];
+		for (var k = start; k < start + _sideCount[(int)side]; k++)
+			rightmostPortBorder = JavaMath.Max(rightmostPortBorder, _portX[k] + model.PortWidth[_ports[k]]);
+		_cells.Padding[cell * 4 + RrkModel.Left] = 0;
+		_cells.MinContentX[cell] = rightmostPortBorder;
+	}
+
+	/// <summary><c>VerticalPortPlacementSizeCalculator.calculateVerticalNodeSizeRequiredByFixedPosPorts</c>.</summary>
+	private void CalculateVerticalNodeSizeRequiredByFixedPosPorts(RrkModel model, PortSide side, int cell)
+	{
+		var bottommostPortBorder = 0.0;
+		var start = _sideStart[(int)side];
+		for (var k = start; k < start + _sideCount[(int)side]; k++)
+			bottommostPortBorder = JavaMath.Max(bottommostPortBorder, _portY[k] + model.PortHeight[_ports[k]]);
+		_cells.Padding[cell * 4 + RrkModel.Top] = 0;
+		_cells.MinContentY[cell] = bottommostPortBorder;
+	}
+
+	/// <summary>
+	/// <c>PortPlacementCalculator.placeHorizontalFixedPosPorts</c>: each port keeps its x and stands its border offset
+	/// outside the side, as <c>calculateHorizontalPortYCoordinate</c> gives it.
+	/// </summary>
+	private void PlaceHorizontalFixedPosPorts(RrkModel model, PortSide side)
+	{
+		var start = _sideStart[(int)side];
+		for (var k = start; k < start + _sideCount[(int)side]; k++)
+		{
+			var port = _ports[k];
+			_portY[k] = side == PortSide.North ? -model.PortHeight[port] - model.PortBorderOffset[port] : model.PortBorderOffset[port];
+		}
+	}
+
+	/// <summary>
+	/// <c>PortPlacementCalculator.placeVerticalFixedPosPorts</c>: each port keeps its y and stands its border offset
+	/// outside the side, as <c>calculateVerticalPortXCoordinate</c> gives it.
+	/// </summary>
+	private void PlaceVerticalFixedPosPorts(RrkModel model, PortSide side)
+	{
+		var nodeWidth = _sizeX;
+		var start = _sideStart[(int)side];
+		for (var k = start; k < start + _sideCount[(int)side]; k++)
+		{
+			var port = _ports[k];
+			_portX[k] = side == PortSide.West ? -model.PortWidth[port] - model.PortBorderOffset[port] : nodeWidth + model.PortBorderOffset[port];
 		}
 	}
 

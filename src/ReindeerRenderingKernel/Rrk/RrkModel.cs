@@ -71,12 +71,19 @@ internal sealed partial class RrkModel
 	private bool[] _graphUnnecessaryBendpoints = new bool[FirstLength];
 	private int[] _graphFixedAlignment = new int[FirstLength];
 	private bool[] _graphFavorStraightEdges = new bool[FirstLength];
+	private int[] _graphSizeConstraints = new int[FirstLength];
+	private int[] _graphPortConstraints = new int[FirstLength];
 	private bool[] _graphSpacingSet = new bool[FirstLength * SpacingOptions];
 	public double[] GraphWidth = new double[FirstLength];
 	public double[] GraphHeight = new double[FirstLength];
 	public double[] GraphOffsetX = new double[FirstLength];
 	public double[] GraphOffsetY = new double[FirstLength];
 	public double[] GraphPadding = new double[FirstLength * 4];
+
+	/// <summary>The graph's <c>nodeSize.minimum</c>, its container's, which ELK does not transpose with the graph.</summary>
+	public double[] GraphMinimumWidth = new double[FirstLength];
+
+	public double[] GraphMinimumHeight = new double[FirstLength];
 
 	/// <summary>The graph's <c>spacing.portsSurrounding</c>, which mermaid sets to one value on every side.</summary>
 	public double[] GraphPortsSurrounding = new double[FirstLength];
@@ -161,11 +168,15 @@ internal sealed partial class RrkModel
 		_graphUnnecessaryBendpoints[graph] = false;
 		_graphFixedAlignment[graph] = (int)FixedAlignment.None;
 		_graphFavorStraightEdges[graph] = false;
+		_graphSizeConstraints[graph] = 0;
+		_graphPortConstraints[graph] = (int)PortConstraints.Undefined;
 		GraphWidth[graph] = 0.0;
 		GraphHeight[graph] = 0.0;
 		GraphOffsetX[graph] = 0.0;
 		GraphOffsetY[graph] = 0.0;
 		Array.Fill(GraphPadding, 0.0, graph * 4, 4);
+		GraphMinimumWidth[graph] = 0.0;
+		GraphMinimumHeight[graph] = 0.0;
 		GraphPortsSurrounding[graph] = 0.0;
 		for (var option = 0; option < SpacingOptions; option++)
 		{
@@ -300,6 +311,16 @@ internal sealed partial class RrkModel
 	public void SetGraphEdgeLabelSideSelection(int graph, EdgeLabelSideSelection selection) =>
 		_graphEdgeLabelSideSelection[graph] = (int)selection;
 
+	/// <summary>The graph's <c>nodeSize.constraints</c> as the bits of <see cref="SizeConstraint"/>, its container's.</summary>
+	public int GraphSizeConstraintBits(int graph) => _graphSizeConstraints[graph];
+
+	public void SetGraphSizeConstraintBits(int graph, int bits) => _graphSizeConstraints[graph] = bits;
+
+	/// <summary>The graph's <c>portConstraints</c>, which <see cref="CompoundGraphPreprocessor"/> sets on a graph with external ports.</summary>
+	public PortConstraints GraphPortConstraints(int graph) => (PortConstraints)_graphPortConstraints[graph];
+
+	public void SetGraphPortConstraints(int graph, PortConstraints constraints) => _graphPortConstraints[graph] = (int)constraints;
+
 	/// <summary>
 	/// The list of the graph's processors, values of <see cref="LayoutProcessor"/> in the order they run, ELK's
 	/// <c>PROCESSORS</c>, which <see cref="GraphConfigurator.PrepareGraphForLayout"/> fills.
@@ -337,6 +358,10 @@ internal sealed partial class RrkModel
 		_graphUnnecessaryBendpoints[target] = _graphUnnecessaryBendpoints[source];
 		_graphFixedAlignment[target] = _graphFixedAlignment[source];
 		_graphFavorStraightEdges[target] = _graphFavorStraightEdges[source];
+		_graphSizeConstraints[target] = _graphSizeConstraints[source];
+		_graphPortConstraints[target] = _graphPortConstraints[source];
+		GraphMinimumWidth[target] = GraphMinimumWidth[source];
+		GraphMinimumHeight[target] = GraphMinimumHeight[source];
 		Array.Copy(GraphPadding, source * 4, GraphPadding, target * 4, 4);
 		GraphPortsSurrounding[target] = GraphPortsSurrounding[source];
 		Array.Copy(GraphSpacing, source * SpacingOptions, GraphSpacing, target * SpacingOptions, SpacingOptions);
@@ -432,6 +457,10 @@ internal sealed partial class RrkModel
 		_graphUnnecessaryBendpoints = RrkScratch.GrowBools(_graphUnnecessaryBendpoints, length);
 		_graphFixedAlignment = RrkScratch.GrowInts(_graphFixedAlignment, length);
 		_graphFavorStraightEdges = RrkScratch.GrowBools(_graphFavorStraightEdges, length);
+		_graphSizeConstraints = RrkScratch.GrowInts(_graphSizeConstraints, length);
+		_graphPortConstraints = RrkScratch.GrowInts(_graphPortConstraints, length);
+		GraphMinimumWidth = RrkScratch.GrowDoubles(GraphMinimumWidth, length);
+		GraphMinimumHeight = RrkScratch.GrowDoubles(GraphMinimumHeight, length);
 		_graphSpacingSet = RrkScratch.GrowBools(_graphSpacingSet, length * SpacingOptions);
 		GraphWidth = RrkScratch.GrowDoubles(GraphWidth, length);
 		GraphHeight = RrkScratch.GrowDoubles(GraphHeight, length);

@@ -13,6 +13,7 @@ internal sealed partial class RrkModel
 	private int[] _nodeNestedGraph = new int[FirstLength];
 	private int[] _nodeOrigin = new int[FirstLength];
 	private int[] _nodeOriginEdge = new int[FirstLength];
+	private int[] _nodeOriginPort = new int[FirstLength];
 	private int[] _nodeRepresentedLabels = new int[FirstLength];
 	private int[] _nodeModelOrder = new int[FirstLength];
 	private int[] _nodeLayerConstraint = new int[FirstLength];
@@ -47,6 +48,9 @@ internal sealed partial class RrkModel
 
 	public double[] NodeMinimumHeight = new double[FirstLength];
 
+	/// <summary>The node's <c>port.borderOffset</c>, which <see cref="LGraphUtil.CreateExternalPortDummy"/> gives an external port dummy.</summary>
+	public double[] NodePortBorderOffset = new double[FirstLength];
+
 	/// <summary>Each node's <c>id</c>, a number a processor sets for its own use, 0 for a new node as in Java.</summary>
 	public int[] NodeId = new int[FirstLength];
 
@@ -69,6 +73,7 @@ internal sealed partial class RrkModel
 		_nodeNestedGraph[node] = -1;
 		_nodeOrigin[node] = -1;
 		_nodeOriginEdge[node] = -1;
+		_nodeOriginPort[node] = -1;
 		_nodeRepresentedLabels[node] = -1;
 		_nodeModelOrder[node] = -1;
 		_nodeLayerConstraint[node] = (int)LayerConstraint.None;
@@ -99,6 +104,7 @@ internal sealed partial class RrkModel
 		Array.Fill(NodePadding, 0.0, node * 4, 4);
 		NodeMinimumWidth[node] = 0.0;
 		NodeMinimumHeight[node] = 0.0;
+		NodePortBorderOffset[node] = 0.0;
 		NodeId[node] = 0;
 		_nodeCount = node + 1;
 		return node;
@@ -162,6 +168,11 @@ internal sealed partial class RrkModel
 	public int NodeOriginEdge(int node) => _nodeOriginEdge[node];
 
 	public void SetNodeOriginEdge(int node, int edge) => _nodeOriginEdge[node] = edge;
+
+	/// <summary>The port an external port dummy stands for, its <c>ORIGIN</c> when that is an <c>LPort</c>, or -1.</summary>
+	public int OriginPort(int node) => _nodeOriginPort[node];
+
+	public void SetOriginPort(int node, int port) => _nodeOriginPort[node] = port;
 
 	/// <summary>The list of the labels a label dummy stands for, ELK's <c>REPRESENTED_LABELS</c>, or -1.</summary>
 	public int RepresentedLabels(int node) => _nodeRepresentedLabels[node];
@@ -360,6 +371,7 @@ internal sealed partial class RrkModel
 		_nodeNestedGraph = RrkScratch.GrowInts(_nodeNestedGraph, length);
 		_nodeOrigin = RrkScratch.GrowInts(_nodeOrigin, length);
 		_nodeOriginEdge = RrkScratch.GrowInts(_nodeOriginEdge, length);
+		_nodeOriginPort = RrkScratch.GrowInts(_nodeOriginPort, length);
 		_nodeRepresentedLabels = RrkScratch.GrowInts(_nodeRepresentedLabels, length);
 		_nodeModelOrder = RrkScratch.GrowInts(_nodeModelOrder, length);
 		_nodeLayerConstraint = RrkScratch.GrowInts(_nodeLayerConstraint, length);
@@ -390,6 +402,7 @@ internal sealed partial class RrkModel
 		NodePadding = RrkScratch.GrowDoubles(NodePadding, length * 4);
 		NodeMinimumWidth = RrkScratch.GrowDoubles(NodeMinimumWidth, length);
 		NodeMinimumHeight = RrkScratch.GrowDoubles(NodeMinimumHeight, length);
+		NodePortBorderOffset = RrkScratch.GrowDoubles(NodePortBorderOffset, length);
 		NodeId = RrkScratch.GrowInts(NodeId, length);
 	}
 }
