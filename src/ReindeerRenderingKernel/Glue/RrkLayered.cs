@@ -80,6 +80,25 @@ internal static class RrkLayered
 		return new LayeredLayout(boxes, routes);
 	}
 
+	/// <summary>The bits of <see cref="RrkGraph.ContentAlignmentBits"/> for <paramref name="alignment"/>.</summary>
+	private static int ContentAlignmentBits(LayeredContentAlignment alignment)
+	{
+		var bits = 0;
+		if (alignment.HasFlag(LayeredContentAlignment.VTop))
+			bits |= 1 << (int)ContentAlignment.VTop;
+		if (alignment.HasFlag(LayeredContentAlignment.VCenter))
+			bits |= 1 << (int)ContentAlignment.VCenter;
+		if (alignment.HasFlag(LayeredContentAlignment.VBottom))
+			bits |= 1 << (int)ContentAlignment.VBottom;
+		if (alignment.HasFlag(LayeredContentAlignment.HLeft))
+			bits |= 1 << (int)ContentAlignment.HLeft;
+		if (alignment.HasFlag(LayeredContentAlignment.HCenter))
+			bits |= 1 << (int)ContentAlignment.HCenter;
+		if (alignment.HasFlag(LayeredContentAlignment.HRight))
+			bits |= 1 << (int)ContentAlignment.HRight;
+		return bits;
+	}
+
 	private static void AddNode(RrkGraph graph, LayeredNode node, int parent, List<LayeredNode> nodes, Dictionary<string, int> index)
 	{
 		var id = graph.AddNode(parent, node.Width, node.Height);
@@ -108,18 +127,21 @@ internal static class RrkLayered
 			if (options.EdgeNodeBetweenLayers is { } edgeNode)
 				graph.SetSpacing(id, SpacingOption.EdgeNodeBetweenLayers, edgeNode);
 			if (options.Padding is { } padding)
-			{
-				graph.Padding[id * 4 + RrkModel.Top] = padding.Top;
-				graph.Padding[id * 4 + RrkModel.Bottom] = padding.Bottom;
-				graph.Padding[id * 4 + RrkModel.Left] = padding.Left;
-				graph.Padding[id * 4 + RrkModel.Right] = padding.Right;
-			}
+				graph.SetPadding(id, padding.Top, padding.Left, padding.Bottom, padding.Right);
 
 			graph.SetPortsSurrounding(id, options.PortsSurrounding);
 			if (options.MinimumSize is { } minimum)
 				graph.SetMinimumSize(id, minimum.Width, minimum.Height);
 			if (options.Header is { } header)
 				graph.SetNodeLabel(id, header.Width, header.Height);
+			if (options is LayeredBoxOptions box)
+			{
+				graph.SetBox(id);
+				if (box.AspectRatio is { } ratio)
+					graph.SetAspectRatio(id, ratio);
+				graph.SetExpandNodes(id, box.ExpandNodes);
+				graph.SetContentAlignmentBits(id, ContentAlignmentBits(box.ContentAlignment));
+			}
 		}
 
 		foreach (var child in node.Children)

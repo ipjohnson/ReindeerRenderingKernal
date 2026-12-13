@@ -675,3 +675,8 @@ does not yet layer a nested run. Mermaid sets
 node, so every node of mermaid's graphs has the default, `NORTH`, and `STACKED` ordering. The recordings agree: the four
 loops of `state/mermaider-compat-state-multiple-self-loops` are stacked on one side. Row 19 ports all three
 distributions and all three orderings, and the unit tests hold the ones mermaid does not reach.
+
+Row 27 met its target: both `elk.box` calls are exact, and both cases pass L3. `RrkCall` lays out a box run with
+`BoxLayoutProvider` in place of copying it from the recording, so the import and driver tests run it too. Until row 29,
+STM draws a graph with a box node through `RrkBoxRuns`, which runs the box runs on the new engine and the layered parts
+round them on the current one. It makes an `RrkScratch` per call, which row 28 moves into the pooled scratch.

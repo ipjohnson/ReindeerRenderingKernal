@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 34;
+	public const int Count = 35;
 
 	public static int Run(int index) => index switch
 	{
@@ -48,7 +48,8 @@ internal static class TranspileProbe
 		30 => Sweep(),
 		31 => LabelsProbe.Run(23),
 		32 => EndLabels(),
-		_ => SelfLoops(),
+		33 => SelfLoops(),
+		_ => Box(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1536,6 +1537,46 @@ internal static class TranspileProbe
 			postprocessor.Process(graph);
 			for (var label = 0; label < model.LabelCount; label++)
 				sum = Mix(sum, Code(model.LabelX[label]) + Code(model.LabelY[label]));
+		}
+
+		return sum;
+	}
+
+	/// <summary>
+	/// The box layout of four boxes on one scratch, four times: in rows of the default aspect ratio, and expanded under
+	/// a set padding, spacing, aspect ratio and minimum size, with the content of a box that grows moved by its alignment.
+	/// </summary>
+	private static int Box()
+	{
+		var scratch = new RrkScratch();
+		var graph = scratch.Graph;
+		var sum = 0;
+		for (var round = 0; round < 4; round++)
+		{
+			graph.Reset();
+			var root = graph.AddNode(-1, 0, 0);
+			graph.SetBox(root);
+			graph.AddNode(root, 100, 20.5);
+			var b = graph.AddNode(root, 30, 30);
+			graph.AddNode(root, 50, 10);
+			graph.AddNode(root, 30, 30);
+			graph.AddNode(b, 10, 10);
+			if (round % 2 == 1)
+			{
+				graph.SetExpandNodes(root, true);
+				graph.SetPadding(root, 34, 15, 15, 10);
+				graph.SetSpacing(root, SpacingOption.NodeNode, 50);
+				graph.SetMinimumSize(root, 70.484375, 0);
+				graph.SetAspectRatio(root, 2);
+				graph.SetContentAlignmentBits(b, (1 << (int)ContentAlignment.HCenter) | (1 << (int)ContentAlignment.VBottom));
+			}
+
+			scratch.Box.Layout(root);
+			for (var node = 0; node < graph.NodeCount; node++)
+			{
+				sum = Mix(sum, Code(graph.X[node]) + Code(graph.Y[node]));
+				sum = Mix(sum, Code(graph.Width[node]) + Code(graph.Height[node]));
+			}
 		}
 
 		return sum;

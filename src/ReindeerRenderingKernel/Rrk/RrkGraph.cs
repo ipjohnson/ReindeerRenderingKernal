@@ -19,6 +19,9 @@ internal sealed partial class RrkGraph
 	/// <summary><c>CoreOptions.PADDING</c>'s default on each side.</summary>
 	private const double DefaultPadding = 12.0;
 
+	/// <summary><c>ContentAlignment.topLeft()</c>, the default of <c>CoreOptions.CONTENT_ALIGNMENT</c>.</summary>
+	private const int TopLeft = (1 << (int)ContentAlignment.VTop) | (1 << (int)ContentAlignment.HLeft);
+
 	/// <summary>The default of <c>randomSeed</c> that ELK Layered declares.</summary>
 	public const int DefaultRandomSeed = 1;
 
@@ -36,6 +39,11 @@ internal sealed partial class RrkGraph
 	private int[] _randomSeed = new int[FirstLength];
 	private int[] _thoroughness = new int[FirstLength];
 	private bool[] _layered = new bool[FirstLength];
+	private bool[] _box = new bool[FirstLength];
+	private bool[] _paddingSet = new bool[FirstLength];
+	private bool[] _aspectRatioSet = new bool[FirstLength];
+	private bool[] _expandNodes = new bool[FirstLength];
+	private int[] _contentAlignment = new int[FirstLength];
 	private bool[] _considerModelOrder = new bool[FirstLength];
 	private bool[] _unnecessaryBendpoints = new bool[FirstLength];
 	private int[] _fixedAlignment = new int[FirstLength];
@@ -48,6 +56,7 @@ internal sealed partial class RrkGraph
 	private double[] _spacingBase = new double[FirstLength];
 	private double[] _spacing = new double[FirstLength * RrkModel.SpacingOptions];
 	private double[] _portsSurrounding = new double[FirstLength];
+	private double[] _aspectRatio = new double[FirstLength];
 
 	private int _runCount;
 	private int[] _runs = new int[FirstLength];
@@ -86,7 +95,7 @@ internal sealed partial class RrkGraph
 	/// <summary>
 	/// A new node at the end of <paramref name="parent"/>'s children, or the root with -1, with ELK's defaults: no
 	/// options set, <see cref="HierarchyHandling.IncludeChildren"/>, <see cref="Direction.Undefined"/>, laid out by ELK
-	/// Layered, and the padding of 12 on each side.
+	/// Layered, and the padding of 12 on each side, ELK Layered's default.
 	/// </summary>
 	public int AddNode(int parent, double width, double height)
 	{
@@ -103,6 +112,12 @@ internal sealed partial class RrkGraph
 		_randomSeed[node] = DefaultRandomSeed;
 		_thoroughness[node] = DefaultThoroughness;
 		_layered[node] = true;
+		_box[node] = false;
+		_paddingSet[node] = false;
+		_aspectRatioSet[node] = false;
+		_expandNodes[node] = false;
+		_contentAlignment[node] = TopLeft;
+		_aspectRatio[node] = 0.0;
 		_considerModelOrder[node] = false;
 		_unnecessaryBendpoints[node] = false;
 		_fixedAlignment[node] = (int)FixedAlignment.None;
@@ -164,6 +179,52 @@ internal sealed partial class RrkGraph
 	public bool IsLayered(int node) => _layered[node];
 
 	public void SetLayered(int node, bool layered) => _layered[node] = layered;
+
+	/// <summary>Whether <c>CoreOptions.ALGORITHM</c> is <c>elk.box</c>, whose <see cref="BoxLayoutProvider"/> lays out the node's children.</summary>
+	public bool IsBox(int node) => _box[node];
+
+	/// <summary>Sets <c>CoreOptions.ALGORITHM</c> to <c>elk.box</c>, so ELK Layered does not lay out the node's children.</summary>
+	public void SetBox(int node)
+	{
+		_box[node] = true;
+		_layered[node] = false;
+	}
+
+	/// <summary>Whether the node sets <c>CoreOptions.PADDING</c>, which an algorithm's own default stands in for otherwise.</summary>
+	public bool HasPadding(int node) => _paddingSet[node];
+
+	public void SetPadding(int node, double top, double left, double bottom, double right)
+	{
+		Padding[node * 4 + RrkModel.Top] = top;
+		Padding[node * 4 + RrkModel.Bottom] = bottom;
+		Padding[node * 4 + RrkModel.Left] = left;
+		Padding[node * 4 + RrkModel.Right] = right;
+		_paddingSet[node] = true;
+	}
+
+	/// <summary>Whether the node sets <c>CoreOptions.ASPECT_RATIO</c>.</summary>
+	public bool HasAspectRatio(int node) => _aspectRatioSet[node];
+
+	public double AspectRatio(int node) => _aspectRatio[node];
+
+	public void SetAspectRatio(int node, double ratio)
+	{
+		_aspectRatio[node] = ratio;
+		_aspectRatioSet[node] = true;
+	}
+
+	/// <summary>The node's <c>CoreOptions.EXPAND_NODES</c>, false unless set.</summary>
+	public bool ExpandsNodes(int node) => _expandNodes[node];
+
+	public void SetExpandNodes(int node, bool expand) => _expandNodes[node] = expand;
+
+	/// <summary>
+	/// The node's <c>CoreOptions.CONTENT_ALIGNMENT</c> as the bits <c>1 &lt;&lt; alignment</c> of
+	/// <see cref="ContentAlignment"/>, <c>ContentAlignment.topLeft()</c> unless set.
+	/// </summary>
+	public int ContentAlignmentBits(int node) => _contentAlignment[node];
+
+	public void SetContentAlignmentBits(int node, int bits) => _contentAlignment[node] = bits;
 
 	/// <summary>Whether the node sets <c>considerModelOrder.strategy</c> to other than <c>NONE</c>.</summary>
 	public bool ConsidersModelOrder(int node) => _considerModelOrder[node];
@@ -364,6 +425,11 @@ internal sealed partial class RrkGraph
 		_firstContainedEdge = RrkScratch.GrowInts(_firstContainedEdge, length);
 		_lastContainedEdge = RrkScratch.GrowInts(_lastContainedEdge, length);
 		_layered = RrkScratch.GrowBools(_layered, length);
+		_box = RrkScratch.GrowBools(_box, length);
+		_paddingSet = RrkScratch.GrowBools(_paddingSet, length);
+		_aspectRatioSet = RrkScratch.GrowBools(_aspectRatioSet, length);
+		_expandNodes = RrkScratch.GrowBools(_expandNodes, length);
+		_contentAlignment = RrkScratch.GrowInts(_contentAlignment, length);
 		_considerModelOrder = RrkScratch.GrowBools(_considerModelOrder, length);
 		_unnecessaryBendpoints = RrkScratch.GrowBools(_unnecessaryBendpoints, length);
 		_fixedAlignment = RrkScratch.GrowInts(_fixedAlignment, length);
@@ -376,6 +442,7 @@ internal sealed partial class RrkGraph
 		_spacingBase = RrkScratch.GrowDoubles(_spacingBase, length);
 		_spacing = RrkScratch.GrowDoubles(_spacing, length * RrkModel.SpacingOptions);
 		_portsSurrounding = RrkScratch.GrowDoubles(_portsSurrounding, length);
+		_aspectRatio = RrkScratch.GrowDoubles(_aspectRatio, length);
 		X = RrkScratch.GrowDoubles(X, length);
 		Y = RrkScratch.GrowDoubles(Y, length);
 		Width = RrkScratch.GrowDoubles(Width, length);
