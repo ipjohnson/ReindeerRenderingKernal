@@ -28,8 +28,10 @@ and Köpf's four layouts of `BKNodePlacer` with `NeighborhoodInformation`, `BKAl
 `BKCompactor` and `ThresholdStrategy`, the tracks between two layers of `OrthogonalRoutingGenerator` with
 `HyperEdgeSegments`, `HyperEdgeCycleDetector`, `HyperEdgeSegmentSplitter` and the routing direction strategies, P5,
 `OrthogonalEdgeRouter`, the centre label processors `LabelDummySwitcher`, `LabelSideSelector` and
-`LabelDummyRemover`, and the end labels of `EndLabelPreprocessor` with `RectangleStripOverlapRemover`,
-`EndLabelSorter` and `EndLabelPostprocessor`, so far.
+`LabelDummyRemover`, the end labels of `EndLabelPreprocessor` with `RectangleStripOverlapRemover`,
+`EndLabelSorter` and `EndLabelPostprocessor`, and the hierarchical port processors
+`HierarchicalPortConstraintProcessor`, `HierarchicalPortDummySizeProcessor` and `HierarchicalPortPositionProcessor`
+with `InvertedPortProcessor` and `HyperedgeDummyMerger`, so far.
 `tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and a sample of each
 construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
 results.
@@ -309,9 +311,11 @@ self loop hidden first, without model order and with it, on one scratch, the fou
   left to right and upwards, twice on one model, and the end labels of a vertical graph whose cells move apart, one
   ending where another ends, and of a horizontal graph whose two edges' head labels meet at one port and are sorted,
   each twice on one scratch, and the self loop ports of a node with a hyper loop of three ports and six loops of two,
-  hidden and restored under each of the three distributions, on one scratch, and the routes, labels and margins of
-  that node's loops with labels on three of them, in each of the three runs and in a vertical layout for the last.
-  The Java test also holds the transpiled `JavaRandom` to the JDK's own
+  hidden and restored under each of the three distributions, on one scratch, the routes, labels and margins of
+  that node's loops with labels on three of them, in each of the three runs and in a vertical layout for the last,
+  and the hierarchical port processors, inverted ports and hyperedge merger on a graph with a container of fixed
+  sides, west dummies of fixed positions, a north dummy and two long edge dummies of one hyperedge, twice on one
+  scratch. The Java test also holds the transpiled `JavaRandom` to the JDK's own
   `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one

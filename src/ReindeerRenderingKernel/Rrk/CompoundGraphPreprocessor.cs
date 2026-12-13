@@ -156,7 +156,7 @@ internal sealed class CompoundGraphPreprocessor
 				if (model.PortDummy(port) >= 0)
 					continue;
 				var dummyNode = LGraphUtil.CreateExternalPortDummy(model, model.PortBorderOffset[port], portConstraints,
-					model.Side(port), -model.NetFlow(port), model.PortWidth[port], model.PortHeight[port],
+					model.Side(port), -model.NetFlow(port), 0, 0, model.PortWidth[port], model.PortHeight[port],
 					model.GraphDirection(nestedGraph), nestedGraph);
 				model.SetOriginPort(dummyNode, port);
 				PutDummy(model, port, dummyNode);
@@ -456,7 +456,8 @@ internal sealed class CompoundGraphPreprocessor
 			{
 				dummyNode = LGraphUtil.CreateExternalPortDummy(model, model.PortBorderOffset[outsidePort],
 					model.NodePortConstraints(parentNode), portSide, CalculateNetFlow(model, outsidePort),
-					model.PortWidth[outsidePort], model.PortHeight[outsidePort], layoutDirection, graph);
+					model.PortX[outsidePort], model.PortY[outsidePort], model.PortWidth[outsidePort], model.PortHeight[outsidePort],
+					layoutDirection, graph);
 				model.SetOriginPort(dummyNode, outsidePort);
 				PutDummy(model, outsidePort, dummyNode);
 			}
@@ -465,7 +466,7 @@ internal sealed class CompoundGraphPreprocessor
 		{
 			var offset = model.Spacing(graph, SpacingOption.EdgeEdge) / 2;
 			dummyNode = LGraphUtil.CreateExternalPortDummy(model, offset, model.NodePortConstraints(parentNode), portSide,
-				portType == PortType.Input ? -1 : 1, 0, 0, layoutDirection, graph);
+				portType == PortType.Input ? -1 : 1, 0, 0, 0, 0, layoutDirection, graph);
 			var dummyPort = CreatePortForDummy(model, dummyNode, parentNode, portType);
 			model.SetOriginPort(dummyNode, dummyPort);
 			PutDummy(model, dummyPort, dummyNode);

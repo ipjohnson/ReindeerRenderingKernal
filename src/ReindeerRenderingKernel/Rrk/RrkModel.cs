@@ -73,6 +73,7 @@ internal sealed partial class RrkModel
 	private bool[] _graphFavorStraightEdges = new bool[FirstLength];
 	private int[] _graphSizeConstraints = new int[FirstLength];
 	private int[] _graphPortConstraints = new int[FirstLength];
+	private int[] _graphExtPortReplacedDummies = new int[FirstLength];
 	private bool[] _graphSpacingSet = new bool[FirstLength * SpacingOptions];
 	public double[] GraphWidth = new double[FirstLength];
 	public double[] GraphHeight = new double[FirstLength];
@@ -170,6 +171,7 @@ internal sealed partial class RrkModel
 		_graphFavorStraightEdges[graph] = false;
 		_graphSizeConstraints[graph] = 0;
 		_graphPortConstraints[graph] = (int)PortConstraints.Undefined;
+		_graphExtPortReplacedDummies[graph] = -1;
 		GraphWidth[graph] = 0.0;
 		GraphHeight[graph] = 0.0;
 		GraphOffsetX[graph] = 0.0;
@@ -322,6 +324,14 @@ internal sealed partial class RrkModel
 	public void SetGraphPortConstraints(int graph, PortConstraints constraints) => _graphPortConstraints[graph] = (int)constraints;
 
 	/// <summary>
+	/// The list of the north and south external port dummies <see cref="HierarchicalPortConstraintProcessor"/> took out of
+	/// the graph's layers, ELK's <c>EXT_PORT_REPLACED_DUMMIES</c>, or -1 where it is not set.
+	/// </summary>
+	public int ExtPortReplacedDummies(int graph) => _graphExtPortReplacedDummies[graph];
+
+	public void SetExtPortReplacedDummies(int graph, int list) => _graphExtPortReplacedDummies[graph] = list;
+
+	/// <summary>
 	/// The list of the graph's processors, values of <see cref="LayoutProcessor"/> in the order they run, ELK's
 	/// <c>PROCESSORS</c>, which <see cref="GraphConfigurator.PrepareGraphForLayout"/> fills.
 	/// </summary>
@@ -360,6 +370,7 @@ internal sealed partial class RrkModel
 		_graphFavorStraightEdges[target] = _graphFavorStraightEdges[source];
 		_graphSizeConstraints[target] = _graphSizeConstraints[source];
 		_graphPortConstraints[target] = _graphPortConstraints[source];
+		_graphExtPortReplacedDummies[target] = _graphExtPortReplacedDummies[source];
 		GraphMinimumWidth[target] = GraphMinimumWidth[source];
 		GraphMinimumHeight[target] = GraphMinimumHeight[source];
 		Array.Copy(GraphPadding, source * 4, GraphPadding, target * 4, 4);
@@ -459,6 +470,7 @@ internal sealed partial class RrkModel
 		_graphFavorStraightEdges = RrkScratch.GrowBools(_graphFavorStraightEdges, length);
 		_graphSizeConstraints = RrkScratch.GrowInts(_graphSizeConstraints, length);
 		_graphPortConstraints = RrkScratch.GrowInts(_graphPortConstraints, length);
+		_graphExtPortReplacedDummies = RrkScratch.GrowInts(_graphExtPortReplacedDummies, length);
 		GraphMinimumWidth = RrkScratch.GrowDoubles(GraphMinimumWidth, length);
 		GraphMinimumHeight = RrkScratch.GrowDoubles(GraphMinimumHeight, length);
 		_graphSpacingSet = RrkScratch.GrowBools(_graphSpacingSet, length * SpacingOptions);

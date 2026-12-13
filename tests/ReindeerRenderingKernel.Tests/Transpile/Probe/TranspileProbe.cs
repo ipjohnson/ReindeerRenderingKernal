@@ -11,7 +11,7 @@ namespace SplashTheMusical.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 36;
+	public const int Count = 38;
 
 	public static int Run(int index) => index switch
 	{
@@ -51,7 +51,8 @@ internal static class TranspileProbe
 		33 => SelfLoops(),
 		34 => SelfLoopRoutes(),
 		35 => Box(),
-		_ => Components(),
+		36 => Components(),
+		_ => HierarchicalPorts(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -1719,6 +1720,125 @@ internal static class TranspileProbe
 		}
 
 		return sum;
+	}
+
+	/// <summary>
+	/// The hierarchical port processors, the inverted ports and the hyperedge merger on one scratch, twice: a node with
+	/// fixed sides and an edge into its east port and one out of its west port, west dummies chained by their positions
+	/// under a fixed order, a north dummy replaced in the layers next to its nodes under fixed sides and its replacement
+	/// widened, west dummies moved to their positions, and two long edge dummies of one hyperedge merged.
+	/// </summary>
+	private static int HierarchicalPorts()
+	{
+		var scratch = new RrkScratch();
+		var model = scratch.Model;
+		var constraints = new HierarchicalPortConstraintProcessor(scratch);
+		var inverted = new InvertedPortProcessor();
+		var sizes = new HierarchicalPortDummySizeProcessor();
+		var merger = new HyperedgeDummyMerger();
+		var sum = 0;
+		for (var round = 0; round < 2; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			var l0 = PortsLayer(model, graph);
+			var l1 = PortsLayer(model, graph);
+			var l2 = PortsLayer(model, graph);
+			model.SetSpacing(graph, SpacingOption.EdgeEdgeBetweenLayers, 10 + round);
+			model.SetGraphPortConstraints(graph, PortConstraints.FixedPos);
+			model.GraphPadding[graph * 4 + RrkModel.Top] = 5;
+			model.GraphOffsetY[graph] = 3;
+
+			var a = PortsNode(model, graph, l0, NodeType.Normal);
+			var c = PortsNode(model, graph, l1, NodeType.Normal);
+			model.SetPortConstraints(c, PortConstraints.FixedSide);
+			var b = PortsNode(model, graph, l2, NodeType.Normal);
+			var cWest = PortOf(model, c, PortSide.West);
+			PortsEdge(model, PortOf(model, a, PortSide.East), PortOf(model, c, PortSide.East));
+			PortsEdge(model, cWest, PortOf(model, b, PortSide.West));
+
+			var origin = model.AddPort();
+			var north = PortsNode(model, graph, l1, NodeType.ExternalPort);
+			model.SetExtPortSide(north, PortSide.North);
+			model.SetOriginPort(north, origin);
+			PortsEdge(model, PortOf(model, a, PortSide.East), PortOf(model, north, PortSide.West));
+			PortsEdge(model, PortOf(model, north, PortSide.East), PortOf(model, b, PortSide.West));
+			for (var i = 0; i < 3; i++)
+			{
+				var west = PortsNode(model, graph, l0, NodeType.ExternalPort);
+				model.SetExtPortSide(west, PortSide.West);
+				model.NodePortRatioOrPosition[west] = (i * 7 + round) % 3 * 10.5;
+				model.NodePortAnchorY[west] = i;
+			}
+
+			var source = PortOf(model, a, PortSide.East);
+			for (var i = 0; i < 2; i++)
+			{
+				var dummy = PortsNode(model, graph, l1, NodeType.LongEdge);
+				var input = PortOf(model, dummy, PortSide.West);
+				var output = PortOf(model, dummy, PortSide.East);
+				PortsEdge(model, source, input);
+				PortsEdge(model, output, PortOf(model, b, PortSide.West));
+				model.SetLongEdgeSource(dummy, source);
+			}
+
+			inverted.Process(model, graph);
+			constraints.Process(graph);
+			merger.Process(model, graph);
+			sizes.Process(model, graph);
+			HierarchicalPortPositionProcessor.Process(model, graph);
+
+			var layers = model.Layers(graph);
+			for (var l = 0; l < model.Lists.Count(layers); l++)
+			{
+				var nodes = model.LayerNodes(model.Lists.Get(layers, l));
+				sum = Mix(sum, model.Lists.Count(nodes));
+				for (var n = 0; n < model.Lists.Count(nodes); n++)
+				{
+					var node = model.Lists.Get(nodes, n);
+					sum = Mix(sum, node);
+					sum = Mix(sum, (int)model.TypeOf(node));
+					sum = Mix(sum, Code(model.NodeY[node]) + Code(model.NodeWidth[node]));
+					sum = Mix(sum, model.InLayerSuccessors(node) < 0 ? -1 : model.Lists.Count(model.InLayerSuccessors(node)));
+					sum = Mix(sum, model.LongEdgeSource(node) + model.LongEdgeTarget(node));
+				}
+			}
+
+			sum = Mix(sum, model.Lists.Count(model.ExtPortReplacedDummies(graph)));
+		}
+
+		return sum;
+	}
+
+	private static int PortsLayer(RrkModel model, int graph)
+	{
+		var layer = model.AddLayer(graph);
+		model.Lists.Add(model.Layers(graph), layer);
+		return layer;
+	}
+
+	private static int PortsNode(RrkModel model, int graph, int layer, NodeType type)
+	{
+		var node = model.AddNode(graph);
+		model.SetType(node, type);
+		model.SetPortConstraints(node, PortConstraints.Free);
+		model.SetLayer(node, layer);
+		return node;
+	}
+
+	private static int PortOf(RrkModel model, int node, PortSide side)
+	{
+		var port = model.AddPort();
+		model.SetNode(port, node);
+		model.SetSide(port, side);
+		return port;
+	}
+
+	private static void PortsEdge(RrkModel model, int source, int target)
+	{
+		var edge = model.AddEdge();
+		model.SetSource(edge, source);
+		model.SetTarget(edge, target);
 	}
 
 	private static void EndLabelEdge(RrkModel model, int source, int target, EdgeLabelPlacement placement, double width, double height)

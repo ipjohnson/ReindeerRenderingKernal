@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
 namespace SplashTheMusical.Layout.Rrk;
 
+/// <summary>What <see cref="ElkLayered.Observe"/> calls after each processor, with its graph.</summary>
+internal delegate void ProcessorObserver(int graph, LayoutProcessor processor);
+
 /// <summary>
 /// ELK's <c>ElkLayered</c>: the drivers that prepare each graph of a run with <see cref="GraphConfigurator"/> and run
 /// its processors in ELK's order. <see cref="DoCompoundLayout"/> lays out a run whose root includes its children, and
@@ -8,7 +11,7 @@ namespace SplashTheMusical.Layout.Rrk;
 /// </summary>
 /// <remarks>
 /// A processor that is not built yet is a gap: it is in its graph's list and in the trace, and changes nothing. The
-/// gaps are the hierarchical port processors, <c>InvertedPortProcessor</c> and the greedy switch of a separate run. P3,
+/// gaps are <c>HierarchicalPortOrthogonalEdgeRouter</c> and the greedy switch of a separate run. P3,
 /// <see cref="LayerSweepCrossingMinimizer"/>, runs only on a flat run, a separate container's or one whose root has no
 /// nested graph: on a nested run it sweeps into the nested graphs, which is not built yet, so each graph keeps the order
 /// the processors before it leave.
@@ -45,6 +48,10 @@ internal sealed class ElkLayered
 	private readonly EndLabelPreprocessor _endLabelPreprocessor = new EndLabelPreprocessor();
 	private readonly EndLabelSorter _endLabelSorter;
 	private readonly EndLabelPostprocessor _endLabelPostprocessor;
+	private readonly HierarchicalPortConstraintProcessor _hierarchicalPortConstraints;
+	private readonly InvertedPortProcessor _invertedPorts = new InvertedPortProcessor();
+	private readonly HyperedgeDummyMerger _hyperedgeDummyMerger = new HyperedgeDummyMerger();
+	private readonly HierarchicalPortDummySizeProcessor _hierarchicalPortDummySizes = new HierarchicalPortDummySizeProcessor();
 
 	/// <summary>The processor that sorts by model order, whose trace a test reads.</summary>
 	public readonly SortByInputModelProcessor SortByInputModel;
@@ -66,6 +73,9 @@ internal sealed class ElkLayered
 	private bool _stopped;
 	private LayoutProcessor _stopAfter;
 
+	private bool _observing;
+	private ProcessorObserver _observer;
+
 	private bool _tracing;
 	private int _traceCount;
 	private int[] _traceGraph = new int[FirstLength];
@@ -84,6 +94,8 @@ internal sealed class ElkLayered
 		_selfLoopRouter = new SelfLoopRouter(scratch);
 		_endLabelSorter = new EndLabelSorter(scratch);
 		_endLabelPostprocessor = new EndLabelPostprocessor(scratch);
+		_hierarchicalPortConstraints = new HierarchicalPortConstraintProcessor(scratch);
+		_observer = Ignore;
 		SortByInputModel = new SortByInputModelProcessor(scratch);
 		NodePlacer = new BKNodePlacer(scratch);
 		CrossingMinimizer = new LayerSweepCrossingMinimizer(scratch);
@@ -100,6 +112,23 @@ internal sealed class ElkLayered
 	}
 
 	public void StopTrace() => _tracing = false;
+
+	/// <summary>Calls <paramref name="observer"/> after each processor runs until <see cref="StopObserving"/>, so that a test sees each graph as it leaves it.</summary>
+	public void Observe(ProcessorObserver observer)
+	{
+		_observer = observer;
+		_observing = true;
+	}
+
+	public void StopObserving()
+	{
+		_observing = false;
+		_observer = Ignore;
+	}
+
+	private static void Ignore(int graph, LayoutProcessor processor)
+	{
+	}
 
 	/// <summary>
 	/// Makes each graph's processors stop after <paramref name="processor"/> until <see cref="RunToTheEnd"/>, as ELK's
@@ -413,7 +442,25 @@ internal sealed class ElkLayered
 			case LayoutProcessor.HierarchicalNodeResizer:
 				HierarchicalNodeResizingProcessor.Process(model, graph);
 				break;
+			case LayoutProcessor.HierarchicalPortConstraintProcessor:
+				_hierarchicalPortConstraints.Process(graph);
+				break;
+			case LayoutProcessor.InvertedPortProcessor:
+				_invertedPorts.Process(model, graph);
+				break;
+			case LayoutProcessor.HyperedgeDummyMerger:
+				_hyperedgeDummyMerger.Process(model, graph);
+				break;
+			case LayoutProcessor.HierarchicalPortDummySizeProcessor:
+				_hierarchicalPortDummySizes.Process(model, graph);
+				break;
+			case LayoutProcessor.HierarchicalPortPositionProcessor:
+				HierarchicalPortPositionProcessor.Process(model, graph);
+				break;
 		}
+
+		if (_observing)
+			_observer(graph, processor);
 	}
 
 	private void Record(RrkModel model, int graph, LayoutProcessor processor)

@@ -188,7 +188,7 @@ public sealed class RrkNestedTests
 		model.AddGraphProperty(nested, GraphProperties.ExternalPorts);
 		var port = model.AddPort();
 		model.SetNode(port, container);
-		var dummy = LGraphUtil.CreateExternalPortDummy(model, 5, PortConstraints.Free, PortSide.Undefined, 1, 0, 10, Direction.Right, nested);
+		var dummy = LGraphUtil.CreateExternalPortDummy(model, 5, PortConstraints.Free, PortSide.Undefined, 1, 0, 0, 0, 10, Direction.Right, nested);
 		model.SetOriginPort(dummy, port);
 		model.Lists.Add(model.LayerlessNodes(nested), dummy);
 		model.NodeX[dummy] = 30;

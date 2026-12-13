@@ -36,6 +36,8 @@ internal sealed partial class RrkModel
 	private int[] _nodeSelfLoopHolder = new int[FirstLength];
 	private int[] _nodeSelfLoopDistribution = new int[FirstLength];
 	private int[] _nodeSelfLoopOrdering = new int[FirstLength];
+	private int[] _nodeAlignment = new int[FirstLength];
+	private int[] _nodeExtPortReplacedDummy = new int[FirstLength];
 	public double[] NodeX = new double[FirstLength];
 	public double[] NodeY = new double[FirstLength];
 	public double[] NodeWidth = new double[FirstLength];
@@ -50,6 +52,17 @@ internal sealed partial class RrkModel
 
 	/// <summary>The node's <c>port.borderOffset</c>, which <see cref="LGraphUtil.CreateExternalPortDummy"/> gives an external port dummy.</summary>
 	public double[] NodePortBorderOffset = new double[FirstLength];
+
+	/// <summary>
+	/// An external port dummy's <c>PORT_RATIO_OR_POSITION</c>: where its port lies along its container's side, as a
+	/// position or a ratio of the side, set only where the container's port order is fixed.
+	/// </summary>
+	public double[] NodePortRatioOrPosition = new double[FirstLength];
+
+	/// <summary>An external port dummy's <c>portAnchor</c>, which <see cref="GraphTransformer"/> does not turn, as ELK does not.</summary>
+	public double[] NodePortAnchorX = new double[FirstLength];
+
+	public double[] NodePortAnchorY = new double[FirstLength];
 
 	/// <summary>Each node's <c>id</c>, a number a processor sets for its own use, 0 for a new node as in Java.</summary>
 	public int[] NodeId = new int[FirstLength];
@@ -96,6 +109,8 @@ internal sealed partial class RrkModel
 		_nodeSelfLoopHolder[node] = -1;
 		_nodeSelfLoopDistribution[node] = (int)SelfLoopDistributionStrategy.North;
 		_nodeSelfLoopOrdering[node] = (int)SelfLoopOrderingStrategy.Stacked;
+		_nodeAlignment[node] = (int)Alignment.Automatic;
+		_nodeExtPortReplacedDummy[node] = -1;
 		NodeX[node] = 0.0;
 		NodeY[node] = 0.0;
 		NodeWidth[node] = 0.0;
@@ -105,6 +120,9 @@ internal sealed partial class RrkModel
 		NodeMinimumWidth[node] = 0.0;
 		NodeMinimumHeight[node] = 0.0;
 		NodePortBorderOffset[node] = 0.0;
+		NodePortRatioOrPosition[node] = 0.0;
+		NodePortAnchorX[node] = 0.0;
+		NodePortAnchorY[node] = 0.0;
 		NodeId[node] = 0;
 		_nodeCount = node + 1;
 		return node;
@@ -306,6 +324,62 @@ internal sealed partial class RrkModel
 
 	public void SetNodeSelfLoopOrdering(int node, SelfLoopOrderingStrategy strategy) => _nodeSelfLoopOrdering[node] = (int)strategy;
 
+	/// <summary>The node's <c>alignment</c> in its layer, which no stage of the engine reads.</summary>
+	public Alignment NodeAlignment(int node) => (Alignment)_nodeAlignment[node];
+
+	public void SetAlignment(int node, Alignment alignment) => _nodeAlignment[node] = (int)alignment;
+
+	/// <summary>
+	/// The external port dummy a dummy of <see cref="HierarchicalPortConstraintProcessor"/> replaces, ELK's
+	/// <c>EXT_PORT_REPLACED_DUMMY</c>, or -1.
+	/// </summary>
+	public int ExtPortReplacedDummy(int node) => _nodeExtPortReplacedDummy[node];
+
+	public void SetExtPortReplacedDummy(int node, int dummy) => _nodeExtPortReplacedDummy[node] = dummy;
+
+	/// <summary>
+	/// Gives <paramref name="target"/> every property of <paramref name="source"/>, as <c>copyProperties</c>: not its
+	/// graph, layer, type, ports, labels, place, size, margins, padding or id, which are fields of an <c>LNode</c>. A list
+	/// is shared, as ELK shares the object.
+	/// </summary>
+	public void CopyNodeProperties(int source, int target)
+	{
+		_nodeNestedGraph[target] = _nodeNestedGraph[source];
+		_nodeOrigin[target] = _nodeOrigin[source];
+		_nodeOriginEdge[target] = _nodeOriginEdge[source];
+		_nodeOriginPort[target] = _nodeOriginPort[source];
+		_nodeRepresentedLabels[target] = _nodeRepresentedLabels[source];
+		_nodeModelOrder[target] = _nodeModelOrder[source];
+		_nodeLayerConstraint[target] = _nodeLayerConstraint[source];
+		_nodeHasLayerConstraint[target] = _nodeHasLayerConstraint[source];
+		_nodeInLayerConstraint[target] = _nodeInLayerConstraint[source];
+		_nodeInLayerSuccessors[target] = _nodeInLayerSuccessors[source];
+		_nodeExtPortSide[target] = _nodeExtPortSide[source];
+		_nodeLabelPlacement[target] = _nodeLabelPlacement[source];
+		_nodeSizeConstraints[target] = _nodeSizeConstraints[source];
+		_nodePortConstraints[target] = _nodePortConstraints[source];
+		_nodePortAlignment[target] = _nodePortAlignment[source];
+		_nodeLongEdgeSource[target] = _nodeLongEdgeSource[source];
+		_nodeLongEdgeTarget[target] = _nodeLongEdgeTarget[source];
+		_nodeLongEdgeHasLabelDummies[target] = _nodeLongEdgeHasLabelDummies[source];
+		_nodeLongEdgeBeforeLabelDummy[target] = _nodeLongEdgeBeforeLabelDummy[source];
+		_nodeLabelSide[target] = _nodeLabelSide[source];
+		_nodeCompound[target] = _nodeCompound[source];
+		_nodeHasEndLabels[target] = _nodeHasEndLabels[source];
+		_nodeOriginalPortConstraints[target] = _nodeOriginalPortConstraints[source];
+		_nodeSelfLoopHolder[target] = _nodeSelfLoopHolder[source];
+		_nodeSelfLoopDistribution[target] = _nodeSelfLoopDistribution[source];
+		_nodeSelfLoopOrdering[target] = _nodeSelfLoopOrdering[source];
+		_nodeAlignment[target] = _nodeAlignment[source];
+		_nodeExtPortReplacedDummy[target] = _nodeExtPortReplacedDummy[source];
+		NodeMinimumWidth[target] = NodeMinimumWidth[source];
+		NodeMinimumHeight[target] = NodeMinimumHeight[source];
+		NodePortBorderOffset[target] = NodePortBorderOffset[source];
+		NodePortRatioOrPosition[target] = NodePortRatioOrPosition[source];
+		NodePortAnchorX[target] = NodePortAnchorX[source];
+		NodePortAnchorY[target] = NodePortAnchorY[source];
+	}
+
 	/// <summary>
 	/// The first edge that enters the node, over its ports in their order, as <c>getIncomingEdges().iterator().next()</c>,
 	/// which fails when there is none.
@@ -394,6 +468,8 @@ internal sealed partial class RrkModel
 		_nodeSelfLoopHolder = RrkScratch.GrowInts(_nodeSelfLoopHolder, length);
 		_nodeSelfLoopDistribution = RrkScratch.GrowInts(_nodeSelfLoopDistribution, length);
 		_nodeSelfLoopOrdering = RrkScratch.GrowInts(_nodeSelfLoopOrdering, length);
+		_nodeAlignment = RrkScratch.GrowInts(_nodeAlignment, length);
+		_nodeExtPortReplacedDummy = RrkScratch.GrowInts(_nodeExtPortReplacedDummy, length);
 		NodeX = RrkScratch.GrowDoubles(NodeX, length);
 		NodeY = RrkScratch.GrowDoubles(NodeY, length);
 		NodeWidth = RrkScratch.GrowDoubles(NodeWidth, length);
@@ -403,6 +479,9 @@ internal sealed partial class RrkModel
 		NodeMinimumWidth = RrkScratch.GrowDoubles(NodeMinimumWidth, length);
 		NodeMinimumHeight = RrkScratch.GrowDoubles(NodeMinimumHeight, length);
 		NodePortBorderOffset = RrkScratch.GrowDoubles(NodePortBorderOffset, length);
+		NodePortRatioOrPosition = RrkScratch.GrowDoubles(NodePortRatioOrPosition, length);
+		NodePortAnchorX = RrkScratch.GrowDoubles(NodePortAnchorX, length);
+		NodePortAnchorY = RrkScratch.GrowDoubles(NodePortAnchorY, length);
 		NodeId = RrkScratch.GrowInts(NodeId, length);
 	}
 }

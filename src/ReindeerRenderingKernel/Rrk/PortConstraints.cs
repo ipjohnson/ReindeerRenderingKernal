@@ -18,6 +18,12 @@ internal enum PortConstraints
 /// <summary>The predicates of ELK's <c>PortConstraints</c>.</summary>
 internal static class PortConstraintsPredicates
 {
+	/// <summary><c>isPosFixed</c>.</summary>
+	public static bool IsPosFixed(PortConstraints constraints) => constraints == PortConstraints.FixedPos;
+
+	/// <summary><c>isRatioFixed</c>.</summary>
+	public static bool IsRatioFixed(PortConstraints constraints) => constraints == PortConstraints.FixedRatio;
+
 	/// <summary><c>isOrderFixed</c>.</summary>
 	public static bool IsOrderFixed(PortConstraints constraints) =>
 		constraints == PortConstraints.FixedOrder || constraints == PortConstraints.FixedRatio || constraints == PortConstraints.FixedPos;

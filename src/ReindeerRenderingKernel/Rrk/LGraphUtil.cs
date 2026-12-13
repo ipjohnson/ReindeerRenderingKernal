@@ -77,13 +77,17 @@ internal static class LGraphUtil
 	/// <see cref="LayerConstraint.LastSeparate"/>, a north dummy at the top of its layer and a south dummy at the bottom.
 	/// </summary>
 	/// <remarks>
-	/// Mermaid gives no port anchors, so the anchor is the port's middle moved to its side. ELK keeps the anchor as
-	/// <c>PORT_ANCHOR</c> and the size as <c>EXT_PORT_SIZE</c> on the dummy for the hierarchical port processors, which
-	/// are not built yet. Its <c>EDGE_CONSTRAINT</c> is read by no processor mermaid runs. Mermaid's containers have free
-	/// ports while their edges are cut, so the ratio or position of a port whose order is fixed is refused.
+	/// Mermaid gives no port anchors, so the anchor is the port's middle moved to its side, kept as the dummy's
+	/// <see cref="RrkModel.NodePortAnchorX"/>. Its <c>EXT_PORT_SIZE</c> and <c>EDGE_CONSTRAINT</c> are read by no
+	/// processor mermaid runs. Where the order is fixed, the dummy's <see cref="RrkModel.NodePortRatioOrPosition"/> is the
+	/// port's place along its side, <paramref name="portX"/> or <paramref name="portY"/>. Mermaid sets no
+	/// <c>port.index</c>, so the index of a <see cref="PortConstraints.FixedOrder"/> port is never read. ELK's callers
+	/// give no size of the port's node, which a ratio divides by, so a <see cref="PortConstraints.FixedRatio"/> port fails
+	/// there and is refused here.
 	/// </remarks>
 	public static int CreateExternalPortDummy(RrkModel model, double portBorderOffset, PortConstraints portConstraints,
-		PortSide portSide, int netFlow, double portWidth, double portHeight, Direction layoutDirection, int graph)
+		PortSide portSide, int netFlow, double portX, double portY, double portWidth, double portHeight, Direction layoutDirection,
+		int graph)
 	{
 		var finalExternalPortSide = portSide;
 		var dummy = model.AddNode(graph);
@@ -144,8 +148,17 @@ internal static class LGraphUtil
 
 		model.PortX[dummyPort] = anchorX;
 		model.PortY[dummyPort] = anchorY;
+		model.NodePortAnchorX[dummy] = anchorX;
+		model.NodePortAnchorY[dummy] = anchorY;
 		if (PortConstraintsPredicates.IsOrderFixed(portConstraints))
-			throw new InvalidOperationException("The ratio or position of an external port whose order is fixed is not ported.");
+		{
+			if (PortConstraintsPredicates.IsRatioFixed(portConstraints))
+				throw new InvalidOperationException("The ratio of an external port needs the size of its node, which ELK does not give.");
+			model.NodePortRatioOrPosition[dummy] = finalExternalPortSide == PortSide.West || finalExternalPortSide == PortSide.East
+				? portY
+				: portX;
+		}
+
 		model.SetExtPortSide(dummy, finalExternalPortSide);
 		return dummy;
 	}

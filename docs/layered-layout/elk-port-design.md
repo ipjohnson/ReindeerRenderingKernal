@@ -698,6 +698,21 @@ direction and not a graph's, so in a graph laid out `DOWN` or `UP` the resizer b
 height, by the minimum width, and the port keeps that. The row also fixed `TransitiveOrdering`, which read its rows
 before a lookup could grow them and failed on a sort of more than 16 ports.
 
+Row 22 met its target for sides and order: on the 303 recorded calls with an edge across a border and no separate
+run, every external port dummy of the 582 graphs that have one is on ELK's side at ELK's place in the order
+`BKNodePlacer` logs. Mermaid sets no port constraints, so each nested graph's are `FREE` and each crossed container's
+`FIXED_SIDE`. `HierarchicalPortConstraintProcessor` and `HierarchicalPortPositionProcessor` then change nothing, and
+`GraphTransformer` turns every dummy to the west or east side, where `HierarchicalPortDummySizeProcessor` changes
+nothing either. The unit tests hold the paths mermaid does not reach, `HyperedgeDummyMerger`'s among them.
+`InvertedPortProcessor` adds dummies in nested graphs that hold a crossed container, and never in the root. Each such
+graph holds ELK's nodes when `BKNodePlacer` reads them, and the root's layers and port lists after
+`SortByInputModelProcessor` are ELK's on every nested call. The log gives no dummy's size, so sizes are held through
+the four sizes of `BKNodePlacer`'s layouts, which a dummy's size counts in. They are ELK's on the 447 graphs whose every
+node is in ELK's place, but in 23 calls that `rrk-exact.txt` lists under #725. P3 does not sweep into nested graphs,
+so a node's free ports keep the order of the import. Swapping the two ports of `c1` in `flowchart/docs-flowchart-099`
+gives ELK's four sizes. The cause is outside the dummies, which are 0 by 0 in both engines. `ElkLayered.Observe` lets a test see each graph after each
+processor.
+
 Row 25 met its target: 120 of the 124 calls with an edge and a separate container have ELK's numbers, 96.8%, and 140
 of the 145 with the third-party cases. `RrkGraph.LayoutRuns` has walked the runs in `RecursiveGraphLayoutEngine`'s
 order since row 3. The row adds `ComponentsProcessor.combine` with `SimpleRowGraphPlacer` and `ComponentGroupGraphPlacer`,
