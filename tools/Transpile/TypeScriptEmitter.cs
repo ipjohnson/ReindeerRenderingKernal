@@ -156,6 +156,8 @@ internal sealed class TypeScriptEmitter : Emitter
 			BinaryOp.Multiply when binary.Wrap => $"Math.imul({Expression(binary.Left)}, {Expression(binary.Right)})",
 			BinaryOp.Add or BinaryOp.Subtract when binary.Wrap => $"({left} {Symbol(binary.Op)} {right}) | 0",
 			BinaryOp.Divide when binary.Type.Kind == Kind.Int => $"Math.trunc({left} / {right})",
+			// JavaScript's bitwise operators give a number. A unary plus is the one numeric operator TypeScript allows on a boolean.
+			BinaryOp.BitAnd or BinaryOp.BitOr or BinaryOp.BitXor when binary.Type.Kind == Kind.Bool => $"(+{left} {Symbol(binary.Op)} +{right}) !== 0",
 			BinaryOp.Equal => $"{left} === {right}",
 			BinaryOp.NotEqual => $"{left} !== {right}",
 			_ => base.BinaryText(binary),

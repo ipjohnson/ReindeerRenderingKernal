@@ -728,7 +728,7 @@ function sides(key: string, value: string, owner: string): [number, number, numb
 	for (const part of trimEnd(trimStart(value.trim(), '['), ']').split(',')) {
 		const pair = part.split('=');
 		const name = pair.length === 2 ? pair[0].trim() : '';
-		const side = name === 'top' ? 0 : name === 'left' ? 1 : name === 'bottom' ? 2 : name === 'right' ? 3 : -1;
+		const side: number = name === 'top' ? 0 : name === 'left' ? 1 : name === 'bottom' ? 2 : name === 'right' ? 3 : -1;
 		const number = side < 0 ? null : tryNumber(pair[1].trim());
 		if (side < 0 || (seen & (1 << side)) !== 0 || number === null) {
 			throw unsupported(key, value, owner, '[top=t,left=l,bottom=b,right=r] with each side once');

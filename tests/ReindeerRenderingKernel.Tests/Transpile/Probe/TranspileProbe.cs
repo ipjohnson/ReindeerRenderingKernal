@@ -9,7 +9,7 @@ namespace ReindeerRenderingKernel.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 41;
+	public const int Count = 42;
 
 	public static int Run(int index) => index switch
 	{
@@ -53,7 +53,8 @@ internal static class TranspileProbe
 		37 => HierarchicalPorts(),
 		38 => HierarchicalRoutes(),
 		39 => NestedSweep(),
-		_ => GreedySwitch(),
+		40 => GreedySwitch(),
+		_ => BoolAssignments(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -2216,6 +2217,36 @@ internal static class TranspileProbe
 		var edge = model.AddEdge();
 		model.SetSource(edge, SweepPort(model, source, PortSide.East));
 		model.SetTarget(edge, SweepPort(model, target, PortSide.West));
+	}
+
+	/// <summary>
+	/// <c>|=</c>, <c>&amp;=</c> and <c>^=</c> on bools, whose right side runs whatever the left is, and whose result is a
+	/// bool that <c>==</c> compares with <c>true</c>.
+	/// </summary>
+	private static int BoolAssignments()
+	{
+		var calls = new int[1];
+		var sum = 0;
+		for (var i = 0; i < 8; i++)
+		{
+			var any = (i & 1) != 0;
+			var all = (i & 2) != 0;
+			var odd = (i & 4) != 0;
+			any |= Counted(calls, i > 4);
+			all &= Counted(calls, i != 6);
+			odd ^= Counted(calls, i % 3 == 0);
+			sum = Mix(sum, any == true ? 1 : 0);
+			sum = Mix(sum, all == true ? 1 : 0);
+			sum = Mix(sum, odd == true ? 1 : 0);
+		}
+
+		return Mix(sum, calls[0]);
+	}
+
+	private static bool Counted(int[] calls, bool value)
+	{
+		calls[0]++;
+		return value;
 	}
 }
 
