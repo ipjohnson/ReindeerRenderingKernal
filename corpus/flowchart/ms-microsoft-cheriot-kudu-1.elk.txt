@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4d777bfa89013b11
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	IF	root	152	45
+node	S0	root	152	45
+node	DEC	root	152	45
+node	S1	root	152	66
+node	ISS	root	152	45
+edge	L_IF_S0_0	root	IF	S0
+label	edge	L_IF_S0_0	0		0	0
+option	edge-label	L_IF_S0_0	0	edgeLabels.inline	true
+option	edge-label	L_IF_S0_0	0	edgeLabels.placement	CENTER
+edge	L_S0_DEC_0	root	S0	DEC
+label	edge	L_S0_DEC_0	0		0	0
+option	edge-label	L_S0_DEC_0	0	edgeLabels.inline	true
+option	edge-label	L_S0_DEC_0	0	edgeLabels.placement	CENTER
+edge	L_DEC_S1_0	root	DEC	S1
+label	edge	L_DEC_S1_0	0		0	0
+option	edge-label	L_DEC_S1_0	0	edgeLabels.inline	true
+option	edge-label	L_DEC_S1_0	0	edgeLabels.placement	CENTER
+edge	L_S1_ISS_0	root	S1	ISS
+label	edge	L_S1_ISS_0	0		0	0
+option	edge-label	L_S1_ISS_0	0	edgeLabels.inline	true
+option	edge-label	L_S1_ISS_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	944	90
+place	IF	root	12	22.5	152	45
+place	S0	root	204	22.5	152	45
+place	DEC	root	396	22.5	152	45
+place	S1	root	588	12	152	66
+place	ISS	root	780	22.5	152	45
+route	L_IF_S0_0	root	root
+section	L_IF_S0_0	L_IF_S0_0_s0	164,45	204,45		IF	S0
+place-label	edge	L_IF_S0_0	0	0	0	0	0
+route	L_S0_DEC_0	root	root
+section	L_S0_DEC_0	L_S0_DEC_0_s0	356,45	396,45		S0	DEC
+place-label	edge	L_S0_DEC_0	0	0	0	0	0
+route	L_DEC_S1_0	root	root
+section	L_DEC_S1_0	L_DEC_S1_0_s0	548,45	588,45		DEC	S1
+place-label	edge	L_DEC_S1_0	0	0	0	0	0
+route	L_S1_ISS_0	root	root
+section	L_S1_ISS_0	L_S1_ISS_0_s0	740,45	780,45		S1	ISS
+place-label	edge	L_S1_ISS_0	0	0	0	0	0

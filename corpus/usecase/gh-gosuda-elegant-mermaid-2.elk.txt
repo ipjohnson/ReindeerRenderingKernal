@@ -1,0 +1,73 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 86771bacbeb14595
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Customer	root	80.6875	144
+node	Clerk	root	76	121
+node	Order	root	160	58
+option	node	Order		elk.portAlignment.default	CENTER
+node	Pay	root	160	58
+option	node	Pay		elk.portAlignment.default	CENTER
+node	Refund	root	160	58
+option	node	Refund		elk.portAlignment.default	CENTER
+edge	edge-0	root	Customer	Order
+label	edge	edge-0	0		0	0
+option	edge-label	edge-0	0	edgeLabels.inline	true
+option	edge-label	edge-0	0	edgeLabels.placement	CENTER
+edge	edge-1	root	Clerk	Order
+label	edge	edge-1	0	assists	34.5625	15
+option	edge-label	edge-1	0	edgeLabels.inline	true
+option	edge-label	edge-1	0	edgeLabels.placement	CENTER
+edge	edge-2	root	Order	Pay
+label	edge	edge-2	0	«include»	46.8125	15
+option	edge-label	edge-2	0	edgeLabels.inline	true
+option	edge-label	edge-2	0	edgeLabels.placement	CENTER
+edge	edge-3	root	Refund	Order
+label	edge	edge-3	0	«extend»	45.15625	15
+option	edge-label	edge-3	0	edgeLabels.inline	true
+option	edge-label	edge-3	0	edgeLabels.placement	CENTER
+edge	edge-4	root	Clerk	Customer
+label	edge	edge-4	0		0	0
+option	edge-label	edge-4	0	edgeLabels.inline	true
+option	edge-label	edge-4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	791.5	301
+place	Customer	root	212	68	80.6875	144
+place	Clerk	root	96	19.50000000000003	76	121
+place	Order	root	332.6875	111.00000000000003	160	58
+place	Pay	root	619.5	111.00000000000003	160	58
+place	Refund	root	12	231	160	58
+route	edge-0	root	root
+section	edge-0	edge-0_s0	292.6875,140	332.6875,140.00000000000003		Customer	Order
+place-label	edge	edge-0	0	0	0	0	0
+route	edge-1	root	root
+section	edge-1	edge-1_s0	172,63.166666666666686	332.6875,121.00000000000003	192,63.166666666666686 192,20 312.6875,20 312.6875,121.00000000000003	Clerk	Order
+place-label	edge	edge-1	0	235.0625	12	34.5625	15
+route	edge-2	root	root
+section	edge-2	edge-2_s0	492.6875,140.00000000000003	619.5,140.00000000000003		Order	Pay
+place-label	edge	edge-2	0	532.6875	132.00000000000003	46.8125	15
+route	edge-3	root	root
+section	edge-3	edge-3_s0	172,260	332.6875,159.00000000000003	312.6875,260 312.6875,159.00000000000003	Refund	Order
+place-label	edge	edge-3	0	229.765625	252	45.15625	15
+route	edge-4	root	root
+section	edge-4	edge-4_s0	172,96.83333333333336	212,140	192,96.83333333333336 192,140	Clerk	Customer
+place-label	edge	edge-4	0	0	0	0	0

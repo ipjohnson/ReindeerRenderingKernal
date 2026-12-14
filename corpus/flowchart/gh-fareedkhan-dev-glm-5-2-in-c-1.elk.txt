@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2f7cabbfed618634
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	QI	root	152	45
+node	SC	root	152	66
+node	W	root	152	45
+node	TOP	root	152	66
+node	ATT	root	152	66
+node	NOOP	root	152	45
+edge	L_QI_SC_0	root	QI	SC
+label	edge	L_QI_SC_0	0		0	0
+option	edge-label	L_QI_SC_0	0	edgeLabels.inline	true
+option	edge-label	L_QI_SC_0	0	edgeLabels.placement	CENTER
+edge	L_SC_W_0	root	SC	W
+label	edge	L_SC_W_0	0		0	0
+option	edge-label	L_SC_W_0	0	edgeLabels.inline	true
+option	edge-label	L_SC_W_0	0	edgeLabels.placement	CENTER
+edge	L_W_TOP_0	root	W	TOP
+label	edge	L_W_TOP_0	0		0	0
+option	edge-label	L_W_TOP_0	0	edgeLabels.inline	true
+option	edge-label	L_W_TOP_0	0	edgeLabels.placement	CENTER
+edge	L_TOP_ATT_0	root	TOP	ATT
+label	edge	L_TOP_ATT_0	0		0	0
+option	edge-label	L_TOP_ATT_0	0	edgeLabels.inline	true
+option	edge-label	L_TOP_ATT_0	0	edgeLabels.placement	CENTER
+edge	L_QI_NOOP_0	root	QI	NOOP
+label	edge	L_QI_NOOP_0	0	context &lt;= 2048	100.421875	21
+option	edge-label	L_QI_NOOP_0	0	edgeLabels.inline	true
+option	edge-label	L_QI_NOOP_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	944	164.5
+place	QI	root	12	65	152	45
+place	SC	root	204	12	152	66
+place	W	root	396	22.5	152	45
+place	TOP	root	588	12	152	66
+place	ATT	root	780	12	152	66
+place	NOOP	root	396	107.5	152	45
+route	L_QI_SC_0	root	root
+section	L_QI_SC_0	L_QI_SC_0_s0	164,83.33333333333334	204,45	184,83.33333333333334 184,45	QI	SC
+place-label	edge	L_QI_SC_0	0	0	0	0	0
+route	L_SC_W_0	root	root
+section	L_SC_W_0	L_SC_W_0_s0	356,45	396,45		SC	W
+place-label	edge	L_SC_W_0	0	0	0	0	0
+route	L_W_TOP_0	root	root
+section	L_W_TOP_0	L_W_TOP_0_s0	548,45	588,45		W	TOP
+place-label	edge	L_W_TOP_0	0	0	0	0	0
+route	L_TOP_ATT_0	root	root
+section	L_TOP_ATT_0	L_TOP_ATT_0_s0	740,45	780,45		TOP	ATT
+place-label	edge	L_TOP_ATT_0	0	0	0	0	0
+route	L_QI_NOOP_0	root	root
+section	L_QI_NOOP_0	L_QI_NOOP_0_s0	164,91.66666666666667	396,130	184,91.66666666666667 184,130	QI	NOOP
+place-label	edge	L_QI_NOOP_0	0	229.7890625	119	100.421875	21

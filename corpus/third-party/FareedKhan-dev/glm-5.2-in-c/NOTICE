@@ -1,0 +1,48 @@
+glm52-in-c
+==========
+
+This repository packages, restructures, documents, deploys, and benchmarks a
+pure C inference engine for the GLM-5.2 mixture-of-experts language model.
+
+Upstream engine
+---------------
+The C inference engine and the Python conversion and evaluation tools in this
+repository are derived from the "colibri" project by JustVugg, which is licensed
+under the Apache License, Version 2.0.
+
+  Upstream project: colibri (GLM-5.2 in pure C)
+  Upstream author:  JustVugg
+  Upstream license: Apache License 2.0
+
+A copy of the Apache License 2.0 is included in the LICENSE file at the root of
+this repository. In accordance with Section 4 of that license, this NOTICE file
+records the origin of the derived work and the nature of the changes made.
+
+Changes made in this repository
+-------------------------------
+The engine and tool source code retain their original behavior. The work in this
+repository is structural, documentary, operational, and evaluative:
+
+  1. The repository has been reorganized into an industry standard layout, with
+     the engine, tools, command line interface, deployment automation, benchmark
+     harness, documentation, and results separated into dedicated directories.
+  2. A reproducible cloud deployment path has been added under deploy/, which
+     provisions a GPU host, builds the engine, downloads a pre-converted int4
+     model, and serves an OpenAI compatible endpoint.
+  3. A benchmark and measurement harness has been added under bench/, which
+     exercises the engine across forty configurations covering hardware
+     profiling, engine internals, precision, tiering, and validation.
+  4. A complete corpus of real measurement artifacts has been added under
+     results/, together with written analysis.
+  5. Extensive documentation has been added under docs/.
+
+The upstream model checkpoints are not redistributed here. The only model weights
+included are a small randomly initialized oracle fixture (engine/glm_tiny) that is
+used solely to verify numerical correctness of the engine in continuous
+integration.
+
+Third party model
+-----------------
+The GLM-5.2 architecture and the published model checkpoints are the work of their
+respective authors and are governed by their own licenses. This repository does not
+grant any rights to those checkpoints.

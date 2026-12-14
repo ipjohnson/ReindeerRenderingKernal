@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c72abb47e22ab69c
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Client	root	152	45
+node	API	root	152	66
+node	Memory	root	152	66
+node	Logs	root	152	66
+edge	L_Client_API_0	root	Client	API
+label	edge	L_Client_API_0	0	HTTPS	45.890625	21
+option	edge-label	L_Client_API_0	0	edgeLabels.inline	true
+option	edge-label	L_Client_API_0	0	edgeLabels.placement	CENTER
+edge	L_API_Memory_0	root	API	Memory
+label	edge	L_API_Memory_0	0		0	0
+option	edge-label	L_API_Memory_0	0	edgeLabels.inline	true
+option	edge-label	L_API_Memory_0	0	edgeLabels.placement	CENTER
+edge	L_API_Logs_0	root	API	Logs
+label	edge	L_API_Logs_0	0	stdout	38.140625	21
+option	edge-label	L_API_Logs_0	0	edgeLabels.inline	true
+option	edge-label	L_API_Logs_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	837.890625	174
+place	Client	root	12	64.5	152	45
+place	API	root	289.890625	54.00000000000001	152	66
+place	Memory	root	481.890625	12	152	66
+place	Logs	root	673.890625	96	152	66
+route	L_Client_API_0	root	root
+section	L_Client_API_0	L_Client_API_0_s0	164,87	289.890625,87		Client	API
+place-label	edge	L_Client_API_0	0	204	76	45.890625	21
+route	L_API_Memory_0	root	root
+section	L_API_Memory_0	L_API_Memory_0_s0	441.890625,79.33333333333334	481.890625,45	461.890625,79.33333333333334 461.890625,45	API	Memory
+place-label	edge	L_API_Memory_0	0	0	0	0	0
+route	L_API_Logs_0	root	root
+section	L_API_Logs_0	L_API_Logs_0_s0	441.890625,94.66666666666667	673.890625,129	461.890625,94.66666666666667 461.890625,129	API	Logs
+place-label	edge	L_API_Logs_0	0	538.8203125	118	38.140625	21

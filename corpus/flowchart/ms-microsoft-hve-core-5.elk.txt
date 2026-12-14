@@ -1,0 +1,159 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2a483bd356c198cc
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	CODE	root
+option	node	CODE		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CODE		nodeSize.minimum	(204.109375, 0)
+option	node	CODE		spacing.baseValue	24
+option	node	CODE		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CODE		elk.spacing.edgeEdge	20
+option	node	CODE		spacing.nodeNode	50
+option	node	CODE		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CODE		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CODE		elk.layered.mergeEdges	false
+option	node	CODE		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CODE		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CODE		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CODE		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CODE		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	CODE		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	CODE	0	Operator-named module (code)	196.109375	19
+node	XI	CODE	152	45
+option	node	XI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	DATA	root
+option	node	DATA		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	DATA		nodeSize.minimum	(203.34375, 0)
+option	node	DATA		spacing.baseValue	24
+option	node	DATA		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	DATA		elk.spacing.edgeEdge	20
+option	node	DATA		spacing.nodeNode	50
+option	node	DATA		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	DATA		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	DATA		elk.layered.mergeEdges	false
+option	node	DATA		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	DATA		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	DATA		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	DATA		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	DATA		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	DATA		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	DATA	0	Schema inputs (untrusted data)	195.34375	19
+node	SCH	DATA	155.734375	108
+option	node	SCH		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MAN	DATA	152	66
+option	node	MAN		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	XF	DATA	152	66
+option	node	XF		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	HOST	root
+option	node	HOST		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	HOST		nodeSize.minimum	(343.390625, 0)
+option	node	HOST		spacing.baseValue	24
+option	node	HOST		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	HOST		elk.spacing.edgeEdge	20
+option	node	HOST		spacing.nodeNode	50
+option	node	HOST		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	HOST		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	HOST		elk.layered.mergeEdges	false
+option	node	HOST		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	HOST		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	HOST		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	HOST		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	HOST		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	HOST		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	HOST	0	Operator process and repository checkout (trust zone)	335.390625	19
+node	CLI	HOST	152	66
+option	node	CLI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	BASE	HOST	152	87
+node	IDX	HOST	152	66
+node	OUT	HOST	152	87
+edge	L_SCH_CLI_0	root	SCH	CLI
+label	edge	L_SCH_CLI_0	0	file read: O_NOFOLLOW, 16 MiB cap, JSON.parse	200	42
+option	edge-label	L_SCH_CLI_0	0	edgeLabels.inline	true
+option	edge-label	L_SCH_CLI_0	0	edgeLabels.placement	CENTER
+edge	L_MAN_CLI_0	root	MAN	CLI
+label	edge	L_MAN_CLI_0	0	file read: O_NOFOLLOW, 1 MiB cap, regex-checked fields	200	42
+option	edge-label	L_MAN_CLI_0	0	edgeLabels.inline	true
+option	edge-label	L_MAN_CLI_0	0	edgeLabels.placement	CENTER
+edge	L_XF_CLI_0	root	XF	CLI
+label	edge	L_XF_CLI_0	0	file read: O_NOFOLLOW, 16 MiB cap, JSON.parse	200	42
+option	edge-label	L_XF_CLI_0	0	edgeLabels.inline	true
+option	edge-label	L_XF_CLI_0	0	edgeLabels.placement	CENTER
+edge	L_BASE_CLI_0	root	BASE	CLI
+label	edge	L_BASE_CLI_0	0	file read (diff)	81.453125	21
+option	edge-label	L_BASE_CLI_0	0	edgeLabels.inline	true
+option	edge-label	L_BASE_CLI_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_CLI_0	root	IDX	CLI
+label	edge	L_IDX_CLI_0	0	ESM import, runs in-process (diff)	200	42
+option	edge-label	L_IDX_CLI_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_CLI_0	0	edgeLabels.placement	CENTER
+edge	L_XI_CLI_0	root	XI	CLI
+label	edge	L_XI_CLI_0	0	ESM import, runs in-process (diff --indexer)	200	42
+option	edge-label	L_XI_CLI_0	0	edgeLabels.inline	true
+option	edge-label	L_XI_CLI_0	0	edgeLabels.placement	CENTER
+edge	L_CLI_BASE_0	root	CLI	BASE
+label	edge	L_CLI_BASE_0	0	file write (snapshot --write only)	193.734375	21
+option	edge-label	L_CLI_BASE_0	0	edgeLabels.inline	true
+option	edge-label	L_CLI_BASE_0	0	edgeLabels.placement	CENTER
+edge	L_CLI_OUT_0	root	CLI	OUT
+label	edge	L_CLI_OUT_0	0	text and JSON	91.046875	21
+option	edge-label	L_CLI_OUT_0	0	edgeLabels.inline	true
+option	edge-label	L_CLI_OUT_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	894	986.109375
+place	CODE	root	682	12	200	206.109375
+place-label	node	CODE	0	1.9453125	5	196.109375	19
+place	XI	CODE	24	48	152	45
+place	DATA	root	27.19921875	12.765625	607.734375	205.34375
+place-label	node	DATA	0	206.1953125	5	195.34375	19
+place	SCH	DATA	24	48	155.734375	108
+place	MAN	DATA	229.734375	90	152	66
+place	XF	DATA	431.734375	90	152	66
+place	HOST	root	89.43281249999995	380.109375	522.0942708333333	594
+place-label	node	HOST	0	93.35182291666666	5	335.390625	19
+place	CLI	HOST	228.77395833333335	276	152	66
+place	BASE	HOST	144.09427083333335	483	152	87
+place	IDX	HOST	132.33385416666667	48	152	66
+place	OUT	HOST	346.0942708333333	483	152	87
+route	L_SCH_CLI_0	root	root
+section	L_SCH_CLI_0	L_SCH_CLI_0_s0	129.06640625,168.765625	372.47343749999993,656.109375	129.06640625,228.109375 129.06640625,248.109375 112,248.109375 112,350.109375 409.76666666666665,350.109375 409.7666666666666,370.109375 409.7666666666666,590.109375 372.47343749999993,590.109375	SCH	CLI
+place-label	edge	L_SCH_CLI_0	0	12	268.109375	200	42
+route	L_MAN_CLI_0	root	root
+section	L_MAN_CLI_0	L_MAN_CLI_0_s0	332.93359375,168.765625	394.2067708333333,656.109375	332.93359375,228.109375 332.93359375,248.109375 331.99999999999994,248.109375 331.99999999999994,330.109375 431.1333333333333,330.109375 431.13333333333327,370.109375 431.13333333333327,602.109375 394.2067708333333,602.109375	MAN	CLI
+place-label	edge	L_MAN_CLI_0	0	232	268.109375	200	42
+route	L_XF_CLI_0	root	root
+section	L_XF_CLI_0	L_XF_CLI_0_s0	534.93359375,168.765625	415.94010416666663,656.109375	534.93359375,228.109375 534.93359375,248.109375 552,248.109375 552,330.109375 452.8666666666667,330.109375 452.8666666666666,370.109375 452.8666666666666,614.109375 415.94010416666663,614.109375	XF	CLI
+place-label	edge	L_XF_CLI_0	0	452	268.109375	200	42
+route	L_BASE_CLI_0	root	HOST
+section	L_BASE_CLI_0	L_BASE_CLI_0_s0	241.82760416666665,483	304.7739583333333,342	241.82760416666665,453 278.734375,453 278.734375,372 304.7739583333333,372	BASE	CLI
+place-label	edge	L_BASE_CLI_0	0	237.734375	402	81.453125	21
+route	L_IDX_CLI_0	root	HOST
+section	L_IDX_CLI_0	L_IDX_CLI_0_s0	208.33385416666667,114	261.3072916666667,276	208.33385416666667,210 261.3072916666667,210	IDX	CLI
+place-label	edge	L_IDX_CLI_0	0	108.33385416666667	138	200	42
+route	L_XI_CLI_0	root	root
+section	L_XI_CLI_0	L_XI_CLI_0_s0	782,105	437.67343750000003,656.109375	781.9999999999999,228.109375 782,350.109375 474.5999999999999,350.109375 474.6,370.109375 474.6,626.109375 437.67343750000003,626.109375	XI	CLI
+place-label	edge	L_XI_CLI_0	0	682	268.109375	200	42
+route	L_CLI_BASE_0	root	HOST
+section	L_CLI_BASE_0	L_CLI_BASE_0_s0	272.1739583333333,342	198.3609375,483	272.1739583333333,372 121,372 121,453 198.3609375,453	CLI	BASE
+place-label	edge	L_CLI_BASE_0	0	24	402	193.734375	21
+route	L_CLI_OUT_0	root	HOST
+section	L_CLI_OUT_0	L_CLI_OUT_0_s0	337.37395833333335,342	422.0942708333333,483	337.37395833333335,372 422.0942708333333,372	CLI	OUT
+place-label	edge	L_CLI_OUT_0	0	376.0942708333333	402	91.046875	21

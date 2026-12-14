@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6785e0bc8fa7523d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Client_UI	root	152	45
+node	Task_Backend	root	152	45
+node	Notification_Worker	root	168.125	45
+edge	L_Client_UI_Task_Backend_0	root	Client_UI	Task_Backend
+label	edge	L_Client_UI_Task_Backend_0	0	Task_API	59.140625	21
+option	edge-label	L_Client_UI_Task_Backend_0	0	edgeLabels.inline	true
+option	edge-label	L_Client_UI_Task_Backend_0	0	edgeLabels.placement	CENTER
+edge	L_Task_Backend_Notification_Worker_0	root	Task_Backend	Notification_Worker
+label	edge	L_Task_Backend_Notification_Worker_0	0	Task_Events	79.375	21
+option	edge-label	L_Task_Backend_Notification_Worker_0	0	edgeLabels.inline	true
+option	edge-label	L_Task_Backend_Notification_Worker_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	192.125	361
+place	Client_UI	root	20.0625	12	152	45
+place	Task_Backend	root	20.0625	158	152	45
+place	Notification_Worker	root	12	304	168.125	45
+route	L_Client_UI_Task_Backend_0	root	root
+section	L_Client_UI_Task_Backend_0	L_Client_UI_Task_Backend_0_s0	96.0625,57	96.0625,158		Client_UI	Task_Backend
+place-label	edge	L_Client_UI_Task_Backend_0	0	66.0625	97	59.140625	21
+route	L_Task_Backend_Notification_Worker_0	root	root
+section	L_Task_Backend_Notification_Worker_0	L_Task_Backend_Notification_Worker_0_s0	96.0625,203	96.0625,304		Task_Backend	Notification_Worker
+place-label	edge	L_Task_Backend_Notification_Worker_0	0	56.0625	243	79.375	21

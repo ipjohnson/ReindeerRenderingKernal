@@ -1,0 +1,77 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 134a8052b579fca6
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	new	root	136	37
+node	handshake	root	136	37
+node	closed	root	136	37
+node	peered	root	136	37
+edge	edge0	root	root_start	new
+label	edge	edge0	0	WebsocketSyncConnection.init()	202.0625	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	new	handshake
+label	edge	edge1	0	registerDocument()\\nawait connect()	200	42
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	handshake	closed
+label	edge	edge2	0	connect timeout expired\\nconnection failed	200	42
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	handshake	peered
+label	edge	edge3	0	websocket peer response	159.546875	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	peered	closed
+label	edge	edge4	0	await disconnect()\\nwebsocket error	200	42
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	closed	handshake
+label	edge	edge5	0	await connect()	94.9375	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	546.9375	637
+place	root_start	root	269.5	12	14	14
+place	new	root	211.5	127	136	37
+place	handshake	root	211.5	286	136	37
+place	closed	root	211.5	588	136	37
+place	peered	root	366.9375	426.5	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	279.5,26	279.5,127		root_start	new
+place-label	edge	edge0	0	178	66	202.0625	21
+route	edge1	root	root
+section	edge1	edge1_s0	279.5,164	279.5,286		new	handshake
+place-label	edge	edge1	0	179.5	204	200	42
+route	edge2	root	root
+section	edge2	edge2_s0	250.5,323	250.5,588	250.5,343 112,343 112,373.5 112,527 112,568 250.5,568	handshake	closed
+place-label	edge	edge2	0	12	424	200	42
+route	edge3	root	root
+section	edge3	edge3_s0	308.5,323	434.9375,426.5	308.5,343 434.9375,343	handshake	peered
+place-label	edge	edge3	0	354.9375	363	159.546875	21
+route	edge4	root	root
+section	edge4	edge4_s0	434.9375,463.5	308.5,588	434.9375,568 308.5,568	peered	closed
+place-label	edge	edge4	0	334.9375	506	200	42
+route	edge5	root	root
+section	edge5	edge5_s0	279.5,588	279.5,323	279.5,527 279.5,373.5	closed	handshake
+place-label	edge	edge5	0	232	434.5	94.9375	21

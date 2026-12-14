@@ -1,0 +1,100 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2727b884d8b3f9c5
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	__start__	root	170.17825317382812	40.796875
+node	investigator	root	150	46.796875
+node	nudge	root	150	46.796875
+node	tools	root	150	46.796875
+node	human_review	root	150	46.796875
+node	__end__	root	170.17825317382812	40.796875
+edge	L___start___investigator_0	root	__start__	investigator
+label	edge	L___start___investigator_0	0		0	0
+option	edge-label	L___start___investigator_0	0	edgeLabels.inline	true
+option	edge-label	L___start___investigator_0	0	edgeLabels.placement	CENTER
+edge	L_investigator___end___0	root	investigator	__end__
+label	edge	L_investigator___end___0	0		0	0
+option	edge-label	L_investigator___end___0	0	edgeLabels.inline	true
+option	edge-label	L_investigator___end___0	0	edgeLabels.placement	CENTER
+edge	L_investigator_nudge_0	root	investigator	nudge
+label	edge	L_investigator_nudge_0	0		0	0
+option	edge-label	L_investigator_nudge_0	0	edgeLabels.inline	true
+option	edge-label	L_investigator_nudge_0	0	edgeLabels.placement	CENTER
+edge	L_investigator_tools_0	root	investigator	tools
+label	edge	L_investigator_tools_0	0		0	0
+option	edge-label	L_investigator_tools_0	0	edgeLabels.inline	true
+option	edge-label	L_investigator_tools_0	0	edgeLabels.placement	CENTER
+edge	L_nudge_investigator_0	root	nudge	investigator
+label	edge	L_nudge_investigator_0	0		0	0
+option	edge-label	L_nudge_investigator_0	0	edgeLabels.inline	true
+option	edge-label	L_nudge_investigator_0	0	edgeLabels.placement	CENTER
+edge	L_tools___end___0	root	tools	__end__
+label	edge	L_tools___end___0	0		0	0
+option	edge-label	L_tools___end___0	0	edgeLabels.inline	true
+option	edge-label	L_tools___end___0	0	edgeLabels.placement	CENTER
+edge	L_tools_human_review_0	root	tools	human_review
+label	edge	L_tools_human_review_0	0		0	0
+option	edge-label	L_tools_human_review_0	0	edgeLabels.inline	true
+option	edge-label	L_tools_human_review_0	0	edgeLabels.placement	CENTER
+edge	L_tools_investigator_0	root	tools	investigator
+label	edge	L_tools_investigator_0	0		0	0
+option	edge-label	L_tools_investigator_0	0	edgeLabels.inline	true
+option	edge-label	L_tools_investigator_0	0	edgeLabels.placement	CENTER
+edge	L_human_review___end___0	root	human_review	__end__
+label	edge	L_human_review___end___0	0		0	0
+option	edge-label	L_human_review___end___0	0	edgeLabels.inline	true
+option	edge-label	L_human_review___end___0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	433	425.984375
+place	__start__	root	47.471925099690736	12	170.17825317382812	40.796875
+place	investigator	root	57.5610516866048	92.796875	150	46.796875
+place	nudge	root	33	199.59375	150	46.796875
+place	tools	root	223	199.59375	150	46.796875
+place	human_review	root	271	286.390625	150	46.796875
+place	__end__	root	146.9273618062337	373.1875	170.17825317382812	40.796875
+route	L___start___investigator_0	root	root
+section	L___start___investigator_0	L___start___investigator_0_s0	132.5610516866048,52.796875	132.5610516866048,92.796875		__start__	investigator
+place-label	edge	L___start___investigator_0	0	0	0	0	0
+route	L_investigator___end___0	root	root
+section	L_investigator___end___0	L_investigator___end___0_s0	89.22771835327147,139.59375	194.47192509969074,373.1875	89.22771835327147,159.59375 12,159.59375 12,222.9921875 12,309.7890625 12,353.1875 194.47192509969074,353.1875	investigator	__end__
+place-label	edge	L_investigator___end___0	0	0	0	0	0
+route	L_investigator_nudge_0	root	root
+section	L_investigator_nudge_0	L_investigator_nudge_0_s0	110.89438501993814,139.59375	86.33333333333333,199.59375	110.89438501993814,179.59375 86.33333333333333,179.59375	investigator	nudge
+place-label	edge	L_investigator_nudge_0	0	0	0	0	0
+route	L_investigator_tools_0	root	root
+section	L_investigator_tools_0	L_investigator_tools_0_s0	154.22771835327148,139.59375	276.3333333333333,199.59375	154.22771835327148,179.59375 276.3333333333333,179.59375	investigator	tools
+place-label	edge	L_investigator_tools_0	0	0	0	0	0
+route	L_nudge_investigator_0	root	root
+section	L_nudge_investigator_0	L_nudge_investigator_0_s0	129.66666666666666,199.59375	132.5610516866048,139.59375	129.66666666666666,159.59375 132.5610516866048,159.59375	nudge	investigator
+place-label	edge	L_nudge_investigator_0	0	0	0	0	0
+route	L_tools___end___0	root	root
+section	L_tools___end___0	L_tools___end___0_s0	276.3333333333333,246.390625	232.01648839314777,373.1875	276.3333333333333,266.390625 250,266.390625 250,309.7890625 250,353.1875 232.01648839314777,353.1875	tools	__end__
+place-label	edge	L_tools___end___0	0	0	0	0	0
+route	L_tools_human_review_0	root	root
+section	L_tools_human_review_0	L_tools_human_review_0_s0	319.66666666666663,246.390625	346,286.390625	319.66666666666663,266.390625 346,266.390625	tools	human_review
+place-label	edge	L_tools_human_review_0	0	0	0	0	0
+route	L_tools_investigator_0	root	root
+section	L_tools_investigator_0	L_tools_investigator_0_s0	319.66666666666663,199.59375	175.89438501993814,139.59375	319.66666666666663,159.59375 175.89438501993814,159.59375	tools	investigator
+place-label	edge	L_tools_investigator_0	0	0	0	0	0
+route	L_human_review___end___0	root	root
+section	L_human_review___end___0	L_human_review___end___0_s0	346,333.1875	269.5610516866048,373.1875	346,353.1875 269.5610516866048,353.1875	human_review	__end__
+place-label	edge	L_human_review___end___0	0	0	0	0	0

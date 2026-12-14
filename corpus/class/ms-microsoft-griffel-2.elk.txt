@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source dba8e497b846cc7d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	UP
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Result	root	142.4296875	135
+node	Input1	root	142.03125	135
+node	Input2	root	105.703125	114
+edge	id_Result_Input1_1	root	Result	Input1
+label	edge	id_Result_Input1_1	0		0	0
+option	edge-label	id_Result_Input1_1	0	edgeLabels.inline	true
+option	edge-label	id_Result_Input1_1	0	edgeLabels.placement	CENTER
+edge	id_Result_Input2_2	root	Result	Input2
+label	edge	id_Result_Input2_2	0		0	0
+option	edge-label	id_Result_Input2_2	0	edgeLabels.inline	true
+option	edge-label	id_Result_Input2_2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	311.734375	334
+place	Result	root	93.734375	187	142.4296875	135
+place	Input1	root	12	12	142.03125	135
+place	Input2	root	194.03125	33	105.703125	114
+route	id_Result_Input1_1	root	root
+section	id_Result_Input1_1	id_Result_Input1_1_s0	144.54427083333331,187	83.015625,147	144.54427083333331,167 83.015625,167	Result	Input1
+place-label	edge	id_Result_Input1_1	0	0	0	0	0
+route	id_Result_Input2_2	root	root
+section	id_Result_Input2_2	id_Result_Input2_2_s0	185.35416666666666,187	246.8828125,147	185.35416666666666,167 246.8828125,167	Result	Input2
+place-label	edge	id_Result_Input2_2	0	0	0	0	0

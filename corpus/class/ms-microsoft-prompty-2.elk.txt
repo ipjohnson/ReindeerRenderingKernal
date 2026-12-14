@@ -1,0 +1,36 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d60571da572e69d4
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	StreamChunk	root	145.0738983154297	138.3519744873047
+node	TextChunk	root	145.45343017578125	138.3097381591797
+edge	id_StreamChunk_TextChunk_1	root	StreamChunk	TextChunk
+label	edge	id_StreamChunk_TextChunk_1	0		0	0
+option	edge-label	id_StreamChunk_TextChunk_1	0	edgeLabels.inline	true
+option	edge-label	id_StreamChunk_TextChunk_1	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	169.45343017578125	340.6617126464844
+place	StreamChunk	root	12.189765930175781	12	145.0738983154297	138.3519744873047
+place	TextChunk	root	12	190.3519744873047	145.45343017578125	138.3097381591797
+route	id_StreamChunk_TextChunk_1	root	root
+section	id_StreamChunk_TextChunk_1	id_StreamChunk_TextChunk_1_s0	84.72671508789062,150.3519744873047	84.72671508789062,190.3519744873047		StreamChunk	TextChunk
+place-label	edge	id_StreamChunk_TextChunk_1	0	0	0	0	0

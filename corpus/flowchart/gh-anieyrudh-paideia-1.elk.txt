@@ -1,0 +1,90 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source bb9980f275478cea
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	BP	root	152	45
+node	BAYES	root	152	45
+node	CP	root	152	66
+node	BI	root	152	45
+node	CM	root	152	66
+node	M1	root	152	87
+node	M2	root	152	87
+node	M3	root	152	66
+edge	L_BP_BAYES_0	root	BP	BAYES
+label	edge	L_BP_BAYES_0	0		0	0
+option	edge-label	L_BP_BAYES_0	0	edgeLabels.inline	true
+option	edge-label	L_BP_BAYES_0	0	edgeLabels.placement	CENTER
+edge	L_CP_BAYES_0	root	CP	BAYES
+label	edge	L_CP_BAYES_0	0		0	0
+option	edge-label	L_CP_BAYES_0	0	edgeLabels.inline	true
+option	edge-label	L_CP_BAYES_0	0	edgeLabels.placement	CENTER
+edge	L_BAYES_BI_0	root	BAYES	BI
+label	edge	L_BAYES_BI_0	0		0	0
+option	edge-label	L_BAYES_BI_0	0	edgeLabels.inline	true
+option	edge-label	L_BAYES_BI_0	0	edgeLabels.placement	CENTER
+edge	L_BAYES_CM_0	root	BAYES	CM
+label	edge	L_BAYES_CM_0	0		0	0
+option	edge-label	L_BAYES_CM_0	0	edgeLabels.inline	true
+option	edge-label	L_BAYES_CM_0	0	edgeLabels.placement	CENTER
+edge	L_BAYES_M1_0	root	BAYES	M1
+label	edge	L_BAYES_M1_0	0		0	0
+option	edge-label	L_BAYES_M1_0	0	edgeLabels.inline	true
+option	edge-label	L_BAYES_M1_0	0	edgeLabels.placement	CENTER
+edge	L_BAYES_M2_0	root	BAYES	M2
+label	edge	L_BAYES_M2_0	0		0	0
+option	edge-label	L_BAYES_M2_0	0	edgeLabels.inline	true
+option	edge-label	L_BAYES_M2_0	0	edgeLabels.placement	CENTER
+edge	L_BAYES_M3_0	root	BAYES	M3
+label	edge	L_BAYES_M3_0	0		0	0
+option	edge-label	L_BAYES_M3_0	0	edgeLabels.inline	true
+option	edge-label	L_BAYES_M3_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	580	535
+place	BP	root	12	176.25	152	45
+place	BAYES	root	204	224	152	45
+place	CP	root	12	261.25	152	66
+place	BI	root	416	12	152	45
+place	CM	root	416	97	152	66
+place	M1	root	416	203	152	87
+place	M2	root	416	330	152	87
+place	M3	root	416	457	152	66
+route	L_BP_BAYES_0	root	root
+section	L_BP_BAYES_0	L_BP_BAYES_0_s0	164,198.75	204,242.33333333333334	184,198.75 184,242.33333333333334	BP	BAYES
+place-label	edge	L_BP_BAYES_0	0	0	0	0	0
+route	L_CP_BAYES_0	root	root
+section	L_CP_BAYES_0	L_CP_BAYES_0_s0	164,294.25	204,250.66666666666669	184,294.25 184,250.66666666666669	CP	BAYES
+place-label	edge	L_CP_BAYES_0	0	0	0	0	0
+route	L_BAYES_BI_0	root	root
+section	L_BAYES_BI_0	L_BAYES_BI_0_s0	356,238.16666666666666	416,34.5	376,238.16666666666666 376,34.5	BAYES	BI
+place-label	edge	L_BAYES_BI_0	0	0	0	0	0
+route	L_BAYES_CM_0	root	root
+section	L_BAYES_CM_0	L_BAYES_CM_0_s0	356,242.33333333333334	416,130	396,242.33333333333334 396,130	BAYES	CM
+place-label	edge	L_BAYES_CM_0	0	0	0	0	0
+route	L_BAYES_M1_0	root	root
+section	L_BAYES_M1_0	L_BAYES_M1_0_s0	356,246.5	416,246.5		BAYES	M1
+place-label	edge	L_BAYES_M1_0	0	0	0	0	0
+route	L_BAYES_M2_0	root	root
+section	L_BAYES_M2_0	L_BAYES_M2_0_s0	356,250.66666666666666	416,373.5	396,250.66666666666666 396,373.5	BAYES	M2
+place-label	edge	L_BAYES_M2_0	0	0	0	0	0
+route	L_BAYES_M3_0	root	root
+section	L_BAYES_M3_0	L_BAYES_M3_0_s0	356,254.83333333333331	416,490	376,254.83333333333331 376,490	BAYES	M3
+place-label	edge	L_BAYES_M3_0	0	0	0	0	0

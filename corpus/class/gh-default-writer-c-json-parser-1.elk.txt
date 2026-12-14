@@ -1,0 +1,141 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f728cd1ce8c1eea0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	UP
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	json_value	root	158.65625	135
+node	json_type	root	153.1875	240
+node	json_string	root	160.171875	135
+node	json_boolean	root	167.5546875	135
+node	json_number	root	166.390625	135
+node	json_array	root	214.6796875	135
+node	json_object	root	223.6328125	177
+node	json_array_node	root	228.3125	135
+node	json_object_node	root	237.25	135
+edge	id_json_value_json_type_1	root	json_value	json_type
+label	edge	id_json_value_json_type_1	0	value	33.46875	21
+option	edge-label	id_json_value_json_type_1	0	edgeLabels.inline	true
+option	edge-label	id_json_value_json_type_1	0	edgeLabels.placement	CENTER
+edge	id_json_value_json_string_2	root	json_value	json_string
+label	edge	id_json_value_json_string_2	0	u.string	45.921875	21
+option	edge-label	id_json_value_json_string_2	0	edgeLabels.inline	true
+option	edge-label	id_json_value_json_string_2	0	edgeLabels.placement	CENTER
+edge	id_json_value_json_boolean_3	root	json_value	json_boolean
+label	edge	id_json_value_json_boolean_3	0	u.boolean	61.515625	21
+option	edge-label	id_json_value_json_boolean_3	0	edgeLabels.inline	true
+option	edge-label	id_json_value_json_boolean_3	0	edgeLabels.placement	CENTER
+edge	id_json_value_json_number_4	root	json_value	json_number
+label	edge	id_json_value_json_number_4	0	u.number	59.15625	21
+option	edge-label	id_json_value_json_number_4	0	edgeLabels.inline	true
+option	edge-label	id_json_value_json_number_4	0	edgeLabels.placement	CENTER
+edge	id_json_value_json_array_5	root	json_value	json_array
+label	edge	id_json_value_json_array_5	0	u.array	43.578125	21
+option	edge-label	id_json_value_json_array_5	0	edgeLabels.inline	true
+option	edge-label	id_json_value_json_array_5	0	edgeLabels.placement	CENTER
+edge	id_json_value_json_object_6	root	json_value	json_object
+label	edge	id_json_value_json_object_6	0	u.object	49.046875	21
+option	edge-label	id_json_value_json_object_6	0	edgeLabels.inline	true
+option	edge-label	id_json_value_json_object_6	0	edgeLabels.placement	CENTER
+edge	id_json_array_json_array_node_7	root	json_array	json_array_node
+label	edge	id_json_array_json_array_node_7	0	items, last	63.015625	21
+option	edge-label	id_json_array_json_array_node_7	0	edgeLabels.inline	true
+option	edge-label	id_json_array_json_array_node_7	0	edgeLabels.placement	CENTER
+edge	id_json_object_json_object_node_8	root	json_object	json_object_node
+label	edge	id_json_object_json_object_node_8	0	items, last	63.015625	21
+option	edge-label	id_json_object_json_object_node_8	0	edgeLabels.inline	true
+option	edge-label	id_json_object_json_object_node_8	0	edgeLabels.placement	CENTER
+edge	id_json_array_node_json_value_9	root	json_array_node	json_value
+label	edge	id_json_array_node_json_value_9	0	item	26.453125	21
+option	edge-label	id_json_array_node_json_value_9	0	edgeLabels.inline	true
+option	edge-label	id_json_array_node_json_value_9	0	edgeLabels.placement	CENTER
+edge	id_json_array_node_json_array_node_10	root	json_array_node	json_array_node
+label	edge	id_json_array_node_json_array_node_10	0	next	26.46875	21
+option	edge-label	id_json_array_node_json_array_node_10	0	edgeLabels.inline	true
+option	edge-label	id_json_array_node_json_array_node_10	0	edgeLabels.placement	CENTER
+edge	id_json_object_node_json_object_11	root	json_object_node	json_object
+label	edge	id_json_object_node_json_object_11	0	item	26.453125	21
+option	edge-label	id_json_object_node_json_object_11	0	edgeLabels.inline	true
+option	edge-label	id_json_object_node_json_object_11	0	edgeLabels.placement	CENTER
+edge	id_json_object_node_json_object_node_12	root	json_object_node	json_object_node
+label	edge	id_json_object_node_json_object_node_12	0	next	26.46875	21
+option	edge-label	id_json_object_node_json_object_node_12	0	edgeLabels.inline	true
+option	edge-label	id_json_object_node_json_object_node_12	0	edgeLabels.placement	CENTER
+edge	id_json_object_json_string_13	root	json_object	json_string
+label	edge	id_json_object_json_string_13	0	key	21.796875	21
+option	edge-label	id_json_object_json_string_13	0	edgeLabels.inline	true
+option	edge-label	id_json_object_json_string_13	0	edgeLabels.placement	CENTER
+edge	id_json_object_json_value_14	root	json_object	json_value
+label	edge	id_json_object_json_value_14	0	value	33.46875	21
+option	edge-label	id_json_object_json_value_14	0	edgeLabels.inline	true
+option	edge-label	id_json_object_json_value_14	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1282.603515625	796
+place	json_value	root	531.15234375	649	158.65625	135
+place	json_type	root	12	248	153.1875	240
+place	json_string	root	213.6891276041667	12	160.171875	135
+place	json_boolean	root	291.109375	353	167.5546875	135
+place	json_number	root	762.296875	353	166.390625	135
+place	json_array	root	968.6875	300.5	214.6796875	135
+place	json_object	root	498.6640625	273.2	223.6328125	177
+place	json_array_node	root	1042.291015625	12	228.3125	135
+place	json_object_node	root	567.2503255208334	12	237.25	135
+route	id_json_value_json_type_1	root	root
+section	id_json_value_json_type_1	id_json_value_json_type_1_s0	556.55859375,649	88.59375,488	556.55859375,629 88.59375,629	json_value	json_type
+place-label	edge	id_json_value_json_type_1	0	71.59375	528	33.46875	21
+route	id_json_value_json_string_2	root	root
+section	id_json_value_json_string_2	id_json_value_json_string_2_s0	571.96484375,649	270.41308593750006,147	571.96484375,609 228.1875,609 228.1875,538.5 228.1875,197.5 228.1875,167 270.41308593750006,167	json_value	json_string
+place-label	edge	id_json_value_json_string_2	0	205.1875	357.5	45.921875	21
+route	id_json_value_json_boolean_3	root	root
+section	id_json_value_json_boolean_3	id_json_value_json_boolean_3_s0	587.37109375,649	374.88671875,488	587.37109375,589 374.88671875,589	json_value	json_boolean
+place-label	edge	id_json_value_json_boolean_3	0	343.88671875	528	61.515625	21
+route	id_json_value_json_number_4	root	root
+section	id_json_value_json_number_4	id_json_value_json_number_4_s0	633.58984375,649	845.4921875,488	633.58984375,589 845.4921875,589	json_value	json_number
+place-label	edge	id_json_value_json_number_4	0	815.4921875	528	59.15625	21
+route	id_json_value_json_array_5	root	root
+section	id_json_value_json_array_5	id_json_value_json_array_5_s0	648.99609375,649	1076.02734375,435.5	648.99609375,609 1076.02734375,609	json_value	json_array
+place-label	edge	id_json_value_json_array_5	0	1054.02734375	528	43.578125	21
+route	id_json_value_json_object_6	root	root
+section	id_json_value_json_object_6	id_json_value_json_object_6_s0	602.77734375,649	576.5416666666666,450.2	602.77734375,569 579.95703125,569 579.95703125,508 576.5416666666666,508	json_value	json_object
+place-label	edge	id_json_value_json_object_6	0	554.95703125	528	49.046875	21
+route	id_json_array_json_array_node_7	root	root
+section	id_json_array_json_array_node_7	id_json_array_json_array_node_7_s0	1076.02734375,300.5	1121.728515625,147	1076.02734375,167 1121.728515625,167	json_array	json_array_node
+place-label	edge	id_json_array_json_array_node_7	0	1044.02734375	187	63.015625	21
+route	id_json_object_json_object_node_8	root	root
+section	id_json_object_json_object_node_8	id_json_object_json_object_node_8_s0	610.48046875,273.2	649.6669921875,147	610.48046875,167 649.6669921875,167	json_object	json_object_node
+place-label	edge	id_json_object_json_object_node_8	0	578.48046875	187	63.015625	21
+route	id_json_array_node_json_value_9	root	root
+section	id_json_array_node_json_value_9	id_json_array_node_json_value_9_s0	1191.166015625,147	664.40234375,649	1191.166015625,167 1236.8671875,167 1236.8671875,197.5 1236.8671875,538.5 1236.8671875,629 664.40234375,629	json_array_node	json_value
+place-label	edge	id_json_array_node_json_value_9	0	1223.3671875	357.5	26.453125	21
+route	id_json_array_node_json_array_node_10	root	root
+section	id_json_array_node_json_array_node_10	id_json_array_node_json_array_node_10_s0	1042.291015625,98	1042.291015625,61	1022.291015625,98 1022.291015625,61	json_array_node	json_array_node
+place-label	edge	id_json_array_node_json_array_node_10	0	991.822265625	69	26.46875	21
+route	id_json_object_node_json_object_11	root	root
+section	id_json_object_node_json_object_11	id_json_object_node_json_object_11_s0	722.0836588541667,147	661.388671875,273.2	722.0836588541667,167 718.1331380208334,167 718.1331380208334,228 661.388671875,228	json_object_node	json_object
+place-label	edge	id_json_object_node_json_object_11	0	704.6331380208334	187	26.453125	21
+route	id_json_object_node_json_object_node_12	root	root
+section	id_json_object_node_json_object_node_12	id_json_object_node_json_object_node_12_s0	567.2503255208334,98	567.2503255208334,61	547.2503255208334,98 547.2503255208334,61	json_object_node	json_object_node
+place-label	edge	id_json_object_node_json_object_node_12	0	516.7815755208334	69	26.46875	21
+route	id_json_object_json_string_13	root	root
+section	id_json_object_json_string_13	id_json_object_json_string_13_s0	559.572265625,273.2	317.13704427083337,147	559.572265625,228 420.2809244791667,228 420.2809244791667,167 317.13704427083337,167	json_object	json_string
+place-label	edge	id_json_object_json_string_13	0	409.2809244791667	187	21.796875	21
+route	id_json_object_json_value_14	root	root
+section	id_json_object_json_value_14	id_json_object_json_value_14_s0	644.4192708333333,450.2	618.18359375,649	644.4192708333333,508 641.00390625,508 641.00390625,569 618.18359375,569	json_object	json_value
+place-label	edge	id_json_object_json_value_14	0	624.00390625	528	33.46875	21

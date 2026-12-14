@@ -1,0 +1,56 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c047b169946c460b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	**Two*	root
+option	node	**Two*		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	**Two*		nodeSize.minimum	(38.875, 0)
+option	node	**Two*		spacing.baseValue	24
+option	node	**Two*		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	**Two*		elk.spacing.edgeEdge	20
+option	node	**Two*		spacing.nodeNode	50
+option	node	**Two*		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	**Two*		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	**Two*		elk.layered.mergeEdges	false
+option	node	**Two*		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	**Two*		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	**Two*		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	**Two*		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	**Two*		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	**Two*	0	**Two*	30.875	19
+node	c	**Two*	150	51
+node	d	**Two*	150	51
+node	subgraphend	root	152	45
+edge	L_c_d_0	root	c	d
+label	edge	L_c_d_0	0	*	5.453125	21
+option	edge-label	L_c_d_0	0	edgeLabels.inline	true
+option	edge-label	L_c_d_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	414	267
+place	**Two*	root	12	12	198	243
+place-label	node	**Two*	0	83.5625	5	30.875	19
+place	c	**Two*	24	48	150	51
+place	d	**Two*	24	168	150	51
+place	subgraphend	root	250	111	152	45
+route	L_c_d_0	root	**Two*
+section	L_c_d_0	L_c_d_0_s0	98.99999999999999,99	98.99999999999999,168		c	d
+place-label	edge	L_c_d_0	0	95.99999999999999	123	5.453125	21

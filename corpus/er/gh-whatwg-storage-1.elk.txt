@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 28029ae062ee6a61
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-User agent-0	root	108.484375	81
+node	entity-Storage shed-1	root	123.296875	81
+node	entity-Traversable navigable-2	root	160	102
+node	entity-Storage shelf-3	root	122.5	81
+node	entity-Storage bucket-4	root	134.171875	81
+node	entity-Storage bottle-5	root	127.171875	81
+edge	id_entity-User agent-0_entity-Storage shed-1_0	root	entity-User\sagent-0	entity-Storage\sshed-1
+label	edge	id_entity-User agent-0_entity-Storage shed-1_0	0	holds (local)	75.484375	21
+option	edge-label	id_entity-User agent-0_entity-Storage shed-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-User agent-0_entity-Storage shed-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Traversable navigable-2_entity-Storage shed-1_1	root	entity-Traversable\snavigable-2	entity-Storage\sshed-1
+label	edge	id_entity-Traversable navigable-2_entity-Storage shed-1_1	0	holds (session)	94.15625	21
+option	edge-label	id_entity-Traversable navigable-2_entity-Storage shed-1_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Traversable navigable-2_entity-Storage shed-1_1	0	edgeLabels.placement	CENTER
+edge	id_entity-Storage shed-1_entity-Storage shelf-3_2	root	entity-Storage\sshed-1	entity-Storage\sshelf-3
+label	edge	id_entity-Storage shed-1_entity-Storage shelf-3_2	0	for each storage key	126.859375	21
+option	edge-label	id_entity-Storage shed-1_entity-Storage shelf-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-Storage shed-1_entity-Storage shelf-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-Storage shelf-3_entity-Storage bucket-4_3	root	entity-Storage\sshelf-3	entity-Storage\sbucket-4
+label	edge	id_entity-Storage shelf-3_entity-Storage bucket-4_3	0	holds (default)	88.71875	21
+option	edge-label	id_entity-Storage shelf-3_entity-Storage bucket-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-Storage shelf-3_entity-Storage bucket-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-Storage bucket-4_entity-Storage bottle-5_4	root	entity-Storage\sbucket-4	entity-Storage\sbottle-5
+label	edge	id_entity-Storage bucket-4_entity-Storage bottle-5_4	0	for each storage endpoint	158.78125	21
+option	edge-label	id_entity-Storage bucket-4_entity-Storage bottle-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-Storage bucket-4_entity-Storage bottle-5_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	332.484375	854
+place	entity-User agent-0	root	12.000000000000014	33	108.484375	81
+place	entity-Storage shed-1	root	91.71484375000003	215	123.296875	81
+place	entity-Traversable navigable-2	root	160.48437500000003	12	160	102
+place	entity-Storage shelf-3	root	92.11328125000003	397	122.5	81
+place	entity-Storage bucket-4	root	86.27734375000003	579	134.171875	81
+place	entity-Storage bottle-5	root	89.77734375000003	761	127.171875	81
+route	id_entity-User agent-0_entity-Storage shed-1_0	root	root
+section	id_entity-User agent-0_entity-Storage shed-1_0	id_entity-User agent-0_entity-Storage shed-1_0_s0	66.24218750000001,114	136.14713541666669,215	66.24218750000001,195 136.14713541666669,195	entity-User\sagent-0	entity-Storage\sshed-1
+place-label	edge	id_entity-User agent-0_entity-Storage shed-1_0	0	28.242187500000014	154	75.484375	21
+route	id_entity-Traversable navigable-2_entity-Storage shed-1_1	root	root
+section	id_entity-Traversable navigable-2_entity-Storage shed-1_1	id_entity-Traversable navigable-2_entity-Storage shed-1_1_s0	240.48437500000003,114	170.57942708333337,215	240.48437500000003,195 170.57942708333337,195	entity-Traversable\snavigable-2	entity-Storage\sshed-1
+place-label	edge	id_entity-Traversable navigable-2_entity-Storage shed-1_1	0	192.98437500000003	154	94.15625	21
+route	id_entity-Storage shed-1_entity-Storage shelf-3_2	root	root
+section	id_entity-Storage shed-1_entity-Storage shelf-3_2	id_entity-Storage shed-1_entity-Storage shelf-3_2_s0	153.36328125000003,296	153.36328125000003,397		entity-Storage\sshed-1	entity-Storage\sshelf-3
+place-label	edge	id_entity-Storage shed-1_entity-Storage shelf-3_2	0	89.86328125000003	336	126.859375	21
+route	id_entity-Storage shelf-3_entity-Storage bucket-4_3	root	root
+section	id_entity-Storage shelf-3_entity-Storage bucket-4_3	id_entity-Storage shelf-3_entity-Storage bucket-4_3_s0	153.36328125000003,478	153.36328125000003,579		entity-Storage\sshelf-3	entity-Storage\sbucket-4
+place-label	edge	id_entity-Storage shelf-3_entity-Storage bucket-4_3	0	108.86328125000003	518	88.71875	21
+route	id_entity-Storage bucket-4_entity-Storage bottle-5_4	root	root
+section	id_entity-Storage bucket-4_entity-Storage bottle-5_4	id_entity-Storage bucket-4_entity-Storage bottle-5_4_s0	153.36328125000003,660	153.36328125000003,761		entity-Storage\sbucket-4	entity-Storage\sbottle-5
+place-label	edge	id_entity-Storage bucket-4_entity-Storage bottle-5_4	0	73.86328125000003	700	158.78125	21

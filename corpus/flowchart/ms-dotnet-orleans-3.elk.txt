@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a20bd04420ef2ba1
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Table	root	144	85.14869689941406
+node	Manager	root	197.765625	45
+node	Service	root	200.0625	45
+node	Agent	root	152	45
+node	Health	root	163.5	45
+node	Consumers	root	152	87
+edge	L_Agent_Manager_0	root	Agent	Manager
+label	edge	L_Agent_Manager_0	0	join and IAmAlive writes	148.625	21
+option	edge-label	L_Agent_Manager_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_Manager_0	0	edgeLabels.placement	CENTER
+edge	L_Health_Manager_0	root	Health	Manager
+label	edge	L_Health_Manager_0	0	death votes	72.390625	21
+option	edge-label	L_Health_Manager_0	0	edgeLabels.inline	true
+option	edge-label	L_Health_Manager_0	0	edgeLabels.placement	CENTER
+edge	L_Manager_Table_0	root	Manager	Table
+label	edge	L_Manager_Table_0	0	versioned reads and writes	167.3125	21
+option	edge-label	L_Manager_Table_0	0	edgeLabels.inline	true
+option	edge-label	L_Manager_Table_0	0	edgeLabels.placement	CENTER
+edge	L_Manager_Service_0	root	Manager	Service
+label	edge	L_Manager_Service_0	0		0	0
+option	edge-label	L_Manager_Service_0	0	edgeLabels.inline	true
+option	edge-label	L_Manager_Service_0	0	edgeLabels.placement	CENTER
+edge	L_Service_Consumers_0	root	Service	Consumers
+label	edge	L_Service_Consumers_0	0		0	0
+option	edge-label	L_Service_Consumers_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_Consumers_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1045.953125	236.14869689941406
+place	Table	root	881.953125	12	144	85.14869689941406
+place	Manager	root	404.125	95.11152267456053	197.765625	45
+place	Service	root	641.890625	158.14869689941406	200.0625	45
+place	Agent	root	23.5	52.61152267456055	152	45
+place	Health	root	12	137.61152267456055	163.5	45
+place	Consumers	root	881.953125	137.14869689941406	152	87
+route	L_Agent_Manager_0	root	root
+section	L_Agent_Manager_0	L_Agent_Manager_0_s0	175.5,75.11152267456055	404.125,113.44485600789386	384.125,75.11152267456055 384.125,113.44485600789386	Agent	Manager
+place-label	edge	L_Agent_Manager_0	0	215.5	64.11152267456055	148.625	21
+route	L_Health_Manager_0	root	root
+section	L_Health_Manager_0	L_Health_Manager_0_s0	175.5,160.11152267456055	404.125,121.7781893412272	384.125,160.11152267456055 384.125,121.7781893412272	Health	Manager
+place-label	edge	L_Health_Manager_0	0	253.6171875	149.11152267456055	72.390625	21
+route	L_Manager_Table_0	root	root
+section	L_Manager_Table_0	L_Manager_Table_0_s0	601.890625,113.44485600789386	881.953125,54.57434844970703	621.890625,113.44485600789386 621.890625,54.57434844970703	Manager	Table
+place-label	edge	L_Manager_Table_0	0	658.265625	43.57434844970703	167.3125	21
+route	L_Manager_Service_0	root	root
+section	L_Manager_Service_0	L_Manager_Service_0_s0	601.890625,121.7781893412272	641.890625,180.64869689941406	621.890625,121.7781893412272 621.890625,180.64869689941406	Manager	Service
+place-label	edge	L_Manager_Service_0	0	0	0	0	0
+route	L_Service_Consumers_0	root	root
+section	L_Service_Consumers_0	L_Service_Consumers_0_s0	841.953125,180.64869689941406	881.953125,180.64869689941406		Service	Consumers
+place-label	edge	L_Service_Consumers_0	0	0	0	0	0

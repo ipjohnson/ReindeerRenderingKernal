@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source acab235635d748bb
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	TX	root	152	45
+node	ORCH	root	152	66
+node	AGENTS	root	152	45
+node	OTLP	root	152	66
+node	APP	root	152	66
+node	GRAFANA	root	152	66
+node	TECH	root	152	66
+node	BIZ	root	152	66
+edge	L_TX_ORCH_0	root	TX	ORCH
+label	edge	L_TX_ORCH_0	0		0	0
+option	edge-label	L_TX_ORCH_0	0	edgeLabels.inline	true
+option	edge-label	L_TX_ORCH_0	0	edgeLabels.placement	CENTER
+edge	L_ORCH_AGENTS_0	root	ORCH	AGENTS
+label	edge	L_ORCH_AGENTS_0	0		0	0
+option	edge-label	L_ORCH_AGENTS_0	0	edgeLabels.inline	true
+option	edge-label	L_ORCH_AGENTS_0	0	edgeLabels.placement	CENTER
+edge	L_ORCH_OTLP_0	root	ORCH	OTLP
+label	edge	L_ORCH_OTLP_0	0		0	0
+option	edge-label	L_ORCH_OTLP_0	0	edgeLabels.inline	true
+option	edge-label	L_ORCH_OTLP_0	0	edgeLabels.placement	CENTER
+edge	L_AGENTS_OTLP_0	root	AGENTS	OTLP
+label	edge	L_AGENTS_OTLP_0	0		0	0
+option	edge-label	L_AGENTS_OTLP_0	0	edgeLabels.inline	true
+option	edge-label	L_AGENTS_OTLP_0	0	edgeLabels.placement	CENTER
+edge	L_OTLP_APP_0	root	OTLP	APP
+label	edge	L_OTLP_APP_0	0		0	0
+option	edge-label	L_OTLP_APP_0	0	edgeLabels.inline	true
+option	edge-label	L_OTLP_APP_0	0	edgeLabels.placement	CENTER
+edge	L_APP_GRAFANA_0	root	APP	GRAFANA
+label	edge	L_APP_GRAFANA_0	0		0	0
+option	edge-label	L_APP_GRAFANA_0	0	edgeLabels.inline	true
+option	edge-label	L_APP_GRAFANA_0	0	edgeLabels.placement	CENTER
+edge	L_GRAFANA_TECH_0	root	GRAFANA	TECH
+label	edge	L_GRAFANA_TECH_0	0		0	0
+option	edge-label	L_GRAFANA_TECH_0	0	edgeLabels.inline	true
+option	edge-label	L_GRAFANA_TECH_0	0	edgeLabels.placement	CENTER
+edge	L_GRAFANA_BIZ_0	root	GRAFANA	BIZ
+label	edge	L_GRAFANA_BIZ_0	0		0	0
+option	edge-label	L_GRAFANA_BIZ_0	0	edgeLabels.inline	true
+option	edge-label	L_GRAFANA_BIZ_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1328	196
+place	TX	root	12	75.5	152	45
+place	ORCH	root	204	65	152	66
+place	AGENTS	root	396	54.25	152	45
+place	OTLP	root	588	65	152	66
+place	APP	root	780	65	152	66
+place	GRAFANA	root	972	65	152	66
+place	TECH	root	1164	12	152	66
+place	BIZ	root	1164	118	152	66
+route	L_TX_ORCH_0	root	root
+section	L_TX_ORCH_0	L_TX_ORCH_0_s0	164,98	204,98		TX	ORCH
+place-label	edge	L_TX_ORCH_0	0	0	0	0	0
+route	L_ORCH_AGENTS_0	root	root
+section	L_ORCH_AGENTS_0	L_ORCH_AGENTS_0_s0	356,90.33333333333334	396,76.75	376,90.33333333333334 376,76.75	ORCH	AGENTS
+place-label	edge	L_ORCH_AGENTS_0	0	0	0	0	0
+route	L_ORCH_OTLP_0	root	root
+section	L_ORCH_OTLP_0	L_ORCH_OTLP_0_s0	356,105.66666666666667	588,105.66666666666667	376,105.66666666666667 376,119.25 472,119.25 568,119.25 568,105.66666666666667	ORCH	OTLP
+place-label	edge	L_ORCH_OTLP_0	0	0	0	0	0
+route	L_AGENTS_OTLP_0	root	root
+section	L_AGENTS_OTLP_0	L_AGENTS_OTLP_0_s0	548,76.75	588,90.33333333333334	568,76.75 568,90.33333333333334	AGENTS	OTLP
+place-label	edge	L_AGENTS_OTLP_0	0	0	0	0	0
+route	L_OTLP_APP_0	root	root
+section	L_OTLP_APP_0	L_OTLP_APP_0_s0	740,98	780,98		OTLP	APP
+place-label	edge	L_OTLP_APP_0	0	0	0	0	0
+route	L_APP_GRAFANA_0	root	root
+section	L_APP_GRAFANA_0	L_APP_GRAFANA_0_s0	932,98	972,98		APP	GRAFANA
+place-label	edge	L_APP_GRAFANA_0	0	0	0	0	0
+route	L_GRAFANA_TECH_0	root	root
+section	L_GRAFANA_TECH_0	L_GRAFANA_TECH_0_s0	1124,90.33333333333334	1164,45	1144,90.33333333333334 1144,45	GRAFANA	TECH
+place-label	edge	L_GRAFANA_TECH_0	0	0	0	0	0
+route	L_GRAFANA_BIZ_0	root	root
+section	L_GRAFANA_BIZ_0	L_GRAFANA_BIZ_0_s0	1124,105.66666666666667	1164,151	1144,105.66666666666667 1144,151	GRAFANA	BIZ
+place-label	edge	L_GRAFANA_BIZ_0	0	0	0	0	0

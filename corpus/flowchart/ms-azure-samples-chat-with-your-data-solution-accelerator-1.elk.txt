@@ -1,0 +1,272 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4cc25338898a28bc
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	STORES	root
+option	node	STORES		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	STORES		nodeSize.minimum	(275.296875, 0)
+option	node	STORES		spacing.baseValue	24
+option	node	STORES		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	STORES		elk.spacing.edgeEdge	20
+option	node	STORES		spacing.nodeNode	50
+option	node	STORES		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	STORES		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	STORES		elk.layered.mergeEdges	false
+option	node	STORES		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	STORES		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	STORES		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	STORES		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	STORES		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	STORES		elk.algorithm	elk.layered
+option	node	STORES		elk.direction	DOWN
+option	node	STORES		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	STORES	0	Retrieval + chat history: deploy-time choice	267.296875	19
+node	SEARCH	STORES	152	87
+option	node	SEARCH		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	COSMOS	STORES	144	106.14868927001953
+option	node	COSMOS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	PG	STORES	144	148.14869689941406
+option	node	PG		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ACA	root
+option	node	ACA		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	ACA		nodeSize.minimum	(226.6875, 0)
+option	node	ACA		spacing.baseValue	24
+option	node	ACA		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	ACA		elk.spacing.edgeEdge	20
+option	node	ACA		spacing.nodeNode	50
+option	node	ACA		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	ACA		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	ACA		elk.layered.mergeEdges	false
+option	node	ACA		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	ACA		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	ACA		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	ACA		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	ACA		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	ACA		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	ACA	0	Azure Container Apps Environment	218.6875	19
+node	FE	ACA	152	66
+option	node	FE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	BE	ACA	152	66
+option	node	BE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	FN	ACA	152	66
+option	node	FN		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	U	root	152	45
+option	node	U		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	FDRY	root	152	66
+option	node	FDRY		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CS	root	152	45
+option	node	CS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SPX	root	152	45
+option	node	SPX		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	STORE	root	144	106.14868927001953
+option	node	STORE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MI	root	152	87
+option	node	MI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ACR	root	152	45
+option	node	ACR		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_U_FE_0	root	U	FE
+label	edge	L_U_FE_0	0		0	0
+option	edge-label	L_U_FE_0	0	edgeLabels.inline	true
+option	edge-label	L_U_FE_0	0	edgeLabels.placement	CENTER
+edge	L_FE_BE_0	root	FE	BE
+label	edge	L_FE_BE_0	0	/api/* + SSE	75.890625	21
+option	edge-label	L_FE_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_FE_BE_0	0	edgeLabels.placement	CENTER
+edge	L_BE_FDRY_0	root	BE	FDRY
+label	edge	L_BE_FDRY_0	0		0	0
+option	edge-label	L_BE_FDRY_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_FDRY_0	0	edgeLabels.placement	CENTER
+edge	L_BE_CS_0	root	BE	CS
+label	edge	L_BE_CS_0	0		0	0
+option	edge-label	L_BE_CS_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_CS_0	0	edgeLabels.placement	CENTER
+edge	L_BE_SPX_0	root	BE	SPX
+label	edge	L_BE_SPX_0	0		0	0
+option	edge-label	L_BE_SPX_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_SPX_0	0	edgeLabels.placement	CENTER
+edge	L_BE_STORE_0	root	BE	STORE
+label	edge	L_BE_STORE_0	0	upload + enqueue	112.5	21
+option	edge-label	L_BE_STORE_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_STORE_0	0	edgeLabels.placement	CENTER
+edge	L_STORE_FN_0	root	FN	STORE
+label	edge	L_STORE_FN_0	0	queue trigger	82.515625	21
+option	edge-label	L_STORE_FN_0	0	edgeLabels.inline	true
+option	edge-label	L_STORE_FN_0	0	edgeLabels.placement	CENTER
+edge	L_STORE_FN_2	root	FN	STORE
+label	edge	L_STORE_FN_2	0	optional Event Grid	119.078125	21
+option	edge-label	L_STORE_FN_2	0	edgeLabels.inline	true
+option	edge-label	L_STORE_FN_2	0	edgeLabels.placement	CENTER
+edge	L_FN_FDRY_0	root	FN	FDRY
+label	edge	L_FN_FDRY_0	0		0	0
+option	edge-label	L_FN_FDRY_0	0	edgeLabels.inline	true
+option	edge-label	L_FN_FDRY_0	0	edgeLabels.placement	CENTER
+edge	L_BE_SEARCH_0	root	BE	SEARCH
+label	edge	L_BE_SEARCH_0	0	databaseType = cosmosdb	167.734375	21
+option	edge-label	L_BE_SEARCH_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_SEARCH_0	0	edgeLabels.placement	CENTER
+edge	L_BE_COSMOS_0	root	BE	COSMOS
+label	edge	L_BE_COSMOS_0	0	databaseType = cosmosdb	167.734375	21
+option	edge-label	L_BE_COSMOS_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_COSMOS_0	0	edgeLabels.placement	CENTER
+edge	L_BE_PG_0	root	BE	PG
+label	edge	L_BE_PG_0	0	databaseType = postgresql	168.515625	21
+option	edge-label	L_BE_PG_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_PG_0	0	edgeLabels.placement	CENTER
+edge	L_FN_SEARCH_0	root	FN	SEARCH
+label	edge	L_FN_SEARCH_0	0	index write	66.921875	21
+option	edge-label	L_FN_SEARCH_0	0	edgeLabels.inline	true
+option	edge-label	L_FN_SEARCH_0	0	edgeLabels.placement	CENTER
+edge	L_FN_PG_0	root	FN	PG
+label	edge	L_FN_PG_0	0	index write	66.921875	21
+option	edge-label	L_FN_PG_0	0	edgeLabels.inline	true
+option	edge-label	L_FN_PG_0	0	edgeLabels.placement	CENTER
+edge	L_MI_FDRY_0	root	MI	FDRY
+label	edge	L_MI_FDRY_0	0		0	0
+option	edge-label	L_MI_FDRY_0	0	edgeLabels.inline	true
+option	edge-label	L_MI_FDRY_0	0	edgeLabels.placement	CENTER
+edge	L_MI_SEARCH_0	root	MI	SEARCH
+label	edge	L_MI_SEARCH_0	0		0	0
+option	edge-label	L_MI_SEARCH_0	0	edgeLabels.inline	true
+option	edge-label	L_MI_SEARCH_0	0	edgeLabels.placement	CENTER
+edge	L_MI_PG_0	root	MI	PG
+label	edge	L_MI_PG_0	0		0	0
+option	edge-label	L_MI_PG_0	0	edgeLabels.inline	true
+option	edge-label	L_MI_PG_0	0	edgeLabels.placement	CENTER
+edge	L_MI_STORE_0	root	MI	STORE
+label	edge	L_MI_STORE_0	0		0	0
+option	edge-label	L_MI_STORE_0	0	edgeLabels.inline	true
+option	edge-label	L_MI_STORE_0	0	edgeLabels.placement	CENTER
+edge	L_MI_CS_0	root	MI	CS
+label	edge	L_MI_CS_0	0		0	0
+option	edge-label	L_MI_CS_0	0	edgeLabels.inline	true
+option	edge-label	L_MI_CS_0	0	edgeLabels.placement	CENTER
+edge	L_MI_SPX_0	root	MI	SPX
+label	edge	L_MI_SPX_0	0		0	0
+option	edge-label	L_MI_SPX_0	0	edgeLabels.inline	true
+option	edge-label	L_MI_SPX_0	0	edgeLabels.placement	CENTER
+edge	L_MI_ACR_0	root	MI	ACR
+label	edge	L_MI_ACR_0	0		0	0
+option	edge-label	L_MI_ACR_0	0	edgeLabels.inline	true
+option	edge-label	L_MI_ACR_0	0	edgeLabels.placement	CENTER
+edge	L_ACR_FE_0	root	ACR	FE
+label	edge	L_ACR_FE_0	0	image pull	63.828125	21
+option	edge-label	L_ACR_FE_0	0	edgeLabels.inline	true
+option	edge-label	L_ACR_FE_0	0	edgeLabels.placement	CENTER
+edge	L_ACR_BE_0	root	ACR	BE
+label	edge	L_ACR_BE_0	0	image pull	63.828125	21
+option	edge-label	L_ACR_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_ACR_BE_0	0	edgeLabels.placement	CENTER
+edge	L_ACR_FN_0	root	ACR	FN
+label	edge	L_ACR_FN_0	0	image pull	63.828125	21
+option	edge-label	L_ACR_FN_0	0	edgeLabels.inline	true
+option	edge-label	L_ACR_FN_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2098.40625	826.0579233805339
+place	STORES	root	1802.40625	30.736436080932663	284	513.2973861694336
+place-label	node	STORES	0	8.3515625	5	267.296875	19
+place	SEARCH	STORES	108	48	152	87
+place	COSMOS	STORES	108	383.14869689941406	144	106.14868927001953
+place	PG	STORES	108	185	144	148.14869689941406
+place	ACA	root	678	359.585131072998	655.890625	276.79999999999995
+place-label	node	ACA	0	218.6015625	5	218.6875	19
+place	FE	ACA	24	48	152	66
+place	BE	ACA	383.890625	65.2	152	66
+place	FN	ACA	24	165.8	152	66
+place	U	root	476	347.585131072998	152	45
+place	FDRY	root	1543.890625	660.630554453532	152	66
+place	CS	root	1543.890625	222.71495119730628	152	45
+place	SPX	root	1543.890625	54	152	45
+place	STORE	root	1802.40625	621.9835787455241	144	106.14868927001953
+place	MI	root	12	202.39411786397295	152	87
+place	ACR	root	264	510.0486930847168	152	45
+route	L_U_FE_0	root	root
+section	L_U_FE_0	L_U_FE_0_s0	628,370.085131072998	702,433.18513107299805	648,370.085131072998 648,433.18513107299805 668,433.18513107299805	U	FE
+place-label	edge	L_U_FE_0	0	0	0	0	0
+route	L_FE_BE_0	root	ACA
+section	L_FE_BE_0	L_FE_BE_0_s0	176,81	383.890625,90.80000000000001	353.890625,81 353.890625,90.80000000000001	FE	BE
+place-label	edge	L_FE_BE_0	0	248	70	75.890625	21
+route	L_BE_FDRY_0	root	root
+section	L_BE_FDRY_0	L_BE_FDRY_0_s0	1213.890625,474.435131072998	1543.890625,682.1305544535319	1243.890625,474.435131072998 1243.890625,499.085131072998 1343.890625,499.08513107299797 1503.890625,499.08513107299797 1503.890625,682.1305544535319	BE	FDRY
+place-label	edge	L_BE_FDRY_0	0	0	0	0	0
+route	L_BE_CS_0	root	root
+section	L_BE_CS_0	L_BE_CS_0_s0	1213.890625,457.785131072998	1543.890625,249.3816178639729	1279.890625,457.785131072998 1279.890625,463.085131072998 1343.890625,463.08513107299797 1403.890625,463.08513107299797 1403.890625,249.3816178639729	BE	CS
+place-label	edge	L_BE_CS_0	0	0	0	0	0
+route	L_BE_SPX_0	root	root
+section	L_BE_SPX_0	L_BE_SPX_0_s0	1213.890625,446.685131072998	1543.890625,80.66666666666657	1255.890625,446.685131072998 1255.890625,439.085131072998 1343.890625,439.08513107299797 1383.890625,439.08513107299797 1383.890625,80.66666666666657	BE	SPX
+place-label	edge	L_BE_SPX_0	0	0	0	0	0
+route	L_BE_STORE_0	root	root
+section	L_BE_STORE_0	L_BE_STORE_0_s0	1213.890625,468.885131072998	1802.40625,649.213316599528	1255.890625,468.885131072998 1255.890625,487.085131072998 1343.890625,487.08513107299797 1463.890625,487.08513107299797 1463.890625,419.2892977396646 1752.40625,419.2892977396646 1752.40625,649.213316599528	BE	STORE
+place-label	edge	L_BE_STORE_0	0	1571.8984375	408.2892977396646	112.5	21
+route	L_STORE_FN_0	root	root
+section	L_STORE_FN_0	L_STORE_FN_0_s0	854,558.385131072998	1802.40625,666.4430544535319	1343.890625,558.385131072998 1523.890625,558.385131072998 1523.890625,609.6305544535319 1732.40625,609.6305544535319 1732.40625,666.4430544535319	FN	STORE
+place-label	edge	L_STORE_FN_0	0	1586.890625	598.6305544535319	82.515625	21
+route	L_STORE_FN_2	root	root
+section	L_STORE_FN_2	L_STORE_FN_2_s0	854,573.185131072998	1802.40625,683.6727923075358	884,573.185131072998 884,600.385131072998 1343.890625,600.385131072998 1363.890625,600.385131072998 1363.890625,777.6305544535319 1732.40625,777.6305544535319 1732.40625,683.6727923075358	FN	STORE
+place-label	edge	L_STORE_FN_2	0	1568.609375	766.6305544535319	119.078125	21
+route	L_FN_FDRY_0	root	root
+section	L_FN_FDRY_0	L_FN_FDRY_0_s0	854,565.785131072998	1543.890625,693.6305544535319	896,565.785131072998 896,579.385131072998 1343.890625,579.385131072998 1403.890625,579.385131072998 1403.890625,693.6305544535319	FN	FDRY
+place-label	edge	L_FN_FDRY_0	0	0	0	0	0
+route	L_BE_SEARCH_0	root	root
+section	L_BE_SEARCH_0	L_BE_SEARCH_0_s0	1213.890625,441.13513107299804	1910.40625,122.23643608093266	1243.890625,441.13513107299804 1243.890625,427.085131072998 1343.890625,427.08513107299797 1363.890625,427.08513107299797 1363.890625,169.71666666666664 1732.40625,169.71666666666664 1732.40625,122.2364360809326 1792.40625,122.23643608093266	BE	SEARCH
+place-label	edge	L_BE_SEARCH_0	0	1544.28125	158.7166666666667	167.734375	21
+route	L_BE_COSMOS_0	root	root
+section	L_BE_COSMOS_0	L_BE_COSMOS_0_s0	1213.890625,463.335131072998	1910.40625,466.9594776153565	1267.890625,463.335131072998 1267.890625,475.085131072998 1343.890625,475.08513107299797 1443.890625,475.08513107299797 1443.890625,377.2892977396646 1772.40625,377.2892977396646 1772.40625,466.95947761535643 1792.40625,466.9594776153565	BE	COSMOS
+place-label	edge	L_BE_COSMOS_0	0	1544.28125	366.2892977396646	167.734375	21
+route	L_BE_PG_0	root	root
+section	L_BE_PG_0	L_BE_PG_0_s0	1213.890625,452.235131072998	1910.40625,289.8107845306397	1267.890625,452.235131072998 1267.890625,451.085131072998 1343.890625,451.08513107299797 1423.890625,451.08513107299797 1423.890625,318.7149511973062 1732.40625,318.7149511973062 1732.40625,289.81078453063964 1792.40625,289.8107845306397	BE	PG
+place-label	edge	L_BE_PG_0	0	1543.890625	307.7149511973062	168.515625	21
+route	L_FN_SEARCH_0	root	root
+section	L_FN_SEARCH_0	L_FN_SEARCH_0_s0	854,543.585131072998	1910.40625,138.58643608093269	884,543.585131072998 884,516.385131072998 1343.890625,516.385131072998 1483.890625,516.385131072998 1483.890625,461.2892977396647 1732.40625,461.2892977396647 1732.40625,478.95947761535643 1792.40625,478.9594776153565 1868.40625,478.9594776153565 1868.40625,138.58643608093269	FN	SEARCH
+place-label	edge	L_FN_SEARCH_0	0	1594.6875	450.2892977396646	66.921875	21
+route	L_FN_PG_0	root	root
+section	L_FN_PG_0	L_FN_PG_0_s0	854,550.985131072998	1910.40625,321.44795875549323	896,550.985131072998 896,537.385131072998 1343.890625,537.385131072998 1523.890625,537.385131072998 1523.890625,503.2892977396647 1772.40625,503.2892977396647 1772.40625,490.95947761535643 1792.40625,490.9594776153565 1880.40625,490.9594776153565 1880.40625,321.44795875549323	FN	PG
+place-label	edge	L_FN_PG_0	0	1594.6875	492.2892977396646	66.921875	21
+route	L_MI_FDRY_0	root	root
+section	L_MI_FDRY_0	L_MI_FDRY_0_s0	164,262.64411786397295	1543.890625,705.130554453532	204,262.64411786397295 204,676.1351310729981 340,676.1351310729981 552,676.1351310729981 1005.9453125,676.1351310729981 1383.890625,676.1351310729981 1383.890625,705.130554453532	MI	FDRY
+place-label	edge	L_MI_FDRY_0	0	0	0	0	0
+route	L_MI_SEARCH_0	root	root
+section	L_MI_SEARCH_0	L_MI_SEARCH_0_s0	164,220.76911786397295	1910.40625,105.88643608093264	184,220.76911786397295 184,12 340,12 552,12 1005.9453125,12 1628.1484375,12 1752.40625,12 1752.40625,98.23643608093266 1792.40625,98.23643608093266 1868.40625,98.23643608093266 1868.40625,105.88643608093264	MI	SEARCH
+place-label	edge	L_MI_SEARCH_0	0	0	0	0	0
+route	L_MI_PG_0	root	root
+section	L_MI_PG_0	L_MI_PG_0_s0	164,229.14411786397295	1910.40625,258.17361030578616	204,229.14411786397295 204,33 340,33 552,33 1005.9453125,33 1628.1484375,33 1732.40625,33 1732.40625,110.23643608093266 1792.40625,110.23643608093266 1856.40625,110.23643608093266 1856.40625,258.17361030578616	MI	PG
+place-label	edge	L_MI_PG_0	0	0	0	0	0
+route	L_MI_STORE_0	root	root
+section	L_MI_STORE_0	L_MI_STORE_0_s0	164,271.01911786397295	1802.40625,700.9025301615397	184,271.01911786397295 184,813.0579233805339 340,813.0579233805339 552,813.0579233805339 1005.9453125,813.0579233805339 1628.1484375,813.0579233805339 1752.40625,813.0579233805339 1752.40625,700.9025301615397	MI	STORE
+place-label	edge	L_MI_STORE_0	0	0	0	0	0
+route	L_MI_CS_0	root	root
+section	L_MI_CS_0	L_MI_CS_0_s0	164,245.89411786397295	1543.890625,241.0482845306396	244,245.89411786397295 244,212.14411786397295 340,212.14411786397295 552,212.14411786397295 1005.9453125,212.14411786397295 1403.890625,212.14411786397295 1403.890625,241.0482845306396	MI	CS
+place-label	edge	L_MI_CS_0	0	0	0	0	0
+route	L_MI_SPX_0	root	root
+section	L_MI_SPX_0	L_MI_SPX_0_s0	164,237.51911786397295	1543.890625,72.33333333333337	224,237.51911786397295 224,72.33333333333337 340,72.33333333333337 552,72.33333333333337 1005.9453125,72.33333333333337	MI	SPX
+place-label	edge	L_MI_SPX_0	0	0	0	0	0
+route	L_MI_ACR_0	root	root
+section	L_MI_ACR_0	L_MI_ACR_0_s0	164,254.26911786397295	264,532.5486930847168	224,254.26911786397295 224,532.5486930847168	MI	ACR
+place-label	edge	L_MI_ACR_0	0	0	0	0	0
+route	L_ACR_FE_0	root	root
+section	L_ACR_FE_0	L_ACR_FE_0_s0	416,526.2986930847168	702,447.985131072998	436,526.2986930847168 436,443.585131072998 648,443.585131072998 648,447.985131072998 668,447.985131072998	ACR	FE
+place-label	edge	L_ACR_FE_0	0	520.0859375	432.585131072998	63.828125	21
+route	L_ACR_BE_0	root	root
+section	L_ACR_BE_0	L_ACR_BE_0_s0	416,532.5486930847168	1061.890625,465.18513107299805	456,532.5486930847168 456,485.585131072998 668,485.585131072998 1031.890625,485.585131072998 1031.890625,465.18513107299805	ACR	BE
+place-label	edge	L_ACR_BE_0	0	520.0859375	474.585131072998	63.828125	21
+route	L_ACR_FN_0	root	root
+section	L_ACR_FN_0	L_ACR_FN_0_s0	416,538.7986930847168	702,558.385131072998	436,538.7986930847168 436,589.2601310729981 648,589.2601310729981 648,558.3851310729981 668,558.385131072998	ACR	FN
+place-label	edge	L_ACR_FN_0	0	520.0859375	578.2601310729981	63.828125	21

@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 215775fbea79d617
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	A	root	152	45
+node	X	root	180.203125	51
+node	B	root	152	66
+node	Z	root	215.78125	51
+node	D	root	152	45
+node	E	root	152	45
+node	Y	root	152	45
+edge	L_A_X_0	root	A	X
+label	edge	L_A_X_0	0		0	0
+option	edge-label	L_A_X_0	0	edgeLabels.inline	true
+option	edge-label	L_A_X_0	0	edgeLabels.placement	CENTER
+edge	L_B_X_0	root	B	X
+label	edge	L_B_X_0	0		0	0
+option	edge-label	L_B_X_0	0	edgeLabels.inline	true
+option	edge-label	L_B_X_0	0	edgeLabels.placement	CENTER
+edge	L_X_Z_0	root	X	Z
+label	edge	L_X_Z_0	0		0	0
+option	edge-label	L_X_Z_0	0	edgeLabels.inline	true
+option	edge-label	L_X_Z_0	0	edgeLabels.placement	CENTER
+edge	L_D_Z_0	root	D	Z
+label	edge	L_D_Z_0	0		0	0
+option	edge-label	L_D_Z_0	0	edgeLabels.inline	true
+option	edge-label	L_D_Z_0	0	edgeLabels.placement	CENTER
+edge	L_E_Z_0	root	E	Z
+label	edge	L_E_Z_0	0		0	0
+option	edge-label	L_E_Z_0	0	edgeLabels.inline	true
+option	edge-label	L_E_Z_0	0	edgeLabels.placement	CENTER
+edge	L_Z_Y_0	root	Z	Y
+label	edge	L_Z_Y_0	0	Notify Property Changed	153.3125	21
+option	edge-label	L_Z_Y_0	0	edgeLabels.inline	true
+option	edge-label	L_Z_Y_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1037.296875	289.75
+place	A	root	12	12	152	45
+place	X	root	204	56.749999999999986	180.203125	51
+place	B	root	12	97	152	66
+place	Z	root	424.203125	144.75	215.78125	51
+place	D	root	232.203125	147.75	152	45
+place	E	root	232.203125	232.75	152	45
+place	Y	root	873.296875	147.75	152	45
+route	L_A_X_0	root	root
+section	L_A_X_0	L_A_X_0_s0	164,34.5	204,77.08333333333333	184,34.5 184,77.08333333333333	A	X
+place-label	edge	L_A_X_0	0	0	0	0	0
+route	L_B_X_0	root	root
+section	L_B_X_0	L_B_X_0_s0	164,130	204,87.41666666666666	184,130 184,87.41666666666666	B	X
+place-label	edge	L_B_X_0	0	0	0	0	0
+route	L_X_Z_0	root	root
+section	L_X_Z_0	L_X_Z_0_s0	384.203125,82.24999999999999	424.203125,162.5	404.203125,82.24999999999999 404.203125,162.5	X	Z
+place-label	edge	L_X_Z_0	0	0	0	0	0
+route	L_D_Z_0	root	root
+section	L_D_Z_0	L_D_Z_0_s0	384.203125,170.25	424.203125,170.25		D	Z
+place-label	edge	L_D_Z_0	0	0	0	0	0
+route	L_E_Z_0	root	root
+section	L_E_Z_0	L_E_Z_0_s0	384.203125,255.25	424.203125,178	404.203125,255.25 404.203125,178	E	Z
+place-label	edge	L_E_Z_0	0	0	0	0	0
+route	L_Z_Y_0	root	root
+section	L_Z_Y_0	L_Z_Y_0_s0	639.984375,170.25	873.296875,170.25		Z	Y
+place-label	edge	L_Z_Y_0	0	679.984375	159.25	153.3125	21

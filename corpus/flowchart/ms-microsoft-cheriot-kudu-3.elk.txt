@@ -1,0 +1,139 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e13b26b37f57839c
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	fv2	root
+option	node	fv2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	fv2		nodeSize.minimum	(102.171875, 0)
+option	node	fv2		spacing.baseValue	24
+option	node	fv2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	fv2		elk.spacing.edgeEdge	20
+option	node	fv2		spacing.nodeNode	50
+option	node	fv2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	fv2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	fv2		elk.layered.mergeEdges	false
+option	node	fv2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	fv2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	fv2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	fv2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	fv2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	fv2	0	fv2: end-to-end	94.171875	19
+node	S0	fv2	152	66
+node	S1	fv2	152	66
+node	S2	fv2	152	66
+node	S3	fv2	152	66
+node	L	fv2	152	66
+node	M	fv2	152	45
+node	fv1	root
+option	node	fv1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	fv1		nodeSize.minimum	(61.6875, 0)
+option	node	fv1		spacing.baseValue	24
+option	node	fv1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	fv1		elk.spacing.edgeEdge	20
+option	node	fv1		spacing.nodeNode	50
+option	node	fv1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	fv1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	fv1		elk.layered.mergeEdges	false
+option	node	fv1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	fv1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	fv1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	fv1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	fv1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	fv1	0	fv1: FPV	53.6875	19
+node	A1	fv1	152	87
+node	A2	fv1	152	87
+node	A3	fv1	152	45
+node	BUGS	root	152	45
+node	CEX	root	152	45
+edge	L_S0_S1_0	root	S0	S1
+label	edge	L_S0_S1_0	0		0	0
+option	edge-label	L_S0_S1_0	0	edgeLabels.inline	true
+option	edge-label	L_S0_S1_0	0	edgeLabels.placement	CENTER
+edge	L_S1_S2_0	root	S1	S2
+label	edge	L_S1_S2_0	0		0	0
+option	edge-label	L_S1_S2_0	0	edgeLabels.inline	true
+option	edge-label	L_S1_S2_0	0	edgeLabels.placement	CENTER
+edge	L_S2_S3_0	root	S2	S3
+label	edge	L_S2_S3_0	0		0	0
+option	edge-label	L_S2_S3_0	0	edgeLabels.inline	true
+option	edge-label	L_S2_S3_0	0	edgeLabels.placement	CENTER
+edge	L_L_S2_0	root	L	S2
+label	edge	L_L_S2_0	0		0	0
+option	edge-label	L_L_S2_0	0	edgeLabels.inline	true
+option	edge-label	L_L_S2_0	0	edgeLabels.placement	CENTER
+edge	L_M_S1_0	root	M	S1
+label	edge	L_M_S1_0	0	checks	43.578125	21
+option	edge-label	L_M_S1_0	0	edgeLabels.inline	true
+option	edge-label	L_M_S1_0	0	edgeLabels.placement	CENTER
+edge	L_fv1_BUGS_0	root	fv1	BUGS
+label	edge	L_fv1_BUGS_0	0		0	0
+option	edge-label	L_fv1_BUGS_0	0	edgeLabels.inline	true
+option	edge-label	L_fv1_BUGS_0	0	edgeLabels.placement	CENTER
+edge	L_fv2_CEX_0	root	fv2	CEX
+label	edge	L_fv2_CEX_0	0		0	0
+option	edge-label	L_fv2_CEX_0	0	edgeLabels.inline	true
+option	edge-label	L_fv2_CEX_0	0	edgeLabels.placement	CENTER
+edge	L_CEX_BUGS_0	root	CEX	BUGS
+label	edge	L_CEX_BUGS_0	0		0	0
+option	edge-label	L_CEX_BUGS_0	0	edgeLabels.inline	true
+option	edge-label	L_CEX_BUGS_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	981.89453125	857
+place	fv2	root	494.10546875	12	475.7890625	549
+place-label	node	fv2	0	190.80859375	5	94.171875	19
+place	S0	fv2	299.7890625	117	152	66
+place	S1	fv2	226	243	152	66
+place	S2	fv2	125	369	152	66
+place	S3	fv2	125	459	152	66
+place	L	fv2	24	243	152	66
+place	M	fv2	152.2109375	48	152	45
+place	fv1	root	12	601	604	159
+place-label	node	fv1	0	275.15625	5	53.6875	19
+place	A1	fv1	226	48	152	87
+place	A2	fv1	428	48	152	87
+place	A3	fv1	24	69	152	45
+place	BUGS	root	447	800	152	45
+place	CEX	root	656	658	152	45
+route	L_S0_S1_0	root	fv2
+section	L_S0_S1_0	L_S0_S1_0_s0	375.7890625,183	323.7333333333333,243	375.7890625,213 323.7333333333333,213	S0	S1
+place-label	edge	L_S0_S1_0	0	0	0	0	0
+route	L_S1_S2_0	root	fv2
+section	L_S1_S2_0	L_S1_S2_0_s0	302,309	222.7333333333333,369	302,339 222.7333333333333,339	S1	S2
+place-label	edge	L_S1_S2_0	0	0	0	0	0
+route	L_S2_S3_0	root	fv2
+section	L_S2_S3_0	L_S2_S3_0_s0	201,435	201,459		S2	S3
+place-label	edge	L_S2_S3_0	0	0	0	0	0
+route	L_L_S2_0	root	fv2
+section	L_L_S2_0	L_L_S2_0_s0	99.99999999999999,309	179.26666666666665,369	99.99999999999999,339 179.26666666666665,339	L	S2
+place-label	edge	L_L_S2_0	0	0	0	0	0
+route	L_M_S1_0	root	fv2
+section	L_M_S1_0	L_M_S1_0_s0	228.21093749999997,93	280.26666666666665,243	228.2109375,213 280.26666666666665,213	M	S1
+place-label	edge	L_M_S1_0	0	206.2109375	139.5	43.578125	21
+route	L_fv1_BUGS_0	root	root
+section	L_fv1_BUGS_0	L_fv1_BUGS_0_s0	314,760	501,800	314,780 501,780	fv1	BUGS
+place-label	edge	L_fv1_BUGS_0	0	0	0	0	0
+route	L_fv2_CEX_0	root	root
+section	L_fv2_CEX_0	L_fv2_CEX_0_s0	732,561	732,658		fv2	CEX
+place-label	edge	L_fv2_CEX_0	0	0	0	0	0
+route	L_CEX_BUGS_0	root	root
+section	L_CEX_BUGS_0	L_CEX_BUGS_0_s0	732,703	545,800	732,780 545,780	CEX	BUGS
+place-label	edge	L_CEX_BUGS_0	0	0	0	0	0

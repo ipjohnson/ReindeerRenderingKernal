@@ -1,0 +1,99 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3a816aa2ae8f78f0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	FWT	root	152	87
+node	HFD	root	172.890625	45
+node	MT	root	152	45
+node	MW	root	152	45
+node	SW	root	152	66
+node	PQT	root	152	66
+node	EQT	root	152	66
+node	UTP	root	197.78125	45
+node	UET	root	175.21875	45
+edge	L_FWT_HFD_0	root	FWT	HFD
+label	edge	L_FWT_HFD_0	0		0	0
+option	edge-label	L_FWT_HFD_0	0	edgeLabels.inline	true
+option	edge-label	L_FWT_HFD_0	0	edgeLabels.placement	CENTER
+edge	L_MT_MW_0	root	MT	MW
+label	edge	L_MT_MW_0	0		0	0
+option	edge-label	L_MT_MW_0	0	edgeLabels.inline	true
+option	edge-label	L_MT_MW_0	0	edgeLabels.placement	CENTER
+edge	L_MT_SW_0	root	MT	SW
+label	edge	L_MT_SW_0	0		0	0
+option	edge-label	L_MT_SW_0	0	edgeLabels.inline	true
+option	edge-label	L_MT_SW_0	0	edgeLabels.placement	CENTER
+edge	L_MW_HFD_0	root	MW	HFD
+label	edge	L_MW_HFD_0	0		0	0
+option	edge-label	L_MW_HFD_0	0	edgeLabels.inline	true
+option	edge-label	L_MW_HFD_0	0	edgeLabels.placement	CENTER
+edge	L_MW_PQT_0	root	MW	PQT
+label	edge	L_MW_PQT_0	0		0	0
+option	edge-label	L_MW_PQT_0	0	edgeLabels.inline	true
+option	edge-label	L_MW_PQT_0	0	edgeLabels.placement	CENTER
+edge	L_MW_EQT_0	root	MW	EQT
+label	edge	L_MW_EQT_0	0		0	0
+option	edge-label	L_MW_EQT_0	0	edgeLabels.inline	true
+option	edge-label	L_MW_EQT_0	0	edgeLabels.placement	CENTER
+edge	L_PQT_UTP_0	root	PQT	UTP
+label	edge	L_PQT_UTP_0	0		0	0
+option	edge-label	L_PQT_UTP_0	0	edgeLabels.inline	true
+option	edge-label	L_PQT_UTP_0	0	edgeLabels.placement	CENTER
+edge	L_EQT_UET_0	root	EQT	UET
+label	edge	L_EQT_UET_0	0		0	0
+option	edge-label	L_EQT_UET_0	0	edgeLabels.inline	true
+option	edge-label	L_EQT_UET_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	642.0364583333333	387
+place	FWT	root	12	97	152	87
+place	HFD	root	27.03645833333332	224	172.890625	45
+place	MT	root	335.92708333333326	12	152	45
+place	MW	root	239.92708333333334	128.5	152	45
+place	SW	root	431.92708333333337	97	152	66
+place	PQT	root	239.92708333333331	224	152	66
+place	EQT	root	466.42708333333326	224	152	66
+place	UTP	root	217.03645833333331	330	197.78125	45
+place	UET	root	454.81770833333326	330	175.21875	45
+route	L_FWT_HFD_0	root	root
+section	L_FWT_HFD_0	L_FWT_HFD_0_s0	88,184	88,224		FWT	HFD
+place-label	edge	L_FWT_HFD_0	0	0	0	0	0
+route	L_MT_MW_0	root	root
+section	L_MT_MW_0	L_MT_MW_0_s0	389.92708333333326,57	315.92708333333337,128.5	389.92708333333326,77 315.92708333333337,77	MT	MW
+place-label	edge	L_MT_MW_0	0	0	0	0	0
+route	L_MT_SW_0	root	root
+section	L_MT_SW_0	L_MT_SW_0_s0	433.92708333333326,57	507.92708333333337,97	433.92708333333326,77 507.92708333333337,77	MT	SW
+place-label	edge	L_MT_SW_0	0	0	0	0	0
+route	L_MW_HFD_0	root	root
+section	L_MW_HFD_0	L_MW_HFD_0_s0	282.92708333333337,173.5	138.96354166666666,224	282.92708333333337,204 138.96354166666666,204	MW	HFD
+place-label	edge	L_MW_HFD_0	0	0	0	0	0
+route	L_MW_PQT_0	root	root
+section	L_MW_PQT_0	L_MW_PQT_0_s0	315.92708333333337,173.5	315.92708333333326,224		MW	PQT
+place-label	edge	L_MW_PQT_0	0	0	0	0	0
+route	L_MW_EQT_0	root	root
+section	L_MW_EQT_0	L_MW_EQT_0_s0	348.92708333333337,173.5	542.4270833333333,224	348.92708333333337,204 542.4270833333333,204	MW	EQT
+place-label	edge	L_MW_EQT_0	0	0	0	0	0
+route	L_PQT_UTP_0	root	root
+section	L_PQT_UTP_0	L_PQT_UTP_0_s0	315.92708333333326,290	315.92708333333326,330		PQT	UTP
+place-label	edge	L_PQT_UTP_0	0	0	0	0	0
+route	L_EQT_UET_0	root	root
+section	L_EQT_UET_0	L_EQT_UET_0_s0	542.4270833333333,290	542.4270833333333,330		EQT	UET
+place-label	edge	L_EQT_UET_0	0	0	0	0	0

@@ -1,0 +1,120 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0f04251cbc8b4a47
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	New	root	136	37
+node	Ready	root	136	37
+node	Running	root	136	37
+node	Waiting	root	136	37
+node	Terminated	root	136	37
+node	Suspended_Wait	root	136	37
+node	Suspended_Ready	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	New
+label	edge	edge0	0	Process created	101.171875	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	New	Ready
+label	edge	edge1	0	Admit (admission scheduler)	176.625	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Ready	Running
+label	edge	edge2	0	Dispatch (scheduler)	128.390625	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Running	Waiting
+label	edge	edge3	0	I/O or event wait	101.9375	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Running	Ready
+label	edge	edge4	0	Interrupt (preemption)	135.40625	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Running	Terminated
+label	edge	edge5	0	Exit (process completion)	157.171875	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Waiting	Ready
+label	edge	edge6	0	I/O completed	87.15625	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Waiting	Suspended_Wait
+label	edge	edge7	0	Swap out (long-term scheduler)	195.3125	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Suspended_Wait	Suspended_Ready
+label	edge	edge8	0	I/O completed	87.15625	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Suspended_Ready	Ready
+label	edge	edge9	0	Swap in (long-term scheduler)	186.75	21
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	Terminated	root_end
+label	edge	edge10	0		0	0
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	617.0026041666666	886
+place	root_start	root	297.8645833333333	12	14	14
+place	New	root	239.86458333333331	127	136	37
+place	Ready	root	239.86458333333331	265	136	37
+place	Running	root	97.58593749999994	423	136	37
+place	Waiting	root	242.25260416666663	561	136	37
+place	Terminated	root	23	561	136	37
+place	Suspended_Wait	root	242.25260416666663	699	136	37
+place	Suspended_Ready	root	343.00260416666663	837	136	37
+place	root_end	root	81	638	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	307.8645833333333,26	307.8645833333333,127		root_start	New
+place-label	edge	edge0	0	256.8645833333333	66	101.171875	21
+route	edge1	root	root
+section	edge1	edge1_s0	307.8645833333333,164	307.8645833333333,265		New	Ready
+place-label	edge	edge1	0	219.36458333333331	204	176.625	21
+route	edge2	root	root
+section	edge2	edge2_s0	273.0645833333333,302	146.25260416666663,423	273.0645833333333,322 89.640625,322 89.640625,403 146.25260416666663,403	Ready	Running
+place-label	edge	edge2	0	25.140625	362	128.390625	21
+route	edge3	root	root
+section	edge3	edge3_s0	184.9192708333333,460	290.9192708333333,561	184.9192708333333,480 243.91927083333334,480 243.91927083333334,541 290.9192708333333,541	Running	Waiting
+place-label	edge	edge3	0	192.91927083333334	500	101.9375	21
+route	edge4	root	root
+section	edge4	edge4_s0	184.9192708333333,423	296.26458333333335,302	184.9192708333333,403 241.53125,403 241.53125,342 296.26458333333335,342	Running	Ready
+place-label	edge	edge4	0	173.53125	362	135.40625	21
+route	edge5	root	root
+section	edge5	edge5_s0	146.25260416666663,460	91,561	146.25260416666663,480 91,480	Running	Terminated
+place-label	edge	edge5	0	12	500	157.171875	21
+route	edge6	root	root
+section	edge6	edge6_s0	329.5859375,561	319.46458333333334,302	329.5859375,541 351.5677083333333,541 351.5677083333333,510.5 351.5677083333333,372.5 351.5677083333333,342 319.46458333333334,342	Waiting	Ready
+place-label	edge	edge6	0	307.5677083333333	431	87.15625	21
+route	edge7	root	root
+section	edge7	edge7_s0	310.25260416666663,598	310.25260416666663,699		Waiting	Suspended_Wait
+place-label	edge	edge7	0	212.25260416666663	638	195.3125	21
+route	edge8	root	root
+section	edge8	edge8_s0	310.25260416666663,736	391.6692708333333,837	310.25260416666663,817 391.6692708333333,817	Suspended_Wait	Suspended_Ready
+place-label	edge	edge8	0	266.25260416666663	776	87.15625	21
+route	edge9	root	root
+section	edge9	edge9_s0	430.3359375,837	342.6645833333333,302	430.3359375,817 511.75260416666663,817 511.75260416666663,786.5 511.75260416666663,717.5 511.75260416666663,648.5 511.75260416666663,510.5 511.75260416666663,441.5 511.75260416666663,372.5 511.75260416666663,322 342.6645833333333,322	Suspended_Ready	Ready
+place-label	edge	edge9	0	418.25260416666663	569	186.75	21
+route	edge10	root	root
+section	edge10	edge10_s0	91,598	91,638		Terminated	root_end
+place-label	edge	edge10	0	0	0	0	0

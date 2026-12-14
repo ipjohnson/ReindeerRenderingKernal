@@ -1,0 +1,204 @@
+# The calls a test of the new engine does not hold exactly, each under the issue line of its cause. A line
+# without a leading '#' and without a space is a case under the issue line above it. Each test reads the lines under
+# its own issue, and fails when another call differs and when a listed one is exact.
+#
+# Under the first #720 line, RrkSizeTests: the calls whose route ends across the layers it holds only to their
+# rounding. BKNodePlacer leaves the graph offset there at a value of its balanced layout that ELK does not log, and ELK
+# adds a node's place, its port's and that offset in turn, so no offset the test tries gives every recorded end. Their
+# ends are compared to within 4 units in the last place.
+#
+# RrkTrackTests and RrkRouteTests read the lines under #721, and list none: they route on the random state
+# LayerSweepCrossingMinimizer leaves, and every flat call follows ELK's draws there. RrkOrderTests reads no lines: every
+# call has ELK's order, flat or nested, and the test fails on a call that differs.
+#
+# Under #724, RrkRouteTests: the calls whose routes it does not hold, because SelfLoopRouter, which it leaves out,
+# widens a node's margins along the layers to make room for a self loop. The test holds ELK's state before P5 with the
+# ports of the self loops still off their nodes, so it cannot run the router. RrkCentreLabelTests leaves these calls
+# out, as they do not have ELK's routes.
+#
+# Under the second #720 line, RrkCentreLabelTests: the calls where no offset of the graph the test tries gives a label
+# dummy one place across the layers for both its route and its label. BKNodePlacer's offset there is a value of its
+# balanced layout that ELK does not log, so a label across the layers is compared to within 16 units in the last place.
+#
+# Under #724, RrkPlacementTests: the calls whose numbers across the layers it holds only to a unit in the last place
+# because a node's margins are held from the recording. SelfLoopRouter widens a node's margins for its self loops, and
+# the test, which does not run it, widens them to the recorded bends and labels. Where that margin differs from
+# ELK's in its last place, the graph's offset does too, and the ends of the node's other edges round differently. Its
+# issue line names the test after the issue, so it reads those lines alone, and RrkRouteTests, which reads the other
+# lines of #724, does not.
+#
+# RrkAlignmentTests reads no lines: every flat call has the four sizes of BKNodePlacer's layouts that ELK logs, and the
+# test fails on a call that misses one.
+#
+# RrkFlatTests reads no lines: every flat call without a self loop has ELK's numbers when the new engine lays it out
+# from ELK's input with no stage held, and the test fails on a call that differs. The calls below are listed for the
+# tests that hold a stage at ELK's logged state, not for the assembled engine.
+#
+# RrkNestedTests, RrkHierarchicalPortTests, RrkSelfLoopTests, RrkSeparateTests and RrkHierarchicalRouteTests read the
+# lines under #725, and list none: once P3 sweeps into nested graphs, every nested call has ELK's container sizes, the
+# four sizes of BKNodePlacer's layouts on every graph with external port dummies, and ELK's numbers. The layer test of RrkNestedTests reads no lines: every node of a nested call is in ELK's layer.
+# Under the issue lines that name ElkEngineTests: the cases where the engine STM draws with, LayeredEngine.Run, misses
+# ELK's numbers on a call. The test also holds "Same numbers" on 90% of the layered calls, third-party cases included.
+bug #687, ElkEngineTests: a container that asks for elk.rectpacking is laid out in layers, as the port leaves rectpacking out
+agentflow/docs-agentflow-012
+out-of-scope, ElkEngineTests: the root asks for elk.rectpacking, which docs/layered-layout/elk-port-design.md leaves out of the port
+flowchart/e2e-flowchart-nightly-check-elk-container-algorithms-elk-rectpacking-layout-with-edges
+bug #720 the ends across the layers round with BKNodePlacer's balanced places, which ELK does not log
+class/gh-ghackenberg-course-maui-aspnet-1
+class/gh-mdbabumiamssm-llms-universal-life-science-and-clinical-skills--1
+class/gh-servervpss-centraldark-1
+class/ms-microsoft-contoso-real-estate-power-platform-1
+class/ms-microsoft-rulesengine-1
+er/docs-entityRelationshipDiagram-023
+er/docs-entityRelationshipDiagram-024
+er/e2e-er-diagram-pr-check-should-render-a-cyclical-er-diagram
+er/e2e-er-diagram-visual-check-a-cyclical-er-diagram-elk-layout
+er/e2e-er-diagram-visual-check-a-simple-er-diagram-with-basic-relationships-neo-look-neo-dark-theme
+er/e2e-er-diagram-visual-check-a-simple-er-diagram-with-basic-relationships-neo-look-neo-theme
+er/e2e-er-diagram-visual-check-a-simple-er-diagram-with-basic-relationships-neo-look-redux-color-theme
+er/e2e-er-diagram-visual-check-a-simple-er-diagram-with-basic-relationships-neo-look-redux-dark-color-theme
+er/e2e-er-diagram-visual-check-a-simple-er-diagram-with-basic-relationships-neo-look-redux-dark-theme
+er/e2e-er-diagram-visual-check-a-simple-er-diagram-with-basic-relationships-neo-look-redux-theme
+er/gh-lukas-vi-party-building-system-1
+er/mermaider-compat-er-blog-schema
+er/mermaider-db-erd-02-shared-vocab
+er/mermaider-db-erd-06-catalog
+er/mermaider-db-erd-15-api-search
+er/mermaider-db-erd-22-link-graph
+er/mermaider-spec-er-complex-blog-schema
+er/ms-microsoft-agent-learning-2
+er/ms-microsoft-dynamics-365-fasttrack-implementation-assets-2
+er/ms-microsoft-vsts-extension-retrospectives-1
+flowchart/docs-flowchart-090
+flowchart/e2e-flowchart-nightly-check-handdrawn-should-render-a-flowchart-full-of-circles
+flowchart/e2e-flowchart-nightly-check-shape-themes-04-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-09-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-10-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-15-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-19-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-20-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-23-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-29-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-30-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-34-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-39-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-nightly-check-shape-themes-40-connect-all-shapes-with-each-other
+flowchart/e2e-flowchart-pr-check-12-should-render-a-flowchart-with-long-names-and-class-definitions
+flowchart/e2e-flowchart-visual-check-should-keep-the-true-entry-on-top-when-a-back-edge-feeds-it-79
+flowchart/e2e-flowchart-visual-check-with-formatting-in-a-node
+flowchart/e2e-flowchart-visual-check-with-formatting-in-a-node-2
+flowchart/gh-adwait-meng-25-crust-1
+flowchart/gh-aws-samples-sample-volumescaler-1
+flowchart/gh-blue-az-operator-control-plane-1
+flowchart/gh-completetech-skills-agentic-customer-success-skill-1
+flowchart/gh-gabrieltorresgamez-arc-guide-1
+flowchart/gh-liugroupcornell-furnace-flow-controller-1
+flowchart/gh-luciusarch-researchhub-1
+flowchart/gh-masterbhuvnesh-notebooks-2
+flowchart/gh-tomaytotomato-location4j-1
+flowchart/mermaider-agentdriver-ledger-8
+flowchart/mermaider-agentdriver-workspace-agents-1
+flowchart/ms-azure-agentops-2
+flowchart/ms-azure-azure-sdk-for-net-1
+flowchart/ms-azure-azure-sdk-for-rust-1
+flowchart/ms-dotnet-dotnet-docker-2
+flowchart/ms-microsoft-agenticai-design-patterns-5
+flowchart/ms-microsoft-ai-agent-runbooks-4
+flowchart/ms-microsoft-ai-agents-for-beginners-5
+flowchart/ms-microsoft-ai-agents-for-beginners-6
+flowchart/ms-microsoft-ai-agents-for-beginners-8
+flowchart/ms-microsoft-azd-for-beginners-7
+flowchart/ms-microsoft-bcquality-1
+flowchart/ms-microsoft-cat-agent-skills-2
+flowchart/ms-microsoft-cheriot-kudu-5
+flowchart/ms-microsoft-cobol-docs-pipeline-sample-2
+flowchart/ms-microsoft-github-copilot-advanced-hackathon-1
+flowchart/ms-microsoft-ignite26-brk301-1
+flowchart/ms-microsoft-ignite26-lab663-1
+flowchart/ms-microsoft-junco-1
+flowchart/ms-microsoft-loopsbench-2
+flowchart/ms-microsoft-multi-agent-reference-architecture-2
+flowchart/ms-microsoft-nacelle-1
+flowchart/ms-microsoft-simplel7proxy-1
+flowchart/ms-microsoft-trpl-1
+flowchart/ms-microsoft-universal-lake-1
+flowchart/ms-microsoft-vscode-1
+flowchart/ms-microsoft-web-dev-for-beginners-1
+flowchart/stm-edge-step-numbers
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-neo-dark-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-neo-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-redux-color-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-redux-dark-color-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-redux-dark-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-redux-theme
+requirement/e2e-requirement-nightly-check-edge-labels-correctly-when-flowchart-htmllabels-is-false-handdrawn-look
+requirement/gh-j-arts-sketchdraw-io-2
+state/docs-stateDiagram-001
+state/docs-stateDiagram-002
+state/docs-stateDiagram-019
+state/docs-stateDiagram-020
+state/docs-stateDiagram-021
+state/e2e-state-diagram-nightly-check-should-group-all-state-elements-under-a-single-root-g-wrapper
+state/e2e-state-diagram-v2-nightly-check-v2-can-have-multiple-classes-applied-to-multiple-states
+state/gh-fixingpixels-aegis-1
+state/gh-itismyfield-agentdesk-2
+state/gh-lostbean-jido-composer-1
+state/gh-s4wave-spacewave-1
+state/gh-s4wave-spacewave-2
+state/mermaider-agentdriver-ledger-5
+state/mermaider-compat-state-multiple-end-states
+state/mermaider-rfc-migration-lifecycle
+state/mermaider-spec-state-branching-transitions
+state/mermaider-spec-state-error-recovery-pattern
+state/mermaider-spec-state-multiple-end-states
+state/mermaider-spec-state-order-workflow
+state/mermaider-spec-state-v1-syntax
+state/ms-azure-canadapubsecalz-1
+state/ms-dotnet-orleans-1
+state/ms-microsoft-fabric-extensibility-toolkit-1
+state/ms-microsoft-nvx-1
+bug #720 a centre label across the layers rounds with BKNodePlacer's balanced places, which ELK does not log
+class/gh-alps-asd-app-state-diagram-2
+class/mermaider-agentdriver-ledger-2
+er/gh-govardhangopu-financemanager-1
+er/gh-lukas-vi-party-building-system-1
+er/mermaider-db-erd-05-building-blocks
+er/mermaider-db-erd-15-api-search
+er/ms-microsoft-agent-learning-2
+er/ms-microsoft-securedesignstudio-1
+er/ms-microsoft-vsts-extension-retrospectives-1
+flowchart/gh-vibesenpai-vibesenpai-1
+flowchart/mermaider-agentdriver-ledger-8
+flowchart/ms-azure-azure-sdk-for-rust-1
+flowchart/ms-microsoft-agenticai-design-patterns-5
+flowchart/ms-microsoft-agentplatformadvisor-1
+flowchart/ms-microsoft-ai-agents-for-beginners-6
+flowchart/ms-microsoft-cat-agent-skills-2
+flowchart/ms-microsoft-fabric-events-1
+flowchart/ms-microsoft-kognition-2
+flowchart/ms-microsoft-nacelle-1
+flowchart/ms-microsoft-simplel7proxy-1
+flowchart/ms-microsoft-vscode-4
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-neo-dark-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-neo-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-redux-color-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-redux-dark-color-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-redux-dark-theme
+requirement/e2e-requirement-nightly-check-a-complex-diagram-with-multiple-requirements-and-elements-neo-look-redux-theme
+requirement/e2e-requirement-nightly-check-edge-labels-correctly-when-flowchart-htmllabels-is-false-handdrawn-look
+state/gh-kevintngo-statechart-art-2
+state/gh-lienjack-learn-agent-1
+state/mermaider-compat-state-multiple-end-states
+state/mermaider-spec-state-multiple-end-states
+state/ms-dotnet-orleans-1
+state/ms-microsoft-agent-host-protocol-4
+bug #724 SelfLoopRouter widens the margins of a node with a self loop, which RrkRouteTests does not run
+flowchart/ms-microsoft-agenticai-design-patterns-8
+state/issue-269-self-transition
+state/ms-dotnet-msbuild-1
+state/ms-microsoft-huabu-1
+state/ms-microsoft-huabu-2
+state/ms-microsoft-mssql-rs-1
+state/ms-microsoft-sqltoolsservice-1
+bug #724, RrkPlacementTests: a node's margins for its self loop are held from the recording, which can miss ELK's in the last place
+flowchart/ms-azure-samples-cognitive-services-speech-sdk-1

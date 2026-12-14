@@ -1,0 +1,133 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source fc6eecc91bd68a70
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	reserved	root	136	37
+node	running	root	136	37
+node	unobserved	root	136	37
+node	cancelling	root	136	37
+node	orphaned	root	136	37
+node	succeeded	root	136	37
+node	evaluation_failed	root	136	37
+node	failed	root	136	37
+node	cancelled	root	136	37
+node	timed_out	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	reserved
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	reserved	running
+label	edge	edge1	0	dispatched, started	118.296875	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	reserved	unobserved
+label	edge	edge2	0	dispatched, no journal	137	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	running	cancelling
+label	edge	edge3	0	cancel requested	106.640625	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	running	orphaned
+label	edge	edge4	0	heartbeat stale or deadline passed	200	42
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	cancelling	orphaned
+label	edge	edge5	0	heartbeat stale	92.625	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	running	succeeded
+label	edge	edge6	0		0	0
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	running	evaluation_failed
+label	edge	edge7	0		0	0
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	running	failed
+label	edge	edge8	0		0	0
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	cancelling	cancelled
+label	edge	edge9	0		0	0
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	cancelling	timed_out
+label	edge	edge10	0		0	0
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	orphaned	root_end
+label	edge	edge11	0	retry with parent creates a new attempt	200	42
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	997.6250000000001	742
+place	root_start	root	643.6250000000001	12	14	14
+place	reserved	root	585.6250000000001	66	136	37
+place	running	root	497.6250000000001	204	136	37
+place	unobserved	root	673.6250000000001	204	136	37
+place	cancelling	root	86.625	381.75	136	37
+place	orphaned	root	130.64583333333337	557	136	37
+place	succeeded	root	497.6250000000001	301	136	37
+place	evaluation_failed	root	673.6250000000001	301	136	37
+place	failed	root	849.6250000000001	301	136	37
+place	cancelled	root	144.6250000000001	480	136	37
+place	timed_out	root	320.6250000000001	480	136	37
+place	root_end	root	188.64583333333337	716	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	653.6250000000001,26	653.6250000000001,66		root_start	reserved
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	634.2916666666667,103	565.6250000000001,204	634.2916666666667,123 565.6250000000001,123	reserved	running
+place-label	edge	edge1	0	506.1250000000001	143	118.296875	21
+route	edge2	root	root
+section	edge2	edge2_s0	672.9583333333335,103	741.6250000000001,204	672.9583333333335,123 741.6250000000001,123	reserved	unobserved
+place-label	edge	edge2	0	673.1250000000001	143	137	21
+route	edge3	root	root
+section	edge3	edge3_s0	526.9583333333335,241	154.625,381.75	526.9583333333335,261 154.625,261	running	cancelling
+place-label	edge	edge3	0	101.125	309	106.640625	21
+route	edge4	root	root
+section	edge4	edge4_s0	546.2916666666667,241	217.97916666666674,557	546.2916666666667,281 476.6250000000001,281 476.6250000000001,319.5 476.6250000000001,498.5 476.6250000000001,537 217.97916666666674,537	running	orphaned
+place-label	edge	edge4	0	376.6250000000001	378	200	42
+route	edge5	root	root
+section	edge5	edge5_s0	125.625,418.75	179.3125,557	125.625,440 58.5,440 58.5,537 179.3125,537	cancelling	orphaned
+place-label	edge	edge5	0	12	488	92.625	21
+route	edge6	root	root
+section	edge6	edge6_s0	565.6250000000001,241	565.6250000000001,301		running	succeeded
+place-label	edge	edge6	0	0	0	0	0
+route	edge7	root	root
+section	edge7	edge7_s0	584.9583333333335,241	741.6250000000001,301	584.9583333333335,281 741.6250000000001,281	running	evaluation_failed
+place-label	edge	edge7	0	0	0	0	0
+route	edge8	root	root
+section	edge8	edge8_s0	604.2916666666667,241	917.6250000000001,301	604.2916666666667,261 917.6250000000001,261	running	failed
+place-label	edge	edge8	0	0	0	0	0
+route	edge9	root	root
+section	edge9	edge9_s0	154.625,418.75	212.6250000000001,480	154.625,460 212.6250000000001,460	cancelling	cancelled
+place-label	edge	edge9	0	0	0	0	0
+route	edge10	root	root
+section	edge10	edge10_s0	183.625,418.75	388.6250000000001,480	183.625,440 388.6250000000001,440	cancelling	timed_out
+place-label	edge	edge10	0	0	0	0	0
+route	edge11	root	root
+section	edge11	edge11_s0	198.64583333333337,594	198.64583333333337,716		orphaned	root_end
+place-label	edge	edge11	0	98.64583333333337	634	200	42

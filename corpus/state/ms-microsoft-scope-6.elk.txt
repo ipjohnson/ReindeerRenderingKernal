@@ -1,0 +1,109 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4048182470425892
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Registered	root	136	37
+node	Validating	root	136	37
+node	Valid	root	136	37
+node	Invalid	root	136	37
+node	Acquired	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	Registered
+label	edge	edge0	0	POST /tokens	86.90625	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Registered	Validating
+label	edge	edge1	0	Async validation	101.171875	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Validating	Valid
+label	edge	edge2	0	Validation passed	109.484375	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Validating	Invalid
+label	edge	edge3	0	Validation failed	97.8125	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Valid	Acquired
+label	edge	edge4	0	GET /tokens/acquire	127.375	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Acquired	Valid
+label	edge	edge5	0	Token returned to pool	139.328125	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Valid	Validating
+label	edge	edge6	0	Scheduler tick (5 min)	135.390625	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Invalid	Validating
+label	edge	edge7	0	Manual revalidate	110.515625	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Invalid	root_end
+label	edge	edge8	0	DELETE	54.46875	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Valid	root_end
+label	edge	edge9	0	DELETE	54.46875	21
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	584.546875	630
+place	root_start	root	358.8125	12	14	14
+place	Registered	root	300.8125	127	136	37
+place	Validating	root	300.8125	265	136	37
+place	Valid	root	161.375	423	136	37
+place	Invalid	root	422.078125	423	136	37
+place	Acquired	root	40.7734375	581	136	37
+place	root_end	root	411.1339783668518	581	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	368.8125,26	368.8125,127		root_start	Registered
+place-label	edge	edge0	0	325.3125	66	86.90625	21
+route	edge1	root	root
+section	edge1	edge1_s0	368.8125,164	368.8125,265		Registered	Validating
+place-label	edge	edge1	0	317.8125	204	101.171875	21
+route	edge2	root	root
+section	edge2	edge2_s0	334.0125,302	210.04166666666669,423	334.0125,322 106.22395833333337,322 106.22395833333337,403 210.04166666666669,403	Validating	Valid
+place-label	edge	edge2	0	51.22395833333337	362	109.484375	21
+route	edge3	root	root
+section	edge3	edge3_s0	380.4125,302	470.7447916666667,423	380.4125,322 393.21875,322 393.21875,403 470.7447916666667,403	Validating	Invalid
+place-label	edge	edge3	0	344.21875	362	97.8125	21
+route	edge4	root	root
+section	edge4	edge4_s0	200.375,460	89.44010416666669,581	200.375,480 76,480 76,541 89.44010416666669,541	Valid	Acquired
+place-label	edge	edge4	0	12	500	127.375	21
+route	edge5	root	root
+section	edge5	edge5_s0	128.10677083333337,581	229.375,460	128.10677083333337,541 229.375,541	Acquired	Valid
+place-label	edge	edge5	0	159.375	500	139.328125	21
+route	edge6	root	root
+section	edge6	edge6_s0	248.70833333333334,423	357.2125,302	248.70833333333331,342 357.2125,342	Valid	Validating
+place-label	edge	edge6	0	180.70833333333331	362	135.390625	21
+route	edge7	root	root
+section	edge7	edge7_s0	509.41145833333337,423	403.6125,302	509.41145833333337,403 517.53125,403 517.53125,322 403.6125,322	Invalid	Validating
+place-label	edge	edge7	0	462.03125	362	110.515625	21
+route	edge8	root	root
+section	edge8	edge8_s0	490.078125,460	417.14284054438275,581	490.078125,541 417.14284054438275,541	Invalid	root_end
+place-label	edge	edge8	0	462.578125	500	54.46875	21
+route	edge9	root	root
+section	edge9	edge9_s0	258.375,460	419.1384094556173,581	258.375,480 346.203125,480 346.203125,561 419.1384094556173,561	Valid	root_end
+place-label	edge	edge9	0	318.703125	500	54.46875	21

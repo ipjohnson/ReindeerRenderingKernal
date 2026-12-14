@@ -1,0 +1,88 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ec9889e853a4e1ed
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-client-0	root	107.703125	81
+node	entity-toolchain-1	root	160	102
+node	entity-sodb-2	root	160	102
+node	entity-psdb-3	root	160	123
+node	entity-compiler-4	root	160	102
+node	entity-sodb_entry-5	root	310.9375	119.25
+node	entity-psdb_entry-6	root	124.703125	79.5
+edge	id_entity-toolchain-1_entity-compiler-4_0	root	entity-toolchain-1	entity-compiler-4
+label	edge	id_entity-toolchain-1_entity-compiler-4_0	0	invokes	47.46875	21
+option	edge-label	id_entity-toolchain-1_entity-compiler-4_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-toolchain-1_entity-compiler-4_0	0	edgeLabels.placement	CENTER
+edge	id_entity-client-0_entity-sodb-2_1	root	entity-client-0	entity-sodb-2
+label	edge	id_entity-client-0_entity-sodb-2_1	0	creates	45.921875	21
+option	edge-label	id_entity-client-0_entity-sodb-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-client-0_entity-sodb-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-client-0_entity-sodb_entry-5_2	root	entity-client-0	entity-sodb_entry-5
+label	edge	id_entity-client-0_entity-sodb_entry-5_2	0	creates	45.921875	21
+option	edge-label	id_entity-client-0_entity-sodb_entry-5_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-client-0_entity-sodb_entry-5_2	0	edgeLabels.placement	CENTER
+edge	id_entity-toolchain-1_entity-sodb-2_3	root	entity-toolchain-1	entity-sodb-2
+label	edge	id_entity-toolchain-1_entity-sodb-2_3	0	compiles	55.25	21
+option	edge-label	id_entity-toolchain-1_entity-sodb-2_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-toolchain-1_entity-sodb-2_3	0	edgeLabels.placement	CENTER
+edge	id_entity-sodb-2_entity-sodb_entry-5_4	root	entity-sodb-2	entity-sodb_entry-5
+label	edge	id_entity-sodb-2_entity-sodb_entry-5_4	0	contains	52.15625	21
+option	edge-label	id_entity-sodb-2_entity-sodb_entry-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-sodb-2_entity-sodb_entry-5_4	0	edgeLabels.placement	CENTER
+edge	id_entity-toolchain-1_entity-psdb-3_5	root	entity-toolchain-1	entity-psdb-3
+label	edge	id_entity-toolchain-1_entity-psdb-3_5	0	creates	45.921875	21
+option	edge-label	id_entity-toolchain-1_entity-psdb-3_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-toolchain-1_entity-psdb-3_5	0	edgeLabels.placement	CENTER
+edge	id_entity-psdb-3_entity-psdb_entry-6_6	root	entity-psdb-3	entity-psdb_entry-6
+label	edge	id_entity-psdb-3_entity-psdb_entry-6_6	0	contains	52.15625	21
+option	edge-label	id_entity-psdb-3_entity-psdb_entry-6_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-psdb-3_entity-psdb_entry-6_6	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	730.9296875	570.25
+place	entity-client-0	root	89.82291666666669	33	107.703125	81
+place	entity-toolchain-1	root	358.9296875	12	160	102
+place	entity-sodb-2	root	158.9296875	222	160	102
+place	entity-psdb-3	root	558.9296875	215	160	123
+place	entity-compiler-4	root	358.9296875	215	160	102
+place	entity-sodb_entry-5	root	12	439	310.9375	119.25
+place	entity-psdb_entry-6	root	576.578125	439	124.703125	79.5
+route	id_entity-toolchain-1_entity-compiler-4_0	root	root
+section	id_entity-toolchain-1_entity-compiler-4_0	id_entity-toolchain-1_entity-compiler-4_0_s0	438.9296875,114	438.9296875,215		entity-toolchain-1	entity-compiler-4
+place-label	edge	id_entity-toolchain-1_entity-compiler-4_0	0	414.9296875	154	47.46875	21
+route	id_entity-client-0_entity-sodb-2_1	root	root
+section	id_entity-client-0_entity-sodb-2_1	id_entity-client-0_entity-sodb-2_1_s0	158.29166666666669,114	215.59635416666669,222	158.29166666666669,134 203.46875,134 203.46875,195 215.59635416666669,195	entity-client-0	entity-sodb-2
+place-label	edge	id_entity-client-0_entity-sodb-2_1	0	180.46875	154	45.921875	21
+route	id_entity-client-0_entity-sodb_entry-5_2	root	root
+section	id_entity-client-0_entity-sodb_entry-5_2	id_entity-client-0_entity-sodb_entry-5_2_s0	129.05729166666669,114	118.97916666666669,439	129.05729166666669,134 96.0078125,134 96.0078125,164.5 96.0078125,388.5 96.0078125,419 118.97916666666669,419	entity-client-0	entity-sodb_entry-5
+place-label	edge	id_entity-client-0_entity-sodb_entry-5_2	0	73.0078125	266	45.921875	21
+route	id_entity-toolchain-1_entity-sodb-2_3	root	root
+section	id_entity-toolchain-1_entity-sodb-2_3	id_entity-toolchain-1_entity-sodb-2_3_s0	403.9296875,114	262.26302083333337,222	403.9296875,134 274.390625,134 274.390625,195 262.26302083333337,195	entity-toolchain-1	entity-sodb-2
+place-label	edge	id_entity-toolchain-1_entity-sodb-2_3	0	246.39062500000003	154	55.25	21
+route	id_entity-sodb-2_entity-sodb_entry-5_4	root	root
+section	id_entity-sodb-2_entity-sodb_entry-5_4	id_entity-sodb-2_entity-sodb_entry-5_4_s0	238.9296875,324	215.95833333333337,439	238.9296875,419 215.95833333333337,419	entity-sodb-2	entity-sodb_entry-5
+place-label	edge	id_entity-sodb-2_entity-sodb_entry-5_4	0	212.4296875	378	52.15625	21
+route	id_entity-toolchain-1_entity-psdb-3_5	root	root
+section	id_entity-toolchain-1_entity-psdb-3_5	id_entity-toolchain-1_entity-psdb-3_5_s0	473.9296875,114	638.9296875,215	473.9296875,134 638.9296875,134	entity-toolchain-1	entity-psdb-3
+place-label	edge	id_entity-toolchain-1_entity-psdb-3_5	0	615.9296875	154	45.921875	21
+route	id_entity-psdb-3_entity-psdb_entry-6_6	root	root
+section	id_entity-psdb-3_entity-psdb_entry-6_6	id_entity-psdb-3_entity-psdb_entry-6_6_s0	638.9296875,338	638.9296875,439		entity-psdb-3	entity-psdb_entry-6
+place-label	edge	id_entity-psdb-3_entity-psdb_entry-6_6	0	612.4296875	378	52.15625	21

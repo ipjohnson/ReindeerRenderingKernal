@@ -1,0 +1,151 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3f6f9c650583dd11
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	network	root
+option	node	network		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	network		nodeSize.minimum	(104.484375, 0)
+option	node	network		spacing.baseValue	24
+option	node	network		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	network		elk.spacing.edgeEdge	20
+option	node	network		spacing.nodeNode	50
+option	node	network		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	network		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	network		elk.layered.mergeEdges	false
+option	node	network		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	network		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	network		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	network		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	network		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	network		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	network	0	Private network	96.484375	19
+node	zone_b	network
+option	node	zone_b		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	zone_b		nodeSize.minimum	(53.140625, 0)
+option	node	zone_b		spacing.baseValue	24
+option	node	zone_b		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	zone_b		elk.spacing.edgeEdge	20
+option	node	zone_b		spacing.nodeNode	50
+option	node	zone_b		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	zone_b		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	zone_b		elk.layered.mergeEdges	false
+option	node	zone_b		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	zone_b		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	zone_b		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	zone_b		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	zone_b		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	zone_b		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	zone_b	0	Zone B	45.140625	19
+node	app_b	zone_b	152	45
+option	node	app_b		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	egress_b	zone_b	152	45
+option	node	egress_b		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	zone_a	network
+option	node	zone_a		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	zone_a		nodeSize.minimum	(52.375, 0)
+option	node	zone_a		spacing.baseValue	24
+option	node	zone_a		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	zone_a		elk.spacing.edgeEdge	20
+option	node	zone_a		spacing.nodeNode	50
+option	node	zone_a		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	zone_a		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	zone_a		elk.layered.mergeEdges	false
+option	node	zone_a		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	zone_a		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	zone_a		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	zone_a		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	zone_a		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	zone_a		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	zone_a	0	Zone A	44.375	19
+node	app_a	zone_a	152	45
+option	node	app_a		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	egress_a	zone_a	152	45
+option	node	egress_a		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	engineers	root	171.2268829345703	45
+node	access	root	152	66
+option	node	access		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	external	root	171.2268829345703	45
+option	node	external		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_engineers_access_0	root	engineers	access
+label	edge	L_engineers_access_0	0	Private access	91.046875	21
+option	edge-label	L_engineers_access_0	0	edgeLabels.inline	true
+option	edge-label	L_engineers_access_0	0	edgeLabels.placement	CENTER
+edge	L_app_a_egress_a_0	root	app_a	egress_a
+label	edge	L_app_a_egress_a_0	0		0	0
+option	edge-label	L_app_a_egress_a_0	0	edgeLabels.inline	true
+option	edge-label	L_app_a_egress_a_0	0	edgeLabels.placement	CENTER
+edge	L_app_b_egress_b_0	root	app_b	egress_b
+label	edge	L_app_b_egress_b_0	0		0	0
+option	edge-label	L_app_b_egress_b_0	0	edgeLabels.inline	true
+option	edge-label	L_app_b_egress_b_0	0	edgeLabels.placement	CENTER
+edge	L_access_app_a_0	root	access	app_a
+label	edge	L_access_app_a_0	0		0	0
+option	edge-label	L_access_app_a_0	0	edgeLabels.inline	true
+option	edge-label	L_access_app_a_0	0	edgeLabels.placement	CENTER
+edge	L_access_app_b_0	root	access	app_b
+label	edge	L_access_app_b_0	0		0	0
+option	edge-label	L_access_app_b_0	0	edgeLabels.inline	true
+option	edge-label	L_access_app_b_0	0	edgeLabels.placement	CENTER
+edge	L_egress_a_external_0	root	egress_a	external
+label	edge	L_egress_a_external_0	0		0	0
+option	edge-label	L_egress_a_external_0	0	edgeLabels.inline	true
+option	edge-label	L_egress_a_external_0	0	edgeLabels.placement	CENTER
+edge	L_egress_b_external_0	root	egress_b	external
+label	edge	L_egress_b_external_0	0		0	0
+option	edge-label	L_egress_b_external_0	0	edgeLabels.inline	true
+option	edge-label	L_egress_b_external_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	522	699
+place	network	root	12	294	498	278
+place-label	node	network	0	200.7578125	5	96.484375	19
+place	zone_b	network	24	58	200	186
+place-label	node	zone_b	0	77.4296875	5	45.140625	19
+place	app_b	zone_b	24	48	152	45
+place	egress_b	zone_b	24	117	152	45
+place	zone_a	network	274	58	200	186
+place-label	node	zone_a	0	77.8125	5	44.375	19
+place	app_a	zone_a	24	48	152	45
+place	egress_a	zone_a	24	117	152	45
+place	engineers	root	175.38655853271484	12	171.2268829345703	45
+place	access	root	185	158	152	66
+place	external	root	175.38655853271484	642	171.2268829345703	45
+route	L_engineers_access_0	root	root
+section	L_engineers_access_0	L_engineers_access_0_s0	261,57	261,158		engineers	access
+place-label	edge	L_engineers_access_0	0	215	97	91.046875	21
+route	L_app_a_egress_a_0	root	zone_a
+section	L_app_a_egress_a_0	L_app_a_egress_a_0_s0	99.99999999999999,93	99.99999999999999,117		app_a	egress_a
+place-label	edge	L_app_a_egress_a_0	0	0	0	0	0
+route	L_app_b_egress_b_0	root	zone_b
+section	L_app_b_egress_b_0	L_app_b_egress_b_0_s0	99.99999999999999,93	99.99999999999999,117		app_b	egress_b
+place-label	edge	L_app_b_egress_b_0	0	0	0	0	0
+route	L_access_app_a_0	root	root
+section	L_access_app_a_0	L_access_app_a_0_s0	239,224	386,400	239,264 386,264 386,284 386,342	access	app_a
+place-label	edge	L_access_app_a_0	0	0	0	0	0
+route	L_access_app_b_0	root	root
+section	L_access_app_b_0	L_access_app_b_0_s0	283,224	136,400	283,244 136,244 136,284 136,342	access	app_b
+place-label	edge	L_access_app_b_0	0	0	0	0	0
+route	L_egress_a_external_0	root	root
+section	L_egress_a_external_0	L_egress_a_external_0_s0	386,514	235.79551951090497,642	386,548 386,582 386,622 235.79551951090497,622	egress_a	external
+place-label	edge	L_egress_a_external_0	0	0	0	0	0
+route	L_egress_b_external_0	root	root
+section	L_egress_b_external_0	L_egress_b_external_0_s0	136,514	286.2044804890951,642	136,548 136,582 136,602 286.2044804890951,602	egress_b	external
+place-label	edge	L_egress_b_external_0	0	0	0	0	0

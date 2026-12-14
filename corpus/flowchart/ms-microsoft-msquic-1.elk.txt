@@ -1,0 +1,297 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6357feaff7652337
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	MSQUIC_OBJECTS	root
+option	node	MSQUIC_OBJECTS		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	MSQUIC_OBJECTS		nodeSize.minimum	(132.46875, 0)
+option	node	MSQUIC_OBJECTS		spacing.baseValue	24
+option	node	MSQUIC_OBJECTS		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	MSQUIC_OBJECTS		elk.spacing.edgeEdge	20
+option	node	MSQUIC_OBJECTS		spacing.nodeNode	50
+option	node	MSQUIC_OBJECTS		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	MSQUIC_OBJECTS		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	MSQUIC_OBJECTS		elk.layered.mergeEdges	false
+option	node	MSQUIC_OBJECTS		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	MSQUIC_OBJECTS		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	MSQUIC_OBJECTS		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	MSQUIC_OBJECTS		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	MSQUIC_OBJECTS		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	MSQUIC_OBJECTS		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	MSQUIC_OBJECTS	0	MSQUIC OBJECTS	124.46875	19
+node	CONN1	MSQUIC_OBJECTS	152	45
+option	node	CONN1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CONN2	MSQUIC_OBJECTS	152	45
+option	node	CONN2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CONN3	MSQUIC_OBJECTS	152	45
+option	node	CONN3		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	LIST1	MSQUIC_OBJECTS	152	45
+option	node	LIST1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	LIST2	MSQUIC_OBJECTS	152	45
+option	node	LIST2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CXPLAT_POOL	root
+option	node	CXPLAT_POOL		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CXPLAT_POOL		nodeSize.minimum	(254.390625, 0)
+option	node	CXPLAT_POOL		spacing.baseValue	24
+option	node	CXPLAT_POOL		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CXPLAT_POOL		elk.spacing.edgeEdge	20
+option	node	CXPLAT_POOL		spacing.nodeNode	50
+option	node	CXPLAT_POOL		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CXPLAT_POOL		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CXPLAT_POOL		elk.layered.mergeEdges	false
+option	node	CXPLAT_POOL		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CXPLAT_POOL		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CXPLAT_POOL		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CXPLAT_POOL		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CXPLAT_POOL		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	CXPLAT_POOL		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	CXPLAT_POOL	0	CXPLAT SOCKET POOL HASH TABLE	246.390625	19
+node	CX1	CXPLAT_POOL	152	45
+option	node	CX1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CX2	CXPLAT_POOL	152	45
+option	node	CX2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CX3	CXPLAT_POOL	152	45
+option	node	CX3		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CX4	CXPLAT_POOL	152	45
+option	node	CX4		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	XDP_ENGINE	root
+option	node	XDP_ENGINE		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	XDP_ENGINE		nodeSize.minimum	(145.1875, 0)
+option	node	XDP_ENGINE		spacing.baseValue	24
+option	node	XDP_ENGINE		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	XDP_ENGINE		elk.spacing.edgeEdge	20
+option	node	XDP_ENGINE		spacing.nodeNode	50
+option	node	XDP_ENGINE		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	XDP_ENGINE		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	XDP_ENGINE		elk.layered.mergeEdges	false
+option	node	XDP_ENGINE		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	XDP_ENGINE		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	XDP_ENGINE		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	XDP_ENGINE		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	XDP_ENGINE		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	XDP_ENGINE		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	XDP_ENGINE	0	XDP FILTER ENGINE	137.1875	19
+node	RSS1	XDP_ENGINE	152	45
+option	node	RSS1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	RSS2	XDP_ENGINE	152	45
+option	node	RSS2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	XDP_PROG1	XDP_ENGINE	152	66
+node	XDP_PROG2	XDP_ENGINE	152	66
+node	XDP_RULES	XDP_ENGINE	152	45
+node	AFXDP1	XDP_ENGINE	152	45
+option	node	AFXDP1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AFXDP2	XDP_ENGINE	152	45
+option	node	AFXDP2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	NIC	root	152	45
+option	node	NIC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	DEMUX	root	152	66
+option	node	DEMUX		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	BIND	root	152	66
+option	node	BIND		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_NIC_RSS1_0	root	NIC	RSS1
+label	edge	L_NIC_RSS1_0	0		0	0
+option	edge-label	L_NIC_RSS1_0	0	edgeLabels.inline	true
+option	edge-label	L_NIC_RSS1_0	0	edgeLabels.placement	CENTER
+edge	L_NIC_RSS2_0	root	NIC	RSS2
+label	edge	L_NIC_RSS2_0	0		0	0
+option	edge-label	L_NIC_RSS2_0	0	edgeLabels.inline	true
+option	edge-label	L_NIC_RSS2_0	0	edgeLabels.placement	CENTER
+edge	L_RSS1_XDP_PROG1_0	root	RSS1	XDP_PROG1
+label	edge	L_RSS1_XDP_PROG1_0	0	packet data	72.390625	21
+option	edge-label	L_RSS1_XDP_PROG1_0	0	edgeLabels.inline	true
+option	edge-label	L_RSS1_XDP_PROG1_0	0	edgeLabels.placement	CENTER
+edge	L_RSS2_XDP_PROG2_0	root	RSS2	XDP_PROG2
+label	edge	L_RSS2_XDP_PROG2_0	0	packet data	72.390625	21
+option	edge-label	L_RSS2_XDP_PROG2_0	0	edgeLabels.inline	true
+option	edge-label	L_RSS2_XDP_PROG2_0	0	edgeLabels.placement	CENTER
+edge	L_XDP_PROG1_XDP_RULES_0	root	XDP_PROG1	XDP_RULES
+label	edge	L_XDP_PROG1_XDP_RULES_0	0		0	0
+option	edge-label	L_XDP_PROG1_XDP_RULES_0	0	edgeLabels.inline	true
+option	edge-label	L_XDP_PROG1_XDP_RULES_0	0	edgeLabels.placement	CENTER
+edge	L_XDP_PROG2_XDP_RULES_0	root	XDP_PROG2	XDP_RULES
+label	edge	L_XDP_PROG2_XDP_RULES_0	0		0	0
+option	edge-label	L_XDP_PROG2_XDP_RULES_0	0	edgeLabels.inline	true
+option	edge-label	L_XDP_PROG2_XDP_RULES_0	0	edgeLabels.placement	CENTER
+edge	L_XDP_RULES_AFXDP1_0	root	XDP_RULES	AFXDP1
+label	edge	L_XDP_RULES_AFXDP1_0	0		0	0
+option	edge-label	L_XDP_RULES_AFXDP1_0	0	edgeLabels.inline	true
+option	edge-label	L_XDP_RULES_AFXDP1_0	0	edgeLabels.placement	CENTER
+edge	L_XDP_RULES_AFXDP2_0	root	XDP_RULES	AFXDP2
+label	edge	L_XDP_RULES_AFXDP2_0	0		0	0
+option	edge-label	L_XDP_RULES_AFXDP2_0	0	edgeLabels.inline	true
+option	edge-label	L_XDP_RULES_AFXDP2_0	0	edgeLabels.placement	CENTER
+edge	L_AFXDP1_DEMUX_0	root	AFXDP1	DEMUX
+label	edge	L_AFXDP1_DEMUX_0	0		0	0
+option	edge-label	L_AFXDP1_DEMUX_0	0	edgeLabels.inline	true
+option	edge-label	L_AFXDP1_DEMUX_0	0	edgeLabels.placement	CENTER
+edge	L_AFXDP2_DEMUX_0	root	AFXDP2	DEMUX
+label	edge	L_AFXDP2_DEMUX_0	0		0	0
+option	edge-label	L_AFXDP2_DEMUX_0	0	edgeLabels.inline	true
+option	edge-label	L_AFXDP2_DEMUX_0	0	edgeLabels.placement	CENTER
+edge	L_DEMUX_CX1_0	root	DEMUX	CX1
+label	edge	L_DEMUX_CX1_0	0		0	0
+option	edge-label	L_DEMUX_CX1_0	0	edgeLabels.inline	true
+option	edge-label	L_DEMUX_CX1_0	0	edgeLabels.placement	CENTER
+edge	L_DEMUX_CX2_0	root	DEMUX	CX2
+label	edge	L_DEMUX_CX2_0	0		0	0
+option	edge-label	L_DEMUX_CX2_0	0	edgeLabels.inline	true
+option	edge-label	L_DEMUX_CX2_0	0	edgeLabels.placement	CENTER
+edge	L_DEMUX_CX3_0	root	DEMUX	CX3
+label	edge	L_DEMUX_CX3_0	0		0	0
+option	edge-label	L_DEMUX_CX3_0	0	edgeLabels.inline	true
+option	edge-label	L_DEMUX_CX3_0	0	edgeLabels.placement	CENTER
+edge	L_DEMUX_CX4_0	root	DEMUX	CX4
+label	edge	L_DEMUX_CX4_0	0		0	0
+option	edge-label	L_DEMUX_CX4_0	0	edgeLabels.inline	true
+option	edge-label	L_DEMUX_CX4_0	0	edgeLabels.placement	CENTER
+edge	L_CX1_BIND_0	root	CX1	BIND
+label	edge	L_CX1_BIND_0	0		0	0
+option	edge-label	L_CX1_BIND_0	0	edgeLabels.inline	true
+option	edge-label	L_CX1_BIND_0	0	edgeLabels.placement	CENTER
+edge	L_CX2_BIND_0	root	CX2	BIND
+label	edge	L_CX2_BIND_0	0		0	0
+option	edge-label	L_CX2_BIND_0	0	edgeLabels.inline	true
+option	edge-label	L_CX2_BIND_0	0	edgeLabels.placement	CENTER
+edge	L_CX3_BIND_0	root	CX3	BIND
+label	edge	L_CX3_BIND_0	0		0	0
+option	edge-label	L_CX3_BIND_0	0	edgeLabels.inline	true
+option	edge-label	L_CX3_BIND_0	0	edgeLabels.placement	CENTER
+edge	L_CX4_BIND_0	root	CX4	BIND
+label	edge	L_CX4_BIND_0	0		0	0
+option	edge-label	L_CX4_BIND_0	0	edgeLabels.inline	true
+option	edge-label	L_CX4_BIND_0	0	edgeLabels.placement	CENTER
+edge	L_BIND_CONN1_0	root	BIND	CONN1
+label	edge	L_BIND_CONN1_0	0		0	0
+option	edge-label	L_BIND_CONN1_0	0	edgeLabels.inline	true
+option	edge-label	L_BIND_CONN1_0	0	edgeLabels.placement	CENTER
+edge	L_BIND_CONN2_0	root	BIND	CONN2
+label	edge	L_BIND_CONN2_0	0		0	0
+option	edge-label	L_BIND_CONN2_0	0	edgeLabels.inline	true
+option	edge-label	L_BIND_CONN2_0	0	edgeLabels.placement	CENTER
+edge	L_BIND_CONN3_0	root	BIND	CONN3
+label	edge	L_BIND_CONN3_0	0		0	0
+option	edge-label	L_BIND_CONN3_0	0	edgeLabels.inline	true
+option	edge-label	L_BIND_CONN3_0	0	edgeLabels.placement	CENTER
+edge	L_BIND_LIST1_0	root	BIND	LIST1
+label	edge	L_BIND_LIST1_0	0		0	0
+option	edge-label	L_BIND_LIST1_0	0	edgeLabels.inline	true
+option	edge-label	L_BIND_LIST1_0	0	edgeLabels.placement	CENTER
+edge	L_BIND_LIST2_0	root	BIND	LIST2
+label	edge	L_BIND_LIST2_0	0		0	0
+option	edge-label	L_BIND_LIST2_0	0	edgeLabels.inline	true
+option	edge-label	L_BIND_LIST2_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1032	1363.859375
+place	MSQUIC_OBJECTS	root	12	1217.390625	1008	134.46875
+place-label	node	MSQUIC_OBJECTS	0	441.765625	5	124.46875	19
+place	CONN1	MSQUIC_OBJECTS	24	48	152	45
+place	CONN2	MSQUIC_OBJECTS	226	48	152	45
+place	CONN3	MSQUIC_OBJECTS	428	48	152	45
+place	LIST1	MSQUIC_OBJECTS	630	48	152	45
+place	LIST2	MSQUIC_OBJECTS	832	48	152	45
+place	CXPLAT_POOL	root	113.00000000000001	755	806	256.390625
+place-label	node	CXPLAT_POOL	0	279.8046875	5	246.390625	19
+place	CX1	CXPLAT_POOL	24	48	152	45
+place	CX2	CXPLAT_POOL	226	48	152	45
+place	CX3	CXPLAT_POOL	428	48	152	45
+place	CX4	CXPLAT_POOL	630	48	152	45
+place	XDP_ENGINE	root	315	107	402	462
+place-label	node	XDP_ENGINE	0	132.40625	5	137.1875	19
+place	RSS1	XDP_ENGINE	24	48	152	45
+place	RSS2	XDP_ENGINE	226	48	152	45
+place	XDP_PROG1	XDP_ENGINE	24	162	152	66
+place	XDP_PROG2	XDP_ENGINE	226	162	152	66
+place	XDP_RULES	XDP_ENGINE	125	288	152	45
+place	AFXDP1	XDP_ENGINE	24	393	152	45
+place	AFXDP2	XDP_ENGINE	226	393	152	45
+place	NIC	root	440	12	152	45
+place	DEMUX	root	440	619	152	66
+place	BIND	root	440	1081.390625	152	66
+route	L_NIC_RSS1_0	root	root
+section	L_NIC_RSS1_0	L_NIC_RSS1_0_s0	494,57	415,155	494,77 415,77 415,97	NIC	RSS1
+place-label	edge	L_NIC_RSS1_0	0	0	0	0	0
+route	L_NIC_RSS2_0	root	root
+section	L_NIC_RSS2_0	L_NIC_RSS2_0_s0	538,57	617,155	538,77 617,77 617,97	NIC	RSS2
+place-label	edge	L_NIC_RSS2_0	0	0	0	0	0
+route	L_RSS1_XDP_PROG1_0	root	XDP_ENGINE
+section	L_RSS1_XDP_PROG1_0	L_RSS1_XDP_PROG1_0_s0	99.99999999999999,93	99.99999999999999,162		RSS1	XDP_PROG1
+place-label	edge	L_RSS1_XDP_PROG1_0	0	63.49999999999998	117	72.390625	21
+route	L_RSS2_XDP_PROG2_0	root	XDP_ENGINE
+section	L_RSS2_XDP_PROG2_0	L_RSS2_XDP_PROG2_0_s0	302,93	302,162		RSS2	XDP_PROG2
+place-label	edge	L_RSS2_XDP_PROG2_0	0	265.5	117	72.390625	21
+route	L_XDP_PROG1_XDP_RULES_0	root	XDP_ENGINE
+section	L_XDP_PROG1_XDP_RULES_0	L_XDP_PROG1_XDP_RULES_0_s0	99.99999999999999,228	179.26666666666665,288	99.99999999999999,258 179.26666666666665,258	XDP_PROG1	XDP_RULES
+place-label	edge	L_XDP_PROG1_XDP_RULES_0	0	0	0	0	0
+route	L_XDP_PROG2_XDP_RULES_0	root	XDP_ENGINE
+section	L_XDP_PROG2_XDP_RULES_0	L_XDP_PROG2_XDP_RULES_0_s0	302,228	222.7333333333333,288	302,258 222.7333333333333,258	XDP_PROG2	XDP_RULES
+place-label	edge	L_XDP_PROG2_XDP_RULES_0	0	0	0	0	0
+route	L_XDP_RULES_AFXDP1_0	root	XDP_ENGINE
+section	L_XDP_RULES_AFXDP1_0	L_XDP_RULES_AFXDP1_0_s0	179.26666666666665,333	99.99999999999999,393	179.26666666666665,363 99.99999999999999,363	XDP_RULES	AFXDP1
+place-label	edge	L_XDP_RULES_AFXDP1_0	0	0	0	0	0
+route	L_XDP_RULES_AFXDP2_0	root	XDP_ENGINE
+section	L_XDP_RULES_AFXDP2_0	L_XDP_RULES_AFXDP2_0_s0	222.7333333333333,333	302,393	222.7333333333333,363 302,363	XDP_RULES	AFXDP2
+place-label	edge	L_XDP_RULES_AFXDP2_0	0	0	0	0	0
+route	L_AFXDP1_DEMUX_0	root	root
+section	L_AFXDP1_DEMUX_0	L_AFXDP1_DEMUX_0_s0	415,545	494,619	415,579 415,599 494,599	AFXDP1	DEMUX
+place-label	edge	L_AFXDP1_DEMUX_0	0	0	0	0	0
+route	L_AFXDP2_DEMUX_0	root	root
+section	L_AFXDP2_DEMUX_0	L_AFXDP2_DEMUX_0_s0	617,545	538,619	617,579 617,599 538,599	AFXDP2	DEMUX
+place-label	edge	L_AFXDP2_DEMUX_0	0	0	0	0	0
+route	L_DEMUX_CX1_0	root	root
+section	L_DEMUX_CX1_0	L_DEMUX_CX1_0_s0	476.4,685	213,803	476.4,705 213,705 213,745	DEMUX	CX1
+place-label	edge	L_DEMUX_CX1_0	0	0	0	0	0
+route	L_DEMUX_CX2_0	root	root
+section	L_DEMUX_CX2_0	L_DEMUX_CX2_0_s0	502.8,685	415,803	502.8,725 415,725 415,745	DEMUX	CX2
+place-label	edge	L_DEMUX_CX2_0	0	0	0	0	0
+route	L_DEMUX_CX3_0	root	root
+section	L_DEMUX_CX3_0	L_DEMUX_CX3_0_s0	529.2,685	617,803	529.2,725 617,725 617,745	DEMUX	CX3
+place-label	edge	L_DEMUX_CX3_0	0	0	0	0	0
+route	L_DEMUX_CX4_0	root	root
+section	L_DEMUX_CX4_0	L_DEMUX_CX4_0_s0	555.6,685	819,803	555.6,705 819,705 819,745	DEMUX	CX4
+place-label	edge	L_DEMUX_CX4_0	0	0	0	0	0
+route	L_CX1_BIND_0	root	root
+section	L_CX1_BIND_0	L_CX1_BIND_0_s0	213,848	476.4,1081.390625	213,1021.390625 213,1061.390625 476.4,1061.390625	CX1	BIND
+place-label	edge	L_CX1_BIND_0	0	0	0	0	0
+route	L_CX2_BIND_0	root	root
+section	L_CX2_BIND_0	L_CX2_BIND_0_s0	415,848	502.8,1081.390625	415,1021.390625 415,1041.390625 502.8,1041.390625	CX2	BIND
+place-label	edge	L_CX2_BIND_0	0	0	0	0	0
+route	L_CX3_BIND_0	root	root
+section	L_CX3_BIND_0	L_CX3_BIND_0_s0	617,848	529.2,1081.390625	617,1021.390625 617,1041.390625 529.2,1041.390625	CX3	BIND
+place-label	edge	L_CX3_BIND_0	0	0	0	0	0
+route	L_CX4_BIND_0	root	root
+section	L_CX4_BIND_0	L_CX4_BIND_0_s0	819,848	555.6,1081.390625	819,1021.390625 819,1061.390625 555.6,1061.390625	CX4	BIND
+place-label	edge	L_CX4_BIND_0	0	0	0	0	0
+route	L_BIND_CONN1_0	root	root
+section	L_BIND_CONN1_0	L_BIND_CONN1_0_s0	472,1147.390625	111.99999999999999,1265.390625	472,1167.390625 112,1167.390625 112,1207.390625	BIND	CONN1
+place-label	edge	L_BIND_CONN1_0	0	0	0	0	0
+route	L_BIND_CONN2_0	root	root
+section	L_BIND_CONN2_0	L_BIND_CONN2_0_s0	494,1147.390625	314,1265.390625	494,1187.390625 314,1187.390625 314,1207.390625	BIND	CONN2
+place-label	edge	L_BIND_CONN2_0	0	0	0	0	0
+route	L_BIND_CONN3_0	root	root
+section	L_BIND_CONN3_0	L_BIND_CONN3_0_s0	516,1147.390625	516,1265.390625	516,1207.390625	BIND	CONN3
+place-label	edge	L_BIND_CONN3_0	0	0	0	0	0
+route	L_BIND_LIST1_0	root	root
+section	L_BIND_LIST1_0	L_BIND_LIST1_0_s0	538,1147.390625	718,1265.390625	538,1187.390625 718,1187.390625 718,1207.390625	BIND	LIST1
+place-label	edge	L_BIND_LIST1_0	0	0	0	0	0
+route	L_BIND_LIST2_0	root	root
+section	L_BIND_LIST2_0	L_BIND_LIST2_0_s0	560,1147.390625	920,1265.390625	560,1167.390625 920,1167.390625 920,1207.390625	BIND	LIST2
+place-label	edge	L_BIND_LIST2_0	0	0	0	0	0

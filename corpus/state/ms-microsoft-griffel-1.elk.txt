@@ -1,0 +1,175 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2560a0e3170fb13f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	INVOKE_USE_STYLES	root	136	58
+option	node	INVOKE_USE_STYLES		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	COMPUTE_RTL_STYLES	root	136	58
+option	node	COMPUTE_RTL_STYLES		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	COMPUTE_CSS_CLASSES	root	136	58
+option	node	COMPUTE_CSS_CLASSES		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	COMPUTE_CSS_RULES	root	136	58
+option	node	COMPUTE_CSS_RULES		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	INSERT_CSS	root	136	37
+node	INVOKE_USE_STYLES----parent	root
+option	node	INVOKE_USE_STYLES----parent		spacing.baseValue	24
+option	node	INVOKE_USE_STYLES----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	INVOKE_USE_STYLES----parent		elk.spacing.edgeEdge	20
+option	node	INVOKE_USE_STYLES----parent		spacing.nodeNode	50
+option	node	INVOKE_USE_STYLES----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	INVOKE_USE_STYLES----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	INVOKE_USE_STYLES----parent		elk.layered.mergeEdges	false
+option	node	INVOKE_USE_STYLES----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	INVOKE_USE_STYLES----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	INVOKE_USE_STYLES----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	INVOKE_USE_STYLES----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	INVOKE_USE_STYLES----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	INVOKE_USE_STYLES----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	INVOKE_USE_STYLES----parent	0	{\n        &nbsp;&nbsp;paddingLeft:'1px',\n        &nbsp;&nbsp;display:'flex',\n     }	116.65625	82
+node	INVOKE_USE_STYLES----note-4	INVOKE_USE_STYLES----parent	150	114
+option	node	INVOKE_USE_STYLES----note-4		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	COMPUTE_RTL_STYLES----parent	root
+option	node	COMPUTE_RTL_STYLES----parent		spacing.baseValue	24
+option	node	COMPUTE_RTL_STYLES----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	COMPUTE_RTL_STYLES----parent		elk.spacing.edgeEdge	20
+option	node	COMPUTE_RTL_STYLES----parent		spacing.nodeNode	50
+option	node	COMPUTE_RTL_STYLES----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	COMPUTE_RTL_STYLES----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	COMPUTE_RTL_STYLES----parent		elk.layered.mergeEdges	false
+option	node	COMPUTE_RTL_STYLES----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	COMPUTE_RTL_STYLES----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	COMPUTE_RTL_STYLES----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	COMPUTE_RTL_STYLES----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	COMPUTE_RTL_STYLES----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	COMPUTE_RTL_STYLES----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	COMPUTE_RTL_STYLES----parent	0	{\n        &nbsp;&nbsp;paddingLeft:'1px',\n        &nbsp;&nbsp;paddingRight:'1px',\n        &nbsp;&nbsp;display:'flex',\n      }	126	103
+node	COMPUTE_RTL_STYLES----note-5	COMPUTE_RTL_STYLES----parent	156	135
+option	node	COMPUTE_RTL_STYLES----note-5		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	COMPUTE_CSS_CLASSES----parent	root
+option	node	COMPUTE_CSS_CLASSES----parent		spacing.baseValue	24
+option	node	COMPUTE_CSS_CLASSES----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	COMPUTE_CSS_CLASSES----parent		elk.spacing.edgeEdge	20
+option	node	COMPUTE_CSS_CLASSES----parent		spacing.nodeNode	50
+option	node	COMPUTE_CSS_CLASSES----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	COMPUTE_CSS_CLASSES----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	COMPUTE_CSS_CLASSES----parent		elk.layered.mergeEdges	false
+option	node	COMPUTE_CSS_CLASSES----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	COMPUTE_CSS_CLASSES----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	COMPUTE_CSS_CLASSES----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	COMPUTE_CSS_CLASSES----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	COMPUTE_CSS_CLASSES----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	COMPUTE_CSS_CLASSES----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	COMPUTE_CSS_CLASSES----parent	0	{\n       &nbsp;&nbsp;// .f10xn8zz\n       &nbsp;&nbsp;paddingLeft:'1px',\n       &nbsp;&nbsp;// .f136y8j8\n       &nbsp;&nbsp;paddingRight:'1px',\n       &nbsp;&nbsp;// .f22iagw\n       &nbsp;&nbsp;display:'flex'\n     }	126	166
+node	COMPUTE_CSS_CLASSES----note-6	COMPUTE_CSS_CLASSES----parent	156	198
+option	node	COMPUTE_CSS_CLASSES----note-6		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	COMPUTE_CSS_RULES----parent	root
+option	node	COMPUTE_CSS_RULES----parent		spacing.baseValue	24
+option	node	COMPUTE_CSS_RULES----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	COMPUTE_CSS_RULES----parent		elk.spacing.edgeEdge	20
+option	node	COMPUTE_CSS_RULES----parent		spacing.nodeNode	50
+option	node	COMPUTE_CSS_RULES----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	COMPUTE_CSS_RULES----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	COMPUTE_CSS_RULES----parent		elk.layered.mergeEdges	false
+option	node	COMPUTE_CSS_RULES----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	COMPUTE_CSS_RULES----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	COMPUTE_CSS_RULES----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	COMPUTE_CSS_RULES----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	COMPUTE_CSS_RULES----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	COMPUTE_CSS_RULES----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	COMPUTE_CSS_RULES----parent	0	.f10xn8zz {\n       &nbsp;&nbsp;padding-left:1px\n     }\n     .f136y8j8 {\n       &nbsp;&nbsp;padding-right:1px\n     }\n     .f22iagw {\n      &nbsp;&nbsp;display:flex\n     }	115.96875	187
+node	COMPUTE_CSS_RULES----note-7	COMPUTE_CSS_RULES----parent	150	219
+option	node	COMPUTE_CSS_RULES----note-7		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	edge0	root	INVOKE_USE_STYLES	COMPUTE_RTL_STYLES
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	COMPUTE_RTL_STYLES	COMPUTE_CSS_CLASSES
+label	edge	edge1	0		0	0
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	COMPUTE_CSS_CLASSES	COMPUTE_CSS_RULES
+label	edge	edge2	0		0	0
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	COMPUTE_CSS_RULES	INSERT_CSS
+label	edge	edge3	0		0	0
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	INVOKE_USE_STYLES-INVOKE_USE_STYLES----note-4	root	INVOKE_USE_STYLES	INVOKE_USE_STYLES----note-4
+label	edge	INVOKE_USE_STYLES-INVOKE_USE_STYLES----note-4	0		0	0
+option	edge-label	INVOKE_USE_STYLES-INVOKE_USE_STYLES----note-4	0	edgeLabels.inline	true
+option	edge-label	INVOKE_USE_STYLES-INVOKE_USE_STYLES----note-4	0	edgeLabels.placement	CENTER
+edge	COMPUTE_RTL_STYLES-COMPUTE_RTL_STYLES----note-5	root	COMPUTE_RTL_STYLES	COMPUTE_RTL_STYLES----note-5
+label	edge	COMPUTE_RTL_STYLES-COMPUTE_RTL_STYLES----note-5	0		0	0
+option	edge-label	COMPUTE_RTL_STYLES-COMPUTE_RTL_STYLES----note-5	0	edgeLabels.inline	true
+option	edge-label	COMPUTE_RTL_STYLES-COMPUTE_RTL_STYLES----note-5	0	edgeLabels.placement	CENTER
+edge	COMPUTE_CSS_CLASSES-COMPUTE_CSS_CLASSES----note-6	root	COMPUTE_CSS_CLASSES	COMPUTE_CSS_CLASSES----note-6
+label	edge	COMPUTE_CSS_CLASSES-COMPUTE_CSS_CLASSES----note-6	0		0	0
+option	edge-label	COMPUTE_CSS_CLASSES-COMPUTE_CSS_CLASSES----note-6	0	edgeLabels.inline	true
+option	edge-label	COMPUTE_CSS_CLASSES-COMPUTE_CSS_CLASSES----note-6	0	edgeLabels.placement	CENTER
+edge	COMPUTE_CSS_RULES-COMPUTE_CSS_RULES----note-7	root	COMPUTE_CSS_RULES	COMPUTE_CSS_RULES----note-7
+label	edge	COMPUTE_CSS_RULES-COMPUTE_CSS_RULES----note-7	0		0	0
+option	edge-label	COMPUTE_CSS_RULES-COMPUTE_CSS_RULES----note-7	0	edgeLabels.inline	true
+option	edge-label	COMPUTE_CSS_RULES-COMPUTE_CSS_RULES----note-7	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	711.5	1698
+place	INVOKE_USE_STYLES	root	428.9999999999999	12	136	58
+place	COMPUTE_RTL_STYLES	root	325.49999999999994	244	136	58
+place	COMPUTE_CSS_CLASSES	root	220.49999999999994	571	136	58
+place	COMPUTE_CSS_RULES	root	115.49999999999997	996	136	58
+place	INSERT_CSS	root	12	1227	136	37
+place	INVOKE_USE_STYLES----parent	root	501.49999999999994	120	198	249
+place-label	node	INVOKE_USE_STYLES----parent	0	40.671875	5	116.65625	82
+place	INVOKE_USE_STYLES----note-4	INVOKE_USE_STYLES----parent	24	111	150	114
+place	COMPUTE_RTL_STYLES----parent	root	396.49999999999994	419	204	291
+place-label	node	COMPUTE_RTL_STYLES----parent	0	39	5	126	103
+place	COMPUTE_RTL_STYLES----note-5	COMPUTE_RTL_STYLES----parent	24	132	156	135
+place	COMPUTE_CSS_CLASSES----parent	root	291.5	760	204	417
+place-label	node	COMPUTE_CSS_CLASSES----parent	0	39	5	126	166
+place	COMPUTE_CSS_CLASSES----note-6	COMPUTE_CSS_CLASSES----parent	24	195	156	198
+place	COMPUTE_CSS_RULES----parent	root	188	1227	198	459
+place-label	node	COMPUTE_CSS_RULES----parent	0	41.015625	5	115.96875	187
+place	COMPUTE_CSS_RULES----note-7	COMPUTE_CSS_RULES----parent	24	216	150	219
+route	edge0	root	root
+section	edge0	edge0_s0	477.6666666666666,70	393.49999999999994,244	477.6666666666666,90 393.49999999999994,90	INVOKE_USE_STYLES	COMPUTE_RTL_STYLES
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	374.16666666666663,302	288.49999999999994,571	374.16666666666663,389 288.49999999999994,389	COMPUTE_RTL_STYLES	COMPUTE_CSS_CLASSES
+place-label	edge	edge1	0	0	0	0	0
+route	edge2	root	root
+section	edge2	edge2_s0	269.16666666666663,629	183.49999999999997,996	269.16666666666663,730 183.49999999999997,730	COMPUTE_CSS_CLASSES	COMPUTE_CSS_RULES
+place-label	edge	edge2	0	0	0	0	0
+route	edge3	root	root
+section	edge3	edge3_s0	164.16666666666663,1054	80,1227	164.16666666666663,1197 80,1197	COMPUTE_CSS_RULES	INSERT_CSS
+place-label	edge	edge3	0	0	0	0	0
+route	INVOKE_USE_STYLES-INVOKE_USE_STYLES----note-4	root	root
+section	INVOKE_USE_STYLES-INVOKE_USE_STYLES----note-4	INVOKE_USE_STYLES-INVOKE_USE_STYLES----note-4_s0	516.3333333333333,70	600.5,231	516.3333333333333,90 600.5,90 600.5,110	INVOKE_USE_STYLES	INVOKE_USE_STYLES----note-4
+place-label	edge	INVOKE_USE_STYLES-INVOKE_USE_STYLES----note-4	0	0	0	0	0
+route	COMPUTE_RTL_STYLES-COMPUTE_RTL_STYLES----note-5	root	root
+section	COMPUTE_RTL_STYLES-COMPUTE_RTL_STYLES----note-5	COMPUTE_RTL_STYLES-COMPUTE_RTL_STYLES----note-5_s0	412.83333333333326,302	498.49999999999994,551	412.83333333333326,389 498.49999999999994,389 498.49999999999994,409	COMPUTE_RTL_STYLES	COMPUTE_RTL_STYLES----note-5
+place-label	edge	COMPUTE_RTL_STYLES-COMPUTE_RTL_STYLES----note-5	0	0	0	0	0
+route	COMPUTE_CSS_CLASSES-COMPUTE_CSS_CLASSES----note-6	root	root
+section	COMPUTE_CSS_CLASSES-COMPUTE_CSS_CLASSES----note-6	COMPUTE_CSS_CLASSES-COMPUTE_CSS_CLASSES----note-6_s0	307.8333333333333,629	393.5,955	307.8333333333333,730 393.49999999999994,730 393.5,750	COMPUTE_CSS_CLASSES	COMPUTE_CSS_CLASSES----note-6
+place-label	edge	COMPUTE_CSS_CLASSES-COMPUTE_CSS_CLASSES----note-6	0	0	0	0	0
+route	COMPUTE_CSS_RULES-COMPUTE_CSS_RULES----note-7	root	root
+section	COMPUTE_CSS_RULES-COMPUTE_CSS_RULES----note-7	COMPUTE_CSS_RULES-COMPUTE_CSS_RULES----note-7_s0	202.83333333333331,1054	287,1443	202.83333333333331,1197 287,1197 287,1217	COMPUTE_CSS_RULES	COMPUTE_CSS_RULES----note-7
+place-label	edge	COMPUTE_CSS_RULES-COMPUTE_CSS_RULES----note-7	0	0	0	0	0

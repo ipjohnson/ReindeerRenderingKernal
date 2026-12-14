@@ -1,0 +1,70 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source aac3e785756d6453
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	New	root	136	40
+node	Completed	root	136	40
+node	Cancelled	root	136	40
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	New
+label	edge	edge0	0	Order accepted at checkout	196.5625	24
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	New	Completed
+label	edge	edge1	0	Explicit completion	132.5	24
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	New	Cancelled
+label	edge	edge2	0	Explicit cancellation	139.625	24
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Completed	root_end
+label	edge	edge3	0		0	0
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Cancelled	root_end
+label	edge	edge4	0		0	0
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	337.625	400
+place	root_start	root	158	12	14	14
+place	New	root	99.99999999999999	130	136	40
+place	Completed	root	12	274	136	40
+place	Cancelled	root	188	274	136	40
+place	root_end	root	160.9933533668518	374	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	168,26	168,130		root_start	New
+place-label	edge	edge0	0	69.49999999999999	66	196.5625	24
+route	edge1	root	root
+section	edge1	edge1_s0	148.66666666666666,170	80,274	148.66666666666666,190 80,190	New	Completed
+place-label	edge	edge1	0	13.5	210	132.5	24
+route	edge2	root	root
+section	edge2	edge2_s0	187.33333333333331,170	256,274	187.33333333333331,190 256,190	New	Cancelled
+place-label	edge	edge2	0	186	210	139.625	24
+route	edge3	root	root
+section	edge3	edge3_s0	80,314	168.99778445561725,374	80,354 168.99778445561725,354	Completed	root_end
+place-label	edge	edge3	0	0	0	0	0
+route	edge4	root	root
+section	edge4	edge4_s0	256,314	167.00221554438272,374	256,334 167.00221554438272,334	Cancelled	root_end
+place-label	edge	edge4	0	0	0	0	0

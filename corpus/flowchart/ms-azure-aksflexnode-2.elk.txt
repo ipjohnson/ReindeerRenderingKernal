@@ -1,0 +1,88 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 02a10e46bdc714a0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	RP	root	152	45
+node	ARM	root	152	108
+node	K8S	root	152	66
+node	Agent	root	152	66
+node	Host	root	152	45
+node	SideA	root	152	45
+node	SideB	root	152	45
+edge	L_RP_ARM_0	root	RP	ARM
+label	edge	L_RP_ARM_0	0	writes desired state	120.609375	21
+option	edge-label	L_RP_ARM_0	0	edgeLabels.inline	true
+option	edge-label	L_RP_ARM_0	0	edgeLabels.placement	CENTER
+edge	L_RP_K8S_0	root	RP	K8S
+label	edge	L_RP_K8S_0	0	cordon, drain, delete, annotate	189.921875	21
+option	edge-label	L_RP_K8S_0	0	edgeLabels.inline	true
+option	edge-label	L_RP_K8S_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_ARM_0	root	Agent	ARM
+label	edge	L_Agent_ARM_0	0	fetches	45.140625	21
+option	edge-label	L_Agent_ARM_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_ARM_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_K8S_0	root	Agent	K8S
+label	edge	L_Agent_K8S_0	0	watches	51.359375	21
+option	edge-label	L_Agent_K8S_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_K8S_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_Host_0	root	Agent	Host
+label	edge	L_Agent_Host_0	0	reconciles host state	127.625	21
+option	edge-label	L_Agent_Host_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_Host_0	0	edgeLabels.placement	CENTER
+edge	L_Host_SideA_0	root	Host	SideA
+label	edge	L_Host_SideA_0	0		0	0
+option	edge-label	L_Host_SideA_0	0	edgeLabels.inline	true
+option	edge-label	L_Host_SideA_0	0	edgeLabels.placement	CENTER
+edge	L_Host_SideB_0	root	Host	SideB
+label	edge	L_Host_SideB_0	0		0	0
+option	edge-label	L_Host_SideB_0	0	edgeLabels.inline	true
+option	edge-label	L_Host_SideB_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	829.921875	376.9166666666667
+place	RP	root	12	22.49999999999997	152	45
+place	ARM	root	473.921875	11.999999999999972	152	108
+place	K8S	root	473.921875	159.99999999999997	152	66
+place	Agent	root	12	207.91666666666666	152	66
+place	Host	root	473.921875	277.41666666666663	152	45
+place	SideA	root	665.921875	234.91666666666666	152	45
+place	SideB	root	665.921875	319.91666666666663	152	45
+route	L_RP_ARM_0	root	root
+section	L_RP_ARM_0	L_RP_ARM_0_s0	164,40.833333333333314	473.921875,51.333333333333314	184,40.833333333333314 184,24 433.921875,24 433.921875,51.333333333333314	RP	ARM
+place-label	edge	L_RP_ARM_0	0	258.65625	13	120.609375	21
+route	L_RP_K8S_0	root	root
+section	L_RP_K8S_0	L_RP_K8S_0_s0	164,49.16666666666663	473.921875,185.33333333333331	184,49.16666666666663 184,112 453.921875,112 453.921875,185.33333333333331	RP	K8S
+place-label	edge	L_RP_K8S_0	0	224	101	189.921875	21
+route	L_Agent_ARM_0	root	root
+section	L_Agent_ARM_0	L_Agent_ARM_0_s0	164,229.41666666666666	473.921875,80.66666666666663	184,229.41666666666666 184,154 433.921875,154 433.921875,80.66666666666663	Agent	ARM
+place-label	edge	L_Agent_ARM_0	0	296.390625	143	45.140625	21
+route	L_Agent_K8S_0	root	root
+section	L_Agent_K8S_0	L_Agent_K8S_0_s0	164,240.91666666666666	473.921875,200.66666666666663	204,240.91666666666666 204,234.99999999999997 433.921875,234.99999999999997 433.921875,200.66666666666663	Agent	K8S
+place-label	edge	L_Agent_K8S_0	0	293.28125	223.99999999999997	51.359375	21
+route	L_Agent_Host_0	root	root
+section	L_Agent_Host_0	L_Agent_Host_0_s0	164,252.41666666666666	473.921875,299.91666666666663	184,252.41666666666666 184,299.91666666666663	Agent	Host
+place-label	edge	L_Agent_Host_0	0	255.1484375	288.91666666666663	127.625	21
+route	L_Host_SideA_0	root	root
+section	L_Host_SideA_0	L_Host_SideA_0_s0	625.921875,295.75	665.921875,257.41666666666663	645.921875,295.75 645.921875,257.41666666666663	Host	SideA
+place-label	edge	L_Host_SideA_0	0	0	0	0	0
+route	L_Host_SideB_0	root	root
+section	L_Host_SideB_0	L_Host_SideB_0_s0	625.921875,304.0833333333333	665.921875,342.41666666666663	645.921875,304.0833333333333 645.921875,342.41666666666663	Host	SideB
+place-label	edge	L_Host_SideB_0	0	0	0	0	0

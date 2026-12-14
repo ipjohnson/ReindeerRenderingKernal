@@ -1,0 +1,84 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2308232b449ca541
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Project	root	71.46875	81
+node	SourceFile	root	177.703125	135
+node	Function	root	83.109375	81
+node	Class	root	61.359375	81
+node	Interface	root	82.359375	81
+node	Struct	root	64.453125	81
+node	Enum	root	62.890625	81
+node	Symbol	root	157.8828125	156
+node	ImportRelation	root	200.65625	135
+node	CallRelation	root	104.90625	81
+node	InheritanceRelation	root	153.921875	81
+node	ScanStats	root	91.703125	81
+edge	id_Symbol_SourceFile_1	root	Symbol	SourceFile
+label	edge	id_Symbol_SourceFile_1	0	file	17.90625	21
+option	edge-label	id_Symbol_SourceFile_1	0	edgeLabels.inline	true
+option	edge-label	id_Symbol_SourceFile_1	0	edgeLabels.placement	CENTER
+edge	id_CallRelation_Function_2	root	CallRelation	Function
+label	edge	id_CallRelation_Function_2	0	calls	28.015625	21
+option	edge-label	id_CallRelation_Function_2	0	edgeLabels.inline	true
+option	edge-label	id_CallRelation_Function_2	0	edgeLabels.placement	CENTER
+edge	id_InheritanceRelation_Class_3	root	InheritanceRelation	Class
+label	edge	id_InheritanceRelation_Class_3	0	inherits	45.140625	21
+option	edge-label	id_InheritanceRelation_Class_3	0	edgeLabels.inline	true
+option	edge-label	id_InheritanceRelation_Class_3	0	edgeLabels.placement	CENTER
+edge	id_SourceFile_Symbol_4	root	SourceFile	Symbol
+label	edge	id_SourceFile_Symbol_4	0	defines	45.15625	21
+option	edge-label	id_SourceFile_Symbol_4	0	edgeLabels.inline	true
+option	edge-label	id_SourceFile_Symbol_4	0	edgeLabels.placement	CENTER
+edge	id_SourceFile_SourceFile_5	root	SourceFile	SourceFile
+label	edge	id_SourceFile_SourceFile_5	0	imports	45.90625	21
+option	edge-label	id_SourceFile_SourceFile_5	0	edgeLabels.inline	true
+option	edge-label	id_SourceFile_SourceFile_5	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1423.96875	416
+place	Project	root	12	39	71.46875	81
+place	SourceFile	root	193.375	12	177.703125	135
+place	Function	root	992.3359375	248	83.109375	81
+place	Class	root	1172.625	248	61.359375	81
+place	Interface	root	411.078125	39	82.359375	81
+place	Struct	root	533.4375	39	64.453125	81
+place	Enum	root	637.890625	39	62.890625	81
+place	Symbol	root	203.28515625000006	248	157.8828125	156
+place	ImportRelation	root	740.78125	12	200.65625	135
+place	CallRelation	root	981.4375	66	104.90625	81
+place	InheritanceRelation	root	1126.34375	66	153.921875	81
+place	ScanStats	root	1320.265625	39	91.703125	81
+route	id_Symbol_SourceFile_1	root	root
+section	id_Symbol_SourceFile_1	id_Symbol_SourceFile_1_s0	259.24609375000006,248	255.94270833333334,147	259.24609375000006,228 255.94270833333334,228	Symbol	SourceFile
+place-label	edge	id_Symbol_SourceFile_1	0	246.94270833333334	187	17.90625	21
+route	id_CallRelation_Function_2	root	root
+section	id_CallRelation_Function_2	id_CallRelation_Function_2_s0	1033.890625,147	1033.890625,248		CallRelation	Function
+place-label	edge	id_CallRelation_Function_2	0	1019.390625	187	28.015625	21
+route	id_InheritanceRelation_Class_3	root	root
+section	id_InheritanceRelation_Class_3	id_InheritanceRelation_Class_3_s0	1203.3046875,147	1203.3046875,248		InheritanceRelation	Class
+place-label	edge	id_InheritanceRelation_Class_3	0	1180.3046875	187	45.140625	21
+route	id_SourceFile_Symbol_4	root	root
+section	id_SourceFile_Symbol_4	id_SourceFile_Symbol_4_s0	308.5104166666667,147	305.20703125000006,248	308.51041666666674,228 305.20703125000006,228	SourceFile	Symbol
+place-label	edge	id_SourceFile_Symbol_4	0	285.51041666666674	187	45.15625	21
+route	id_SourceFile_SourceFile_5	root	root
+section	id_SourceFile_SourceFile_5	id_SourceFile_SourceFile_5_s0	193.375,61	193.375,98	173.375,61 173.375,98	SourceFile	SourceFile
+place-label	edge	id_SourceFile_SourceFile_5	0	123.46875	69	45.90625	21

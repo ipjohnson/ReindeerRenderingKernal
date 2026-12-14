@@ -1,0 +1,104 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 93821328293cd71d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Lead	root	152	45
+node	Agent	root	152	66
+node	Tools	root	152	45
+node	Sales	root	152	66
+node	Support	root	152	66
+node	Search	root	152	45
+node	Draft	root	152	45
+node	Human	root	152	66
+edge	L_Lead_Agent_0	root	Lead	Agent
+label	edge	L_Lead_Agent_0	0		0	0
+option	edge-label	L_Lead_Agent_0	0	edgeLabels.inline	true
+option	edge-label	L_Lead_Agent_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_Tools_0	root	Agent	Tools
+label	edge	L_Agent_Tools_0	0		0	0
+option	edge-label	L_Agent_Tools_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_Tools_0	0	edgeLabels.placement	CENTER
+edge	L_Tools_Sales_0	root	Tools	Sales
+label	edge	L_Tools_Sales_0	0		0	0
+option	edge-label	L_Tools_Sales_0	0	edgeLabels.inline	true
+option	edge-label	L_Tools_Sales_0	0	edgeLabels.placement	CENTER
+edge	L_Tools_Support_0	root	Tools	Support
+label	edge	L_Tools_Support_0	0		0	0
+option	edge-label	L_Tools_Support_0	0	edgeLabels.inline	true
+option	edge-label	L_Tools_Support_0	0	edgeLabels.placement	CENTER
+edge	L_Tools_Search_0	root	Tools	Search
+label	edge	L_Tools_Search_0	0		0	0
+option	edge-label	L_Tools_Search_0	0	edgeLabels.inline	true
+option	edge-label	L_Tools_Search_0	0	edgeLabels.placement	CENTER
+edge	L_Sales_Draft_0	root	Sales	Draft
+label	edge	L_Sales_Draft_0	0		0	0
+option	edge-label	L_Sales_Draft_0	0	edgeLabels.inline	true
+option	edge-label	L_Sales_Draft_0	0	edgeLabels.placement	CENTER
+edge	L_Support_Draft_0	root	Support	Draft
+label	edge	L_Support_Draft_0	0		0	0
+option	edge-label	L_Support_Draft_0	0	edgeLabels.inline	true
+option	edge-label	L_Support_Draft_0	0	edgeLabels.placement	CENTER
+edge	L_Search_Draft_0	root	Search	Draft
+label	edge	L_Search_Draft_0	0		0	0
+option	edge-label	L_Search_Draft_0	0	edgeLabels.inline	true
+option	edge-label	L_Search_Draft_0	0	edgeLabels.placement	CENTER
+edge	L_Draft_Human_0	root	Draft	Human
+label	edge	L_Draft_Human_0	0		0	0
+option	edge-label	L_Draft_Human_0	0	edgeLabels.inline	true
+option	edge-label	L_Draft_Human_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1136	281
+place	Lead	root	12	128.5	152	45
+place	Agent	root	204	118	152	66
+place	Tools	root	396	128.5	152	45
+place	Sales	root	588	12	152	66
+place	Support	root	588	118	152	66
+place	Search	root	588	224	152	45
+place	Draft	root	780	128.5	152	45
+place	Human	root	972	118	152	66
+route	L_Lead_Agent_0	root	root
+section	L_Lead_Agent_0	L_Lead_Agent_0_s0	164,151	204,151		Lead	Agent
+place-label	edge	L_Lead_Agent_0	0	0	0	0	0
+route	L_Agent_Tools_0	root	root
+section	L_Agent_Tools_0	L_Agent_Tools_0_s0	356,151	396,151		Agent	Tools
+place-label	edge	L_Agent_Tools_0	0	0	0	0	0
+route	L_Tools_Sales_0	root	root
+section	L_Tools_Sales_0	L_Tools_Sales_0_s0	548,144.75	588,45	568,144.75 568,45	Tools	Sales
+place-label	edge	L_Tools_Sales_0	0	0	0	0	0
+route	L_Tools_Support_0	root	root
+section	L_Tools_Support_0	L_Tools_Support_0_s0	548,151	588,151		Tools	Support
+place-label	edge	L_Tools_Support_0	0	0	0	0	0
+route	L_Tools_Search_0	root	root
+section	L_Tools_Search_0	L_Tools_Search_0_s0	548,157.25	588,246.5	568,157.25 568,246.5	Tools	Search
+place-label	edge	L_Tools_Search_0	0	0	0	0	0
+route	L_Sales_Draft_0	root	root
+section	L_Sales_Draft_0	L_Sales_Draft_0_s0	740,45	780,144.75	760,45 760,144.75	Sales	Draft
+place-label	edge	L_Sales_Draft_0	0	0	0	0	0
+route	L_Support_Draft_0	root	root
+section	L_Support_Draft_0	L_Support_Draft_0_s0	740,151	780,151		Support	Draft
+place-label	edge	L_Support_Draft_0	0	0	0	0	0
+route	L_Search_Draft_0	root	root
+section	L_Search_Draft_0	L_Search_Draft_0_s0	740,246.5	780,157.25	760,246.5 760,157.25	Search	Draft
+place-label	edge	L_Search_Draft_0	0	0	0	0	0
+route	L_Draft_Human_0	root	root
+section	L_Draft_Human_0	L_Draft_Human_0_s0	932,151	972,151		Draft	Human
+place-label	edge	L_Draft_Human_0	0	0	0	0	0

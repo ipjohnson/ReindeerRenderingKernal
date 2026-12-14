@@ -1,0 +1,295 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5e7ee179e29ce118
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Results	root
+option	node	Results		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Results		nodeSize.minimum	(54.6875, 0)
+option	node	Results		spacing.baseValue	24
+option	node	Results		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Results		elk.spacing.edgeEdge	20
+option	node	Results		spacing.nodeNode	50
+option	node	Results		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Results		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Results		elk.layered.mergeEdges	false
+option	node	Results		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Results		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Results		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Results		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Results		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Results		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Results	0	Results	46.6875	19
+node	RR	Results	152	45
+option	node	RR		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SW	Results	152	45
+option	node	SW		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Tools	root
+option	node	Tools		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Tools		nodeSize.minimum	(74.671875, 0)
+option	node	Tools		spacing.baseValue	24
+option	node	Tools		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Tools		elk.spacing.edgeEdge	20
+option	node	Tools		spacing.nodeNode	50
+option	node	Tools		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Tools		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Tools		elk.layered.mergeEdges	false
+option	node	Tools		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Tools		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Tools		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Tools		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Tools		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Tools		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Tools	0	Tool Types	66.671875	19
+node	BT	Tools	152	45
+option	node	BT		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	HT	Tools	152	45
+option	node	HT		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Actions	root
+option	node	Actions		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Actions		nodeSize.minimum	(53.921875, 0)
+option	node	Actions		spacing.baseValue	24
+option	node	Actions		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Actions		elk.spacing.edgeEdge	20
+option	node	Actions		spacing.nodeNode	50
+option	node	Actions		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Actions		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Actions		elk.layered.mergeEdges	false
+option	node	Actions		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Actions		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Actions		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Actions		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Actions		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Actions		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Actions	0	Actions	45.921875	19
+node	AS	Actions	152	45
+option	node	AS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	TE	Actions	152	45
+option	node	TE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AP	Actions	152	45
+option	node	AP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Handlers	root
+option	node	Handlers		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Handlers		nodeSize.minimum	(103.71875, 0)
+option	node	Handlers		spacing.baseValue	24
+option	node	Handlers		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Handlers		elk.spacing.edgeEdge	20
+option	node	Handlers		spacing.nodeNode	50
+option	node	Handlers		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Handlers		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Handlers		elk.layered.mergeEdges	false
+option	node	Handlers		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Handlers		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Handlers		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Handlers		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Handlers		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Handlers		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Handlers	0	Event Handlers	95.71875	19
+node	SU	Handlers	167.890625	45
+option	node	SU		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	FC	Handlers	195.375	45
+option	node	FC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AD	Handlers	212.765625	45
+option	node	AD		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Events	root
+option	node	Events		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Events		nodeSize.minimum	(78.84375, 0)
+option	node	Events		spacing.baseValue	24
+option	node	Events		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Events		elk.spacing.edgeEdge	20
+option	node	Events		spacing.nodeNode	50
+option	node	Events		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Events		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Events		elk.layered.mergeEdges	false
+option	node	Events		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Events		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Events		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Events		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Events		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Events		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Events	0	Event Loop	70.84375	19
+node	HE	Events	152	45
+option	node	HE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Orchestrator	root
+option	node	Orchestrator		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Orchestrator		nodeSize.minimum	(111.484375, 0)
+option	node	Orchestrator		spacing.baseValue	24
+option	node	Orchestrator		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Orchestrator		elk.spacing.edgeEdge	20
+option	node	Orchestrator		spacing.nodeNode	50
+option	node	Orchestrator		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Orchestrator		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Orchestrator		elk.layered.mergeEdges	false
+option	node	Orchestrator		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Orchestrator		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Orchestrator		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Orchestrator		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Orchestrator		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Orchestrator		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Orchestrator	0	LiveOrchestrator	103.484375	19
+node	VA	Orchestrator	152	45
+node	TR	Orchestrator	152	45
+node	HM	Orchestrator	152	45
+node	MM	Orchestrator	152	45
+node	Transport	root
+option	node	Transport		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Transport		nodeSize.minimum	(147.296875, 0)
+option	node	Transport		spacing.baseValue	24
+option	node	Transport		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Transport		elk.spacing.edgeEdge	20
+option	node	Transport		spacing.nodeNode	50
+option	node	Transport		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Transport		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Transport		elk.layered.mergeEdges	false
+option	node	Transport		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Transport		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Transport		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Transport		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Transport		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Transport		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Transport	0	Bidirectional Transport	139.296875	19
+node	IO	Transport	152	45
+node	VL	Transport	152	66
+option	node	VL		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_IO_VL_0	root	IO	VL
+label	edge	L_IO_VL_0	0		0	0
+option	edge-label	L_IO_VL_0	0	edgeLabels.inline	true
+option	edge-label	L_IO_VL_0	0	edgeLabels.placement	CENTER
+edge	L_VL_Orchestrator_0	root	VL	Orchestrator
+label	edge	L_VL_Orchestrator_0	0		0	0
+option	edge-label	L_VL_Orchestrator_0	0	edgeLabels.inline	true
+option	edge-label	L_VL_Orchestrator_0	0	edgeLabels.placement	CENTER
+edge	L_Orchestrator_HE_0	root	Orchestrator	HE
+label	edge	L_Orchestrator_HE_0	0		0	0
+option	edge-label	L_Orchestrator_HE_0	0	edgeLabels.inline	true
+option	edge-label	L_Orchestrator_HE_0	0	edgeLabels.placement	CENTER
+edge	L_HE_SU_0	root	HE	SU
+label	edge	L_HE_SU_0	0		0	0
+option	edge-label	L_HE_SU_0	0	edgeLabels.inline	true
+option	edge-label	L_HE_SU_0	0	edgeLabels.placement	CENTER
+edge	L_SU_AS_0	root	SU	AS
+label	edge	L_SU_AS_0	0		0	0
+option	edge-label	L_SU_AS_0	0	edgeLabels.inline	true
+option	edge-label	L_SU_AS_0	0	edgeLabels.placement	CENTER
+edge	L_HE_FC_0	root	HE	FC
+label	edge	L_HE_FC_0	0		0	0
+option	edge-label	L_HE_FC_0	0	edgeLabels.inline	true
+option	edge-label	L_HE_FC_0	0	edgeLabels.placement	CENTER
+edge	L_FC_TE_0	root	FC	TE
+label	edge	L_FC_TE_0	0		0	0
+option	edge-label	L_FC_TE_0	0	edgeLabels.inline	true
+option	edge-label	L_FC_TE_0	0	edgeLabels.placement	CENTER
+edge	L_HE_AD_0	root	HE	AD
+label	edge	L_HE_AD_0	0		0	0
+option	edge-label	L_HE_AD_0	0	edgeLabels.inline	true
+option	edge-label	L_HE_AD_0	0	edgeLabels.placement	CENTER
+edge	L_AD_AP_0	root	AD	AP
+label	edge	L_AD_AP_0	0		0	0
+option	edge-label	L_AD_AP_0	0	edgeLabels.inline	true
+option	edge-label	L_AD_AP_0	0	edgeLabels.placement	CENTER
+edge	L_TE_BT_0	root	TE	BT
+label	edge	L_TE_BT_0	0		0	0
+option	edge-label	L_TE_BT_0	0	edgeLabels.inline	true
+option	edge-label	L_TE_BT_0	0	edgeLabels.placement	CENTER
+edge	L_BT_RR_0	root	BT	RR
+label	edge	L_BT_RR_0	0		0	0
+option	edge-label	L_BT_RR_0	0	edgeLabels.inline	true
+option	edge-label	L_BT_RR_0	0	edgeLabels.placement	CENTER
+edge	L_TE_HT_0	root	TE	HT
+label	edge	L_TE_HT_0	0		0	0
+option	edge-label	L_TE_HT_0	0	edgeLabels.inline	true
+option	edge-label	L_TE_HT_0	0	edgeLabels.placement	CENTER
+edge	L_HT_SW_0	root	HT	SW
+label	edge	L_HT_SW_0	0		0	0
+option	edge-label	L_HT_SW_0	0	edgeLabels.inline	true
+option	edge-label	L_HT_SW_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	830	1273
+place	Results	root	202.78125000000003	1144	402	117
+place-label	node	Results	0	177.65625	5	46.6875	19
+place	RR	Results	24	48	152	45
+place	SW	Results	226	48	152	45
+place	Tools	root	202.78125000000003	967	402	117
+place-label	node	Tools	0	167.6640625	5	66.671875	19
+place	BT	Tools	24	48	152	45
+place	HT	Tools	226	48	152	45
+place	Actions	root	101.78125000000003	790	604	117
+place-label	node	Actions	0	279.0390625	5	45.921875	19
+place	AS	Actions	24	48	152	45
+place	TE	Actions	226	48	152	45
+place	AP	Actions	428	48	152	45
+place	Handlers	root	52.98437500000003	613	724.03125	117
+place-label	node	Handlers	0	314.15625	5	95.71875	19
+place	SU	Handlers	24	48	167.890625	45
+place	FC	Handlers	241.890625	48	195.375	45
+place	AD	Handlers	487.265625	48	212.765625	45
+place	Events	root	315	436	200	117
+place-label	node	Events	0	64.578125	5	70.84375	19
+place	HE	Events	24	48	152	45
+place	Orchestrator	root	12	269	806	117
+place-label	node	Orchestrator	0	351.2578125	5	103.484375	19
+place	VA	Orchestrator	226	48	152	45
+place	TR	Orchestrator	428	48	152	45
+place	HM	Orchestrator	24	48	152	45
+place	MM	Orchestrator	630	48	152	45
+place	Transport	root	315	12	200	207
+place-label	node	Transport	0	30.3515625	5	139.296875	19
+place	IO	Transport	24	48	152	45
+place	VL	Transport	24	117	152	66
+route	L_IO_VL_0	root	Transport
+section	L_IO_VL_0	L_IO_VL_0_s0	99.99999999999999,93	99.99999999999999,117		IO	VL
+place-label	edge	L_IO_VL_0	0	0	0	0	0
+route	L_VL_Orchestrator_0	root	root
+section	L_VL_Orchestrator_0	L_VL_Orchestrator_0_s0	415,195	415,269	415,229	VL	Orchestrator
+place-label	edge	L_VL_Orchestrator_0	0	0	0	0	0
+route	L_Orchestrator_HE_0	root	root
+section	L_Orchestrator_HE_0	L_Orchestrator_HE_0_s0	415,386	415,484	415,426	Orchestrator	HE
+place-label	edge	L_Orchestrator_HE_0	0	0	0	0	0
+route	L_HE_SU_0	root	root
+section	L_HE_SU_0	L_HE_SU_0_s0	382.4,529	160.9296875,661	382.4,563 382.4,583 160.9296875,583 160.9296875,603	HE	SU
+place-label	edge	L_HE_SU_0	0	0	0	0	0
+route	L_SU_AS_0	root	root
+section	L_SU_AS_0	L_SU_AS_0_s0	160.9296875,706	201.78125,838	160.92968750000003,740 160.92968750000003,760 201.78125000000003,760 201.78125000000003,780	SU	AS
+place-label	edge	L_SU_AS_0	0	0	0	0	0
+route	L_HE_FC_0	root	root
+section	L_HE_FC_0	L_HE_FC_0_s0	415,529	392.5625,661	415,563 415,583 392.5625,583 392.5625,603	HE	FC
+place-label	edge	L_HE_FC_0	0	0	0	0	0
+route	L_FC_TE_0	root	root
+section	L_FC_TE_0	L_FC_TE_0_s0	392.5625,706	403.78125,838	392.5625,740 392.5625,760 403.78125,760 403.78125,780	FC	TE
+place-label	edge	L_FC_TE_0	0	0	0	0	0
+route	L_HE_AD_0	root	root
+section	L_HE_AD_0	L_HE_AD_0_s0	447.59999999999997,529	646.6328125,661	447.5999999999999,563 447.5999999999999,583 646.6328125,583 646.6328125,603	HE	AD
+place-label	edge	L_HE_AD_0	0	0	0	0	0
+route	L_AD_AP_0	root	root
+section	L_AD_AP_0	L_AD_AP_0_s0	646.6328125,706	605.78125,838	646.6328125,740 646.6328125,760 605.78125,760 605.78125,780	AD	AP
+place-label	edge	L_AD_AP_0	0	0	0	0	0
+route	L_TE_BT_0	root	root
+section	L_TE_BT_0	L_TE_BT_0_s0	382.04791666666665,883	302.78125,1015	382.04791666666665,917 382.04791666666665,937 302.78125,937 302.78125,957	TE	BT
+place-label	edge	L_TE_BT_0	0	0	0	0	0
+route	L_BT_RR_0	root	root
+section	L_BT_RR_0	L_BT_RR_0_s0	302.78125,1060	302.78125,1192	302.78125,1094 302.78125,1134	BT	RR
+place-label	edge	L_BT_RR_0	0	0	0	0	0
+route	L_TE_HT_0	root	root
+section	L_TE_HT_0	L_TE_HT_0_s0	425.51458333333335,883	504.78125,1015	425.51458333333323,917 425.51458333333323,937 504.78125,937 504.78125,957	TE	HT
+place-label	edge	L_TE_HT_0	0	0	0	0	0
+route	L_HT_SW_0	root	root
+section	L_HT_SW_0	L_HT_SW_0_s0	504.78125,1060	504.78125,1192	504.78125,1094 504.78125,1134	HT	SW
+place-label	edge	L_HT_SW_0	0	0	0	0	0

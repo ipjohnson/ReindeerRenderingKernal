@@ -1,0 +1,167 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e09c24747e3b1204
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	AddressCaches	root
+option	node	AddressCaches		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AddressCaches		nodeSize.minimum	(106.828125, 0)
+option	node	AddressCaches		spacing.baseValue	24
+option	node	AddressCaches		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AddressCaches		elk.spacing.edgeEdge	20
+option	node	AddressCaches		spacing.nodeNode	50
+option	node	AddressCaches		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AddressCaches		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AddressCaches		elk.layered.mergeEdges	false
+option	node	AddressCaches		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AddressCaches		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AddressCaches		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AddressCaches		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AddressCaches		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AddressCaches		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AddressCaches	0	AddressCaches	98.828125	19
+node	GAC1	AddressCaches	200.875	45
+option	node	GAC1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	GACN	AddressCaches	203.1875	45
+option	node	GACN		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CDB_account	root
+option	node	CDB_account		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CDB_account		nodeSize.minimum	(94.390625, 0)
+option	node	CDB_account		spacing.baseValue	24
+option	node	CDB_account		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CDB_account		elk.spacing.edgeEdge	20
+option	node	CDB_account		spacing.nodeNode	50
+option	node	CDB_account		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CDB_account		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CDB_account		elk.layered.mergeEdges	false
+option	node	CDB_account		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CDB_account		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CDB_account		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CDB_account		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CDB_account		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	CDB_account		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	CDB_account	0	CDB_account	86.390625	19
+node	CDB_Account_RegionN	CDB_account
+option	node	CDB_Account_RegionN		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CDB_Account_RegionN		nodeSize.minimum	(158.203125, 0)
+option	node	CDB_Account_RegionN		spacing.baseValue	24
+option	node	CDB_Account_RegionN		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CDB_Account_RegionN		elk.spacing.edgeEdge	20
+option	node	CDB_Account_RegionN		spacing.nodeNode	50
+option	node	CDB_Account_RegionN		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CDB_Account_RegionN		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CDB_Account_RegionN		elk.layered.mergeEdges	false
+option	node	CDB_Account_RegionN		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CDB_Account_RegionN		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CDB_Account_RegionN		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CDB_Account_RegionN		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CDB_Account_RegionN		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	CDB_Account_RegionN		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	CDB_Account_RegionN	0	CDB_Account_RegionN	150.203125	19
+node	CDBRN_GW	CDB_Account_RegionN	209.765625	54
+option	node	CDBRN_GW		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CDBRN_BE	CDB_Account_RegionN	211.3125	54
+option	node	CDBRN_BE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CDB_Account_Region1	CDB_account
+option	node	CDB_Account_Region1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CDB_Account_Region1		nodeSize.minimum	(155.875, 0)
+option	node	CDB_Account_Region1		spacing.baseValue	24
+option	node	CDB_Account_Region1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CDB_Account_Region1		elk.spacing.edgeEdge	20
+option	node	CDB_Account_Region1		spacing.nodeNode	50
+option	node	CDB_Account_Region1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CDB_Account_Region1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CDB_Account_Region1		elk.layered.mergeEdges	false
+option	node	CDB_Account_Region1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CDB_Account_Region1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CDB_Account_Region1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CDB_Account_Region1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CDB_Account_Region1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	CDB_Account_Region1		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	CDB_Account_Region1	0	CDB_Account_Region1	147.875	19
+node	CDBR1_GW	CDB_Account_Region1	209.765625	54
+option	node	CDBR1_GW		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CDBR1_BE	CDB_Account_Region1	209	54
+option	node	CDBR1_BE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CDB_Account_Endpoint	CDB_account
+option	node	CDB_Account_Endpoint		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CDB_Account_Endpoint		nodeSize.minimum	(159, 0)
+option	node	CDB_Account_Endpoint		spacing.baseValue	24
+option	node	CDB_Account_Endpoint		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CDB_Account_Endpoint		elk.spacing.edgeEdge	20
+option	node	CDB_Account_Endpoint		spacing.nodeNode	50
+option	node	CDB_Account_Endpoint		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CDB_Account_Endpoint		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CDB_Account_Endpoint		elk.layered.mergeEdges	false
+option	node	CDB_Account_Endpoint		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CDB_Account_Endpoint		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CDB_Account_Endpoint		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CDB_Account_Endpoint		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CDB_Account_Endpoint		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	CDB_Account_Endpoint	0	CDB_Account_Endpoint	151	19
+node	CDB_EP	CDB_Account_Endpoint	164	54
+edge	L_GAC1_CDBR1_GW_0	root	GAC1	CDBR1_GW
+label	edge	L_GAC1_CDBR1_GW_0	0	NonBlockingAsyncCache	157.203125	21
+option	edge-label	L_GAC1_CDBR1_GW_0	0	edgeLabels.inline	true
+option	edge-label	L_GAC1_CDBR1_GW_0	0	edgeLabels.placement	CENTER
+edge	L_GAC1_CDBR1_BE_0	root	GAC1	CDBR1_BE
+label	edge	L_GAC1_CDBR1_BE_0	0		0	0
+option	edge-label	L_GAC1_CDBR1_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_GAC1_CDBR1_BE_0	0	edgeLabels.placement	CENTER
+edge	L_GACN_CDBRN_GW_0	root	GACN	CDBRN_GW
+label	edge	L_GACN_CDBRN_GW_0	0	NonBlockingAsyncCache	157.203125	21
+option	edge-label	L_GACN_CDBRN_GW_0	0	edgeLabels.inline	true
+option	edge-label	L_GACN_CDBRN_GW_0	0	edgeLabels.placement	CENTER
+edge	L_GACN_CDBRN_BE_0	root	GACN	CDBRN_BE
+label	edge	L_GACN_CDBRN_BE_0	0		0	0
+option	edge-label	L_GACN_CDBRN_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_GACN_CDBRN_BE_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	929.703125	782
+place	AddressCaches	root	12	297	311.1875	212
+place-label	node	AddressCaches	0	106.1796875	5	98.828125	19
+place	GAC1	AddressCaches	26.3125	48	200.875	45
+place	GACN	AddressCaches	24	143	203.1875	45
+place	CDB_account	root	600.390625	12	317.3125	758
+place-label	node	CDB_account	0	115.4609375	5	86.390625	19
+place	CDB_Account_RegionN	CDB_account	34	504	259.3125	230
+place-label	node	CDB_Account_RegionN	0	54.5546875	5	150.203125	19
+place	CDBRN_GW	CDB_Account_RegionN	24	48	209.765625	54
+place	CDBRN_BE	CDB_Account_RegionN	24	152	211.3125	54
+place	CDB_Account_Region1	CDB_account	34	48	257.765625	230
+place-label	node	CDB_Account_Region1	0	54.9453125	5	147.875	19
+place	CDBR1_GW	CDB_Account_Region1	24	48	209.765625	54
+place	CDBR1_BE	CDB_Account_Region1	24	152	209	54
+place	CDB_Account_Endpoint	CDB_account	52.65625	328	212	126
+place-label	node	CDB_Account_Endpoint	0	30.5	5	151	19
+place	CDB_EP	CDB_Account_Endpoint	24	48	164	54
+route	L_GAC1_CDBR1_GW_0	root	root
+section	L_GAC1_CDBR1_GW_0	L_GAC1_CDBR1_GW_0_s0	239.1875,363.6	658.390625,135	269.1875,363.6 269.1875,361.5 333.1875,361.5 353.1875,361.5 353.1875,171.5 570.390625,171.5 570.390625,135 590.390625,135 624.390625,135	GAC1	CDBR1_GW
+place-label	edge	L_GAC1_CDBR1_GW_0	0	393.1875	160.5	157.203125	21
+route	L_GAC1_CDBR1_BE_0	root	root
+section	L_GAC1_CDBR1_BE_0	L_GAC1_CDBR1_BE_0_s0	239.1875,371.4	658.390625,239	269.1875,371.4 269.1875,373.5 333.1875,373.5 373.1875,373.5 373.1875,239 471.7890625,239 590.390625,239 624.390625,239	GAC1	CDBR1_BE
+place-label	edge	L_GAC1_CDBR1_BE_0	0	0	0	0	0
+route	L_GACN_CDBRN_GW_0	root	root
+section	L_GACN_CDBRN_GW_0	L_GACN_CDBRN_GW_0_s0	239.1875,458.6	658.390625,591	269.1875,458.6 269.1875,456.5 333.1875,456.5 373.1875,456.5 373.1875,591 590.390625,591 624.390625,591	GACN	CDBRN_GW
+place-label	edge	L_GACN_CDBRN_GW_0	0	393.1875	580	157.203125	21
+route	L_GACN_CDBRN_BE_0	root	root
+section	L_GACN_CDBRN_BE_0	L_GACN_CDBRN_BE_0_s0	239.1875,466.4	658.390625,695	269.1875,466.4 269.1875,468.5 333.1875,468.5 353.1875,468.5 353.1875,658.5 471.7890625,658.5 570.390625,658.5 570.390625,695 590.390625,695 624.390625,695	GACN	CDBRN_BE
+place-label	edge	L_GACN_CDBRN_BE_0	0	0	0	0	0

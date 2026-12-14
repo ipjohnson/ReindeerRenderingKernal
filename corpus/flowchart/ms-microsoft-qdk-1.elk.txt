@@ -1,0 +1,115 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 79b484768ed80fd7
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Proxy	root
+option	node	Proxy		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Proxy		nodeSize.minimum	(179.953125, 0)
+option	node	Proxy		spacing.baseValue	24
+option	node	Proxy		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Proxy		elk.spacing.edgeEdge	20
+option	node	Proxy		spacing.nodeNode	50
+option	node	Proxy		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Proxy		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Proxy		elk.layered.mergeEdges	false
+option	node	Proxy		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Proxy		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Proxy		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Proxy		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Proxy		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Proxy		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Proxy	0	proxy (rootless egress only)	171.953125	19
+node	PR	Proxy	152	45
+option	node	PR		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SQ	Proxy	152	45
+option	node	SQ		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Agent	root
+option	node	Agent		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Agent		nodeSize.minimum	(124.734375, 0)
+option	node	Agent		spacing.baseValue	24
+option	node	Agent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Agent		elk.spacing.edgeEdge	20
+option	node	Agent		spacing.nodeNode	50
+option	node	Agent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Agent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Agent		elk.layered.mergeEdges	false
+option	node	Agent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Agent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Agent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Agent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Agent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Agent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Agent	0	agent (no network)	116.734375	19
+node	A	Agent	152	45
+node	AR	Agent	152	45
+option	node	AR		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	S	root	144	127.148681640625
+option	node	S		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Internet	root	152	45
+option	node	Internet		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_A_AR_0	root	A	AR
+label	edge	L_A_AR_0	0	127.0.0.1:3128	93.421875	21
+option	edge-label	L_A_AR_0	0	edgeLabels.inline	true
+option	edge-label	L_A_AR_0	0	edgeLabels.placement	CENTER
+edge	L_AR_S_0	root	AR	S
+label	edge	L_AR_S_0	0		0	0
+option	edge-label	L_AR_S_0	0	edgeLabels.inline	true
+option	edge-label	L_AR_S_0	0	edgeLabels.placement	CENTER
+edge	L_PR_SQ_0	root	PR	SQ
+label	edge	L_PR_SQ_0	0	127.0.0.1:3128	93.421875	21
+option	edge-label	L_PR_SQ_0	0	edgeLabels.inline	true
+option	edge-label	L_PR_SQ_0	0	edgeLabels.placement	CENTER
+edge	L_S_PR_0	root	S	PR
+label	edge	L_S_PR_0	0		0	0
+option	edge-label	L_S_PR_0	0	edgeLabels.inline	true
+option	edge-label	L_S_PR_0	0	edgeLabels.placement	CENTER
+edge	L_SQ_Internet_0	root	SQ	Internet
+label	edge	L_SQ_Internet_0	0		0	0
+option	edge-label	L_SQ_Internet_0	0	edgeLabels.inline	true
+option	edge-label	L_SQ_Internet_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1456.84375	158.0743408203125
+place	Proxy	root	749.421875	12	493.421875	117
+place-label	node	Proxy	0	160.734375	5	171.953125	19
+place	PR	Proxy	24	48	152	45
+place	SQ	Proxy	317.421875	48	152	45
+place	Agent	root	12	12	493.421875	117
+place-label	node	Agent	0	188.34375	5	116.734375	19
+place	A	Agent	24	48	152	45
+place	AR	Agent	317.421875	48	152	45
+place	S	root	555.421875	18.9256591796875	144	127.148681640625
+place	Internet	root	1292.84375	60	152	45
+route	L_A_AR_0	root	Agent
+section	L_A_AR_0	L_A_AR_0_s0	176,70.5	317.421875,70.5		A	AR
+place-label	edge	L_A_AR_0	0	200	59.5	93.421875	21
+route	L_AR_S_0	root	root
+section	L_AR_S_0	L_AR_S_0_s0	481.421875,82.5	555.421875,82.5	515.421875,82.5	AR	S
+place-label	edge	L_AR_S_0	0	0	0	0	0
+route	L_PR_SQ_0	root	Proxy
+section	L_PR_SQ_0	L_PR_SQ_0_s0	176,70.5	317.421875,70.5		PR	SQ
+place-label	edge	L_PR_SQ_0	0	200	59.5	93.421875	21
+route	L_S_PR_0	root	root
+section	L_S_PR_0	L_S_PR_0_s0	699.421875,82.5	773.421875,82.5	739.421875,82.5	S	PR
+place-label	edge	L_S_PR_0	0	0	0	0	0
+route	L_SQ_Internet_0	root	root
+section	L_SQ_Internet_0	L_SQ_Internet_0_s0	1218.84375,82.5	1292.84375,82.5	1252.84375,82.5	SQ	Internet
+place-label	edge	L_SQ_Internet_0	0	0	0	0	0

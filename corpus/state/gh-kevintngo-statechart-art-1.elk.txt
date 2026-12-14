@@ -1,0 +1,119 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 759144b0745013d6
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	s0	root	136	37
+node	s1	root	136	37
+option	node	s1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	s2	root
+option	node	s2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	s2		nodeSize.minimum	(39.15625, 0)
+option	node	s2		spacing.baseValue	24
+option	node	s2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	s2		elk.spacing.edgeEdge	20
+option	node	s2		spacing.nodeNode	50
+option	node	s2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	s2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	s2		elk.layered.mergeEdges	false
+option	node	s2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	s2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	s2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	s2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	s2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	s2		elk.algorithm	elk.layered
+option	node	s2		elk.direction	DOWN
+option	node	s2		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	s2	0	open	31.15625	19
+node	s3	s2	136	37
+option	node	s3		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	s4	s2	136	37
+node	s5	s2	136	37
+node	s6	root	136	37
+option	node	s6		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	root_start	root	14	14
+edge	edge0	root	root_start	s0
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	s0	s1
+label	edge	edge1	0	7 am	31.125	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	s1	s3
+label	edge	edge2	0	tea and pearls ready	127.640625	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	s3	s6
+label	edge	edge3	0	9 pm [if quiet]	84.046875	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	s3	s4
+label	edge	edge4	0	people come in	94.953125	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	s4	s5
+label	edge	edge5	0	school's out	73.5	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	s6	s0
+label	edge	edge6	0	till counted	66.9375	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	s5	s3
+label	edge	edge7	0	it calms down	84.8125	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	429.58593749999994	905
+place	s0	root	241.58593749999997	66	136	37
+place	s1	root	170.81249999999997	204	136	37
+place	s2	root	12	352	342.8125	393
+place-label	node	s2	0	155.828125	5	31.15625	19
+place	s3	s2	158.81249999999997	48	136	37
+place	s4	s2	158.81249999999997	190	136	37
+place	s5	s2	59.456249999999955	332	136	37
+place	s6	root	281.58593749999994	856	136	37
+place	root_start	root	299.58593749999994	12	14	14
+route	edge0	root	root
+section	edge0	edge0_s0	309.58593749999994,26	309.58593749999994,66		root_start	s0
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	290.25260416666663,103	238.81249999999997,204	290.25260416666663,123 238.81249999999997,123	s0	s1
+place-label	edge	edge1	0	222.81249999999997	143	31.125	21
+route	edge2	root	root
+section	edge2	edge2_s0	238.81249999999997,241	238.81249999999997,400	238.81249999999997,342	s1	s3
+place-label	edge	edge2	0	174.81249999999997	281	127.640625	21
+route	edge3	root	root
+section	edge3	edge3_s0	267.41249999999997,437	330.25260416666663,856	267.41249999999997,467 318.8125,467 318.8125,755 318.8125,836 330.25260416666663,836	s3	s6
+place-label	edge	edge3	0	276.3125	795	84.046875	21
+route	edge4	root	s2
+section	edge4	edge4_s0	226.81249999999997,85	226.81249999999997,190		s3	s4
+place-label	edge	edge4	0	179.31249999999997	145	94.953125	21
+route	edge5	root	s2
+section	edge5	edge5_s0	226.81249999999997,227	146.52291666666662,332	226.81249999999997,302 146.52291666666662,302	s4	s5
+place-label	edge	edge5	0	189.81249999999997	251	73.5	21
+route	edge6	root	root
+section	edge6	edge6_s0	368.9192708333333,856	328.9192708333333,103	368.9192708333333,836 380.359375,836 380.359375,805.5 380.359375,548.5 380.359375,222.5 380.359375,153.5 380.359375,123 328.9192708333333,123	s6	s0
+place-label	edge	edge6	0	346.859375	281	66.9375	21
+route	edge7	root	s2
+section	edge7	edge7_s0	108.38958333333329,332	198.21249999999998,85	108.38958333333329,302 66.49999999999997,302 66.49999999999997,115 198.21249999999998,115	s5	s3
+place-label	edge	edge7	0	24	198	84.8125	21

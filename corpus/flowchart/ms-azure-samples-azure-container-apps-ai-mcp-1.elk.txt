@@ -1,0 +1,241 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e7bf057cbf563303
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	container	root
+option	node	container		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	container		nodeSize.minimum	(119.28125, 0)
+option	node	container		spacing.baseValue	24
+option	node	container		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	container		elk.spacing.edgeEdge	20
+option	node	container		spacing.nodeNode	50
+option	node	container		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	container		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	container		elk.layered.mergeEdges	false
+option	node	container		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	container		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	container		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	container		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	container		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	container		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	container	0	ACA Container (*)	111.28125	19
+node	server	container	171.2268829345703	45
+option	node	server		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	serverHttp	container	171.2268829345703	45
+option	node	serverHttp		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	tools	container	152	45
+node	add_todo	container	152	45
+option	node	add_todo		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	list_todos	container	152	45
+option	node	list_todos		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	complete_todo	container	152	45
+option	node	complete_todo		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	delete_todo	container	152	45
+option	node	delete_todo		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	hostGroup	root
+option	node	hostGroup		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	hostGroup		nodeSize.minimum	(71.546875, 0)
+option	node	hostGroup		spacing.baseValue	24
+option	node	hostGroup		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	hostGroup		elk.spacing.edgeEdge	20
+option	node	hostGroup		spacing.nodeNode	50
+option	node	hostGroup		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	hostGroup		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	hostGroup		elk.layered.mergeEdges	false
+option	node	hostGroup		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	hostGroup		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	hostGroup		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	hostGroup		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	hostGroup		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	hostGroup		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	hostGroup	0	MCP Host	63.546875	19
+node	host	hostGroup	152	87
+node	client	hostGroup	152	45
+option	node	client		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	clientHttp	hostGroup	152	45
+option	node	clientHttp		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	agent	hostGroup	152	45
+option	node	agent		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	user	root	68.26212310791016	68.26212310791016
+node	AzureOpenAI	root	171.2268829345703	45
+option	node	AzureOpenAI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	GitHub	root	171.2268829345703	45
+option	node	GitHub		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	OpenAI	root	171.2268829345703	45
+option	node	OpenAI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	db	root	144	106.14868927001953
+option	node	db		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_user_hostGroup_0	root	user	hostGroup
+label	edge	L_user_hostGroup_0	0		0	0
+option	edge-label	L_user_hostGroup_0	0	edgeLabels.inline	true
+option	edge-label	L_user_hostGroup_0	0	edgeLabels.placement	CENTER
+edge	L_host_client_0	root	host	client
+label	edge	L_host_client_0	0		0	0
+option	edge-label	L_host_client_0	0	edgeLabels.inline	true
+option	edge-label	L_host_client_0	0	edgeLabels.placement	CENTER
+edge	L_host_clientHttp_0	root	host	clientHttp
+label	edge	L_host_clientHttp_0	0		0	0
+option	edge-label	L_host_clientHttp_0	0	edgeLabels.inline	true
+option	edge-label	L_host_clientHttp_0	0	edgeLabels.placement	CENTER
+edge	L_host_agent_0	root	host	agent
+label	edge	L_host_agent_0	0		0	0
+option	edge-label	L_host_agent_0	0	edgeLabels.inline	true
+option	edge-label	L_host_agent_0	0	edgeLabels.placement	CENTER
+edge	L_agent_AzureOpenAI_0	root	agent	AzureOpenAI
+label	edge	L_agent_AzureOpenAI_0	0		0	0
+option	edge-label	L_agent_AzureOpenAI_0	0	edgeLabels.inline	true
+option	edge-label	L_agent_AzureOpenAI_0	0	edgeLabels.placement	CENTER
+edge	L_agent_GitHub_0	root	agent	GitHub
+label	edge	L_agent_GitHub_0	0		0	0
+option	edge-label	L_agent_GitHub_0	0	edgeLabels.inline	true
+option	edge-label	L_agent_GitHub_0	0	edgeLabels.placement	CENTER
+edge	L_agent_OpenAI_0	root	agent	OpenAI
+label	edge	L_agent_OpenAI_0	0		0	0
+option	edge-label	L_agent_OpenAI_0	0	edgeLabels.inline	true
+option	edge-label	L_agent_OpenAI_0	0	edgeLabels.placement	CENTER
+edge	a	root	client	server
+label	edge	a	0	Server Sent Events	120.625	21
+option	edge-label	a	0	edgeLabels.inline	true
+option	edge-label	a	0	edgeLabels.placement	CENTER
+edge	aa	root	clientHttp	serverHttp
+label	edge	aa	0	Streamable HTTP	112.046875	21
+option	edge-label	aa	0	edgeLabels.inline	true
+option	edge-label	aa	0	edgeLabels.placement	CENTER
+edge	L_server_tools_0	root	server	tools
+label	edge	L_server_tools_0	0		0	0
+option	edge-label	L_server_tools_0	0	edgeLabels.inline	true
+option	edge-label	L_server_tools_0	0	edgeLabels.placement	CENTER
+edge	L_serverHttp_tools_0	root	serverHttp	tools
+label	edge	L_serverHttp_tools_0	0		0	0
+option	edge-label	L_serverHttp_tools_0	0	edgeLabels.inline	true
+option	edge-label	L_serverHttp_tools_0	0	edgeLabels.placement	CENTER
+edge	L_tools_add_todo_0	root	tools	add_todo
+label	edge	L_tools_add_todo_0	0		0	0
+option	edge-label	L_tools_add_todo_0	0	edgeLabels.inline	true
+option	edge-label	L_tools_add_todo_0	0	edgeLabels.placement	CENTER
+edge	L_tools_list_todos_0	root	tools	list_todos
+label	edge	L_tools_list_todos_0	0		0	0
+option	edge-label	L_tools_list_todos_0	0	edgeLabels.inline	true
+option	edge-label	L_tools_list_todos_0	0	edgeLabels.placement	CENTER
+edge	L_tools_complete_todo_0	root	tools	complete_todo
+label	edge	L_tools_complete_todo_0	0		0	0
+option	edge-label	L_tools_complete_todo_0	0	edgeLabels.inline	true
+option	edge-label	L_tools_complete_todo_0	0	edgeLabels.placement	CENTER
+edge	L_tools_delete_todo_0	root	tools	delete_todo
+label	edge	L_tools_delete_todo_0	0		0	0
+option	edge-label	L_tools_delete_todo_0	0	edgeLabels.inline	true
+option	edge-label	L_tools_delete_todo_0	0	edgeLabels.placement	CENTER
+edge	b	root	add_todo	db
+label	edge	b	0		0	0
+option	edge-label	b	0	edgeLabels.inline	true
+option	edge-label	b	0	edgeLabels.placement	CENTER
+edge	c	root	list_todos	db
+label	edge	c	0		0	0
+option	edge-label	c	0	edgeLabels.inline	true
+option	edge-label	c	0	edgeLabels.placement	CENTER
+edge	d	root	complete_todo	db
+label	edge	d	0		0	0
+option	edge-label	d	0	edgeLabels.inline	true
+option	edge-label	d	0	edgeLabels.placement	CENTER
+edge	e	root	delete_todo	db
+label	edge	e	0		0	0
+option	edge-label	e	0	edgeLabels.inline	true
+option	edge-label	e	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1217.227523803711	1076.4108123779297
+place	container	root	12	549.2621231079102	806	339
+place-label	node	container	0	347.359375	5	111.28125	19
+place	server	container	206.77311706542966	48	171.2268829345703	45
+place	serverHttp	container	428	48	171.2268829345703	45
+place	tools	container	327	153	152	45
+place	add_todo	container	24	270	152	45
+place	list_todos	container	226	270	152	45
+place	complete_todo	container	428	270	152	45
+place	delete_todo	container	630	270	152	45
+place	hostGroup	root	235.37375793457034	120.26212310791016	604	264
+place-label	node	hostGroup	0	270.2265625	5	63.546875	19
+place	host	hostGroup	226	48	152	87
+place	client	hostGroup	24	195	152	45
+place	clientHttp	hostGroup	226	195	152	45
+place	agent	hostGroup	428	195	152	45
+place	user	root	410.9426963806152	12	68.26212310791016	68.26212310791016
+place	AzureOpenAI	root	611.546875	454.26212310791016	171.2268829345703	45
+place	GitHub	root	822.7737579345703	454.26212310791016	171.2268829345703	45
+place	OpenAI	root	1034.0006408691406	454.26212310791016	171.2268829345703	45
+place	db	root	343	958.2621231079102	144	106.14868927001953
+route	L_user_hostGroup_0	root	root
+section	L_user_hostGroup_0	L_user_hostGroup_0_s0	445.07375793457027,80.26212310791016	445.0737579345703,120.26212310791016		user	hostGroup
+place-label	edge	L_user_hostGroup_0	0	0	0	0	0
+route	L_host_client_0	root	hostGroup
+section	L_host_client_0	L_host_client_0_s0	269.4,135	99.99999999999999,195	269.4,165 99.99999999999999,165	host	client
+place-label	edge	L_host_client_0	0	0	0	0	0
+route	L_host_clientHttp_0	root	hostGroup
+section	L_host_clientHttp_0	L_host_clientHttp_0_s0	302,135	302,195		host	clientHttp
+place-label	edge	L_host_clientHttp_0	0	0	0	0	0
+route	L_host_agent_0	root	hostGroup
+section	L_host_agent_0	L_host_agent_0_s0	334.59999999999997,135	504,195	334.59999999999997,165 504,165	host	agent
+place-label	edge	L_host_agent_0	0	0	0	0	0
+route	L_agent_AzureOpenAI_0	root	root
+section	L_agent_AzureOpenAI_0	L_agent_AzureOpenAI_0_s0	706.7737579345703,360.26212310791016	697.1603164672852,454.26212310791016	706.7737579345703,394.26212310791016 706.7737579345703,414.26212310791016 697.1603164672852,414.26212310791016	agent	AzureOpenAI
+place-label	edge	L_agent_AzureOpenAI_0	0	0	0	0	0
+route	L_agent_GitHub_0	root	root
+section	L_agent_GitHub_0	L_agent_GitHub_0_s0	739.3737579345703,360.26212310791016	908.3871994018555,454.26212310791016	739.3737579345703,394.26212310791016 739.3737579345703,434.26212310791016 908.3871994018555,434.26212310791016	agent	GitHub
+place-label	edge	L_agent_GitHub_0	0	0	0	0	0
+route	L_agent_OpenAI_0	root	root
+section	L_agent_OpenAI_0	L_agent_OpenAI_0_s0	771.9737579345704,360.26212310791016	1119.6140823364258,454.26212310791016	771.9737579345704,394.26212310791016 771.9737579345704,414.26212310791016 1119.6140823364258,414.26212310791016	agent	OpenAI
+place-label	edge	L_agent_OpenAI_0	0	0	0	0	0
+route	a	root	root
+section	a	a_s0	335.37375793457034,360.26212310791016	304.3865585327148,597.2621231079102	335.37375793457034,394.26212310791016 335.37375793457034,414.26212310791016 314,414.26212310791016 314,519.2621231079102 304.38655853271484,519.2621231079102 304.38655853271484,539.2621231079102	client	server
+place-label	edge	a	0	253.5	466.26212310791016	120.625	21
+route	aa	root	root
+section	aa	aa_s0	537.3737579345703,360.26212310791016	525.6134414672852,597.2621231079102	537.3737579345703,394.26212310791016 537.3737579345703,414.26212310791016 516,414.26212310791016 516,519.2621231079102 525.6134414672852,519.2621231079102 525.6134414672852,539.2621231079102	clientHttp	serverHttp
+place-label	edge	aa	0	459.5	466.26212310791016	112.046875	21
+route	L_server_tools_0	root	container
+section	L_server_tools_0	L_server_tools_0_s0	292.3865585327148,93	381.26666666666665,153	292.3865585327148,123 381.26666666666665,123	server	tools
+place-label	edge	L_server_tools_0	0	0	0	0	0
+route	L_serverHttp_tools_0	root	container
+section	L_serverHttp_tools_0	L_serverHttp_tools_0_s0	513.6134414672852,93	424.7333333333333,153	513.6134414672852,123 424.7333333333333,123	serverHttp	tools
+place-label	edge	L_serverHttp_tools_0	0	0	0	0	0
+route	L_tools_add_todo_0	root	container
+section	L_tools_add_todo_0	L_tools_add_todo_0_s0	363.88,198	99.99999999999999,270	363.88,228 99.99999999999999,228	tools	add_todo
+place-label	edge	L_tools_add_todo_0	0	0	0	0	0
+route	L_tools_list_todos_0	root	container
+section	L_tools_list_todos_0	L_tools_list_todos_0_s0	389.96,198	302,270	389.96,240 302,240	tools	list_todos
+place-label	edge	L_tools_list_todos_0	0	0	0	0	0
+route	L_tools_complete_todo_0	root	container
+section	L_tools_complete_todo_0	L_tools_complete_todo_0_s0	416.03999999999996,198	504,270	416.03999999999996,240 504,240	tools	complete_todo
+place-label	edge	L_tools_complete_todo_0	0	0	0	0	0
+route	L_tools_delete_todo_0	root	container
+section	L_tools_delete_todo_0	L_tools_delete_todo_0_s0	442.12,198	706,270	442.12,228 706,228	tools	delete_todo
+place-label	edge	L_tools_delete_todo_0	0	0	0	0	0
+route	b	root	root
+section	b	b_s0	111.99999999999999,864.2621231079102	377.8,958.2621231079102	112,898.2621231079102 112,938.2621231079102 377.8,938.2621231079102	add_todo	db
+place-label	edge	b	0	0	0	0	0
+route	c	root	root
+section	c	c_s0	314,864.2621231079102	402.6,958.2621231079102	314,898.2621231079102 314,918.2621231079102 402.6,918.2621231079102	list_todos	db
+place-label	edge	c	0	0	0	0	0
+route	d	root	root
+section	d	d_s0	516,864.2621231079102	427.4,958.2621231079102	516,898.2621231079102 516,918.2621231079102 427.4,918.2621231079102	complete_todo	db
+place-label	edge	d	0	0	0	0	0
+route	e	root	root
+section	e	e_s0	718,864.2621231079102	452.2,958.2621231079102	718,898.2621231079102 718,938.2621231079102 452.2,938.2621231079102	delete_todo	db
+place-label	edge	e	0	0	0	0	0

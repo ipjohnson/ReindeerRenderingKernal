@@ -1,0 +1,167 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 9563a627092f4478
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Estimators	root
+option	node	Estimators		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Estimators		nodeSize.minimum	(74.125, 0)
+option	node	Estimators		spacing.baseValue	24
+option	node	Estimators		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Estimators		elk.spacing.edgeEdge	20
+option	node	Estimators		spacing.nodeNode	50
+option	node	Estimators		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Estimators		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Estimators		elk.layered.mergeEdges	false
+option	node	Estimators		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Estimators		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Estimators		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Estimators		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Estimators		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Estimators	0	Estimators	66.125	19
+node	X1	Estimators	150	51
+node	X2	Estimators	150	51
+node	QuantumInformation	root
+option	node	QuantumInformation		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	QuantumInformation		nodeSize.minimum	(135.625, 0)
+option	node	QuantumInformation		spacing.baseValue	24
+option	node	QuantumInformation		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	QuantumInformation		elk.spacing.edgeEdge	20
+option	node	QuantumInformation		spacing.nodeNode	50
+option	node	QuantumInformation		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	QuantumInformation		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	QuantumInformation		elk.layered.mergeEdges	false
+option	node	QuantumInformation		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	QuantumInformation		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	QuantumInformation		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	QuantumInformation		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	QuantumInformation		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	QuantumInformation	0	QuantumInformation	127.625	19
+node	Q1	QuantumInformation	150	51
+node	Q2	QuantumInformation	150	51
+node	Q3	QuantumInformation	150	51
+node	ClassicalShadows	root
+option	node	ClassicalShadows		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	ClassicalShadows		nodeSize.minimum	(121.609375, 0)
+option	node	ClassicalShadows		spacing.baseValue	24
+option	node	ClassicalShadows		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	ClassicalShadows		elk.spacing.edgeEdge	20
+option	node	ClassicalShadows		spacing.nodeNode	50
+option	node	ClassicalShadows		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	ClassicalShadows		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	ClassicalShadows		elk.layered.mergeEdges	false
+option	node	ClassicalShadows		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	ClassicalShadows		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	ClassicalShadows		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	ClassicalShadows		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	ClassicalShadows		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	ClassicalShadows	0	ClassicalShadows	113.609375	19
+node	G	ClassicalShadows	152	45
+node	H	ClassicalShadows	152	45
+node	I	ClassicalShadows	152	45
+node	Measurement	root
+option	node	Measurement		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Measurement		nodeSize.minimum	(93.59375, 0)
+option	node	Measurement		spacing.baseValue	24
+option	node	Measurement		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Measurement		elk.spacing.edgeEdge	20
+option	node	Measurement		spacing.nodeNode	50
+option	node	Measurement		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Measurement		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Measurement		elk.layered.mergeEdges	false
+option	node	Measurement		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Measurement		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Measurement		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Measurement		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Measurement		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Measurement	0	Measurement	85.59375	19
+node	A	Measurement	212.53125	45
+node	B	Measurement	239	45
+node	C	Measurement	285.703125	45
+node	D	Measurement	152	45
+node	E	Measurement	182.96875	45
+node	F	Measurement	156.515625	45
+edge	L_B_A_0	root	B	A
+label	edge	L_B_A_0	0		0	0
+option	edge-label	L_B_A_0	0	edgeLabels.inline	true
+option	edge-label	L_B_A_0	0	edgeLabels.placement	CENTER
+edge	L_C_A_0	root	C	A
+label	edge	L_C_A_0	0		0	0
+option	edge-label	L_C_A_0	0	edgeLabels.inline	true
+option	edge-label	L_C_A_0	0	edgeLabels.placement	CENTER
+edge	L_H_G_0	root	H	G
+label	edge	L_H_G_0	0		0	0
+option	edge-label	L_H_G_0	0	edgeLabels.inline	true
+option	edge-label	L_H_G_0	0	edgeLabels.placement	CENTER
+edge	L_I_G_0	root	I	G
+label	edge	L_I_G_0	0		0	0
+option	edge-label	L_I_G_0	0	edgeLabels.inline	true
+option	edge-label	L_I_G_0	0	edgeLabels.placement	CENTER
+edge	L_D_B_0	root	D	B
+label	edge	L_D_B_0	0	uses	29.578125	21
+option	edge-label	L_D_B_0	0	edgeLabels.inline	true
+option	edge-label	L_D_B_0	0	edgeLabels.placement	CENTER
+edge	L_F_D_0	root	F	D
+label	edge	L_F_D_0	0	contains	52.15625	21
+option	edge-label	L_F_D_0	0	edgeLabels.inline	true
+option	edge-label	L_F_D_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2356.4296875	474
+place	Estimators	root	12	175.5	398	123
+place-label	node	Estimators	0	165.9375	5	66.125	19
+place	X1	Estimators	24	48	150	51
+place	X2	Estimators	224	48	150	51
+place	QuantumInformation	root	450	168.1875	598	137.625
+place-label	node	QuantumInformation	0	235.1875	5	127.625	19
+place	Q1	QuantumInformation	224	48	150	51
+place	Q2	QuantumInformation	424	48	150	51
+place	Q3	QuantumInformation	24	48	150	51
+place	ClassicalShadows	root	1088	126	402	222
+place-label	node	ClassicalShadows	0	144.1953125	5	113.609375	19
+place	G	ClassicalShadows	125	153	152	45
+place	H	ClassicalShadows	226	48	152	45
+place	I	ClassicalShadows	24	48	152	45
+place	Measurement	root	1530	12	814.4296875	450
+place-label	node	Measurement	0	364.41796875	5	85.59375	19
+place	A	Measurement	216.76171875	381	212.53125	45
+place	B	Measurement	359.703125	276	239	45
+place	C	Measurement	24	276	285.703125	45
+place	D	Measurement	403.203125	162	152	45
+place	E	Measurement	607.4609375	48	182.96875	45
+place	F	Measurement	400.9453125	48	156.515625	45
+route	L_B_A_0	root	Measurement
+section	L_B_A_0	L_B_A_0_s0	479.203125,321	354.84921875,381	479.203125,351 354.84921875,351	B	A
+place-label	edge	L_B_A_0	0	0	0	0	0
+route	L_C_A_0	root	Measurement
+section	L_C_A_0	L_C_A_0_s0	166.8515625,321	291.20546875,381	166.8515625,351 291.20546875,351	C	A
+place-label	edge	L_C_A_0	0	0	0	0	0
+route	L_H_G_0	root	ClassicalShadows
+section	L_H_G_0	L_H_G_0_s0	302,93	222.7333333333333,153	302,123 222.7333333333333,123	H	G
+place-label	edge	L_H_G_0	0	0	0	0	0
+route	L_I_G_0	root	ClassicalShadows
+section	L_I_G_0	L_I_G_0_s0	99.99999999999999,93	179.26666666666665,153	99.99999999999999,123 179.26666666666665,123	I	G
+place-label	edge	L_I_G_0	0	0	0	0	0
+route	L_D_B_0	root	Measurement
+section	L_D_B_0	L_D_B_0_s0	479.203125,207	479.203125,276		D	B
+place-label	edge	L_D_B_0	0	464.203125	231	29.578125	21
+route	L_F_D_0	root	Measurement
+section	L_F_D_0	L_F_D_0_s0	479.203125,93	479.203125,162		F	D
+place-label	edge	L_F_D_0	0	452.703125	117	52.15625	21

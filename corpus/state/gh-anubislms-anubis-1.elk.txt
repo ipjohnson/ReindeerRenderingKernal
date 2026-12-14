@@ -1,0 +1,220 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f7464fc02e601127
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	student	root	136	37
+node	proxy	root
+option	node	proxy		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	proxy		nodeSize.minimum	(42.234375, 0)
+option	node	proxy		spacing.baseValue	24
+option	node	proxy		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	proxy		elk.spacing.edgeEdge	20
+option	node	proxy		spacing.nodeNode	50
+option	node	proxy		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	proxy		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	proxy		elk.layered.mergeEdges	false
+option	node	proxy		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	proxy		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	proxy		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	proxy		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	proxy		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	proxy		elk.algorithm	elk.layered
+option	node	proxy		elk.direction	DOWN
+option	node	proxy		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	proxy	0	proxy	34.234375	19
+node	proxy1	proxy	136	37
+node	proxy2	proxy	136	37
+node	proxy3	proxy	136	37
+node	proxy----parent	root
+option	node	proxy----parent		spacing.baseValue	24
+option	node	proxy----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	proxy----parent		elk.spacing.edgeEdge	20
+option	node	proxy----parent		spacing.nodeNode	50
+option	node	proxy----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	proxy----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	proxy----parent		elk.layered.mergeEdges	false
+option	node	proxy----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	proxy----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	proxy----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	proxy----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	proxy----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	proxy----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	proxy----parent	0	highly replicated proxy deployment	215.578125	19
+node	proxy----note-2	proxy----parent	150	72
+option	node	proxy----note-2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	pod	root
+option	node	pod		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	pod		nodeSize.minimum	(31.359375, 0)
+option	node	pod		spacing.baseValue	24
+option	node	pod		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	pod		elk.spacing.edgeEdge	20
+option	node	pod		spacing.nodeNode	50
+option	node	pod		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	pod		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	pod		elk.layered.mergeEdges	false
+option	node	pod		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	pod		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	pod		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	pod		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	pod		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	pod		elk.algorithm	elk.layered
+option	node	pod		elk.direction	DOWN
+option	node	pod		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	pod	0	pod	23.359375	19
+node	theia	pod	136	37
+option	node	theia		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	autosave	pod	136	37
+option	node	autosave		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	volume	pod	136	37
+option	node	volume		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	autosave----parent	root
+option	node	autosave----parent		spacing.baseValue	24
+option	node	autosave----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	autosave----parent		elk.spacing.edgeEdge	20
+option	node	autosave----parent		spacing.nodeNode	50
+option	node	autosave----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	autosave----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	autosave----parent		elk.layered.mergeEdges	false
+option	node	autosave----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	autosave----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	autosave----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	autosave----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	autosave----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	autosave----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	autosave----parent	0	pushes to github every 5 minutes	205.46875	19
+node	autosave----note-3	autosave----parent	150	72
+option	node	autosave----note-3		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	theia----parent	root
+option	node	theia----parent		spacing.baseValue	24
+option	node	theia----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	theia----parent		elk.spacing.edgeEdge	20
+option	node	theia----parent		spacing.nodeNode	50
+option	node	theia----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	theia----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	theia----parent		elk.layered.mergeEdges	false
+option	node	theia----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	theia----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	theia----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	theia----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	theia----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	theia----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	theia----parent	0	theia server container	134.640625	19
+node	theia----note-4	theia----parent	150	72
+option	node	theia----note-4		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	volume----parent	root
+option	node	volume----parent		spacing.baseValue	24
+option	node	volume----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	volume----parent		elk.spacing.edgeEdge	20
+option	node	volume----parent		spacing.nodeNode	50
+option	node	volume----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	volume----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	volume----parent		elk.layered.mergeEdges	false
+option	node	volume----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	volume----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	volume----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	volume----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	volume----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	volume----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	volume----parent	0	shared PV between containers with student repo	301.1875	19
+node	volume----note-7	volume----parent	150	114
+option	node	volume----note-7		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	edge0	root	student	proxy
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	proxy	theia
+label	edge	edge1	0		0	0
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	proxy-proxy----note-2	root	proxy	proxy----note-2
+label	edge	proxy-proxy----note-2	0		0	0
+option	edge-label	proxy-proxy----note-2	0	edgeLabels.inline	true
+option	edge-label	proxy-proxy----note-2	0	edgeLabels.placement	CENTER
+edge	autosave----note-3-autosave	root	autosave----note-3	autosave
+label	edge	autosave----note-3-autosave	0		0	0
+option	edge-label	autosave----note-3-autosave	0	edgeLabels.inline	true
+option	edge-label	autosave----note-3-autosave	0	edgeLabels.placement	CENTER
+edge	theia----note-4-theia	root	theia----note-4	theia
+label	edge	theia----note-4-theia	0		0	0
+option	edge-label	theia----note-4-theia	0	edgeLabels.inline	true
+option	edge-label	theia----note-4-theia	0	edgeLabels.placement	CENTER
+edge	edge5	root	autosave	volume
+label	edge	edge5	0		0	0
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	theia	volume
+label	edge	edge6	0		0	0
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	volume-volume----note-7	root	volume	volume----note-7
+label	edge	volume-volume----note-7	0		0	0
+option	edge-label	volume-volume----note-7	0	edgeLabels.inline	true
+option	edge-label	volume-volume----note-7	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1063.46875	757
+place	student	root	222	12	136	37
+place	proxy	root	12	115.66666666666667	556	109
+place-label	node	proxy	0	260.8828125	5	34.234375	19
+place	proxy1	proxy	210	48	136	37
+place	proxy2	proxy	396	48	136	37
+place	proxy3	proxy	24	48	136	37
+place	proxy----parent	root	101.66666666666666	293	198	144
+place-label	node	proxy----parent	0	-8.7890625	5	215.578125	19
+place	proxy----note-2	proxy----parent	24	48	150	72
+place	pod	root	595.9333333333333	293	370	206
+place-label	node	pod	0	173.3203125	5	23.359375	19
+place	theia	pod	24	48	136	37
+place	autosave	pod	210	48	136	37
+place	volume	pod	117	145	136	37
+place	autosave----parent	root	849.734375	89	198	144
+place-label	node	autosave----parent	0	-3.734375	5	205.46875	19
+place	autosave----note-3	autosave----parent	24	48	150	72
+place	theia----parent	root	608	89	198	144
+place-label	node	theia----parent	0	31.6796875	5	134.640625	19
+place	theia----note-4	theia----parent	24	48	150	72
+place	volume----parent	root	681.9333333333334	559	198	186
+place-label	node	volume----parent	0	-51.59375	5	301.1875	19
+place	volume----note-7	volume----parent	24	48	150	114
+route	edge0	root	root
+section	edge0	edge0_s0	290,49	290,115.66666666666667		student	proxy
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	379.3333333333333,224.66666666666669	668.8666666666666,341	379.3333333333333,263 668.8666666666666,263 668.8666666666666,283	proxy	theia
+place-label	edge	edge1	0	0	0	0	0
+route	proxy-proxy----note-2	root	root
+section	proxy-proxy----note-2	proxy-proxy----note-2_s0	200.66666666666666,224.66666666666669	200.66666666666663,341	200.66666666666663,283	proxy	proxy----note-2
+place-label	edge	proxy-proxy----note-2	0	0	0	0	0
+route	autosave----note-3-autosave	root	root
+section	autosave----note-3-autosave	autosave----note-3-autosave_s0	948.734375,209	873.9333333333333,341	948.734375,243 948.734375,263 873.9333333333333,263 873.9333333333333,283	autosave----note-3	autosave
+place-label	edge	autosave----note-3-autosave	0	0	0	0	0
+route	theia----note-4-theia	root	root
+section	theia----note-4-theia	theia----note-4-theia_s0	707,209	707,341	707,243 707,283	theia----note-4	theia
+place-label	edge	theia----note-4-theia	0	0	0	0	0
+route	edge5	root	pod
+section	edge5	edge5_s0	278,85	204.06666666666666,145	278,115 204.06666666666666,115	autosave	volume
+place-label	edge	edge5	0	0	0	0	0
+route	edge6	root	pod
+section	edge6	edge6_s0	92,85	165.93333333333334,145	92,115 165.93333333333334,115	theia	volume
+place-label	edge	edge6	0	0	0	0	0
+route	volume-volume----note-7	root	root
+section	volume-volume----note-7	volume-volume----note-7_s0	780.9333333333333,475	780.9333333333334,607	780.9333333333333,509 780.9333333333334,549	volume	volume----note-7
+place-label	edge	volume-volume----note-7	0	0	0	0	0

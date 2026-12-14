@@ -1,0 +1,109 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 979cdee8b546a660
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Sandbox	root
+option	node	Sandbox		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Sandbox		nodeSize.minimum	(229.78125, 0)
+option	node	Sandbox		spacing.baseValue	24
+option	node	Sandbox		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Sandbox		elk.spacing.edgeEdge	20
+option	node	Sandbox		spacing.nodeNode	50
+option	node	Sandbox		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Sandbox		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Sandbox		elk.layered.mergeEdges	false
+option	node	Sandbox		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Sandbox		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Sandbox		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Sandbox		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Sandbox		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Sandbox		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Sandbox	0	Managed sandbox (started by DTS)	221.78125	19
+node	Worker	Sandbox	152	87
+option	node	Worker		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	YourApp	root
+option	node	YourApp		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	YourApp		nodeSize.minimum	(142.125, 0)
+option	node	YourApp		spacing.baseValue	24
+option	node	YourApp		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	YourApp		elk.spacing.edgeEdge	20
+option	node	YourApp		spacing.nodeNode	50
+option	node	YourApp		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	YourApp		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	YourApp		elk.layered.mergeEdges	false
+option	node	YourApp		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	YourApp		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	YourApp		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	YourApp		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	YourApp		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	YourApp		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	YourApp	0	Your orchestrator app	134.125	19
+node	Orch	YourApp	152	45
+option	node	Orch		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	InProc	YourApp	152	66
+node	DTS	root	152	87
+option	node	DTS		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_Orch_InProc_0	root	Orch	InProc
+label	edge	L_Orch_InProc_0	0	in-process call	89.484375	21
+option	edge-label	L_Orch_InProc_0	0	edgeLabels.inline	true
+option	edge-label	L_Orch_InProc_0	0	edgeLabels.placement	CENTER
+edge	L_Orch_DTS_0	root	Orch	DTS
+label	edge	L_Orch_DTS_0	0	call RunPython	94.171875	21
+option	edge-label	L_Orch_DTS_0	0	edgeLabels.inline	true
+option	edge-label	L_Orch_DTS_0	0	edgeLabels.placement	CENTER
+edge	L_DTS_Worker_0	root	DTS	Worker
+label	edge	L_DTS_Worker_0	0	start sandbox &amp;\ndispatch activity	98.828125	42
+option	edge-label	L_DTS_Worker_0	0	edgeLabels.inline	true
+option	edge-label	L_DTS_Worker_0	0	edgeLabels.placement	CENTER
+edge	L_Worker_DTS_0	root	DTS	Worker
+label	edge	L_Worker_DTS_0	0	result	34.234375	21
+option	edge-label	L_Worker_DTS_0	0	edgeLabels.inline	true
+option	edge-label	L_Worker_DTS_0	0	edgeLabels.placement	CENTER
+edge	L_DTS_Orch_0	root	Orch	DTS
+label	edge	L_DTS_Orch_0	0	result	34.234375	21
+option	edge-label	L_DTS_Orch_0	0	edgeLabels.inline	true
+option	edge-label	L_DTS_Orch_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1306.265625	211
+place	Sandbox	root	1062.484375	25.999999999999993	231.78125	159
+place-label	node	Sandbox	0	5	5	221.78125	19
+place	Worker	Sandbox	24	48	152	87
+place	YourApp	root	12	12	525.484375	187
+place-label	node	YourApp	0	195.6796875	5	134.125	19
+place	Orch	YourApp	24	83.5	152	45
+place	InProc	YourApp	349.484375	73	152	66
+place	DTS	root	721.65625	74	152	87
+route	L_Orch_InProc_0	root	YourApp
+section	L_Orch_InProc_0	L_Orch_InProc_0_s0	176,106	349.484375,106		Orch	InProc
+place-label	edge	L_Orch_InProc_0	0	236	95	89.484375	21
+route	L_Orch_DTS_0	root	root
+section	L_Orch_DTS_0	L_Orch_DTS_0_s0	188,112.15	721.65625,106.33333333333333	218,112.15 218,72 547.484375,72 567.484375,72 567.484375,82.3 701.65625,82.3 701.65625,106.33333333333333	Orch	DTS
+place-label	edge	L_Orch_DTS_0	0	587.484375	71.30000000000001	94.171875	21
+route	L_DTS_Worker_0	root	root
+section	L_DTS_Worker_0	L_DTS_Worker_0_s0	873.65625,106.33333333333334	1086.484375,106.6	893.65625,106.33333333333334 893.65625,91.25 1032.484375,91.25 1032.484375,106.6 1052.484375,106.6	DTS	Worker
+place-label	edge	L_DTS_Worker_0	0	913.65625	69.75	98.828125	42
+route	L_Worker_DTS_0	root	root
+section	L_Worker_DTS_0	L_Worker_DTS_0_s0	873.65625,128.66666666666666	1086.484375,128.4	893.65625,128.66666666666666 893.65625,143.75 1032.484375,143.75 1032.484375,128.4 1052.484375,128.4	DTS	Worker
+place-label	edge	L_Worker_DTS_0	0	945.953125	132.75	34.234375	21
+route	L_DTS_Orch_0	root	root
+section	L_DTS_Orch_0	L_DTS_Orch_0_s0	188,123.85000000000001	721.65625,128.66666666666666	218,123.85000000000001 218,163 547.484375,163 567.484375,163 567.484375,152.7 701.65625,152.7 701.65625,128.66666666666666	Orch	DTS
+place-label	edge	L_DTS_Orch_0	0	617.453125	141.7	34.234375	21

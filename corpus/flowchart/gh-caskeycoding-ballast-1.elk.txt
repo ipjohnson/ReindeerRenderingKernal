@@ -1,0 +1,125 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 82e340b0b11f806e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	__start__	root	170.17825317382812	40.796875
+node	retrieve	root	150	46.796875
+node	grade_documents	root	150	46.796875
+node	generate	root	150	46.796875
+node	critic	root	150	46.796875
+node	rewrite_query	root	150	46.796875
+node	fallback	root	150	46.796875
+node	__end__	root	170.17825317382812	40.796875
+edge	L___start___retrieve_0	root	__start__	retrieve
+label	edge	L___start___retrieve_0	0		0	0
+option	edge-label	L___start___retrieve_0	0	edgeLabels.inline	true
+option	edge-label	L___start___retrieve_0	0	edgeLabels.placement	CENTER
+edge	L_critic___end___0	root	critic	__end__
+label	edge	L_critic___end___0	0	&nbsp;end&nbsp;	31.140625	21
+option	edge-label	L_critic___end___0	0	edgeLabels.inline	true
+option	edge-label	L_critic___end___0	0	edgeLabels.placement	CENTER
+edge	L_critic_fallback_0	root	critic	fallback
+label	edge	L_critic_fallback_0	0		0	0
+option	edge-label	L_critic_fallback_0	0	edgeLabels.inline	true
+option	edge-label	L_critic_fallback_0	0	edgeLabels.placement	CENTER
+edge	L_critic_rewrite_query_0	root	critic	rewrite_query
+label	edge	L_critic_rewrite_query_0	0		0	0
+option	edge-label	L_critic_rewrite_query_0	0	edgeLabels.inline	true
+option	edge-label	L_critic_rewrite_query_0	0	edgeLabels.placement	CENTER
+edge	L_generate_critic_0	root	generate	critic
+label	edge	L_generate_critic_0	0		0	0
+option	edge-label	L_generate_critic_0	0	edgeLabels.inline	true
+option	edge-label	L_generate_critic_0	0	edgeLabels.placement	CENTER
+edge	L_generate_fallback_0	root	generate	fallback
+label	edge	L_generate_fallback_0	0		0	0
+option	edge-label	L_generate_fallback_0	0	edgeLabels.inline	true
+option	edge-label	L_generate_fallback_0	0	edgeLabels.placement	CENTER
+edge	L_grade_documents_fallback_0	root	grade_documents	fallback
+label	edge	L_grade_documents_fallback_0	0		0	0
+option	edge-label	L_grade_documents_fallback_0	0	edgeLabels.inline	true
+option	edge-label	L_grade_documents_fallback_0	0	edgeLabels.placement	CENTER
+edge	L_grade_documents_generate_0	root	grade_documents	generate
+label	edge	L_grade_documents_generate_0	0		0	0
+option	edge-label	L_grade_documents_generate_0	0	edgeLabels.inline	true
+option	edge-label	L_grade_documents_generate_0	0	edgeLabels.placement	CENTER
+edge	L_grade_documents_rewrite_query_0	root	grade_documents	rewrite_query
+label	edge	L_grade_documents_rewrite_query_0	0		0	0
+option	edge-label	L_grade_documents_rewrite_query_0	0	edgeLabels.inline	true
+option	edge-label	L_grade_documents_rewrite_query_0	0	edgeLabels.placement	CENTER
+edge	L_retrieve_grade_documents_0	root	retrieve	grade_documents
+label	edge	L_retrieve_grade_documents_0	0		0	0
+option	edge-label	L_retrieve_grade_documents_0	0	edgeLabels.inline	true
+option	edge-label	L_retrieve_grade_documents_0	0	edgeLabels.placement	CENTER
+edge	L_rewrite_query_retrieve_0	root	rewrite_query	retrieve
+label	edge	L_rewrite_query_retrieve_0	0		0	0
+option	edge-label	L_rewrite_query_retrieve_0	0	edgeLabels.inline	true
+option	edge-label	L_rewrite_query_retrieve_0	0	edgeLabels.placement	CENTER
+edge	L_fallback___end___0	root	fallback	__end__
+label	edge	L_fallback___end___0	0		0	0
+option	edge-label	L_fallback___end___0	0	edgeLabels.inline	true
+option	edge-label	L_fallback___end___0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	437.9869791666667	579.578125
+place	__start__	root	87.82754007975262	12	170.17825317382812	40.796875
+place	retrieve	root	97.91666666666669	92.796875	150	46.796875
+place	grade_documents	root	190.5	179.59375	150	46.796875
+place	generate	root	205.87210337320965	266.390625	150	46.796875
+place	critic	root	143	353.1875	150	46.796875
+place	rewrite_query	root	12	439.984375	150	46.796875
+place	fallback	root	275.9869791666667	439.984375	150	46.796875
+place	__end__	root	195.91087341308594	526.78125	170.17825317382812	40.796875
+route	L___start___retrieve_0	root	root
+section	L___start___retrieve_0	L___start___retrieve_0_s0	172.91666666666669,52.796875	172.91666666666669,92.796875		__start__	retrieve
+place-label	edge	L___start___retrieve_0	0	0	0	0	0
+route	L_critic___end___0	root	root
+section	L_critic___end___0	L_critic___end___0_s0	218,399.984375	255.9702911376953,526.78125	218,506.78125 255.9702911376953,506.78125	critic	__end__
+place-label	edge	L_critic___end___0	0	202	452.8828125	31.140625	21
+route	L_critic_fallback_0	root	root
+section	L_critic_fallback_0	L_critic_fallback_0_s0	250.5,399.984375	318.4869791666667,439.984375	250.5,419.984375 318.4869791666667,419.984375	critic	fallback
+place-label	edge	L_critic_fallback_0	0	0	0	0	0
+route	L_critic_rewrite_query_0	root	root
+section	L_critic_rewrite_query_0	L_critic_rewrite_query_0_s0	185.5,399.984375	119.5,439.984375	185.5,419.984375 119.5,419.984375	critic	rewrite_query
+place-label	edge	L_critic_rewrite_query_0	0	0	0	0	0
+route	L_generate_critic_0	root	root
+section	L_generate_critic_0	L_generate_critic_0_s0	259.20543670654297,313.1875	218,353.1875	259.20543670654297,333.1875 218,333.1875	generate	critic
+place-label	edge	L_generate_critic_0	0	0	0	0	0
+route	L_generate_fallback_0	root	root
+section	L_generate_fallback_0	L_generate_fallback_0_s0	302.53877003987634,313.1875	350.9869791666667,439.984375	302.53877003987634,333.1875 330.5703125,333.1875 330.5703125,376.5859375 330.5703125,419.984375 350.9869791666667,419.984375	generate	fallback
+place-label	edge	L_generate_fallback_0	0	0	0	0	0
+route	L_grade_documents_fallback_0	root	root
+section	L_grade_documents_fallback_0	L_grade_documents_fallback_0_s0	298,226.390625	383.4869791666667,439.984375	298,246.390625 383.4869791666667,246.390625 383.4869791666667,289.7890625 383.4869791666667,376.5859375	grade_documents	fallback
+place-label	edge	L_grade_documents_fallback_0	0	0	0	0	0
+route	L_grade_documents_generate_0	root	root
+section	L_grade_documents_generate_0	L_grade_documents_generate_0_s0	265.5,226.390625	280.87210337320965,266.390625	265.5,246.390625 280.87210337320965,246.390625	grade_documents	generate
+place-label	edge	L_grade_documents_generate_0	0	0	0	0	0
+route	L_grade_documents_rewrite_query_0	root	root
+section	L_grade_documents_rewrite_query_0	L_grade_documents_rewrite_query_0_s0	233,226.390625	87,439.984375	233,246.390625 87,246.390625 87,289.7890625 87,376.5859375	grade_documents	rewrite_query
+place-label	edge	L_grade_documents_rewrite_query_0	0	0	0	0	0
+route	L_retrieve_grade_documents_0	root	root
+section	L_retrieve_grade_documents_0	L_retrieve_grade_documents_0_s0	194.58333333333334,139.59375	265.5,179.59375	194.58333333333334,159.59375 265.5,159.59375	retrieve	grade_documents
+place-label	edge	L_retrieve_grade_documents_0	0	0	0	0	0
+route	L_rewrite_query_retrieve_0	root	root
+section	L_rewrite_query_retrieve_0	L_rewrite_query_retrieve_0_s0	54.5,439.984375	151.25,139.59375	54.5,376.5859375 54.5,289.7890625 54.5,202.9921875 54.5,159.59375 151.25,159.59375	rewrite_query	retrieve
+place-label	edge	L_rewrite_query_retrieve_0	0	0	0	0	0
+route	L_fallback___end___0	root	root
+section	L_fallback___end___0	L_fallback___end___0_s0	350.9869791666667,486.78125	306.0297088623047,526.78125	350.9869791666667,506.78125 306.0297088623047,506.78125	fallback	__end__
+place-label	edge	L_fallback___end___0	0	0	0	0	0

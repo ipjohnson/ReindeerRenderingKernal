@@ -1,0 +1,144 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 387673096d4631b8
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	rg	root
+option	node	rg		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	rg		nodeSize.minimum	(200.328125, 0)
+option	node	rg		spacing.baseValue	24
+option	node	rg		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	rg		elk.spacing.edgeEdge	20
+option	node	rg		spacing.nodeNode	50
+option	node	rg		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	rg		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	rg		elk.layered.mergeEdges	false
+option	node	rg		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	rg		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	rg		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	rg		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	rg		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	rg		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	rg	0	Azure resource group	192.328125	28
+node	func	rg
+option	node	func		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	func		nodeSize.minimum	(332.578125, 0)
+option	node	func		spacing.baseValue	24
+option	node	func		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	func		elk.spacing.edgeEdge	20
+option	node	func		spacing.nodeNode	50
+option	node	func		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	func		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	func		elk.layered.mergeEdges	false
+option	node	func		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	func		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	func		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	func		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	func		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	func		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	func	0	Azure Functions (Flex Consumption)	324.578125	28
+node	api	func	251.9375	90
+option	node	api		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	sql	rg	248.265625	90
+option	node	sql		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ai	rg	325.6875	90
+option	node	ai		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	storage	rg	334.0625	90
+option	node	storage		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	insights	rg	232.328125	60
+option	node	insights		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	logs	rg	180	60
+node	iPhone	root
+option	node	iPhone		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	iPhone		nodeSize.minimum	(70.28125, 0)
+option	node	iPhone		spacing.baseValue	24
+option	node	iPhone		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	iPhone		elk.spacing.edgeEdge	20
+option	node	iPhone		spacing.nodeNode	50
+option	node	iPhone		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	iPhone		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	iPhone		elk.layered.mergeEdges	false
+option	node	iPhone		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	iPhone		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	iPhone		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	iPhone		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	iPhone		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	iPhone		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	iPhone	0	iPhone	62.28125	28
+node	app	iPhone	274.53125	90
+option	node	app		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_app_api_0	root	app	api
+label	edge	L_app_api_0	0	HTTPS JSON	124.453125	30
+option	edge-label	L_app_api_0	0	edgeLabels.inline	true
+option	edge-label	L_app_api_0	0	edgeLabels.placement	CENTER
+edge	L_api_sql_0	root	api	sql
+label	edge	L_api_sql_0	0	managed identity	152.328125	30
+option	edge-label	L_api_sql_0	0	edgeLabels.inline	true
+option	edge-label	L_api_sql_0	0	edgeLabels.placement	CENTER
+edge	L_api_ai_0	root	api	ai
+label	edge	L_api_ai_0	0	managed identity · /openai/v1/	200	60
+option	edge-label	L_api_ai_0	0	edgeLabels.inline	true
+option	edge-label	L_api_ai_0	0	edgeLabels.placement	CENTER
+edge	L_api_storage_0	root	api	storage
+label	edge	L_api_storage_0	0	managed identity	152.328125	30
+option	edge-label	L_api_storage_0	0	edgeLabels.inline	true
+option	edge-label	L_api_storage_0	0	edgeLabels.placement	CENTER
+edge	L_api_insights_0	root	api	insights
+label	edge	L_api_insights_0	0	telemetry	82.25	30
+option	edge-label	L_api_insights_0	0	edgeLabels.inline	true
+option	edge-label	L_api_insights_0	0	edgeLabels.placement	CENTER
+edge	L_insights_logs_0	root	insights	logs
+label	edge	L_insights_logs_0	0		0	0
+option	edge-label	L_insights_logs_0	0	edgeLabels.inline	true
+option	edge-label	L_insights_logs_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1807.625	585
+place	rg	root	558.984375	12	1236.640625	561
+place-label	node	rg	0	522.15625	5	192.328125	28
+place	func	rg	34	210	334.578125	171
+place-label	node	func	0	5	5	324.578125	28
+place	api	func	24	57	251.9375	90
+place	sql	rg	674.578125	197	248.265625	90
+place	ai	rg	674.578125	57	325.6875	90
+place	storage	rg	674.578125	337	334.0625	90
+place	insights	rg	725.4453125	477	232.328125	60
+place	logs	rg	1032.640625	477	180	60
+place	iPhone	root	12	222	322.53125	171
+place-label	node	iPhone	0	130.125	5	62.28125	28
+place	app	iPhone	24	57	274.53125	90
+route	L_app_api_0	root	root
+section	L_app_api_0	L_app_api_0_s0	310.53125,324	616.984375,324	344.53125,324 548.984375,324 582.984375,324	app	api
+place-label	edge	L_app_api_0	0	384.53125	308.5	124.453125	30
+route	L_api_sql_0	root	rg
+section	L_api_sql_0	L_api_sql_0_s0	309.9375,305.16	674.578125,242	378.578125,305.15999999999997 420.578125,305.15999999999997 420.578125,242	api	sql
+place-label	edge	L_api_sql_0	0	474.4140625	226.5	152.328125	30
+route	L_api_ai_0	root	rg
+section	L_api_ai_0	L_api_ai_0_s0	309.9375,291.48	674.578125,102	378.578125,291.48 408.578125,291.48 408.578125,102	api	ai
+place-label	edge	L_api_ai_0	0	450.578125	71	200	60
+route	L_api_storage_0	root	rg
+section	L_api_storage_0	L_api_storage_0_s0	309.9375,318.84000000000003	674.578125,382	378.578125,318.84000000000003 420.578125,318.84000000000003 420.578125,382	api	storage
+place-label	edge	L_api_storage_0	0	474.4140625	366.5	152.328125	30
+route	L_api_insights_0	root	rg
+section	L_api_insights_0	L_api_insights_0_s0	309.9375,332.52	725.4453125,507	378.578125,332.52 408.578125,332.52 408.578125,507	api	insights
+place-label	edge	L_api_insights_0	0	509.453125	491.5	82.25	30
+route	L_insights_logs_0	root	rg
+section	L_insights_logs_0	L_insights_logs_0_s0	957.7734375,507	1032.640625,507		insights	logs
+place-label	edge	L_insights_logs_0	0	0	0	0	0

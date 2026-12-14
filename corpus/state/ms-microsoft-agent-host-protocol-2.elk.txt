@@ -1,0 +1,137 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4ec5a3130b16d719
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	starting	root	136	37
+node	ready	root	136	37
+node	authRequired	root	136	37
+node	error	root	136	37
+node	stopped	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	starting
+label	edge	edge0	0	server registered	105.046875	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	starting	ready
+label	edge	edge1	0	connected, initialize completed	190.671875	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	starting	authRequired
+label	edge	edge2	0	401/403 during connect	146.34375	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	starting	error
+label	edge	edge3	0	startup failed	80.171875	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	ready	authRequired
+label	edge	edge4	0	token expired / step-up	142.421875	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	ready	error
+label	edge	edge5	0	crashed	49.8125	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	ready	stopped
+label	edge	edge6	0	disabled, stop requested, or removed	200	42
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	authRequired	ready
+label	edge	edge7	0	authenticate succeeded	147.890625	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	authRequired	error
+label	edge	edge8	0	auth abandoned / fatal	139.34375	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	authRequired	stopped
+label	edge	edge9	0	disabled or stop requested	165	21
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	error	starting
+label	edge	edge10	0	retry or start requested	141.625	21
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	error	stopped
+label	edge	edge11	0	removed	54.46875	21
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+edge	edge12	root	stopped	starting
+label	edge	edge12	0	start requested	93.390625	21
+option	edge-label	edge12	0	edgeLabels.inline	true
+option	edge-label	edge12	0	edgeLabels.placement	CENTER
+edge	edge13	root	stopped	root_end
+label	edge	edge13	0		0	0
+option	edge-label	edge13	0	edgeLabels.inline	true
+option	edge-label	edge13	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1054.1911458333334	923
+place	root_start	root	764.5036458333333	12	14	14
+place	starting	root	706.5036458333333	127	136	37
+place	ready	root	318.7145833333333	285	136	37
+place	authRequired	root	201.5802083333332	463	136	37
+place	error	root	702.5255208333333	662	136	37
+place	stopped	root	557.0536458333332	820	136	37
+place	root_end	root	615.0536458333332	897	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	774.5036458333333,26	774.5036458333333,127		root_start	starting
+place-label	edge	edge0	0	721.5036458333333	66	105.046875	21
+route	edge1	root	root
+section	edge1	edge1_s0	755.1703124999999,164	386.7145833333333,285	755.1703124999999,204 386.7145833333333,204	starting	ready
+place-label	edge	edge1	0	291.2145833333333	224	190.671875	21
+route	edge2	root	root
+section	edge2	edge2_s0	735.8369791666667,164	240.5802083333332,463	735.8369791666667,184 85.5,184 85.5,234.5 85.5,392.5 85.5,443 240.5802083333332,443	starting	authRequired
+place-label	edge	edge2	0	12	293	146.34375	21
+route	edge3	root	root
+section	edge3	edge3_s0	774.5036458333333,164	782.1255208333333,662	774.5036458333333,234.5 774.5036458333333,303.5 774.5036458333333,481.5 774.5036458333333,581 774.5036458333333,622 782.1255208333333,622	starting	error
+place-label	edge	edge3	0	734.0036458333333	382	80.171875	21
+route	edge4	root	root
+section	edge4	edge4_s0	351.9145833333333,322	269.5802083333332,463	351.9145833333333,342 204.77187500000002,342 204.77187500000002,423 269.5802083333332,423	ready	authRequired
+place-label	edge	edge4	0	133.27187500000002	382	142.421875	21
+route	edge5	root	root
+section	edge5	edge5_s0	421.5145833333333,322	758.9255208333334,662	421.5145833333333,342 713.0036458333333,342 713.0036458333333,392.5 713.0036458333333,581 713.0036458333333,622 758.9255208333334,622	ready	error
+place-label	edge	edge5	0	688.0036458333333	471	49.8125	21
+route	edge6	root	root
+section	edge6	edge6_s0	398.3145833333333,322	613.4536458333332,820	398.3145833333333,362 463.584375,362 463.584375,392.5 463.584375,481.5 463.584375,520 433.6598958333333,520 433.6598958333333,680.5 433.6598958333333,749.5 433.6598958333333,780 613.4536458333332,780	ready	stopped
+place-label	edge	edge6	0	333.6598958333333	560	200	42
+route	edge7	root	root
+section	edge7	edge7_s0	298.5802083333332,463	375.11458333333326,322	298.5802083333332,423 369.69375,423 369.69375,342 375.11458333333326,342	authRequired	ready
+place-label	edge	edge7	0	295.69375	382	147.890625	21
+route	edge8	root	root
+section	edge8	edge8_s0	288.91354166666656,500	735.7255208333333,662	288.91354166666656,540 623.6598958333333,540 623.6598958333333,642 735.7255208333333,642	authRequired	error
+place-label	edge	edge8	0	553.6598958333333	570.5	139.34375	21
+route	edge9	root	root
+section	edge9	edge9_s0	250.24687499999982,500	590.2536458333332,820	250.24687499999982,520 153.68854166666665,520 153.68854166666665,581 153.68854166666665,749.5 153.68854166666665,800 590.2536458333332,800	authRequired	stopped
+place-label	edge	edge9	0	71.18854166666665	670	165	21
+route	edge10	root	root
+section	edge10	edge10_s0	805.3255208333334,662	793.8369791666667,164	805.3255208333334,622 905.1755208333333,622 905.1755208333333,581 905.1755208333333,481.5 905.1755208333333,303.5 905.1755208333333,234.5 905.1755208333333,204 793.8369791666667,204	error	starting
+place-label	edge	edge10	0	834.1755208333333	382	141.625	21
+route	edge11	root	root
+section	edge11	edge11_s0	770.5255208333333,699	636.6536458333333,820	770.5255208333333,780 636.6536458333333,780	error	stopped
+place-label	edge	edge11	0	743.0255208333333	739	54.46875	21
+route	edge12	root	root
+section	edge12	edge12_s0	659.8536458333333,820	813.1703124999999,164	659.8536458333333,800 995.8005208333333,800 995.8005208333333,749.5 995.8005208333333,680.5 995.8005208333333,581 995.8005208333333,392.5 995.8005208333333,303.5 995.8005208333333,234.5 995.8005208333333,184 813.1703124999999,184	stopped	starting
+place-label	edge	edge12	0	948.8005208333333	471	93.390625	21
+route	edge13	root	root
+section	edge13	edge13_s0	625.0536458333332,857	625.0536458333332,897		stopped	root_end
+place-label	edge	edge13	0	0	0	0	0

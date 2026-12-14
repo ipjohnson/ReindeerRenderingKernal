@@ -1,0 +1,132 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 155467f0bc35be90
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	0	root	152	45
+node	i	root	94.03741455078125	94.03741455078125
+node	id	root	67.65333557128906	67.65333557128906
+node	const	root	93.3028564453125	93.3028564453125
+node	bot	root	152	45
+node	in	root	83.92076873779297	83.92076873779297
+node	int	root	83.92076873779297	83.92076873779297
+node	if	root	76.91478729248047	76.91478729248047
+edge	L_0_i_0	root	0	i
+label	edge	L_0_i_0	0	[i]	10.890625	21
+option	edge-label	L_0_i_0	0	edgeLabels.inline	true
+option	edge-label	L_0_i_0	0	edgeLabels.placement	CENTER
+edge	L_0_id_0	root	0	id
+label	edge	L_0_id_0	0	[a-z] - [i]	50.5625	21
+option	edge-label	L_0_id_0	0	edgeLabels.inline	true
+option	edge-label	L_0_id_0	0	edgeLabels.placement	CENTER
+edge	L_0_const_0	root	0	const
+label	edge	L_0_const_0	0	[0-9]	28.015625	21
+option	edge-label	L_0_const_0	0	edgeLabels.inline	true
+option	edge-label	L_0_const_0	0	edgeLabels.placement	CENTER
+edge	L_const_const_0	root	const	const
+label	edge	L_const_const_0	0	[0-9]	28.015625	21
+option	edge-label	L_const_const_0	0	edgeLabels.inline	true
+option	edge-label	L_const_const_0	0	edgeLabels.placement	CENTER
+edge	L_const_bot_0	root	const	bot
+label	edge	L_const_bot_0	0	[a-z]	27.234375	21
+option	edge-label	L_const_bot_0	0	edgeLabels.inline	true
+option	edge-label	L_const_bot_0	0	edgeLabels.placement	CENTER
+edge	L_i_id_0	root	i	id
+label	edge	L_i_id_0	0	[a-z0-9] - [nf]	79.359375	21
+option	edge-label	L_i_id_0	0	edgeLabels.inline	true
+option	edge-label	L_i_id_0	0	edgeLabels.placement	CENTER
+edge	L_id_id_0	root	id	id
+label	edge	L_id_id_0	0	[a-z0-9]	47.46875	21
+option	edge-label	L_id_id_0	0	edgeLabels.inline	true
+option	edge-label	L_id_id_0	0	edgeLabels.placement	CENTER
+edge	L_i_in_0	root	i	in
+label	edge	L_i_in_0	0	[n]	15.578125	21
+option	edge-label	L_i_in_0	0	edgeLabels.inline	true
+option	edge-label	L_i_in_0	0	edgeLabels.placement	CENTER
+edge	L_in_int_0	root	in	int
+label	edge	L_in_int_0	0	[t]	11.671875	21
+option	edge-label	L_in_int_0	0	edgeLabels.inline	true
+option	edge-label	L_in_int_0	0	edgeLabels.placement	CENTER
+edge	L_in_id_0	root	in	id
+label	edge	L_in_id_0	0	[a-z0-9] - [t]	71.578125	21
+option	edge-label	L_in_id_0	0	edgeLabels.inline	true
+option	edge-label	L_in_id_0	0	edgeLabels.placement	CENTER
+edge	L_int_id_0	root	int	id
+label	edge	L_int_id_0	0	[a-z0-9]	47.46875	21
+option	edge-label	L_int_id_0	0	edgeLabels.inline	true
+option	edge-label	L_int_id_0	0	edgeLabels.placement	CENTER
+edge	L_i_if_0	root	i	if
+label	edge	L_i_if_0	0	[f]	11.671875	21
+option	edge-label	L_i_if_0	0	edgeLabels.inline	true
+option	edge-label	L_i_if_0	0	edgeLabels.placement	CENTER
+edge	L_if_id_0	root	if	id
+label	edge	L_if_id_0	0	[a-z0-9]	47.46875	21
+option	edge-label	L_if_id_0	0	edgeLabels.inline	true
+option	edge-label	L_if_id_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1135.6896438598633	520.8467426300049
+place	0	root	12	321.76032066345215	152	45
+place	i	root	292.015625	85.4218692779541	94.03741455078125	94.03741455078125
+place	id	root	1056.0363082885742	150.37766647338867	67.65333557128906	67.65333557128906
+place	const	root	292.3829040527344	415.5438861846924	93.3028564453125	93.3028564453125
+place	bot	root	493.28741455078125	439.69531440734863	152	45
+place	in	root	538.6735687255859	95.76375770568848	83.92076873779297	83.92076873779297
+place	int	root	804.6467895507812	44	83.92076873779297	83.92076873779297
+place	if	root	530.830020904541	221.6290988922119	76.91478729248047	76.91478729248047
+route	L_0_i_0	root	root
+section	L_0_i_0	L_0_i_0_s0	164,338.01032066345215	292.015625,132.44057655334473	184,338.01032066345215 184,132.44057655334473	0	i
+place-label	edge	L_0_i_0	0	232.5625	121.44057655334473	10.890625	21
+route	L_0_id_0	root	root
+section	L_0_id_0	L_0_id_0_s0	164,344.26032066345215	1056.0363082885742,200.0887794494629	204,344.26032066345215 204,349.5438861846924 238.0078125,349.5438861846924 339.0343322753906,349.5438861846924 439.67022705078125,349.5438861846924 724.9671020507812,349.5438861846924 846.6071739196777,349.5438861846924 952.3019332885742,349.5438861846924 1016.0363082885742,349.5438861846924 1016.0363082885742,200.0887794494629	0	id
+place-label	edge	L_0_id_0	0	544.0061645507812	338.5438861846924	50.5625	21
+route	L_0_const_0	root	root
+section	L_0_const_0	L_0_const_0_s0	164,350.51032066345215	292.3829040527344,462.19531440734863	184,350.51032066345215 184,462.19531440734863	0	const
+place-label	edge	L_0_const_0	0	224	451.19531440734863	28.015625	21
+route	L_const_const_0	root	root
+section	L_const_const_0	L_const_const_0_s0	327.4838562011719,415.5438861846924	350.5848083496094,415.5438861846924	327.4838562011719,395.5438861846924 350.5848083496094,395.5438861846924	const	const
+place-label	edge	L_const_const_0	0	325.0265197753906	370.5438861846924	28.015625	21
+route	L_const_bot_0	root	root
+section	L_const_bot_0	L_const_bot_0_s0	385.6857604980469,462.19531440734863	493.28741455078125,462.19531440734863		const	bot
+place-label	edge	L_const_bot_0	0	426.05303955078125	451.19531440734863	27.234375	21
+route	L_i_id_0	root	root
+section	L_i_id_0	L_i_id_0_s0	386.05303955078125,113.93122291564941	1056.0363082885742,168.31988906860352	406.05303955078125,113.93122291564941 406.05303955078125,23 439.67022705078125,23 569.2874145507812,23 846.6071739196777,23 952.3019332885742,23 1036.0363082885742,23 1036.0363082885742,168.31988906860352	i	id
+place-label	edge	L_i_id_0	0	685.2874145507812	12	79.359375	21
+route	L_id_id_0	root	root
+section	L_id_id_0	L_id_id_0_s0	1082.5874201456706,150.37766647338867	1097.1385320027669,150.37766647338867	1082.5874201456706,130.37766647338867 1097.1385320027669,130.37766647338867	id	id
+place-label	edge	L_id_id_0	0	1066.1286010742188	105.37766647338867	47.46875	21
+route	L_i_in_0	root	root
+section	L_i_in_0	L_i_in_0_s0	386.05303955078125,132.44057655334473	538.6735687255859,137.72414207458496	406.05303955078125,132.44057655334473 406.05303955078125,137.72414207458496	i	in
+place-label	edge	L_i_in_0	0	431.88116455078125	126.72414207458496	15.578125	21
+route	L_in_int_0	root	root
+section	L_in_int_0	L_in_int_0_s0	622.5943374633789,127.07068061828613	804.6467895507812,85.96038436889648	665.2874145507812,127.07068061828613 665.2874145507812,85.96038436889648	in	int
+place-label	edge	L_in_int_0	0	719.1311645507812	74.96038436889648	11.671875	21
+route	L_in_id_0	root	root
+section	L_in_id_0	L_in_id_0_s0	622.5943374633789,148.3776035308838	1056.0363082885742,184.2043342590332	665.2874145507812,148.3776035308838 665.2874145507812,178.92076873779297 724.9671020507812,178.92076873779297 952.3019332885742,178.92076873779297 996.0363082885742,178.92076873779297 996.0363082885742,184.2043342590332	in	id
+place-label	edge	L_in_id_0	0	810.8181114196777	167.92076873779297	71.578125	21
+route	L_int_id_0	root	root
+section	L_int_id_0	L_int_id_0_s0	888.5675582885742,85.96038436889648	1056.0363082885742,176.26211166381836	1016.0363082885742,85.96038436889648 1016.0363082885742,176.26211166381836	int	id
+place-label	edge	L_int_id_0	0	928.5675582885742	74.96038436889648	47.46875	21
+route	L_i_if_0	root	root
+section	L_i_if_0	L_i_if_0_s0	386.05303955078125,150.94993019104004	530.830020904541,260.08649253845215	406.05303955078125,150.94993019104004 406.05303955078125,260.08649253845215	i	if
+place-label	edge	L_i_if_0	0	433.83428955078125	249.08649253845215	11.671875	21
+route	L_if_id_0	root	root
+section	L_if_id_0	L_if_id_0_s0	607.7448081970215,260.08649253845215	1056.0363082885742,192.14655685424805	724.9671020507812,260.08649253845215 952.3019332885742,260.08649253845215 996.0363082885742,260.08649253845215 996.0363082885742,192.14655685424805	if	id
+place-label	edge	L_if_id_0	0	822.8727989196777	249.08649253845215	47.46875	21

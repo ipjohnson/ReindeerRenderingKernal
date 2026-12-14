@@ -1,0 +1,672 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 772b7516f3ff7ee0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	START	root	171.2268829345703	45
+node	PRESCREEN	root	213	213
+node	DELEGATE	root	276	276
+node	EXPLORE	root	152	129
+node	Q1	root	152	87
+node	INTERACTIVE	root	213	213
+node	DELEGATE2	root	234	234
+node	CHAT	root	152	171
+node	M365AGENTS	root	152	192
+node	REACH	root	276	276
+node	SCOUT	root	152	150
+node	COWORK	root	152	150
+node	BOTH	root	152	129
+node	Q1A	root	152	66
+node	Q1B	root	152	66
+node	Q1C	root	152	150
+node	Q1D	root	152	234
+node	Q8	root	152	66
+node	Q8A	root	152	66
+node	Q8C	root	152	66
+node	Q8B	root	152	108
+node	Q8D	root	152	66
+node	Q2	root	152	66
+node	Q2A	root	152	66
+node	Q2B	root	152	108
+node	Q2C	root	152	108
+node	Q2D	root	152	66
+node	Q4	root	152	66
+node	Q4A	root	152	66
+node	Q4B	root	152	66
+node	Q4E	root	152	66
+node	Q4C	root	152	108
+node	Q4D	root	152	108
+node	Q3	root	152	87
+node	Q3A	root	152	66
+node	Q3B	root	152	66
+node	Q3C	root	152	108
+node	Q3D	root	152	66
+node	Q3E	root	152	66
+node	Q3F	root	152	108
+node	SCORE	root	152	192
+node	RUNTIMECHECK	root	276	276
+node	Q9	root	276	276
+node	Q9A	root	152	129
+node	Q9D	root	152	87
+node	PREF	root	152	192
+node	RESULT	root	156.265625	171
+node	NOTES	root	152	297
+node	HARNESS	root	192	192
+node	GITHUBHARNESS	root	152	129
+node	WORKFLOW	root	152	129
+node	CHATHARNESS	root	152	129
+node	STANDARDHARNESS	root	152	129
+node	DONE	root	176.46609497070312	66
+edge	L_START_PRESCREEN_0	root	START	PRESCREEN
+label	edge	L_START_PRESCREEN_0	0		0	0
+option	edge-label	L_START_PRESCREEN_0	0	edgeLabels.inline	true
+option	edge-label	L_START_PRESCREEN_0	0	edgeLabels.placement	CENTER
+edge	L_PRESCREEN_DELEGATE_0	root	PRESCREEN	DELEGATE
+label	edge	L_PRESCREEN_DELEGATE_0	0	Help me find the right place to get work done	200	42
+option	edge-label	L_PRESCREEN_DELEGATE_0	0	edgeLabels.inline	true
+option	edge-label	L_PRESCREEN_DELEGATE_0	0	edgeLabels.placement	CENTER
+edge	L_PRESCREEN_EXPLORE_0	root	PRESCREEN	EXPLORE
+label	edge	L_PRESCREEN_EXPLORE_0	0	Explore what's possible	145.859375	21
+option	edge-label	L_PRESCREEN_EXPLORE_0	0	edgeLabels.inline	true
+option	edge-label	L_PRESCREEN_EXPLORE_0	0	edgeLabels.placement	CENTER
+edge	L_PRESCREEN_Q1_0	root	PRESCREEN	Q1
+label	edge	L_PRESCREEN_Q1_0	0	Build a custom agent	130.75	21
+option	edge-label	L_PRESCREEN_Q1_0	0	edgeLabels.inline	true
+option	edge-label	L_PRESCREEN_Q1_0	0	edgeLabels.placement	CENTER
+edge	L_DELEGATE_INTERACTIVE_0	root	DELEGATE	INTERACTIVE
+label	edge	L_DELEGATE_INTERACTIVE_0	0	Involvement: stay hands-on / iterate	200	42
+option	edge-label	L_DELEGATE_INTERACTIVE_0	0	edgeLabels.inline	true
+option	edge-label	L_DELEGATE_INTERACTIVE_0	0	edgeLabels.placement	CENTER
+edge	L_DELEGATE_DELEGATE2_0	root	DELEGATE	DELEGATE2
+label	edge	L_DELEGATE_DELEGATE2_0	0	Involvement: hand it off	144.5	21
+option	edge-label	L_DELEGATE_DELEGATE2_0	0	edgeLabels.inline	true
+option	edge-label	L_DELEGATE_DELEGATE2_0	0	edgeLabels.placement	CENTER
+edge	L_INTERACTIVE_CHAT_0	root	INTERACTIVE	CHAT
+label	edge	L_INTERACTIVE_CHAT_0	0	General help	80.171875	21
+option	edge-label	L_INTERACTIVE_CHAT_0	0	edgeLabels.inline	true
+option	edge-label	L_INTERACTIVE_CHAT_0	0	edgeLabels.placement	CENTER
+edge	L_INTERACTIVE_M365AGENTS_0	root	INTERACTIVE	M365AGENTS
+label	edge	L_INTERACTIVE_M365AGENTS_0	0	Specialized job (research, data, meetings, translation)	200	42
+option	edge-label	L_INTERACTIVE_M365AGENTS_0	0	edgeLabels.inline	true
+option	edge-label	L_INTERACTIVE_M365AGENTS_0	0	edgeLabels.placement	CENTER
+edge	L_DELEGATE2_REACH_0	root	DELEGATE2	REACH
+label	edge	L_DELEGATE2_REACH_0	0	Any cadence answered → reveal Reach	200	42
+option	edge-label	L_DELEGATE2_REACH_0	0	edgeLabels.inline	true
+option	edge-label	L_DELEGATE2_REACH_0	0	edgeLabels.placement	CENTER
+edge	L_REACH_SCOUT_0	root	REACH	SCOUT
+label	edge	L_REACH_SCOUT_0	0	Reach: cross-environment\\n(desktop / browser / local / shell)	200	63
+option	edge-label	L_REACH_SCOUT_0	0	edgeLabels.inline	true
+option	edge-label	L_REACH_SCOUT_0	0	edgeLabels.placement	CENTER
+edge	L_REACH_COWORK_0	root	REACH	COWORK
+label	edge	L_REACH_COWORK_0	0	Reach: Microsoft 365\\nAND cadence is oneshot, recurring, or alwayson	200	63
+option	edge-label	L_REACH_COWORK_0	0	edgeLabels.inline	true
+option	edge-label	L_REACH_COWORK_0	0	edgeLabels.placement	CENTER
+edge	L_REACH_BOTH_0	root	REACH	BOTH
+label	edge	L_REACH_BOTH_0	0	Undecided cadence or reach	179.015625	21
+option	edge-label	L_REACH_BOTH_0	0	edgeLabels.inline	true
+option	edge-label	L_REACH_BOTH_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_Q1A_0	root	Q1	Q1A
+label	edge	L_Q1_Q1A_0	0	Business user / no code	149.421875	21
+option	edge-label	L_Q1_Q1A_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_Q1A_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_Q1B_0	root	Q1	Q1B
+label	edge	L_Q1_Q1B_0	0	Low-code maker / IT pro	151.484375	21
+option	edge-label	L_Q1_Q1B_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_Q1B_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_Q1C_0	root	Q1	Q1C
+label	edge	L_Q1_Q1C_0	0	🔀 Professional developer	164.3125	21
+option	edge-label	L_Q1_Q1C_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_Q1C_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_Q1D_0	root	Q1	Q1D
+label	edge	L_Q1_Q1D_0	0	🔀 Data scientist / AI-ML	154.171875	21
+option	edge-label	L_Q1_Q1D_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_Q1D_0	0	edgeLabels.placement	CENTER
+edge	L_Q1A_Q8_0	root	Q1A	Q8
+label	edge	L_Q1A_Q8_0	0		0	0
+option	edge-label	L_Q1A_Q8_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1A_Q8_0	0	edgeLabels.placement	CENTER
+edge	L_Q1B_Q8_0	root	Q1B	Q8
+label	edge	L_Q1B_Q8_0	0		0	0
+option	edge-label	L_Q1B_Q8_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1B_Q8_0	0	edgeLabels.placement	CENTER
+edge	L_Q1C_Q8_0	root	Q1C	Q8
+label	edge	L_Q1C_Q8_0	0		0	0
+option	edge-label	L_Q1C_Q8_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1C_Q8_0	0	edgeLabels.placement	CENTER
+edge	L_Q1D_Q8_0	root	Q1D	Q8
+label	edge	L_Q1D_Q8_0	0		0	0
+option	edge-label	L_Q1D_Q8_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1D_Q8_0	0	edgeLabels.placement	CENTER
+edge	L_Q8_Q8A_0	root	Q8	Q8A
+label	edge	L_Q8_Q8A_0	0	Me or small internal team	157.171875	21
+option	edge-label	L_Q8_Q8A_0	0	edgeLabels.inline	true
+option	edge-label	L_Q8_Q8A_0	0	edgeLabels.placement	CENTER
+edge	L_Q8_Q8C_0	root	Q8	Q8C
+label	edge	L_Q8_Q8C_0	0	Department / broad internal audience	200	42
+option	edge-label	L_Q8_Q8C_0	0	edgeLabels.inline	true
+option	edge-label	L_Q8_Q8C_0	0	edgeLabels.placement	CENTER
+edge	L_Q8_Q8B_0	root	Q8	Q8B
+label	edge	L_Q8_Q8B_0	0	⚠️ External users	111.375	21
+option	edge-label	L_Q8_Q8B_0	0	edgeLabels.inline	true
+option	edge-label	L_Q8_Q8B_0	0	edgeLabels.placement	CENTER
+edge	L_Q8_Q8D_0	root	Q8	Q8D
+label	edge	L_Q8_Q8D_0	0	Not decided yet	97.296875	21
+option	edge-label	L_Q8_Q8D_0	0	edgeLabels.inline	true
+option	edge-label	L_Q8_Q8D_0	0	edgeLabels.placement	CENTER
+edge	L_Q8A_Q2_0	root	Q8A	Q2
+label	edge	L_Q8A_Q2_0	0		0	0
+option	edge-label	L_Q8A_Q2_0	0	edgeLabels.inline	true
+option	edge-label	L_Q8A_Q2_0	0	edgeLabels.placement	CENTER
+edge	L_Q8C_Q2_0	root	Q8C	Q2
+label	edge	L_Q8C_Q2_0	0		0	0
+option	edge-label	L_Q8C_Q2_0	0	edgeLabels.inline	true
+option	edge-label	L_Q8C_Q2_0	0	edgeLabels.placement	CENTER
+edge	L_Q8B_Q2_0	root	Q8B	Q2
+label	edge	L_Q8B_Q2_0	0		0	0
+option	edge-label	L_Q8B_Q2_0	0	edgeLabels.inline	true
+option	edge-label	L_Q8B_Q2_0	0	edgeLabels.placement	CENTER
+edge	L_Q8D_Q2_0	root	Q8D	Q2
+label	edge	L_Q8D_Q2_0	0		0	0
+option	edge-label	L_Q8D_Q2_0	0	edgeLabels.inline	true
+option	edge-label	L_Q8D_Q2_0	0	edgeLabels.placement	CENTER
+edge	L_Q2_Q2A_0	root	Q2	Q2A
+label	edge	L_Q2_Q2A_0	0	Microsoft 365 Copilot chat	161.859375	21
+option	edge-label	L_Q2_Q2A_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2_Q2A_0	0	edgeLabels.placement	CENTER
+edge	L_Q2_Q2B_0	root	Q2	Q2B
+label	edge	L_Q2_Q2B_0	0	⚠️ Custom app / website	156.515625	21
+option	edge-label	L_Q2_Q2B_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2_Q2B_0	0	edgeLabels.placement	CENTER
+edge	L_Q2_Q2C_0	root	Q2	Q2C
+label	edge	L_Q2_Q2C_0	0	⚠️ Background / event-triggered	200	42
+option	edge-label	L_Q2_Q2C_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2_Q2C_0	0	edgeLabels.placement	CENTER
+edge	L_Q2_Q2D_0	root	Q2	Q2D
+label	edge	L_Q2_Q2D_0	0	Multiple places / undecided	168.890625	21
+option	edge-label	L_Q2_Q2D_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2_Q2D_0	0	edgeLabels.placement	CENTER
+edge	L_Q2A_Q4_0	root	Q2A	Q4
+label	edge	L_Q2A_Q4_0	0		0	0
+option	edge-label	L_Q2A_Q4_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2A_Q4_0	0	edgeLabels.placement	CENTER
+edge	L_Q2B_Q4_0	root	Q2B	Q4
+label	edge	L_Q2B_Q4_0	0		0	0
+option	edge-label	L_Q2B_Q4_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2B_Q4_0	0	edgeLabels.placement	CENTER
+edge	L_Q2C_Q4_0	root	Q2C	Q4
+label	edge	L_Q2C_Q4_0	0		0	0
+option	edge-label	L_Q2C_Q4_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2C_Q4_0	0	edgeLabels.placement	CENTER
+edge	L_Q2D_Q4_0	root	Q2D	Q4
+label	edge	L_Q2D_Q4_0	0		0	0
+option	edge-label	L_Q2D_Q4_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2D_Q4_0	0	edgeLabels.placement	CENTER
+edge	L_Q4_Q4A_0	root	Q4	Q4A
+label	edge	L_Q4_Q4A_0	0	Q&A, lookups, summaries	161.84375	21
+option	edge-label	L_Q4_Q4A_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4_Q4A_0	0	edgeLabels.placement	CENTER
+edge	L_Q4_Q4B_0	root	Q4	Q4B
+label	edge	L_Q4_Q4B_0	0	Multi-turn conversation	141.625	21
+option	edge-label	L_Q4_Q4B_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4_Q4B_0	0	edgeLabels.placement	CENTER
+edge	L_Q4_Q4E_0	root	Q4	Q4E
+label	edge	L_Q4_Q4E_0	0	Create/analyze content in Copilot	200	42
+option	edge-label	L_Q4_Q4E_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4_Q4E_0	0	edgeLabels.placement	CENTER
+edge	L_Q4_Q4C_0	root	Q4	Q4C
+label	edge	L_Q4_Q4C_0	0	⚠️ Multi-step action workflows	189.171875	21
+option	edge-label	L_Q4_Q4C_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4_Q4C_0	0	edgeLabels.placement	CENTER
+edge	L_Q4_Q4D_0	root	Q4	Q4D
+label	edge	L_Q4_Q4D_0	0	⚠️ Complex multi-agent / long-running orchestration	200	42
+option	edge-label	L_Q4_Q4D_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4_Q4D_0	0	edgeLabels.placement	CENTER
+edge	L_Q4A_Q3_0	root	Q4A	Q3
+label	edge	L_Q4A_Q3_0	0		0	0
+option	edge-label	L_Q4A_Q3_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4A_Q3_0	0	edgeLabels.placement	CENTER
+edge	L_Q4B_Q3_0	root	Q4B	Q3
+label	edge	L_Q4B_Q3_0	0		0	0
+option	edge-label	L_Q4B_Q3_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4B_Q3_0	0	edgeLabels.placement	CENTER
+edge	L_Q4E_Q3_0	root	Q4E	Q3
+label	edge	L_Q4E_Q3_0	0		0	0
+option	edge-label	L_Q4E_Q3_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4E_Q3_0	0	edgeLabels.placement	CENTER
+edge	L_Q4C_Q3_0	root	Q4C	Q3
+label	edge	L_Q4C_Q3_0	0		0	0
+option	edge-label	L_Q4C_Q3_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4C_Q3_0	0	edgeLabels.placement	CENTER
+edge	L_Q4D_Q3_0	root	Q4D	Q3
+label	edge	L_Q4D_Q3_0	0		0	0
+option	edge-label	L_Q4D_Q3_0	0	edgeLabels.inline	true
+option	edge-label	L_Q4D_Q3_0	0	edgeLabels.placement	CENTER
+edge	L_Q3_Q3A_0	root	Q3	Q3A
+label	edge	L_Q3_Q3A_0	0	Microsoft 365 content	133.859375	21
+option	edge-label	L_Q3_Q3A_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3_Q3A_0	0	edgeLabels.placement	CENTER
+edge	L_Q3_Q3B_0	root	Q3	Q3B
+label	edge	L_Q3_Q3B_0	0	Connector-backed business systems	200	42
+option	edge-label	L_Q3_Q3B_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3_Q3B_0	0	edgeLabels.placement	CENTER
+edge	L_Q3_Q3C_0	root	Q3	Q3C
+label	edge	L_Q3_Q3C_0	0	⚠️ Dataverse / custom connectors / APIs	200	42
+option	edge-label	L_Q3_Q3C_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3_Q3C_0	0	edgeLabels.placement	CENTER
+edge	L_Q3_Q3D_0	root	Q3	Q3D
+label	edge	L_Q3_Q3D_0	0	M365 + connector-backed systems	200	42
+option	edge-label	L_Q3_Q3D_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3_Q3D_0	0	edgeLabels.placement	CENTER
+edge	L_Q3_Q3E_0	root	Q3	Q3E
+label	edge	L_Q3_Q3E_0	0	Public websites / uploaded files	194.5625	21
+option	edge-label	L_Q3_Q3E_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3_Q3E_0	0	edgeLabels.placement	CENTER
+edge	L_Q3_Q3F_0	root	Q3	Q3F
+label	edge	L_Q3_Q3F_0	0	⚠️ Custom RAG / private indexes	200	42
+option	edge-label	L_Q3_Q3F_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3_Q3F_0	0	edgeLabels.placement	CENTER
+edge	L_Q3A_SCORE_0	root	Q3A	SCORE
+label	edge	L_Q3A_SCORE_0	0		0	0
+option	edge-label	L_Q3A_SCORE_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3A_SCORE_0	0	edgeLabels.placement	CENTER
+edge	L_Q3B_SCORE_0	root	Q3B	SCORE
+label	edge	L_Q3B_SCORE_0	0		0	0
+option	edge-label	L_Q3B_SCORE_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3B_SCORE_0	0	edgeLabels.placement	CENTER
+edge	L_Q3C_SCORE_0	root	Q3C	SCORE
+label	edge	L_Q3C_SCORE_0	0		0	0
+option	edge-label	L_Q3C_SCORE_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3C_SCORE_0	0	edgeLabels.placement	CENTER
+edge	L_Q3D_SCORE_0	root	Q3D	SCORE
+label	edge	L_Q3D_SCORE_0	0		0	0
+option	edge-label	L_Q3D_SCORE_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3D_SCORE_0	0	edgeLabels.placement	CENTER
+edge	L_Q3E_SCORE_0	root	Q3E	SCORE
+label	edge	L_Q3E_SCORE_0	0		0	0
+option	edge-label	L_Q3E_SCORE_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3E_SCORE_0	0	edgeLabels.placement	CENTER
+edge	L_Q3F_SCORE_0	root	Q3F	SCORE
+label	edge	L_Q3F_SCORE_0	0		0	0
+option	edge-label	L_Q3F_SCORE_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3F_SCORE_0	0	edgeLabels.placement	CENTER
+edge	L_SCORE_RUNTIMECHECK_0	root	SCORE	RUNTIMECHECK
+label	edge	L_SCORE_RUNTIMECHECK_0	0		0	0
+option	edge-label	L_SCORE_RUNTIMECHECK_0	0	edgeLabels.inline	true
+option	edge-label	L_SCORE_RUNTIMECHECK_0	0	edgeLabels.placement	CENTER
+edge	L_RUNTIMECHECK_Q9_0	root	RUNTIMECHECK	Q9
+label	edge	L_RUNTIMECHECK_Q9_0	0	Yes	22.84375	21
+option	edge-label	L_RUNTIMECHECK_Q9_0	0	edgeLabels.inline	true
+option	edge-label	L_RUNTIMECHECK_Q9_0	0	edgeLabels.placement	CENTER
+edge	L_Q9_Q9A_0	root	Q9	Q9A
+label	edge	L_Q9_Q9A_0	0	Microsoft-managed runtime	170.40625	21
+option	edge-label	L_Q9_Q9A_0	0	edgeLabels.inline	true
+option	edge-label	L_Q9_Q9A_0	0	edgeLabels.placement	CENTER
+edge	L_Q9_Q9D_0	root	Q9	Q9D
+label	edge	L_Q9_Q9D_0	0	Engineering-owned runtime	171.21875	21
+option	edge-label	L_Q9_Q9D_0	0	edgeLabels.inline	true
+option	edge-label	L_Q9_Q9D_0	0	edgeLabels.placement	CENTER
+edge	L_RUNTIMECHECK_PREF_0	root	RUNTIMECHECK	PREF
+label	edge	L_RUNTIMECHECK_PREF_0	0	No	17.90625	21
+option	edge-label	L_RUNTIMECHECK_PREF_0	0	edgeLabels.inline	true
+option	edge-label	L_RUNTIMECHECK_PREF_0	0	edgeLabels.placement	CENTER
+edge	L_Q9A_PREF_0	root	Q9A	PREF
+label	edge	L_Q9A_PREF_0	0		0	0
+option	edge-label	L_Q9A_PREF_0	0	edgeLabels.inline	true
+option	edge-label	L_Q9A_PREF_0	0	edgeLabels.placement	CENTER
+edge	L_Q9D_PREF_0	root	Q9D	PREF
+label	edge	L_Q9D_PREF_0	0		0	0
+option	edge-label	L_Q9D_PREF_0	0	edgeLabels.inline	true
+option	edge-label	L_Q9D_PREF_0	0	edgeLabels.placement	CENTER
+edge	L_PREF_RESULT_0	root	PREF	RESULT
+label	edge	L_PREF_RESULT_0	0		0	0
+option	edge-label	L_PREF_RESULT_0	0	edgeLabels.inline	true
+option	edge-label	L_PREF_RESULT_0	0	edgeLabels.placement	CENTER
+edge	L_RESULT_NOTES_0	root	RESULT	NOTES
+label	edge	L_RESULT_NOTES_0	0		0	0
+option	edge-label	L_RESULT_NOTES_0	0	edgeLabels.inline	true
+option	edge-label	L_RESULT_NOTES_0	0	edgeLabels.placement	CENTER
+edge	L_NOTES_HARNESS_0	root	NOTES	HARNESS
+label	edge	L_NOTES_HARNESS_0	0		0	0
+option	edge-label	L_NOTES_HARNESS_0	0	edgeLabels.inline	true
+option	edge-label	L_NOTES_HARNESS_0	0	edgeLabels.placement	CENTER
+edge	L_HARNESS_GITHUBHARNESS_0	root	HARNESS	GITHUBHARNESS
+label	edge	L_HARNESS_GITHUBHARNESS_0	0	q4d or q4e	66.953125	21
+option	edge-label	L_HARNESS_GITHUBHARNESS_0	0	edgeLabels.inline	true
+option	edge-label	L_HARNESS_GITHUBHARNESS_0	0	edgeLabels.placement	CENTER
+edge	L_HARNESS_WORKFLOW_0	root	HARNESS	WORKFLOW
+label	edge	L_HARNESS_WORKFLOW_0	0	q2c or q4c	65.375	21
+option	edge-label	L_HARNESS_WORKFLOW_0	0	edgeLabels.inline	true
+option	edge-label	L_HARNESS_WORKFLOW_0	0	edgeLabels.placement	CENTER
+edge	L_HARNESS_CHATHARNESS_0	root	HARNESS	CHATHARNESS
+label	edge	L_HARNESS_CHATHARNESS_0	0	q2a + q4a	62.671875	21
+option	edge-label	L_HARNESS_CHATHARNESS_0	0	edgeLabels.inline	true
+option	edge-label	L_HARNESS_CHATHARNESS_0	0	edgeLabels.placement	CENTER
+edge	L_HARNESS_STANDARDHARNESS_0	root	HARNESS	STANDARDHARNESS
+label	edge	L_HARNESS_STANDARDHARNESS_0	0	Otherwise	63.03125	21
+option	edge-label	L_HARNESS_STANDARDHARNESS_0	0	edgeLabels.inline	true
+option	edge-label	L_HARNESS_STANDARDHARNESS_0	0	edgeLabels.placement	CENTER
+edge	L_HARNESS_DONE_0	root	HARNESS	DONE
+label	edge	L_HARNESS_DONE_0	0	No	17.90625	21
+option	edge-label	L_HARNESS_DONE_0	0	edgeLabels.inline	true
+option	edge-label	L_HARNESS_DONE_0	0	edgeLabels.placement	CENTER
+edge	L_GITHUBHARNESS_DONE_0	root	GITHUBHARNESS	DONE
+label	edge	L_GITHUBHARNESS_DONE_0	0		0	0
+option	edge-label	L_GITHUBHARNESS_DONE_0	0	edgeLabels.inline	true
+option	edge-label	L_GITHUBHARNESS_DONE_0	0	edgeLabels.placement	CENTER
+edge	L_WORKFLOW_DONE_0	root	WORKFLOW	DONE
+label	edge	L_WORKFLOW_DONE_0	0		0	0
+option	edge-label	L_WORKFLOW_DONE_0	0	edgeLabels.inline	true
+option	edge-label	L_WORKFLOW_DONE_0	0	edgeLabels.placement	CENTER
+edge	L_CHATHARNESS_DONE_0	root	CHATHARNESS	DONE
+label	edge	L_CHATHARNESS_DONE_0	0		0	0
+option	edge-label	L_CHATHARNESS_DONE_0	0	edgeLabels.inline	true
+option	edge-label	L_CHATHARNESS_DONE_0	0	edgeLabels.placement	CENTER
+edge	L_STANDARDHARNESS_DONE_0	root	STANDARDHARNESS	DONE
+label	edge	L_STANDARDHARNESS_DONE_0	0		0	0
+option	edge-label	L_STANDARDHARNESS_DONE_0	0	edgeLabels.inline	true
+option	edge-label	L_STANDARDHARNESS_DONE_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1697.1875	5822
+place	START	root	308.8024047851562	12	171.2268829345703	45
+place	PRESCREEN	root	287.9158462524414	97	213	213
+place	DELEGATE	root	24.833333333333314	432	276	276
+place	EXPLORE	root	340.83333333333326	432	152	129
+place	Q1	root	990.29375	583.2	152	87
+place	INTERACTIVE	root	13.666666666666629	884	213	213
+place	DELEGATE2	root	417	870	234	234
+place	CHAT	root	12	1330	152	171
+place	M365AGENTS	root	204	1330	152	192
+place	REACH	root	396	1330	276	276
+place	SCOUT	root	316	1854	152	150
+place	COWORK	root	536	1854	152	150
+place	BOTH	root	746	1854	152	129
+place	Q1A	root	867.89375	954	152	66
+place	Q1B	root	1146.1015625	954	152	66
+place	Q1C	root	1338.1015625	912	152	150
+place	Q1D	root	1530.1015625	870	152	234
+place	Q8	root	1076.5015624999999	1184	152	66
+place	Q8A	root	951.015625	1687	152	66
+place	Q8C	root	1149.1875	1687	152	66
+place	Q8B	root	1341.1875	1666	152	108
+place	Q8D	root	1533.1875	1687	152	66
+place	Q2	root	1076.5015624999999	1896	152	66
+place	Q2A	root	909.045461309524	2187	152	66
+place	Q2B	root	1101.045461309524	2166	152	108
+place	Q2C	root	1299.061086309524	2166	152	108
+place	Q2D	root	1503.561086309524	2187	152	66
+place	Q4	root	1076.5015625	2354	152	66
+place	Q4A	root	540.6673363095238	2603	152	66
+place	Q4B	root	732.6673363095238	2603	152	66
+place	Q4E	root	924.6673363095238	2603	152	66
+place	Q4C	root	1139.6673363095238	2582	152	108
+place	Q4D	root	1353.8392113095238	2582	152	108
+place	Q3	root	1034.592929585775	2770	152	87
+place	Q3A	root	372.74292958577473	3060	152	66
+place	Q3B	root	564.7429295857747	3060	152	66
+place	Q3C	root	784.7429295857747	3039	152	108
+place	Q3D	root	1004.7429295857746	3060	152	66
+place	Q3E	root	1222.2429295857746	3060	152	66
+place	Q3F	root	1439.3054295857746	3039	152	108
+place	SCORE	root	1034.592929585775	3247	152	192
+place	RUNTIMECHECK	root	972.592929585775	3479	276	276
+place	Q9	root	828.2595962524415	3856	276	276
+place	Q9A	root	740.9262629191081	4233	152	129
+place	Q9D	root	932.926262919108	4254	152	87
+place	PREF	root	988.592929585775	4422	152	192
+place	RESULT	root	986.460117085775	4654	156.265625	171
+place	NOTES	root	988.592929585775	4865	152	297
+place	HARNESS	root	968.592929585775	5202	192	192
+place	GITHUBHARNESS	root	500.69084625244136	5535	152	129
+place	WORKFLOW	root	692.6908462524414	5535	152	129
+place	CHATHARNESS	root	884.6908462524414	5535	152	129
+place	STANDARDHARNESS	root	1076.6908462524414	5535	152	129
+place	DONE	root	978.9488662719727	5744	176.46609497070312	66
+route	L_START_PRESCREEN_0	root	root
+section	L_START_PRESCREEN_0	L_START_PRESCREEN_0_s0	394.4158462524414,57	394.4158462524414,97		START	PRESCREEN
+place-label	edge	L_START_PRESCREEN_0	0	0	0	0	0
+route	L_PRESCREEN_DELEGATE_0	root	root
+section	L_PRESCREEN_DELEGATE_0	L_PRESCREEN_DELEGATE_0_s0	346.1658462524414,310	162.83333333333331,432	346.1658462524414,330 162.83333333333331,330	PRESCREEN	DELEGATE
+place-label	edge	L_PRESCREEN_DELEGATE_0	0	62.833333333333314	350	200	42
+route	L_PRESCREEN_EXPLORE_0	root	root
+section	L_PRESCREEN_EXPLORE_0	L_PRESCREEN_EXPLORE_0_s0	394.4158462524414,310	416.83333333333326,432	394.4158462524414,330 416.83333333333326,330	PRESCREEN	EXPLORE
+place-label	edge	L_PRESCREEN_EXPLORE_0	0	343.83333333333326	360.5	145.859375	21
+route	L_PRESCREEN_Q1_0	root	root
+section	L_PRESCREEN_Q1_0	L_PRESCREEN_Q1_0_s0	442.6658462524414,310	1066.29375,583.2	442.6658462524414,330 1066.29375,330	PRESCREEN	Q1
+place-label	edge	L_PRESCREEN_Q1_0	0	1000.79375	360.5	130.75	21
+route	L_DELEGATE_INTERACTIVE_0	root	root
+section	L_DELEGATE_INTERACTIVE_0	L_DELEGATE_INTERACTIVE_0_s0	120.16666666666663,708	120.16666666666663,884		DELEGATE	INTERACTIVE
+place-label	edge	L_DELEGATE_INTERACTIVE_0	0	20.16666666666663	788	200	42
+route	L_DELEGATE_DELEGATE2_0	root	root
+section	L_DELEGATE_DELEGATE2_0	L_DELEGATE_DELEGATE2_0_s0	205.5,708	534,870	205.5,728 534,728	DELEGATE	DELEGATE2
+place-label	edge	L_DELEGATE_DELEGATE2_0	0	461.5	798.5	144.5	21
+route	L_INTERACTIVE_CHAT_0	root	root
+section	L_INTERACTIVE_CHAT_0	L_INTERACTIVE_CHAT_0_s0	88,1097	88,1330		INTERACTIVE	CHAT
+place-label	edge	L_INTERACTIVE_CHAT_0	0	47.5	1206.5	80.171875	21
+route	L_INTERACTIVE_M365AGENTS_0	root	root
+section	L_INTERACTIVE_M365AGENTS_0	L_INTERACTIVE_M365AGENTS_0_s0	152.33333333333331,1097	280,1330	152.33333333333331,1124 280,1124	INTERACTIVE	M365AGENTS
+place-label	edge	L_INTERACTIVE_M365AGENTS_0	0	180	1196	200	42
+route	L_DELEGATE2_REACH_0	root	root
+section	L_DELEGATE2_REACH_0	L_DELEGATE2_REACH_0_s0	534,1104	534,1330		DELEGATE2	REACH
+place-label	edge	L_DELEGATE2_REACH_0	0	434	1196	200	42
+route	L_REACH_SCOUT_0	root	root
+section	L_REACH_SCOUT_0	L_REACH_SCOUT_0_s0	470,1606	392,1854	470,1626 392,1626	REACH	SCOUT
+place-label	edge	L_REACH_SCOUT_0	0	292	1688.5	200	63
+route	L_REACH_COWORK_0	root	root
+section	L_REACH_COWORK_0	L_REACH_COWORK_0_s0	534,1606	612,1854	534,1646 612,1646	REACH	COWORK
+place-label	edge	L_REACH_COWORK_0	0	512	1688.5	200	63
+route	L_REACH_BOTH_0	root	root
+section	L_REACH_BOTH_0	L_REACH_BOTH_0_s0	598,1606	822,1854	598,1626 822,1626	REACH	BOTH
+place-label	edge	L_REACH_BOTH_0	0	732	1709.5	179.015625	21
+route	L_Q1_Q1A_0	root	root
+section	L_Q1_Q1A_0	L_Q1_Q1A_0_s0	1026.6937500000001,670.2	943.89375,954	1026.6937500000001,728 943.89375,728	Q1	Q1A
+place-label	edge	L_Q1_Q1A_0	0	868.89375	798.5	149.421875	21
+route	L_Q1_Q1B_0	root	root
+section	L_Q1_Q1B_0	L_Q1_Q1B_0_s0	1053.09375,670.2	1222.1015625,954	1053.09375,768 1222.1015625,768	Q1	Q1B
+place-label	edge	L_Q1_Q1B_0	0	1146.1015625	798.5	151.484375	21
+route	L_Q1_Q1C_0	root	root
+section	L_Q1_Q1C_0	L_Q1_Q1C_0_s0	1079.49375,670.2	1414.1015625,912	1079.49375,748 1414.1015625,748	Q1	Q1C
+place-label	edge	L_Q1_Q1C_0	0	1331.6015625	798.5	164.3125	21
+route	L_Q1_Q1D_0	root	root
+section	L_Q1_Q1D_0	L_Q1_Q1D_0_s0	1105.89375,670.2	1606.1015625,870	1105.89375,728 1606.1015625,728	Q1	Q1D
+place-label	edge	L_Q1_Q1D_0	0	1528.6015625	798.5	154.171875	21
+route	L_Q1A_Q8_0	root	root
+section	L_Q1A_Q8_0	L_Q1A_Q8_0_s0	943.89375,1020	1112.9015625,1184	943.89375,1124 1112.9015625,1124	Q1A	Q8
+place-label	edge	L_Q1A_Q8_0	0	0	0	0	0
+route	L_Q1B_Q8_0	root	root
+section	L_Q1B_Q8_0	L_Q1B_Q8_0_s0	1222.1015625,1020	1139.3015624999998,1184	1222.1015625,1124 1139.3015624999998,1124	Q1B	Q8
+place-label	edge	L_Q1B_Q8_0	0	0	0	0	0
+route	L_Q1C_Q8_0	root	root
+section	L_Q1C_Q8_0	L_Q1C_Q8_0_s0	1414.1015625,1062	1165.7015625,1184	1414.1015625,1144 1165.7015625,1144	Q1C	Q8
+place-label	edge	L_Q1C_Q8_0	0	0	0	0	0
+route	L_Q1D_Q8_0	root	root
+section	L_Q1D_Q8_0	L_Q1D_Q8_0_s0	1606.1015625,1104	1192.1015624999998,1184	1606.1015625,1164 1192.1015624999998,1164	Q1D	Q8
+place-label	edge	L_Q1D_Q8_0	0	0	0	0	0
+route	L_Q8_Q8A_0	root	root
+section	L_Q8_Q8A_0	L_Q8_Q8A_0_s0	1112.9015625,1250	1027.015625,1687	1112.9015625,1270 1027.015625,1270	Q8	Q8A
+place-label	edge	L_Q8_Q8A_0	0	948.015625	1457.5	157.171875	21
+route	L_Q8_Q8C_0	root	root
+section	L_Q8_Q8C_0	L_Q8_Q8C_0_s0	1139.3015624999998,1250	1225.1875,1687	1139.3015624999998,1310 1225.1875,1310	Q8	Q8C
+place-label	edge	L_Q8_Q8C_0	0	1125.1875	1447	200	42
+route	L_Q8_Q8B_0	root	root
+section	L_Q8_Q8B_0	L_Q8_Q8B_0_s0	1165.7015625,1250	1417.1875,1666	1165.7015625,1290 1417.1875,1290	Q8	Q8B
+place-label	edge	L_Q8_Q8B_0	0	1361.1875	1457.5	111.375	21
+route	L_Q8_Q8D_0	root	root
+section	L_Q8_Q8D_0	L_Q8_Q8D_0_s0	1192.1015624999998,1250	1609.1875,1687	1192.1015624999998,1270 1609.1875,1270	Q8	Q8D
+place-label	edge	L_Q8_Q8D_0	0	1560.1875	1457.5	97.296875	21
+route	L_Q8A_Q2_0	root	root
+section	L_Q8A_Q2_0	L_Q8A_Q2_0_s0	1027.015625,1753	1112.9015625,1896	1027.015625,1794 1112.9015625,1794	Q8A	Q2
+place-label	edge	L_Q8A_Q2_0	0	0	0	0	0
+route	L_Q8C_Q2_0	root	root
+section	L_Q8C_Q2_0	L_Q8C_Q2_0_s0	1225.1875,1753	1139.3015624999998,1896	1225.1875,1794 1139.3015624999998,1794	Q8C	Q2
+place-label	edge	L_Q8C_Q2_0	0	0	0	0	0
+route	L_Q8B_Q2_0	root	root
+section	L_Q8B_Q2_0	L_Q8B_Q2_0_s0	1417.1875,1774	1165.7015625,1896	1417.1875,1814 1165.7015625,1814	Q8B	Q2
+place-label	edge	L_Q8B_Q2_0	0	0	0	0	0
+route	L_Q8D_Q2_0	root	root
+section	L_Q8D_Q2_0	L_Q8D_Q2_0_s0	1609.1875,1753	1192.1015624999998,1896	1609.1875,1834 1192.1015624999998,1834	Q8D	Q2
+place-label	edge	L_Q8D_Q2_0	0	0	0	0	0
+route	L_Q2_Q2A_0	root	root
+section	L_Q2_Q2A_0	L_Q2_Q2A_0_s0	1112.9015625,1962	985.045461309524,2187	1112.9015625,2024 985.045461309524,2024	Q2	Q2A
+place-label	edge	L_Q2_Q2A_0	0	904.045461309524	2094.5	161.859375	21
+route	L_Q2_Q2B_0	root	root
+section	L_Q2_Q2B_0	L_Q2_Q2B_0_s0	1139.3015624999998,1962	1177.045461309524,2166	1139.3015624999998,2064 1177.045461309524,2064	Q2	Q2B
+place-label	edge	L_Q2_Q2B_0	0	1098.545461309524	2094.5	156.515625	21
+route	L_Q2_Q2C_0	root	root
+section	L_Q2_Q2C_0	L_Q2_Q2C_0_s0	1165.7015625,1962	1375.061086309524,2166	1165.7015625,2044 1375.061086309524,2044	Q2	Q2C
+place-label	edge	L_Q2_Q2C_0	0	1275.061086309524	2084	200	42
+route	L_Q2_Q2D_0	root	root
+section	L_Q2_Q2D_0	L_Q2_Q2D_0_s0	1192.1015624999998,1962	1579.561086309524,2187	1192.1015624999998,2024 1579.561086309524,2024	Q2	Q2D
+place-label	edge	L_Q2_Q2D_0	0	1495.061086309524	2094.5	168.890625	21
+route	L_Q2A_Q4_0	root	root
+section	L_Q2A_Q4_0	L_Q2A_Q4_0_s0	985.045461309524,2253	1112.9015625000002,2354	985.045461309524,2294 1112.9015625000002,2294	Q2A	Q4
+place-label	edge	L_Q2A_Q4_0	0	0	0	0	0
+route	L_Q2B_Q4_0	root	root
+section	L_Q2B_Q4_0	L_Q2B_Q4_0_s0	1177.045461309524,2274	1139.3015625,2354	1177.045461309524,2294 1139.3015625,2294	Q2B	Q4
+place-label	edge	L_Q2B_Q4_0	0	0	0	0	0
+route	L_Q2C_Q4_0	root	root
+section	L_Q2C_Q4_0	L_Q2C_Q4_0_s0	1375.061086309524,2274	1165.7015625000001,2354	1375.061086309524,2314 1165.7015625000001,2314	Q2C	Q4
+place-label	edge	L_Q2C_Q4_0	0	0	0	0	0
+route	L_Q2D_Q4_0	root	root
+section	L_Q2D_Q4_0	L_Q2D_Q4_0_s0	1579.561086309524,2253	1192.1015625,2354	1579.561086309524,2334 1192.1015625,2334	Q2D	Q4
+place-label	edge	L_Q2D_Q4_0	0	0	0	0	0
+route	L_Q4_Q4A_0	root	root
+section	L_Q4_Q4A_0	L_Q4_Q4A_0_s0	1108.5015625,2420	616.6673363095238,2603	1108.5015625,2440 616.6673363095238,2440	Q4	Q4A
+place-label	edge	L_Q4_Q4A_0	0	535.6673363095238	2510.5	161.84375	21
+route	L_Q4_Q4B_0	root	root
+section	L_Q4_Q4B_0	L_Q4_Q4B_0_s0	1130.5015625,2420	808.6673363095238,2603	1130.5015625,2460 808.6673363095238,2460	Q4	Q4B
+place-label	edge	L_Q4_Q4B_0	0	737.6673363095238	2510.5	141.625	21
+route	L_Q4_Q4E_0	root	root
+section	L_Q4_Q4E_0	L_Q4_Q4E_0_s0	1152.5015625,2420	1000.6673363095238,2603	1152.5015625,2480 1000.6673363095238,2480	Q4	Q4E
+place-label	edge	L_Q4_Q4E_0	0	900.6673363095238	2500	200	42
+route	L_Q4_Q4C_0	root	root
+section	L_Q4_Q4C_0	L_Q4_Q4C_0_s0	1174.5015625,2420	1215.6673363095238,2582	1174.5015625,2460 1215.6673363095238,2460	Q4	Q4C
+place-label	edge	L_Q4_Q4C_0	0	1120.6673363095238	2510.5	189.171875	21
+route	L_Q4_Q4D_0	root	root
+section	L_Q4_Q4D_0	L_Q4_Q4D_0_s0	1196.5015625,2420	1429.8392113095238,2582	1196.5015625,2440 1429.8392113095238,2440	Q4	Q4D
+place-label	edge	L_Q4_Q4D_0	0	1329.8392113095238	2500	200	42
+route	L_Q4A_Q3_0	root	root
+section	L_Q4A_Q3_0	L_Q4A_Q3_0_s0	616.6673363095238,2669	1066.592929585775,2770	616.6673363095238,2750 1066.592929585775,2750	Q4A	Q3
+place-label	edge	L_Q4A_Q3_0	0	0	0	0	0
+route	L_Q4B_Q3_0	root	root
+section	L_Q4B_Q3_0	L_Q4B_Q3_0_s0	808.6673363095238,2669	1088.592929585775,2770	808.6673363095238,2730 1088.592929585775,2730	Q4B	Q3
+place-label	edge	L_Q4B_Q3_0	0	0	0	0	0
+route	L_Q4E_Q3_0	root	root
+section	L_Q4E_Q3_0	L_Q4E_Q3_0_s0	1000.6673363095238,2669	1110.592929585775,2770	1000.6673363095238,2710 1110.592929585775,2710	Q4E	Q3
+place-label	edge	L_Q4E_Q3_0	0	0	0	0	0
+route	L_Q4C_Q3_0	root	root
+section	L_Q4C_Q3_0	L_Q4C_Q3_0_s0	1215.6673363095238,2690	1132.592929585775,2770	1215.6673363095238,2710 1132.592929585775,2710	Q4C	Q3
+place-label	edge	L_Q4C_Q3_0	0	0	0	0	0
+route	L_Q4D_Q3_0	root	root
+section	L_Q4D_Q3_0	L_Q4D_Q3_0_s0	1429.8392113095238,2690	1154.592929585775,2770	1429.8392113095238,2730 1154.592929585775,2730	Q4D	Q3
+place-label	edge	L_Q4D_Q3_0	0	0	0	0	0
+route	L_Q3_Q3A_0	root	root
+section	L_Q3_Q3A_0	L_Q3_Q3A_0_s0	1063.4500724429179,2857	448.74292958577473,3060	1063.4500724429179,2877 448.74292958577473,2877	Q3	Q3A
+place-label	edge	L_Q3_Q3A_0	0	381.74292958577473	2967.5	133.859375	21
+route	L_Q3_Q3B_0	root	root
+section	L_Q3_Q3B_0	L_Q3_Q3B_0_s0	1082.3072153000608,2857	640.7429295857747,3060	1082.3072153000608,2897 640.7429295857747,2897	Q3	Q3B
+place-label	edge	L_Q3_Q3B_0	0	540.7429295857747	2957	200	42
+route	L_Q3_Q3C_0	root	root
+section	L_Q3_Q3C_0	L_Q3_Q3C_0_s0	1101.1643581572037,2857	860.7429295857746,3039	1101.1643581572037,2917 860.7429295857746,2917	Q3	Q3C
+place-label	edge	L_Q3_Q3C_0	0	760.7429295857747	2957	200	42
+route	L_Q3_Q3D_0	root	root
+section	L_Q3_Q3D_0	L_Q3_Q3D_0_s0	1120.0215010143463,2857	1080.7429295857746,3060	1120.0215010143463,2937 1080.7429295857746,2937	Q3	Q3D
+place-label	edge	L_Q3_Q3D_0	0	980.7429295857746	2957	200	42
+route	L_Q3_Q3E_0	root	root
+section	L_Q3_Q3E_0	L_Q3_Q3E_0_s0	1138.8786438714892,2857	1298.2429295857746,3060	1138.8786438714892,2897 1298.2429295857746,2897	Q3	Q3E
+place-label	edge	L_Q3_Q3E_0	0	1200.7429295857746	2967.5	194.5625	21
+route	L_Q3_Q3F_0	root	root
+section	L_Q3_Q3F_0	L_Q3_Q3F_0_s0	1157.735786728632,2857	1515.3054295857746,3039	1157.735786728632,2877 1515.3054295857746,2877	Q3	Q3F
+place-label	edge	L_Q3_Q3F_0	0	1415.3054295857746	2957	200	42
+route	L_Q3A_SCORE_0	root	root
+section	L_Q3A_SCORE_0	L_Q3A_SCORE_0_s0	448.74292958577473,3126	1063.4500724429179,3247	448.74292958577473,3227 1063.4500724429179,3227	Q3A	SCORE
+place-label	edge	L_Q3A_SCORE_0	0	0	0	0	0
+route	L_Q3B_SCORE_0	root	root
+section	L_Q3B_SCORE_0	L_Q3B_SCORE_0_s0	640.7429295857747,3126	1082.3072153000608,3247	640.7429295857747,3207 1082.3072153000608,3207	Q3B	SCORE
+place-label	edge	L_Q3B_SCORE_0	0	0	0	0	0
+route	L_Q3C_SCORE_0	root	root
+section	L_Q3C_SCORE_0	L_Q3C_SCORE_0_s0	860.7429295857746,3147	1101.1643581572037,3247	860.7429295857746,3187 1101.1643581572037,3187	Q3C	SCORE
+place-label	edge	L_Q3C_SCORE_0	0	0	0	0	0
+route	L_Q3D_SCORE_0	root	root
+section	L_Q3D_SCORE_0	L_Q3D_SCORE_0_s0	1080.7429295857746,3126	1120.0215010143463,3247	1080.7429295857746,3167 1120.0215010143463,3167	Q3D	SCORE
+place-label	edge	L_Q3D_SCORE_0	0	0	0	0	0
+route	L_Q3E_SCORE_0	root	root
+section	L_Q3E_SCORE_0	L_Q3E_SCORE_0_s0	1298.2429295857746,3126	1138.8786438714892,3247	1298.2429295857746,3167 1138.8786438714892,3167	Q3E	SCORE
+place-label	edge	L_Q3E_SCORE_0	0	0	0	0	0
+route	L_Q3F_SCORE_0	root	root
+section	L_Q3F_SCORE_0	L_Q3F_SCORE_0_s0	1515.3054295857746,3147	1157.735786728632,3247	1515.3054295857746,3187 1157.735786728632,3187	Q3F	SCORE
+place-label	edge	L_Q3F_SCORE_0	0	0	0	0	0
+route	L_SCORE_RUNTIMECHECK_0	root	root
+section	L_SCORE_RUNTIMECHECK_0	L_SCORE_RUNTIMECHECK_0_s0	1110.592929585775,3439	1110.592929585775,3479		SCORE	RUNTIMECHECK
+place-label	edge	L_SCORE_RUNTIMECHECK_0	0	0	0	0	0
+route	L_RUNTIMECHECK_Q9_0	root	root
+section	L_RUNTIMECHECK_Q9_0	L_RUNTIMECHECK_Q9_0_s0	1067.9262629191082,3755	966.2595962524415,3856	1067.9262629191082,3775 966.2595962524415,3775	RUNTIMECHECK	Q9
+place-label	edge	L_RUNTIMECHECK_Q9_0	0	954.7595962524415	3795	22.84375	21
+route	L_Q9_Q9A_0	root	root
+section	L_Q9_Q9A_0	L_Q9_Q9A_0_s0	923.5929295857748,4132	816.9262629191081,4233	923.5929295857748,4152 816.9262629191081,4152	Q9	Q9A
+place-label	edge	L_Q9_Q9A_0	0	731.4262629191081	4172	170.40625	21
+route	L_Q9_Q9D_0	root	root
+section	L_Q9_Q9D_0	L_Q9_Q9D_0_s0	1008.9262629191082,4132	1008.926262919108,4254		Q9	Q9D
+place-label	edge	L_Q9_Q9D_0	0	922.926262919108	4172	171.21875	21
+route	L_RUNTIMECHECK_PREF_0	root	root
+section	L_RUNTIMECHECK_PREF_0	L_RUNTIMECHECK_PREF_0_s0	1153.2595962524417,3755	1097.592929585775,4422	1153.2595962524415,3805.5 1153.2595962524415,4182.5 1153.2595962524415,4297.5 1153.2595962524415,4382 1097.592929585775,4382	RUNTIMECHECK	PREF
+place-label	edge	L_RUNTIMECHECK_PREF_0	0	1144.2595962524415	3983.5	17.90625	21
+route	L_Q9A_PREF_0	root	root
+section	L_Q9A_PREF_0	L_Q9A_PREF_0_s0	816.9262629191081,4362	1031.592929585775,4422	816.9262629191081,4402 1031.592929585775,4402	Q9A	PREF
+place-label	edge	L_Q9A_PREF_0	0	0	0	0	0
+route	L_Q9D_PREF_0	root	root
+section	L_Q9D_PREF_0	L_Q9D_PREF_0_s0	1008.926262919108,4341	1064.592929585775,4422	1008.926262919108,4382 1064.592929585775,4382	Q9D	PREF
+place-label	edge	L_Q9D_PREF_0	0	0	0	0	0
+route	L_PREF_RESULT_0	root	root
+section	L_PREF_RESULT_0	L_PREF_RESULT_0_s0	1064.592929585775,4614	1064.592929585775,4654		PREF	RESULT
+place-label	edge	L_PREF_RESULT_0	0	0	0	0	0
+route	L_RESULT_NOTES_0	root	root
+section	L_RESULT_NOTES_0	L_RESULT_NOTES_0_s0	1064.592929585775,4825	1064.592929585775,4865		RESULT	NOTES
+place-label	edge	L_RESULT_NOTES_0	0	0	0	0	0
+route	L_NOTES_HARNESS_0	root	root
+section	L_NOTES_HARNESS_0	L_NOTES_HARNESS_0_s0	1064.592929585775,5162	1064.592929585775,5202		NOTES	HARNESS
+place-label	edge	L_NOTES_HARNESS_0	0	0	0	0	0
+route	L_HARNESS_GITHUBHARNESS_0	root	root
+section	L_HARNESS_GITHUBHARNESS_0	L_HARNESS_GITHUBHARNESS_0_s0	1007.2595962524417,5394	576.6908462524414,5535	1007.2595962524417,5414 576.6908462524414,5414	HARNESS	GITHUBHARNESS
+place-label	edge	L_HARNESS_GITHUBHARNESS_0	0	543.1908462524414	5474	66.953125	21
+route	L_HARNESS_WORKFLOW_0	root	root
+section	L_HARNESS_WORKFLOW_0	L_HARNESS_WORKFLOW_0_s0	1035.9262629191082,5394	768.6908462524414,5535	1035.9262629191082,5434 768.6908462524414,5434	HARNESS	WORKFLOW
+place-label	edge	L_HARNESS_WORKFLOW_0	0	735.6908462524414	5474	65.375	21
+route	L_HARNESS_CHATHARNESS_0	root	root
+section	L_HARNESS_CHATHARNESS_0	L_HARNESS_CHATHARNESS_0_s0	1064.592929585775,5394	960.6908462524414,5535	1064.592929585775,5454 960.6908462524414,5454	HARNESS	CHATHARNESS
+place-label	edge	L_HARNESS_CHATHARNESS_0	0	929.1908462524414	5474	62.671875	21
+route	L_HARNESS_STANDARDHARNESS_0	root	root
+section	L_HARNESS_STANDARDHARNESS_0	L_HARNESS_STANDARDHARNESS_0_s0	1093.2595962524417,5394	1152.6908462524414,5535	1093.2595962524417,5434 1152.6908462524414,5434	HARNESS	STANDARDHARNESS
+place-label	edge	L_HARNESS_STANDARDHARNESS_0	0	1120.6908462524414	5474	63.03125	21
+route	L_HARNESS_DONE_0	root	root
+section	L_HARNESS_DONE_0	L_HARNESS_DONE_0_s0	1121.9262629191082,5394	1119.3372787475587,5744	1121.9262629191082,5414 1248.6908462524414,5414 1248.6908462524414,5599.5 1248.6908462524414,5704 1119.3372787475587,5704	HARNESS	DONE
+place-label	edge	L_HARNESS_DONE_0	0	1239.6908462524414	5474	17.90625	21
+route	L_GITHUBHARNESS_DONE_0	root	root
+section	L_GITHUBHARNESS_DONE_0	L_GITHUBHARNESS_DONE_0_s0	576.6908462524414,5664	1015.0265487670899,5744	576.6908462524414,5724 1015.0265487670899,5724	GITHUBHARNESS	DONE
+place-label	edge	L_GITHUBHARNESS_DONE_0	0	0	0	0	0
+route	L_WORKFLOW_DONE_0	root	root
+section	L_WORKFLOW_DONE_0	L_WORKFLOW_DONE_0_s0	768.6908462524414,5664	1041.1042312622071,5744	768.6908462524414,5704 1041.1042312622071,5704	WORKFLOW	DONE
+place-label	edge	L_WORKFLOW_DONE_0	0	0	0	0	0
+route	L_CHATHARNESS_DONE_0	root	root
+section	L_CHATHARNESS_DONE_0	L_CHATHARNESS_DONE_0_s0	960.6908462524414,5664	1067.1819137573243,5744	960.6908462524414,5684 1067.1819137573243,5684	CHATHARNESS	DONE
+place-label	edge	L_CHATHARNESS_DONE_0	0	0	0	0	0
+route	L_STANDARDHARNESS_DONE_0	root	root
+section	L_STANDARDHARNESS_DONE_0	L_STANDARDHARNESS_DONE_0_s0	1152.6908462524414,5664	1093.2595962524415,5744	1152.6908462524414,5684 1093.2595962524415,5684	STANDARDHARNESS	DONE
+place-label	edge	L_STANDARDHARNESS_DONE_0	0	0	0	0	0

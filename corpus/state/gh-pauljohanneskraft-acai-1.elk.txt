@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2e877f60d0801335
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	state_IDLE	root	136	37
+node	state_REQUESTED	root	136	37
+node	state_DOWNLOADING	root	136	37
+node	state_VERIFYING	root	136	37
+node	state_FINISHED	root	136	37
+node	state_FAILED	root	136	37
+node	root_start	root	14	14
+edge	edge0	root	root_start	state_IDLE
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	root_start	state_REQUESTED
+label	edge	edge1	0	run()	29.5625	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	state_REQUESTED	state_DOWNLOADING
+label	edge	edge2	0	run()	29.5625	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	state_DOWNLOADING	state_VERIFYING
+label	edge	edge3	0	run()	29.5625	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	state_VERIFYING	state_FINISHED
+label	edge	edge4	0	run()	29.5625	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	root_start	state_FAILED
+label	edge	edge5	0	fail()	27.234375	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	459	626
+place	state_IDLE	root	12	86	136	37
+place	state_REQUESTED	root	135	163	136	37
+place	state_DOWNLOADING	root	135	301	136	37
+place	state_VERIFYING	root	135	439	136	37
+place	state_FINISHED	root	135	577	136	37
+place	state_FAILED	root	311	163	136	37
+place	root_start	root	196	12	14	14
+route	edge0	root	root
+section	edge0	edge0_s0	204.5,26	80,86	204.5,66 80,66	root_start	state_IDLE
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	203,26	203,163		root_start	state_REQUESTED
+place-label	edge	edge1	0	188	94	29.5625	21
+route	edge2	root	root
+section	edge2	edge2_s0	203,200	203,301		state_REQUESTED	state_DOWNLOADING
+place-label	edge	edge2	0	188	240	29.5625	21
+route	edge3	root	root
+section	edge3	edge3_s0	203,338	203,439		state_DOWNLOADING	state_VERIFYING
+place-label	edge	edge3	0	188	378	29.5625	21
+route	edge4	root	root
+section	edge4	edge4_s0	203,476	203,577		state_VERIFYING	state_FINISHED
+place-label	edge	edge4	0	188	516	29.5625	21
+route	edge5	root	root
+section	edge5	edge5_s0	201.5,26	379,163	201.5,46 379,46	root_start	state_FAILED
+place-label	edge	edge5	0	365	94	27.234375	21

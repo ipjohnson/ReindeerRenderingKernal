@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d90aaaec55284044
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-AUTORE-0	root	179.28125	159
+node	entity-LIBRO-1	root	197.71875	238.5
+node	entity-PRESTITI-2	root	234.5625	238.5
+edge	id_entity-AUTORE-0_entity-LIBRO-1_0	root	entity-AUTORE-0	entity-LIBRO-1
+label	edge	id_entity-AUTORE-0_entity-LIBRO-1_0	0	scrive	36.5625	21
+option	edge-label	id_entity-AUTORE-0_entity-LIBRO-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-AUTORE-0_entity-LIBRO-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-LIBRO-1_entity-PRESTITI-2_1	root	entity-LIBRO-1	entity-PRESTITI-2
+label	edge	id_entity-LIBRO-1_entity-PRESTITI-2_1	0	viene prestato	87.953125	21
+option	edge-label	id_entity-LIBRO-1_entity-PRESTITI-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-LIBRO-1_entity-PRESTITI-2_1	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	258.5625	862
+place	entity-AUTORE-0	root	39.640625	12	179.28125	159
+place	entity-LIBRO-1	root	30.421875	272	197.71875	238.5
+place	entity-PRESTITI-2	root	12	611.5	234.5625	238.5
+route	id_entity-AUTORE-0_entity-LIBRO-1_0	root	root
+section	id_entity-AUTORE-0_entity-LIBRO-1_0	id_entity-AUTORE-0_entity-LIBRO-1_0_s0	129.28125,171	129.28125,272		entity-AUTORE-0	entity-LIBRO-1
+place-label	edge	id_entity-AUTORE-0_entity-LIBRO-1_0	0	110.78125	211	36.5625	21
+route	id_entity-LIBRO-1_entity-PRESTITI-2_1	root	root
+section	id_entity-LIBRO-1_entity-PRESTITI-2_1	id_entity-LIBRO-1_entity-PRESTITI-2_1_s0	129.28125,510.5	129.28125,611.5		entity-LIBRO-1	entity-PRESTITI-2
+place-label	edge	id_entity-LIBRO-1_entity-PRESTITI-2_1	0	85.28125	550.5	87.953125	21

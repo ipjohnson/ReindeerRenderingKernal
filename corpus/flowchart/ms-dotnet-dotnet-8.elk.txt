@@ -1,0 +1,154 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8ac9e42b83d4fe07
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Server	root
+option	node	Server		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Server		nodeSize.minimum	(142.875, 0)
+option	node	Server		spacing.baseValue	24
+option	node	Server		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Server		elk.spacing.edgeEdge	20
+option	node	Server		spacing.nodeNode	50
+option	node	Server		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Server		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Server		elk.layered.mergeEdges	false
+option	node	Server		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Server		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Server		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Server		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Server		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Server		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Server	0	ASP.NET Core server	134.875	19
+node	Integration	Server	152	66
+node	HTTP	Server	152	108
+option	node	HTTP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	HubConnection	Server	152	87
+node	Protocol	Server	152	66
+node	Dispatcher	Server	152	45
+node	Application	Server	152	66
+node	Lifetime	Server	152	66
+node	Local	Server	152	45
+node	Redis	Server	152	45
+option	node	Redis		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Client	root	152	150
+option	node	Client		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Backplane	root	152	66
+option	node	Backplane		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_Integration_HTTP_0	root	Integration	HTTP
+label	edge	L_Integration_HTTP_0	0		0	0
+option	edge-label	L_Integration_HTTP_0	0	edgeLabels.inline	true
+option	edge-label	L_Integration_HTTP_0	0	edgeLabels.placement	CENTER
+edge	L_Integration_HubConnection_0	root	Integration	HubConnection
+label	edge	L_Integration_HubConnection_0	0		0	0
+option	edge-label	L_Integration_HubConnection_0	0	edgeLabels.inline	true
+option	edge-label	L_Integration_HubConnection_0	0	edgeLabels.placement	CENTER
+edge	L_HubConnection_Protocol_0	root	HubConnection	Protocol
+label	edge	L_HubConnection_Protocol_0	0		0	0
+option	edge-label	L_HubConnection_Protocol_0	0	edgeLabels.inline	true
+option	edge-label	L_HubConnection_Protocol_0	0	edgeLabels.placement	CENTER
+edge	L_HubConnection_Dispatcher_0	root	HubConnection	Dispatcher
+label	edge	L_HubConnection_Dispatcher_0	0		0	0
+option	edge-label	L_HubConnection_Dispatcher_0	0	edgeLabels.inline	true
+option	edge-label	L_HubConnection_Dispatcher_0	0	edgeLabels.placement	CENTER
+edge	L_Dispatcher_Application_0	root	Dispatcher	Application
+label	edge	L_Dispatcher_Application_0	0		0	0
+option	edge-label	L_Dispatcher_Application_0	0	edgeLabels.inline	true
+option	edge-label	L_Dispatcher_Application_0	0	edgeLabels.placement	CENTER
+edge	L_HubConnection_Lifetime_0	root	HubConnection	Lifetime
+label	edge	L_HubConnection_Lifetime_0	0		0	0
+option	edge-label	L_HubConnection_Lifetime_0	0	edgeLabels.inline	true
+option	edge-label	L_HubConnection_Lifetime_0	0	edgeLabels.placement	CENTER
+edge	L_Dispatcher_Lifetime_0	root	Dispatcher	Lifetime
+label	edge	L_Dispatcher_Lifetime_0	0		0	0
+option	edge-label	L_Dispatcher_Lifetime_0	0	edgeLabels.inline	true
+option	edge-label	L_Dispatcher_Lifetime_0	0	edgeLabels.placement	CENTER
+edge	L_Lifetime_Local_0	root	Lifetime	Local
+label	edge	L_Lifetime_Local_0	0		0	0
+option	edge-label	L_Lifetime_Local_0	0	edgeLabels.inline	true
+option	edge-label	L_Lifetime_Local_0	0	edgeLabels.placement	CENTER
+edge	L_Lifetime_Redis_0	root	Lifetime	Redis
+label	edge	L_Lifetime_Redis_0	0		0	0
+option	edge-label	L_Lifetime_Redis_0	0	edgeLabels.inline	true
+option	edge-label	L_Lifetime_Redis_0	0	edgeLabels.placement	CENTER
+edge	L_HTTP_HubConnection_0	root	HTTP	HubConnection
+label	edge	L_HTTP_HubConnection_0	0	duplex connection	112.875	21
+option	edge-label	L_HTTP_HubConnection_0	0	edgeLabels.inline	true
+option	edge-label	L_HTTP_HubConnection_0	0	edgeLabels.placement	CENTER
+edge	L_Client_HTTP_0	root	Client	HTTP
+label	edge	L_Client_HTTP_0	0	HTTP and transport data	153.828125	21
+option	edge-label	L_Client_HTTP_0	0	edgeLabels.inline	true
+option	edge-label	L_Client_HTTP_0	0	edgeLabels.placement	CENTER
+edge	L_Redis_Backplane_0	root	Redis	Backplane
+label	edge	L_Redis_Backplane_0	0	backplane messages	131.53125	21
+option	edge-label	L_Redis_Backplane_0	0	edgeLabels.inline	true
+option	edge-label	L_Redis_Backplane_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	615	1317
+place	Server	root	12	273	591	855
+place-label	node	Server	0	228.0625	5	134.875	19
+place	Integration	Server	270.5	48	152	66
+place	HTTP	Server	203.23333333333335	174	152	108
+place	HubConnection	Server	247.73333333333335	387	152	87
+place	Protocol	Server	247.73333333333335	534	152	66
+place	Dispatcher	Server	45.73333333333335	548	152	45
+place	Application	Server	24	660	152	66
+place	Lifetime	Server	314.00000000000006	660	152	66
+place	Local	Server	213.00000000000006	786	152	45
+place	Redis	Server	415.00000000000006	786	152	45
+place	Client	root	193.5	12	152	150
+place	Backplane	root	427	1239	152	66
+route	L_Integration_HTTP_0	root	Server
+section	L_Integration_HTTP_0	L_Integration_HTTP_0_s0	324.76666666666665,114	300.96666666666664,174	324.76666666666665,144 300.96666666666664,144	Integration	HTTP
+place-label	edge	L_Integration_HTTP_0	0	0	0	0	0
+route	L_Integration_HubConnection_0	root	Server
+section	L_Integration_HubConnection_0	L_Integration_HubConnection_0_s0	368.23333333333335,114	345.46666666666664,387	368.2333333333333,357 345.46666666666664,357	Integration	HubConnection
+place-label	edge	L_Integration_HubConnection_0	0	0	0	0	0
+route	L_HubConnection_Protocol_0	root	Server
+section	L_HubConnection_Protocol_0	L_HubConnection_Protocol_0_s0	323.73333333333335,474	323.73333333333335,534		HubConnection	Protocol
+place-label	edge	L_HubConnection_Protocol_0	0	0	0	0	0
+route	L_HubConnection_Dispatcher_0	root	Server
+section	L_HubConnection_Dispatcher_0	L_HubConnection_Dispatcher_0_s0	291.1333333333333,474	121.73333333333335,548	291.1333333333333,504 121.73333333333335,504	HubConnection	Dispatcher
+place-label	edge	L_HubConnection_Dispatcher_0	0	0	0	0	0
+route	L_Dispatcher_Application_0	root	Server
+section	L_Dispatcher_Application_0	L_Dispatcher_Application_0_s0	100,593	100,660		Dispatcher	Application
+place-label	edge	L_Dispatcher_Application_0	0	0	0	0	0
+route	L_HubConnection_Lifetime_0	root	Server
+section	L_HubConnection_Lifetime_0	L_HubConnection_Lifetime_0_s0	356.3333333333333,474	411.73333333333335,660	356.3333333333333,504 411.73333333333335,504	HubConnection	Lifetime
+place-label	edge	L_HubConnection_Lifetime_0	0	0	0	0	0
+route	L_Dispatcher_Lifetime_0	root	Server
+section	L_Dispatcher_Lifetime_0	L_Dispatcher_Lifetime_0_s0	143.46666666666664,593	368.2666666666667,660	143.46666666666664,630 368.2666666666667,630	Dispatcher	Lifetime
+place-label	edge	L_Dispatcher_Lifetime_0	0	0	0	0	0
+route	L_Lifetime_Local_0	root	Server
+section	L_Lifetime_Local_0	L_Lifetime_Local_0_s0	368.2666666666667,726	289,786	368.2666666666667,756 289,756	Lifetime	Local
+place-label	edge	L_Lifetime_Local_0	0	0	0	0	0
+route	L_Lifetime_Redis_0	root	Server
+section	L_Lifetime_Redis_0	L_Lifetime_Redis_0_s0	411.73333333333335,726	491,786	411.73333333333335,756 491,756	Lifetime	Redis
+place-label	edge	L_Lifetime_Redis_0	0	0	0	0	0
+route	L_HTTP_HubConnection_0	root	Server
+section	L_HTTP_HubConnection_0	L_HTTP_HubConnection_0_s0	279.23333333333335,282	302,387	279.23333333333335,357 302,357	HTTP	HubConnection
+place-label	edge	L_HTTP_HubConnection_0	0	222.73333333333335	306	112.875	21
+route	L_Client_HTTP_0	root	root
+section	L_Client_HTTP_0	L_Client_HTTP_0_s0	269.5,162	269.5,447	269.5,263	Client	HTTP
+place-label	edge	L_Client_HTTP_0	0	192.5	202	153.828125	21
+route	L_Redis_Backplane_0	root	root
+section	L_Redis_Backplane_0	L_Redis_Backplane_0_s0	503,1104	503,1239	503,1138	Redis	Backplane
+place-label	edge	L_Redis_Backplane_0	0	437	1178	131.53125	21

@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ee261274e73f46d7
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	queue	root	164	33
+node	model	root	216	112
+node	scheduler	root	144	106.14868927001953
+node	validate	root	152	45
+node	license	root	152	45
+node	form	root	152	66
+node	report	root	152	45
+node	blob	root	144	85.14869689941406
+edge	L_queue_model_0	root	queue	model
+label	edge	L_queue_model_0	0		0	0
+option	edge-label	L_queue_model_0	0	edgeLabels.inline	true
+option	edge-label	L_queue_model_0	0	edgeLabels.placement	CENTER
+edge	L_model_scheduler_0	root	model	scheduler
+label	edge	L_model_scheduler_0	0		0	0
+option	edge-label	L_model_scheduler_0	0	edgeLabels.inline	true
+option	edge-label	L_model_scheduler_0	0	edgeLabels.placement	CENTER
+edge	L_scheduler_validate_0	root	scheduler	validate
+label	edge	L_scheduler_validate_0	0		0	0
+option	edge-label	L_scheduler_validate_0	0	edgeLabels.inline	true
+option	edge-label	L_scheduler_validate_0	0	edgeLabels.placement	CENTER
+edge	L_validate_license_0	root	validate	license
+label	edge	L_validate_license_0	0		0	0
+option	edge-label	L_validate_license_0	0	edgeLabels.inline	true
+option	edge-label	L_validate_license_0	0	edgeLabels.placement	CENTER
+edge	L_validate_form_0	root	validate	form
+label	edge	L_validate_form_0	0		0	0
+option	edge-label	L_validate_form_0	0	edgeLabels.inline	true
+option	edge-label	L_validate_form_0	0	edgeLabels.placement	CENTER
+edge	L_license_report_0	root	license	report
+label	edge	L_license_report_0	0		0	0
+option	edge-label	L_license_report_0	0	edgeLabels.inline	true
+option	edge-label	L_license_report_0	0	edgeLabels.placement	CENTER
+edge	L_form_report_0	root	form	report
+label	edge	L_form_report_0	0		0	0
+option	edge-label	L_form_report_0	0	edgeLabels.inline	true
+option	edge-label	L_form_report_0	0	edgeLabels.placement	CENTER
+edge	L_report_blob_0	root	report	blob
+label	edge	L_report_blob_0	0		0	0
+option	edge-label	L_report_blob_0	0	edgeLabels.inline	true
+option	edge-label	L_report_blob_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1388	175
+place	queue	root	12	65.75	164	33
+place	model	root	216	26.249999999999993	216	112
+place	scheduler	root	472	29.175655364990227	144	106.14868927001953
+place	validate	root	656	59.74999999999999	152	45
+place	license	root	848	12	152	45
+place	form	root	848	97	152	66
+place	report	root	1040	59.74999999999999	152	45
+place	blob	root	1232	39.67565155029296	144	85.14869689941406
+route	L_queue_model_0	root	root
+section	L_queue_model_0	L_queue_model_0_s0	176,82.25	216,82.25		queue	model
+place-label	edge	L_queue_model_0	0	0	0	0	0
+route	L_model_scheduler_0	root	root
+section	L_model_scheduler_0	L_model_scheduler_0_s0	432,82.25	472,82.25		model	scheduler
+place-label	edge	L_model_scheduler_0	0	0	0	0	0
+route	L_scheduler_validate_0	root	root
+section	L_scheduler_validate_0	L_scheduler_validate_0_s0	616,82.25	656,82.25		scheduler	validate
+place-label	edge	L_scheduler_validate_0	0	0	0	0	0
+route	L_validate_license_0	root	root
+section	L_validate_license_0	L_validate_license_0_s0	808,78.08333333333333	848,34.5	828,78.08333333333333 828,34.5	validate	license
+place-label	edge	L_validate_license_0	0	0	0	0	0
+route	L_validate_form_0	root	root
+section	L_validate_form_0	L_validate_form_0_s0	808,86.41666666666666	848,130	828,86.41666666666666 828,130	validate	form
+place-label	edge	L_validate_form_0	0	0	0	0	0
+route	L_license_report_0	root	root
+section	L_license_report_0	L_license_report_0_s0	1000,34.5	1040,78.08333333333333	1020,34.5 1020,78.08333333333333	license	report
+place-label	edge	L_license_report_0	0	0	0	0	0
+route	L_form_report_0	root	root
+section	L_form_report_0	L_form_report_0_s0	1000,130	1040,86.41666666666666	1020,130 1020,86.41666666666666	form	report
+place-label	edge	L_form_report_0	0	0	0	0	0
+route	L_report_blob_0	root	root
+section	L_report_blob_0	L_report_blob_0_s0	1192,82.25	1232,82.25		report	blob
+place-label	edge	L_report_blob_0	0	0	0	0	0

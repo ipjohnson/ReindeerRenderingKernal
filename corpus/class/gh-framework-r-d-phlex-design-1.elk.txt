@@ -1,0 +1,99 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source acb4db344b9a6ba3
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	StandardRecord	root	132.921875	81
+node	SRDetectorMetaBranch	root	180.375	81
+node	SRBeamBranch	root	129.828125	81
+node	SRTruthBranch	root	126.6875	81
+node	SRCommonRecoBranch	root	186.59375	81
+node	SRFDBranch	root	110.359375	81
+node	SRNDBranch	root	111.90625	81
+edge	id_StandardRecord_SRDetectorMetaBranch_1	root	StandardRecord	SRDetectorMetaBranch
+label	edge	id_StandardRecord_SRDetectorMetaBranch_1	0	meta	31.125	21
+option	edge-label	id_StandardRecord_SRDetectorMetaBranch_1	0	edgeLabels.inline	true
+option	edge-label	id_StandardRecord_SRDetectorMetaBranch_1	0	edgeLabels.placement	CENTER
+label	edge	id_StandardRecord_SRDetectorMetaBranch_1	1	1	18.125	28.5
+option	edge-label	id_StandardRecord_SRDetectorMetaBranch_1	1	edgeLabels.placement	TAIL
+edge	id_StandardRecord_SRBeamBranch_2	root	StandardRecord	SRBeamBranch
+label	edge	id_StandardRecord_SRBeamBranch_2	0	beam	35.03125	21
+option	edge-label	id_StandardRecord_SRBeamBranch_2	0	edgeLabels.inline	true
+option	edge-label	id_StandardRecord_SRBeamBranch_2	0	edgeLabels.placement	CENTER
+label	edge	id_StandardRecord_SRBeamBranch_2	1	1	18.125	28.5
+option	edge-label	id_StandardRecord_SRBeamBranch_2	1	edgeLabels.placement	TAIL
+edge	id_StandardRecord_SRTruthBranch_3	root	StandardRecord	SRTruthBranch
+label	edge	id_StandardRecord_SRTruthBranch_3	0	mc	18.671875	21
+option	edge-label	id_StandardRecord_SRTruthBranch_3	0	edgeLabels.inline	true
+option	edge-label	id_StandardRecord_SRTruthBranch_3	0	edgeLabels.placement	CENTER
+label	edge	id_StandardRecord_SRTruthBranch_3	1	1	18.125	28.5
+option	edge-label	id_StandardRecord_SRTruthBranch_3	1	edgeLabels.placement	TAIL
+edge	id_StandardRecord_SRCommonRecoBranch_4	root	StandardRecord	SRCommonRecoBranch
+label	edge	id_StandardRecord_SRCommonRecoBranch_4	0	common	53.6875	21
+option	edge-label	id_StandardRecord_SRCommonRecoBranch_4	0	edgeLabels.inline	true
+option	edge-label	id_StandardRecord_SRCommonRecoBranch_4	0	edgeLabels.placement	CENTER
+label	edge	id_StandardRecord_SRCommonRecoBranch_4	1	1	18.125	28.5
+option	edge-label	id_StandardRecord_SRCommonRecoBranch_4	1	edgeLabels.placement	TAIL
+edge	id_StandardRecord_SRFDBranch_5	root	StandardRecord	SRFDBranch
+label	edge	id_StandardRecord_SRFDBranch_5	0	fd	11.6875	21
+option	edge-label	id_StandardRecord_SRFDBranch_5	0	edgeLabels.inline	true
+option	edge-label	id_StandardRecord_SRFDBranch_5	0	edgeLabels.placement	CENTER
+label	edge	id_StandardRecord_SRFDBranch_5	1	1	18.125	28.5
+option	edge-label	id_StandardRecord_SRFDBranch_5	1	edgeLabels.placement	TAIL
+edge	id_StandardRecord_SRNDBranch_6	root	StandardRecord	SRNDBranch
+label	edge	id_StandardRecord_SRNDBranch_6	0	nd	15.578125	21
+option	edge-label	id_StandardRecord_SRNDBranch_6	0	edgeLabels.inline	true
+option	edge-label	id_StandardRecord_SRNDBranch_6	0	edgeLabels.placement	CENTER
+label	edge	id_StandardRecord_SRNDBranch_6	1	1	18.125	28.5
+option	edge-label	id_StandardRecord_SRNDBranch_6	1	edgeLabels.placement	TAIL
+result
+place	root		0	0	1069.75	388
+place	StandardRecord	root	497.40625	12	132.921875	81
+place	SRDetectorMetaBranch	root	12	295	180.375	81
+place	SRBeamBranch	root	232.375	295	129.828125	81
+place	SRTruthBranch	root	402.203125	295	126.6875	81
+place	SRCommonRecoBranch	root	568.890625	295	186.59375	81
+place	SRFDBranch	root	795.484375	295	110.359375	81
+place	SRNDBranch	root	945.84375	295	111.90625	81
+route	id_StandardRecord_SRDetectorMetaBranch_1	root	root
+section	id_StandardRecord_SRDetectorMetaBranch_1	id_StandardRecord_SRDetectorMetaBranch_1_s0	523.5379464285714,93	102.1875,295	523.5379464285714,174 102.1875,174	StandardRecord	SRDetectorMetaBranch
+place-label	edge	id_StandardRecord_SRDetectorMetaBranch_1	0	86.1875	234	31.125	21
+place-label	edge	id_StandardRecord_SRDetectorMetaBranch_1	1	528.5379464285714	97	18.125	28.5
+route	id_StandardRecord_SRBeamBranch_2	root	root
+section	id_StandardRecord_SRBeamBranch_2	id_StandardRecord_SRBeamBranch_2_s0	539.6696428571429,93	297.2890625,295	539.6696428571429,194 297.2890625,194	StandardRecord	SRBeamBranch
+place-label	edge	id_StandardRecord_SRBeamBranch_2	0	279.2890625	234	35.03125	21
+place-label	edge	id_StandardRecord_SRBeamBranch_2	1	544.6696428571429	125.5	18.125	28.5
+route	id_StandardRecord_SRTruthBranch_3	root	root
+section	id_StandardRecord_SRTruthBranch_3	id_StandardRecord_SRTruthBranch_3_s0	555.8013392857142,93	465.546875,295	555.8013392857142,214 465.546875,214	StandardRecord	SRTruthBranch
+place-label	edge	id_StandardRecord_SRTruthBranch_3	0	456.046875	234	18.671875	21
+place-label	edge	id_StandardRecord_SRTruthBranch_3	1	560.8013392857142	97	18.125	28.5
+route	id_StandardRecord_SRCommonRecoBranch_4	root	root
+section	id_StandardRecord_SRCommonRecoBranch_4	id_StandardRecord_SRCommonRecoBranch_4_s0	571.9330357142857,93	662.1875,295	571.9330357142857,214 662.1875,214	StandardRecord	SRCommonRecoBranch
+place-label	edge	id_StandardRecord_SRCommonRecoBranch_4	0	635.1875	234	53.6875	21
+place-label	edge	id_StandardRecord_SRCommonRecoBranch_4	1	576.9330357142857	125.5	18.125	28.5
+route	id_StandardRecord_SRFDBranch_5	root	root
+section	id_StandardRecord_SRFDBranch_5	id_StandardRecord_SRFDBranch_5_s0	588.0647321428571,93	850.6640625,295	588.0647321428571,194 850.6640625,194	StandardRecord	SRFDBranch
+place-label	edge	id_StandardRecord_SRFDBranch_5	0	844.6640625	234	11.6875	21
+place-label	edge	id_StandardRecord_SRFDBranch_5	1	593.0647321428571	97	18.125	28.5
+route	id_StandardRecord_SRNDBranch_6	root	root
+section	id_StandardRecord_SRNDBranch_6	id_StandardRecord_SRNDBranch_6_s0	604.1964285714286,93	1001.796875,295	604.1964285714286,174 1001.796875,174	StandardRecord	SRNDBranch
+place-label	edge	id_StandardRecord_SRNDBranch_6	0	993.796875	234	15.578125	21
+place-label	edge	id_StandardRecord_SRNDBranch_6	1	609.1964285714286	125.5	18.125	28.5

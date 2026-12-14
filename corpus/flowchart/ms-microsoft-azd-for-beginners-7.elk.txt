@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d7211f3c5c6cc27d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Deploy	root	152	66
+node	AOAI	root	152	66
+node	KV	root	152	66
+node	Shell	root	152	87
+node	Chat	root	152	66
+edge	L_Deploy_AOAI_0	root	Deploy	AOAI
+label	edge	L_Deploy_AOAI_0	0		0	0
+option	edge-label	L_Deploy_AOAI_0	0	edgeLabels.inline	true
+option	edge-label	L_Deploy_AOAI_0	0	edgeLabels.placement	CENTER
+edge	L_Deploy_KV_0	root	Deploy	KV
+label	edge	L_Deploy_KV_0	0		0	0
+option	edge-label	L_Deploy_KV_0	0	edgeLabels.inline	true
+option	edge-label	L_Deploy_KV_0	0	edgeLabels.placement	CENTER
+edge	L_Shell_KV_0	root	Shell	KV
+label	edge	L_Shell_KV_0	0	Read secret into local environment	200	42
+option	edge-label	L_Shell_KV_0	0	edgeLabels.inline	true
+option	edge-label	L_Shell_KV_0	0	edgeLabels.placement	CENTER
+edge	L_Chat_AOAI_0	root	Chat	AOAI
+label	edge	L_Chat_AOAI_0	0	HTTPS + API key	109.328125	21
+option	edge-label	L_Chat_AOAI_0	0	edgeLabels.inline	true
+option	edge-label	L_Chat_AOAI_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	608	288.08333333333337
+place	Deploy	root	252	118.91666666666667	152	66
+place	AOAI	root	444	171.91666666666669	152	66
+place	KV	root	444	65.91666666666669	152	66
+place	Shell	root	12	12	152	87
+place	Chat	root	12	210.08333333333337	152	66
+route	L_Deploy_AOAI_0	root	root
+section	L_Deploy_AOAI_0	L_Deploy_AOAI_0_s0	404,159.58333333333331	444,197.25	424,159.58333333333331 424,197.25	Deploy	AOAI
+place-label	edge	L_Deploy_AOAI_0	0	0	0	0	0
+route	L_Deploy_KV_0	root	root
+section	L_Deploy_KV_0	L_Deploy_KV_0_s0	404,144.25	444,106.58333333333334	424,144.25 424,106.58333333333334	Deploy	KV
+place-label	edge	L_Deploy_KV_0	0	0	0	0	0
+route	L_Shell_KV_0	root	root
+section	L_Shell_KV_0	L_Shell_KV_0_s0	164,55.5	444,91.25000000000001	424,55.5 424,91.25000000000001	Shell	KV
+place-label	edge	L_Shell_KV_0	0	204	34	200	42
+route	L_Chat_AOAI_0	root	root
+section	L_Chat_AOAI_0	L_Chat_AOAI_0_s0	164,243.08333333333337	444,212.58333333333331	424,243.08333333333337 424,212.58333333333331	Chat	AOAI
+place-label	edge	L_Chat_AOAI_0	0	249.3359375	232.08333333333337	109.328125	21

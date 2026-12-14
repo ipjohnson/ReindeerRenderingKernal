@@ -1,0 +1,74 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3b99b13885bc0add
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	music_market_share_ingest	root
+option	node	music_market_share_ingest		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	music_market_share_ingest		nodeSize.minimum	(183.09375, 0)
+option	node	music_market_share_ingest		spacing.baseValue	24
+option	node	music_market_share_ingest		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	music_market_share_ingest		elk.spacing.edgeEdge	20
+option	node	music_market_share_ingest		spacing.nodeNode	50
+option	node	music_market_share_ingest		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	music_market_share_ingest		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	music_market_share_ingest		elk.layered.mergeEdges	false
+option	node	music_market_share_ingest		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	music_market_share_ingest		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	music_market_share_ingest		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	music_market_share_ingest		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	music_market_share_ingest		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	music_market_share_ingest	0	music_market_share_ingest	175.09375	19
+node	SCR	music_market_share_ingest	182.15625	87
+node	setup_musicbrainz_data	root
+option	node	setup_musicbrainz_data		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	setup_musicbrainz_data		nodeSize.minimum	(159.765625, 0)
+option	node	setup_musicbrainz_data		spacing.baseValue	24
+option	node	setup_musicbrainz_data		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	setup_musicbrainz_data		elk.spacing.edgeEdge	20
+option	node	setup_musicbrainz_data		spacing.nodeNode	50
+option	node	setup_musicbrainz_data		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	setup_musicbrainz_data		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	setup_musicbrainz_data		elk.layered.mergeEdges	false
+option	node	setup_musicbrainz_data		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	setup_musicbrainz_data		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	setup_musicbrainz_data		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	setup_musicbrainz_data		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	setup_musicbrainz_data		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	setup_musicbrainz_data	0	setup_musicbrainz_data	151.765625	19
+node	LBL	setup_musicbrainz_data	203.953125	87
+node	RUN	setup_musicbrainz_data	181.40625	129
+edge	L_LBL_RUN_0	root	LBL	RUN
+label	edge	L_LBL_RUN_0	0		0	0
+option	edge-label	L_LBL_RUN_0	0	edgeLabels.inline	true
+option	edge-label	L_LBL_RUN_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	481.359375	424
+place	music_market_share_ingest	root	125.6015625	12	230.15625	159
+place-label	node	music_market_share_ingest	0	27.53125	5	175.09375	19
+place	SCR	music_market_share_ingest	24	48	182.15625	87
+place	setup_musicbrainz_data	root	12	211	457.359375	201
+place-label	node	setup_musicbrainz_data	0	152.796875	5	151.765625	19
+place	LBL	setup_musicbrainz_data	24	69	203.953125	87
+place	RUN	setup_musicbrainz_data	251.953125	48	181.40625	129
+route	L_LBL_RUN_0	root	setup_musicbrainz_data
+section	L_LBL_RUN_0	L_LBL_RUN_0_s0	227.953125,112.5	251.953125,112.5		LBL	RUN
+place-label	edge	L_LBL_RUN_0	0	0	0	0	0

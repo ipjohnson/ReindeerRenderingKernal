@@ -1,0 +1,104 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4411b350b95b50ff
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Opening	root	136	37
+node	Open	root	136	37
+node	;	root	136	37
+node	openId	root	136	37
+node	released	root	136	37
+node	root_end	root	14.013293266296387	14
+node	Closing	root	136	37
+edge	edge0	root	root_start	Opening
+label	edge	edge0	0	v2/connection.open / effect driver.open (openId indexed)	200	42
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Opening	Open
+label	edge	edge1	0	effect.res ok / result(connectionId, serverInfo)	200	42
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Opening	root_end
+label	edge	edge2	0	effect.res error / error(Sts2.ConnectionFailed.*)	200	42
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Opening	root_end
+label	edge	edge3	0	effect.res canceled / error(Sts2.Canceled)	200	42
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Opening	Opening
+label	edge	edge4	0	v2/connection.cancel / result {} + effect driver.cancelOpen (CancelRequested)	200	63
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Opening	Opening
+label	edge	edge5	0	v2/connection.close / result {} + effect driver.cancelOpen	200	42
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Open	Closing
+label	edge	edge6	0	v2/connection.close / effect driver.close	200	42
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Closing	root_end
+label	edge	edge7	0	effect.res / result {}	116.484375	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Closing	Closing
+label	edge	edge8	0	v2/connection.close / result {} (idempotent)	200	42
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1072	744
+place	root_start	root	518	35	14	14
+place	Opening	root	460	184	136	37
+place	Open	root	335.5	376	136	37
+place	;	root	572	12	136	37
+place	openId	root	748	12	136	37
+place	released	root	924	12	136	37
+place	root_end	root	601.2450150251389	718	14.013293266296387	14
+place	Closing	root	335.5	537.5	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	528,49	528,184		root_start	Opening
+place-label	edge	edge0	0	428	89	200	42
+route	edge1	root	root
+section	edge1	edge1_s0	499,221	403.5,376	499,254 403.5,254	Opening	Open
+place-label	edge	edge1	0	303.5	294	200	42
+route	edge2	root	root
+section	edge2	edge2_s0	528,221	608.251661658287,718	528,274 623.5,274 623.5,315 623.5,394.5 623.5,556 623.5,627.5 623.5,678 608.251661658287,678	Opening	root_end
+place-label	edge	edge2	0	523.5	453	200	42
+route	edge3	root	root
+section	edge3	edge3_s0	557,221	606.7549849748611,718	557,254 843.5,254 843.5,315 843.5,394.5 843.5,556 843.5,627.5 843.5,658 606.7549849748611,658	Opening	root_end
+place-label	edge	edge3	0	743.5	453	200	42
+route	edge4	root	root
+section	edge4	edge4_s0	460,201.2	460,203.8	440,201.2 440,203.8	Opening	Opening
+place-label	edge	edge4	0	236	171	200	63
+route	edge5	root	root
+section	edge5	edge5_s0	460,198.6	460,206.4	216,198.6 216,206.4	Opening	Opening
+place-label	edge	edge5	0	12	181.5	200	42
+route	edge6	root	root
+section	edge6	edge6_s0	403.5,413	403.5,537.5		Open	Closing
+place-label	edge	edge6	0	303.5	453	200	42
+route	edge7	root	root
+section	edge7	edge7_s0	403.5,574.5	609.748338341713,718	403.5,698 609.748338341713,698	Closing	root_end
+place-label	edge	edge7	0	345	617	116.484375	21
+route	edge8	root	root
+section	edge8	edge8_s0	335.5,553.8333333333334	335.5,558.1666666666666	315.5,553.8333333333334 315.5,558.1666666666666	Closing	Closing
+place-label	edge	edge8	0	111.5	535	200	42

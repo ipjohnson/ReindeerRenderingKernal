@@ -1,0 +1,398 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a3bdebaae416d7d1
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	subGraph5	root
+option	node	subGraph5		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph5		nodeSize.minimum	(366.15625, 0)
+option	node	subGraph5		spacing.baseValue	24
+option	node	subGraph5		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph5		elk.spacing.edgeEdge	20
+option	node	subGraph5		spacing.nodeNode	50
+option	node	subGraph5		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph5		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph5		elk.layered.mergeEdges	false
+option	node	subGraph5		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph5		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph5		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph5		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph5		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph5		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph5	0	PIPELINE_INITIALISATION [PIPELINE_INITIALISATION]	358.15625	19
+node	v3	subGraph5	32	32
+option	node	v3		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	subGraph4	root
+option	node	subGraph4		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph4		nodeSize.minimum	(316.328125, 0)
+option	node	subGraph4		spacing.baseValue	24
+option	node	subGraph4		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph4		elk.spacing.edgeEdge	20
+option	node	subGraph4		spacing.nodeNode	50
+option	node	subGraph4		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph4		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph4		elk.layered.mergeEdges	false
+option	node	subGraph4		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph4		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph4		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph4		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph4		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph4		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph4	0	NFCORE_ISSENTINEL [NFCORE_ISSENTINEL]	308.328125	19
+node	subGraph3	subGraph4
+option	node	subGraph3		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph3		nodeSize.minimum	(335.015625, 0)
+option	node	subGraph3		spacing.baseValue	24
+option	node	subGraph3		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph3		elk.spacing.edgeEdge	20
+option	node	subGraph3		spacing.nodeNode	50
+option	node	subGraph3		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph3		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph3		elk.layered.mergeEdges	false
+option	node	subGraph3		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph3		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph3		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph3		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph3		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph3		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph3	0	NFCORE_ISSENTINEL:ISSENTINEL [ISSENTINEL]	327.015625	19
+node	subGraph2	subGraph3
+option	node	subGraph2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph2		nodeSize.minimum	(411.765625, 0)
+option	node	subGraph2		spacing.baseValue	24
+option	node	subGraph2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph2		elk.spacing.edgeEdge	20
+option	node	subGraph2		spacing.nodeNode	50
+option	node	subGraph2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph2		elk.layered.mergeEdges	false
+option	node	subGraph2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph2		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph2	0	NFCORE_ISSENTINEL:ISSENTINEL:DETECT_IS [DETECT_IS]	403.765625	19
+node	v18	subGraph2	171.2268829345703	45
+option	node	v18		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v19	subGraph2	171.2268829345703	45
+option	node	v19		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v20	subGraph2	234.5706329345703	45
+option	node	v20		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v15	subGraph3	188.1487579345703	45
+option	node	v15		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v25	subGraph3	185.5706329345703	45
+option	node	v25		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v9	subGraph3	32	32
+option	node	v9		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v11	subGraph3	32	32
+option	node	v11		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v14	subGraph3	32	32
+option	node	v14		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v21	subGraph3	32	32
+option	node	v21		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v29	subGraph3	32	32
+option	node	v29		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	subGraph1	root
+option	node	subGraph1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph1		nodeSize.minimum	(8, 0)
+option	node	subGraph1		spacing.baseValue	24
+option	node	subGraph1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph1		elk.spacing.edgeEdge	20
+option	node	subGraph1		spacing.nodeNode	50
+option	node	subGraph1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph1		elk.layered.mergeEdges	false
+option	node	subGraph1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph1		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph1	0		0	0
+node	v1	subGraph1	152	45
+option	node	v1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v12	subGraph1	152	45
+option	node	v12		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v17	subGraph1	152	45
+option	node	v17		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v23	subGraph1	152	45
+option	node	v23		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v26	subGraph1	32	24
+option	node	v26		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v27	subGraph1	152	45
+option	node	v27		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v42	subGraph1	32	24
+option	node	v42		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	subGraph0	root
+option	node	subGraph0		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph0		nodeSize.minimum	(8, 0)
+option	node	subGraph0		spacing.baseValue	24
+option	node	subGraph0		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph0		elk.spacing.edgeEdge	20
+option	node	subGraph0		spacing.nodeNode	50
+option	node	subGraph0		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph0		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph0		elk.layered.mergeEdges	false
+option	node	subGraph0		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph0		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph0		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph0		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph0		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph0		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph0	0		0	0
+node	v0	subGraph0	152	45
+option	node	v0		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v2	subGraph0	152	45
+option	node	v2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v7	subGraph0	152	45
+option	node	v7		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v8	subGraph0	152	45
+option	node	v8		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v10	subGraph0	152	45
+option	node	v10		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v13	subGraph0	152	45
+option	node	v13		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v16	subGraph0	152	45
+option	node	v16		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v22	subGraph0	152	45
+option	node	v22		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v28	subGraph0	32	24
+option	node	v28		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	v38	subGraph0	152	45
+option	node	v38		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_v0_v1_0	root	v0	v1
+label	edge	L_v0_v1_0	0		0	0
+option	edge-label	L_v0_v1_0	0	edgeLabels.inline	true
+option	edge-label	L_v0_v1_0	0	edgeLabels.placement	CENTER
+edge	L_v2_v3_0	root	v2	v3
+label	edge	L_v2_v3_0	0		0	0
+option	edge-label	L_v2_v3_0	0	edgeLabels.inline	true
+option	edge-label	L_v2_v3_0	0	edgeLabels.placement	CENTER
+edge	L_v7_v29_0	root	v7	v29
+label	edge	L_v7_v29_0	0		0	0
+option	edge-label	L_v7_v29_0	0	edgeLabels.inline	true
+option	edge-label	L_v7_v29_0	0	edgeLabels.placement	CENTER
+edge	L_v8_v9_0	root	v8	v9
+label	edge	L_v8_v9_0	0		0	0
+option	edge-label	L_v8_v9_0	0	edgeLabels.inline	true
+option	edge-label	L_v8_v9_0	0	edgeLabels.placement	CENTER
+edge	L_v10_v11_0	root	v10	v11
+label	edge	L_v10_v11_0	0		0	0
+option	edge-label	L_v10_v11_0	0	edgeLabels.inline	true
+option	edge-label	L_v10_v11_0	0	edgeLabels.placement	CENTER
+edge	L_v11_v12_0	root	v11	v12
+label	edge	L_v11_v12_0	0		0	0
+option	edge-label	L_v11_v12_0	0	edgeLabels.inline	true
+option	edge-label	L_v11_v12_0	0	edgeLabels.placement	CENTER
+edge	L_v13_v14_0	root	v13	v14
+label	edge	L_v13_v14_0	0		0	0
+option	edge-label	L_v13_v14_0	0	edgeLabels.inline	true
+option	edge-label	L_v13_v14_0	0	edgeLabels.placement	CENTER
+edge	L_v14_v15_0	root	v14	v15
+label	edge	L_v14_v15_0	0		0	0
+option	edge-label	L_v14_v15_0	0	edgeLabels.inline	true
+option	edge-label	L_v14_v15_0	0	edgeLabels.placement	CENTER
+edge	L_v15_v18_0	root	v15	v18
+label	edge	L_v15_v18_0	0		0	0
+option	edge-label	L_v15_v18_0	0	edgeLabels.inline	true
+option	edge-label	L_v15_v18_0	0	edgeLabels.placement	CENTER
+edge	L_v15_v19_0	root	v15	v19
+label	edge	L_v15_v19_0	0		0	0
+option	edge-label	L_v15_v19_0	0	edgeLabels.inline	true
+option	edge-label	L_v15_v19_0	0	edgeLabels.placement	CENTER
+edge	L_v16_v17_0	root	v16	v17
+label	edge	L_v16_v17_0	0		0	0
+option	edge-label	L_v16_v17_0	0	edgeLabels.inline	true
+option	edge-label	L_v16_v17_0	0	edgeLabels.placement	CENTER
+edge	L_v3_v18_0	root	v3	v18
+label	edge	L_v3_v18_0	0		0	0
+option	edge-label	L_v3_v18_0	0	edgeLabels.inline	true
+option	edge-label	L_v3_v18_0	0	edgeLabels.placement	CENTER
+edge	L_v14_v18_0	root	v14	v18
+label	edge	L_v14_v18_0	0		0	0
+option	edge-label	L_v14_v18_0	0	edgeLabels.inline	true
+option	edge-label	L_v14_v18_0	0	edgeLabels.placement	CENTER
+edge	L_v18_v19_0	root	v18	v19
+label	edge	L_v18_v19_0	0		0	0
+option	edge-label	L_v18_v19_0	0	edgeLabels.inline	true
+option	edge-label	L_v18_v19_0	0	edgeLabels.placement	CENTER
+edge	L_v14_v19_0	root	v14	v19
+label	edge	L_v14_v19_0	0		0	0
+option	edge-label	L_v14_v19_0	0	edgeLabels.inline	true
+option	edge-label	L_v14_v19_0	0	edgeLabels.placement	CENTER
+edge	L_v19_v20_0	root	v19	v20
+label	edge	L_v19_v20_0	0		0	0
+option	edge-label	L_v19_v20_0	0	edgeLabels.inline	true
+option	edge-label	L_v19_v20_0	0	edgeLabels.placement	CENTER
+edge	L_v9_v20_0	root	v9	v20
+label	edge	L_v9_v20_0	0		0	0
+option	edge-label	L_v9_v20_0	0	edgeLabels.inline	true
+option	edge-label	L_v9_v20_0	0	edgeLabels.placement	CENTER
+edge	L_v20_v21_0	root	v20	v21
+label	edge	L_v20_v21_0	0		0	0
+option	edge-label	L_v20_v21_0	0	edgeLabels.inline	true
+option	edge-label	L_v20_v21_0	0	edgeLabels.placement	CENTER
+edge	L_v22_v23_0	root	v22	v23
+label	edge	L_v22_v23_0	0		0	0
+option	edge-label	L_v22_v23_0	0	edgeLabels.inline	true
+option	edge-label	L_v22_v23_0	0	edgeLabels.placement	CENTER
+edge	L_v21_v25_0	root	v21	v25
+label	edge	L_v21_v25_0	0		0	0
+option	edge-label	L_v21_v25_0	0	edgeLabels.inline	true
+option	edge-label	L_v21_v25_0	0	edgeLabels.placement	CENTER
+edge	L_v25_v27_0	root	v25	v27
+label	edge	L_v25_v27_0	0		0	0
+option	edge-label	L_v25_v27_0	0	edgeLabels.inline	true
+option	edge-label	L_v25_v27_0	0	edgeLabels.placement	CENTER
+edge	L_v25_v26_0	root	v25	v26
+label	edge	L_v25_v26_0	0		0	0
+option	edge-label	L_v25_v26_0	0	edgeLabels.inline	true
+option	edge-label	L_v25_v26_0	0	edgeLabels.placement	CENTER
+edge	L_v28_v29_0	root	v28	v29
+label	edge	L_v28_v29_0	0		0	0
+option	edge-label	L_v28_v29_0	0	edgeLabels.inline	true
+option	edge-label	L_v28_v29_0	0	edgeLabels.placement	CENTER
+edge	L_v38_v29_0	root	v38	v29
+label	edge	L_v38_v29_0	0		0	0
+option	edge-label	L_v38_v29_0	0	edgeLabels.inline	true
+option	edge-label	L_v38_v29_0	0	edgeLabels.placement	CENTER
+edge	L_v29_v42_0	root	v29	v42
+label	edge	L_v29_v42_0	0		0	0
+option	edge-label	L_v29_v42_0	0	edgeLabels.inline	true
+option	edge-label	L_v29_v42_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1922	1953.921875
+place	subGraph5	root	880	205	80	368.15625
+place-label	node	subGraph5	0	-139.078125	5	358.15625	19
+place	v3	subGraph5	24	48	32	32
+place	subGraph4	root	733.8654222488403	673.15625	585.0932466506958	1075.765625
+place-label	node	subGraph4	0	138.38256082534792	5	308.328125	19
+place	subGraph3	subGraph4	24	58	537.0932466506958	983.765625
+place-label	node	subGraph3	0	105.03881082534792	5	327.015625	19
+place	subGraph2	subGraph3	105.60769481658934	339	335.2054786682129	413.765625
+place-label	node	subGraph2	0	-34.280073165893555	5	403.765625	19
+place	v18	subGraph2	49	48	171.2268829345703	45
+place	v19	subGraph2	53	153	171.2268829345703	45
+place	v20	subGraph2	76.63484573364256	258	234.5706329345703	45
+place	v15	subGraph3	53	224	188.1487579345703	45
+place	v25	subGraph3	206.74254055023187	842.765625	185.5706329345703	45
+place	v9	subGraph3	348.13457775115967	230.5	32	32
+place	v11	subGraph3	24	120	32	32
+place	v14	subGraph3	224.2211362838745	120	32	32
+place	v21	subGraph3	283.527857017517	786.765625	32	32
+place	v29	subGraph3	471.0932466506958	120	32	32
+place	subGraph1	root	293.86542224884033	1848.921875	1172	93
+place-label	node	subGraph1	0	0	0	0	0
+place	v1	subGraph1	996	24	152	45
+place	v12	subGraph1	428	24	152	45
+place	v17	subGraph1	24	24	152	45
+place	v23	subGraph1	226	24	152	45
+place	v26	subGraph1	630	24	32	24
+place	v27	subGraph1	794	24	152	45
+place	v42	subGraph1	712	24	32	24
+place	subGraph0	root	12	12	1898	93
+place-label	node	subGraph0	0	0	0	0	0
+place	v0	subGraph0	1722	24	152	45
+place	v2	subGraph0	832	24	152	45
+place	v7	subGraph0	1236	24	152	45
+place	v8	subGraph0	1034	24	152	45
+place	v10	subGraph0	428	24	152	45
+place	v13	subGraph0	630	24	152	45
+place	v16	subGraph0	24	24	152	45
+place	v22	subGraph0	226	24	152	45
+place	v28	subGraph0	1640	45	32	24
+place	v38	subGraph0	1438	24	152	45
+route	L_v0_v1_0	root	root
+section	L_v0_v1_0	L_v0_v1_0_s0	1810,81	1365.8654222488403,1872.921875	1810,115 1810,175 1587.9327111244202,175 1587.9327111244202,389.078125 1587.9327111244202,1211.0390625 1587.9327111244202,1778.921875 1365.8654222488403,1778.921875 1365.8654222488403,1838.921875	v0	v1
+place-label	edge	L_v0_v1_0	0	0	0	0	0
+route	L_v2_v3_0	root	root
+section	L_v2_v3_0	L_v2_v3_0_s0	920,81	920,253	920,115 920,195	v2	v3
+place-label	edge	L_v2_v3_0	0	0	0	0	0
+route	L_v7_v29_0	root	root
+section	L_v7_v29_0	L_v7_v29_0_s0	1324,81	1242.358668899536,851.15625	1324,115 1324,135 1270.479334449768,135 1270.479334449768,389.078125 1270.479334449768,603.15625 1234.9586688995362,603.15625 1234.9586688995362,663.15625 1234.958668899536,721.15625 1234.958668899536,821.15625 1242.358668899536,821.15625	v7	v29
+place-label	edge	L_v7_v29_0	0	0	0	0	0
+route	L_v8_v9_0	root	root
+section	L_v8_v9_0	L_v8_v9_0_s0	1122,81	1122,961.65625	1122,115 1122,389.078125 1122,663.15625 1122,721.15625	v8	v9
+place-label	edge	L_v8_v9_0	0	0	0	0	0
+route	L_v10_v11_0	root	root
+section	L_v10_v11_0	L_v10_v11_0_s0	516,81	797.8654222488403,851.15625	516,115 516,135 517.8503693580627,135 517.8503693580627,389.078125 517.8503693580627,643.15625 797.8654222488403,643.15625 797.8654222488403,663.15625 797.8654222488403,721.15625	v10	v11
+place-label	edge	L_v10_v11_0	0	0	0	0	0
+route	L_v11_v12_0	root	root
+section	L_v11_v12_0	L_v11_v12_0_s0	797.8654222488403,883.15625	797.8654222488403,1872.921875	797.8654222488403,1724.921875 797.8654222488403,1758.921875 797.8654222488403,1838.921875	v11	v12
+place-label	edge	L_v11_v12_0	0	0	0	0	0
+route	L_v13_v14_0	root	root
+section	L_v13_v14_0	L_v13_v14_0_s0	718,81	998.0865585327148,851.15625	718,115 718,135 718.9609375,135 718.9609375,389.078125 718.9609375,623.15625 998.0865585327149,623.15625 998.0865585327149,663.15625 998.0865585327148,721.15625	v13	v14
+place-label	edge	L_v13_v14_0	0	0	0	0	0
+route	L_v14_v15_0	root	subGraph3
+section	L_v14_v15_0	L_v14_v15_0_s0	237.6211362838745,152	147.07437896728516,224	237.6211362838745,182 147.07437896728516,182	v14	v15
+place-label	edge	L_v14_v15_0	0	0	0	0	0
+route	L_v15_v18_0	root	subGraph3
+section	L_v15_v18_0	L_v15_v18_0_s0	174.83250528971354,269	202.814415550232,387	174.83250528971354,299 202.8144155502319,299 202.814415550232,329	v15	v18
+place-label	edge	L_v15_v18_0	0	0	0	0	0
+route	L_v15_v19_0	root	subGraph3
+section	L_v15_v19_0	L_v15_v19_0_s0	119.31625264485676,269	206.814415550232,492	119.31625264485676,299 141.60769481658934,299 141.60769481658946,329 141.60769481658946,462 206.814415550232,462	v15	v19
+place-label	edge	L_v15_v19_0	0	0	0	0	0
+route	L_v16_v17_0	root	root
+section	L_v16_v17_0	L_v16_v17_0_s0	111.99999999999999,81	393.86542224884033,1872.921875	112,115 112,135 113.85036935806272,135 113.85036935806272,389.078125 113.85036935806272,1211.0390625 113.85036935806272,1798.921875 393.86542224884033,1798.921875 393.86542224884033,1838.921875	v16	v17
+place-label	edge	L_v16_v17_0	0	0	0	0	0
+route	L_v3_v18_0	root	root
+section	L_v3_v18_0	L_v3_v18_0_s0	920,285	1035.4932792663574,1118.15625	920,583.15625 920,603.15625 1048.4209009170531,603.15625 1048.4209009170531,663.15625 1048.4209009170531,721.15625 1048.4209009170531,1030.15625 1035.4932792663574,1030.15625 1035.4932792663574,1060.15625	v3	v18
+place-label	edge	L_v3_v18_0	0	0	0	0	0
+route	L_v14_v18_0	root	subGraph3
+section	L_v14_v18_0	L_v14_v18_0_s0	240.2211362838745,152	240.22113628387459,387	240.2211362838745,194 253.1487579345703,194 253.1487579345703,299 240.2211362838745,299 240.22113628387459,329	v14	v18
+place-label	edge	L_v14_v18_0	0	0	0	0	0
+route	L_v18_v19_0	root	subGraph2
+section	L_v18_v19_0	L_v18_v19_0_s0	134.61344146728516,93	138.61344146728516,153	134.61344146728516,123 138.61344146728516,123	v18	v19
+place-label	edge	L_v18_v19_0	0	0	0	0	0
+route	L_v14_v19_0	root	subGraph3
+section	L_v14_v19_0	L_v14_v19_0_s0	242.8211362838745,152	281.62785701751716,492	242.8211362838745,182 331.13457775115967,182 331.13457775115967,299 337.83457775115966,299 337.83457775115977,329 337.83457775115977,462 281.62785701751716,462	v14	v19
+place-label	edge	L_v14_v19_0	0	0	0	0	0
+route	L_v19_v20_0	root	subGraph2
+section	L_v19_v20_0	L_v19_v20_0_s0	138.61344146728516,198	158.42505671183267,258	138.61344146728516,228 158.42505671183267,228	v19	v20
+place-label	edge	L_v19_v20_0	0	0	0	0	0
+route	L_v9_v20_0	root	subGraph3
+section	L_v9_v20_0	L_v9_v20_0_s0	364.13457775115967,262.5	335.02296250661226,597	364.13457775115967,299 358.83457775115966,299 358.83457775115977,329 358.83457775115977,567 335.02296250661226,567	v9	v20
+place-label	edge	L_v9_v20_0	0	0	0	0	0
+route	L_v20_v21_0	root	subGraph3
+section	L_v20_v21_0	L_v20_v21_0_s0	299.527857017517,642	299.5278570175169,786.765625	299.5278570175169,762.765625	v20	v21
+place-label	edge	L_v20_v21_0	0	0	0	0	0
+route	L_v22_v23_0	root	root
+section	L_v22_v23_0	L_v22_v23_0_s0	314,81	595.8654222488403,1872.921875	314,115 314,135 315.8503693580627,135 315.8503693580627,389.078125 315.8503693580627,1211.0390625 315.8503693580627,1778.921875 595.8654222488403,1778.921875 595.8654222488403,1838.921875	v22	v23
+place-label	edge	L_v22_v23_0	0	0	0	0	0
+route	L_v21_v25_0	root	subGraph3
+section	L_v21_v25_0	L_v21_v25_0_s0	299.527857017517,818.765625	299.527857017517,842.765625		v21	v25
+place-label	edge	L_v21_v25_0	0	0	0	0	0
+route	L_v25_v27_0	root	root
+section	L_v25_v27_0	L_v25_v27_0_s0	1084.7217180887856,1618.921875	1163.8654222488403,1872.921875	1084.7217180887856,1660.921875 1254.2586688995361,1660.921875 1254.2586688995361,1724.921875 1254.2586688995361,1758.921875 1254.2586688995361,1818.921875 1163.8654222488403,1818.921875 1163.8654222488403,1838.921875	v25	v27
+place-label	edge	L_v25_v27_0	0	0	0	0	0
+route	L_v25_v26_0	root	root
+section	L_v25_v26_0	L_v25_v26_0_s0	1030.064840443929,1618.921875	939.8654222488403,1872.921875	1030.064840443929,1724.921875 1030.064840443929,1758.921875 1030.064840443929,1778.921875 939.8654222488403,1778.921875 939.8654222488403,1838.921875	v25	v26
+place-label	edge	L_v25_v26_0	0	0	0	0	0
+route	L_v28_v29_0	root	root
+section	L_v28_v29_0	L_v28_v29_0_s0	1668,81	1247.558668899536,851.15625	1668,115 1668,155 1463.479334449768,155 1463.479334449768,389.078125 1463.479334449768,643.15625 1258.9586688995362,643.15625 1258.9586688995362,663.15625 1258.958668899536,721.15625 1258.958668899536,821.15625 1247.558668899536,821.15625	v28	v29
+place-label	edge	L_v28_v29_0	0	0	0	0	0
+route	L_v38_v29_0	root	root
+section	L_v38_v29_0	L_v38_v29_0_s0	1526,81	1244.958668899536,851.15625	1526,115 1526,135 1381.979334449768,135 1381.979334449768,389.078125 1381.979334449768,623.15625 1246.9586688995362,623.15625 1246.9586688995362,663.15625 1246.958668899536,721.15625 1246.958668899536,809.15625 1244.958668899536,809.15625	v38	v29
+place-label	edge	L_v38_v29_0	0	0	0	0	0
+route	L_v29_v42_0	root	root
+section	L_v29_v42_0	L_v29_v42_0_s0	1244.958668899536,883.15625	1021.8654222488403,1872.921875	1244.958668899536,1648.921875 1242.2586688995361,1648.921875 1242.2586688995361,1724.921875 1242.2586688995361,1758.921875 1242.2586688995361,1798.921875 1021.8654222488403,1798.921875 1021.8654222488403,1838.921875	v29	v42
+place-label	edge	L_v29_v42_0	0	0	0	0	0

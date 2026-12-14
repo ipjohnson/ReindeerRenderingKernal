@@ -1,0 +1,77 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 152bc2415b0b2d13
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	App1	root	152	45
+node	App2	root	152	45
+node	Z1	root	152	45
+node	AG	root	152	45
+node	AI	root	152	45
+edge	L_App1_Z1_0	root	App1	Z1
+label	edge	L_App1_Z1_0	0		0	0
+option	edge-label	L_App1_Z1_0	0	edgeLabels.inline	true
+option	edge-label	L_App1_Z1_0	0	edgeLabels.placement	CENTER
+edge	L_Z1_AG_0	root	Z1	AG
+label	edge	L_Z1_AG_0	0	id:a	22.578125	21
+option	edge-label	L_Z1_AG_0	0	edgeLabels.inline	true
+option	edge-label	L_Z1_AG_0	0	edgeLabels.placement	CENTER
+edge	L_AG_AI_0	root	AG	AI
+label	edge	L_AG_AI_0	0		0	0
+option	edge-label	L_AG_AI_0	0	edgeLabels.inline	true
+option	edge-label	L_AG_AI_0	0	edgeLabels.placement	CENTER
+edge	L_App2_Z1_0	root	App2	Z1
+label	edge	L_App2_Z1_0	0		0	0
+option	edge-label	L_App2_Z1_0	0	edgeLabels.inline	true
+option	edge-label	L_App2_Z1_0	0	edgeLabels.placement	CENTER
+edge	L_Z1_AG_2	root	Z1	AG
+label	edge	L_Z1_AG_2	0	id:b	22.578125	21
+option	edge-label	L_Z1_AG_2	0	edgeLabels.inline	true
+option	edge-label	L_Z1_AG_2	0	edgeLabels.placement	CENTER
+edge	L_AG_AI_2	root	AG	AI
+label	edge	L_AG_AI_2	0		0	0
+option	edge-label	L_AG_AI_2	0	edgeLabels.inline	true
+option	edge-label	L_AG_AI_2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	814.578125	154
+place	App1	root	12	12	152	45
+place	App2	root	12	97	152	45
+place	Z1	root	204	54.5	152	45
+place	AG	root	458.578125	54.5	152	45
+place	AI	root	650.578125	54.5	152	45
+route	L_App1_Z1_0	root	root
+section	L_App1_Z1_0	L_App1_Z1_0_s0	164,34.5	204,72.83333333333334	184,34.5 184,72.83333333333334	App1	Z1
+place-label	edge	L_App1_Z1_0	0	0	0	0	0
+route	L_Z1_AG_0	root	root
+section	L_Z1_AG_0	L_Z1_AG_0_s0	356,72.83333333333334	458.578125,72.83333333333334	376,72.83333333333334 376,56 438.578125,56 438.578125,72.83333333333334	Z1	AG
+place-label	edge	L_Z1_AG_0	0	396	45	22.578125	21
+route	L_AG_AI_0	root	root
+section	L_AG_AI_0	L_AG_AI_0_s0	610.578125,72.83333333333334	650.578125,72.83333333333334		AG	AI
+place-label	edge	L_AG_AI_0	0	0	0	0	0
+route	L_App2_Z1_0	root	root
+section	L_App2_Z1_0	L_App2_Z1_0_s0	164,119.5	204,81.16666666666667	184,119.5 184,81.16666666666667	App2	Z1
+place-label	edge	L_App2_Z1_0	0	0	0	0	0
+route	L_Z1_AG_2	root	root
+section	L_Z1_AG_2	L_Z1_AG_2_s0	356,81.16666666666667	458.578125,81.16666666666667	376,81.16666666666667 376,98 438.578125,98 438.578125,81.16666666666667	Z1	AG
+place-label	edge	L_Z1_AG_2	0	396	87	22.578125	21
+route	L_AG_AI_2	root	root
+section	L_AG_AI_2	L_AG_AI_2_s0	610.578125,81.16666666666667	650.578125,81.16666666666667		AG	AI
+place-label	edge	L_AG_AI_2	0	0	0	0	0

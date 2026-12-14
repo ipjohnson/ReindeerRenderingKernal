@@ -1,0 +1,118 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c63937ddea082329
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-USERS-0	root	100	81
+node	entity-TRANSACTIONS-1	root	149.6875	81
+node	entity-BUDGETS-2	root	107.6875	81
+node	entity-SCENARIOS-3	root	122.46875	81
+node	entity-CATEGORIES-4	root	130.765625	81
+node	entity-SCENARIO_OPERATIONS-5	root	211.671875	81
+node	entity-BUDGET_TRANSACTIONS-6	root	215.8125	81
+node	entity-BUDGET_CATEGORIES-7	root	196.890625	81
+edge	id_entity-USERS-0_entity-TRANSACTIONS-1_0	root	entity-USERS-0	entity-TRANSACTIONS-1
+label	edge	id_entity-USERS-0_entity-TRANSACTIONS-1_0	0	owns	32.6875	21
+option	edge-label	id_entity-USERS-0_entity-TRANSACTIONS-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-TRANSACTIONS-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-USERS-0_entity-BUDGETS-2_1	root	entity-USERS-0	entity-BUDGETS-2
+label	edge	id_entity-USERS-0_entity-BUDGETS-2_1	0	owns	32.6875	21
+option	edge-label	id_entity-USERS-0_entity-BUDGETS-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-BUDGETS-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-USERS-0_entity-SCENARIOS-3_2	root	entity-USERS-0	entity-SCENARIOS-3
+label	edge	id_entity-USERS-0_entity-SCENARIOS-3_2	0	owns	32.6875	21
+option	edge-label	id_entity-USERS-0_entity-SCENARIOS-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-SCENARIOS-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-CATEGORIES-4_entity-TRANSACTIONS-1_3	root	entity-CATEGORIES-4	entity-TRANSACTIONS-1
+label	edge	id_entity-CATEGORIES-4_entity-TRANSACTIONS-1_3	0	classifies	56.796875	21
+option	edge-label	id_entity-CATEGORIES-4_entity-TRANSACTIONS-1_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-CATEGORIES-4_entity-TRANSACTIONS-1_3	0	edgeLabels.placement	CENTER
+edge	id_entity-CATEGORIES-4_entity-CATEGORIES-4_4	root	entity-CATEGORIES-4	entity-CATEGORIES-4
+label	edge	id_entity-CATEGORIES-4_entity-CATEGORIES-4_4	0	parent_of	59.171875	21
+option	edge-label	id_entity-CATEGORIES-4_entity-CATEGORIES-4_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-CATEGORIES-4_entity-CATEGORIES-4_4	0	edgeLabels.placement	CENTER
+edge	id_entity-SCENARIOS-3_entity-SCENARIO_OPERATIONS-5_5	root	entity-SCENARIOS-3	entity-SCENARIO_OPERATIONS-5
+label	edge	id_entity-SCENARIOS-3_entity-SCENARIO_OPERATIONS-5_5	0	contains	52.15625	21
+option	edge-label	id_entity-SCENARIOS-3_entity-SCENARIO_OPERATIONS-5_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-SCENARIOS-3_entity-SCENARIO_OPERATIONS-5_5	0	edgeLabels.placement	CENTER
+edge	id_entity-TRANSACTIONS-1_entity-SCENARIO_OPERATIONS-5_6	root	entity-TRANSACTIONS-1	entity-SCENARIO_OPERATIONS-5
+label	edge	id_entity-TRANSACTIONS-1_entity-SCENARIO_OPERATIONS-5_6	0	modifies	52.140625	21
+option	edge-label	id_entity-TRANSACTIONS-1_entity-SCENARIO_OPERATIONS-5_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-TRANSACTIONS-1_entity-SCENARIO_OPERATIONS-5_6	0	edgeLabels.placement	CENTER
+edge	id_entity-BUDGETS-2_entity-BUDGET_TRANSACTIONS-6_7	root	entity-BUDGETS-2	entity-BUDGET_TRANSACTIONS-6
+label	edge	id_entity-BUDGETS-2_entity-BUDGET_TRANSACTIONS-6_7	0	contains	52.15625	21
+option	edge-label	id_entity-BUDGETS-2_entity-BUDGET_TRANSACTIONS-6_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-BUDGETS-2_entity-BUDGET_TRANSACTIONS-6_7	0	edgeLabels.placement	CENTER
+edge	id_entity-TRANSACTIONS-1_entity-BUDGET_TRANSACTIONS-6_8	root	entity-TRANSACTIONS-1	entity-BUDGET_TRANSACTIONS-6
+label	edge	id_entity-TRANSACTIONS-1_entity-BUDGET_TRANSACTIONS-6_8	0	linked	36.59375	21
+option	edge-label	id_entity-TRANSACTIONS-1_entity-BUDGET_TRANSACTIONS-6_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-TRANSACTIONS-1_entity-BUDGET_TRANSACTIONS-6_8	0	edgeLabels.placement	CENTER
+edge	id_entity-BUDGETS-2_entity-BUDGET_CATEGORIES-7_9	root	entity-BUDGETS-2	entity-BUDGET_CATEGORIES-7
+label	edge	id_entity-BUDGETS-2_entity-BUDGET_CATEGORIES-7_9	0	contains	52.15625	21
+option	edge-label	id_entity-BUDGETS-2_entity-BUDGET_CATEGORIES-7_9	0	edgeLabels.inline	true
+option	edge-label	id_entity-BUDGETS-2_entity-BUDGET_CATEGORIES-7_9	0	edgeLabels.placement	CENTER
+edge	id_entity-CATEGORIES-4_entity-BUDGET_CATEGORIES-7_10	root	entity-CATEGORIES-4	entity-BUDGET_CATEGORIES-7
+label	edge	id_entity-CATEGORIES-4_entity-BUDGET_CATEGORIES-7_10	0	linked	36.59375	21
+option	edge-label	id_entity-CATEGORIES-4_entity-BUDGET_CATEGORIES-7_10	0	edgeLabels.inline	true
+option	edge-label	id_entity-CATEGORIES-4_entity-BUDGET_CATEGORIES-7_10	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	728.375	489
+place	entity-USERS-0	root	421.125	12	100	81
+place	entity-TRANSACTIONS-1	root	363.8828125	214	149.6875	81
+place	entity-BUDGETS-2	root	206.765625	214	107.6875	81
+place	entity-SCENARIOS-3	root	585.375	214	122.46875	81
+place	entity-CATEGORIES-4	root	150.6484375	12	130.765625	81
+place	entity-SCENARIO_OPERATIONS-5	root	504.703125	396	211.671875	81
+place	entity-BUDGET_TRANSACTIONS-6	root	248.890625	396	215.8125	81
+place	entity-BUDGET_CATEGORIES-7	root	12	396	196.890625	81
+route	id_entity-USERS-0_entity-TRANSACTIONS-1_0	root	root
+section	id_entity-USERS-0_entity-TRANSACTIONS-1_0	id_entity-USERS-0_entity-TRANSACTIONS-1_0_s0	471.125,93	460.34114583333337,214	471.125,194 460.34114583333337,194	entity-USERS-0	entity-TRANSACTIONS-1
+place-label	edge	id_entity-USERS-0_entity-TRANSACTIONS-1_0	0	454.625	153	32.6875	21
+route	id_entity-USERS-0_entity-BUDGETS-2_1	root	root
+section	id_entity-USERS-0_entity-BUDGETS-2_1	id_entity-USERS-0_entity-BUDGETS-2_1_s0	451.125,93	260.609375,214	451.125,113 260.609375,113	entity-USERS-0	entity-BUDGETS-2
+place-label	edge	id_entity-USERS-0_entity-BUDGETS-2_1	0	244.109375	153	32.6875	21
+route	id_entity-USERS-0_entity-SCENARIOS-3_2	root	root
+section	id_entity-USERS-0_entity-SCENARIOS-3_2	id_entity-USERS-0_entity-SCENARIOS-3_2_s0	491.125,93	646.609375,214	491.125,113 646.609375,113	entity-USERS-0	entity-SCENARIOS-3
+place-label	edge	id_entity-USERS-0_entity-SCENARIOS-3_2	0	630.109375	153	32.6875	21
+route	id_entity-CATEGORIES-4_entity-TRANSACTIONS-1_3	root	root
+section	id_entity-CATEGORIES-4_entity-TRANSACTIONS-1_3	id_entity-CATEGORIES-4_entity-TRANSACTIONS-1_3_s0	234.4921875,93	417.1119791666667,214	234.4921875,133 388.875,133 388.875,194 417.1119791666667,194	entity-CATEGORIES-4	entity-TRANSACTIONS-1
+place-label	edge	id_entity-CATEGORIES-4_entity-TRANSACTIONS-1_3	0	360.375	153	56.796875	21
+route	id_entity-CATEGORIES-4_entity-CATEGORIES-4_4	root	root
+section	id_entity-CATEGORIES-4_entity-CATEGORIES-4_4	id_entity-CATEGORIES-4_entity-CATEGORIES-4_4_s0	150.6484375,43	150.6484375,62	130.6484375,43 130.6484375,62	entity-CATEGORIES-4	entity-CATEGORIES-4
+place-label	edge	id_entity-CATEGORIES-4_entity-CATEGORIES-4_4	0	67.4765625	42	59.171875	21
+route	id_entity-SCENARIOS-3_entity-SCENARIO_OPERATIONS-5_5	root	root
+section	id_entity-SCENARIOS-3_entity-SCENARIO_OPERATIONS-5_5	id_entity-SCENARIOS-3_entity-SCENARIO_OPERATIONS-5_5_s0	646.609375,295	642.484375,396	646.609375,376 642.484375,376	entity-SCENARIOS-3	entity-SCENARIO_OPERATIONS-5
+place-label	edge	id_entity-SCENARIOS-3_entity-SCENARIO_OPERATIONS-5_5	0	620.109375	335	52.15625	21
+route	id_entity-TRANSACTIONS-1_entity-SCENARIO_OPERATIONS-5_6	root	root
+section	id_entity-TRANSACTIONS-1_entity-SCENARIO_OPERATIONS-5_6	id_entity-TRANSACTIONS-1_entity-SCENARIO_OPERATIONS-5_6_s0	460.34114583333337,295	578.59375,396	460.34114583333337,315 533.3072916666666,315 533.3072916666666,376 578.59375,376	entity-TRANSACTIONS-1	entity-SCENARIO_OPERATIONS-5
+place-label	edge	id_entity-TRANSACTIONS-1_entity-SCENARIO_OPERATIONS-5_6	0	506.8072916666667	335	52.140625	21
+route	id_entity-BUDGETS-2_entity-BUDGET_TRANSACTIONS-6_7	root	root
+section	id_entity-BUDGETS-2_entity-BUDGET_TRANSACTIONS-6_7	id_entity-BUDGETS-2_entity-BUDGET_TRANSACTIONS-6_7_s0	275.2239583333333,295	324.16145833333337,396	275.2239583333333,315 318.24739583333337,315 318.24739583333337,376 324.16145833333337,376	entity-BUDGETS-2	entity-BUDGET_TRANSACTIONS-6
+place-label	edge	id_entity-BUDGETS-2_entity-BUDGET_TRANSACTIONS-6_7	0	291.74739583333337	335	52.15625	21
+route	id_entity-TRANSACTIONS-1_entity-BUDGET_TRANSACTIONS-6_8	root	root
+section	id_entity-TRANSACTIONS-1_entity-BUDGET_TRANSACTIONS-6_8	id_entity-TRANSACTIONS-1_entity-BUDGET_TRANSACTIONS-6_8_s0	417.1119791666667,295	389.4322916666667,396	417.1119791666667,315 389.4322916666667,315	entity-TRANSACTIONS-1	entity-BUDGET_TRANSACTIONS-6
+place-label	edge	id_entity-TRANSACTIONS-1_entity-BUDGET_TRANSACTIONS-6_8	0	370.9322916666667	335	36.59375	21
+route	id_entity-BUDGETS-2_entity-BUDGET_CATEGORIES-7_9	root	root
+section	id_entity-BUDGETS-2_entity-BUDGET_CATEGORIES-7_9	id_entity-BUDGETS-2_entity-BUDGET_CATEGORIES-7_9_s0	245.99479166666669,295	139.92708333333331,396	245.99479166666669,315 159.10677083333326,315 159.10677083333326,376 139.92708333333331,376	entity-BUDGETS-2	entity-BUDGET_CATEGORIES-7
+place-label	edge	id_entity-BUDGETS-2_entity-BUDGET_CATEGORIES-7_9	0	132.60677083333326	335	52.15625	21
+route	id_entity-CATEGORIES-4_entity-BUDGET_CATEGORIES-7_10	root	root
+section	id_entity-CATEGORIES-4_entity-BUDGET_CATEGORIES-7_10	id_entity-CATEGORIES-4_entity-BUDGET_CATEGORIES-7_10_s0	197.5703125,93	80.96354166666663,396	197.5703125,113 80.96354166666663,113 80.96354166666663,163.5 80.96354166666663,345.5	entity-CATEGORIES-4	entity-BUDGET_CATEGORIES-7
+place-label	edge	id_entity-CATEGORIES-4_entity-BUDGET_CATEGORIES-7_10	0	62.46354166666663	244	36.59375	21

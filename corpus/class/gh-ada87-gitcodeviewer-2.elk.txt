@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 45bc23ff64e9ec12
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Task	root	127.75	240
+node	TaskManager	root	207.6640625	198
+node	Priority	root	134.5	198
+node	TaskStatus	root	171.84375	198
+edge	id_Task_Priority_1	root	Task	Priority
+label	edge	id_Task_Priority_1	0	has	22.578125	21
+option	edge-label	id_Task_Priority_1	0	edgeLabels.inline	true
+option	edge-label	id_Task_Priority_1	0	edgeLabels.placement	CENTER
+label	edge	id_Task_Priority_1	1	1	18.125	28.5
+option	edge-label	id_Task_Priority_1	1	edgeLabels.placement	TAIL
+label	edge	id_Task_Priority_1	2	1	6.125	16.5
+option	edge-label	id_Task_Priority_1	2	edgeLabels.placement	HEAD
+edge	id_Task_TaskStatus_2	root	Task	TaskStatus
+label	edge	id_Task_TaskStatus_2	0	has	22.578125	21
+option	edge-label	id_Task_TaskStatus_2	0	edgeLabels.inline	true
+option	edge-label	id_Task_TaskStatus_2	0	edgeLabels.placement	CENTER
+label	edge	id_Task_TaskStatus_2	1	1	18.125	28.5
+option	edge-label	id_Task_TaskStatus_2	1	edgeLabels.placement	TAIL
+label	edge	id_Task_TaskStatus_2	2	1	6.125	16.5
+option	edge-label	id_Task_TaskStatus_2	2	edgeLabels.placement	HEAD
+edge	id_TaskManager_Task_3	root	TaskManager	Task
+label	edge	id_TaskManager_Task_3	0	manages	57.59375	21
+option	edge-label	id_TaskManager_Task_3	0	edgeLabels.inline	true
+option	edge-label	id_TaskManager_Task_3	0	edgeLabels.placement	CENTER
+label	edge	id_TaskManager_Task_3	1	1	6.125	16.5
+option	edge-label	id_TaskManager_Task_3	1	edgeLabels.placement	TAIL
+label	edge	id_TaskManager_Task_3	2	*	16.28125	28.5
+option	edge-label	id_TaskManager_Task_3	2	edgeLabels.placement	HEAD
+result
+place	root		0	0	370.34375	968
+place	Task	root	111.96093750000003	364	127.75	240
+place	TaskManager	root	72.00390625000003	12	207.6640625	198
+place	Priority	root	12	758	134.5	198
+place	TaskStatus	root	186.50000000000003	758	171.84375	198
+route	id_Task_Priority_1	root	root
+section	id_Task_Priority_1	id_Task_Priority_1_s0	157.87760416666669,604	79.25,758	157.87760416666669,656.5 79.25000000000001,656.5	Task	Priority
+place-label	edge	id_Task_Priority_1	0	67.75000000000001	676.5	22.578125	21
+place-label	edge	id_Task_Priority_1	1	162.87760416666669	608	18.125	28.5
+place-label	edge	id_Task_Priority_1	2	84.25	737.5	6.125	16.5
+route	id_Task_TaskStatus_2	root	root
+section	id_Task_TaskStatus_2	id_Task_TaskStatus_2_s0	193.79427083333337,604	272.421875,758	193.79427083333337,656.5 272.421875,656.5	Task	TaskStatus
+place-label	edge	id_Task_TaskStatus_2	0	260.921875	676.5	22.578125	21
+place-label	edge	id_Task_TaskStatus_2	1	198.79427083333337	608	18.125	28.5
+place-label	edge	id_Task_TaskStatus_2	2	277.421875	737.5	6.125	16.5
+route	id_TaskManager_Task_3	root	root
+section	id_TaskManager_Task_3	id_TaskManager_Task_3_s0	175.83593750000003,210	175.83593750000003,364		TaskManager	Task
+place-label	edge	id_TaskManager_Task_3	0	146.83593750000003	270.5	57.59375	21
+place-label	edge	id_TaskManager_Task_3	1	180.83593750000003	214	6.125	16.5
+place-label	edge	id_TaskManager_Task_3	2	180.83593750000003	331.5	16.28125	28.5

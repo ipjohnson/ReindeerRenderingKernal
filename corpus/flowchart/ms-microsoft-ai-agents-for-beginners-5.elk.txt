@@ -1,0 +1,86 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c06fa10d68accedf
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Q	root	152	45
+node	S	root	192	192
+node	L	root	152	45
+node	C	root	192	192
+node	Cloud	root	152	45
+node	Out	root	152	45
+edge	L_Q_S_0	root	Q	S
+label	edge	L_Q_S_0	0		0	0
+option	edge-label	L_Q_S_0	0	edgeLabels.inline	true
+option	edge-label	L_Q_S_0	0	edgeLabels.placement	CENTER
+edge	L_S_L_0	root	S	L
+label	edge	L_S_L_0	0	yes	21.796875	21
+option	edge-label	L_S_L_0	0	edgeLabels.inline	true
+option	edge-label	L_S_L_0	0	edgeLabels.placement	CENTER
+edge	L_S_C_0	root	S	C
+label	edge	L_S_C_0	0	no	15.578125	21
+option	edge-label	L_S_C_0	0	edgeLabels.inline	true
+option	edge-label	L_S_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_L_0	root	C	L
+label	edge	L_C_L_0	0	no	15.578125	21
+option	edge-label	L_C_L_0	0	edgeLabels.inline	true
+option	edge-label	L_C_L_0	0	edgeLabels.placement	CENTER
+edge	L_C_Cloud_0	root	C	Cloud
+label	edge	L_C_Cloud_0	0	yes	21.796875	21
+option	edge-label	L_C_Cloud_0	0	edgeLabels.inline	true
+option	edge-label	L_C_Cloud_0	0	edgeLabels.placement	CENTER
+edge	L_L_Out_0	root	L	Out
+label	edge	L_L_Out_0	0		0	0
+option	edge-label	L_L_Out_0	0	edgeLabels.inline	true
+option	edge-label	L_L_Out_0	0	edgeLabels.placement	CENTER
+edge	L_Cloud_Out_0	root	Cloud	Out
+label	edge	L_Cloud_Out_0	0		0	0
+option	edge-label	L_Cloud_Out_0	0	edgeLabels.inline	true
+option	edge-label	L_Cloud_Out_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1141.375	289.5
+place	Q	root	12	85.5	152	45
+place	S	root	204	12	192	192
+place	L	root	785.375	59.416666666666686	152	45
+place	C	root	491.578125	85.50000000000001	192	192
+place	Cloud	root	785.375	180.00000000000003	152	45
+place	Out	root	977.375	101.91666666666669	152	45
+route	L_Q_S_0	root	root
+section	L_Q_S_0	L_Q_S_0_s0	164,108	204,108		Q	S
+place-label	edge	L_Q_S_0	0	0	0	0	0
+route	L_S_L_0	root	root
+section	L_S_L_0	L_S_L_0_s0	396,79.33333333333334	785.375,77.75000000000003	416,79.33333333333334 416,34.500000000000014 443.7890625,34.500000000000014 734.4765625,34.500000000000014 765.375,34.500000000000014 765.375,77.75000000000003	S	L
+place-label	edge	L_S_L_0	0	576.6796875	23.500000000000014	21.796875	21
+route	L_S_C_0	root	root
+section	L_S_C_0	L_S_C_0_s0	396,136.66666666666669	491.578125,181.50000000000003	416,136.66666666666669 416,181.50000000000003	S	C
+place-label	edge	L_S_C_0	0	436	170.50000000000003	15.578125	21
+route	L_C_L_0	root	root
+section	L_C_L_0	L_C_L_0_s0	683.578125,152.83333333333337	785.375,86.08333333333336	703.578125,152.83333333333337 703.578125,141.08333333333337 765.375,141.08333333333337 765.375,86.08333333333336	C	L
+place-label	edge	L_C_L_0	0	726.6875	130.08333333333337	15.578125	21
+route	L_C_Cloud_0	root	root
+section	L_C_Cloud_0	L_C_Cloud_0_s0	683.578125,210.1666666666667	785.375,202.50000000000003	703.578125,210.1666666666667 703.578125,202.50000000000003	C	Cloud
+place-label	edge	L_C_Cloud_0	0	723.578125	191.50000000000003	21.796875	21
+route	L_L_Out_0	root	root
+section	L_L_Out_0	L_L_Out_0_s0	937.375,81.91666666666669	977.375,120.25000000000003	957.375,81.91666666666669 957.375,120.25000000000003	L	Out
+place-label	edge	L_L_Out_0	0	0	0	0	0
+route	L_Cloud_Out_0	root	root
+section	L_Cloud_Out_0	L_Cloud_Out_0_s0	937.375,202.50000000000003	977.375,128.58333333333337	957.375,202.50000000000003 957.375,128.58333333333337	Cloud	Out
+place-label	edge	L_Cloud_Out_0	0	0	0	0	0

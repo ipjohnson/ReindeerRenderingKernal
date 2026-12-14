@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f89b077848533315
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-Stock Price Fact-0	root	151.921875	238.5
+node	entity-Date Dimension-1	root	196.796875	397.5
+node	entity-Symbol Dimension-2	root	166.71875	198.75
+edge	id_entity-Stock Price Fact-0_entity-Date Dimension-1_0	root	entity-Stock\sPrice\sFact-0	entity-Date\sDimension-1
+label	edge	id_entity-Stock Price Fact-0_entity-Date Dimension-1_0	0	DateKey	53.703125	21
+option	edge-label	id_entity-Stock Price Fact-0_entity-Date Dimension-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-Stock Price Fact-0_entity-Date Dimension-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Stock Price Fact-0_entity-Symbol Dimension-2_1	root	entity-Stock\sPrice\sFact-0	entity-Symbol\sDimension-2
+label	edge	id_entity-Stock Price Fact-0_entity-Symbol Dimension-2_1	0	Symbol_SK	73.15625	21
+option	edge-label	id_entity-Stock Price Fact-0_entity-Symbol Dimension-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Stock Price Fact-0_entity-Symbol Dimension-2_1	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	427.515625	761
+place	entity-Stock Price Fact-0	root	145.31640625	12	151.921875	238.5
+place	entity-Date Dimension-1	root	12	351.5	196.796875	397.5
+place	entity-Symbol Dimension-2	root	248.796875	351.5	166.71875	198.75
+route	id_entity-Stock Price Fact-0_entity-Date Dimension-1_0	root	root
+section	id_entity-Stock Price Fact-0_entity-Date Dimension-1_0	id_entity-Stock Price Fact-0_entity-Date Dimension-1_0_s0	199.29036458333331,250.5	110.3984375,351.5	199.29036458333331,270.5 110.3984375,270.5	entity-Stock\sPrice\sFact-0	entity-Date\sDimension-1
+place-label	edge	id_entity-Stock Price Fact-0_entity-Date Dimension-1_0	0	83.3984375	290.5	53.703125	21
+route	id_entity-Stock Price Fact-0_entity-Symbol Dimension-2_1	root	root
+section	id_entity-Stock Price Fact-0_entity-Symbol Dimension-2_1	id_entity-Stock Price Fact-0_entity-Symbol Dimension-2_1_s0	243.26432291666666,250.5	332.15625,351.5	243.26432291666666,270.5 332.15625,270.5	entity-Stock\sPrice\sFact-0	entity-Symbol\sDimension-2
+place-label	edge	id_entity-Stock Price Fact-0_entity-Symbol Dimension-2_1	0	295.15625	290.5	73.15625	21

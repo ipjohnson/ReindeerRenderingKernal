@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 64bca9f564259dd0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	n_PI_01	root	152	150
+node	n_PI_02	root	153.421875	192
+node	n_PI_03	root	181.421875	150
+node	n_PI_04	root	152	171
+edge	L_n_PI_01_n_PI_02_0	root	n_PI_01	n_PI_02
+label	edge	L_n_PI_01_n_PI_02_0	0		0	0
+option	edge-label	L_n_PI_01_n_PI_02_0	0	edgeLabels.inline	true
+option	edge-label	L_n_PI_01_n_PI_02_0	0	edgeLabels.placement	CENTER
+edge	L_n_PI_02_n_PI_03_0	root	n_PI_02	n_PI_03
+label	edge	L_n_PI_02_n_PI_03_0	0		0	0
+option	edge-label	L_n_PI_02_n_PI_03_0	0	edgeLabels.inline	true
+option	edge-label	L_n_PI_02_n_PI_03_0	0	edgeLabels.placement	CENTER
+edge	L_n_PI_03_n_PI_04_0	root	n_PI_03	n_PI_04
+label	edge	L_n_PI_03_n_PI_04_0	0		0	0
+option	edge-label	L_n_PI_03_n_PI_04_0	0	edgeLabels.inline	true
+option	edge-label	L_n_PI_03_n_PI_04_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	205.421875	807
+place	n_PI_01	root	26.7109375	12	152	150
+place	n_PI_02	root	26	202	153.421875	192
+place	n_PI_03	root	12	434	181.421875	150
+place	n_PI_04	root	26.7109375	624	152	171
+route	L_n_PI_01_n_PI_02_0	root	root
+section	L_n_PI_01_n_PI_02_0	L_n_PI_01_n_PI_02_0_s0	102.7109375,162	102.7109375,202		n_PI_01	n_PI_02
+place-label	edge	L_n_PI_01_n_PI_02_0	0	0	0	0	0
+route	L_n_PI_02_n_PI_03_0	root	root
+section	L_n_PI_02_n_PI_03_0	L_n_PI_02_n_PI_03_0_s0	102.7109375,394	102.7109375,434		n_PI_02	n_PI_03
+place-label	edge	L_n_PI_02_n_PI_03_0	0	0	0	0	0
+route	L_n_PI_03_n_PI_04_0	root	root
+section	L_n_PI_03_n_PI_04_0	L_n_PI_03_n_PI_04_0_s0	102.7109375,584	102.7109375,624		n_PI_03	n_PI_04
+place-label	edge	L_n_PI_03_n_PI_04_0	0	0	0	0	0

@@ -1,0 +1,84 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ed53aace837a5ecd
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	U	root	152	66
+node	M	root	152	87
+node	W	root	152	66
+node	A	root	152	66
+node	K	root	152	129
+edge	L_U_A_0	root	U	A
+label	edge	L_U_A_0	0	Teams / M365 Copilot chat	165.75	21
+option	edge-label	L_U_A_0	0	edgeLabels.inline	true
+option	edge-label	L_U_A_0	0	edgeLabels.placement	CENTER
+edge	L_U_M_0	root	U	M
+label	edge	L_U_M_0	0	Email inquiry and reply	141.625	21
+option	edge-label	L_U_M_0	0	edgeLabels.inline	true
+option	edge-label	L_U_M_0	0	edgeLabels.placement	CENTER
+edge	L_M_W_0	root	M	W
+label	edge	L_M_W_0	0	New email	65.359375	21
+option	edge-label	L_M_W_0	0	edgeLabels.inline	true
+option	edge-label	L_M_W_0	0	edgeLabels.placement	CENTER
+edge	L_W_A_0	root	W	A
+label	edge	L_W_A_0	0	Calls agent	70.046875	21
+option	edge-label	L_W_A_0	0	edgeLabels.inline	true
+option	edge-label	L_W_A_0	0	edgeLabels.placement	CENTER
+edge	L_A_W_0	root	A	W
+label	edge	L_A_W_0	0	Returns response	110.515625	21
+option	edge-label	L_A_W_0	0	edgeLabels.inline	true
+option	edge-label	L_A_W_0	0	edgeLabels.placement	CENTER
+edge	L_W_M_0	root	W	M
+label	edge	L_W_M_0	0	Send an email with agent HTML	199.21875	21
+option	edge-label	L_W_M_0	0	edgeLabels.inline	true
+option	edge-label	L_W_M_0	0	edgeLabels.placement	CENTER
+edge	L_A_K_0	root	A	K
+label	edge	L_A_K_0	0	Authorized knowledge retrieval	191.453125	21
+option	edge-label	L_A_K_0	0	edgeLabels.inline	true
+option	edge-label	L_A_K_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	616.296875	675
+place	U	root	278.9375	12	152	66
+place	M	root	121.359375	576	152	87
+place	W	root	45.1796875	377.5	152	66
+place	A	root	100.203125	179	152	66
+place	K	root	271.21875	346	152	129
+route	L_U_A_0	root	root
+section	L_U_A_0	L_U_A_0_s0	332.9375,78	176.203125,179	332.9375,98 176.203125,98	U	A
+place-label	edge	L_U_A_0	0	93.203125	118	165.75	21
+route	L_U_M_0	root	root
+section	L_U_M_0	L_U_M_0_s0	376.9375,78	230.359375,576	376.9375,98 533.671875,98 533.671875,128.5 533.671875,212 533.671875,410.5 533.671875,525.5 533.671875,556 230.359375,556	U	M
+place-label	edge	L_U_M_0	0	462.671875	285	141.625	21
+route	L_M_W_0	root	root
+section	L_M_W_0	L_M_W_0_s0	164.359375,576	99.1796875,443.5	164.359375,556 45,556 45,495 99.1796875,495	M	W
+place-label	edge	L_M_W_0	0	12	515	65.359375	21
+route	L_W_A_0	root	root
+section	L_W_A_0	L_W_A_0_s0	99.1796875,377.5	143.203125,245	99.1796875,326 66.15625,326 66.15625,265 143.203125,265	W	A
+place-label	edge	L_W_A_0	0	30.65625	285	70.046875	21
+route	L_A_W_0	root	root
+section	L_A_W_0	L_A_W_0_s0	176.203125,245	143.1796875,377.5	176.203125,326 143.1796875,326	A	W
+place-label	edge	L_A_W_0	0	120.703125	285	110.515625	21
+route	L_W_M_0	root	root
+section	L_W_M_0	L_W_M_0_s0	143.1796875,443.5	197.359375,576	143.1796875,495 197.359375,495	W	M
+place-label	edge	L_W_M_0	0	97.359375	515	199.21875	21
+route	L_A_K_0	root	root
+section	L_A_K_0	L_A_K_0_s0	209.203125,245	347.21875,346	209.203125,265 347.21875,265	A	K
+place-label	edge	L_A_K_0	0	251.21875	285	191.453125	21

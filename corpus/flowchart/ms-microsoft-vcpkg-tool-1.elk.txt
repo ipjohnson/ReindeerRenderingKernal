@@ -1,0 +1,297 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a13dc26fca696877
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	vs_update_pr	root
+option	node	vs_update_pr		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	vs_update_pr		nodeSize.minimum	(161.84375, 0)
+option	node	vs_update_pr		spacing.baseValue	24
+option	node	vs_update_pr		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	vs_update_pr		elk.spacing.edgeEdge	20
+option	node	vs_update_pr		spacing.nodeNode	50
+option	node	vs_update_pr		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	vs_update_pr		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	vs_update_pr		elk.layered.mergeEdges	false
+option	node	vs_update_pr		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	vs_update_pr		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	vs_update_pr		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	vs_update_pr		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	vs_update_pr		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	vs_update_pr		elk.algorithm	elk.layered
+option	node	vs_update_pr		elk.direction	RIGHT
+option	node	vs_update_pr		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	vs_update_pr	0	Visual Studio Update PR	153.84375	19
+node	vs_repo	vs_update_pr	144	85.14869689941406
+node	default_config	vs_update_pr	152	45
+option	node	default_config		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	run_insertion	vs_update_pr	198.828125	198.828125
+node	vcpkg_update_pr	root
+option	node	vcpkg_update_pr		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	vcpkg_update_pr		nodeSize.minimum	(116.953125, 0)
+option	node	vcpkg_update_pr		spacing.baseValue	24
+option	node	vcpkg_update_pr		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	vcpkg_update_pr		elk.spacing.edgeEdge	20
+option	node	vcpkg_update_pr		spacing.nodeNode	50
+option	node	vcpkg_update_pr		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	vcpkg_update_pr		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	vcpkg_update_pr		elk.layered.mergeEdges	false
+option	node	vcpkg_update_pr		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	vcpkg_update_pr		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	vcpkg_update_pr		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	vcpkg_update_pr		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	vcpkg_update_pr		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	vcpkg_update_pr		elk.algorithm	elk.layered
+option	node	vcpkg_update_pr		elk.direction	RIGHT
+option	node	vcpkg_update_pr		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	vcpkg_update_pr	0	vcpkg Update PR	108.953125	19
+node	update_vcpkg_tool_metadata_ps1	vcpkg_update_pr	152	66
+option	node	update_vcpkg_tool_metadata_ps1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	vcpkg_tool_metadata_txt	vcpkg_update_pr	152	66
+node	vcpkg_repo_target	vcpkg_update_pr	144	106.14868927001953
+node	vcpkg_repo	root	144	106.14868927001953
+node	vcpkg_tool_repo	root	144	106.14868927001953
+node	vcpkg_tool_releases	root	144	106.14868927001953
+node	vcpkg_signed_binaries	root	213	213
+node	vs_nuget_feed	root	144	106.14868927001953
+node	vs_corext_feed	root	144	127.148681640625
+option	node	vs_corext_feed		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	create_vcpkg_pr	root	192	192
+node	run_full_tree_rebuild	root	192	192
+node	release_version	root	144	106.14868927001953
+option	node	release_version		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	create_vs_pr	root	171	171
+node	smoke_test_vs	root	171	171
+node	merge	root	234	234
+node	smoke_test_cmd	root	192	192
+node	smoke_test_ps1	root	192	192
+node	smoke_test_bash	root	192	192
+node	symweb	root	144	85.14869689941406
+edge	L_vcpkg_tool_repo_vcpkg_signed_binaries_0	root	vcpkg_tool_repo	vcpkg_signed_binaries
+label	edge	L_vcpkg_tool_repo_vcpkg_signed_binaries_0	0		0	0
+option	edge-label	L_vcpkg_tool_repo_vcpkg_signed_binaries_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_tool_repo_vcpkg_signed_binaries_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_repo_vcpkg_signed_binaries_0	root	vcpkg_repo	vcpkg_signed_binaries
+label	edge	L_vcpkg_repo_vcpkg_signed_binaries_0	0	vcpkg-tool/vcpkg-scripts-sha.txt	195.296875	21
+option	edge-label	L_vcpkg_repo_vcpkg_signed_binaries_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_repo_vcpkg_signed_binaries_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_signed_binaries_vcpkg_tool_releases_0	root	vcpkg_signed_binaries	vcpkg_tool_releases
+label	edge	L_vcpkg_signed_binaries_vcpkg_tool_releases_0	0		0	0
+option	edge-label	L_vcpkg_signed_binaries_vcpkg_tool_releases_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_signed_binaries_vcpkg_tool_releases_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_signed_binaries_release_version_0	root	vcpkg_signed_binaries	release_version
+label	edge	L_vcpkg_signed_binaries_release_version_0	0		0	0
+option	edge-label	L_vcpkg_signed_binaries_release_version_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_signed_binaries_release_version_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_signed_binaries_symweb_0	root	vcpkg_signed_binaries	symweb
+label	edge	L_vcpkg_signed_binaries_symweb_0	0		0	0
+option	edge-label	L_vcpkg_signed_binaries_symweb_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_signed_binaries_symweb_0	0	edgeLabels.placement	CENTER
+edge	L_release_version_update_vcpkg_tool_metadata_ps1_0	root	release_version	update_vcpkg_tool_metadata_ps1
+label	edge	L_release_version_update_vcpkg_tool_metadata_ps1_0	0		0	0
+option	edge-label	L_release_version_update_vcpkg_tool_metadata_ps1_0	0	edgeLabels.inline	true
+option	edge-label	L_release_version_update_vcpkg_tool_metadata_ps1_0	0	edgeLabels.placement	CENTER
+edge	L_update_vcpkg_tool_metadata_ps1_vcpkg_tool_metadata_txt_0	root	update_vcpkg_tool_metadata_ps1	vcpkg_tool_metadata_txt
+label	edge	L_update_vcpkg_tool_metadata_ps1_vcpkg_tool_metadata_txt_0	0		0	0
+option	edge-label	L_update_vcpkg_tool_metadata_ps1_vcpkg_tool_metadata_txt_0	0	edgeLabels.inline	true
+option	edge-label	L_update_vcpkg_tool_metadata_ps1_vcpkg_tool_metadata_txt_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_tool_metadata_txt_vcpkg_repo_target_0	root	vcpkg_tool_metadata_txt	vcpkg_repo_target
+label	edge	L_vcpkg_tool_metadata_txt_vcpkg_repo_target_0	0		0	0
+option	edge-label	L_vcpkg_tool_metadata_txt_vcpkg_repo_target_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_tool_metadata_txt_vcpkg_repo_target_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_update_pr_create_vcpkg_pr_0	root	vcpkg_update_pr	create_vcpkg_pr
+label	edge	L_vcpkg_update_pr_create_vcpkg_pr_0	0		0	0
+option	edge-label	L_vcpkg_update_pr_create_vcpkg_pr_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_update_pr_create_vcpkg_pr_0	0	edgeLabels.placement	CENTER
+edge	L_create_vcpkg_pr_run_full_tree_rebuild_0	root	create_vcpkg_pr	run_full_tree_rebuild
+label	edge	L_create_vcpkg_pr_run_full_tree_rebuild_0	0		0	0
+option	edge-label	L_create_vcpkg_pr_run_full_tree_rebuild_0	0	edgeLabels.inline	true
+option	edge-label	L_create_vcpkg_pr_run_full_tree_rebuild_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_signed_binaries_vs_nuget_feed_0	root	vcpkg_signed_binaries	vs_nuget_feed
+label	edge	L_vcpkg_signed_binaries_vs_nuget_feed_0	0		0	0
+option	edge-label	L_vcpkg_signed_binaries_vs_nuget_feed_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_signed_binaries_vs_nuget_feed_0	0	edgeLabels.placement	CENTER
+edge	L_vs_nuget_feed_vs_corext_feed_0	root	vs_nuget_feed	vs_corext_feed
+label	edge	L_vs_nuget_feed_vs_corext_feed_0	0	upstream	58.359375	21
+option	edge-label	L_vs_nuget_feed_vs_corext_feed_0	0	edgeLabels.inline	true
+option	edge-label	L_vs_nuget_feed_vs_corext_feed_0	0	edgeLabels.placement	CENTER
+edge	L_vs_corext_feed_default_config_0	root	vs_corext_feed	default_config
+label	edge	L_vs_corext_feed_default_config_0	0		0	0
+option	edge-label	L_vs_corext_feed_default_config_0	0	edgeLabels.inline	true
+option	edge-label	L_vs_corext_feed_default_config_0	0	edgeLabels.placement	CENTER
+edge	L_release_version_default_config_0	root	release_version	default_config
+label	edge	L_release_version_default_config_0	0		0	0
+option	edge-label	L_release_version_default_config_0	0	edgeLabels.inline	true
+option	edge-label	L_release_version_default_config_0	0	edgeLabels.placement	CENTER
+edge	L_default_config_run_insertion_0	root	default_config	run_insertion
+label	edge	L_default_config_run_insertion_0	0		0	0
+option	edge-label	L_default_config_run_insertion_0	0	edgeLabels.inline	true
+option	edge-label	L_default_config_run_insertion_0	0	edgeLabels.placement	CENTER
+edge	L_run_insertion_vs_repo_0	root	run_insertion	vs_repo
+label	edge	L_run_insertion_vs_repo_0	0		0	0
+option	edge-label	L_run_insertion_vs_repo_0	0	edgeLabels.inline	true
+option	edge-label	L_run_insertion_vs_repo_0	0	edgeLabels.placement	CENTER
+edge	L_vs_update_pr_create_vs_pr_0	root	vs_update_pr	create_vs_pr
+label	edge	L_vs_update_pr_create_vs_pr_0	0		0	0
+option	edge-label	L_vs_update_pr_create_vs_pr_0	0	edgeLabels.inline	true
+option	edge-label	L_vs_update_pr_create_vs_pr_0	0	edgeLabels.placement	CENTER
+edge	L_create_vs_pr_smoke_test_vs_0	root	create_vs_pr	smoke_test_vs
+label	edge	L_create_vs_pr_smoke_test_vs_0	0		0	0
+option	edge-label	L_create_vs_pr_smoke_test_vs_0	0	edgeLabels.inline	true
+option	edge-label	L_create_vs_pr_smoke_test_vs_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_tool_releases_smoke_test_cmd_0	root	vcpkg_tool_releases	smoke_test_cmd
+label	edge	L_vcpkg_tool_releases_smoke_test_cmd_0	0		0	0
+option	edge-label	L_vcpkg_tool_releases_smoke_test_cmd_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_tool_releases_smoke_test_cmd_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_tool_releases_smoke_test_ps1_0	root	vcpkg_tool_releases	smoke_test_ps1
+label	edge	L_vcpkg_tool_releases_smoke_test_ps1_0	0		0	0
+option	edge-label	L_vcpkg_tool_releases_smoke_test_ps1_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_tool_releases_smoke_test_ps1_0	0	edgeLabels.placement	CENTER
+edge	L_vcpkg_tool_releases_smoke_test_bash_0	root	vcpkg_tool_releases	smoke_test_bash
+label	edge	L_vcpkg_tool_releases_smoke_test_bash_0	0		0	0
+option	edge-label	L_vcpkg_tool_releases_smoke_test_bash_0	0	edgeLabels.inline	true
+option	edge-label	L_vcpkg_tool_releases_smoke_test_bash_0	0	edgeLabels.placement	CENTER
+edge	L_smoke_test_cmd_merge_0	root	smoke_test_cmd	merge
+label	edge	L_smoke_test_cmd_merge_0	0		0	0
+option	edge-label	L_smoke_test_cmd_merge_0	0	edgeLabels.inline	true
+option	edge-label	L_smoke_test_cmd_merge_0	0	edgeLabels.placement	CENTER
+edge	L_smoke_test_ps1_merge_0	root	smoke_test_ps1	merge
+label	edge	L_smoke_test_ps1_merge_0	0		0	0
+option	edge-label	L_smoke_test_ps1_merge_0	0	edgeLabels.inline	true
+option	edge-label	L_smoke_test_ps1_merge_0	0	edgeLabels.placement	CENTER
+edge	L_smoke_test_bash_merge_0	root	smoke_test_bash	merge
+label	edge	L_smoke_test_bash_merge_0	0		0	0
+option	edge-label	L_smoke_test_bash_merge_0	0	edgeLabels.inline	true
+option	edge-label	L_smoke_test_bash_merge_0	0	edgeLabels.placement	CENTER
+edge	L_smoke_test_vs_merge_0	root	smoke_test_vs	merge
+label	edge	L_smoke_test_vs_merge_0	0		0	0
+option	edge-label	L_smoke_test_vs_merge_0	0	edgeLabels.inline	true
+option	edge-label	L_smoke_test_vs_merge_0	0	edgeLabels.placement	CENTER
+edge	L_run_full_tree_rebuild_merge_0	root	run_full_tree_rebuild	merge
+label	edge	L_run_full_tree_rebuild_merge_0	0		0	0
+option	edge-label	L_run_full_tree_rebuild_merge_0	0	edgeLabels.inline	true
+option	edge-label	L_run_full_tree_rebuild_merge_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1291.3473958333332	2160.5715713500977
+place	vs_update_pr	root	1020.5192708333332	941.5947494506836	258.828125	448.97682189941406
+place-label	node	vs_update_pr	0	52.4921875	5	153.84375	19
+place	vs_repo	vs_update_pr	63.414062499999986	339.828125	144	85.14869689941406
+place	default_config	vs_update_pr	59.4140625	48	152	45
+place	run_insertion	vs_update_pr	36	117	198.828125	198.828125
+place	vcpkg_update_pr	root	768	982.0088157653809	212	358.14868927001953
+place-label	node	vcpkg_update_pr	0	51.5234375	5	108.953125	19
+place	update_vcpkg_tool_metadata_ps1	vcpkg_update_pr	36	48	152	66
+place	vcpkg_tool_metadata_txt	vcpkg_update_pr	36	138	152	66
+place	vcpkg_repo_target	vcpkg_update_pr	39.999999999999986	228	144	106.14868927001953
+place	vcpkg_repo	root	770.5182291666665	12	144	106.14868927001953
+place	vcpkg_tool_repo	root	979.8151041666665	158.14868927001953	144	106.14868927001953
+place	vcpkg_tool_releases	root	268	1494.960054397583	144	106.14868927001953
+place	vcpkg_signed_binaries	root	840.6666666666667	304.29737854003906	213	213
+place	vs_nuget_feed	root	1105.6666666666665	557.2973785400391	144	106.14868927001953
+place	vs_corext_feed	root	1105.6666666666665	764.4460678100586	144	127.148681640625
+place	create_vcpkg_pr	root	708	1430.5715713500977	192	192
+place	run_full_tree_rebuild	root	708	1662.5715713500977	192	192
+place	release_version	root	828.6666666666665	778.4460627237955	144	106.14868927001953
+place	create_vs_pr	root	971.0192708333332	1441.0715713500977	171	171
+place	smoke_test_vs	root	971.0192708333332	1673.0715713500977	171	171
+place	merge	root	454.99999999999994	1914.5715713500977	234	234
+place	smoke_test_cmd	root	12	1662.5715713500977	192	192
+place	smoke_test_ps1	root	244	1662.5715713500977	192	192
+place	smoke_test_bash	root	476	1662.5715713500977	192	192
+place	symweb	root	921.6666666666665	557.2973785400391	144	85.14869689941406
+route	L_vcpkg_tool_repo_vcpkg_signed_binaries_0	root	root
+section	L_vcpkg_tool_repo_vcpkg_signed_binaries_0	L_vcpkg_tool_repo_vcpkg_signed_binaries_0_s0	1051.8151041666665,264.29737854003906	979.3333333333333,304.29737854003906	1051.8151041666665,284.29737854003906 979.3333333333333,284.29737854003906	vcpkg_tool_repo	vcpkg_signed_binaries
+place-label	edge	L_vcpkg_tool_repo_vcpkg_signed_binaries_0	0	0	0	0	0
+route	L_vcpkg_repo_vcpkg_signed_binaries_0	root	root
+section	L_vcpkg_repo_vcpkg_signed_binaries_0	L_vcpkg_repo_vcpkg_signed_binaries_0_s0	842.5182291666665,118.14868927001953	915,304.29737854003906	842.5182291666665,284.29737854003906 915,284.29737854003906	vcpkg_repo	vcpkg_signed_binaries
+place-label	edge	L_vcpkg_repo_vcpkg_signed_binaries_0	0	744.5182291666665	200.7230339050293	195.296875	21
+route	L_vcpkg_signed_binaries_vcpkg_tool_releases_0	root	root
+section	L_vcpkg_signed_binaries_vcpkg_tool_releases_0	L_vcpkg_signed_binaries_vcpkg_tool_releases_0_s0	889.2666666666667,517.2973785400391	340,1494.960054397583	889.2666666666667,537.2973785400391 340,537.2973785400391 340,610.3717231750488 340,713.9460678100586 340,828.0204086303711 340,1161.0831604003906	vcpkg_signed_binaries	vcpkg_tool_releases
+place-label	edge	L_vcpkg_signed_binaries_vcpkg_tool_releases_0	0	0	0	0	0
+route	L_vcpkg_signed_binaries_release_version_0	root	root
+section	L_vcpkg_signed_binaries_release_version_0	L_vcpkg_signed_binaries_release_version_0_s0	927.8666666666668,517.2973785400391	900.6666666666665,778.4460627237955	927.8666666666668,537.2973785400391 900.6666666666665,537.2973785400391 900.6666666666665,610.3717231750488 900.6666666666665,713.9460678100586	vcpkg_signed_binaries	release_version
+place-label	edge	L_vcpkg_signed_binaries_release_version_0	0	0	0	0	0
+route	L_vcpkg_signed_binaries_symweb_0	root	root
+section	L_vcpkg_signed_binaries_symweb_0	L_vcpkg_signed_binaries_symweb_0_s0	966.4666666666667,517.2973785400391	993.6666666666665,557.2973785400391	966.4666666666667,537.2973785400391 993.6666666666665,537.2973785400391	vcpkg_signed_binaries	symweb
+place-label	edge	L_vcpkg_signed_binaries_symweb_0	0	0	0	0	0
+route	L_release_version_update_vcpkg_tool_metadata_ps1_0	root	root
+section	L_release_version_update_vcpkg_tool_metadata_ps1_0	L_release_version_update_vcpkg_tool_metadata_ps1_0_s0	880,884.5947519938151	880,1030.0088157653809	880,972.0088157653809	release_version	update_vcpkg_tool_metadata_ps1
+place-label	edge	L_release_version_update_vcpkg_tool_metadata_ps1_0	0	0	0	0	0
+route	L_update_vcpkg_tool_metadata_ps1_vcpkg_tool_metadata_txt_0	root	vcpkg_update_pr
+section	L_update_vcpkg_tool_metadata_ps1_vcpkg_tool_metadata_txt_0	L_update_vcpkg_tool_metadata_ps1_vcpkg_tool_metadata_txt_0_s0	111.99999999999999,114	111.99999999999999,138		update_vcpkg_tool_metadata_ps1	vcpkg_tool_metadata_txt
+place-label	edge	L_update_vcpkg_tool_metadata_ps1_vcpkg_tool_metadata_txt_0	0	0	0	0	0
+route	L_vcpkg_tool_metadata_txt_vcpkg_repo_target_0	root	vcpkg_update_pr
+section	L_vcpkg_tool_metadata_txt_vcpkg_repo_target_0	L_vcpkg_tool_metadata_txt_vcpkg_repo_target_0_s0	111.99999999999999,204	111.99999999999999,228		vcpkg_tool_metadata_txt	vcpkg_repo_target
+place-label	edge	L_vcpkg_tool_metadata_txt_vcpkg_repo_target_0	0	0	0	0	0
+route	L_vcpkg_update_pr_create_vcpkg_pr_0	root	root
+section	L_vcpkg_update_pr_create_vcpkg_pr_0	L_vcpkg_update_pr_create_vcpkg_pr_0_s0	804,1340.1575050354004	804,1430.5715713500977		vcpkg_update_pr	create_vcpkg_pr
+place-label	edge	L_vcpkg_update_pr_create_vcpkg_pr_0	0	0	0	0	0
+route	L_create_vcpkg_pr_run_full_tree_rebuild_0	root	root
+section	L_create_vcpkg_pr_run_full_tree_rebuild_0	L_create_vcpkg_pr_run_full_tree_rebuild_0_s0	804,1622.5715713500977	804,1662.5715713500977		create_vcpkg_pr	run_full_tree_rebuild
+place-label	edge	L_create_vcpkg_pr_run_full_tree_rebuild_0	0	0	0	0	0
+route	L_vcpkg_signed_binaries_vs_nuget_feed_0	root	root
+section	L_vcpkg_signed_binaries_vs_nuget_feed_0	L_vcpkg_signed_binaries_vs_nuget_feed_0_s0	1005.0666666666666,517.2973785400391	1177.6666666666665,557.2973785400391	1005.0666666666666,537.2973785400391 1177.6666666666665,537.2973785400391	vcpkg_signed_binaries	vs_nuget_feed
+place-label	edge	L_vcpkg_signed_binaries_vs_nuget_feed_0	0	0	0	0	0
+route	L_vs_nuget_feed_vs_corext_feed_0	root	root
+section	L_vs_nuget_feed_vs_corext_feed_0	L_vs_nuget_feed_vs_corext_feed_0_s0	1177.6666666666665,663.4460678100586	1177.6666666666665,764.4460678100586		vs_nuget_feed	vs_corext_feed
+place-label	edge	L_vs_nuget_feed_vs_corext_feed_0	0	1148.1666666666665	703.4460678100586	58.359375	21
+route	L_vs_corext_feed_default_config_0	root	root
+section	L_vs_corext_feed_default_config_0	L_vs_corext_feed_default_config_0_s0	1177.6666666666665,891.5947494506836	1177.6666666666665,989.5947494506836	1177.6666666666665,931.5947494506836	vs_corext_feed	default_config
+place-label	edge	L_vs_corext_feed_default_config_0	0	0	0	0	0
+route	L_release_version_default_config_0	root	root
+section	L_release_version_default_config_0	L_release_version_default_config_0_s0	921.3333333333333,884.5947519938151	1134.1999999999998,989.5947494506836	921.3333333333333,911.5947494506836 1134.1999999999998,911.5947494506836 1134.1999999999998,931.5947494506836	release_version	default_config
+place-label	edge	L_release_version_default_config_0	0	0	0	0	0
+route	L_default_config_run_insertion_0	root	vs_update_pr
+section	L_default_config_run_insertion_0	L_default_config_run_insertion_0_s0	135.4140625,93	135.4140625,117		default_config	run_insertion
+place-label	edge	L_default_config_run_insertion_0	0	0	0	0	0
+route	L_run_insertion_vs_repo_0	root	vs_update_pr
+section	L_run_insertion_vs_repo_0	L_run_insertion_vs_repo_0_s0	135.4140625,315.828125	135.4140625,339.828125		run_insertion	vs_repo
+place-label	edge	L_run_insertion_vs_repo_0	0	0	0	0	0
+route	L_vs_update_pr_create_vs_pr_0	root	root
+section	L_vs_update_pr_create_vs_pr_0	L_vs_update_pr_create_vs_pr_0_s0	1056.5192708333332,1390.5715713500977	1056.5192708333332,1441.0715713500977		vs_update_pr	create_vs_pr
+place-label	edge	L_vs_update_pr_create_vs_pr_0	0	0	0	0	0
+route	L_create_vs_pr_smoke_test_vs_0	root	root
+section	L_create_vs_pr_smoke_test_vs_0	L_create_vs_pr_smoke_test_vs_0_s0	1056.5192708333332,1612.0715713500977	1056.5192708333332,1673.0715713500977		create_vs_pr	smoke_test_vs
+place-label	edge	L_create_vs_pr_smoke_test_vs_0	0	0	0	0	0
+route	L_vcpkg_tool_releases_smoke_test_cmd_0	root	root
+section	L_vcpkg_tool_releases_smoke_test_cmd_0	L_vcpkg_tool_releases_smoke_test_cmd_0_s0	309,1601.1087436676025	108,1662.5715713500977	309,1642.5715713500977 108,1642.5715713500977	vcpkg_tool_releases	smoke_test_cmd
+place-label	edge	L_vcpkg_tool_releases_smoke_test_cmd_0	0	0	0	0	0
+route	L_vcpkg_tool_releases_smoke_test_ps1_0	root	root
+section	L_vcpkg_tool_releases_smoke_test_ps1_0	L_vcpkg_tool_releases_smoke_test_ps1_0_s0	340,1601.1087436676025	340,1662.5715713500977		vcpkg_tool_releases	smoke_test_ps1
+place-label	edge	L_vcpkg_tool_releases_smoke_test_ps1_0	0	0	0	0	0
+route	L_vcpkg_tool_releases_smoke_test_bash_0	root	root
+section	L_vcpkg_tool_releases_smoke_test_bash_0	L_vcpkg_tool_releases_smoke_test_bash_0_s0	371,1601.1087436676025	572,1662.5715713500977	371,1642.5715713500977 572,1642.5715713500977	vcpkg_tool_releases	smoke_test_bash
+place-label	edge	L_vcpkg_tool_releases_smoke_test_bash_0	0	0	0	0	0
+route	L_smoke_test_cmd_merge_0	root	root
+section	L_smoke_test_cmd_merge_0	L_smoke_test_cmd_merge_0_s0	108,1854.5715713500977	500.66666666666663,1914.5715713500977	108,1894.5715713500977 500.66666666666663,1894.5715713500977	smoke_test_cmd	merge
+place-label	edge	L_smoke_test_cmd_merge_0	0	0	0	0	0
+route	L_smoke_test_ps1_merge_0	root	root
+section	L_smoke_test_ps1_merge_0	L_smoke_test_ps1_merge_0_s0	340,1854.5715713500977	536.3333333333333,1914.5715713500977	340,1874.5715713500977 536.3333333333333,1874.5715713500977	smoke_test_ps1	merge
+place-label	edge	L_smoke_test_ps1_merge_0	0	0	0	0	0
+route	L_smoke_test_bash_merge_0	root	root
+section	L_smoke_test_bash_merge_0	L_smoke_test_bash_merge_0_s0	572,1854.5715713500977	572,1914.5715713500977		smoke_test_bash	merge
+place-label	edge	L_smoke_test_bash_merge_0	0	0	0	0	0
+route	L_smoke_test_vs_merge_0	root	root
+section	L_smoke_test_vs_merge_0	L_smoke_test_vs_merge_0_s0	1056.5192708333332,1844.0715713500977	643.3333333333333,1914.5715713500977	1056.5192708333332,1894.5715713500977 643.3333333333333,1894.5715713500977	smoke_test_vs	merge
+place-label	edge	L_smoke_test_vs_merge_0	0	0	0	0	0
+route	L_run_full_tree_rebuild_merge_0	root	root
+section	L_run_full_tree_rebuild_merge_0	L_run_full_tree_rebuild_merge_0_s0	804,1854.5715713500977	607.6666666666665,1914.5715713500977	804,1874.5715713500977 607.6666666666665,1874.5715713500977	run_full_tree_rebuild	merge
+place-label	edge	L_run_full_tree_rebuild_merge_0	0	0	0	0	0

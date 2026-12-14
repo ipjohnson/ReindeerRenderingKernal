@@ -1,0 +1,36 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4f5fba0919d476b3
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	arc__seras_reclamation	root	176.46609497070312	66
+node	chapter_01	root	152	66
+edge	L_arc__seras_reclamation_chapter_01_0	root	arc__seras_reclamation	chapter_01
+label	edge	L_arc__seras_reclamation_chapter_01_0	0		0	0
+option	edge-label	L_arc__seras_reclamation_chapter_01_0	0	edgeLabels.inline	true
+option	edge-label	L_arc__seras_reclamation_chapter_01_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	392.4660949707031	90
+place	arc__seras_reclamation	root	12	12	176.46609497070312	66
+place	chapter_01	root	228.46609497070312	12	152	66
+route	L_arc__seras_reclamation_chapter_01_0	root	root
+section	L_arc__seras_reclamation_chapter_01_0	L_arc__seras_reclamation_chapter_01_0_s0	188.46609497070312,45	228.46609497070312,45		arc__seras_reclamation	chapter_01
+place-label	edge	L_arc__seras_reclamation_chapter_01_0	0	0	0	0	0

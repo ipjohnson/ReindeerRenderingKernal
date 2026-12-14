@@ -1,0 +1,70 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ce7a6434b0898a73
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-Test suite-0	root	151.9375	159
+node	entity-Test scenario-1	root	179.96875	79.5
+node	entity-Test scenario result-2	root	263.234375	159
+node	entity-Test codenit-3	root	114.71875	81
+node	entity-Test suite run-4	root	123.265625	81
+edge	id_entity-Test suite-0_entity-Test codenit-3_0	root	entity-Test\ssuite-0	entity-Test\scodenit-3
+label	edge	id_entity-Test suite-0_entity-Test codenit-3_0	0	includes	51.375	21
+option	edge-label	id_entity-Test suite-0_entity-Test codenit-3_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-Test suite-0_entity-Test codenit-3_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Test codenit-3_entity-Test scenario-1_1	root	entity-Test\scodenit-3	entity-Test\sscenario-1
+label	edge	id_entity-Test codenit-3_entity-Test scenario-1_1	0	contains	52.15625	21
+option	edge-label	id_entity-Test codenit-3_entity-Test scenario-1_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Test codenit-3_entity-Test scenario-1_1	0	edgeLabels.placement	CENTER
+edge	id_entity-Test suite-0_entity-Test suite run-4_2	root	entity-Test\ssuite-0	entity-Test\ssuite\srun-4
+label	edge	id_entity-Test suite-0_entity-Test suite run-4_2	0	can be run 	66.171875	21
+option	edge-label	id_entity-Test suite-0_entity-Test suite run-4_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-Test suite-0_entity-Test suite run-4_2	0	edgeLabels.placement	CENTER
+edge	id_entity-Test suite run-4_entity-Test scenario result-2_3	root	entity-Test\ssuite\srun-4	entity-Test\sscenario\sresult-2
+label	edge	id_entity-Test suite run-4_entity-Test scenario result-2_3	0	results in	56.03125	21
+option	edge-label	id_entity-Test suite run-4_entity-Test scenario result-2_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-Test suite run-4_entity-Test scenario result-2_3	0	edgeLabels.placement	CENTER
+edge	id_entity-Test scenario result-2_entity-Test scenario-1_4	root	entity-Test\sscenario\sresult-2	entity-Test\sscenario-1
+label	edge	id_entity-Test scenario result-2_entity-Test scenario-1_4	0	measure	54.46875	21
+option	edge-label	id_entity-Test scenario result-2_entity-Test scenario-1_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-Test scenario result-2_entity-Test scenario-1_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	410.25	805.5
+place	entity-Test suite-0	root	92.02734375000001	12	151.9375	159
+place	entity-Test scenario-1	root	78.01171875000003	714	179.96875	79.5
+place	entity-Test scenario result-2	root	135.015625	454	263.234375	159
+place	entity-Test codenit-3	root	12.000000000000014	272	114.71875	81
+place	entity-Test suite run-4	root	205	272	123.265625	81
+route	id_entity-Test suite-0_entity-Test codenit-3_0	root	root
+section	id_entity-Test suite-0_entity-Test codenit-3_0	id_entity-Test suite-0_entity-Test codenit-3_0_s0	146.00651041666669,171	69.35937500000001,272	146.00651041666669,191 69.35937500000001,191	entity-Test\ssuite-0	entity-Test\scodenit-3
+place-label	edge	id_entity-Test suite-0_entity-Test codenit-3_0	0	43.359375000000014	211	51.375	21
+route	id_entity-Test codenit-3_entity-Test scenario-1_1	root	root
+section	id_entity-Test codenit-3_entity-Test scenario-1_1	id_entity-Test codenit-3_entity-Test scenario-1_1_s0	69.35937500000001,353	141.33463541666669,714	69.35937500000001,403.5 69.35937500000001,663.5 69.35937500000001,694 141.33463541666669,694	entity-Test\scodenit-3	entity-Test\sscenario-1
+place-label	edge	id_entity-Test codenit-3_entity-Test scenario-1_1	0	42.859375000000014	523	52.15625	21
+route	id_entity-Test suite-0_entity-Test suite run-4_2	root	root
+section	id_entity-Test suite-0_entity-Test suite run-4_2	id_entity-Test suite-0_entity-Test suite run-4_2_s0	189.98567708333337,171	266.6328125,272	189.98567708333337,191 266.6328125,191	entity-Test\ssuite-0	entity-Test\ssuite\srun-4
+place-label	edge	id_entity-Test suite-0_entity-Test suite run-4_2	0	233.1328125	211	66.171875	21
+route	id_entity-Test suite run-4_entity-Test scenario result-2_3	root	root
+section	id_entity-Test suite run-4_entity-Test scenario result-2_3	id_entity-Test suite run-4_entity-Test scenario result-2_3_s0	266.6328125,353	266.6328125,454		entity-Test\ssuite\srun-4	entity-Test\sscenario\sresult-2
+place-label	edge	id_entity-Test suite run-4_entity-Test scenario result-2_3	0	238.1328125	393	56.03125	21
+route	id_entity-Test scenario result-2_entity-Test scenario-1_4	root	root
+section	id_entity-Test scenario result-2_entity-Test scenario-1_4	id_entity-Test scenario result-2_entity-Test scenario-1_4_s0	266.6328125,613	194.65755208333334,714	266.6328125,694 194.65755208333334,694	entity-Test\sscenario\sresult-2	entity-Test\sscenario-1
+place-label	edge	id_entity-Test scenario result-2_entity-Test scenario-1_4	0	239.1328125	653	54.46875	21

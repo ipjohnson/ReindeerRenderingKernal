@@ -1,0 +1,165 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source b74c76a9b557f056
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Workflow	root	340.59375	198
+node	Rule	root	317.390625	282
+node	ScopedParam	root	186.25	135
+node	RuleActions	root	210.765625	135
+node	ActionInfo	root	181.171875	135
+node	RuleResultTree	root	358.09375	219
+node	ActionResult	root	202.203125	135
+node	ActionRuleResult	root	275.984375	114
+edge	id_Workflow_Rule_1	root	Workflow	Rule
+label	edge	id_Workflow_Rule_1	0	Rules	35.796875	21
+option	edge-label	id_Workflow_Rule_1	0	edgeLabels.inline	true
+option	edge-label	id_Workflow_Rule_1	0	edgeLabels.placement	CENTER
+label	edge	id_Workflow_Rule_1	1	1	18.125	28.5
+option	edge-label	id_Workflow_Rule_1	1	edgeLabels.placement	TAIL
+label	edge	id_Workflow_Rule_1	2	*	4.28125	16.5
+option	edge-label	id_Workflow_Rule_1	2	edgeLabels.placement	HEAD
+edge	id_Workflow_ScopedParam_2	root	Workflow	ScopedParam
+label	edge	id_Workflow_ScopedParam_2	0	GlobalParams	88.703125	21
+option	edge-label	id_Workflow_ScopedParam_2	0	edgeLabels.inline	true
+option	edge-label	id_Workflow_ScopedParam_2	0	edgeLabels.placement	CENTER
+label	edge	id_Workflow_ScopedParam_2	1	1	18.125	28.5
+option	edge-label	id_Workflow_ScopedParam_2	1	edgeLabels.placement	TAIL
+label	edge	id_Workflow_ScopedParam_2	2	*	4.28125	16.5
+option	edge-label	id_Workflow_ScopedParam_2	2	edgeLabels.placement	HEAD
+edge	id_Rule_Rule_3	root	Rule	Rule
+label	edge	id_Rule_Rule_3	0	child rules	63.03125	21
+option	edge-label	id_Rule_Rule_3	0	edgeLabels.inline	true
+option	edge-label	id_Rule_Rule_3	0	edgeLabels.placement	CENTER
+label	edge	id_Rule_Rule_3	1	1	18.125	28.5
+option	edge-label	id_Rule_Rule_3	1	edgeLabels.placement	TAIL
+label	edge	id_Rule_Rule_3	2	*	4.28125	16.5
+option	edge-label	id_Rule_Rule_3	2	edgeLabels.placement	HEAD
+edge	id_Rule_ScopedParam_4	root	Rule	ScopedParam
+label	edge	id_Rule_ScopedParam_4	0	LocalParams	81.703125	21
+option	edge-label	id_Rule_ScopedParam_4	0	edgeLabels.inline	true
+option	edge-label	id_Rule_ScopedParam_4	0	edgeLabels.placement	CENTER
+label	edge	id_Rule_ScopedParam_4	1	1	18.125	28.5
+option	edge-label	id_Rule_ScopedParam_4	1	edgeLabels.placement	TAIL
+label	edge	id_Rule_ScopedParam_4	2	*	4.28125	16.5
+option	edge-label	id_Rule_ScopedParam_4	2	edgeLabels.placement	HEAD
+edge	id_Rule_RuleActions_5	root	Rule	RuleActions
+label	edge	id_Rule_RuleActions_5	0	Actions	45.921875	21
+option	edge-label	id_Rule_RuleActions_5	0	edgeLabels.inline	true
+option	edge-label	id_Rule_RuleActions_5	0	edgeLabels.placement	CENTER
+label	edge	id_Rule_RuleActions_5	1	1	18.125	28.5
+option	edge-label	id_Rule_RuleActions_5	1	edgeLabels.placement	TAIL
+label	edge	id_Rule_RuleActions_5	2	0..1	18.359375	16.5
+option	edge-label	id_Rule_RuleActions_5	2	edgeLabels.placement	HEAD
+edge	id_RuleActions_ActionInfo_6	root	RuleActions	ActionInfo
+label	edge	id_RuleActions_ActionInfo_6	0		0	0
+option	edge-label	id_RuleActions_ActionInfo_6	0	edgeLabels.inline	true
+option	edge-label	id_RuleActions_ActionInfo_6	0	edgeLabels.placement	CENTER
+label	edge	id_RuleActions_ActionInfo_6	1	1	18.125	28.5
+option	edge-label	id_RuleActions_ActionInfo_6	1	edgeLabels.placement	TAIL
+label	edge	id_RuleActions_ActionInfo_6	2	0..2	18.359375	16.5
+option	edge-label	id_RuleActions_ActionInfo_6	2	edgeLabels.placement	HEAD
+edge	id_RuleResultTree_Rule_7	root	RuleResultTree	Rule
+label	edge	id_RuleResultTree_Rule_7	0		0	0
+option	edge-label	id_RuleResultTree_Rule_7	0	edgeLabels.inline	true
+option	edge-label	id_RuleResultTree_Rule_7	0	edgeLabels.placement	CENTER
+label	edge	id_RuleResultTree_Rule_7	1	1	6.125	16.5
+option	edge-label	id_RuleResultTree_Rule_7	1	edgeLabels.placement	TAIL
+label	edge	id_RuleResultTree_Rule_7	2	1	18.125	28.5
+option	edge-label	id_RuleResultTree_Rule_7	2	edgeLabels.placement	HEAD
+edge	id_RuleResultTree_RuleResultTree_8	root	RuleResultTree	RuleResultTree
+label	edge	id_RuleResultTree_RuleResultTree_8	0	ChildResults	78.59375	21
+option	edge-label	id_RuleResultTree_RuleResultTree_8	0	edgeLabels.inline	true
+option	edge-label	id_RuleResultTree_RuleResultTree_8	0	edgeLabels.placement	CENTER
+label	edge	id_RuleResultTree_RuleResultTree_8	1	1	18.125	28.5
+option	edge-label	id_RuleResultTree_RuleResultTree_8	1	edgeLabels.placement	TAIL
+label	edge	id_RuleResultTree_RuleResultTree_8	2	*	4.28125	16.5
+option	edge-label	id_RuleResultTree_RuleResultTree_8	2	edgeLabels.placement	HEAD
+edge	id_RuleResultTree_ActionResult_9	root	RuleResultTree	ActionResult
+label	edge	id_RuleResultTree_ActionResult_9	0		0	0
+option	edge-label	id_RuleResultTree_ActionResult_9	0	edgeLabels.inline	true
+option	edge-label	id_RuleResultTree_ActionResult_9	0	edgeLabels.placement	CENTER
+label	edge	id_RuleResultTree_ActionResult_9	1	1	6.125	16.5
+option	edge-label	id_RuleResultTree_ActionResult_9	1	edgeLabels.placement	TAIL
+label	edge	id_RuleResultTree_ActionResult_9	2	0..1	30.359375	28.5
+option	edge-label	id_RuleResultTree_ActionResult_9	2	edgeLabels.placement	HEAD
+edge	id_ActionRuleResult_ActionResult_10	root	ActionRuleResult	ActionResult
+label	edge	id_ActionRuleResult_ActionResult_10	0		0	0
+option	edge-label	id_ActionRuleResult_ActionResult_10	0	edgeLabels.inline	true
+option	edge-label	id_ActionRuleResult_ActionResult_10	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1048.8333333333333	1405.5
+place	Workflow	root	370.3541666666667	12	340.59375	198
+place	Rule	root	719.4427083333334	594.5	317.390625	282
+place	ScopedParam	root	342.1263020833333	1030.5	186.25	135
+place	RuleActions	root	822.3203125	1030.5	210.765625	135
+place	ActionInfo	root	837.1171875	1258.5	181.171875	135
+place	RuleResultTree	root	496.07812499999994	282.5	358.09375	219
+place	ActionResult	root	316.0325520833333	594.5	202.203125	135
+place	ActionRuleResult	root	77.5	387.5	275.984375	114
+route	id_Workflow_Rule_1	root	root
+section	id_Workflow_Rule_1	id_Workflow_Rule_1_s0	594.0833333333334,210	927.703125,594.5	594.0833333333334,262.5 968.4869791666666,262.5 968.4869791666666,542 927.703125,542	Workflow	Rule
+place-label	edge	id_Workflow_Rule_1	0	950.4869791666666	391.75	35.796875	21
+place-label	edge	id_Workflow_Rule_1	1	599.0833333333334	214	18.125	28.5
+place-label	edge	id_Workflow_Rule_1	2	932.703125	574	4.28125	16.5
+route	id_Workflow_ScopedParam_2	root	root
+section	id_Workflow_ScopedParam_2	id_Workflow_ScopedParam_2_s0	487.21875,210	407.54296874999994,1030.5	487.21875,262.5 56.5,262.5 56.5,402.25 56.5,959.5 56.5,990 407.54296874999994,990	Workflow	ScopedParam
+place-label	edge	id_Workflow_ScopedParam_2	0	12	725	88.703125	21
+place-label	edge	id_Workflow_ScopedParam_2	1	492.21875	214	18.125	28.5
+place-label	edge	id_Workflow_ScopedParam_2	2	412.54296874999994	1010	4.28125	16.5
+route	id_Rule_Rule_3	root	root
+section	id_Rule_Rule_3	id_Rule_Rule_3_s0	719.4427083333334,692.5	719.4427083333334,778.5	699.4427083333334,692.5 699.4427083333334,778.5	Rule	Rule
+place-label	edge	id_Rule_Rule_3	0	632.4114583333334	702.5	63.03125	21
+place-label	edge	id_Rule_Rule_3	1	677.3177083333334	723.5	18.125	28.5
+place-label	edge	id_Rule_Rule_3	2	691.1614583333334	752	4.28125	16.5
+route	id_Rule_ScopedParam_4	root	root
+section	id_Rule_ScopedParam_4	id_Rule_ScopedParam_4_s0	828.5729166666667,876.5	462.95963541666663,1030.5	828.5729166666667,929 772.7382812500001,929 772.7382812500001,990 462.95963541666663,990	Rule	ScopedParam
+place-label	edge	id_Rule_ScopedParam_4	0	731.7382812500001	949	81.703125	21
+place-label	edge	id_Rule_ScopedParam_4	1	833.5729166666667	880.5	18.125	28.5
+place-label	edge	id_Rule_ScopedParam_4	2	467.95963541666663	1010	4.28125	16.5
+route	id_Rule_RuleActions_5	root	root
+section	id_Rule_RuleActions_5	id_Rule_RuleActions_5_s0	927.703125,876.5	927.703125,1030.5		Rule	RuleActions
+place-label	edge	id_Rule_RuleActions_5	0	904.703125	949	45.921875	21
+place-label	edge	id_Rule_RuleActions_5	1	932.703125	880.5	18.125	28.5
+place-label	edge	id_Rule_RuleActions_5	2	932.703125	1010	18.359375	16.5
+route	id_RuleActions_ActionInfo_6	root	root
+section	id_RuleActions_ActionInfo_6	id_RuleActions_ActionInfo_6_s0	927.703125,1165.5	927.703125,1258.5		RuleActions	ActionInfo
+place-label	edge	id_RuleActions_ActionInfo_6	0	0	0	0	0
+place-label	edge	id_RuleActions_ActionInfo_6	1	932.703125	1169.5	18.125	28.5
+place-label	edge	id_RuleActions_ActionInfo_6	2	932.703125	1238	18.359375	16.5
+route	id_RuleResultTree_Rule_7	root	root
+section	id_RuleResultTree_Rule_7	id_RuleResultTree_Rule_7_s0	731.4739583333334,501.5	828.5729166666667,594.5	731.4739583333334,542 828.5729166666667,542	RuleResultTree	Rule
+place-label	edge	id_RuleResultTree_Rule_7	0	0	0	0	0
+place-label	edge	id_RuleResultTree_Rule_7	1	736.4739583333334	505.5	6.125	16.5
+place-label	edge	id_RuleResultTree_Rule_7	2	833.5729166666667	562	18.125	28.5
+route	id_RuleResultTree_RuleResultTree_8	root	root
+section	id_RuleResultTree_RuleResultTree_8	id_RuleResultTree_RuleResultTree_8_s0	496.07812499999994,359.5	496.07812499999994,424.5	476.07812499999994,359.5 476.07812499999994,424.5	RuleResultTree	RuleResultTree
+place-label	edge	id_RuleResultTree_RuleResultTree_8	0	393.48437499999994	359	78.59375	21
+place-label	edge	id_RuleResultTree_RuleResultTree_8	1	453.95312499999994	380	18.125	28.5
+place-label	edge	id_RuleResultTree_RuleResultTree_8	2	467.79687499999994	408.5	4.28125	16.5
+route	id_RuleResultTree_ActionResult_9	root	root
+section	id_RuleResultTree_ActionResult_9	id_RuleResultTree_ActionResult_9_s0	618.7760416666666,501.5	447.5013020833333,594.5	618.7760416666666,542 447.5013020833333,542	RuleResultTree	ActionResult
+place-label	edge	id_RuleResultTree_ActionResult_9	0	0	0	0	0
+place-label	edge	id_RuleResultTree_ActionResult_9	1	623.7760416666666	505.5	6.125	16.5
+place-label	edge	id_RuleResultTree_ActionResult_9	2	452.5013020833333	562	30.359375	28.5
+route	id_ActionRuleResult_ActionResult_10	root	root
+section	id_ActionRuleResult_ActionResult_10	id_ActionRuleResult_ActionResult_10_s0	215.4921875,501.5	386.7669270833333,594.5	215.4921875,542 386.7669270833333,542	ActionRuleResult	ActionResult
+place-label	edge	id_ActionRuleResult_ActionResult_10	0	0	0	0	0

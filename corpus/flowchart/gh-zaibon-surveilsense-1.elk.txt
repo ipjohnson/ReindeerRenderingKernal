@@ -1,0 +1,76 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 7a63d3a78c12cd06
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Camera	root
+option	node	Camera		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Camera		nodeSize.minimum	(57.796875, 0)
+option	node	Camera		spacing.baseValue	24
+option	node	Camera		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Camera		elk.spacing.edgeEdge	20
+option	node	Camera		spacing.nodeNode	50
+option	node	Camera		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Camera		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Camera		elk.layered.mergeEdges	false
+option	node	Camera		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Camera		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Camera		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Camera		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Camera		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Camera		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Camera	0	Camera	49.796875	19
+node	CameraFeed	Camera	152	45
+node	FrameProcessor	Camera	168.15625	45
+option	node	FrameProcessor		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Notification	root	152	45
+option	node	Notification		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Storage	root	152	45
+option	node	Storage		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_CameraFeed_FrameProcessor_0	root	CameraFeed	FrameProcessor
+label	edge	L_CameraFeed_FrameProcessor_0	0	FrameData	70.03125	21
+option	edge-label	L_CameraFeed_FrameProcessor_0	0	edgeLabels.inline	true
+option	edge-label	L_CameraFeed_FrameProcessor_0	0	edgeLabels.placement	CENTER
+edge	L_FrameProcessor_Notification_0	root	FrameProcessor	Notification
+label	edge	L_FrameProcessor_Notification_0	0	DetectionEvent	94.953125	21
+option	edge-label	L_FrameProcessor_Notification_0	0	edgeLabels.inline	true
+option	edge-label	L_FrameProcessor_Notification_0	0	edgeLabels.placement	CENTER
+edge	L_FrameProcessor_Storage_0	root	FrameProcessor	Storage
+label	edge	L_FrameProcessor_Storage_0	0	DetectionEvent	94.953125	21
+option	edge-label	L_FrameProcessor_Storage_0	0	edgeLabels.inline	true
+option	edge-label	L_FrameProcessor_Storage_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	368.00000000000006	411
+place	Camera	root	75.921875	12	216.15625	231
+place-label	node	Camera	0	83.1796875	5	49.796875	19
+place	CameraFeed	Camera	32.078125	48	152	45
+place	FrameProcessor	Camera	24	162	168.15625	45
+place	Notification	root	12	354	152	45
+place	Storage	root	204	354	152	45
+route	L_CameraFeed_FrameProcessor_0	root	Camera
+section	L_CameraFeed_FrameProcessor_0	L_CameraFeed_FrameProcessor_0_s0	108.07812499999999,93	108.07812499999999,162		CameraFeed	FrameProcessor
+place-label	edge	L_CameraFeed_FrameProcessor_0	0	72.57812499999999	117	70.03125	21
+route	L_FrameProcessor_Notification_0	root	root
+section	L_FrameProcessor_Notification_0	L_FrameProcessor_Notification_0_s0	159.57395833333334,219	88,354	159.5739583333333,253 159.5739583333333,273 88,273	FrameProcessor	Notification
+place-label	edge	L_FrameProcessor_Notification_0	0	40.49999999999999	293	94.953125	21
+route	L_FrameProcessor_Storage_0	root	root
+section	L_FrameProcessor_Storage_0	L_FrameProcessor_Storage_0_s0	208.42604166666666,219	280,354	208.42604166666666,253 208.42604166666666,273 280,273	FrameProcessor	Storage
+place-label	edge	L_FrameProcessor_Storage_0	0	232.5	293	94.953125	21

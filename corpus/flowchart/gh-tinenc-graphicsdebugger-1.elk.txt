@@ -1,0 +1,115 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 1288773b236a7264
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	A	root	152	66
+node	B	root	152	66
+node	C	root	152	66
+node	D	root	152	66
+node	E	root	152	66
+node	F	root	152	66
+node	G	root	152	87
+node	H	root	152	87
+node	I	root	152	87
+node	J	root	152	87
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_C_0	root	B	C
+label	edge	L_B_C_0	0		0	0
+option	edge-label	L_B_C_0	0	edgeLabels.inline	true
+option	edge-label	L_B_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_D_0	root	C	D
+label	edge	L_C_D_0	0		0	0
+option	edge-label	L_C_D_0	0	edgeLabels.inline	true
+option	edge-label	L_C_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_E_0	root	D	E
+label	edge	L_D_E_0	0		0	0
+option	edge-label	L_D_E_0	0	edgeLabels.inline	true
+option	edge-label	L_D_E_0	0	edgeLabels.placement	CENTER
+edge	L_E_F_0	root	E	F
+label	edge	L_E_F_0	0		0	0
+option	edge-label	L_E_F_0	0	edgeLabels.inline	true
+option	edge-label	L_E_F_0	0	edgeLabels.placement	CENTER
+edge	L_F_G_0	root	F	G
+label	edge	L_F_G_0	0		0	0
+option	edge-label	L_F_G_0	0	edgeLabels.inline	true
+option	edge-label	L_F_G_0	0	edgeLabels.placement	CENTER
+edge	L_G_H_0	root	G	H
+label	edge	L_G_H_0	0		0	0
+option	edge-label	L_G_H_0	0	edgeLabels.inline	true
+option	edge-label	L_G_H_0	0	edgeLabels.placement	CENTER
+edge	L_H_I_0	root	H	I
+label	edge	L_H_I_0	0		0	0
+option	edge-label	L_H_I_0	0	edgeLabels.inline	true
+option	edge-label	L_H_I_0	0	edgeLabels.placement	CENTER
+edge	L_J_E_0	root	J	E
+label	edge	L_J_E_0	0	贯穿链路核验	85.6875	21
+option	edge-label	L_J_E_0	0	edgeLabels.inline	true
+option	edge-label	L_J_E_0	0	edgeLabels.placement	CENTER
+edge	L_J_H_0	root	J	H
+label	edge	L_J_H_0	0		0	0
+option	edge-label	L_J_H_0	0	edgeLabels.inline	true
+option	edge-label	L_J_H_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	377.5	1022
+place	A	root	12	12	152	66
+place	B	root	12	118	152	66
+place	C	root	12	234.5	152	66
+place	D	root	12	351	152	66
+place	E	root	91.5	457	152	66
+place	F	root	91.5	563	152	66
+place	G	root	91.5	669	152	87
+place	H	root	139.5	796	152	87
+place	I	root	139.5	923	152	87
+place	J	root	213.5	224	152	87
+route	L_A_B_0	root	root
+section	L_A_B_0	L_A_B_0_s0	88,78	88,118		A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_B_C_0	root	root
+section	L_B_C_0	L_B_C_0_s0	88,184	88,234.5		B	C
+place-label	edge	L_B_C_0	0	0	0	0	0
+route	L_C_D_0	root	root
+section	L_C_D_0	L_C_D_0_s0	88,300.5	88,351		C	D
+place-label	edge	L_C_D_0	0	0	0	0	0
+route	L_D_E_0	root	root
+section	L_D_E_0	L_D_E_0_s0	88,417	145.5,457	88,437 145.5,437	D	E
+place-label	edge	L_D_E_0	0	0	0	0	0
+route	L_E_F_0	root	root
+section	L_E_F_0	L_E_F_0_s0	167.5,523	167.5,563		E	F
+place-label	edge	L_E_F_0	0	0	0	0	0
+route	L_F_G_0	root	root
+section	L_F_G_0	L_F_G_0_s0	167.5,629	167.5,669		F	G
+place-label	edge	L_F_G_0	0	0	0	0	0
+route	L_G_H_0	root	root
+section	L_G_H_0	L_G_H_0_s0	167.5,756	193.5,796	167.5,776 193.5,776	G	H
+place-label	edge	L_G_H_0	0	0	0	0	0
+route	L_H_I_0	root	root
+section	L_H_I_0	L_H_I_0_s0	215.5,883	215.5,923		H	I
+place-label	edge	L_H_I_0	0	0	0	0	0
+route	L_J_E_0	root	root
+section	L_J_E_0	L_J_E_0_s0	267.5,311	189.5,457	267.5,331 252.5,331 252.5,437 189.5,437	J	E
+place-label	edge	L_J_E_0	0	209.5	373.5	85.6875	21
+route	L_J_H_0	root	root
+section	L_J_H_0	L_J_H_0_s0	311.5,311	237.5,796	311.5,331 320.84375,331 320.84375,384 320.84375,490 320.84375,596 320.84375,712.5 320.84375,776 237.5,776	J	H
+place-label	edge	L_J_H_0	0	0	0	0	0

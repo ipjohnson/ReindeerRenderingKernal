@@ -1,0 +1,257 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4ef085c27decd8ba
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Azure	root
+option	node	Azure		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Azure		nodeSize.minimum	(172.296875, 0)
+option	node	Azure		spacing.baseValue	24
+option	node	Azure		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Azure		elk.spacing.edgeEdge	20
+option	node	Azure		spacing.nodeNode	50
+option	node	Azure		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Azure		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Azure		elk.layered.mergeEdges	false
+option	node	Azure		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Azure		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Azure		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Azure		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Azure		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Azure		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Azure	0	☁️ Azure Resource Group	164.296875	19
+node	Services	Azure
+option	node	Services		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Services		nodeSize.minimum	(140.296875, 0)
+option	node	Services		spacing.baseValue	24
+option	node	Services		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Services		elk.spacing.edgeEdge	20
+option	node	Services		spacing.nodeNode	50
+option	node	Services		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Services		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Services		elk.layered.mergeEdges	false
+option	node	Services		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Services		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Services		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Services		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Services		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Services		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Services	0	Azure PaaS Services	132.296875	19
+node	CosmosDB	Services	152	45
+option	node	CosmosDB		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	OpenAI	Services	152	45
+option	node	OpenAI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	VNet	Azure
+option	node	VNet		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	VNet		nodeSize.minimum	(124.5625, 0)
+option	node	VNet		spacing.baseValue	24
+option	node	VNet		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	VNet		elk.spacing.edgeEdge	20
+option	node	VNet		spacing.nodeNode	50
+option	node	VNet		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	VNet		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	VNet		elk.layered.mergeEdges	false
+option	node	VNet		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	VNet		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	VNet		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	VNet		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	VNet		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	VNet		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	VNet	0	🔒 Virtual Network	116.5625	19
+node	PESubnet	VNet
+option	node	PESubnet		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	PESubnet		nodeSize.minimum	(166, 0)
+option	node	PESubnet		spacing.baseValue	24
+option	node	PESubnet		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	PESubnet		elk.spacing.edgeEdge	20
+option	node	PESubnet		spacing.nodeNode	50
+option	node	PESubnet		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	PESubnet		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	PESubnet		elk.layered.mergeEdges	false
+option	node	PESubnet		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	PESubnet		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	PESubnet		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	PESubnet		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	PESubnet		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	PESubnet		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	PESubnet	0	Private Endpoints Subnet	158	19
+node	CosmosPE	PESubnet	152	45
+option	node	CosmosPE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	OpenAIPE	PESubnet	152	45
+option	node	OpenAIPE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CASubnet	VNet
+option	node	CASubnet		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CASubnet		nodeSize.minimum	(152, 0)
+option	node	CASubnet		spacing.baseValue	24
+option	node	CASubnet		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CASubnet		elk.spacing.edgeEdge	20
+option	node	CASubnet		spacing.nodeNode	50
+option	node	CASubnet		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CASubnet		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CASubnet		elk.layered.mergeEdges	false
+option	node	CASubnet		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CASubnet		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CASubnet		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CASubnet		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CASubnet		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	CASubnet		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	CASubnet	0	Container Apps Subnet	144	19
+node	CAE	CASubnet
+option	node	CAE		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CAE		nodeSize.minimum	(186.21875, 0)
+option	node	CAE		spacing.baseValue	24
+option	node	CAE		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CAE		elk.spacing.edgeEdge	20
+option	node	CAE		spacing.nodeNode	50
+option	node	CAE		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CAE		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CAE		elk.layered.mergeEdges	false
+option	node	CAE		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CAE		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CAE		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CAE		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CAE		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	CAE		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	CAE	0	Container Apps Environment	178.21875	19
+node	Backend	CAE	152	45
+option	node	Backend		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MCP	CAE	152	45
+option	node	MCP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ACR	Azure	152	66
+option	node	ACR		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	LogAnalytics	Azure	152	45
+node	ManagedID	Azure	152	66
+option	node	ManagedID		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Internet	root
+option	node	Internet		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Internet		nodeSize.minimum	(55.484375, 0)
+option	node	Internet		spacing.baseValue	24
+option	node	Internet		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Internet		elk.spacing.edgeEdge	20
+option	node	Internet		spacing.nodeNode	50
+option	node	Internet		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Internet		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Internet		elk.layered.mergeEdges	false
+option	node	Internet		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Internet		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Internet		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Internet		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Internet		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Internet		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Internet	0	Internet	47.484375	19
+node	User	Internet	152	45
+option	node	User		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_User_Backend_0	root	User	Backend
+label	edge	L_User_Backend_0	0	HTTPS	45.890625	21
+option	edge-label	L_User_Backend_0	0	edgeLabels.inline	true
+option	edge-label	L_User_Backend_0	0	edgeLabels.placement	CENTER
+edge	L_Backend_MCP_0	root	Backend	MCP
+label	edge	L_Backend_MCP_0	0	Internal HTTP	87.140625	21
+option	edge-label	L_Backend_MCP_0	0	edgeLabels.inline	true
+option	edge-label	L_Backend_MCP_0	0	edgeLabels.placement	CENTER
+edge	L_Backend_CosmosPE_0	root	Backend	CosmosPE
+label	edge	L_Backend_CosmosPE_0	0	Private Link	73.15625	21
+option	edge-label	L_Backend_CosmosPE_0	0	edgeLabels.inline	true
+option	edge-label	L_Backend_CosmosPE_0	0	edgeLabels.placement	CENTER
+edge	L_Backend_OpenAIPE_0	root	Backend	OpenAIPE
+label	edge	L_Backend_OpenAIPE_0	0	Private Link	73.15625	21
+option	edge-label	L_Backend_OpenAIPE_0	0	edgeLabels.inline	true
+option	edge-label	L_Backend_OpenAIPE_0	0	edgeLabels.placement	CENTER
+edge	L_MCP_CosmosPE_0	root	MCP	CosmosPE
+label	edge	L_MCP_CosmosPE_0	0	Private Link	73.15625	21
+option	edge-label	L_MCP_CosmosPE_0	0	edgeLabels.inline	true
+option	edge-label	L_MCP_CosmosPE_0	0	edgeLabels.placement	CENTER
+edge	L_CosmosPE_CosmosDB_0	root	CosmosPE	CosmosDB
+label	edge	L_CosmosPE_CosmosDB_0	0		0	0
+option	edge-label	L_CosmosPE_CosmosDB_0	0	edgeLabels.inline	true
+option	edge-label	L_CosmosPE_CosmosDB_0	0	edgeLabels.placement	CENTER
+edge	L_OpenAIPE_OpenAI_0	root	OpenAIPE	OpenAI
+label	edge	L_OpenAIPE_OpenAI_0	0		0	0
+option	edge-label	L_OpenAIPE_OpenAI_0	0	edgeLabels.inline	true
+option	edge-label	L_OpenAIPE_OpenAI_0	0	edgeLabels.placement	CENTER
+edge	L_Backend_ManagedID_0	root	Backend	ManagedID
+label	edge	L_Backend_ManagedID_0	0	Managed Identity	107.40625	21
+option	edge-label	L_Backend_ManagedID_0	0	edgeLabels.inline	true
+option	edge-label	L_Backend_ManagedID_0	0	edgeLabels.placement	CENTER
+edge	L_MCP_ManagedID_0	root	MCP	ManagedID
+label	edge	L_MCP_ManagedID_0	0	Managed Identity	107.40625	21
+option	edge-label	L_MCP_ManagedID_0	0	edgeLabels.inline	true
+option	edge-label	L_MCP_ManagedID_0	0	edgeLabels.placement	CENTER
+edge	L_ACR_CAE_0	root	ACR	CAE
+label	edge	L_ACR_CAE_0	0	Pull Images	73.15625	21
+option	edge-label	L_ACR_CAE_0	0	edgeLabels.inline	true
+option	edge-label	L_ACR_CAE_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	758.8125	1691.296875
+place	Azure	root	12	250	734.8125	1429.296875
+place-label	node	Azure	0	285.2578125	5	164.296875	19
+place	Services	Azure	24	1137	402	142.296875
+place-label	node	Services	0	134.8515625	5	132.296875	19
+place	CosmosDB	Services	226	48	152	45
+place	OpenAI	Services	24	48	152	45
+place	VNet	Azure	44.10520833333328	229	518.5585416666665	816
+place-label	node	VNet	0	200.99802083333327	5	116.5625	19
+place	PESubnet	VNet	24	614	402	168
+place-label	node	PESubnet	0	122	5	158	19
+place	CosmosPE	PESubnet	226	48	152	45
+place	OpenAIPE	PESubnet	24	48	152	45
+place	CASubnet	VNet	174.01854166666664	58	320.53999999999996	371
+place-label	node	CASubnet	0	88.26999999999998	5	144	19
+place	CAE	CASubnet	24	58	272.53999999999996	279
+place-label	node	CAE	0	47.16062499999998	5	178.21875	19
+place	Backend	CAE	28.039999999999992	48	152	45
+place	MCP	CAE	72.53999999999999	210	152	45
+place	ACR	Azure	327.1737499999999	48	152	66
+place	LogAnalytics	Azure	150.17374999999993	58.5	152	45
+place	ManagedID	Azure	516.9519791666668	1339.296875	152	66
+place	Internet	root	226.17374999999993	12	200	117
+place-label	node	Internet	0	76.2578125	5	47.484375	19
+place	User	Internet	24	48	152	45
+route	L_User_Backend_0	root	root
+section	L_User_Backend_0	L_User_Backend_0_s0	326.1737499999999,105	358.1637499999999,643	326.1737499999999,139 326.1737499999999,240 326.1737499999999,439 358.1637499999999,439 358.1637499999999,469 358.1637499999999,527 358.1637499999999,585	User	Backend
+place-label	edge	L_User_Backend_0	0	303.1737499999999	179	45.890625	21
+route	L_Backend_MCP_0	root	CAE
+section	L_Backend_MCP_0	L_Backend_MCP_0_s0	117.07999999999998,93	148.53999999999996,210	117.07999999999998,135 148.53999999999996,135	Backend	MCP
+place-label	edge	L_Backend_MCP_0	0	104.53999999999996	165	87.140625	21
+route	L_Backend_CosmosPE_0	root	VNet
+section	L_Backend_CosmosPE_0	L_Backend_CosmosPE_0_s0	289.01854166666664,209	304.26666666666665,662	289.01854166666664,251 257.55854166666666,251 257.55854166666666,405 257.55854166666666,439 257.55854166666666,469 279.421875,469 279.421875,574 304.26666666666665,574 304.26666666666665,604	Backend	CosmosPE
+place-label	edge	L_Backend_CosmosPE_0	0	242.421875	523	73.15625	21
+route	L_Backend_OpenAIPE_0	root	VNet
+section	L_Backend_OpenAIPE_0	L_Backend_OpenAIPE_0_s0	262.93854166666665,209	124,662	262.93854166666665,239 234.01854166666664,239 234.01854166666664,405 234.01854166666664,439 234.01854166666664,469 140.3656249999999,469 140.3656249999999,574 124,574 124,604	Backend	OpenAIPE
+place-label	edge	L_Backend_OpenAIPE_0	0	103.36562499999991	523	73.15625	21
+route	L_MCP_CosmosPE_0	root	VNet
+section	L_MCP_CosmosPE_0	L_MCP_CosmosPE_0_s0	324.8252083333333,371	347.7333333333333,662	324.8252083333333,405 324.8252083333333,439 324.8252083333333,493 372.578125,493 372.578125,574 347.7333333333333,574 347.7333333333333,604	MCP	CosmosPE
+place-label	edge	L_MCP_CosmosPE_0	0	335.578125	523	73.15625	21
+route	L_CosmosPE_CosmosDB_0	root	Azure
+section	L_CosmosPE_CosmosDB_0	L_CosmosPE_CosmosDB_0_s0	370.1052083333333,936	326,1185	370.1052083333332,1021 370.1052083333333,1055 370.1052083333333,1085 326,1085 326,1127	CosmosPE	CosmosDB
+place-label	edge	L_CosmosPE_CosmosDB_0	0	0	0	0	0
+route	L_OpenAIPE_OpenAI_0	root	Azure
+section	L_OpenAIPE_OpenAI_0	L_OpenAIPE_OpenAI_0_s0	168.10520833333328,936	123.99999999999999,1185	168.10520833333322,1021 168.10520833333328,1055 168.10520833333328,1085 124,1085 123.99999999999999,1127	OpenAIPE	OpenAI
+place-label	edge	L_OpenAIPE_OpenAI_0	0	0	0	0	0
+route	L_Backend_ManagedID_0	root	Azure
+section	L_Backend_ManagedID_0	L_Backend_ManagedID_0_s0	385.2837499999999,438	614.6853125,1339.296875	385.2837499999999,468 478.66374999999994,468 478.66374999999994,634 478.6637499999999,668 478.6637499999999,698 506.8947916666666,698 506.8947916666666,1055 506.8947916666666,1085 657.40625,1085 657.40625,1309.296875 614.6853125,1309.296875	Backend	ManagedID
+place-label	edge	L_Backend_ManagedID_0	0	603.40625	1192.6484375	107.40625	21
+route	L_MCP_ManagedID_0	root	Azure
+section	L_MCP_ManagedID_0	L_MCP_ManagedID_0_s0	412.3970833333332,600	571.2186458333334,1339.296875	412.39708333333317,634 412.39708333333317,668 412.39708333333317,710 485.8947916666666,710 485.8947916666666,1055 485.8947916666666,1097 530,1097 530,1309.296875 571.2186458333334,1309.296875	MCP	ManagedID
+place-label	edge	L_MCP_ManagedID_0	0	476	1192.6484375	107.40625	21
+route	L_ACR_CAE_0	root	Azure
+section	L_ACR_CAE_0	L_ACR_CAE_0_s0	403.1737499999999,114	371.1837499999999,345	403.1737499999999,189 371.1837499999999,189 371.1837499999999,219 371.1837499999999,277	ACR	CAE
+place-label	edge	L_ACR_CAE_0	0	366.1737499999999	138	73.15625	21

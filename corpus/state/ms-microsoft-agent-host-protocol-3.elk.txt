@@ -1,0 +1,91 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e4020894f191a75e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	starting	root	136	37
+node	authRequired	root	136	37
+node	ready	root	136	37
+node	error	root	136	37
+edge	edge0	root	root_start	starting
+label	edge	edge0	0	source registered	108.171875	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	starting	authRequired
+label	edge	edge1	0	credential needed	111.3125	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	starting	ready
+label	edge	edge2	0	models listed	81.703125	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	starting	error
+label	edge	edge3	0	invalid definition, or declined by policy	200	42
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	authRequired	starting
+label	edge	edge4	0	credential accepted	121.421875	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	ready	authRequired
+label	edge	edge5	0	credential expired, rejected, or revoked	200	42
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	ready	starting
+label	edge	edge6	0	credential rotated	108.1875	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	error	starting
+label	edge	edge7	0	definition changed	113.65625	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	849.6796875	534
+place	root_start	root	362.734375	12	14	14
+place	starting	root	304.734375	127	136	37
+place	authRequired	root	136.3125	485	136	37
+place	ready	root	304.734375	326	136	37
+place	error	root	624.5234375000001	326	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	372.734375,26	372.734375,127		root_start	starting
+place-label	edge	edge0	0	318.234375	66	108.171875	21
+route	edge1	root	root
+section	edge1	edge1_s0	331.30580357142856,164	175.3125,485	331.30580357142856,184 68,184 68,265 68,424 68,465 175.3125,465	starting	authRequired
+place-label	edge	edge1	0	12	334	111.3125	21
+route	edge2	root	root
+section	edge2	edge2_s0	364.4486607142857,164	353.4010416666667,326	364.4486607142857,224 315.1328125,224 315.1328125,306 353.4010416666667,306	starting	ready
+place-label	edge	edge2	0	274.1328125	254.5	81.703125	21
+route	edge3	root	root
+section	edge3	edge3_s0	397.5915178571429,164	673.1901041666667,326	397.5915178571429,204 604.0234375,204 604.0234375,306 673.1901041666667,306	starting	error
+place-label	edge	edge3	0	504.02343750000006	244	200	42
+route	edge4	root	root
+section	edge4	edge4_s0	204.3125,485	347.87723214285717,164	204.3125,424 204.3125,265 204.3125,204 347.87723214285717,204	authRequired	starting
+place-label	edge	edge4	0	143.3125	334	121.421875	21
+route	edge5	root	root
+section	edge5	edge5_s0	372.734375,363	233.3125,485	372.734375,465 233.3125,465	ready	authRequired
+place-label	edge	edge5	0	272.734375	403	200	42
+route	edge6	root	root
+section	edge6	edge6_s0	392.06770833333337,326	381.0200892857143,164	392.06770833333337,306 430.3359375,306 430.3359375,224 381.0200892857143,224	ready	starting
+place-label	edge	edge6	0	375.8359375	254.5	108.1875	21
+route	edge7	root	root
+section	edge7	edge7_s0	711.8567708333334,326	414.16294642857144,164	711.8567708333334,306 781.0234375,306 781.0234375,184 414.16294642857144,184	error	starting
+place-label	edge	edge7	0	724.0234375	254.5	113.65625	21

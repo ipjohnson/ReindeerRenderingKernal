@@ -1,0 +1,132 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 97160c2df01afc4a
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	cloud	root
+option	node	cloud		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	cloud		nodeSize.minimum	(44.59375, 0)
+option	node	cloud		spacing.baseValue	24
+option	node	cloud		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	cloud		elk.spacing.edgeEdge	20
+option	node	cloud		spacing.nodeNode	50
+option	node	cloud		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	cloud		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	cloud		elk.layered.mergeEdges	false
+option	node	cloud		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	cloud		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	cloud		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	cloud		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	cloud		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	cloud		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	cloud	0	Cloud	36.59375	19
+node	vpc	cloud
+option	node	vpc		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	vpc		nodeSize.minimum	(36.796875, 0)
+option	node	vpc		spacing.baseValue	24
+option	node	vpc		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	vpc		elk.spacing.edgeEdge	20
+option	node	vpc		spacing.nodeNode	50
+option	node	vpc		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	vpc		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	vpc		elk.layered.mergeEdges	false
+option	node	vpc		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	vpc		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	vpc		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	vpc		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	vpc		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	vpc		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	vpc	0	VPC	28.796875	19
+node	cluster	vpc
+option	node	cluster		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	cluster		nodeSize.minimum	(52.359375, 0)
+option	node	cluster		spacing.baseValue	24
+option	node	cluster		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	cluster		elk.spacing.edgeEdge	20
+option	node	cluster		spacing.nodeNode	50
+option	node	cluster		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	cluster		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	cluster		elk.layered.mergeEdges	false
+option	node	cluster		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	cluster		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	cluster		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	cluster		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	cluster		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	cluster		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	cluster	0	Cluster	44.359375	19
+node	api	cluster	152	45
+option	node	api		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	worker	cluster	152	45
+option	node	worker		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	db	vpc	152	45
+option	node	db		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	gateway	cloud	152	45
+option	node	gateway		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	client	root	152	45
+option	node	client		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_client_gateway_0	root	client	gateway
+label	edge	L_client_gateway_0	0		0	0
+option	edge-label	L_client_gateway_0	0	edgeLabels.inline	true
+option	edge-label	L_client_gateway_0	0	edgeLabels.placement	CENTER
+edge	L_gateway_api_0	root	gateway	api
+label	edge	L_gateway_api_0	0		0	0
+option	edge-label	L_gateway_api_0	0	edgeLabels.inline	true
+option	edge-label	L_gateway_api_0	0	edgeLabels.placement	CENTER
+edge	L_api_worker_0	root	api	worker
+label	edge	L_api_worker_0	0		0	0
+option	edge-label	L_api_worker_0	0	edgeLabels.inline	true
+option	edge-label	L_api_worker_0	0	edgeLabels.placement	CENTER
+edge	L_worker_db_0	root	worker	db
+label	edge	L_worker_db_0	0		0	0
+option	edge-label	L_worker_db_0	0	edgeLabels.inline	true
+option	edge-label	L_worker_db_0	0	edgeLabels.placement	CENTER
+edge	L_api_db_0	root	api	db
+label	edge	L_api_db_0	0		0	0
+option	edge-label	L_api_db_0	0	edgeLabels.inline	true
+option	edge-label	L_api_db_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	364.5	689
+place	cloud	root	12	107	340.5	570
+place-label	node	cloud	0	151.953125	5	36.59375	19
+place	vpc	cloud	24	127	292.5	419
+place-label	node	vpc	0	131.8515625	5	28.796875	19
+place	cluster	vpc	24	58	244.5	222
+place-label	node	cluster	0	100.0703125	5	44.359375	19
+place	api	cluster	24	48	152	45
+place	worker	cluster	68.49999999999999	153	152	45
+place	db	vpc	48	350	152	45
+place	gateway	cloud	72	48	152	45
+place	client	root	84	12	152	45
+route	L_client_gateway_0	root	root
+section	L_client_gateway_0	L_client_gateway_0_s0	160,57	160,155	160,97	client	gateway
+place-label	edge	L_client_gateway_0	0	0	0	0	0
+route	L_gateway_api_0	root	cloud
+section	L_gateway_api_0	L_gateway_api_0_s0	148,93	148,233	148,117 148,175	gateway	api
+place-label	edge	L_gateway_api_0	0	0	0	0	0
+route	L_api_worker_0	root	cluster
+section	L_api_worker_0	L_api_worker_0_s0	121.7333333333333,93	144.49999999999997,153	121.7333333333333,123 144.49999999999997,123	api	worker
+place-label	edge	L_api_worker_0	0	0	0	0	0
+route	L_worker_db_0	root	vpc
+section	L_worker_db_0	L_worker_db_0_s0	168.49999999999997,256	145.7333333333333,350	168.49999999999997,290 168.49999999999997,320 145.7333333333333,320	worker	db
+place-label	edge	L_worker_db_0	0	0	0	0	0
+route	L_api_db_0	root	vpc
+section	L_api_db_0	L_api_db_0_s0	102.26666666666665,151	102.26666666666665,350	102.26666666666665,181 79.49999999999999,181 79.49999999999999,290 79.49999999999999,320 102.26666666666665,320	api	db
+place-label	edge	L_api_db_0	0	0	0	0	0

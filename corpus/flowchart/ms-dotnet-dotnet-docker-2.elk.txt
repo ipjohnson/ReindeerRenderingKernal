@@ -1,0 +1,187 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2e0c3ac3f2159363
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	ScanningLatest	root	234	234
+node	RescanLatest	root	152	66
+node	BuiltOnSupportedBase	root	234	234
+node	UpdateBaseImageTag	root	152	87
+node	BuiltOnLatestBase	root	213	213
+node	RebuildImageBase	root	152	108
+node	IsDotnetVuln	root	234	234
+node	PlatformType	root	213	213
+node	LogDotnetDocker	root	152	87
+node	WindowsVuln	root	154.140625	87
+node	LinuxFixAvailability	root	234	234
+node	WaitForFix	root	152	108
+node	InLinuxBaseImage	root	234	234
+node	WaitForLinuxBaseUpdate	root	152	129
+node	InstalledByDotnet	root	192	192
+node	RebuildImagePackage	root	152	108
+node	HiSeverity	root	192	192
+node	WaitForDotnetServicing	root	152	87
+edge	L_ScanningLatest_RescanLatest_0	root	ScanningLatest	RescanLatest
+label	edge	L_ScanningLatest_RescanLatest_0	0	No	17.90625	21
+option	edge-label	L_ScanningLatest_RescanLatest_0	0	edgeLabels.inline	true
+option	edge-label	L_ScanningLatest_RescanLatest_0	0	edgeLabels.placement	CENTER
+edge	L_ScanningLatest_BuiltOnSupportedBase_0	root	ScanningLatest	BuiltOnSupportedBase
+label	edge	L_ScanningLatest_BuiltOnSupportedBase_0	0	Yes	22.84375	21
+option	edge-label	L_ScanningLatest_BuiltOnSupportedBase_0	0	edgeLabels.inline	true
+option	edge-label	L_ScanningLatest_BuiltOnSupportedBase_0	0	edgeLabels.placement	CENTER
+edge	L_BuiltOnSupportedBase_UpdateBaseImageTag_0	root	BuiltOnSupportedBase	UpdateBaseImageTag
+label	edge	L_BuiltOnSupportedBase_UpdateBaseImageTag_0	0	No	17.90625	21
+option	edge-label	L_BuiltOnSupportedBase_UpdateBaseImageTag_0	0	edgeLabels.inline	true
+option	edge-label	L_BuiltOnSupportedBase_UpdateBaseImageTag_0	0	edgeLabels.placement	CENTER
+edge	L_BuiltOnSupportedBase_BuiltOnLatestBase_0	root	BuiltOnSupportedBase	BuiltOnLatestBase
+label	edge	L_BuiltOnSupportedBase_BuiltOnLatestBase_0	0	Yes	22.84375	21
+option	edge-label	L_BuiltOnSupportedBase_BuiltOnLatestBase_0	0	edgeLabels.inline	true
+option	edge-label	L_BuiltOnSupportedBase_BuiltOnLatestBase_0	0	edgeLabels.placement	CENTER
+edge	L_BuiltOnLatestBase_RebuildImageBase_0	root	BuiltOnLatestBase	RebuildImageBase
+label	edge	L_BuiltOnLatestBase_RebuildImageBase_0	0	No	17.90625	21
+option	edge-label	L_BuiltOnLatestBase_RebuildImageBase_0	0	edgeLabels.inline	true
+option	edge-label	L_BuiltOnLatestBase_RebuildImageBase_0	0	edgeLabels.placement	CENTER
+edge	L_BuiltOnLatestBase_IsDotnetVuln_0	root	BuiltOnLatestBase	IsDotnetVuln
+label	edge	L_BuiltOnLatestBase_IsDotnetVuln_0	0	Yes	22.84375	21
+option	edge-label	L_BuiltOnLatestBase_IsDotnetVuln_0	0	edgeLabels.inline	true
+option	edge-label	L_BuiltOnLatestBase_IsDotnetVuln_0	0	edgeLabels.placement	CENTER
+edge	L_IsDotnetVuln_PlatformType_0	root	IsDotnetVuln	PlatformType
+label	edge	L_IsDotnetVuln_PlatformType_0	0	No	17.90625	21
+option	edge-label	L_IsDotnetVuln_PlatformType_0	0	edgeLabels.inline	true
+option	edge-label	L_IsDotnetVuln_PlatformType_0	0	edgeLabels.placement	CENTER
+edge	L_IsDotnetVuln_LogDotnetDocker_0	root	IsDotnetVuln	LogDotnetDocker
+label	edge	L_IsDotnetVuln_LogDotnetDocker_0	0	Yes	22.84375	21
+option	edge-label	L_IsDotnetVuln_LogDotnetDocker_0	0	edgeLabels.inline	true
+option	edge-label	L_IsDotnetVuln_LogDotnetDocker_0	0	edgeLabels.placement	CENTER
+edge	L_PlatformType_WindowsVuln_0	root	PlatformType	WindowsVuln
+label	edge	L_PlatformType_WindowsVuln_0	0	Windows	56.796875	21
+option	edge-label	L_PlatformType_WindowsVuln_0	0	edgeLabels.inline	true
+option	edge-label	L_PlatformType_WindowsVuln_0	0	edgeLabels.placement	CENTER
+edge	L_PlatformType_LinuxFixAvailability_0	root	PlatformType	LinuxFixAvailability
+label	edge	L_PlatformType_LinuxFixAvailability_0	0	Linux	33.46875	21
+option	edge-label	L_PlatformType_LinuxFixAvailability_0	0	edgeLabels.inline	true
+option	edge-label	L_PlatformType_LinuxFixAvailability_0	0	edgeLabels.placement	CENTER
+edge	L_LinuxFixAvailability_WaitForFix_0	root	LinuxFixAvailability	WaitForFix
+label	edge	L_LinuxFixAvailability_WaitForFix_0	0	No	17.90625	21
+option	edge-label	L_LinuxFixAvailability_WaitForFix_0	0	edgeLabels.inline	true
+option	edge-label	L_LinuxFixAvailability_WaitForFix_0	0	edgeLabels.placement	CENTER
+edge	L_LinuxFixAvailability_InLinuxBaseImage_0	root	LinuxFixAvailability	InLinuxBaseImage
+label	edge	L_LinuxFixAvailability_InLinuxBaseImage_0	0	Yes	22.84375	21
+option	edge-label	L_LinuxFixAvailability_InLinuxBaseImage_0	0	edgeLabels.inline	true
+option	edge-label	L_LinuxFixAvailability_InLinuxBaseImage_0	0	edgeLabels.placement	CENTER
+edge	L_InLinuxBaseImage_WaitForLinuxBaseUpdate_0	root	InLinuxBaseImage	WaitForLinuxBaseUpdate
+label	edge	L_InLinuxBaseImage_WaitForLinuxBaseUpdate_0	0	Yes	22.84375	21
+option	edge-label	L_InLinuxBaseImage_WaitForLinuxBaseUpdate_0	0	edgeLabels.inline	true
+option	edge-label	L_InLinuxBaseImage_WaitForLinuxBaseUpdate_0	0	edgeLabels.placement	CENTER
+edge	L_InLinuxBaseImage_InstalledByDotnet_0	root	InLinuxBaseImage	InstalledByDotnet
+label	edge	L_InLinuxBaseImage_InstalledByDotnet_0	0	No	17.90625	21
+option	edge-label	L_InLinuxBaseImage_InstalledByDotnet_0	0	edgeLabels.inline	true
+option	edge-label	L_InLinuxBaseImage_InstalledByDotnet_0	0	edgeLabels.placement	CENTER
+edge	L_InstalledByDotnet_RebuildImagePackage_0	root	InstalledByDotnet	RebuildImagePackage
+label	edge	L_InstalledByDotnet_RebuildImagePackage_0	0	No	17.90625	21
+option	edge-label	L_InstalledByDotnet_RebuildImagePackage_0	0	edgeLabels.inline	true
+option	edge-label	L_InstalledByDotnet_RebuildImagePackage_0	0	edgeLabels.placement	CENTER
+edge	L_InstalledByDotnet_HiSeverity_0	root	InstalledByDotnet	HiSeverity
+label	edge	L_InstalledByDotnet_HiSeverity_0	0	Yes	22.84375	21
+option	edge-label	L_InstalledByDotnet_HiSeverity_0	0	edgeLabels.inline	true
+option	edge-label	L_InstalledByDotnet_HiSeverity_0	0	edgeLabels.placement	CENTER
+edge	L_HiSeverity_WaitForDotnetServicing_0	root	HiSeverity	WaitForDotnetServicing
+label	edge	L_HiSeverity_WaitForDotnetServicing_0	0	No	17.90625	21
+option	edge-label	L_HiSeverity_WaitForDotnetServicing_0	0	edgeLabels.inline	true
+option	edge-label	L_HiSeverity_WaitForDotnetServicing_0	0	edgeLabels.placement	CENTER
+edge	L_HiSeverity_LogDotnetDocker_0	root	HiSeverity	LogDotnetDocker
+label	edge	L_HiSeverity_LogDotnetDocker_0	0	Yes	22.84375	21
+option	edge-label	L_HiSeverity_LogDotnetDocker_0	0	edgeLabels.inline	true
+option	edge-label	L_HiSeverity_LogDotnetDocker_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1086.8684895833335	3000
+place	ScanningLatest	root	87.5	12	234	234
+place	RescanLatest	root	12	347	152	66
+place	BuiltOnSupportedBase	root	204	347	234	234
+place	UpdateBaseImageTag	root	133.75000000000003	682	152	87
+place	BuiltOnLatestBase	root	325.75	682	213	213
+place	RebuildImageBase	root	239.75000000000003	996	152	108
+place	IsDotnetVuln	root	431.75	996	234	234
+place	PlatformType	root	318.1666666666667	1331	213	213
+place	LogDotnetDocker	root	922.8684895833334	2901	152	87
+place	WindowsVuln	root	230.5611979166667	1645	154.140625	87
+place	LinuxFixAvailability	root	424.70182291666674	1645	234	234
+place	WaitForFix	root	349.20182291666674	1980	152	108
+place	InLinuxBaseImage	root	541.2018229166667	1980	234	234
+place	WaitForLinuxBaseUpdate	root	476.2018229166668	2315	152	129
+place	InstalledByDotnet	root	668.2018229166667	2315	192	192
+place	RebuildImagePackage	root	582.2018229166667	2608	152	108
+place	HiSeverity	root	774.2018229166667	2608	192	192
+place	WaitForDotnetServicing	root	730.8684895833334	2901	152	87
+route	L_ScanningLatest_RescanLatest_0	root	root
+section	L_ScanningLatest_RescanLatest_0	L_ScanningLatest_RescanLatest_0_s0	168.83333333333334,246	88,347	168.83333333333334,266 88.00000000000003,266	ScanningLatest	RescanLatest
+place-label	edge	L_ScanningLatest_RescanLatest_0	0	79.00000000000003	286	17.90625	21
+route	L_ScanningLatest_BuiltOnSupportedBase_0	root	root
+section	L_ScanningLatest_BuiltOnSupportedBase_0	L_ScanningLatest_BuiltOnSupportedBase_0_s0	240.16666666666669,246	321,347	240.16666666666669,266 321,266	ScanningLatest	BuiltOnSupportedBase
+place-label	edge	L_ScanningLatest_BuiltOnSupportedBase_0	0	309.5	286	22.84375	21
+route	L_BuiltOnSupportedBase_UpdateBaseImageTag_0	root	root
+section	L_BuiltOnSupportedBase_UpdateBaseImageTag_0	L_BuiltOnSupportedBase_UpdateBaseImageTag_0_s0	285.33333333333337,581	209.75000000000003,682	285.33333333333337,601 209.75000000000003,601	BuiltOnSupportedBase	UpdateBaseImageTag
+place-label	edge	L_BuiltOnSupportedBase_UpdateBaseImageTag_0	0	200.75000000000003	621	17.90625	21
+route	L_BuiltOnSupportedBase_BuiltOnLatestBase_0	root	root
+section	L_BuiltOnSupportedBase_BuiltOnLatestBase_0	L_BuiltOnSupportedBase_BuiltOnLatestBase_0_s0	356.66666666666674,581	432.25,682	356.66666666666674,601 432.25,601	BuiltOnSupportedBase	BuiltOnLatestBase
+place-label	edge	L_BuiltOnSupportedBase_BuiltOnLatestBase_0	0	420.75	621	22.84375	21
+route	L_BuiltOnLatestBase_RebuildImageBase_0	root	root
+section	L_BuiltOnLatestBase_RebuildImageBase_0	L_BuiltOnLatestBase_RebuildImageBase_0_s0	400.08333333333337,895	315.75,996	400.08333333333337,915 315.75,915	BuiltOnLatestBase	RebuildImageBase
+place-label	edge	L_BuiltOnLatestBase_RebuildImageBase_0	0	306.75	935	17.90625	21
+route	L_BuiltOnLatestBase_IsDotnetVuln_0	root	root
+section	L_BuiltOnLatestBase_IsDotnetVuln_0	L_BuiltOnLatestBase_IsDotnetVuln_0_s0	464.4166666666667,895	548.75,996	464.4166666666667,915 548.75,915	BuiltOnLatestBase	IsDotnetVuln
+place-label	edge	L_BuiltOnLatestBase_IsDotnetVuln_0	0	537.25	935	22.84375	21
+route	L_IsDotnetVuln_PlatformType_0	root	root
+section	L_IsDotnetVuln_PlatformType_0	L_IsDotnetVuln_PlatformType_0_s0	513.0833333333334,1230	424.6666666666667,1331	513.0833333333334,1250 424.6666666666667,1250	IsDotnetVuln	PlatformType
+place-label	edge	L_IsDotnetVuln_PlatformType_0	0	415.6666666666667	1270	17.90625	21
+route	L_IsDotnetVuln_LogDotnetDocker_0	root	root
+section	L_IsDotnetVuln_LogDotnetDocker_0	L_IsDotnetVuln_LogDotnetDocker_0_s0	584.4166666666667,1230	1020.8684895833334,2901	584.4166666666667,1250 1014.5403645833334,1250 1014.5403645833334,1280.5 1014.5403645833334,1437.5 1014.5403645833334,1594.5 1014.5403645833334,1762 1014.5403645833334,1929.5 1014.5403645833334,2264.5 1014.5403645833334,2411 1014.5403645833334,2557.5 1014.5403645833334,2704 1014.5403645833334,2850.5 1014.5403645833334,2881 1020.8684895833334,2881	IsDotnetVuln	LogDotnetDocker
+place-label	edge	L_IsDotnetVuln_LogDotnetDocker_0	0	1003.0403645833334	2086.5	22.84375	21
+route	L_PlatformType_WindowsVuln_0	root	root
+section	L_PlatformType_WindowsVuln_0	L_PlatformType_WindowsVuln_0_s0	392.5,1544	307.63151041666674,1645	392.5,1564 307.63151041666674,1564	PlatformType	WindowsVuln
+place-label	edge	L_PlatformType_WindowsVuln_0	0	279.13151041666674	1584	56.796875	21
+route	L_PlatformType_LinuxFixAvailability_0	root	root
+section	L_PlatformType_LinuxFixAvailability_0	L_PlatformType_LinuxFixAvailability_0_s0	456.83333333333337,1544	541.7018229166667,1645	456.83333333333337,1564 541.7018229166667,1564	PlatformType	LinuxFixAvailability
+place-label	edge	L_PlatformType_LinuxFixAvailability_0	0	524.7018229166667	1584	33.46875	21
+route	L_LinuxFixAvailability_WaitForFix_0	root	root
+section	L_LinuxFixAvailability_WaitForFix_0	L_LinuxFixAvailability_WaitForFix_0_s0	506.03515625,1879	425.20182291666674,1980	506.03515625,1899 425.20182291666674,1899	LinuxFixAvailability	WaitForFix
+place-label	edge	L_LinuxFixAvailability_WaitForFix_0	0	416.20182291666674	1919	17.90625	21
+route	L_LinuxFixAvailability_InLinuxBaseImage_0	root	root
+section	L_LinuxFixAvailability_InLinuxBaseImage_0	L_LinuxFixAvailability_InLinuxBaseImage_0_s0	577.3684895833334,1879	658.2018229166667,1980	577.3684895833334,1899 658.2018229166667,1899	LinuxFixAvailability	InLinuxBaseImage
+place-label	edge	L_LinuxFixAvailability_InLinuxBaseImage_0	0	646.7018229166667	1919	22.84375	21
+route	L_InLinuxBaseImage_WaitForLinuxBaseUpdate_0	root	root
+section	L_InLinuxBaseImage_WaitForLinuxBaseUpdate_0	L_InLinuxBaseImage_WaitForLinuxBaseUpdate_0_s0	622.53515625,2214	552.2018229166667,2315	622.53515625,2234 552.2018229166667,2234	InLinuxBaseImage	WaitForLinuxBaseUpdate
+place-label	edge	L_InLinuxBaseImage_WaitForLinuxBaseUpdate_0	0	540.7018229166667	2254	22.84375	21
+route	L_InLinuxBaseImage_InstalledByDotnet_0	root	root
+section	L_InLinuxBaseImage_InstalledByDotnet_0	L_InLinuxBaseImage_InstalledByDotnet_0_s0	693.8684895833334,2214	764.2018229166667,2315	693.8684895833334,2234 764.2018229166667,2234	InLinuxBaseImage	InstalledByDotnet
+place-label	edge	L_InLinuxBaseImage_InstalledByDotnet_0	0	755.2018229166667	2254	17.90625	21
+route	L_InstalledByDotnet_RebuildImagePackage_0	root	root
+section	L_InstalledByDotnet_RebuildImagePackage_0	L_InstalledByDotnet_RebuildImagePackage_0_s0	735.5351562500001,2507	658.2018229166667,2608	735.5351562500001,2527 658.2018229166667,2527	InstalledByDotnet	RebuildImagePackage
+place-label	edge	L_InstalledByDotnet_RebuildImagePackage_0	0	649.2018229166667	2547	17.90625	21
+route	L_InstalledByDotnet_HiSeverity_0	root	root
+section	L_InstalledByDotnet_HiSeverity_0	L_InstalledByDotnet_HiSeverity_0_s0	792.8684895833334,2507	870.2018229166667,2608	792.8684895833334,2527 870.2018229166667,2527	InstalledByDotnet	HiSeverity
+place-label	edge	L_InstalledByDotnet_HiSeverity_0	0	858.7018229166667	2547	22.84375	21
+route	L_HiSeverity_WaitForDotnetServicing_0	root	root
+section	L_HiSeverity_WaitForDotnetServicing_0	L_HiSeverity_WaitForDotnetServicing_0_s0	841.5351562500001,2800	806.8684895833334,2901	841.5351562500001,2820 806.8684895833334,2820	HiSeverity	WaitForDotnetServicing
+place-label	edge	L_HiSeverity_WaitForDotnetServicing_0	0	797.8684895833334	2840	17.90625	21
+route	L_HiSeverity_LogDotnetDocker_0	root	root
+section	L_HiSeverity_LogDotnetDocker_0	L_HiSeverity_LogDotnetDocker_0_s0	898.8684895833334,2800	976.8684895833334,2901	898.8684895833334,2820 955.2018229166667,2820 955.2018229166667,2881 976.8684895833334,2881	HiSeverity	LogDotnetDocker
+place-label	edge	L_HiSeverity_LogDotnetDocker_0	0	943.7018229166667	2840	22.84375	21

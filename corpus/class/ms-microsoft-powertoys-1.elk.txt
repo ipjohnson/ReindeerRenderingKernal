@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 7f7ac7b259b01539
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	IMonitorController	root	662.5859375	345
+node	DdcCiController	root	428.984375	450
+node	WmiController	root	423.5390625	345
+edge	id_IMonitorController_DdcCiController_1	root	IMonitorController	DdcCiController
+label	edge	id_IMonitorController_DdcCiController_1	0		0	0
+option	edge-label	id_IMonitorController_DdcCiController_1	0	edgeLabels.inline	true
+option	edge-label	id_IMonitorController_DdcCiController_1	0	edgeLabels.placement	CENTER
+edge	id_IMonitorController_WmiController_2	root	IMonitorController	WmiController
+label	edge	id_IMonitorController_WmiController_2	0		0	0
+option	edge-label	id_IMonitorController_WmiController_2	0	edgeLabels.inline	true
+option	edge-label	id_IMonitorController_WmiController_2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	916.5234375	859
+place	IMonitorController	root	128.330078125	12	662.5859375	345
+place	DdcCiController	root	12	397	428.984375	450
+place	WmiController	root	480.984375	397	423.5390625	345
+route	id_IMonitorController_DdcCiController_1	root	root
+section	id_IMonitorController_DdcCiController_1	id_IMonitorController_DdcCiController_1_s0	352.525390625,357	226.4921875,397	352.525390625,377 226.4921875,377	IMonitorController	DdcCiController
+place-label	edge	id_IMonitorController_DdcCiController_1	0	0	0	0	0
+route	id_IMonitorController_WmiController_2	root	root
+section	id_IMonitorController_WmiController_2	id_IMonitorController_WmiController_2_s0	566.720703125,357	692.75390625,397	566.720703125,377 692.75390625,377	IMonitorController	WmiController
+place-label	edge	id_IMonitorController_WmiController_2	0	0	0	0	0

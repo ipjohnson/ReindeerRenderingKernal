@@ -1,0 +1,84 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a368f6239fa9b8f0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	estimator_controller_loop	root
+option	node	estimator_controller_loop		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	estimator_controller_loop		nodeSize.minimum	(181.5625, 0)
+option	node	estimator_controller_loop		spacing.baseValue	24
+option	node	estimator_controller_loop		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	estimator_controller_loop		elk.spacing.edgeEdge	20
+option	node	estimator_controller_loop		spacing.nodeNode	50
+option	node	estimator_controller_loop		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	estimator_controller_loop		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	estimator_controller_loop		elk.layered.mergeEdges	false
+option	node	estimator_controller_loop		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	estimator_controller_loop		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	estimator_controller_loop		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	estimator_controller_loop		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	estimator_controller_loop		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	estimator_controller_loop		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	estimator_controller_loop	0	CompositeLoop: fixed_point	173.5625	19
+node	estimator	estimator_controller_loop	208.640625	66
+option	node	estimator		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	controller	estimator_controller_loop	210.21875	66
+option	node	controller		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	sensor	root	193.875	66
+option	node	sensor		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	actuator	root	201.65625	66
+option	node	actuator		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_sensor_estimator_0	root	sensor	estimator
+label	edge	L_sensor_estimator_0	0	sensor_to_estimator:immediate/latest	232.671875	21
+option	edge-label	L_sensor_estimator_0	0	edgeLabels.inline	true
+option	edge-label	L_sensor_estimator_0	0	edgeLabels.placement	CENTER
+edge	L_estimator_controller_0	root	estimator	controller
+label	edge	L_estimator_controller_0	0	estimator_to_controller:immediate/latest	248.234375	21
+option	edge-label	L_estimator_controller_0	0	edgeLabels.inline	true
+option	edge-label	L_estimator_controller_0	0	edgeLabels.placement	CENTER
+edge	L_controller_estimator_0	root	controller	estimator
+label	edge	L_controller_estimator_0	0	controller_correction:immediate/latest	232.65625	21
+option	edge-label	L_controller_estimator_0	0	edgeLabels.inline	true
+option	edge-label	L_controller_estimator_0	0	edgeLabels.placement	CENTER
+edge	L_controller_actuator_0	root	controller	actuator
+label	edge	L_controller_actuator_0	0	controller_to_actuator:delay/queue	215.59375	21
+option	edge-label	L_controller_actuator_0	0	edgeLabels.inline	true
+option	edge-label	L_controller_actuator_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	572.890625	723
+place	estimator_controller_loop	root	12	189	548.890625	345
+place-label	node	estimator_controller_loop	0	187.6640625	5	173.5625	19
+place	estimator	estimator_controller_loop	166.5078125	48	208.640625	66
+place	controller	estimator_controller_loop	165.71875	255	210.21875	66
+place	sensor	root	185.890625	12	193.875	66
+place	actuator	root	182	645	201.65625	66
+route	L_sensor_estimator_0	root	root
+section	L_sensor_estimator_0	L_sensor_estimator_0_s0	282.828125,78	282.828125,237	282.828125,179	sensor	estimator
+place-label	edge	L_sensor_estimator_0	0	166.328125	118	232.671875	21
+route	L_estimator_controller_0	root	estimator_controller_loop
+section	L_estimator_controller_0	L_estimator_controller_0_s0	302.0015625,114	302.26458333333335,255	302.0015625,144 401.15625,144 401.15625,225 302.26458333333335,225	estimator	controller
+place-label	edge	L_estimator_controller_0	0	276.65625	174	248.234375	21
+route	L_controller_estimator_0	root	estimator_controller_loop
+section	L_controller_estimator_0	L_controller_estimator_0_s0	239.39166666666665,255	239.65468750000002,114	239.39166666666665,225 140.5,225 140.5,144 239.65468750000002,144	controller	estimator
+place-label	edge	L_controller_estimator_0	0	24	174	232.65625	21
+route	L_controller_actuator_0	root	root
+section	L_controller_actuator_0	L_controller_actuator_0_s0	282.828125,510	282.828125,645	282.828125,544	controller	actuator
+place-label	edge	L_controller_actuator_0	0	174.828125	584	215.59375	21

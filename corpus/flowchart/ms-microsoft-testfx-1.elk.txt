@@ -1,0 +1,108 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2edb8d16827cfedf
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Author	root	152	45
+node	Framework	root	152	66
+node	Tests	root	152	66
+node	SDK	root	152	87
+node	Adapter	root	152	66
+node	VSTest	root	152	45
+node	MTP	root	152	87
+node	Other	root	152	66
+node	Extensions	root	152	66
+node	Tools	root	152	66
+edge	L_Author_Framework_0	root	Author	Framework
+label	edge	L_Author_Framework_0	0		0	0
+option	edge-label	L_Author_Framework_0	0	edgeLabels.inline	true
+option	edge-label	L_Author_Framework_0	0	edgeLabels.placement	CENTER
+edge	L_Framework_Tests_0	root	Framework	Tests
+label	edge	L_Framework_Tests_0	0		0	0
+option	edge-label	L_Framework_Tests_0	0	edgeLabels.inline	true
+option	edge-label	L_Framework_Tests_0	0	edgeLabels.placement	CENTER
+edge	L_SDK_Tests_0	root	SDK	Tests
+label	edge	L_SDK_Tests_0	0		0	0
+option	edge-label	L_SDK_Tests_0	0	edgeLabels.inline	true
+option	edge-label	L_SDK_Tests_0	0	edgeLabels.placement	CENTER
+edge	L_Tests_Adapter_0	root	Tests	Adapter
+label	edge	L_Tests_Adapter_0	0		0	0
+option	edge-label	L_Tests_Adapter_0	0	edgeLabels.inline	true
+option	edge-label	L_Tests_Adapter_0	0	edgeLabels.placement	CENTER
+edge	L_Adapter_VSTest_0	root	Adapter	VSTest
+label	edge	L_Adapter_VSTest_0	0		0	0
+option	edge-label	L_Adapter_VSTest_0	0	edgeLabels.inline	true
+option	edge-label	L_Adapter_VSTest_0	0	edgeLabels.placement	CENTER
+edge	L_Adapter_MTP_0	root	Adapter	MTP
+label	edge	L_Adapter_MTP_0	0		0	0
+option	edge-label	L_Adapter_MTP_0	0	edgeLabels.inline	true
+option	edge-label	L_Adapter_MTP_0	0	edgeLabels.placement	CENTER
+edge	L_Other_MTP_0	root	Other	MTP
+label	edge	L_Other_MTP_0	0		0	0
+option	edge-label	L_Other_MTP_0	0	edgeLabels.inline	true
+option	edge-label	L_Other_MTP_0	0	edgeLabels.placement	CENTER
+edge	L_MTP_Extensions_0	root	MTP	Extensions
+label	edge	L_MTP_Extensions_0	0		0	0
+option	edge-label	L_MTP_Extensions_0	0	edgeLabels.inline	true
+option	edge-label	L_MTP_Extensions_0	0	edgeLabels.placement	CENTER
+edge	L_Tools_MTP_0	root	Tools	MTP
+label	edge	L_Tools_MTP_0	0		0	0
+option	edge-label	L_Tools_MTP_0	0	edgeLabels.inline	true
+option	edge-label	L_Tools_MTP_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	656	641
+place	Author	root	12	12	152	45
+place	Framework	root	12	107.5	152	66
+place	Tests	root	108	224	152	66
+place	SDK	root	204	97	152	87
+place	Adapter	root	108	330	152	66
+place	VSTest	root	86	436	152	45
+place	MTP	root	300	436	152	87
+place	Other	root	300	330	152	66
+place	Extensions	root	300	563	152	66
+place	Tools	root	492	330	152	66
+route	L_Author_Framework_0	root	root
+section	L_Author_Framework_0	L_Author_Framework_0_s0	88,57	88,107.5		Author	Framework
+place-label	edge	L_Author_Framework_0	0	0	0	0	0
+route	L_Framework_Tests_0	root	root
+section	L_Framework_Tests_0	L_Framework_Tests_0_s0	88,173.5	162,224	88,204 162,204	Framework	Tests
+place-label	edge	L_Framework_Tests_0	0	0	0	0	0
+route	L_SDK_Tests_0	root	root
+section	L_SDK_Tests_0	L_SDK_Tests_0_s0	280,184	206,224	280,204 206,204	SDK	Tests
+place-label	edge	L_SDK_Tests_0	0	0	0	0	0
+route	L_Tests_Adapter_0	root	root
+section	L_Tests_Adapter_0	L_Tests_Adapter_0_s0	184,290	184,330		Tests	Adapter
+place-label	edge	L_Tests_Adapter_0	0	0	0	0	0
+route	L_Adapter_VSTest_0	root	root
+section	L_Adapter_VSTest_0	L_Adapter_VSTest_0_s0	162,396	162,436		Adapter	VSTest
+place-label	edge	L_Adapter_VSTest_0	0	0	0	0	0
+route	L_Adapter_MTP_0	root	root
+section	L_Adapter_MTP_0	L_Adapter_MTP_0_s0	206,396	343,436	206,416 343,416	Adapter	MTP
+place-label	edge	L_Adapter_MTP_0	0	0	0	0	0
+route	L_Other_MTP_0	root	root
+section	L_Other_MTP_0	L_Other_MTP_0_s0	376,396	376,436		Other	MTP
+place-label	edge	L_Other_MTP_0	0	0	0	0	0
+route	L_MTP_Extensions_0	root	root
+section	L_MTP_Extensions_0	L_MTP_Extensions_0_s0	376,523	376,563		MTP	Extensions
+place-label	edge	L_MTP_Extensions_0	0	0	0	0	0
+route	L_Tools_MTP_0	root	root
+section	L_Tools_MTP_0	L_Tools_MTP_0_s0	568,396	409,436	568,416 409,416	Tools	MTP
+place-label	edge	L_Tools_MTP_0	0	0	0	0	0

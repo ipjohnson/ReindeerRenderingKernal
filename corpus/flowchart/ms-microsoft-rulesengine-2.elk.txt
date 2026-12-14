@@ -1,0 +1,90 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2aa233e7b896ec66
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	problem	root	152	87
+node	data	root	152	87
+node	asmsg	root	281.34375	281.34375
+node	thrown	root	200.15057373046875	108
+node	failed	root	152	66
+node	ignore	root	192	192
+node	empty	root	178.65359497070312	66
+node	msg	root	178.65359497070312	66
+edge	L_problem_data_0	root	problem	data
+label	edge	L_problem_data_0	0		0	0
+option	edge-label	L_problem_data_0	0	edgeLabels.inline	true
+option	edge-label	L_problem_data_0	0	edgeLabels.placement	CENTER
+edge	L_data_asmsg_0	root	data	asmsg
+label	edge	L_data_asmsg_0	0		0	0
+option	edge-label	L_data_asmsg_0	0	edgeLabels.inline	true
+option	edge-label	L_data_asmsg_0	0	edgeLabels.placement	CENTER
+edge	L_asmsg_thrown_0	root	asmsg	thrown
+label	edge	L_asmsg_thrown_0	0	false	29.578125	21
+option	edge-label	L_asmsg_thrown_0	0	edgeLabels.inline	true
+option	edge-label	L_asmsg_thrown_0	0	edgeLabels.placement	CENTER
+edge	L_asmsg_failed_0	root	asmsg	failed
+label	edge	L_asmsg_failed_0	0	true	24.125	21
+option	edge-label	L_asmsg_failed_0	0	edgeLabels.inline	true
+option	edge-label	L_asmsg_failed_0	0	edgeLabels.placement	CENTER
+edge	L_failed_ignore_0	root	failed	ignore
+label	edge	L_failed_ignore_0	0		0	0
+option	edge-label	L_failed_ignore_0	0	edgeLabels.inline	true
+option	edge-label	L_failed_ignore_0	0	edgeLabels.placement	CENTER
+edge	L_ignore_empty_0	root	ignore	empty
+label	edge	L_ignore_empty_0	0	true	24.125	21
+option	edge-label	L_ignore_empty_0	0	edgeLabels.inline	true
+option	edge-label	L_ignore_empty_0	0	edgeLabels.placement	CENTER
+edge	L_ignore_msg_0	root	ignore	msg
+label	edge	L_ignore_msg_0	0	false	29.578125	21
+option	edge-label	L_ignore_msg_0	0	edgeLabels.inline	true
+option	edge-label	L_ignore_msg_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	538.8041687011719	1167.34375
+place	problem	root	144.11293029785156	12	152	87
+place	data	root	144.11293029785156	139	152	87
+place	asmsg	root	79.44105529785156	266	281.34375	281.34375
+place	thrown	root	12	648.34375	200.15057373046875	108
+place	failed	root	252.15057373046875	669.34375	152	66
+place	ignore	root	232.15057373046875	796.34375	192	192
+place	empty	root	129.49697875976562	1089.34375	178.65359497070312	66
+place	msg	root	348.15057373046875	1089.34375	178.65359497070312	66
+route	L_problem_data_0	root	root
+section	L_problem_data_0	L_problem_data_0_s0	220.11293029785156,99	220.11293029785156,139		problem	data
+place-label	edge	L_problem_data_0	0	0	0	0	0
+route	L_data_asmsg_0	root	root
+section	L_data_asmsg_0	L_data_asmsg_0_s0	220.11293029785156,226	220.11293029785156,266		data	asmsg
+place-label	edge	L_data_asmsg_0	0	0	0	0	0
+route	L_asmsg_thrown_0	root	root
+section	L_asmsg_thrown_0	L_asmsg_thrown_0_s0	176.55563863118488,547.34375	112.07528686523438,648.34375	176.55563863118488,567.34375 112.07528686523438,567.34375	asmsg	thrown
+place-label	edge	L_asmsg_thrown_0	0	97.07528686523438	587.34375	29.578125	21
+route	L_asmsg_failed_0	root	root
+section	L_asmsg_failed_0	L_asmsg_failed_0_s0	263.6702219645182,547.34375	328.15057373046875,669.34375	263.6702219645182,567.34375 328.15057373046875,567.34375	asmsg	failed
+place-label	edge	L_asmsg_failed_0	0	315.65057373046875	587.34375	24.125	21
+route	L_failed_ignore_0	root	root
+section	L_failed_ignore_0	L_failed_ignore_0_s0	328.15057373046875,735.34375	328.15057373046875,796.34375		failed	ignore
+place-label	edge	L_failed_ignore_0	0	0	0	0	0
+route	L_ignore_empty_0	root	root
+section	L_ignore_empty_0	L_ignore_empty_0_s0	299.4839070638021,988.34375	218.8237762451172,1089.34375	299.4839070638021,1008.34375 218.82377624511722,1008.34375	ignore	empty
+place-label	edge	L_ignore_empty_0	0	206.32377624511722	1028.34375	24.125	21
+route	L_ignore_msg_0	root	root
+section	L_ignore_msg_0	L_ignore_msg_0_s0	356.81724039713544,988.34375	437.4773712158203,1089.34375	356.81724039713544,1008.34375 437.4773712158203,1008.34375	ignore	msg
+place-label	edge	L_ignore_msg_0	0	422.4773712158203	1028.34375	29.578125	21

@@ -1,0 +1,88 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ee4ca718c23fd08f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-profiles_Customer-0	root	153.609375	81
+node	entity-activities_Orders-1	root	144.265625	81
+node	entity-activities_LoyaltyPoints-2	root	184.75	81
+node	entity-supporting_Products-3	root	168.421875	81
+node	entity-supporting_Channels-4	root	172.328125	81
+node	entity-supporting_Calendar-5	root	169.984375	81
+node	entity-supporting_LoyaltyPrograms-6	root	218.21875	81
+edge	id_entity-profiles_Customer-0_entity-activities_Orders-1_0	root	entity-profiles_Customer-0	entity-activities_Orders-1
+label	edge	id_entity-profiles_Customer-0_entity-activities_Orders-1_0	0	CustomerId	72.359375	21
+option	edge-label	id_entity-profiles_Customer-0_entity-activities_Orders-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-profiles_Customer-0_entity-activities_Orders-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-profiles_Customer-0_entity-activities_LoyaltyPoints-2_1	root	entity-profiles_Customer-0	entity-activities_LoyaltyPoints-2
+label	edge	id_entity-profiles_Customer-0_entity-activities_LoyaltyPoints-2_1	0	CustomerId (optional)	134.625	21
+option	edge-label	id_entity-profiles_Customer-0_entity-activities_LoyaltyPoints-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-profiles_Customer-0_entity-activities_LoyaltyPoints-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-supporting_Products-3_entity-activities_Orders-1_2	root	entity-supporting_Products-3	entity-activities_Orders-1
+label	edge	id_entity-supporting_Products-3_entity-activities_Orders-1_2	0	ItemId	38.90625	21
+option	edge-label	id_entity-supporting_Products-3_entity-activities_Orders-1_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-supporting_Products-3_entity-activities_Orders-1_2	0	edgeLabels.placement	CENTER
+edge	id_entity-supporting_Channels-4_entity-activities_Orders-1_3	root	entity-supporting_Channels-4	entity-activities_Orders-1
+label	edge	id_entity-supporting_Channels-4_entity-activities_Orders-1_3	0	ChannelId	63.828125	21
+option	edge-label	id_entity-supporting_Channels-4_entity-activities_Orders-1_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-supporting_Channels-4_entity-activities_Orders-1_3	0	edgeLabels.placement	CENTER
+edge	id_entity-supporting_Channels-4_entity-activities_LoyaltyPoints-2_4	root	entity-supporting_Channels-4	entity-activities_LoyaltyPoints-2
+label	edge	id_entity-supporting_Channels-4_entity-activities_LoyaltyPoints-2_4	0	ChannelId	63.828125	21
+option	edge-label	id_entity-supporting_Channels-4_entity-activities_LoyaltyPoints-2_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-supporting_Channels-4_entity-activities_LoyaltyPoints-2_4	0	edgeLabels.placement	CENTER
+edge	id_entity-supporting_Calendar-5_entity-activities_Orders-1_5	root	entity-supporting_Calendar-5	entity-activities_Orders-1
+label	edge	id_entity-supporting_Calendar-5_entity-activities_Orders-1_5	0	OrderDate	65.359375	21
+option	edge-label	id_entity-supporting_Calendar-5_entity-activities_Orders-1_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-supporting_Calendar-5_entity-activities_Orders-1_5	0	edgeLabels.placement	CENTER
+edge	id_entity-supporting_LoyaltyPrograms-6_entity-activities_LoyaltyPoints-2_6	root	entity-supporting_LoyaltyPrograms-6	entity-activities_LoyaltyPoints-2
+label	edge	id_entity-supporting_LoyaltyPrograms-6_entity-activities_LoyaltyPoints-2_6	0	ProgramId	65.359375	21
+option	edge-label	id_entity-supporting_LoyaltyPrograms-6_entity-activities_LoyaltyPoints-2_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-supporting_LoyaltyPrograms-6_entity-activities_LoyaltyPoints-2_6	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1088.1145833333335	307
+place	entity-profiles_Customer-0	root	504.09895833333337	12	153.609375	81
+place	entity-activities_Orders-1	root	660.34765625	214	144.265625	81
+place	entity-activities_LoyaltyPoints-2	root	222.09375000000003	214	184.75	81
+place	entity-supporting_Products-3	root	907.6927083333334	12	168.421875	81
+place	entity-supporting_Channels-4	root	270.21875	12	172.328125	81
+place	entity-supporting_Calendar-5	root	697.7083333333334	12	169.984375	81
+place	entity-supporting_LoyaltyPrograms-6	root	12	12	218.21875	81
+route	id_entity-profiles_Customer-0_entity-activities_Orders-1_0	root	root
+section	id_entity-profiles_Customer-0_entity-activities_Orders-1_0	id_entity-profiles_Customer-0_entity-activities_Orders-1_0_s0	603.171875,93	720.05390625,214	603.171875,113 642.7161458333334,113 642.7161458333334,174 720.05390625,174	entity-profiles_Customer-0	entity-activities_Orders-1
+place-label	edge	id_entity-profiles_Customer-0_entity-activities_Orders-1_0	0	606.2161458333334	133	72.359375	21
+route	id_entity-profiles_Customer-0_entity-activities_LoyaltyPoints-2_1	root	root
+section	id_entity-profiles_Customer-0_entity-activities_LoyaltyPoints-2_1	id_entity-profiles_Customer-0_entity-activities_LoyaltyPoints-2_1_s0	558.6354166666667,93	355.65625,214	558.6354166666667,113 519.0911458333334,113 519.0911458333334,174 355.65625,174	entity-profiles_Customer-0	entity-activities_LoyaltyPoints-2
+place-label	edge	id_entity-profiles_Customer-0_entity-activities_LoyaltyPoints-2_1	0	451.59114583333337	133	134.625	21
+route	id_entity-supporting_Products-3_entity-activities_Orders-1_2	root	root
+section	id_entity-supporting_Products-3_entity-activities_Orders-1_2	id_entity-supporting_Products-3_entity-activities_Orders-1_2_s0	991.9036458333334,93	769.76015625,214	991.9036458333334,194 769.76015625,194	entity-supporting_Products-3	entity-activities_Orders-1
+place-label	edge	id_entity-supporting_Products-3_entity-activities_Orders-1_2	0	972.4036458333334	133	38.90625	21
+route	id_entity-supporting_Channels-4_entity-activities_Orders-1_3	root	root
+section	id_entity-supporting_Channels-4_entity-activities_Orders-1_3	id_entity-supporting_Channels-4_entity-activities_Orders-1_3_s0	381.77083333333337,93	695.20078125,214	381.77083333333337,113 398.296875,113 398.296875,194 695.20078125,194	entity-supporting_Channels-4	entity-activities_Orders-1
+place-label	edge	id_entity-supporting_Channels-4_entity-activities_Orders-1_3	0	366.296875	133	63.828125	21
+route	id_entity-supporting_Channels-4_entity-activities_LoyaltyPoints-2_4	root	root
+section	id_entity-supporting_Channels-4_entity-activities_LoyaltyPoints-2_4	id_entity-supporting_Channels-4_entity-activities_LoyaltyPoints-2_4_s0	330.9947916666667,93	314.46875,214	330.9947916666667,113 314.46875,113	entity-supporting_Channels-4	entity-activities_LoyaltyPoints-2
+place-label	edge	id_entity-supporting_Channels-4_entity-activities_LoyaltyPoints-2_4	0	282.46875	133	63.828125	21
+route	id_entity-supporting_Calendar-5_entity-activities_Orders-1_5	root	root
+section	id_entity-supporting_Calendar-5_entity-activities_Orders-1_5	id_entity-supporting_Calendar-5_entity-activities_Orders-1_5_s0	782.7005208333334,93	744.9070312499999,214	782.7005208333334,174 744.9070312499999,174	entity-supporting_Calendar-5	entity-activities_Orders-1
+place-label	edge	id_entity-supporting_Calendar-5_entity-activities_Orders-1_5	0	749.7005208333334	133	65.359375	21
+route	id_entity-supporting_LoyaltyPrograms-6_entity-activities_LoyaltyPoints-2_6	root	root
+section	id_entity-supporting_LoyaltyPrograms-6_entity-activities_LoyaltyPoints-2_6	id_entity-supporting_LoyaltyPrograms-6_entity-activities_LoyaltyPoints-2_6_s0	121.109375,93	273.28125,214	121.109375,174 273.28125,174	entity-supporting_LoyaltyPrograms-6	entity-activities_LoyaltyPoints-2
+place-label	edge	id_entity-supporting_LoyaltyPrograms-6_entity-activities_LoyaltyPoints-2_6	0	88.109375	133	65.359375	21

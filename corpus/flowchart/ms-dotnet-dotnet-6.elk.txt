@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3efb2c71f229ef9b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	C	root	152	66
+node	A	root	192	192
+node	R	root	152	66
+node	F	root	152	45
+node	OW	root	152	66
+node	WT	root	152	66
+node	UW	root	152	87
+edge	L_C_A_0	root	C	A
+label	edge	L_C_A_0	0		0	0
+option	edge-label	L_C_A_0	0	edgeLabels.inline	true
+option	edge-label	L_C_A_0	0	edgeLabels.placement	CENTER
+edge	L_A_R_0	root	A	R
+label	edge	L_A_R_0	0	granted	47.484375	21
+option	edge-label	L_A_R_0	0	edgeLabels.inline	true
+option	edge-label	L_A_R_0	0	edgeLabels.placement	CENTER
+edge	L_A_F_0	root	A	F
+label	edge	L_A_F_0	0	busy or unavailable	120.640625	21
+option	edge-label	L_A_F_0	0	edgeLabels.inline	true
+option	edge-label	L_A_F_0	0	edgeLabels.placement	CENTER
+edge	L_R_OW_0	root	R	OW
+label	edge	L_R_OW_0	0		0	0
+option	edge-label	L_R_OW_0	0	edgeLabels.inline	true
+option	edge-label	L_R_OW_0	0	edgeLabels.placement	CENTER
+edge	L_OW_WT_0	root	OW	WT
+label	edge	L_OW_WT_0	0		0	0
+option	edge-label	L_OW_WT_0	0	edgeLabels.inline	true
+option	edge-label	L_OW_WT_0	0	edgeLabels.placement	CENTER
+edge	L_F_UW_0	root	F	UW
+label	edge	L_F_UW_0	0		0	0
+option	edge-label	L_F_UW_0	0	edgeLabels.inline	true
+option	edge-label	L_F_UW_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	368	722
+place	C	root	107.99999999999999	12	152	66
+place	A	root	87.99999999999999	118	192	192
+place	R	root	12	411	152	66
+place	F	root	204	421.5	152	45
+place	OW	root	12	527.5	152	66
+place	WT	root	12	644	152	66
+place	UW	root	204	517	152	87
+route	L_C_A_0	root	root
+section	L_C_A_0	L_C_A_0_s0	184,78	184,118		C	A
+place-label	edge	L_C_A_0	0	0	0	0	0
+route	L_A_R_0	root	root
+section	L_A_R_0	L_A_R_0_s0	155.33333333333331,310	88,411	155.33333333333331,330 88,330	A	R
+place-label	edge	L_A_R_0	0	64	350	47.484375	21
+route	L_A_F_0	root	root
+section	L_A_F_0	L_A_F_0_s0	212.66666666666669,310	280,421.5	212.66666666666669,330 280,330	A	F
+place-label	edge	L_A_F_0	0	219.5	350	120.640625	21
+route	L_R_OW_0	root	root
+section	L_R_OW_0	L_R_OW_0_s0	88,477	88,527.5		R	OW
+place-label	edge	L_R_OW_0	0	0	0	0	0
+route	L_OW_WT_0	root	root
+section	L_OW_WT_0	L_OW_WT_0_s0	88,593.5	88,644		OW	WT
+place-label	edge	L_OW_WT_0	0	0	0	0	0
+route	L_F_UW_0	root	root
+section	L_F_UW_0	L_F_UW_0_s0	280,466.5	280,517		F	UW
+place-label	edge	L_F_UW_0	0	0	0	0	0

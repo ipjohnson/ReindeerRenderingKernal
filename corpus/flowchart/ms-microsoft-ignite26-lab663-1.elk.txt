@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f78e069bcf37a10f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	S	root	152	66
+node	M	root	152	87
+node	K	root	152	108
+node	C	root	152	108
+node	W	root	152	108
+node	B	root	152	108
+node	I	root	152	108
+node	R	root	152	66
+edge	L_S_M_0	root	S	M
+label	edge	L_S_M_0	0		0	0
+option	edge-label	L_S_M_0	0	edgeLabels.inline	true
+option	edge-label	L_S_M_0	0	edgeLabels.placement	CENTER
+edge	L_M_K_0	root	M	K
+label	edge	L_M_K_0	0		0	0
+option	edge-label	L_M_K_0	0	edgeLabels.inline	true
+option	edge-label	L_M_K_0	0	edgeLabels.placement	CENTER
+edge	L_K_C_0	root	K	C
+label	edge	L_K_C_0	0		0	0
+option	edge-label	L_K_C_0	0	edgeLabels.inline	true
+option	edge-label	L_K_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_W_0	root	C	W
+label	edge	L_C_W_0	0		0	0
+option	edge-label	L_C_W_0	0	edgeLabels.inline	true
+option	edge-label	L_C_W_0	0	edgeLabels.placement	CENTER
+edge	L_W_B_0	root	W	B
+label	edge	L_W_B_0	0		0	0
+option	edge-label	L_W_B_0	0	edgeLabels.inline	true
+option	edge-label	L_W_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_I_0	root	B	I
+label	edge	L_B_I_0	0		0	0
+option	edge-label	L_B_I_0	0	edgeLabels.inline	true
+option	edge-label	L_B_I_0	0	edgeLabels.placement	CENTER
+edge	L_I_R_0	root	I	R
+label	edge	L_I_R_0	0		0	0
+option	edge-label	L_I_R_0	0	edgeLabels.inline	true
+option	edge-label	L_I_R_0	0	edgeLabels.placement	CENTER
+edge	L_K_B_0	root	K	B
+label	edge	L_K_B_0	0	optimizer runs in Foundry\nwhile learners are in the portal	187.546875	42
+option	edge-label	L_K_B_0	0	edgeLabels.inline	true
+option	edge-label	L_K_B_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1555.546875	215
+place	S	root	12	90.75	152	66
+place	M	root	204	80.25	152	87
+place	K	root	396	69.75	152	108
+place	C	root	605.7734375	12	152	108
+place	W	root	815.546875	12	152	108
+place	B	root	1007.546875	69.75	152	108
+place	I	root	1199.546875	69.75	152	108
+place	R	root	1391.546875	90.75	152	66
+route	L_S_M_0	root	root
+section	L_S_M_0	L_S_M_0_s0	164,123.75	204,123.75		S	M
+place-label	edge	L_S_M_0	0	0	0	0	0
+route	L_M_K_0	root	root
+section	L_M_K_0	L_M_K_0_s0	356,123.75	396,123.75		M	K
+place-label	edge	L_M_K_0	0	0	0	0	0
+route	L_K_C_0	root	root
+section	L_K_C_0	L_K_C_0_s0	548,109.08333333333331	605.7734375,66	568,109.08333333333331 568,66	K	C
+place-label	edge	L_K_C_0	0	0	0	0	0
+route	L_C_W_0	root	root
+section	L_C_W_0	L_C_W_0_s0	757.7734375,66	815.546875,66		C	W
+place-label	edge	L_C_W_0	0	0	0	0	0
+route	L_W_B_0	root	root
+section	L_W_B_0	L_W_B_0_s0	967.546875,66	1007.546875,109.08333333333331	987.546875,66 987.546875,109.08333333333331	W	B
+place-label	edge	L_W_B_0	0	0	0	0	0
+route	L_B_I_0	root	root
+section	L_B_I_0	L_B_I_0_s0	1159.546875,123.75	1199.546875,123.75		B	I
+place-label	edge	L_B_I_0	0	0	0	0	0
+route	L_I_R_0	root	root
+section	L_I_R_0	L_I_R_0_s0	1351.546875,123.75	1391.546875,123.75		I	R
+place-label	edge	L_I_R_0	0	0	0	0	0
+route	L_K_B_0	root	root
+section	L_K_B_0	L_K_B_0_s0	548,138.41666666666666	1007.546875,138.41666666666666	568,138.41666666666666 568,181.5 891.546875,181.5 987.546875,181.5 987.546875,138.41666666666666	K	B
+place-label	edge	L_K_B_0	0	588	160	187.546875	42

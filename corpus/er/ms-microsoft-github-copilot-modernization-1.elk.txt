@@ -1,0 +1,65 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 65ba0b1b43680acf
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-Owner-0	root	189.4375	278.25
+node	entity-Pet-1	root	184.734375	238.5
+node	entity-Visit-2	root	195.625	198.75
+node	entity-PetType-3	root	162.953125	119.25
+node	entity-Vet-4	root	187.828125	159
+node	entity-Specialty-5	root	162.953125	119.25
+edge	id_entity-Owner-0_entity-Pet-1_0	root	entity-Owner-0	entity-Pet-1
+label	edge	id_entity-Owner-0_entity-Pet-1_0	0	has	22.578125	21
+option	edge-label	id_entity-Owner-0_entity-Pet-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-Owner-0_entity-Pet-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Pet-1_entity-Visit-2_1	root	entity-Pet-1	entity-Visit-2
+label	edge	id_entity-Pet-1_entity-Visit-2_1	0	has	22.578125	21
+option	edge-label	id_entity-Pet-1_entity-Visit-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Pet-1_entity-Visit-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-Pet-1_entity-PetType-3_2	root	entity-Pet-1	entity-PetType-3
+label	edge	id_entity-Pet-1_entity-PetType-3_2	0	is of	25.6875	21
+option	edge-label	id_entity-Pet-1_entity-PetType-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-Pet-1_entity-PetType-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-Vet-4_entity-Specialty-5_3	root	entity-Vet-4	entity-Specialty-5
+label	edge	id_entity-Vet-4_entity-Specialty-5_3	0	has	22.578125	21
+option	edge-label	id_entity-Vet-4_entity-Specialty-5_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-Vet-4_entity-Specialty-5_3	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	554.00390625	941.5
+place	entity-Owner-0	root	124.73828124999999	12	189.4375	278.25
+place	entity-Pet-1	root	127.08984374999999	391.25	184.734375	238.5
+place	entity-Visit-2	root	12	730.75	195.625	198.75
+place	entity-PetType-3	root	247.625	730.75	162.953125	119.25
+place	entity-Vet-4	root	354.17578125	131.25	187.828125	159
+place	entity-Specialty-5	root	366.61328125	391.25	162.953125	119.25
+route	id_entity-Owner-0_entity-Pet-1_0	root	root
+section	id_entity-Owner-0_entity-Pet-1_0	id_entity-Owner-0_entity-Pet-1_0_s0	219.45703125,290.25	219.45703125,391.25		entity-Owner-0	entity-Pet-1
+place-label	edge	id_entity-Owner-0_entity-Pet-1_0	0	207.95703125	330.25	22.578125	21
+route	id_entity-Pet-1_entity-Visit-2_1	root	root
+section	id_entity-Pet-1_entity-Visit-2_1	id_entity-Pet-1_entity-Visit-2_1_s0	192.00130208333331,629.75	109.8125,730.75	192.00130208333331,649.75 109.8125,649.75	entity-Pet-1	entity-Visit-2
+place-label	edge	id_entity-Pet-1_entity-Visit-2_1	0	98.3125	669.75	22.578125	21
+route	id_entity-Pet-1_entity-PetType-3_2	root	root
+section	id_entity-Pet-1_entity-PetType-3_2	id_entity-Pet-1_entity-PetType-3_2_s0	246.91276041666666,629.75	329.1015625,730.75	246.91276041666666,649.75 329.1015625,649.75	entity-Pet-1	entity-PetType-3
+place-label	edge	id_entity-Pet-1_entity-PetType-3_2	0	316.1015625	669.75	25.6875	21
+route	id_entity-Vet-4_entity-Specialty-5_3	root	root
+section	id_entity-Vet-4_entity-Specialty-5_3	id_entity-Vet-4_entity-Specialty-5_3_s0	448.08984375,290.25	448.08984375,391.25		entity-Vet-4	entity-Specialty-5
+place-label	edge	id_entity-Vet-4_entity-Specialty-5_3	0	436.58984375	330.25	22.578125	21

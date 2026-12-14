@@ -1,0 +1,70 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 7a6d4af21c470144
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-difficulty_levels-0	root	169.171875	119.25
+node	entity-sentences-1	root	227.28125	159
+node	entity-parts_of_speech-2	root	208.078125	159
+node	entity-sentence_parts-3	root	223.6875	198.75
+node	entity-sentence_tokens-4	root	255.578125	238.5
+edge	id_entity-difficulty_levels-0_entity-sentences-1_0	root	entity-difficulty_levels-0	entity-sentences-1
+label	edge	id_entity-difficulty_levels-0_entity-sentences-1_0	0	has	22.578125	21
+option	edge-label	id_entity-difficulty_levels-0_entity-sentences-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-difficulty_levels-0_entity-sentences-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-sentences-1_entity-sentence_parts-3_1	root	entity-sentences-1	entity-sentence_parts-3
+label	edge	id_entity-sentences-1_entity-sentence_parts-3_1	0	contains	52.15625	21
+option	edge-label	id_entity-sentences-1_entity-sentence_parts-3_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-sentences-1_entity-sentence_parts-3_1	0	edgeLabels.placement	CENTER
+edge	id_entity-parts_of_speech-2_entity-sentence_parts-3_2	root	entity-parts_of_speech-2	entity-sentence_parts-3
+label	edge	id_entity-parts_of_speech-2_entity-sentence_parts-3_2	0	classifies	56.796875	21
+option	edge-label	id_entity-parts_of_speech-2_entity-sentence_parts-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-parts_of_speech-2_entity-sentence_parts-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-sentence_parts-3_entity-sentence_tokens-4_3	root	entity-sentence_parts-3	entity-sentence_tokens-4
+label	edge	id_entity-sentence_parts-3_entity-sentence_tokens-4_3	0	contains	52.15625	21
+option	edge-label	id_entity-sentence_parts-3_entity-sentence_tokens-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-sentence_parts-3_entity-sentence_tokens-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-parts_of_speech-2_entity-sentence_tokens-4_4	root	entity-parts_of_speech-2	entity-sentence_tokens-4
+label	edge	id_entity-parts_of_speech-2_entity-sentence_tokens-4_4	0	classifies	56.796875	21
+option	edge-label	id_entity-parts_of_speech-2_entity-sentence_tokens-4_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-parts_of_speech-2_entity-sentence_tokens-4_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	499.359375	1042.5
+place	entity-difficulty_levels-0	root	41.0546875	12	169.171875	119.25
+place	entity-sentences-1	root	12	232.25	227.28125	159
+place	entity-parts_of_speech-2	root	279.28125	232.25	208.078125	159
+place	entity-sentence_parts-3	root	85.11197916666667	492.25	223.6875	198.75
+place	entity-sentence_tokens-4	root	159.33854166666669	792	255.578125	238.5
+route	id_entity-difficulty_levels-0_entity-sentences-1_0	root	root
+section	id_entity-difficulty_levels-0_entity-sentences-1_0	id_entity-difficulty_levels-0_entity-sentences-1_0_s0	125.640625,131.25	125.640625,232.25		entity-difficulty_levels-0	entity-sentences-1
+place-label	edge	id_entity-difficulty_levels-0_entity-sentences-1_0	0	114.140625	171.25	22.578125	21
+route	id_entity-sentences-1_entity-sentence_parts-3_1	root	root
+section	id_entity-sentences-1_entity-sentence_parts-3_1	id_entity-sentences-1_entity-sentence_parts-3_1_s0	125.640625,391.25	163.0078125,492.25	125.640625,472.25 163.0078125,472.25	entity-sentences-1	entity-sentence_parts-3
+place-label	edge	id_entity-sentences-1_entity-sentence_parts-3_1	0	99.140625	431.25	52.15625	21
+route	id_entity-parts_of_speech-2_entity-sentence_parts-3_2	root	root
+section	id_entity-parts_of_speech-2_entity-sentence_parts-3_2	id_entity-parts_of_speech-2_entity-sentence_parts-3_2_s0	351.9739583333333,391.25	230.90364583333337,492.25	351.9739583333333,411.25 310.12239583333337,411.25 310.12239583333337,472.25 230.90364583333337,472.25	entity-parts_of_speech-2	entity-sentence_parts-3
+place-label	edge	id_entity-parts_of_speech-2_entity-sentence_parts-3_2	0	281.62239583333337	431.25	56.796875	21
+route	id_entity-sentence_parts-3_entity-sentence_tokens-4_3	root	root
+section	id_entity-sentence_parts-3_entity-sentence_tokens-4_3	id_entity-sentence_parts-3_entity-sentence_tokens-4_3_s0	196.95572916666669,691	247.86458333333334,792	196.95572916666669,772 247.86458333333334,772	entity-sentence_parts-3	entity-sentence_tokens-4
+place-label	edge	id_entity-sentence_parts-3_entity-sentence_tokens-4_3	0	170.45572916666669	731	52.15625	21
+route	id_entity-parts_of_speech-2_entity-sentence_tokens-4_4	root	root
+section	id_entity-parts_of_speech-2_entity-sentence_tokens-4_4	id_entity-parts_of_speech-2_entity-sentence_tokens-4_4_s0	414.6666666666667,391.25	326.390625,792	414.6666666666667,411.25 407.46875000000006,411.25 407.46875000000006,441.75 407.46875000000006,741.5 407.46875000000006,772 326.390625,772	entity-parts_of_speech-2	entity-sentence_tokens-4
+place-label	edge	id_entity-parts_of_speech-2_entity-sentence_tokens-4_4	0	378.96875000000006	581.125	56.796875	21

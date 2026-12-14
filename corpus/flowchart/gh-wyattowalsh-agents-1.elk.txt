@@ -1,0 +1,169 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2ee114bc05568568
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	W4	root
+option	node	W4		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	W4		nodeSize.minimum	(69.53125, 0)
+option	node	W4		spacing.baseValue	24
+option	node	W4		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	W4		elk.spacing.edgeEdge	20
+option	node	W4		spacing.nodeNode	50
+option	node	W4		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	W4		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	W4		elk.layered.mergeEdges	false
+option	node	W4		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	W4		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	W4		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	W4		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	W4		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	W4	0	Wave 4 ✓	61.53125	19
+node	W4E	W4	152	66
+node	W4S	W4	152	66
+node	W4O	W4	152	45
+node	W3	root
+option	node	W3		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	W3		nodeSize.minimum	(69.53125, 0)
+option	node	W3		spacing.baseValue	24
+option	node	W3		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	W3		elk.spacing.edgeEdge	20
+option	node	W3		spacing.nodeNode	50
+option	node	W3		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	W3		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	W3		elk.layered.mergeEdges	false
+option	node	W3		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	W3		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	W3		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	W3		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	W3		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	W3	0	Wave 3 ✓	61.53125	19
+node	W3C	W3	152	45
+node	W3V	W3	152	45
+node	W2	root
+option	node	W2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	W2		nodeSize.minimum	(69.53125, 0)
+option	node	W2		spacing.baseValue	24
+option	node	W2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	W2		elk.spacing.edgeEdge	20
+option	node	W2		spacing.nodeNode	50
+option	node	W2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	W2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	W2		elk.layered.mergeEdges	false
+option	node	W2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	W2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	W2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	W2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	W2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	W2	0	Wave 2 ✓	61.53125	19
+node	W2X	W2	152	45
+node	W2R	W2	152	45
+node	W1	root
+option	node	W1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	W1		nodeSize.minimum	(69.53125, 0)
+option	node	W1		spacing.baseValue	24
+option	node	W1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	W1		elk.spacing.edgeEdge	20
+option	node	W1		spacing.nodeNode	50
+option	node	W1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	W1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	W1		elk.layered.mergeEdges	false
+option	node	W1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	W1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	W1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	W1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	W1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	W1	0	Wave 1 ✓	61.53125	19
+node	W1H	W1	152	45
+node	W1T	W1	152	45
+node	W1A	W1	152	45
+node	P0	root
+option	node	P0		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	P0		nodeSize.minimum	(73.96875, 0)
+option	node	P0		spacing.baseValue	24
+option	node	P0		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	P0		elk.spacing.edgeEdge	20
+option	node	P0		spacing.nodeNode	50
+option	node	P0		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	P0		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	P0		elk.layered.mergeEdges	false
+option	node	P0		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	P0		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	P0		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	P0		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	P0		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	P0	0	Phase 0 ✓	65.96875	19
+node	P0_TOPO	P0	152	45
+node	P0_PROBES	P0	152	45
+node	P0_LEAK	P0	152	45
+edge	L_P0_W1_0	root	P0	W1
+label	edge	L_P0_W1_0	0		0	0
+option	edge-label	L_P0_W1_0	0	edgeLabels.inline	true
+option	edge-label	L_P0_W1_0	0	edgeLabels.placement	CENTER
+edge	L_W1_W2_0	root	W1	W2
+label	edge	L_W1_W2_0	0		0	0
+option	edge-label	L_W1_W2_0	0	edgeLabels.inline	true
+option	edge-label	L_W1_W2_0	0	edgeLabels.placement	CENTER
+edge	L_W2_W3_0	root	W2	W3
+label	edge	L_W2_W3_0	0		0	0
+option	edge-label	L_W2_W3_0	0	edgeLabels.inline	true
+option	edge-label	L_W2_W3_0	0	edgeLabels.placement	CENTER
+edge	L_W3_W4_0	root	W3	W4
+label	edge	L_W3_W4_0	0		0	0
+option	edge-label	L_W3_W4_0	0	edgeLabels.inline	true
+option	edge-label	L_W3_W4_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1184	373
+place	W4	root	972	12	200	349
+place-label	node	W4	0	69.234375	5	61.53125	19
+place	W4E	W4	24	143	152	66
+place	W4S	W4	24	259	152	66
+place	W4O	W4	24	48	152	45
+place	W3	root	732	80.5	200	212
+place-label	node	W3	0	69.234375	5	61.53125	19
+place	W3C	W3	24	48	152	45
+place	W3V	W3	24	143	152	45
+place	W2	root	492	80.5	200	212
+place-label	node	W2	0	69.234375	5	61.53125	19
+place	W2X	W2	24	48	152	45
+place	W2R	W2	24	143	152	45
+place	W1	root	252	33	200	307
+place-label	node	W1	0	69.234375	5	61.53125	19
+place	W1H	W1	24	143	152	45
+place	W1T	W1	24	238	152	45
+place	W1A	W1	24	48	152	45
+place	P0	root	12	33	200	307
+place-label	node	P0	0	67.015625	5	65.96875	19
+place	P0_TOPO	P0	24	143	152	45
+place	P0_PROBES	P0	24	238	152	45
+place	P0_LEAK	P0	24	48	152	45
+route	L_P0_W1_0	root	root
+section	L_P0_W1_0	L_P0_W1_0_s0	212,186.5	252,186.5		P0	W1
+place-label	edge	L_P0_W1_0	0	0	0	0	0
+route	L_W1_W2_0	root	root
+section	L_W1_W2_0	L_W1_W2_0_s0	452,186.5	492,186.5		W1	W2
+place-label	edge	L_W1_W2_0	0	0	0	0	0
+route	L_W2_W3_0	root	root
+section	L_W2_W3_0	L_W2_W3_0_s0	692,186.5	732,186.5		W2	W3
+place-label	edge	L_W2_W3_0	0	0	0	0	0
+route	L_W3_W4_0	root	root
+section	L_W3_W4_0	L_W3_W4_0_s0	932,186.5	972,186.5		W3	W4
+place-label	edge	L_W3_W4_0	0	0	0	0	0

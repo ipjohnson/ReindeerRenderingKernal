@@ -1,0 +1,146 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 51893dd76991c153
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Submitted	root	136	37
+option	node	Submitted		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SecurityApproval	root	136	37
+node	ItProcessing	root	136	37
+node	Provisioned	root	136	37
+node	Closed	root	136	37
+node	Rejected	root	136	37
+node	root_end	root	14.013293266296387	14
+node	Submitted----parent	root
+option	node	Submitted----parent		spacing.baseValue	24
+option	node	Submitted----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Submitted----parent		elk.spacing.edgeEdge	20
+option	node	Submitted----parent		spacing.nodeNode	50
+option	node	Submitted----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Submitted----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Submitted----parent		elk.layered.mergeEdges	false
+option	node	Submitted----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Submitted----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Submitted----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Submitted----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Submitted----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Submitted----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Submitted----parent	0	Draft, ManagerApproval and AwaitingConfirmation\n    exist in the enum but no endpoint sets them	311.03125	40
+node	Submitted----note-11	Submitted----parent	162.03125	177
+option	node	Submitted----note-11		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	edge0	root	root_start	Submitted
+label	edge	edge0	0	POST /api/requests	121.921875	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Submitted	SecurityApproval
+label	edge	edge1	0	Manager approves (sensitive category)	200	42
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Submitted	ItProcessing
+label	edge	edge2	0	Manager approves (other category)	200	42
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	SecurityApproval	ItProcessing
+label	edge	edge3	0	SecurityReviewer approves	170.40625	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	ItProcessing	Provisioned
+label	edge	edge4	0	ItAdmin approves	108.953125	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Provisioned	Closed
+label	edge	edge5	0	requester POST /confirm	154.578125	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Submitted	Rejected
+label	edge	edge6	0	Manager rejects	100.390625	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	SecurityApproval	Rejected
+label	edge	edge7	0	SecurityReviewer rejects	154.0625	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	ItProcessing	Rejected
+label	edge	edge8	0	ItAdmin rejects	92.59375	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Closed	root_end
+label	edge	edge9	0		0	0
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	Rejected	root_end
+label	edge	edge10	0		0	0
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	Submitted-Submitted----note-11	root	Submitted	Submitted----note-11
+label	edge	Submitted-Submitted----note-11	0		0	0
+option	edge-label	Submitted-Submitted----note-11	0	edgeLabels.inline	true
+option	edge-label	Submitted-Submitted----note-11	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2160.9664182662964	477.25
+place	root_start	root	12	134.16666666666669	14	14
+place	Submitted	root	227.921875	125.66666666666667	136	37
+place	SecurityApproval	root	817.6197916666666	104.91666666666667	136	37
+place	ItProcessing	root	1234.390625	33	136	37
+place	Provisioned	root	1568.375	12	136	37
+place	Closed	root	1938.953125	12	136	37
+place	Rejected	root	1568.375	120.41666666666667	136	37
+place	root_end	root	2134.953125	77.83333333333333	14.013293266296387	14
+place	Submitted----parent	root	474.421875	195.25	210.03125	270
+place-label	node	Submitted----parent	0	-50.5	5	311.03125	40
+place	Submitted----note-11	Submitted----parent	24	69	162.03125	177
+route	edge0	root	root
+section	edge0	edge0_s0	26,144.16666666666669	227.921875,144.16666666666669		root_start	Submitted
+place-label	edge	edge0	0	66	133.16666666666669	121.921875	21
+route	edge1	root	root
+section	edge1	edge1_s0	363.921875,142.46666666666664	817.6197916666666,123.41666666666667	403.921875,142.46666666666664 403.921875,123.41666666666667	Submitted	SecurityApproval
+place-label	edge	edge1	0	479.4375	101.91666666666667	200	42
+route	edge2	root	root
+section	edge2	edge2_s0	363.921875,139.06666666666666	1234.390625,48.666666666666664	383.921875,139.06666666666666 383.921875,35.5 579.4375,35.5 1100.15625,35.5 1205.359375,35.5 1205.359375,48.666666666666664	Submitted	ItProcessing
+place-label	edge	edge2	0	774.953125	14	200	42
+route	edge3	root	root
+section	edge3	edge3_s0	953.6197916666666,120.58333333333334	1234.390625,54.33333333333333	994.953125,120.58333333333334 994.953125,90.08333333333333 1205.359375,90.08333333333333 1205.359375,54.33333333333333	SecurityApproval	ItProcessing
+place-label	edge	edge3	0	1014.953125	79.08333333333333	170.40625	21
+route	edge4	root	root
+section	edge4	edge4_s0	1370.390625,48.666666666666664	1568.375,30.5	1399.421875,48.666666666666664 1399.421875,30.5	ItProcessing	Provisioned
+place-label	edge	edge4	0	1419.421875	19.5	108.953125	21
+route	edge5	root	root
+section	edge5	edge5_s0	1704.375,30.5	1938.953125,30.5		Provisioned	Closed
+place-label	edge	edge5	0	1744.375	19.5	154.578125	21
+route	edge6	root	root
+section	edge6	edge6_s0	363.921875,145.86666666666667	1568.375,143.16666666666669	403.921875,145.86666666666667 403.921875,174.25 579.4375,174.25 874.953125,174.25 1302.390625,174.25 1473.8984375,174.25 1548.375,174.25 1548.375,143.16666666666669	Submitted	Rejected
+place-label	edge	edge6	0	1049.9609375	163.25	100.390625	21
+route	edge7	root	root
+section	edge7	edge7_s0	953.6197916666666,126.25	1568.375,138.91666666666669	994.953125,126.25 994.953125,138.91666666666669 1100.15625,138.91666666666669 1473.8984375,138.91666666666669	SecurityApproval	Rejected
+place-label	edge	edge7	0	1225.359375	127.91666666666667	154.0625	21
+route	edge8	root	root
+section	edge8	edge8_s0	1370.390625,54.33333333333333	1568.375,134.66666666666669	1399.421875,54.33333333333333 1399.421875,72.5 1548.375,72.5 1548.375,134.66666666666669	ItProcessing	Rejected
+place-label	edge	edge8	0	1427.6015625	61.5	92.59375	21
+route	edge9	root	root
+section	edge9	edge9_s0	2074.953125,30.5	2134.953125,85.83333333333333	2114.953125,30.5 2114.953125,85.83333333333333	Closed	root_end
+place-label	edge	edge9	0	0	0	0	0
+route	edge10	root	root
+section	edge10	edge10_s0	1704.375,138.91666666666669	2134.953125,83.83333333333333	1821.6640625,138.91666666666669 2006.953125,138.91666666666669 2094.953125,138.91666666666669 2094.953125,83.83333333333333	Rejected	root_end
+place-label	edge	edge10	0	0	0	0	0
+route	Submitted-Submitted----note-11	root	root
+section	Submitted-Submitted----note-11	Submitted-Submitted----note-11_s0	363.921875,149.26666666666665	498.421875,352.75	383.921875,149.26666666666665 383.921875,352.75 464.421875,352.75	Submitted	Submitted----note-11
+place-label	edge	Submitted-Submitted----note-11	0	0	0	0	0

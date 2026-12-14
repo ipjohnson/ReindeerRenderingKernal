@@ -3,6 +3,7 @@
     <Project Path="src/ReindeerRenderingKernel/ReindeerRenderingKernel.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/ReindeerRenderingKernel.Conformance/ReindeerRenderingKernel.Conformance.csproj" />
     <Project Path="tests/ReindeerRenderingKernel.Tests/ReindeerRenderingKernel.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">

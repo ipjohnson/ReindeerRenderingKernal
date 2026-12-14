@@ -1,0 +1,36 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 941baed7ec6ff9e7
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	login	root	138.265625	166
+node	auth	root	104.0625	103
+edge	auth-login-0	root	auth	login
+label	edge	auth-login-0	0	&lt;&lt;satisfies&gt;&gt;	83.28125	21
+option	edge-label	auth-login-0	0	edgeLabels.inline	true
+option	edge-label	auth-login-0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	162.265625	394
+place	login	root	12	216	138.265625	166
+place	auth	root	29.1015625	12	104.0625	103
+route	auth-login-0	root	root
+section	auth-login-0	auth-login-0_s0	81.1328125,115	81.1328125,216		auth	login
+place-label	edge	auth-login-0	0	39.1328125	155	83.28125	21

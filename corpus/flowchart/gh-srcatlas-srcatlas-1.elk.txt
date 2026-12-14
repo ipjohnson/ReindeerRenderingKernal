@@ -1,0 +1,76 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c8e167d0ed5764aa
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	n0	root	175.21875	45
+node	n1	root	152	45
+node	n2	root	193.09375	45
+node	n3	root	152	45
+node	n4	root	152	45
+node	n5	root	152	45
+node	n6	root	152	45
+node	n7	root	152	45
+edge	L_n0_n1_0	root	n0	n1
+label	edge	L_n0_n1_0	0	imports	45.90625	21
+option	edge-label	L_n0_n1_0	0	edgeLabels.inline	true
+option	edge-label	L_n0_n1_0	0	edgeLabels.placement	CENTER
+edge	L_n1_n4_0	root	n1	n4
+label	edge	L_n1_n4_0	0	contains	52.15625	21
+option	edge-label	L_n1_n4_0	0	edgeLabels.inline	true
+option	edge-label	L_n1_n4_0	0	edgeLabels.placement	CENTER
+edge	L_n2_n5_0	root	n2	n5
+label	edge	L_n2_n5_0	0	contains	52.15625	21
+option	edge-label	L_n2_n5_0	0	edgeLabels.inline	true
+option	edge-label	L_n2_n5_0	0	edgeLabels.placement	CENTER
+edge	L_n6_n3_0	root	n6	n3
+label	edge	L_n6_n3_0	0	injects	39.6875	21
+option	edge-label	L_n6_n3_0	0	edgeLabels.inline	true
+option	edge-label	L_n6_n3_0	0	edgeLabels.placement	CENTER
+edge	L_n6_n5_0	root	n6	n5
+label	edge	L_n6_n5_0	0	injects	39.6875	21
+option	edge-label	L_n6_n5_0	0	edgeLabels.inline	true
+option	edge-label	L_n6_n5_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	785.40625	340.8333333333333
+place	n0	root	29.875	12	175.21875	45
+place	n1	root	337.25	12	152	45
+place	n2	root	12	97	193.09375	45
+place	n3	root	337.25	219.83333333333331	152	45
+place	n4	root	621.40625	12	152	45
+place	n5	root	337.25	117.99999999999999	152	45
+place	n6	root	53.09375	198.83333333333331	152	45
+place	n7	root	32.546875	283.8333333333333	152	45
+route	L_n0_n1_0	root	root
+section	L_n0_n1_0	L_n0_n1_0_s0	205.09375,34.5	337.25,34.5		n0	n1
+place-label	edge	L_n0_n1_0	0	248.21875	23.5	45.90625	21
+route	L_n1_n4_0	root	root
+section	L_n1_n4_0	L_n1_n4_0_s0	489.25,34.5	621.40625,34.5		n1	n4
+place-label	edge	L_n1_n4_0	0	529.25	23.5	52.15625	21
+route	L_n2_n5_0	root	root
+section	L_n2_n5_0	L_n2_n5_0_s0	205.09375,119.5	337.25,136.33333333333331	317.25,119.5 317.25,136.33333333333331	n2	n5
+place-label	edge	L_n2_n5_0	0	245.09375	108.5	52.15625	21
+route	L_n6_n3_0	root	root
+section	L_n6_n3_0	L_n6_n3_0_s0	205.09375,225.5	337.25,242.33333333333331	225.09375,225.5 225.09375,242.33333333333331	n6	n3
+place-label	edge	L_n6_n3_0	0	251.328125	231.33333333333331	39.6875	21
+route	L_n6_n5_0	root	root
+section	L_n6_n5_0	L_n6_n5_0_s0	205.09375,217.16666666666666	337.25,144.66666666666666	225.09375,217.16666666666666 225.09375,180.91666666666669 317.25,180.91666666666669 317.25,144.66666666666666	n6	n5
+place-label	edge	L_n6_n5_0	0	251.328125	169.91666666666669	39.6875	21

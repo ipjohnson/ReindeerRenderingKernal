@@ -1,0 +1,235 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 605eef1fd3868cb3
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	DEVICE	root
+option	node	DEVICE		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	DEVICE		nodeSize.minimum	(266.328125, 0)
+option	node	DEVICE		spacing.baseValue	24
+option	node	DEVICE		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	DEVICE		elk.spacing.edgeEdge	20
+option	node	DEVICE		spacing.nodeNode	50
+option	node	DEVICE		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	DEVICE		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	DEVICE		elk.layered.mergeEdges	false
+option	node	DEVICE		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	DEVICE		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	DEVICE		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	DEVICE		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	DEVICE		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	DEVICE		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	DEVICE	0	UEFI Boot Services Environment (device)	258.328125	19
+node	TB2	DEVICE
+option	node	TB2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	TB2		nodeSize.minimum	(245.34375, 0)
+option	node	TB2		spacing.baseValue	24
+option	node	TB2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	TB2		elk.spacing.edgeEdge	20
+option	node	TB2		spacing.nodeNode	50
+option	node	TB2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	TB2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	TB2		elk.layered.mergeEdges	false
+option	node	TB2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	TB2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	TB2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	TB2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	TB2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	TB2		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	TB2	0	TB2 — Platform persistence boundary	237.34375	19
+node	VARS	TB2	166.421875	150.82029724121094
+option	node	VARS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ESP	TB2	144	127.148681640625
+node	CRED	TB2	144	148.14869689941406
+option	node	CRED		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	TB3	DEVICE
+option	node	TB3		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	TB3		nodeSize.minimum	(147.03125, 0)
+option	node	TB3		spacing.baseValue	24
+option	node	TB3		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	TB3		elk.spacing.edgeEdge	20
+option	node	TB3		spacing.nodeNode	50
+option	node	TB3		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	TB3		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	TB3		elk.layered.mergeEdges	false
+option	node	TB3		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	TB3		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	TB3		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	TB3		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	TB3		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	TB3		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	TB3	0	TB3 — TPM boundary	139.03125	19
+node	TPM	TB3	150	72
+option	node	TPM		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MC	DEVICE	150	93
+option	node	MC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	LC	DEVICE	150	93
+option	node	LC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	TB1	root
+option	node	TB1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	TB1		nodeSize.minimum	(169.078125, 0)
+option	node	TB1		spacing.baseValue	24
+option	node	TB1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	TB1		elk.spacing.edgeEdge	20
+option	node	TB1		spacing.nodeNode	50
+option	node	TB1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	TB1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	TB1		elk.layered.mergeEdges	false
+option	node	TB1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	TB1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	TB1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	TB1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	TB1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	TB1		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	TB1	0	TB1 — Network boundary	161.078125	19
+node	MFG	TB1	206.296875	87
+option	node	MFG		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	RV	TB1	152	87
+option	node	RV		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	OWN	TB1	152	87
+option	node	OWN		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	OSIMG	TB1	186.0625	108
+option	node	OSIMG		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_MC_MFG_0	root	MC	MFG
+label	edge	L_MC_MFG_0	0	DF1: DIUN Connect / DI AppStart / ProvideKey / SetHMAC	200	63
+option	edge-label	L_MC_MFG_0	0	edgeLabels.inline	true
+option	edge-label	L_MC_MFG_0	0	edgeLabels.placement	CENTER
+edge	L_MFG_MC_0	root	MC	MFG
+label	edge	L_MFG_MC_0	0	DF1: Accept (cert chain, key params) / SetCredentials / Done	200	42
+option	edge-label	L_MFG_MC_0	0	edgeLabels.inline	true
+option	edge-label	L_MFG_MC_0	0	edgeLabels.placement	CENTER
+edge	L_MC_TPM_0	root	MC	TPM
+label	edge	L_MC_TPM_0	0	DF2: create primary/child keys (empty auth)	200	42
+option	edge-label	L_MC_TPM_0	0	edgeLabels.inline	true
+option	edge-label	L_MC_TPM_0	0	edgeLabels.placement	CENTER
+edge	L_MC_CRED_0	root	MC	CRED
+label	edge	L_MC_CRED_0	0	DF3: save_to_credential (Plain or Tpm)	200	42
+option	edge-label	L_MC_CRED_0	0	edgeLabels.inline	true
+option	edge-label	L_MC_CRED_0	0	edgeLabels.placement	CENTER
+edge	L_CRED_VARS_0	root	CRED	VARS
+label	edge	L_CRED_VARS_0	0	persisted to	72.375	21
+option	edge-label	L_CRED_VARS_0	0	edgeLabels.inline	true
+option	edge-label	L_CRED_VARS_0	0	edgeLabels.placement	CENTER
+edge	L_CRED_ESP_0	root	CRED	ESP
+label	edge	L_CRED_ESP_0	0	persisted to (uefi_filesystem)	178.1875	21
+option	edge-label	L_CRED_ESP_0	0	edgeLabels.inline	true
+option	edge-label	L_CRED_ESP_0	0	edgeLabels.placement	CENTER
+edge	L_LC_RV_0	root	LC	RV
+label	edge	L_LC_RV_0	0	DF4: HelloRV / ProveToRV	167.5625	21
+option	edge-label	L_LC_RV_0	0	edgeLabels.inline	true
+option	edge-label	L_LC_RV_0	0	edgeLabels.placement	CENTER
+edge	L_RV_LC_0	root	LC	RV
+label	edge	L_RV_LC_0	0	DF4: HelloRVAck / RVRedirect (signed to1d)	200	42
+option	edge-label	L_RV_LC_0	0	edgeLabels.inline	true
+option	edge-label	L_RV_LC_0	0	edgeLabels.placement	CENTER
+edge	L_LC_OWN_0	root	LC	OWN
+label	edge	L_LC_OWN_0	0	DF5: HelloDevice / GetOVNextEntry / ProveDevice / ServiceInfo / Done	200	63
+option	edge-label	L_LC_OWN_0	0	edgeLabels.inline	true
+option	edge-label	L_LC_OWN_0	0	edgeLabels.placement	CENTER
+edge	L_OWN_LC_0	root	LC	OWN
+label	edge	L_OWN_LC_0	0	DF5: ProveOVHdr / OVNextEntry / SetupDevice / OwnerServiceInfo (reboot) / Done2	200	84
+option	edge-label	L_OWN_LC_0	0	edgeLabels.inline	true
+option	edge-label	L_OWN_LC_0	0	edgeLabels.placement	CENTER
+edge	L_LC_CRED_0	root	LC	CRED
+label	edge	L_LC_CRED_0	0	DF6: read/verify HMAC, read RV info	200	42
+option	edge-label	L_LC_CRED_0	0	edgeLabels.inline	true
+option	edge-label	L_LC_CRED_0	0	edgeLabels.placement	CENTER
+edge	L_LC_VARS_0	root	LC	VARS
+label	edge	L_LC_VARS_0	0	DF6: set OnboardingPerformed / deactivate cred / read TlsCaCertificate	200	63
+option	edge-label	L_LC_VARS_0	0	edgeLabels.inline	true
+option	edge-label	L_LC_VARS_0	0	edgeLabels.placement	CENTER
+edge	L_LC_OSIMG_0	root	LC	OSIMG
+label	edge	L_LC_OSIMG_0	0	DF7: HttpBootFetch (disabled)	189.09375	21
+option	edge-label	L_LC_OSIMG_0	0	edgeLabels.inline	true
+option	edge-label	L_LC_OSIMG_0	0	edgeLabels.placement	CENTER
+edge	L_OSIMG_LC_0	root	LC	OSIMG
+label	edge	L_OSIMG_LC_0	0	DF7: ISO image (no signature check shown)	200	42
+option	edge-label	L_OSIMG_LC_0	0	edgeLabels.inline	true
+option	edge-label	L_OSIMG_LC_0	0	edgeLabels.placement	CENTER
+edge	L_LC_TPM_0	root	LC	TPM
+label	edge	L_LC_TPM_0	0	DF8: sign TO1/TO2 (ProveToRV/ProveDevice) / verify OV HMAC\n(TPM credential backend)	200	84
+option	edge-label	L_LC_TPM_0	0	edgeLabels.inline	true
+option	edge-label	L_LC_TPM_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1942.90625	946.8189788818361
+place	DEVICE	root	12	12	1232.609375	830.5689788818361
+place-label	node	DEVICE	0	487.140625	5	258.328125	19
+place	TB2	DEVICE	552	94	656.609375	399.96897888183594
+place-label	node	TB2	0	209.6328125	5	237.34375	19
+place	VARS	TB2	466.1875	225.148681640625	166.421875	150.82029724121094
+place	ESP	TB2	466.1875	48	144	127.148681640625
+place	CRED	TB2	24	110.26914571126301	144	148.14869689941406
+place	TB3	DEVICE	552	525.518978881836	198	144
+place-label	node	TB3	0	29.484375	5	139.03125	19
+place	TPM	TB3	24	48	150	72
+place	MC	DEVICE	24	112.21747182210288	150	93
+place	LC	DEVICE	24	651.638978881836	150	93
+place	TB1	root	1604.609375	315.51897888183606	326.296875	591
+place-label	node	TB1	0	82.609375	5	161.078125	19
+place	MFG	TB1	96	48	206.296875	87
+place	RV	TB1	96	343	152	87
+place	OWN	TB1	96	480	152	87
+place	OSIMG	TB1	96	185	186.0625	108
+route	L_MC_MFG_0	root	root
+section	L_MC_MFG_0	L_MC_MFG_0_s0	186,163.5774718221029	1700.609375,417.9189788818361	228,163.5774718221029 228,93 1254.609375,93 1274.609375,93 1274.609375,255.98448944091797 1534.609375,255.98448944091797 1534.609375,417.9189788818361 1594.609375,417.9189788818361	MC	MFG
+place-label	edge	L_MC_MFG_0	0	1314.609375	223.98448944091797	200	63
+route	L_MFG_MC_0	root	root
+section	L_MFG_MC_0	L_MFG_MC_0_s0	186,149.29747182210292	1700.609375,396.1189788818361	216,149.29747182210292 216,72 1254.609375,72 1294.609375,72 1294.609375,182.48448944091797 1554.609375,182.48448944091797 1554.609375,396.1189788818361 1594.609375,396.1189788818361	MC	MFG
+place-label	edge	L_MFG_MC_0	0	1314.609375	160.98448944091797	200	42
+route	L_MC_TPM_0	root	DEVICE
+section	L_MC_TPM_0	L_MC_TPM_0_s0	174,180.13747182210284	576,601.118978881836	204,180.13747182210284 204,567.518978881836 512,567.518978881836 512,601.118978881836 542,601.118978881836	MC	TPM
+place-label	edge	L_MC_TPM_0	0	282	546.018978881836	200	42
+route	L_MC_CRED_0	root	DEVICE
+section	L_MC_CRED_0	L_MC_CRED_0_s0	174,165.85747182210287	576,257.2520446777344	216,165.85747182210287 216,218.78494364420578 512,218.78494364420578 512,257.2520446777344 542,257.2520446777344	MC	CRED
+place-label	edge	L_MC_CRED_0	0	282	197.28494364420578	200	42
+route	L_CRED_VARS_0	root	TB2
+section	L_CRED_VARS_0	L_CRED_VARS_0_s0	168,205.4349436442057	466.1875,279.02211405436196	198,205.4349436442057 198,268.0673807779948 436.1875,268.0673807779948 436.1875,279.02211405436196	CRED	VARS
+place-label	edge	L_CRED_VARS_0	0	280.90625	257.0673807779948	72.375	21
+route	L_CRED_ESP_0	root	TB2
+section	L_CRED_ESP_0	L_CRED_ESP_0_s0	168,163.25204467773438	466.1875,111.5743408203125	198,163.25204467773438 198,111.5743408203125	CRED	ESP
+place-label	edge	L_CRED_ESP_0	0	228	100.5743408203125	178.1875	21
+route	L_LC_RV_0	root	root
+section	L_LC_RV_0	L_LC_RV_0_s0	186,717.278978881836	1700.609375,691.118978881836	252,717.278978881836 252,743.5689788818361 1254.609375,743.5689788818361 1294.609375,743.5689788818361 1294.609375,713.8189788818361 1534.609375,713.8189788818361 1534.609375,691.118978881836 1594.609375,691.118978881836	LC	RV
+place-label	edge	L_LC_RV_0	0	1330.828125	702.8189788818361	167.5625	21
+route	L_RV_LC_0	root	root
+section	L_RV_LC_0	L_RV_LC_0_s0	186,724.418978881836	1700.609375,712.9189788818361	240,724.418978881836 240,764.5689788818361 1254.609375,764.5689788818361 1274.609375,764.5689788818361 1274.609375,766.3189788818361 1554.609375,766.3189788818361 1554.609375,712.918978881836 1594.609375,712.918978881836	LC	RV
+place-label	edge	L_RV_LC_0	0	1314.609375	744.8189788818361	200	42
+route	L_LC_OWN_0	root	root
+section	L_LC_OWN_0	L_LC_OWN_0_s0	186,710.138978881836	1700.609375,828.118978881836	264,710.138978881836 264,722.5689788818361 1254.609375,722.5689788818361 1274.609375,722.5689788818361 1274.609375,650.8189788818361 1534.609375,650.8189788818361 1534.609375,679.118978881836 1594.609375,679.118978881836 1670.609375,679.118978881836 1670.609375,828.118978881836	LC	OWN
+place-label	edge	L_LC_OWN_0	0	1314.609375	618.8189788818361	200	63
+route	L_OWN_LC_0	root	root
+section	L_OWN_LC_0	L_OWN_LC_0_s0	186,738.698978881836	1700.609375,849.9189788818361	216,738.698978881836 216,806.5689788818361 1254.609375,806.5689788818361 1274.609375,806.5689788818361 1274.609375,892.3189788818361 1534.609375,892.3189788818361 1534.609375,849.9189788818362 1594.609375,849.9189788818361	LC	OWN
+place-label	edge	L_OWN_LC_0	0	1314.609375	849.8189788818361	200	84
+route	L_LC_CRED_0	root	DEVICE
+section	L_LC_CRED_0	L_LC_CRED_0_s0	174,669.5789788818361	576,299.4349436442057	216,669.5789788818361 216,302.7949436442058 512,302.7949436442058 512,299.4349436442057 542,299.4349436442057	LC	CRED
+place-label	edge	L_LC_CRED_0	0	282	281.2949436442058	200	42
+route	L_LC_VARS_0	root	DEVICE
+section	L_LC_VARS_0	L_LC_VARS_0_s0	174,676.718978881836	1018.1875,416.0955464680989	228,676.718978881836 228,416.095546468099 542,416.0955464680989	LC	VARS
+place-label	edge	L_LC_VARS_0	0	282	384.095546468099	200	63
+route	L_LC_OSIMG_0	root	root
+section	L_LC_OSIMG_0	L_LC_OSIMG_0_s0	186,731.558978881836	1700.609375,568.9189788818361	228,731.558978881836 228,785.5689788818361 1254.609375,785.5689788818361 1294.609375,785.5689788818361 1294.609375,818.8189788818361 1574.609375,818.8189788818361 1574.609375,724.918978881836 1594.609375,724.918978881836 1658.609375,724.918978881836 1658.609375,568.9189788818361	LC	OSIMG
+place-label	edge	L_LC_OSIMG_0	0	1320.0625	807.8189788818361	189.09375	21
+route	L_OSIMG_LC_0	root	root
+section	L_OSIMG_LC_0	L_OSIMG_LC_0_s0	186,695.858978881836	1700.609375,540.118978881836	252,695.858978881836 252,517.9689788818359 1254.609375,517.9689788818359 1274.609375,517.9689788818359 1274.609375,511.768978881836 1534.609375,511.768978881836 1534.609375,540.118978881836 1594.609375,540.118978881836	LC	OSIMG
+place-label	edge	L_OSIMG_LC_0	0	1314.609375	490.268978881836	200	42
+route	L_LC_TPM_0	root	DEVICE
+section	L_LC_TPM_0	L_LC_TPM_0_s0	174,690.998978881836	576,617.918978881836	252,690.998978881836 252,651.518978881836 512,651.518978881836 512,617.918978881836 542,617.918978881836	LC	TPM
+place-label	edge	L_LC_TPM_0	0	282	609.018978881836	200	84

@@ -1,0 +1,107 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3f26eeeb85c97bbc
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	attestation	root	152	45
+node	caci	root	152	45
+node	cbor	root	152	45
+node	cose	root	152	45
+node	crypto	root	152	45
+node	ffi	root	152	45
+edge	L_crypto_attestation_0	root	crypto	attestation
+label	edge	L_crypto_attestation_0	0		0	0
+option	edge-label	L_crypto_attestation_0	0	edgeLabels.inline	true
+option	edge-label	L_crypto_attestation_0	0	edgeLabels.placement	CENTER
+edge	L_attestation_caci_0	root	attestation	caci
+label	edge	L_attestation_caci_0	0		0	0
+option	edge-label	L_attestation_caci_0	0	edgeLabels.inline	true
+option	edge-label	L_attestation_caci_0	0	edgeLabels.placement	CENTER
+edge	L_cose_caci_0	root	cose	caci
+label	edge	L_cose_caci_0	0		0	0
+option	edge-label	L_cose_caci_0	0	edgeLabels.inline	true
+option	edge-label	L_cose_caci_0	0	edgeLabels.placement	CENTER
+edge	L_crypto_caci_0	root	crypto	caci
+label	edge	L_crypto_caci_0	0		0	0
+option	edge-label	L_crypto_caci_0	0	edgeLabels.inline	true
+option	edge-label	L_crypto_caci_0	0	edgeLabels.placement	CENTER
+edge	L_cbor_cose_0	root	cbor	cose
+label	edge	L_cbor_cose_0	0		0	0
+option	edge-label	L_cbor_cose_0	0	edgeLabels.inline	true
+option	edge-label	L_cbor_cose_0	0	edgeLabels.placement	CENTER
+edge	L_crypto_cose_0	root	crypto	cose
+label	edge	L_crypto_cose_0	0		0	0
+option	edge-label	L_crypto_cose_0	0	edgeLabels.inline	true
+option	edge-label	L_crypto_cose_0	0	edgeLabels.placement	CENTER
+edge	L_attestation_ffi_0	root	attestation	ffi
+label	edge	L_attestation_ffi_0	0		0	0
+option	edge-label	L_attestation_ffi_0	0	edgeLabels.inline	true
+option	edge-label	L_attestation_ffi_0	0	edgeLabels.placement	CENTER
+edge	L_caci_ffi_0	root	caci	ffi
+label	edge	L_caci_ffi_0	0		0	0
+option	edge-label	L_caci_ffi_0	0	edgeLabels.inline	true
+option	edge-label	L_caci_ffi_0	0	edgeLabels.placement	CENTER
+edge	L_cose_ffi_0	root	cose	ffi
+label	edge	L_cose_ffi_0	0		0	0
+option	edge-label	L_cose_ffi_0	0	edgeLabels.inline	true
+option	edge-label	L_cose_ffi_0	0	edgeLabels.placement	CENTER
+edge	L_crypto_ffi_0	root	crypto	ffi
+label	edge	L_crypto_ffi_0	0		0	0
+option	edge-label	L_crypto_ffi_0	0	edgeLabels.inline	true
+option	edge-label	L_crypto_ffi_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	812	209.33333333333331
+place	attestation	root	224	101.16666666666666	152	45
+place	caci	root	436	131.33333333333331	152	45
+place	cbor	root	12	12	152	45
+place	cose	root	224	16.166666666666657	152	45
+place	crypto	root	12	114.79166666666666	152	45
+place	ffi	root	648	101.16666666666666	152	45
+route	L_crypto_attestation_0	root	root
+section	L_crypto_attestation_0	L_crypto_attestation_0_s0	164,134.79166666666666	224,123.66666666666666	204,134.79166666666666 204,123.66666666666666	crypto	attestation
+place-label	edge	L_crypto_attestation_0	0	0	0	0	0
+route	L_attestation_caci_0	root	root
+section	L_attestation_caci_0	L_attestation_caci_0_s0	376,127.83333333333333	436,153.83333333333331	396,127.83333333333333 396,153.83333333333331	attestation	caci
+place-label	edge	L_attestation_caci_0	0	0	0	0	0
+route	L_cose_caci_0	root	root
+section	L_cose_caci_0	L_cose_caci_0_s0	376,42.83333333333333	436,147.58333333333331	416,42.83333333333333 416,147.58333333333331	cose	caci
+place-label	edge	L_cose_caci_0	0	0	0	0	0
+route	L_crypto_caci_0	root	root
+section	L_crypto_caci_0	L_crypto_caci_0_s0	164,139.79166666666666	436,160.08333333333331	204,139.79166666666666 204,166.16666666666666 300,166.16666666666666 396,166.16666666666666 396,160.08333333333331	crypto	caci
+place-label	edge	L_crypto_caci_0	0	0	0	0	0
+route	L_cbor_cose_0	root	root
+section	L_cbor_cose_0	L_cbor_cose_0_s0	164,34.5	224,34.5		cbor	cose
+place-label	edge	L_cbor_cose_0	0	0	0	0	0
+route	L_crypto_cose_0	root	root
+section	L_crypto_cose_0	L_crypto_cose_0_s0	164,129.79166666666666	224,42.83333333333333	184,129.79166666666666 184,42.83333333333333	crypto	cose
+place-label	edge	L_crypto_cose_0	0	0	0	0	0
+route	L_attestation_ffi_0	root	root
+section	L_attestation_ffi_0	L_attestation_ffi_0_s0	376,119.5	648,121.16666666666666	396,119.5 396,110.33333333333333 512,110.33333333333333 608,110.33333333333333 608,121.16666666666666	attestation	ffi
+place-label	edge	L_attestation_ffi_0	0	0	0	0	0
+route	L_caci_ffi_0	root	root
+section	L_caci_ffi_0	L_caci_ffi_0_s0	588,153.83333333333331	648,126.16666666666666	608,153.83333333333331 608,126.16666666666666	caci	ffi
+place-label	edge	L_caci_ffi_0	0	0	0	0	0
+route	L_cose_ffi_0	root	root
+section	L_cose_ffi_0	L_cose_ffi_0_s0	376,34.5	648,116.16666666666666	512,34.5 628,34.5 628,116.16666666666666	cose	ffi
+place-label	edge	L_cose_ffi_0	0	0	0	0	0
+route	L_crypto_ffi_0	root	root
+section	L_crypto_ffi_0	L_crypto_ffi_0_s0	164,144.79166666666666	648,131.16666666666666	184,144.79166666666666 184,196.33333333333331 300,196.33333333333331 512,196.33333333333331 628,196.33333333333331 628,131.16666666666666	crypto	ffi
+place-label	edge	L_crypto_ffi_0	0	0	0	0	0

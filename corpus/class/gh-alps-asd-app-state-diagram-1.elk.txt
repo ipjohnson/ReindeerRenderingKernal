@@ -1,0 +1,43 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source dea79831155ac2b1
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Post	root	107	156
+node	PostList	root	159.1171875	156
+edge	id_PostList_Post_1	root	PostList	Post
+label	edge	id_PostList_Post_1	0	🟩 goPost	65.484375	21
+option	edge-label	id_PostList_Post_1	0	edgeLabels.inline	true
+option	edge-label	id_PostList_Post_1	0	edgeLabels.placement	CENTER
+edge	id_PostList_Post_2	root	PostList	Post
+label	edge	id_PostList_Post_2	0	🟥 doCreatePost	107.5	21
+option	edge-label	id_PostList_Post_2	0	edgeLabels.inline	true
+option	edge-label	id_PostList_Post_2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	216.984375	437
+place	Post	root	44.7421875	269	107	156
+place	PostList	root	18.683593750000007	12	159.1171875	156
+route	id_PostList_Post_1	root	root
+section	id_PostList_Post_1	id_PostList_Post_1_s0	75.05598958333334,168	83.7421875,269	75.05598958333334,188 45,188 45,249 83.7421875,249	PostList	Post
+place-label	edge	id_PostList_Post_1	0	12	208	65.484375	21
+route	id_PostList_Post_2	root	root
+section	id_PostList_Post_2	id_PostList_Post_2_s0	121.42838541666666,168	112.7421875,269	121.42838541666666,188 151.484375,188 151.484375,249 112.7421875,249	PostList	Post
+place-label	edge	id_PostList_Post_2	0	97.484375	208	107.5	21

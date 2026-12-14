@@ -1,0 +1,84 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 778755e33abec8cd
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Idle	root	136	37
+node	Running	root	136	37
+node	Shutdown	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	Idle
+label	edge	edge0	0	Process starts, endpoint connects	200	42
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Idle	Running
+label	edge	edge1	0	TaskHostConfiguration packet arrives	200	42
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Running	Idle
+label	edge	edge2	0	CompleteTask() sends result, clears config	200	42
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Idle	Idle
+label	edge	edge3	0	NodeBuildComplete (connected sidecar) -- PrepareForNextBuild() resets in place	200	84
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Idle	Shutdown
+label	edge	edge4	0	NodeBuildComplete or connection loss	200	42
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Running	Shutdown
+label	edge	edge5	0	_taskCancelledEvent during idle transition	200	42
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Shutdown	root_end
+label	edge	edge6	0	HandleShutdown() exits	148.640625	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	598.3333333333333	682
+place	root_start	root	322	12	14	14
+place	Idle	root	264	171.5	136	37
+place	Running	root	153.99999999999997	355.6666666666667	136	37
+place	Shutdown	root	257.99999999999994	518	136	37
+place	root_end	root	315.99999999999994	656	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	332,26	332,171.5		root_start	Idle
+place-label	edge	edge0	0	232	66	200	42
+route	edge1	root	root
+section	edge1	edge1_s0	303,208.5	202.66666666666663,355.6666666666667	303,252 112,252 112,334 202.66666666666663,334	Idle	Running
+place-label	edge	edge1	0	12	272	200	42
+route	edge2	root	root
+section	edge2	edge2_s0	241.33333333333331,355.6666666666667	332,208.5	241.33333333333331,334 332,334	Running	Idle
+place-label	edge	edge2	0	232	272	200	42
+route	edge3	root	root
+section	edge3	edge3_s0	264,187.83333333333334	264,192.16666666666669	244,187.83333333333334 244,192.16666666666669	Idle	Idle
+place-label	edge	edge3	0	40	148	200	84
+route	edge4	root	root
+section	edge4	edge4_s0	361,208.5	345.3333333333333,518	361,252 486.3333333333333,252 486.3333333333333,293 486.3333333333333,457 486.3333333333333,498 345.3333333333333,498	Idle	Shutdown
+place-label	edge	edge4	0	386.3333333333333	354	200	42
+route	edge5	root	root
+section	edge5	edge5_s0	221.99999999999997,392.6666666666667	306.66666666666663,518	221.99999999999997,498 306.66666666666663,498	Running	Shutdown
+place-label	edge	edge5	0	121.99999999999997	436	200	42
+route	edge6	root	root
+section	edge6	edge6_s0	325.99999999999994,555	325.99999999999994,656		Shutdown	root_end
+place-label	edge	edge6	0	251.49999999999994	595	148.640625	21

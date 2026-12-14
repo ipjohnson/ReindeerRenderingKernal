@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ad83d8726387bb7b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	m_24d939780e06	root	194.65625	66
+node	m_859de30c2f97	root	152	66
+node	m_10373ee5a41d	root	185.296875	45
+node	m_f121243d1d9b	root	178.8125	45
+edge	L_m_10373ee5a41d_m_f121243d1d9b_0	root	m_10373ee5a41d	m_f121243d1d9b
+label	edge	L_m_10373ee5a41d_m_f121243d1d9b_0	0		0	0
+option	edge-label	L_m_10373ee5a41d_m_f121243d1d9b_0	0	edgeLabels.inline	true
+option	edge-label	L_m_10373ee5a41d_m_f121243d1d9b_0	0	edgeLabels.placement	CENTER
+edge	L_m_f121243d1d9b_m_24d939780e06_0	root	m_f121243d1d9b	m_24d939780e06
+label	edge	L_m_f121243d1d9b_m_24d939780e06_0	0		0	0
+option	edge-label	L_m_f121243d1d9b_m_24d939780e06_0	0	edgeLabels.inline	true
+option	edge-label	L_m_f121243d1d9b_m_24d939780e06_0	0	edgeLabels.placement	CENTER
+edge	L_m_f121243d1d9b_m_859de30c2f97_0	root	m_f121243d1d9b	m_859de30c2f97
+label	edge	L_m_f121243d1d9b_m_859de30c2f97_0	0		0	0
+option	edge-label	L_m_f121243d1d9b_m_859de30c2f97_0	0	edgeLabels.inline	true
+option	edge-label	L_m_f121243d1d9b_m_859de30c2f97_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	410.65625	260
+place	m_24d939780e06	root	12	182	194.65625	66
+place	m_859de30c2f97	root	246.65625	182	152	66
+place	m_10373ee5a41d	root	123.34375	12	185.296875	45
+place	m_f121243d1d9b	root	126.5859375	97	178.8125	45
+route	L_m_10373ee5a41d_m_f121243d1d9b_0	root	root
+section	L_m_10373ee5a41d_m_f121243d1d9b_0	L_m_10373ee5a41d_m_f121243d1d9b_0_s0	215.9921875,57	215.9921875,97		m_10373ee5a41d	m_f121243d1d9b
+place-label	edge	L_m_10373ee5a41d_m_f121243d1d9b_0	0	0	0	0	0
+route	L_m_f121243d1d9b_m_24d939780e06_0	root	root
+section	L_m_f121243d1d9b_m_24d939780e06_0	L_m_f121243d1d9b_m_24d939780e06_0_s0	189.5234375,142	109.328125,182	189.5234375,162 109.328125,162	m_f121243d1d9b	m_24d939780e06
+place-label	edge	L_m_f121243d1d9b_m_24d939780e06_0	0	0	0	0	0
+route	L_m_f121243d1d9b_m_859de30c2f97_0	root	root
+section	L_m_f121243d1d9b_m_859de30c2f97_0	L_m_f121243d1d9b_m_859de30c2f97_0_s0	242.4609375,142	322.65625,182	242.4609375,162 322.65625,162	m_f121243d1d9b	m_859de30c2f97
+place-label	edge	L_m_f121243d1d9b_m_859de30c2f97_0	0	0	0	0	0

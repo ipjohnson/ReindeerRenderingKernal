@@ -1,0 +1,150 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 675f39f865cba92a
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	settings	root	156.53125	66
+node	starter	root	152	87
+node	host	root	152	66
+node	copilot	root	152	66
+node	claude	root	152	45
+node	codex	root	152	45
+node	mode	root	192	192
+node	sink	root	152	66
+node	receiver	root	152	66
+node	sqlite	root	144	85.14869689941406
+edge	L_settings_starter_0	root	settings	starter
+label	edge	L_settings_starter_0	0		0	0
+option	edge-label	L_settings_starter_0	0	edgeLabels.inline	true
+option	edge-label	L_settings_starter_0	0	edgeLabels.placement	CENTER
+edge	L_starter_host_0	root	starter	host
+label	edge	L_starter_host_0	0		0	0
+option	edge-label	L_starter_host_0	0	edgeLabels.inline	true
+option	edge-label	L_starter_host_0	0	edgeLabels.placement	CENTER
+edge	L_host_copilot_0	root	host	copilot
+label	edge	L_host_copilot_0	0		0	0
+option	edge-label	L_host_copilot_0	0	edgeLabels.inline	true
+option	edge-label	L_host_copilot_0	0	edgeLabels.placement	CENTER
+edge	L_host_claude_0	root	host	claude
+label	edge	L_host_claude_0	0		0	0
+option	edge-label	L_host_claude_0	0	edgeLabels.inline	true
+option	edge-label	L_host_claude_0	0	edgeLabels.placement	CENTER
+edge	L_host_codex_0	root	host	codex
+label	edge	L_host_codex_0	0		0	0
+option	edge-label	L_host_codex_0	0	edgeLabels.inline	true
+option	edge-label	L_host_codex_0	0	edgeLabels.placement	CENTER
+edge	L_copilot_mode_0	root	copilot	mode
+label	edge	L_copilot_mode_0	0		0	0
+option	edge-label	L_copilot_mode_0	0	edgeLabels.inline	true
+option	edge-label	L_copilot_mode_0	0	edgeLabels.placement	CENTER
+edge	L_claude_mode_0	root	claude	mode
+label	edge	L_claude_mode_0	0		0	0
+option	edge-label	L_claude_mode_0	0	edgeLabels.inline	true
+option	edge-label	L_claude_mode_0	0	edgeLabels.placement	CENTER
+edge	L_codex_mode_0	root	codex	mode
+label	edge	L_codex_mode_0	0		0	0
+option	edge-label	L_codex_mode_0	0	edgeLabels.inline	true
+option	edge-label	L_codex_mode_0	0	edgeLabels.placement	CENTER
+edge	L_mode_sink_0	root	mode	sink
+label	edge	L_mode_sink_0	0	Pass-through	83.28125	21
+option	edge-label	L_mode_sink_0	0	edgeLabels.inline	true
+option	edge-label	L_mode_sink_0	0	edgeLabels.placement	CENTER
+edge	L_mode_receiver_0	root	mode	receiver
+label	edge	L_mode_receiver_0	0	DB mode: OTLP/HTTP JSON	184.125	21
+option	edge-label	L_mode_receiver_0	0	edgeLabels.inline	true
+option	edge-label	L_mode_receiver_0	0	edgeLabels.placement	CENTER
+edge	L_receiver_sqlite_0	root	receiver	sqlite
+label	edge	L_receiver_sqlite_0	0		0	0
+option	edge-label	L_receiver_sqlite_0	0	edgeLabels.inline	true
+option	edge-label	L_receiver_sqlite_0	0	edgeLabels.placement	CENTER
+edge	L_receiver_sink_0	root	receiver	sink
+label	edge	L_receiver_sink_0	0	Optional compatible fan-out	171.21875	21
+option	edge-label	L_receiver_sink_0	0	edgeLabels.inline	true
+option	edge-label	L_receiver_sink_0	0	edgeLabels.placement	CENTER
+edge	L_copilot_sink_0	root	copilot	sink
+label	edge	L_copilot_sink_0	0	Native metrics	88.6875	21
+option	edge-label	L_copilot_sink_0	0	edgeLabels.inline	true
+option	edge-label	L_copilot_sink_0	0	edgeLabels.placement	CENTER
+edge	L_claude_sink_0	root	claude	sink
+label	edge	L_claude_sink_0	0	Native logs and metrics	145.515625	21
+option	edge-label	L_claude_sink_0	0	edgeLabels.inline	true
+option	edge-label	L_claude_sink_0	0	edgeLabels.placement	CENTER
+edge	L_codex_sink_0	root	codex	sink
+label	edge	L_codex_sink_0	0	Native logs and metrics	145.515625	21
+option	edge-label	L_codex_sink_0	0	edgeLabels.inline	true
+option	edge-label	L_codex_sink_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1907.875	398.9076817830403
+place	settings	root	12	185.95384089152014	156.53125	66
+place	starter	root	208.53125	175.45384089152014	152	87
+place	host	root	400.53125	185.95384089152014	152	66
+place	copilot	root	612.53125	12	152	66
+place	claude	root	612.53125	191.70384089152017	152	45
+place	codex	root	612.53125	341.9076817830403	152	45
+place	mode	root	844.53125	60.20384089152018	192	192
+place	sink	root	1743.875	211.99101511637372	152	66
+place	receiver	root	1300.65625	169.95384089152017	152	66
+place	sqlite	root	1492.65625	113.59231821695961	144	85.14869689941406
+route	L_settings_starter_0	root	root
+section	L_settings_starter_0	L_settings_starter_0_s0	168.53125,218.95384089152014	208.53125,218.95384089152014		settings	starter
+place-label	edge	L_settings_starter_0	0	0	0	0	0
+route	L_starter_host_0	root	root
+section	L_starter_host_0	L_starter_host_0_s0	360.53125,218.95384089152014	400.53125,218.95384089152014		starter	host
+place-label	edge	L_starter_host_0	0	0	0	0	0
+route	L_host_copilot_0	root	root
+section	L_host_copilot_0	L_host_copilot_0_s0	552.53125,207.45384089152014	612.53125,45	572.53125,207.45384089152014 572.53125,45	host	copilot
+place-label	edge	L_host_copilot_0	0	0	0	0	0
+route	L_host_claude_0	root	root
+section	L_host_claude_0	L_host_claude_0_s0	552.53125,218.95384089152014	612.53125,214.20384089152017	592.53125,218.95384089152014 592.53125,214.20384089152017	host	claude
+place-label	edge	L_host_claude_0	0	0	0	0	0
+route	L_host_codex_0	root	root
+section	L_host_codex_0	L_host_codex_0_s0	552.53125,230.45384089152014	612.53125,364.4076817830403	572.53125,230.45384089152014 572.53125,364.4076817830403	host	codex
+place-label	edge	L_host_codex_0	0	0	0	0	0
+route	L_copilot_mode_0	root	root
+section	L_copilot_mode_0	L_copilot_mode_0_s0	764.53125,52.666666666666664	844.53125,113.20384089152017	784.53125,52.666666666666664 784.53125,113.20384089152017	copilot	mode
+place-label	edge	L_copilot_mode_0	0	0	0	0	0
+route	L_claude_mode_0	root	root
+section	L_claude_mode_0	L_claude_mode_0_s0	764.53125,210.03717422485352	844.53125,156.20384089152017	784.53125,210.03717422485352 784.53125,156.20384089152017	claude	mode
+place-label	edge	L_claude_mode_0	0	0	0	0	0
+route	L_codex_mode_0	root	root
+section	L_codex_mode_0	L_codex_mode_0_s0	764.53125,360.2410151163736	844.53125,199.20384089152017	804.53125,360.2410151163736 804.53125,199.20384089152017	codex	mode
+place-label	edge	L_codex_mode_0	0	0	0	0	0
+route	L_mode_sink_0	root	root
+section	L_mode_sink_0	L_mode_sink_0_s0	1036.53125,127.53717422485352	1743.875,237.32434844970703	1056.53125,127.53717422485352 1056.53125,86.21282577514646 1168.59375,86.21282577514646 1578.265625,86.21282577514646 1683.875,86.21282577514646 1683.875,237.32434844970703	mode	sink
+place-label	edge	L_mode_sink_0	0	1335.015625	75.21282577514646	83.28125	21
+route	L_mode_receiver_0	root	root
+section	L_mode_receiver_0	L_mode_receiver_0_s0	1036.53125,184.87050755818686	1300.65625,202.95384089152017	1056.53125,184.87050755818686 1056.53125,202.95384089152017	mode	receiver
+place-label	edge	L_mode_receiver_0	0	1076.53125	191.95384089152017	184.125	21
+route	L_receiver_sqlite_0	root	root
+section	L_receiver_sqlite_0	L_receiver_sqlite_0_s0	1452.65625,195.28717422485352	1492.65625,156.16666666666663	1472.65625,195.28717422485352 1472.65625,156.16666666666663	receiver	sqlite
+place-label	edge	L_receiver_sqlite_0	0	0	0	0	0
+route	L_receiver_sink_0	root	root
+section	L_receiver_sink_0	L_receiver_sink_0_s0	1452.65625,210.62050755818683	1743.875,244.99101511637372	1472.65625,210.62050755818683 1472.65625,249.74101511637366 1683.875,249.74101511637366 1683.875,244.99101511637372	receiver	sink
+place-label	edge	L_receiver_sink_0	0	1492.65625	238.74101511637366	171.21875	21
+route	L_copilot_sink_0	root	root
+section	L_copilot_sink_0	L_copilot_sink_0_s0	764.53125,37.33333333333333	1743.875,229.65768178304037	784.53125,37.33333333333333 784.53125,26.046159108479777 940.53125,26.046159108479777 1376.65625,26.046159108479777 1578.265625,26.046159108479777 1703.875,26.046159108479777 1703.875,229.65768178304037	copilot	sink
+place-label	edge	L_copilot_sink_0	0	1124.25	15.04615910847978	88.6875	21
+route	L_claude_sink_0	root	root
+section	L_claude_sink_0	L_claude_sink_0_s0	764.53125,218.37050755818683	1743.875,252.65768178304037	824.53125,218.37050755818683 824.53125,305.07434844970703 940.53125,305.07434844970703 1376.65625,305.07434844970703 1578.265625,305.07434844970703 1703.875,305.07434844970703 1703.875,252.65768178304037	claude	sink
+place-label	edge	L_claude_sink_0	0	1095.8359375	294.07434844970703	145.515625	21
+route	L_codex_sink_0	root	root
+section	L_codex_sink_0	L_codex_sink_0_s0	764.53125,368.574348449707	1743.875,260.32434844970703	940.53125,368.57434844970703 1376.65625,368.57434844970703 1578.265625,368.57434844970703 1723.875,368.57434844970703 1723.875,260.32434844970703	codex	sink
+place-label	edge	L_codex_sink_0	0	1095.8359375	357.57434844970703	145.515625	21

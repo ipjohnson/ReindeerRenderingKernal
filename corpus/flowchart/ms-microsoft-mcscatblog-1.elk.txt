@@ -1,0 +1,103 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source de3308cc6a8a9dbd
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	WITHMEM	root
+option	node	WITHMEM		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	WITHMEM		nodeSize.minimum	(90.453125, 0)
+option	node	WITHMEM		spacing.baseValue	24
+option	node	WITHMEM		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	WITHMEM		elk.spacing.edgeEdge	20
+option	node	WITHMEM		spacing.nodeNode	50
+option	node	WITHMEM		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	WITHMEM		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	WITHMEM		elk.layered.mergeEdges	false
+option	node	WITHMEM		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	WITHMEM		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	WITHMEM		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	WITHMEM		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	WITHMEM		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	WITHMEM	0	With memory	82.453125	19
+node	B1	WITHMEM	152	45
+node	M	WITHMEM	144	106.14868927001953
+node	B2	WITHMEM	152	87
+node	B3	WITHMEM	152	87
+node	WITHOUT	root
+option	node	WITHOUT		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	WITHOUT		nodeSize.minimum	(109.921875, 0)
+option	node	WITHOUT		spacing.baseValue	24
+option	node	WITHOUT		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	WITHOUT		elk.spacing.edgeEdge	20
+option	node	WITHOUT		spacing.nodeNode	50
+option	node	WITHOUT		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	WITHOUT		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	WITHOUT		elk.layered.mergeEdges	false
+option	node	WITHOUT		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	WITHOUT		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	WITHOUT		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	WITHOUT		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	WITHOUT		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	WITHOUT	0	Without memory	101.921875	19
+node	A1	WITHOUT	152	66
+node	A2	WITHOUT	152	66
+node	A3	WITHOUT	152	66
+edge	L_B1_M_0	root	B1	M
+label	edge	L_B1_M_0	0		0	0
+option	edge-label	L_B1_M_0	0	edgeLabels.inline	true
+option	edge-label	L_B1_M_0	0	edgeLabels.placement	CENTER
+edge	L_M_B2_0	root	M	B2
+label	edge	L_M_B2_0	0		0	0
+option	edge-label	L_M_B2_0	0	edgeLabels.inline	true
+option	edge-label	L_M_B2_0	0	edgeLabels.placement	CENTER
+edge	L_M_B3_0	root	M	B3
+label	edge	L_M_B3_0	0		0	0
+option	edge-label	L_M_B3_0	0	edgeLabels.inline	true
+option	edge-label	L_M_B3_0	0	edgeLabels.placement	CENTER
+edge	L_WITHOUT_WITHMEM_0	root	WITHOUT	WITHMEM
+label	edge	L_WITHOUT_WITHMEM_0	0		0	0
+option	edge-label	L_WITHOUT_WITHMEM_0	0	edgeLabels.inline	true
+option	edge-label	L_WITHOUT_WITHMEM_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	628	596.1486892700195
+place	WITHMEM	root	113	190	402	394.14868927001953
+place-label	node	WITHMEM	0	159.7734375	5	82.453125	19
+place	B1	WITHMEM	125.00000000000001	48	152	45
+place	M	WITHMEM	129	117	144	106.14868927001953
+place	B2	WITHMEM	24	283.14868927001953	152	87
+place	B3	WITHMEM	226	283.14868927001953	152	87
+place	WITHOUT	root	12	12	604	138
+place-label	node	WITHOUT	0	251.0390625	5	101.921875	19
+place	A1	WITHOUT	226	48	152	66
+place	A2	WITHOUT	428	48	152	66
+place	A3	WITHOUT	24	48	152	66
+route	L_B1_M_0	root	WITHMEM
+section	L_B1_M_0	L_B1_M_0_s0	201,93	201,117		B1	M
+place-label	edge	L_B1_M_0	0	0	0	0	0
+route	L_M_B2_0	root	WITHMEM
+section	L_M_B2_0	L_M_B2_0_s0	180.6,223.14868927001953	99.99999999999999,283.14868927001953	180.6,253.14868927001953 99.99999999999999,253.14868927001953	M	B2
+place-label	edge	L_M_B2_0	0	0	0	0	0
+route	L_M_B3_0	root	WITHMEM
+section	L_M_B3_0	L_M_B3_0_s0	221.39999999999998,223.14868927001953	302,283.14868927001953	221.39999999999998,253.14868927001953 302,253.14868927001953	M	B3
+place-label	edge	L_M_B3_0	0	0	0	0	0
+route	L_WITHOUT_WITHMEM_0	root	root
+section	L_WITHOUT_WITHMEM_0	L_WITHOUT_WITHMEM_0_s0	314,150	314,190		WITHOUT	WITHMEM
+place-label	edge	L_WITHOUT_WITHMEM_0	0	0	0	0	0

@@ -1,0 +1,281 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ffa8f0e5d3bc9848
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	AI	root
+option	node	AI		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AI		nodeSize.minimum	(84.25, 0)
+option	node	AI		spacing.baseValue	24
+option	node	AI		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AI		elk.spacing.edgeEdge	20
+option	node	AI		spacing.nodeNode	50
+option	node	AI		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AI		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AI		elk.layered.mergeEdges	false
+option	node	AI		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AI		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AI		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AI		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AI		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AI		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AI	0	AI Providers	76.25	19
+node	CopilotAPI	AI	152	45
+node	AnthropicAPI	AI	152	45
+node	AKS	root
+option	node	AKS		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AKS		nodeSize.minimum	(141.03125, 0)
+option	node	AKS		spacing.baseValue	24
+option	node	AKS		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AKS		elk.spacing.edgeEdge	20
+option	node	AKS		spacing.nodeNode	50
+option	node	AKS		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AKS		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AKS		elk.layered.mergeEdges	false
+option	node	AKS		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AKS		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AKS		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AKS		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AKS		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AKS		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AKS	0	AKS Cluster (GitOps)	133.03125	19
+node	Flux	AKS	152	45
+option	node	Flux		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ESO	AKS	152	66
+option	node	ESO		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ASO	AKS	152	66
+node	KEDA	AKS	152	45
+option	node	KEDA		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Azure	root
+option	node	Azure		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Azure		nodeSize.minimum	(164.421875, 0)
+option	node	Azure		spacing.baseValue	24
+option	node	Azure		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Azure		elk.spacing.edgeEdge	20
+option	node	Azure		spacing.nodeNode	50
+option	node	Azure		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Azure		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Azure		elk.layered.mergeEdges	false
+option	node	Azure		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Azure		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Azure		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Azure		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Azure		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Azure		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Azure	0	Azure Managed Services	156.421875	19
+node	Queues	Azure	152	45
+option	node	Queues		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CosmosDB	Azure	152	66
+option	node	CosmosDB		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Redis	Azure	152	66
+option	node	Redis		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	KV	Azure	152	45
+option	node	KV		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Blob	Azure	152	45
+option	node	Blob		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	App	root
+option	node	App		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	App		nodeSize.minimum	(93.59375, 0)
+option	node	App		spacing.baseValue	24
+option	node	App		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	App		elk.spacing.edgeEdge	20
+option	node	App		spacing.nodeNode	50
+option	node	App		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	App		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	App		elk.layered.mergeEdges	false
+option	node	App		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	App		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	App		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	App		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	App		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	App		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	App	0	scope-mt-app	85.59375	19
+node	Workers	App
+option	node	Workers		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Workers		nodeSize.minimum	(147.828125, 0)
+option	node	Workers		spacing.baseValue	24
+option	node	Workers		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Workers		elk.spacing.edgeEdge	20
+option	node	Workers		spacing.nodeNode	50
+option	node	Workers		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Workers		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Workers		elk.layered.mergeEdges	false
+option	node	Workers		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Workers		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Workers		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Workers		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Workers		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Workers		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Workers	0	Coding Agent Workers	139.828125	19
+node	Claude	Workers	152	66
+node	Copilot	Workers	152	45
+node	VSCodeElectron	Workers	152	66
+option	node	VSCodeElectron		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CLI	App	152	45
+node	Portal	App	152	45
+node	API	App	152	45
+option	node	API		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Judge	App	152	45
+node	GW	App	152	66
+option	node	GW		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_CLI_API_0	root	CLI	API
+label	edge	L_CLI_API_0	0	submit tasks	77.8125	21
+option	edge-label	L_CLI_API_0	0	edgeLabels.inline	true
+option	edge-label	L_CLI_API_0	0	edgeLabels.placement	CENTER
+edge	L_Portal_API_0	root	Portal	API
+label	edge	L_Portal_API_0	0	manage runs	81.71875	21
+option	edge-label	L_Portal_API_0	0	edgeLabels.inline	true
+option	edge-label	L_Portal_API_0	0	edgeLabels.placement	CENTER
+edge	L_API_Queues_0	root	Queues	API
+label	edge	L_API_Queues_0	0	enqueue	54.515625	21
+option	edge-label	L_API_Queues_0	0	edgeLabels.inline	true
+option	edge-label	L_API_Queues_0	0	edgeLabels.placement	CENTER
+edge	L_Queues_Workers_0	root	Queues	Workers
+label	edge	L_Queues_Workers_0	0	dequeue	54.515625	21
+option	edge-label	L_Queues_Workers_0	0	edgeLabels.inline	true
+option	edge-label	L_Queues_Workers_0	0	edgeLabels.placement	CENTER
+edge	L_Workers_CosmosDB_0	root	CosmosDB	Workers
+label	edge	L_Workers_CosmosDB_0	0	persist results	86.359375	21
+option	edge-label	L_Workers_CosmosDB_0	0	edgeLabels.inline	true
+option	edge-label	L_Workers_CosmosDB_0	0	edgeLabels.placement	CENTER
+edge	L_Workers_Blob_0	root	Blob	Workers
+label	edge	L_Workers_Blob_0	0	snapshots	63.828125	21
+option	edge-label	L_Workers_Blob_0	0	edgeLabels.inline	true
+option	edge-label	L_Workers_Blob_0	0	edgeLabels.placement	CENTER
+edge	L_Workers_Redis_0	root	Redis	Workers
+label	edge	L_Workers_Redis_0	0	real-time logs	84.03125	21
+option	edge-label	L_Workers_Redis_0	0	edgeLabels.inline	true
+option	edge-label	L_Workers_Redis_0	0	edgeLabels.placement	CENTER
+edge	L_Workers_Judge_0	root	Workers	Judge
+label	edge	L_Workers_Judge_0	0	invoke	40.46875	21
+option	edge-label	L_Workers_Judge_0	0	edgeLabels.inline	true
+option	edge-label	L_Workers_Judge_0	0	edgeLabels.placement	CENTER
+edge	L_VSCodeElectron_GW_0	root	VSCodeElectron	GW
+label	edge	L_VSCodeElectron_GW_0	0	TLS intercept\nHAR capture	83.265625	42
+option	edge-label	L_VSCodeElectron_GW_0	0	edgeLabels.inline	true
+option	edge-label	L_VSCodeElectron_GW_0	0	edgeLabels.placement	CENTER
+edge	L_GW_AI_0	root	GW	AI
+label	edge	L_GW_AI_0	0		0	0
+option	edge-label	L_GW_AI_0	0	edgeLabels.inline	true
+option	edge-label	L_GW_AI_0	0	edgeLabels.placement	CENTER
+edge	L_Redis_API_0	root	Redis	API
+label	edge	L_Redis_API_0	0	SSE stream	74.703125	21
+option	edge-label	L_Redis_API_0	0	edgeLabels.inline	true
+option	edge-label	L_Redis_API_0	0	edgeLabels.placement	CENTER
+edge	L_API_CLI_0	root	API	CLI
+label	edge	L_API_CLI_0	0	stream logs	72.359375	21
+option	edge-label	L_API_CLI_0	0	edgeLabels.inline	true
+option	edge-label	L_API_CLI_0	0	edgeLabels.placement	CENTER
+edge	L_API_Portal_0	root	API	Portal
+label	edge	L_API_Portal_0	0	stream logs	72.359375	21
+option	edge-label	L_API_Portal_0	0	edgeLabels.inline	true
+option	edge-label	L_API_Portal_0	0	edgeLabels.placement	CENTER
+edge	L_ESO_KV_0	root	ESO	KV
+label	edge	L_ESO_KV_0	0	sync secrets	77.8125	21
+option	edge-label	L_ESO_KV_0	0	edgeLabels.inline	true
+option	edge-label	L_ESO_KV_0	0	edgeLabels.placement	CENTER
+edge	L_KEDA_Queues_0	root	KEDA	Queues
+label	edge	L_KEDA_Queues_0	0	scale workers	85.59375	21
+option	edge-label	L_KEDA_Queues_0	0	edgeLabels.inline	true
+option	edge-label	L_KEDA_Queues_0	0	edgeLabels.placement	CENTER
+edge	L_Flux_App_0	root	Flux	App
+label	edge	L_Flux_App_0	0	deploy	41.265625	21
+option	edge-label	L_Flux_App_0	0	edgeLabels.inline	true
+option	edge-label	L_Flux_App_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1171.46875	1314.28125
+place	AI	root	244	1185.28125	402	117
+place-label	node	AI	0	162.875	5	76.25	19
+place	CopilotAPI	AI	24	48	152	45
+place	AnthropicAPI	AI	226	48	152	45
+place	AKS	root	14.8203125	12	806	143.03125
+place-label	node	AKS	0	336.484375	5	133.03125	19
+place	Flux	AKS	24	69	152	45
+place	ESO	AKS	226	48	152	66
+place	ASO	AKS	630	48	152	66
+place	KEDA	AKS	428	69	152	45
+place	Azure	root	94.953125	276.03125	1008	166.421875
+place-label	node	Azure	0	425.7890625	5	156.421875	19
+place	Queues	Azure	630	62	152	45
+place	CosmosDB	Azure	428	48	152	66
+place	Redis	Azure	832	48	152	66
+place	KV	Azure	226	48	152	45
+place	Blob	Azure	24	69	152	45
+place	App	root	12	603.453125	1147.46875	531.828125
+place-label	node	App	0	530.9375	5	85.59375	19
+place	Workers	App	24	108	604	149.828125
+place-label	node	Workers	0	232.0859375	5	139.828125	19
+place	Claude	Workers	24	48	152	66
+place	Copilot	Workers	226	58.5	152	45
+place	VSCodeElectron	Workers	428	48	152	66
+place	CLI	App	761	441.828125	152	45
+place	Portal	App	963	441.828125	152	45
+place	API	App	862	181.21875	152	45
+place	Judge	App	559	441.828125	152	45
+place	GW	App	357	441.828125	152	66
+route	L_CLI_API_0	root	App
+section	L_CLI_API_0	L_CLI_API_0_s0	815.2666666666667,441.828125	898.88,226.21875	815.2666666666667,411.828125 789.34375,411.828125 789.34375,297.828125 898.88,297.828125	CLI	API
+place-label	edge	L_CLI_API_0	0	750.34375	350.328125	77.8125	21
+route	L_Portal_API_0	root	App
+section	L_Portal_API_0	L_Portal_API_0_s0	1017.2666666666667,441.828125	951.04,226.21875	1017.2666666666667,411.828125 990.390625,411.828125 990.390625,309.828125 951.04,309.828125	Portal	API
+place-label	edge	L_Portal_API_0	0	949.390625	350.328125	81.71875	21
+route	L_API_Queues_0	root	root
+section	L_API_Queues_0	L_API_Queues_0_s0	822.6864583333333,383.03125	928.2666666666667,784.671875	822.6864583333333,452.453125 822.6864583333333,472.453125 838.2109375,472.453125 838.2109375,553.453125 928.2666666666667,553.453125 928.2666666666667,593.453125	Queues	API
+place-label	edge	L_API_Queues_0	0	810.7109375	512.453125	54.515625	21
+route	L_Queues_Workers_0	root	root
+section	L_Queues_Workers_0	L_Queues_Workers_0_s0	779.2197916666667,383.03125	312,711.453125	779.2197916666667,452.453125 779.2197916666667,492.453125 565.3598958333333,492.453125 565.3598958333333,573.453125 312,573.453125 312,593.453125	Queues	Workers
+place-label	edge	L_Queues_Workers_0	0	537.8598958333333	512.453125	54.515625	21
+route	L_Workers_CosmosDB_0	root	root
+section	L_Workers_CosmosDB_0	L_Workers_CosmosDB_0_s0	598.953125,390.03125	300,711.453125	598.953125,452.453125 598.953125,472.453125 304.078125,472.453125 304.078125,553.453125 300,553.453125 300,593.453125	CosmosDB	Workers
+place-label	edge	L_Workers_CosmosDB_0	0	260.578125	512.453125	86.359375	21
+route	L_Workers_Blob_0	root	root
+section	L_Workers_Blob_0	L_Workers_Blob_0_s0	194.953125,390.03125	288,711.453125	194.953125,452.453125 194.953125,472.453125 180.3828125,472.453125 180.3828125,553.453125 288,553.453125 288,593.453125	Blob	Workers
+place-label	edge	L_Workers_Blob_0	0	148.3828125	512.453125	63.828125	21
+route	L_Workers_Redis_0	root	root
+section	L_Workers_Redis_0	L_Workers_Redis_0_s0	981.2197916666667,390.03125	324,711.453125	981.2197916666667,452.453125 981.2197916666667,472.453125 946.7109375,472.453125 946.7109375,553.453125 940.2666666666667,553.453125 940.2666666666667,593.453125 940.2666666666667,681.453125 324,681.453125	Redis	Workers
+place-label	edge	L_Workers_Redis_0	0	904.2109375	512.453125	84.03125	21
+route	L_Workers_Judge_0	root	App
+section	L_Workers_Judge_0	L_Workers_Judge_0_s0	540,257.828125	635,441.828125	540,297.828125 635,297.828125	Workers	Judge
+place-label	edge	L_Workers_Judge_0	0	614.5	350.328125	40.46875	21
+route	L_VSCodeElectron_GW_0	root	App
+section	L_VSCodeElectron_GW_0	L_VSCodeElectron_GW_0_s0	528,222	433,441.828125	528,267.828125 528,297.828125 433,297.828125	VSCodeElectron	GW
+place-label	edge	L_VSCodeElectron_GW_0	0	390.9999999999999	339.828125	83.265625	42
+route	L_GW_AI_0	root	root
+section	L_GW_AI_0	L_GW_AI_0_s0	445,1111.28125	445,1185.28125	445,1145.28125	GW	AI
+place-label	edge	L_GW_AI_0	0	0	0	0	0
+route	L_Redis_API_0	root	root
+section	L_Redis_API_0	L_Redis_API_0_s0	1024.6864583333333,390.03125	971.7333333333333,784.671875	1024.6864583333333,452.453125 1024.6864583333333,472.453125 1045.7421875,472.453125 1045.7421875,553.453125 971.7333333333333,553.453125 971.7333333333333,593.453125	Redis	API
+place-label	edge	L_Redis_API_0	0	1008.2421875	512.453125	74.703125	21
+route	L_API_CLI_0	root	App
+section	L_API_CLI_0	L_API_CLI_0_s0	924.96,226.21875	858.7333333333333,441.828125	924.96,309.828125 884.65625,309.828125 884.65625,411.828125 858.7333333333333,411.828125	API	CLI
+place-label	edge	L_API_CLI_0	0	848.15625	350.328125	72.359375	21
+route	L_API_Portal_0	root	App
+section	L_API_Portal_0	L_API_Portal_0_s0	977.12,226.21875	1060.7333333333333,441.828125	977.12,297.828125 1087.609375,297.828125 1087.609375,411.828125 1060.7333333333333,411.828125	API	Portal
+place-label	edge	L_API_Portal_0	0	1051.109375	350.328125	72.359375	21
+route	L_ESO_KV_0	root	root
+section	L_ESO_KV_0	L_ESO_KV_0_s0	316.8203125,126	396.953125,324.03125	316.8203125,165.03125 316.8203125,185.03125 396.953125,185.03125 396.953125,266.03125	ESO	KV
+place-label	edge	L_ESO_KV_0	0	357.953125	205.03125	77.8125	21
+route	L_KEDA_Queues_0	root	root
+section	L_KEDA_Queues_0	L_KEDA_Queues_0_s0	518.8203125,126	800.953125,338.03125	518.8203125,165.03125 518.8203125,185.03125 649.859375,185.03125 649.859375,246.03125 800.953125,246.03125 800.953125,266.03125	KEDA	Queues
+place-label	edge	L_KEDA_Queues_0	0	606.859375	205.03125	85.59375	21
+route	L_Flux_App_0	root	root
+section	L_Flux_App_0	L_Flux_App_0_s0	114.82031249999999,126	276,603.453125	114.8203125,165.03125 114.8203125,185.03125 34.6875,185.03125 34.6875,215.53125 34.6875,522.953125 34.6875,573.453125 276,573.453125	Flux	App
+place-label	edge	L_Flux_App_0	0	13.6875	348.7421875	41.265625	21

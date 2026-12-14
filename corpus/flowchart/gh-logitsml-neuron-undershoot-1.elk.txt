@@ -1,0 +1,136 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 25eeaa8e518dccfd
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	REP	root
+option	node	REP		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	REP		nodeSize.minimum	(84.265625, 0)
+option	node	REP		spacing.baseValue	24
+option	node	REP		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	REP		elk.spacing.edgeEdge	20
+option	node	REP		spacing.nodeNode	50
+option	node	REP		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	REP		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	REP		elk.layered.mergeEdges	false
+option	node	REP		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	REP		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	REP		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	REP		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	REP		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	REP		elk.algorithm	elk.layered
+option	node	REP		elk.direction	DOWN
+option	node	REP		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	REP	0	Replications	76.265625	19
+node	R0	REP	152	87
+option	node	R0		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	R1	REP	152	87
+option	node	R1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	STAGES	root
+option	node	STAGES		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	STAGES		nodeSize.minimum	(183.875, 0)
+option	node	STAGES		spacing.baseValue	24
+option	node	STAGES		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	STAGES		elk.spacing.edgeEdge	20
+option	node	STAGES		spacing.nodeNode	50
+option	node	STAGES		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	STAGES		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	STAGES		elk.layered.mergeEdges	false
+option	node	STAGES		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	STAGES		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	STAGES		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	STAGES		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	STAGES		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	STAGES		elk.algorithm	elk.layered
+option	node	STAGES		elk.direction	DOWN
+option	node	STAGES		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	STAGES	0	Stages, Gemma 4 12B base	175.875	19
+node	S0	STAGES	152	87
+option	node	S0		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	S1	STAGES	152	87
+option	node	S1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	S2	STAGES	152	87
+option	node	S2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CAT	root	152	108
+node	SETS	root	152	87
+option	node	SETS		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_CAT_SETS_0	root	CAT	SETS
+label	edge	L_CAT_SETS_0	0		0	0
+option	edge-label	L_CAT_SETS_0	0	edgeLabels.inline	true
+option	edge-label	L_CAT_SETS_0	0	edgeLabels.placement	CENTER
+edge	L_SETS_S0_0	root	SETS	S0
+label	edge	L_SETS_S0_0	0		0	0
+option	edge-label	L_SETS_S0_0	0	edgeLabels.inline	true
+option	edge-label	L_SETS_S0_0	0	edgeLabels.placement	CENTER
+edge	L_S0_S1_0	root	S0	S1
+label	edge	L_S0_S1_0	0		0	0
+option	edge-label	L_S0_S1_0	0	edgeLabels.inline	true
+option	edge-label	L_S0_S1_0	0	edgeLabels.placement	CENTER
+edge	L_S0_S2_0	root	S0	S2
+label	edge	L_S0_S2_0	0		0	0
+option	edge-label	L_S0_S2_0	0	edgeLabels.inline	true
+option	edge-label	L_S0_S2_0	0	edgeLabels.placement	CENTER
+edge	L_S0_R0_0	root	S0	R0
+label	edge	L_S0_R0_0	0		0	0
+option	edge-label	L_S0_R0_0	0	edgeLabels.inline	true
+option	edge-label	L_S0_R0_0	0	edgeLabels.placement	CENTER
+edge	L_S1_R1_0	root	S1	R1
+label	edge	L_S1_R1_0	0		0	0
+option	edge-label	L_S1_R1_0	0	edgeLabels.inline	true
+option	edge-label	L_S1_R1_0	0	edgeLabels.placement	CENTER
+edge	L_S2_R1_0	root	S2	R1
+label	edge	L_S2_R1_0	0		0	0
+option	edge-label	L_S2_R1_0	0	edgeLabels.inline	true
+option	edge-label	L_S2_R1_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1090	345
+place	REP	root	878	19.049999999999997	200	296
+place-label	node	REP	0	61.8671875	5	76.265625	19
+place	R0	REP	24	48	152	87
+place	R1	REP	24	185	152	87
+place	STAGES	root	406	12	412	321
+place-label	node	STAGES	0	118.0625	5	175.875	19
+place	S0	STAGES	24	73	152	87
+place	S1	STAGES	236	73	152	87
+place	S2	STAGES	236	210	152	87
+place	CAT	root	12	74.5	152	108
+place	SETS	root	204	85	152	87
+route	L_CAT_SETS_0	root	root
+section	L_CAT_SETS_0	L_CAT_SETS_0_s0	164,128.5	204,128.5		CAT	SETS
+place-label	edge	L_CAT_SETS_0	0	0	0	0	0
+route	L_SETS_S0_0	root	root
+section	L_SETS_S0_0	L_SETS_S0_0_s0	356,128.5	430,128.5	396,128.5	SETS	S0
+place-label	edge	L_SETS_S0_0	0	0	0	0	0
+route	L_S0_S1_0	root	STAGES
+section	L_S0_S1_0	L_S0_S1_0_s0	176,116.5	236,116.5		S0	S1
+place-label	edge	L_S0_S1_0	0	0	0	0	0
+route	L_S0_S2_0	root	STAGES
+section	L_S0_S2_0	L_S0_S2_0_s0	176,132.85	236,253.5	206,132.85 206,253.5	S0	S2
+place-label	edge	L_S0_S2_0	0	0	0	0	0
+route	L_S0_R0_0	root	root
+section	L_S0_R0_0	L_S0_R0_0_s0	582,112.15	902,110.54999999999998	612,112.15 612,72 828,72 848,72 848,110.55 868,110.54999999999998	S0	R0
+place-label	edge	L_S0_R0_0	0	0	0	0	0
+route	L_S1_R1_0	root	root
+section	L_S1_R1_0	L_S1_R1_0_s0	794,128.5	902,236.65	828,128.5 848,128.5 848,236.65000000000003 868,236.65	S1	R1
+place-label	edge	L_S1_R1_0	0	0	0	0	0
+route	L_S2_R1_0	root	root
+section	L_S2_R1_0	L_S2_R1_0_s0	794,265.5	902,258.45	828,265.5 848,265.5 848,258.45 868,258.45	S2	R1
+place-label	edge	L_S2_R1_0	0	0	0	0	0

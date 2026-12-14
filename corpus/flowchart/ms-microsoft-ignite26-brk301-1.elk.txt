@@ -1,0 +1,126 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 560fdfe8ce60a3f6
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Guest	root	152	45
+node	Service	root	152	66
+node	Knowledge	root	152	108
+node	Operations	root	152	66
+node	Workplace	root	152	87
+node	Chat	root	152	66
+node	Payroll	root	152	45
+node	Treasurer	root	152	45
+node	Human	root	152	66
+node	FinanceIQ	root	152	66
+node	Ledger	root	152	108
+node	Projection	root	152	66
+edge	L_Guest_Service_0	root	Guest	Service
+label	edge	L_Guest_Service_0	0		0	0
+option	edge-label	L_Guest_Service_0	0	edgeLabels.inline	true
+option	edge-label	L_Guest_Service_0	0	edgeLabels.placement	CENTER
+edge	L_Service_Knowledge_0	root	Service	Knowledge
+label	edge	L_Service_Knowledge_0	0		0	0
+option	edge-label	L_Service_Knowledge_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_Knowledge_0	0	edgeLabels.placement	CENTER
+edge	L_Service_Operations_0	root	Service	Operations
+label	edge	L_Service_Operations_0	0		0	0
+option	edge-label	L_Service_Operations_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_Operations_0	0	edgeLabels.placement	CENTER
+edge	L_Service_Workplace_0	root	Service	Workplace
+label	edge	L_Service_Workplace_0	0		0	0
+option	edge-label	L_Service_Workplace_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_Workplace_0	0	edgeLabels.placement	CENTER
+edge	L_Chat_Payroll_0	root	Chat	Payroll
+label	edge	L_Chat_Payroll_0	0		0	0
+option	edge-label	L_Chat_Payroll_0	0	edgeLabels.inline	true
+option	edge-label	L_Chat_Payroll_0	0	edgeLabels.placement	CENTER
+edge	L_Chat_Treasurer_0	root	Chat	Treasurer
+label	edge	L_Chat_Treasurer_0	0		0	0
+option	edge-label	L_Chat_Treasurer_0	0	edgeLabels.inline	true
+option	edge-label	L_Chat_Treasurer_0	0	edgeLabels.placement	CENTER
+edge	L_Human_Chat_0	root	Human	Chat
+label	edge	L_Human_Chat_0	0		0	0
+option	edge-label	L_Human_Chat_0	0	edgeLabels.inline	true
+option	edge-label	L_Human_Chat_0	0	edgeLabels.placement	CENTER
+edge	L_Payroll_FinanceIQ_0	root	Payroll	FinanceIQ
+label	edge	L_Payroll_FinanceIQ_0	0		0	0
+option	edge-label	L_Payroll_FinanceIQ_0	0	edgeLabels.inline	true
+option	edge-label	L_Payroll_FinanceIQ_0	0	edgeLabels.placement	CENTER
+edge	L_Treasurer_FinanceIQ_0	root	Treasurer	FinanceIQ
+label	edge	L_Treasurer_FinanceIQ_0	0		0	0
+option	edge-label	L_Treasurer_FinanceIQ_0	0	edgeLabels.inline	true
+option	edge-label	L_Treasurer_FinanceIQ_0	0	edgeLabels.placement	CENTER
+edge	L_Treasurer_Ledger_0	root	Treasurer	Ledger
+label	edge	L_Treasurer_Ledger_0	0		0	0
+option	edge-label	L_Treasurer_Ledger_0	0	edgeLabels.inline	true
+option	edge-label	L_Treasurer_Ledger_0	0	edgeLabels.placement	CENTER
+edge	L_Ledger_Projection_0	root	Ledger	Projection
+label	edge	L_Ledger_Projection_0	0		0	0
+option	edge-label	L_Ledger_Projection_0	0	edgeLabels.inline	true
+option	edge-label	L_Ledger_Projection_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	944	616.1666666666667
+place	Guest	root	12	170.5	152	45
+place	Service	root	204	160	152	66
+place	Knowledge	root	396	12	152	108
+place	Operations	root	396	160	152	66
+place	Workplace	root	396	266	152	87
+place	Chat	root	204	447.75	152	66
+place	Payroll	root	396	393	152	45
+place	Treasurer	root	396	523.5	152	45
+place	Human	root	12	447.75	152	66
+place	FinanceIQ	root	588	390.16666666666674	152	66
+place	Ledger	root	588	496.16666666666674	152	108
+place	Projection	root	780	517.1666666666667	152	66
+route	L_Guest_Service_0	root	root
+section	L_Guest_Service_0	L_Guest_Service_0_s0	164,193	204,193		Guest	Service
+place-label	edge	L_Guest_Service_0	0	0	0	0	0
+route	L_Service_Knowledge_0	root	root
+section	L_Service_Knowledge_0	L_Service_Knowledge_0_s0	356,181.5	396,66	376,181.5 376,66	Service	Knowledge
+place-label	edge	L_Service_Knowledge_0	0	0	0	0	0
+route	L_Service_Operations_0	root	root
+section	L_Service_Operations_0	L_Service_Operations_0_s0	356,193	396,193		Service	Operations
+place-label	edge	L_Service_Operations_0	0	0	0	0	0
+route	L_Service_Workplace_0	root	root
+section	L_Service_Workplace_0	L_Service_Workplace_0_s0	356,204.5	396,309.5	376,204.5 376,309.5	Service	Workplace
+place-label	edge	L_Service_Workplace_0	0	0	0	0	0
+route	L_Chat_Payroll_0	root	root
+section	L_Chat_Payroll_0	L_Chat_Payroll_0_s0	356,473.08333333333337	396,415.5	376,473.08333333333337 376,415.5	Chat	Payroll
+place-label	edge	L_Chat_Payroll_0	0	0	0	0	0
+route	L_Chat_Treasurer_0	root	root
+section	L_Chat_Treasurer_0	L_Chat_Treasurer_0_s0	356,488.41666666666674	396,546	376,488.41666666666674 376,546	Chat	Treasurer
+place-label	edge	L_Chat_Treasurer_0	0	0	0	0	0
+route	L_Human_Chat_0	root	root
+section	L_Human_Chat_0	L_Human_Chat_0_s0	164,480.75	204,480.75		Human	Chat
+place-label	edge	L_Human_Chat_0	0	0	0	0	0
+route	L_Payroll_FinanceIQ_0	root	root
+section	L_Payroll_FinanceIQ_0	L_Payroll_FinanceIQ_0_s0	548,415.5	588,415.5		Payroll	FinanceIQ
+place-label	edge	L_Payroll_FinanceIQ_0	0	0	0	0	0
+route	L_Treasurer_FinanceIQ_0	root	root
+section	L_Treasurer_FinanceIQ_0	L_Treasurer_FinanceIQ_0_s0	548,541.8333333333334	588,430.83333333333337	568,541.8333333333334 568,430.83333333333337	Treasurer	FinanceIQ
+place-label	edge	L_Treasurer_FinanceIQ_0	0	0	0	0	0
+route	L_Treasurer_Ledger_0	root	root
+section	L_Treasurer_Ledger_0	L_Treasurer_Ledger_0_s0	548,550.1666666666666	588,550.1666666666667		Treasurer	Ledger
+place-label	edge	L_Treasurer_Ledger_0	0	0	0	0	0
+route	L_Ledger_Projection_0	root	root
+section	L_Ledger_Projection_0	L_Ledger_Projection_0_s0	740,550.1666666666667	780,550.1666666666667		Ledger	Projection
+place-label	edge	L_Ledger_Projection_0	0	0	0	0	0

@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 22b3a6111865328a
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-用户-0	root	100	81
+node	entity-书签-1	root	100	81
+node	entity-标签-2	root	100	81
+node	entity-抓取快照-3	root	97.125	81
+node	entity-同步记录-4	root	97.125	81
+edge	id_entity-用户-0_entity-书签-1_0	root	entity-用户-0	entity-书签-1
+label	edge	id_entity-用户-0_entity-书签-1_0	0	保存	28.5625	21
+option	edge-label	id_entity-用户-0_entity-书签-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-用户-0_entity-书签-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-书签-1_entity-标签-2_1	root	entity-书签-1	entity-标签-2
+label	edge	id_entity-书签-1_entity-标签-2_1	0	标注	28.5625	21
+option	edge-label	id_entity-书签-1_entity-标签-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-书签-1_entity-标签-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-书签-1_entity-抓取快照-3_2	root	entity-书签-1	entity-抓取快照-3
+label	edge	id_entity-书签-1_entity-抓取快照-3_2	0	拥有	28.5625	21
+option	edge-label	id_entity-书签-1_entity-抓取快照-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-书签-1_entity-抓取快照-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-书签-1_entity-同步记录-4_3	root	entity-书签-1	entity-同步记录-4
+label	edge	id_entity-书签-1_entity-同步记录-4_3	0	产生	28.5625	21
+option	edge-label	id_entity-书签-1_entity-同步记录-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-书签-1_entity-同步记录-4_3	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	398.25	469
+place	entity-用户-0	root	150.5625	12	100	81
+place	entity-书签-1	root	150.5625	194	100	81
+place	entity-标签-2	root	12	376	100	81
+place	entity-抓取快照-3	root	152	376	97.125	81
+place	entity-同步记录-4	root	289.125	376	97.125	81
+route	id_entity-用户-0_entity-书签-1_0	root	root
+section	id_entity-用户-0_entity-书签-1_0	id_entity-用户-0_entity-书签-1_0_s0	200.5625,93	200.5625,194		entity-用户-0	entity-书签-1
+place-label	edge	id_entity-用户-0_entity-书签-1_0	0	186.0625	133	28.5625	21
+route	id_entity-书签-1_entity-标签-2_1	root	root
+section	id_entity-书签-1_entity-标签-2_1	id_entity-书签-1_entity-标签-2_1_s0	180.5625,275	62,376	180.5625,295 62,295	entity-书签-1	entity-标签-2
+place-label	edge	id_entity-书签-1_entity-标签-2_1	0	47.5	315	28.5625	21
+route	id_entity-书签-1_entity-抓取快照-3_2	root	root
+section	id_entity-书签-1_entity-抓取快照-3_2	id_entity-书签-1_entity-抓取快照-3_2_s0	200.5625,275	200.5625,376		entity-书签-1	entity-抓取快照-3
+place-label	edge	id_entity-书签-1_entity-抓取快照-3_2	0	186.0625	315	28.5625	21
+route	id_entity-书签-1_entity-同步记录-4_3	root	root
+section	id_entity-书签-1_entity-同步记录-4_3	id_entity-书签-1_entity-同步记录-4_3_s0	220.5625,275	337.6875,376	220.5625,295 337.6875,295	entity-书签-1	entity-同步记录-4
+place-label	edge	id_entity-书签-1_entity-同步记录-4_3	0	323.1875	315	28.5625	21

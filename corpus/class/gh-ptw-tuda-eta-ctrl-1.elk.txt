@@ -1,0 +1,75 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3271e989281d0080
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Agent	root	182.7421875	120
+node	EtaCtrl	root	95.59375	141
+node	Environment	root	155.1171875	156
+node	ExternalModel	root	210.7734375	141
+node	ScenarioManager	root	365.25	120
+edge	id_Agent_EtaCtrl_1	root	Agent	EtaCtrl
+label	edge	id_Agent_EtaCtrl_1	0		0	0
+option	edge-label	id_Agent_EtaCtrl_1	0	edgeLabels.inline	true
+option	edge-label	id_Agent_EtaCtrl_1	0	edgeLabels.placement	CENTER
+label	edge	id_Agent_EtaCtrl_1	1	1	18.125	28.5
+option	edge-label	id_Agent_EtaCtrl_1	1	edgeLabels.placement	HEAD
+edge	id_EtaCtrl_Environment_2	root	EtaCtrl	Environment
+label	edge	id_EtaCtrl_Environment_2	0		0	0
+option	edge-label	id_EtaCtrl_Environment_2	0	edgeLabels.inline	true
+option	edge-label	id_EtaCtrl_Environment_2	0	edgeLabels.placement	CENTER
+label	edge	id_EtaCtrl_Environment_2	1	1	18.125	28.5
+option	edge-label	id_EtaCtrl_Environment_2	1	edgeLabels.placement	TAIL
+edge	id_Environment_ExternalModel_3	root	Environment	ExternalModel
+label	edge	id_Environment_ExternalModel_3	0		0	0
+option	edge-label	id_Environment_ExternalModel_3	0	edgeLabels.inline	true
+option	edge-label	id_Environment_ExternalModel_3	0	edgeLabels.placement	CENTER
+label	edge	id_Environment_ExternalModel_3	1	1	18.125	28.5
+option	edge-label	id_Environment_ExternalModel_3	1	edgeLabels.placement	TAIL
+edge	id_Environment_ScenarioManager_4	root	Environment	ScenarioManager
+label	edge	id_Environment_ScenarioManager_4	0		0	0
+option	edge-label	id_Environment_ScenarioManager_4	0	edgeLabels.inline	true
+option	edge-label	id_Environment_ScenarioManager_4	0	edgeLabels.placement	CENTER
+label	edge	id_Environment_ScenarioManager_4	1	1	18.125	28.5
+option	edge-label	id_Environment_ScenarioManager_4	1	edgeLabels.placement	TAIL
+result
+place	root		0	0	1009.078125	325
+place	Agent	root	12	107.75	182.7421875	120
+place	EtaCtrl	root	256.8671875	97.25	95.59375	141
+place	Environment	root	414.5859375	89.75	155.1171875	156
+place	ExternalModel	root	631.828125	12	210.7734375	141
+place	ScenarioManager	root	631.828125	193	365.25	120
+route	id_Agent_EtaCtrl_1	root	root
+section	id_Agent_EtaCtrl_1	id_Agent_EtaCtrl_1_s0	194.7421875,167.75	256.8671875,167.75		Agent	EtaCtrl
+place-label	edge	id_Agent_EtaCtrl_1	0	0	0	0	0
+place-label	edge	id_Agent_EtaCtrl_1	1	234.7421875	172.75	18.125	28.5
+route	id_EtaCtrl_Environment_2	root	root
+section	id_EtaCtrl_Environment_2	id_EtaCtrl_Environment_2_s0	352.4609375,167.75	414.5859375,167.75		EtaCtrl	Environment
+place-label	edge	id_EtaCtrl_Environment_2	0	0	0	0	0
+place-label	edge	id_EtaCtrl_Environment_2	1	356.4609375	172.75	18.125	28.5
+route	id_Environment_ExternalModel_3	root	root
+section	id_Environment_ExternalModel_3	id_Environment_ExternalModel_3_s0	569.703125,145.08333333333331	631.828125,82.5	611.828125,145.08333333333331 611.828125,82.5	Environment	ExternalModel
+place-label	edge	id_Environment_ExternalModel_3	0	0	0	0	0
+place-label	edge	id_Environment_ExternalModel_3	1	573.703125	150.08333333333331	18.125	28.5
+route	id_Environment_ScenarioManager_4	root	root
+section	id_Environment_ScenarioManager_4	id_Environment_ScenarioManager_4_s0	569.703125,190.41666666666666	631.828125,253	611.828125,190.41666666666666 611.828125,253	Environment	ScenarioManager
+place-label	edge	id_Environment_ScenarioManager_4	0	0	0	0	0
+place-label	edge	id_Environment_ScenarioManager_4	1	573.703125	195.41666666666666	18.125	28.5

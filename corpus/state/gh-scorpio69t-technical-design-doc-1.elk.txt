@@ -1,0 +1,102 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ec264eaaeae99386
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	PENDING	root	136	40
+node	RUNNING	root	136	40
+node	SUCCEEDED	root	136	40
+node	RETRY_WAIT	root	136	40
+node	FAILED	root	136	40
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	PENDING
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	PENDING	RUNNING
+label	edge	edge1	0	worker claims job	123.59375	24
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	RUNNING	SUCCEEDED
+label	edge	edge2	0	vectors + metadata committed	200	48
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	RUNNING	RETRY_WAIT
+label	edge	edge3	0	transient dependency failure	200	48
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	RETRY_WAIT	RUNNING
+label	edge	edge4	0	backoff elapsed and retry budget remains	200	48
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	RUNNING	FAILED
+label	edge	edge5	0	terminal failure	104.9375	24
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	RETRY_WAIT	FAILED
+label	edge	edge6	0	retry budget exhausted	163.671875	24
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	FAILED	PENDING
+label	edge	edge7	0	manual retry creates new attempt	200	48
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	SUCCEEDED	root_end
+label	edge	edge8	0		0	0
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	915.5833333333333	594
+place	root_start	root	568.8833333333332	12	14	14
+place	PENDING	root	510.88333333333327	66	136	40
+place	RUNNING	root	374	210	136	40
+place	SUCCEEDED	root	44	398	136	40
+place	RETRY_WAIT	root	373.99999999999994	398	136	40
+place	FAILED	root	614.5833333333333	542	136	40
+place	root_end	root	102	478	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	578.8833333333332,26	578.8833333333332,66		root_start	PENDING
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	559.55,106	442,210	559.55,126 442,126	PENDING	RUNNING
+place-label	edge	edge1	0	380	146	123.59375	24
+route	edge2	root	root
+section	edge2	edge2_s0	407.2,250	112,398	407.2,270 112,270	RUNNING	SUCCEEDED
+place-label	edge	edge2	0	12	310	200	48
+route	edge3	root	root
+section	edge3	edge3_s0	430.40000000000003,250	422.66666666666663,398	430.40000000000003,290 332,290 332,378 422.66666666666663,378	RUNNING	RETRY_WAIT
+place-label	edge	edge3	0	232	310	200	48
+route	edge4	root	root
+section	edge4	edge4_s0	461.3333333333333,398	453.6,250	461.3333333333333,378 552,378 552,290 453.6,290	RETRY_WAIT	RUNNING
+place-label	edge	edge4	0	452	310	200	48
+route	edge5	root	root
+section	edge5	edge5_s0	476.8,250	682.5833333333333,542	476.8,270 682.5833333333333,270 682.5833333333333,334 682.5833333333333,490	RUNNING	FAILED
+place-label	edge	edge5	0	630.0833333333333	406	104.9375	24
+route	edge6	root	root
+section	edge6	edge6_s0	441.99999999999994,438	653.5833333333333,542	441.99999999999994,522 653.5833333333333,522	RETRY_WAIT	FAILED
+place-label	edge	edge6	0	359.99999999999994	478	163.671875	24
+route	edge7	root	root
+section	edge7	edge7_s0	711.5833333333333,542	598.2166666666667,106	711.5833333333333,522 803.5833333333333,522 803.5833333333333,490 803.5833333333333,418 803.5833333333333,230 803.5833333333333,158 803.5833333333333,126 598.2166666666667,126	FAILED	PENDING
+place-label	edge	edge7	0	703.5833333333333	310	200	48
+route	edge8	root	root
+section	edge8	edge8_s0	112,438	112,478		SUCCEEDED	root_end
+place-label	edge	edge8	0	0	0	0	0

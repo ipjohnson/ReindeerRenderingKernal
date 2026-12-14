@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6a3630b82d7724c0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-PROJECT-0	root	457.09375	159
+node	entity-COMPONENT-1	root	158.9375	159
+node	entity-DATASTORE-2	root	264.828125	79.5
+edge	id_entity-PROJECT-0_entity-COMPONENT-1_0	root	entity-PROJECT-0	entity-COMPONENT-1
+label	edge	id_entity-PROJECT-0_entity-COMPONENT-1_0	0	contains	52.15625	21
+option	edge-label	id_entity-PROJECT-0_entity-COMPONENT-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-PROJECT-0_entity-COMPONENT-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-COMPONENT-1_entity-DATASTORE-2_1	root	entity-COMPONENT-1	entity-DATASTORE-2
+label	edge	id_entity-COMPONENT-1_entity-DATASTORE-2_1	0	interacts with (None Detected)	188.3125	21
+option	edge-label	id_entity-COMPONENT-1_entity-DATASTORE-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-COMPONENT-1_entity-DATASTORE-2_1	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	481.09375	623.5
+place	entity-PROJECT-0	root	12	12	457.09375	159
+place	entity-COMPONENT-1	root	161.078125	272	158.9375	159
+place	entity-DATASTORE-2	root	108.1328125	532	264.828125	79.5
+route	id_entity-PROJECT-0_entity-COMPONENT-1_0	root	root
+section	id_entity-PROJECT-0_entity-COMPONENT-1_0	id_entity-PROJECT-0_entity-COMPONENT-1_0_s0	240.546875,171	240.546875,272		entity-PROJECT-0	entity-COMPONENT-1
+place-label	edge	id_entity-PROJECT-0_entity-COMPONENT-1_0	0	214.046875	211	52.15625	21
+route	id_entity-COMPONENT-1_entity-DATASTORE-2_1	root	root
+section	id_entity-COMPONENT-1_entity-DATASTORE-2_1	id_entity-COMPONENT-1_entity-DATASTORE-2_1_s0	240.546875,431	240.546875,532		entity-COMPONENT-1	entity-DATASTORE-2
+place-label	edge	id_entity-COMPONENT-1_entity-DATASTORE-2_1	0	146.046875	471	188.3125	21

@@ -1,0 +1,108 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8eabf9646245acb0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	NetApp	root	152	60
+node	Q1	root	258	258
+node	LocalDev	root	180.078125	96
+node	AppSP	root	152	96
+node	UserPrincipal	root	152	96
+node	AzureApp	root	152	60
+node	ManagedId	root	157.4375	96
+node	OnPremApp	root	152	132
+node	ServicePrincipal	root	152	96
+node	ArcManagedId	root	157.4375	168
+edge	L_NetApp_Q1_0	root	NetApp	Q1
+label	edge	L_NetApp_Q1_0	0		0	0
+option	edge-label	L_NetApp_Q1_0	0	edgeLabels.inline	true
+option	edge-label	L_NetApp_Q1_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_LocalDev_0	root	Q1	LocalDev
+label	edge	L_Q1_LocalDev_0	0		0	0
+option	edge-label	L_Q1_LocalDev_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_LocalDev_0	0	edgeLabels.placement	CENTER
+edge	L_LocalDev_AppSP_0	root	LocalDev	AppSP
+label	edge	L_LocalDev_AppSP_0	0		0	0
+option	edge-label	L_LocalDev_AppSP_0	0	edgeLabels.inline	true
+option	edge-label	L_LocalDev_AppSP_0	0	edgeLabels.placement	CENTER
+edge	L_LocalDev_UserPrincipal_0	root	LocalDev	UserPrincipal
+label	edge	L_LocalDev_UserPrincipal_0	0		0	0
+option	edge-label	L_LocalDev_UserPrincipal_0	0	edgeLabels.inline	true
+option	edge-label	L_LocalDev_UserPrincipal_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_AzureApp_0	root	Q1	AzureApp
+label	edge	L_Q1_AzureApp_0	0		0	0
+option	edge-label	L_Q1_AzureApp_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_AzureApp_0	0	edgeLabels.placement	CENTER
+edge	L_AzureApp_ManagedId_0	root	AzureApp	ManagedId
+label	edge	L_AzureApp_ManagedId_0	0		0	0
+option	edge-label	L_AzureApp_ManagedId_0	0	edgeLabels.inline	true
+option	edge-label	L_AzureApp_ManagedId_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_OnPremApp_0	root	Q1	OnPremApp
+label	edge	L_Q1_OnPremApp_0	0		0	0
+option	edge-label	L_Q1_OnPremApp_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_OnPremApp_0	0	edgeLabels.placement	CENTER
+edge	L_OnPremApp_ServicePrincipal_0	root	OnPremApp	ServicePrincipal
+label	edge	L_OnPremApp_ServicePrincipal_0	0		0	0
+option	edge-label	L_OnPremApp_ServicePrincipal_0	0	edgeLabels.inline	true
+option	edge-label	L_OnPremApp_ServicePrincipal_0	0	edgeLabels.placement	CENTER
+edge	L_OnPremApp_ArcManagedId_0	root	OnPremApp	ArcManagedId
+label	edge	L_OnPremApp_ArcManagedId_0	0		0	0
+option	edge-label	L_OnPremApp_ArcManagedId_0	0	edgeLabels.inline	true
+option	edge-label	L_OnPremApp_ArcManagedId_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	891.515625	736
+place	NetApp	root	12	302	152	60
+place	Q1	root	204	203	258	258
+place	LocalDev	root	502	84.41666666666669	180.078125	96
+place	AppSP	root	722.078125	12	152	96
+place	UserPrincipal	root	722.078125	148	152	96
+place	AzureApp	root	516.0390625	302	152	60
+place	ManagedId	root	722.078125	284	157.4375	96
+place	OnPremApp	root	520.71875	492.4166666666667	152	132
+place	ServicePrincipal	root	722.078125	420	152	96
+place	ArcManagedId	root	722.078125	556	157.4375	168
+route	L_NetApp_Q1_0	root	root
+section	L_NetApp_Q1_0	L_NetApp_Q1_0_s0	164,332	204,332		NetApp	Q1
+place-label	edge	L_NetApp_Q1_0	0	0	0	0	0
+route	L_Q1_LocalDev_0	root	root
+section	L_Q1_LocalDev_0	L_Q1_LocalDev_0_s0	462,272.5	502,132.41666666666669	482,272.5 482,132.41666666666669	Q1	LocalDev
+place-label	edge	L_Q1_LocalDev_0	0	0	0	0	0
+route	L_LocalDev_AppSP_0	root	root
+section	L_LocalDev_AppSP_0	L_LocalDev_AppSP_0_s0	682.078125,119.75	722.078125,60	702.078125,119.75 702.078125,60	LocalDev	AppSP
+place-label	edge	L_LocalDev_AppSP_0	0	0	0	0	0
+route	L_LocalDev_UserPrincipal_0	root	root
+section	L_LocalDev_UserPrincipal_0	L_LocalDev_UserPrincipal_0_s0	682.078125,145.08333333333337	722.078125,196	702.078125,145.08333333333337 702.078125,196	LocalDev	UserPrincipal
+place-label	edge	L_LocalDev_UserPrincipal_0	0	0	0	0	0
+route	L_Q1_AzureApp_0	root	root
+section	L_Q1_AzureApp_0	L_Q1_AzureApp_0_s0	462,332	516.0390625,332		Q1	AzureApp
+place-label	edge	L_Q1_AzureApp_0	0	0	0	0	0
+route	L_AzureApp_ManagedId_0	root	root
+section	L_AzureApp_ManagedId_0	L_AzureApp_ManagedId_0_s0	668.0390625,332	722.078125,332		AzureApp	ManagedId
+place-label	edge	L_AzureApp_ManagedId_0	0	0	0	0	0
+route	L_Q1_OnPremApp_0	root	root
+section	L_Q1_OnPremApp_0	L_Q1_OnPremApp_0_s0	462,391.5	520.71875,558.4166666666666	482,391.5 482,558.4166666666666	Q1	OnPremApp
+place-label	edge	L_Q1_OnPremApp_0	0	0	0	0	0
+route	L_OnPremApp_ServicePrincipal_0	root	root
+section	L_OnPremApp_ServicePrincipal_0	L_OnPremApp_ServicePrincipal_0_s0	672.71875,539.75	722.078125,468	702.078125,539.75 702.078125,468	OnPremApp	ServicePrincipal
+place-label	edge	L_OnPremApp_ServicePrincipal_0	0	0	0	0	0
+route	L_OnPremApp_ArcManagedId_0	root	root
+section	L_OnPremApp_ArcManagedId_0	L_OnPremApp_ArcManagedId_0_s0	672.71875,577.0833333333333	722.078125,640	702.078125,577.0833333333333 702.078125,640	OnPremApp	ArcManagedId
+place-label	edge	L_OnPremApp_ArcManagedId_0	0	0	0	0	0

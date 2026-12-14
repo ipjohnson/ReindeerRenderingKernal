@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 91302b5f4b59efda
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	CSV	root	148.1171875	198
+node	Dimensions	root	221.6171875	177
+node	CSVSettings	root	153.1640625	177
+edge	id_CSV_Dimensions_1	root	CSV	Dimensions
+label	edge	id_CSV_Dimensions_1	0		0	0
+option	edge-label	id_CSV_Dimensions_1	0	edgeLabels.inline	true
+option	edge-label	id_CSV_Dimensions_1	0	edgeLabels.placement	CENTER
+edge	id_CSV_CSVSettings_2	root	CSV	CSVSettings
+label	edge	id_CSV_CSVSettings_2	0		0	0
+option	edge-label	id_CSV_CSVSettings_2	0	edgeLabels.inline	true
+option	edge-label	id_CSV_CSVSettings_2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	438.78125	439
+place	CSV	root	162.4453125	12	148.1171875	198
+place	Dimensions	root	12	250	221.6171875	177
+place	CSVSettings	root	273.6171875	250	153.1640625	177
+route	id_CSV_Dimensions_1	root	root
+section	id_CSV_Dimensions_1	id_CSV_Dimensions_1_s0	215.15104166666669,210	122.80859375,250	215.15104166666669,230 122.80859375,230	CSV	Dimensions
+place-label	edge	id_CSV_Dimensions_1	0	0	0	0	0
+route	id_CSV_CSVSettings_2	root	root
+section	id_CSV_CSVSettings_2	id_CSV_CSVSettings_2_s0	257.85677083333337,210	350.19921875,250	257.85677083333337,230 350.19921875,230	CSV	CSVSettings
+place-label	edge	id_CSV_CSVSettings_2	0	0	0	0	0

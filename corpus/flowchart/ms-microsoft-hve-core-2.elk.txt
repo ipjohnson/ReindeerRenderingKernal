@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 137a60178e5e9a25
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	componentA	root	32	24
+node	componentB	root	32	24
+node	componentC	root	32	24
+edge	L_componentA_componentB_0	root	componentA	componentB
+label	edge	L_componentA_componentB_0	0		0	0
+option	edge-label	L_componentA_componentB_0	0	edgeLabels.inline	true
+option	edge-label	L_componentA_componentB_0	0	edgeLabels.placement	CENTER
+edge	L_componentB_componentC_0	root	componentB	componentC
+label	edge	L_componentB_componentC_0	0		0	0
+option	edge-label	L_componentB_componentC_0	0	edgeLabels.inline	true
+option	edge-label	L_componentB_componentC_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	200	48
+place	componentA	root	12	12	32	24
+place	componentB	root	84	12	32	24
+place	componentC	root	156	12	32	24
+route	L_componentA_componentB_0	root	root
+section	L_componentA_componentB_0	L_componentA_componentB_0_s0	44,24	84,24		componentA	componentB
+place-label	edge	L_componentA_componentB_0	0	0	0	0	0
+route	L_componentB_componentC_0	root	root
+section	L_componentB_componentC_0	L_componentB_componentC_0_s0	116,24	156,24		componentB	componentC
+place-label	edge	L_componentB_componentC_0	0	0	0	0	0

@@ -1,0 +1,104 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8502e6a3bce16960
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-Site-0	root	213.40625	198.75
+node	entity-SiteNodeSlice-1	root	146.5	159
+node	entity-Node-2	root	211.078125	238.5
+node	entity-GatewayPool-3	root	166.75	198.75
+node	entity-GatewayPoolNode-4	root	166.75	159
+node	entity-SitePeering-5	root	158.9375	198.75
+node	entity-SiteGatewayPoolAssignment-6	root	230.546875	198.75
+node	entity-GatewayPoolPeering-7	root	181.53125	159
+edge	id_entity-Site-0_entity-SiteNodeSlice-1_0	root	entity-Site-0	entity-SiteNodeSlice-1
+label	edge	id_entity-Site-0_entity-SiteNodeSlice-1_0	0	owns	32.6875	21
+option	edge-label	id_entity-Site-0_entity-SiteNodeSlice-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-Site-0_entity-SiteNodeSlice-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Site-0_entity-Node-2_1	root	entity-Site-0	entity-Node-2
+label	edge	id_entity-Site-0_entity-Node-2_1	0	contains	52.15625	21
+option	edge-label	id_entity-Site-0_entity-Node-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Site-0_entity-Node-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-GatewayPool-3_entity-GatewayPoolNode-4_2	root	entity-GatewayPool-3	entity-GatewayPoolNode-4
+label	edge	id_entity-GatewayPool-3_entity-GatewayPoolNode-4_2	0	contains	52.15625	21
+option	edge-label	id_entity-GatewayPool-3_entity-GatewayPoolNode-4_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-GatewayPool-3_entity-GatewayPoolNode-4_2	0	edgeLabels.placement	CENTER
+edge	id_entity-GatewayPool-3_entity-Node-2_3	root	entity-GatewayPool-3	entity-Node-2
+label	edge	id_entity-GatewayPool-3_entity-Node-2_3	0	selects	43.578125	21
+option	edge-label	id_entity-GatewayPool-3_entity-Node-2_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-GatewayPool-3_entity-Node-2_3	0	edgeLabels.placement	CENTER
+edge	id_entity-SitePeering-5_entity-Site-0_4	root	entity-SitePeering-5	entity-Site-0
+label	edge	id_entity-SitePeering-5_entity-Site-0_4	0	peers	35.03125	21
+option	edge-label	id_entity-SitePeering-5_entity-Site-0_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-SitePeering-5_entity-Site-0_4	0	edgeLabels.placement	CENTER
+edge	id_entity-SiteGatewayPoolAssignment-6_entity-Site-0_5	root	entity-SiteGatewayPoolAssignment-6	entity-Site-0
+label	edge	id_entity-SiteGatewayPoolAssignment-6_entity-Site-0_5	0	assigns	47.46875	21
+option	edge-label	id_entity-SiteGatewayPoolAssignment-6_entity-Site-0_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-SiteGatewayPoolAssignment-6_entity-Site-0_5	0	edgeLabels.placement	CENTER
+edge	id_entity-SiteGatewayPoolAssignment-6_entity-GatewayPool-3_6	root	entity-SiteGatewayPoolAssignment-6	entity-GatewayPool-3
+label	edge	id_entity-SiteGatewayPoolAssignment-6_entity-GatewayPool-3_6	0	assigns	47.46875	21
+option	edge-label	id_entity-SiteGatewayPoolAssignment-6_entity-GatewayPool-3_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-SiteGatewayPoolAssignment-6_entity-GatewayPool-3_6	0	edgeLabels.placement	CENTER
+edge	id_entity-GatewayPoolPeering-7_entity-GatewayPool-3_7	root	entity-GatewayPoolPeering-7	entity-GatewayPool-3
+label	edge	id_entity-GatewayPoolPeering-7_entity-GatewayPool-3_7	0	peers	35.03125	21
+option	edge-label	id_entity-GatewayPoolPeering-7_entity-GatewayPool-3_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-GatewayPoolPeering-7_entity-GatewayPool-3_7	0	edgeLabels.placement	CENTER
+edge	id_entity-Node-2_entity-Site-0_8	root	entity-Node-2	entity-Site-0
+label	edge	id_entity-Node-2_entity-Site-0_8	0	belongs to	64.609375	21
+option	edge-label	id_entity-Node-2_entity-Site-0_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-Node-2_entity-Site-0_8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	678.3658854166667	862
+place	entity-Site-0	root	139.25260416666669	311.75	213.40625	198.75
+place	entity-SiteNodeSlice-1	root	12	611.5	146.5	159
+place	entity-Node-2	root	198.5	611.5	211.078125	238.5
+place	entity-GatewayPool-3	root	446.728515625	311.75	166.75	198.75
+place	entity-GatewayPoolNode-4	root	480.767578125	611.5	166.75	159
+place	entity-SitePeering-5	root	15.350260416666686	12	158.9375	198.75
+place	entity-SiteGatewayPoolAssignment-6	root	214.28776041666669	12	230.546875	198.75
+place	entity-GatewayPoolPeering-7	root	484.8346354166667	51.75	181.53125	159
+route	id_entity-Site-0_entity-SiteNodeSlice-1_0	root	root
+section	id_entity-Site-0_entity-SiteNodeSlice-1_0	id_entity-Site-0_entity-SiteNodeSlice-1_0_s0	197.60416666666669,510.5	85.25,611.5	197.60416666666669,530.5 85.25,530.5	entity-Site-0	entity-SiteNodeSlice-1
+place-label	edge	id_entity-Site-0_entity-SiteNodeSlice-1_0	0	68.75	550.5	32.6875	21
+route	id_entity-Site-0_entity-Node-2_1	root	root
+section	id_entity-Site-0_entity-Node-2_1	id_entity-Site-0_entity-Node-2_1_s0	245.95572916666669,510.5	256.26953125,611.5	245.95572916666669,530.5 232.361328125,530.5 232.361328125,591.5 256.26953125,591.5	entity-Site-0	entity-Node-2
+place-label	edge	id_entity-Site-0_entity-Node-2_1	0	205.861328125	550.5	52.15625	21
+route	id_entity-GatewayPool-3_entity-GatewayPoolNode-4_2	root	root
+section	id_entity-GatewayPool-3_entity-GatewayPoolNode-4_2	id_entity-GatewayPool-3_entity-GatewayPoolNode-4_2_s0	554.5618489583333,510.5	564.142578125,611.5	554.5618489583333,530.5 564.142578125,530.5	entity-GatewayPool-3	entity-GatewayPoolNode-4
+place-label	edge	id_entity-GatewayPool-3_entity-GatewayPoolNode-4_2	0	537.642578125	550.5	52.15625	21
+route	id_entity-GatewayPool-3_entity-Node-2_3	root	root
+section	id_entity-GatewayPool-3_entity-Node-2_3	id_entity-GatewayPool-3_entity-Node-2_3_s0	505.64518229166663,510.5	351.80859375,611.5	505.64518229166663,530.5 439.53125,530.5 439.53125,591.5 351.80859375,591.5	entity-GatewayPool-3	entity-Node-2
+place-label	edge	id_entity-GatewayPool-3_entity-Node-2_3	0	417.53125	550.5	43.578125	21
+route	id_entity-SitePeering-5_entity-Site-0_4	root	root
+section	id_entity-SitePeering-5_entity-Site-0_4	id_entity-SitePeering-5_entity-Site-0_4_s0	94.81901041666669,210.75	213.72135416666669,311.75	94.81901041666669,291.75 213.72135416666669,291.75	entity-SitePeering-5	entity-Site-0
+place-label	edge	id_entity-SitePeering-5_entity-Site-0_4	0	76.81901041666669	250.75	35.03125	21
+route	id_entity-SiteGatewayPoolAssignment-6_entity-Site-0_5	root	root
+section	id_entity-SiteGatewayPoolAssignment-6_entity-Site-0_5	id_entity-SiteGatewayPoolAssignment-6_entity-Site-0_5_s0	294.47005208333337,210.75	278.1901041666667,311.75	294.4700520833333,291.75 278.1901041666667,291.75	entity-SiteGatewayPoolAssignment-6	entity-Site-0
+place-label	edge	id_entity-SiteGatewayPoolAssignment-6_entity-Site-0_5	0	270.4700520833333	250.75	47.46875	21
+route	id_entity-SiteGatewayPoolAssignment-6_entity-GatewayPool-3_6	root	root
+section	id_entity-SiteGatewayPoolAssignment-6_entity-GatewayPool-3_6	id_entity-SiteGatewayPoolAssignment-6_entity-GatewayPool-3_6_s0	364.65234375,210.75	505.64518229166663,311.75	364.65234375,230.75 368.1263020833333,230.75 368.1263020833333,291.75 505.64518229166663,291.75	entity-SiteGatewayPoolAssignment-6	entity-GatewayPool-3
+place-label	edge	id_entity-SiteGatewayPoolAssignment-6_entity-GatewayPool-3_6	0	344.1263020833333	250.75	47.46875	21
+route	id_entity-GatewayPoolPeering-7_entity-GatewayPool-3_7	root	root
+section	id_entity-GatewayPoolPeering-7_entity-GatewayPool-3_7	id_entity-GatewayPoolPeering-7_entity-GatewayPool-3_7_s0	575.6002604166666,210.75	554.5618489583333,311.75	575.6002604166666,291.75 554.5618489583333,291.75	entity-GatewayPoolPeering-7	entity-GatewayPool-3
+place-label	edge	id_entity-GatewayPoolPeering-7_entity-GatewayPool-3_7	0	557.6002604166666	250.75	35.03125	21
+route	id_entity-Node-2_entity-Site-0_8	root	root
+section	id_entity-Node-2_entity-Site-0_8	id_entity-Node-2_entity-Site-0_8_s0	304.0390625,611.5	294.3072916666667,510.5	304.0390625,591.5 310.517578125,591.5 310.517578125,530.5 294.3072916666667,530.5	entity-Node-2	entity-Site-0
+place-label	edge	id_entity-Node-2_entity-Site-0_8	0	278.017578125	550.5	64.609375	21

@@ -1,0 +1,124 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 27e75ae2f89f84f5
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	AtlasEngine	root
+option	node	AtlasEngine		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AtlasEngine		nodeSize.minimum	(141.0625, 0)
+option	node	AtlasEngine		spacing.baseValue	24
+option	node	AtlasEngine		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AtlasEngine		elk.spacing.edgeEdge	20
+option	node	AtlasEngine		spacing.nodeNode	50
+option	node	AtlasEngine		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AtlasEngine		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AtlasEngine		elk.layered.mergeEdges	false
+option	node	AtlasEngine		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AtlasEngine		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AtlasEngine		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AtlasEngine		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AtlasEngine		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	AtlasEngine	0	AtlasEngine (atlas/...)	133.0625	19
+node	AtlasEngine.cpp	AtlasEngine	160.703125	171
+node	AtlasEngine.api.cpp	AtlasEngine	155.765625	129
+node	AtlasEngine.r.cpp	AtlasEngine	152	129
+node	Backend.cpp	AtlasEngine	152	87
+node	BackendD2D.cpp	AtlasEngine	152	150
+node	BackendD3D.cpp	AtlasEngine	152	129
+node	Renderer	root	154.171875	192
+node	RenderEngineBase	root	299.46875	78
+node	GdiEngine	root	152	45
+edge	L_Renderer_RenderEngineBase_0	root	Renderer	RenderEngineBase
+label	edge	L_Renderer_RenderEngineBase_0	0		0	0
+option	edge-label	L_Renderer_RenderEngineBase_0	0	edgeLabels.inline	true
+option	edge-label	L_Renderer_RenderEngineBase_0	0	edgeLabels.placement	CENTER
+edge	L_RenderEngineBase_GdiEngine_0	root	RenderEngineBase	GdiEngine
+label	edge	L_RenderEngineBase_GdiEngine_0	0	extends	49.046875	21
+option	edge-label	L_RenderEngineBase_GdiEngine_0	0	edgeLabels.inline	true
+option	edge-label	L_RenderEngineBase_GdiEngine_0	0	edgeLabels.placement	CENTER
+edge	L_Renderer_AtlasEngine_0	root	Renderer	AtlasEngine
+label	edge	L_Renderer_AtlasEngine_0	0		0	0
+option	edge-label	L_Renderer_AtlasEngine_0	0	edgeLabels.inline	true
+option	edge-label	L_Renderer_AtlasEngine_0	0	edgeLabels.placement	CENTER
+edge	L_AtlasEngine.cpp_AtlasEngine.api.cpp_0	root	AtlasEngine.cpp	AtlasEngine.api.cpp
+label	edge	L_AtlasEngine.cpp_AtlasEngine.api.cpp_0	0		0	0
+option	edge-label	L_AtlasEngine.cpp_AtlasEngine.api.cpp_0	0	edgeLabels.inline	true
+option	edge-label	L_AtlasEngine.cpp_AtlasEngine.api.cpp_0	0	edgeLabels.placement	CENTER
+edge	L_AtlasEngine.cpp_AtlasEngine.r.cpp_0	root	AtlasEngine.cpp	AtlasEngine.r.cpp
+label	edge	L_AtlasEngine.cpp_AtlasEngine.r.cpp_0	0		0	0
+option	edge-label	L_AtlasEngine.cpp_AtlasEngine.r.cpp_0	0	edgeLabels.inline	true
+option	edge-label	L_AtlasEngine.cpp_AtlasEngine.r.cpp_0	0	edgeLabels.placement	CENTER
+edge	L_AtlasEngine.r.cpp_BackendD2D.cpp_0	root	AtlasEngine.r.cpp	BackendD2D.cpp
+label	edge	L_AtlasEngine.r.cpp_BackendD2D.cpp_0	0		0	0
+option	edge-label	L_AtlasEngine.r.cpp_BackendD2D.cpp_0	0	edgeLabels.inline	true
+option	edge-label	L_AtlasEngine.r.cpp_BackendD2D.cpp_0	0	edgeLabels.placement	CENTER
+edge	L_AtlasEngine.r.cpp_BackendD3D.cpp_0	root	AtlasEngine.r.cpp	BackendD3D.cpp
+label	edge	L_AtlasEngine.r.cpp_BackendD3D.cpp_0	0		0	0
+option	edge-label	L_AtlasEngine.r.cpp_BackendD3D.cpp_0	0	edgeLabels.inline	true
+option	edge-label	L_AtlasEngine.r.cpp_BackendD3D.cpp_0	0	edgeLabels.placement	CENTER
+edge	L_BackendD2D.cpp_Backend.cpp_0	root	BackendD2D.cpp	Backend.cpp
+label	edge	L_BackendD2D.cpp_Backend.cpp_0	0		0	0
+option	edge-label	L_BackendD2D.cpp_Backend.cpp_0	0	edgeLabels.inline	true
+option	edge-label	L_BackendD2D.cpp_Backend.cpp_0	0	edgeLabels.placement	CENTER
+edge	L_BackendD3D.cpp_Backend.cpp_0	root	BackendD3D.cpp	Backend.cpp
+label	edge	L_BackendD3D.cpp_Backend.cpp_0	0		0	0
+option	edge-label	L_BackendD3D.cpp_Backend.cpp_0	0	edgeLabels.inline	true
+option	edge-label	L_BackendD3D.cpp_Backend.cpp_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	870.234375	1191
+place	AtlasEngine	root	351.46875	244	506.765625	789
+place-label	node	AtlasEngine	0	186.8515625	5	133.0625	19
+place	AtlasEngine.cpp	AtlasEngine	123.47265625	48	160.703125	171
+place	AtlasEngine.api.cpp	AtlasEngine	24	279	155.765625	129
+place	AtlasEngine.r.cpp	AtlasEngine	229.765625	279	152	129
+place	Backend.cpp	AtlasEngine	229.765625	678	152	87
+place	BackendD2D.cpp	AtlasEngine	330.765625	468	152	150
+place	BackendD3D.cpp	AtlasEngine	128.765625	478.5	152	129
+place	Renderer	root	306.20703125	12	154.171875	192
+place	RenderEngineBase	root	12	599.5	299.46875	78
+place	GdiEngine	root	85.734375	1134	152	45
+route	L_Renderer_RenderEngineBase_0	root	root
+section	L_Renderer_RenderEngineBase_0	L_Renderer_RenderEngineBase_0_s0	360.9309895833333,204	161.734375,599.5	360.9309895833333,224 161.734375,224	Renderer	RenderEngineBase
+place-label	edge	L_Renderer_RenderEngineBase_0	0	0	0	0	0
+route	L_RenderEngineBase_GdiEngine_0	root	root
+section	L_RenderEngineBase_GdiEngine_0	L_RenderEngineBase_GdiEngine_0_s0	161.734375,677.5	161.734375,1134		RenderEngineBase	GdiEngine
+place-label	edge	L_RenderEngineBase_GdiEngine_0	0	136.734375	1073	49.046875	21
+route	L_Renderer_AtlasEngine_0	root	root
+section	L_Renderer_AtlasEngine_0	L_Renderer_AtlasEngine_0_s0	405.65494791666663,204	604.8515625,244	405.65494791666663,224 604.8515625,224	Renderer	AtlasEngine
+place-label	edge	L_Renderer_AtlasEngine_0	0	0	0	0	0
+route	L_AtlasEngine.cpp_AtlasEngine.api.cpp_0	root	AtlasEngine
+section	L_AtlasEngine.cpp_AtlasEngine.api.cpp_0	L_AtlasEngine.cpp_AtlasEngine.api.cpp_0_s0	180.64036458333334,219	101.88281249999999,279	180.64036458333334,249 101.88281249999999,249	AtlasEngine.cpp	AtlasEngine.api.cpp
+place-label	edge	L_AtlasEngine.cpp_AtlasEngine.api.cpp_0	0	0	0	0	0
+route	L_AtlasEngine.cpp_AtlasEngine.r.cpp_0	root	AtlasEngine
+section	L_AtlasEngine.cpp_AtlasEngine.r.cpp_0	L_AtlasEngine.cpp_AtlasEngine.r.cpp_0_s0	227.00807291666666,219	305.765625,279	227.00807291666666,249 305.765625,249	AtlasEngine.cpp	AtlasEngine.r.cpp
+place-label	edge	L_AtlasEngine.cpp_AtlasEngine.r.cpp_0	0	0	0	0	0
+route	L_AtlasEngine.r.cpp_BackendD2D.cpp_0	root	AtlasEngine
+section	L_AtlasEngine.r.cpp_BackendD2D.cpp_0	L_AtlasEngine.r.cpp_BackendD2D.cpp_0_s0	327.4989583333333,408	406.765625,468	327.4989583333333,438 406.765625,438	AtlasEngine.r.cpp	BackendD2D.cpp
+place-label	edge	L_AtlasEngine.r.cpp_BackendD2D.cpp_0	0	0	0	0	0
+route	L_AtlasEngine.r.cpp_BackendD3D.cpp_0	root	AtlasEngine
+section	L_AtlasEngine.r.cpp_BackendD3D.cpp_0	L_AtlasEngine.r.cpp_BackendD3D.cpp_0_s0	284.03229166666665,408	204.76562499999997,478.5	284.03229166666665,438 204.76562499999997,438	AtlasEngine.r.cpp	BackendD3D.cpp
+place-label	edge	L_AtlasEngine.r.cpp_BackendD3D.cpp_0	0	0	0	0	0
+route	L_BackendD2D.cpp_Backend.cpp_0	root	AtlasEngine
+section	L_BackendD2D.cpp_Backend.cpp_0	L_BackendD2D.cpp_Backend.cpp_0_s0	406.765625,618	327.4989583333333,678	406.765625,648 327.4989583333333,648	BackendD2D.cpp	Backend.cpp
+place-label	edge	L_BackendD2D.cpp_Backend.cpp_0	0	0	0	0	0
+route	L_BackendD3D.cpp_Backend.cpp_0	root	AtlasEngine
+section	L_BackendD3D.cpp_Backend.cpp_0	L_BackendD3D.cpp_Backend.cpp_0_s0	204.76562499999997,607.5	284.03229166666665,678	204.76562499999997,648 284.03229166666665,648	BackendD3D.cpp	Backend.cpp
+place-label	edge	L_BackendD3D.cpp_Backend.cpp_0	0	0	0	0	0

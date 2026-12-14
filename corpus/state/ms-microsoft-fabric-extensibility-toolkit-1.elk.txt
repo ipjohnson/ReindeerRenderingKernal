@@ -1,0 +1,61 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 96da658434bc3469
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	EmptyView	root	136	37
+node	DefaultView	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	EmptyView
+label	edge	edge0	0	New Item Created	112.828125	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	EmptyView	DefaultView
+label	edge	edge1	0	User Clicks Start	104.234375	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	DefaultView	EmptyView
+label	edge	edge2	0	Reset/Clear	73.921875	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	DefaultView	root_end
+label	edge	edge3	0	Item Saved	70.828125	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	222.15625	429
+place	root_start	root	108.86718749999999	12	14	14
+place	EmptyView	root	50.86718749999999	127	136	37
+place	DefaultView	root	50.86718749999999	265	136	37
+place	root_end	root	108.86718749999999	403	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	118.86718749999999,26	118.86718749999999,127		root_start	EmptyView
+place-label	edge	edge0	0	62.36718749999999	66	112.828125	21
+route	edge1	root	root
+section	edge1	edge1_s0	99.53385416666667,164	99.53385416666667,265	99.53385416666667,184 64.5,184 64.5,245 99.53385416666667,245	EmptyView	DefaultView
+place-label	edge	edge1	0	12	204	104.234375	21
+route	edge2	root	root
+section	edge2	edge2_s0	138.20052083333331,265	138.20052083333331,164	138.20052083333331,245 173.234375,245 173.234375,184 138.20052083333331,184	DefaultView	EmptyView
+place-label	edge	edge2	0	136.234375	204	73.921875	21
+route	edge3	root	root
+section	edge3	edge3_s0	118.86718749999999,302	118.86718749999999,403		DefaultView	root_end
+place-label	edge	edge3	0	83.36718749999999	342	70.828125	21

@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e23f5a6434cd9aff
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Role	root	74.609375	102
+node	RoleProperties	root	193.65625	135
+node	StudentProperties	root	161.7265625	135
+node	TutorProperties	root	166.5078125	135
+node	TeacherProperties	root	169.78125	135
+node	MarkerProperties	root	181.1796875	135
+edge	id_Role_RoleProperties_1	root	Role	RoleProperties
+label	edge	id_Role_RoleProperties_1	0		0	0
+option	edge-label	id_Role_RoleProperties_1	0	edgeLabels.inline	true
+option	edge-label	id_Role_RoleProperties_1	0	edgeLabels.placement	CENTER
+edge	id_Role_StudentProperties_2	root	Role	StudentProperties
+label	edge	id_Role_StudentProperties_2	0	Student	48.265625	21
+option	edge-label	id_Role_StudentProperties_2	0	edgeLabels.inline	true
+option	edge-label	id_Role_StudentProperties_2	0	edgeLabels.placement	CENTER
+edge	id_Role_TutorProperties_3	root	Role	TutorProperties
+label	edge	id_Role_TutorProperties_3	0	Tutor	32.15625	21
+option	edge-label	id_Role_TutorProperties_3	0	edgeLabels.inline	true
+option	edge-label	id_Role_TutorProperties_3	0	edgeLabels.placement	CENTER
+edge	id_Role_TeacherProperties_4	root	Role	TeacherProperties
+label	edge	id_Role_TeacherProperties_4	0	Teacher	49.8125	21
+option	edge-label	id_Role_TeacherProperties_4	0	edgeLabels.inline	true
+option	edge-label	id_Role_TeacherProperties_4	0	edgeLabels.placement	CENTER
+edge	id_Role_MarkerProperties_5	root	Role	MarkerProperties
+label	edge	id_Role_MarkerProperties_5	0	Marker	43.5625	21
+option	edge-label	id_Role_MarkerProperties_5	0	edgeLabels.inline	true
+option	edge-label	id_Role_MarkerProperties_5	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1000.48828125	496
+place	Role	root	436.96875	12	74.609375	102
+place	RoleProperties	root	12	174	193.65625	135
+place	StudentProperties	root	189.29296875	349	161.7265625	135
+place	TutorProperties	root	391.01953125	349	166.5078125	135
+place	TeacherProperties	root	597.52734375	349	169.78125	135
+place	MarkerProperties	root	807.30859375	349	181.1796875	135
+route	id_Role_RoleProperties_1	root	root
+section	id_Role_RoleProperties_1	id_Role_RoleProperties_1_s0	456.0703125,114	108.828125,174	456.0703125,134 108.828125,134	Role	RoleProperties
+place-label	edge	id_Role_RoleProperties_1	0	0	0	0	0
+route	id_Role_StudentProperties_2	root	root
+section	id_Role_StudentProperties_2	id_Role_StudentProperties_2_s0	465.171875,114	270.15625,349	465.171875,154 270.15625,154	Role	StudentProperties
+place-label	edge	id_Role_StudentProperties_2	0	245.65625	231	48.265625	21
+route	id_Role_TutorProperties_3	root	root
+section	id_Role_TutorProperties_3	id_Role_TutorProperties_3_s0	474.2734375,114	474.2734375,349		Role	TutorProperties
+place-label	edge	id_Role_TutorProperties_3	0	457.7734375	231	32.15625	21
+route	id_Role_TeacherProperties_4	root	root
+section	id_Role_TeacherProperties_4	id_Role_TeacherProperties_4_s0	483.375,114	682.41796875,349	483.375,154 682.41796875,154	Role	TeacherProperties
+place-label	edge	id_Role_TeacherProperties_4	0	657.41796875	231	49.8125	21
+route	id_Role_MarkerProperties_5	root	root
+section	id_Role_MarkerProperties_5	id_Role_MarkerProperties_5_s0	492.4765625,114	897.8984375,349	492.4765625,134 897.8984375,134	Role	MarkerProperties
+place-label	edge	id_Role_MarkerProperties_5	0	875.8984375	231	43.5625	21

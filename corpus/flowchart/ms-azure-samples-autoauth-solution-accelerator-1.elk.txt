@@ -1,0 +1,117 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d7a6155ab89972e2
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	A	root	168.71875	45
+node	B	root	162.71875	45
+node	C	root	152	45
+node	D	root	159.359375	45
+node	E	root	171.3125	45
+node	F	root	152	45
+node	G	root	171.3125	45
+node	H	root	152	45
+node	I	root	152	45
+node	J	root	175.203125	66
+node	K	root	175.203125	66
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_A_C_0	root	A	C
+label	edge	L_A_C_0	0		0	0
+option	edge-label	L_A_C_0	0	edgeLabels.inline	true
+option	edge-label	L_A_C_0	0	edgeLabels.placement	CENTER
+edge	L_A_D_0	root	A	D
+label	edge	L_A_D_0	0		0	0
+option	edge-label	L_A_D_0	0	edgeLabels.inline	true
+option	edge-label	L_A_D_0	0	edgeLabels.placement	CENTER
+edge	L_B_E_0	root	B	E
+label	edge	L_B_E_0	0		0	0
+option	edge-label	L_B_E_0	0	edgeLabels.inline	true
+option	edge-label	L_B_E_0	0	edgeLabels.placement	CENTER
+edge	L_B_F_0	root	B	F
+label	edge	L_B_F_0	0		0	0
+option	edge-label	L_B_F_0	0	edgeLabels.inline	true
+option	edge-label	L_B_F_0	0	edgeLabels.placement	CENTER
+edge	L_C_G_0	root	C	G
+label	edge	L_C_G_0	0		0	0
+option	edge-label	L_C_G_0	0	edgeLabels.inline	true
+option	edge-label	L_C_G_0	0	edgeLabels.placement	CENTER
+edge	L_C_H_0	root	C	H
+label	edge	L_C_H_0	0		0	0
+option	edge-label	L_C_H_0	0	edgeLabels.inline	true
+option	edge-label	L_C_H_0	0	edgeLabels.placement	CENTER
+edge	L_C_I_0	root	C	I
+label	edge	L_C_I_0	0		0	0
+option	edge-label	L_C_I_0	0	edgeLabels.inline	true
+option	edge-label	L_C_I_0	0	edgeLabels.placement	CENTER
+edge	L_D_J_0	root	D	J
+label	edge	L_D_J_0	0		0	0
+option	edge-label	L_D_J_0	0	edgeLabels.inline	true
+option	edge-label	L_D_J_0	0	edgeLabels.placement	CENTER
+edge	L_D_K_0	root	D	K
+label	edge	L_D_K_0	0		0	0
+option	edge-label	L_D_K_0	0	edgeLabels.inline	true
+option	edge-label	L_D_K_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1413.03125	260
+place	A	root	618.265625	12	168.71875	45
+place	B	root	117.12499999999997	97	162.71875	45
+place	C	root	626.625	97	152	45
+place	D	root	1126.1484375	97	159.359375	45
+place	E	root	12	182	171.3125	45
+place	F	root	223.3125	182	152	45
+place	G	root	415.3125	182	171.3125	45
+place	H	root	626.625	182	152	45
+place	I	root	818.625	182	152	45
+place	J	root	1010.625	182	175.203125	66
+place	K	root	1225.828125	182	175.203125	66
+route	L_A_B_0	root	root
+section	L_A_B_0	L_A_B_0_s0	665.4453125,57	198.48437499999997,97	665.4453125,77 198.48437499999997,77	A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_A_C_0	root	root
+section	L_A_C_0	L_A_C_0_s0	702.625,57	702.625,97		A	C
+place-label	edge	L_A_C_0	0	0	0	0	0
+route	L_A_D_0	root	root
+section	L_A_D_0	L_A_D_0_s0	739.8046875,57	1205.828125,97	739.8046875,77 1205.828125,77	A	D
+place-label	edge	L_A_D_0	0	0	0	0	0
+route	L_B_E_0	root	root
+section	L_B_E_0	L_B_E_0_s0	174.69791666666663,142	97.65625,182	174.69791666666663,162 97.65625,162	B	E
+place-label	edge	L_B_E_0	0	0	0	0	0
+route	L_B_F_0	root	root
+section	L_B_F_0	L_B_F_0_s0	222.27083333333331,142	299.3125,182	222.27083333333331,162 299.3125,162	B	F
+place-label	edge	L_B_F_0	0	0	0	0	0
+route	L_C_G_0	root	root
+section	L_C_G_0	L_C_G_0_s0	669.625,142	500.96875,182	669.625,162 500.96875,162	C	G
+place-label	edge	L_C_G_0	0	0	0	0	0
+route	L_C_H_0	root	root
+section	L_C_H_0	L_C_H_0_s0	702.625,142	702.625,182		C	H
+place-label	edge	L_C_H_0	0	0	0	0	0
+route	L_C_I_0	root	root
+section	L_C_I_0	L_C_I_0_s0	735.625,142	894.625,182	735.625,162 894.625,162	C	I
+place-label	edge	L_C_I_0	0	0	0	0	0
+route	L_D_J_0	root	root
+section	L_D_J_0	L_D_J_0_s0	1182.6015625,142	1098.2265625,182	1182.6015625,162 1098.2265625,162	D	J
+place-label	edge	L_D_J_0	0	0	0	0	0
+route	L_D_K_0	root	root
+section	L_D_K_0	L_D_K_0_s0	1229.0546875,142	1313.4296875,182	1229.0546875,162 1313.4296875,162	D	K
+place-label	edge	L_D_K_0	0	0	0	0	0

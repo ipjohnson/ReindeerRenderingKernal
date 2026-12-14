@@ -1,0 +1,151 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e9ad8d40fd379872
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	AdminCache	root
+option	node	AdminCache		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AdminCache		nodeSize.minimum	(93.6875, 0)
+option	node	AdminCache		spacing.baseValue	24
+option	node	AdminCache		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AdminCache		elk.spacing.edgeEdge	20
+option	node	AdminCache		spacing.nodeNode	50
+option	node	AdminCache		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AdminCache		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AdminCache		elk.layered.mergeEdges	false
+option	node	AdminCache		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AdminCache		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AdminCache		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AdminCache		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AdminCache		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AdminCache		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AdminCache	0	后台查询缓存	85.6875	19
+node	AC1	AdminCache	168.1875	45
+option	node	AC1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AC2	AdminCache	180.640625	45
+option	node	AC2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	DEL	AdminCache	152	45
+node	GWCache	root
+option	node	GWCache		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	GWCache		nodeSize.minimum	(174.859375, 0)
+option	node	GWCache		spacing.baseValue	24
+option	node	GWCache		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	GWCache		elk.spacing.edgeEdge	20
+option	node	GWCache		spacing.nodeNode	50
+option	node	GWCache		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	GWCache		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	GWCache		elk.layered.mergeEdges	false
+option	node	GWCache		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	GWCache		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	GWCache		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	GWCache		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	GWCache		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	GWCache		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	GWCache	0	LHORGW 运行时配置缓存	166.859375	19
+node	L1	GWCache	152	66
+option	node	L1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	L2	GWCache	152	66
+node	L3	GWCache	159.625	66
+node	LOCK	GWCache	152	66
+node	STALE	GWCache	152	45
+node	Query	root	152	45
+option	node	Query		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AdminAPI	root	152	45
+option	node	AdminAPI		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_L1_L2_0	root	L1	L2
+label	edge	L_L1_L2_0	0		0	0
+option	edge-label	L_L1_L2_0	0	edgeLabels.inline	true
+option	edge-label	L_L1_L2_0	0	edgeLabels.placement	CENTER
+edge	L_L2_L3_0	root	L2	L3
+label	edge	L_L2_L3_0	0		0	0
+option	edge-label	L_L2_L3_0	0	edgeLabels.inline	true
+option	edge-label	L_L2_L3_0	0	edgeLabels.placement	CENTER
+edge	L_LOCK_L3_0	root	LOCK	L3
+label	edge	L_LOCK_L3_0	0		0	0
+option	edge-label	L_LOCK_L3_0	0	edgeLabels.inline	true
+option	edge-label	L_LOCK_L3_0	0	edgeLabels.placement	CENTER
+edge	L_STALE_L2_0	root	STALE	L2
+label	edge	L_STALE_L2_0	0		0	0
+option	edge-label	L_STALE_L2_0	0	edgeLabels.inline	true
+option	edge-label	L_STALE_L2_0	0	edgeLabels.placement	CENTER
+edge	L_Query_L1_0	root	Query	L1
+label	edge	L_Query_L1_0	0		0	0
+option	edge-label	L_Query_L1_0	0	edgeLabels.inline	true
+option	edge-label	L_Query_L1_0	0	edgeLabels.placement	CENTER
+edge	L_AdminAPI_AC1_0	root	AdminAPI	AC1
+label	edge	L_AdminAPI_AC1_0	0		0	0
+option	edge-label	L_AdminAPI_AC1_0	0	edgeLabels.inline	true
+option	edge-label	L_AdminAPI_AC1_0	0	edgeLabels.placement	CENTER
+edge	L_AdminAPI_AC2_0	root	AdminAPI	AC2
+label	edge	L_AdminAPI_AC2_0	0		0	0
+option	edge-label	L_AdminAPI_AC2_0	0	edgeLabels.inline	true
+option	edge-label	L_AdminAPI_AC2_0	0	edgeLabels.placement	CENTER
+edge	L_DEL_AC1_0	root	DEL	AC1
+label	edge	L_DEL_AC1_0	0		0	0
+option	edge-label	L_DEL_AC1_0	0	edgeLabels.inline	true
+option	edge-label	L_DEL_AC1_0	0	edgeLabels.placement	CENTER
+edge	L_DEL_AC2_0	root	DEL	AC2
+label	edge	L_DEL_AC2_0	0		0	0
+option	edge-label	L_DEL_AC2_0	0	edgeLabels.inline	true
+option	edge-label	L_DEL_AC2_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	857.625	592.85
+place	AdminCache	root	214	358.75	440.640625	222.1
+place-label	node	AdminCache	0	177.4765625	5	85.6875	19
+place	AC1	AdminCache	236	53.3	168.1875	45
+place	AC2	AdminCache	236	148.3	180.640625	45
+place	DEL	AdminCache	24	100.8	152	45
+place	GWCache	root	214	12	631.625	306.75
+place-label	node	GWCache	0	232.3828125	5	166.859375	19
+place	L1	GWCache	24	216.75	152	66
+place	L2	GWCache	236	164	152	66
+place	L3	GWCache	448	106	159.625	66
+place	LOCK	GWCache	236	48	152	66
+place	STALE	GWCache	24	121.75	152	45
+place	Query	root	12	239.25	152	45
+place	AdminAPI	root	12	459.29999999999995	152	45
+route	L_L1_L2_0	root	GWCache
+section	L_L1_L2_0	L_L1_L2_0_s0	176,249.75	236,204.4	206,249.75 206,204.4	L1	L2
+place-label	edge	L_L1_L2_0	0	0	0	0	0
+route	L_L2_L3_0	root	GWCache
+section	L_L2_L3_0	L_L2_L3_0_s0	388,197	448,146.4	418,197 418,146.4	L2	L3
+place-label	edge	L_L2_L3_0	0	0	0	0	0
+route	L_LOCK_L3_0	root	GWCache
+section	L_LOCK_L3_0	L_LOCK_L3_0_s0	388,81	448,131.6	418,81 418,131.6	LOCK	L3
+place-label	edge	L_LOCK_L3_0	0	0	0	0	0
+route	L_STALE_L2_0	root	GWCache
+section	L_STALE_L2_0	L_STALE_L2_0_s0	176,144.25	236,189.6	206,144.25 206,189.6	STALE	L2
+place-label	edge	L_STALE_L2_0	0	0	0	0	0
+route	L_Query_L1_0	root	root
+section	L_Query_L1_0	L_Query_L1_0_s0	164,261.75	238,261.75	204,261.75	Query	L1
+place-label	edge	L_Query_L1_0	0	0	0	0	0
+route	L_AdminAPI_AC1_0	root	root
+section	L_AdminAPI_AC1_0	L_AdminAPI_AC1_0_s0	164,477.63333333333327	450,430.65	184,477.63333333333327 184,418.75 204,418.75 420,418.75 420,430.65	AdminAPI	AC1
+place-label	edge	L_AdminAPI_AC1_0	0	0	0	0	0
+route	L_AdminAPI_AC2_0	root	root
+section	L_AdminAPI_AC2_0	L_AdminAPI_AC2_0_s0	164,485.96666666666664	450,533.45	184,485.96666666666664 184,544.8499999999999 204,544.8499999999999 420,544.8499999999999 420,533.45	AdminAPI	AC2
+place-label	edge	L_AdminAPI_AC2_0	0	0	0	0	0
+route	L_DEL_AC1_0	root	AdminCache
+section	L_DEL_AC1_0	L_DEL_AC1_0_s0	176,119.39999999999999	236,79.7	206,119.39999999999999 206,79.7	DEL	AC1
+place-label	edge	L_DEL_AC1_0	0	0	0	0	0
+route	L_DEL_AC2_0	root	AdminCache
+section	L_DEL_AC2_0	L_DEL_AC2_0_s0	176,127.2	236,166.89999999999998	206,127.2 206,166.89999999999998	DEL	AC2
+place-label	edge	L_DEL_AC2_0	0	0	0	0	0

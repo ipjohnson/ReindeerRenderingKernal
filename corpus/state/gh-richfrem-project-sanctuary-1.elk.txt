@@ -1,0 +1,154 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8de80a6b8ceb19ff
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	ChooseModel	root	136	37
+node	Dataset	root	136	37
+node	Compute	root
+option	node	Compute		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Compute		nodeSize.minimum	(64.8125, 0)
+option	node	Compute		spacing.baseValue	24
+option	node	Compute		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Compute		elk.spacing.edgeEdge	20
+option	node	Compute		spacing.nodeNode	50
+option	node	Compute		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Compute		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Compute		elk.layered.mergeEdges	false
+option	node	Compute		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Compute		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Compute		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Compute		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Compute		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Compute		elk.algorithm	elk.layered
+option	node	Compute		elk.direction	DOWN
+option	node	Compute		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	Compute	0	Compute	56.8125	19
+node	Compute_start	Compute	14	14
+node	Local	Compute	136	37
+node	Colab	Compute	136	37
+node	Train	root	136	37
+node	Export	root	136	37
+node	Evaluate	root	136	37
+node	Teardown	root	136	37
+node	Publish	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	ChooseModel
+label	edge	edge0	0	forge_config.yaml (base_model, profile)	200	42
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	ChooseModel	Dataset
+label	edge	edge1	0	forge_dataset_builder.py	153.34375	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Dataset	Compute
+label	edge	edge2	0		0	0
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Compute_start	Local
+label	edge	edge3	0	WSL2/CUDA	81.6875	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Compute_start	Colab
+label	edge	edge4	0	colab-gpu-offload allocate/install/upload	200	42
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Compute	Train
+label	edge	edge5	0	train.py --stage train (smoke first)	200	42
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Train	Export
+label	edge	edge6	0	train.py --stage merge|gguf	167.84375	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Export	Evaluate
+label	edge	edge7	0	vLLM serve --lora, query base vs LoRA	200	42
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Evaluate	Train
+label	edge	edge8	0	regressions	72.375	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Evaluate	Teardown
+label	edge	edge9	0	colab stop	63.828125	21
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	Teardown	Publish
+label	edge	edge10	0	generate_modelfile.py + managing-huggingface-assets	200	42
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	Publish	root_end
+label	edge	edge11	0		0	0
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	426	1443
+place	root_start	root	203	12	14	14
+place	ChooseModel	root	145	148	136	37
+place	Dataset	root	145	286	136	37
+place	Compute	root	12	363	402	261
+place-label	node	Compute	0	172.59375	5	56.8125	19
+place	Compute_start	Compute	178	48	14	14
+place	Local	Compute	24	200	136	37
+place	Colab	Compute	210	200	136	37
+place	Train	root	145	746	136	37
+place	Export	root	72.75	884	136	37
+place	Evaluate	root	145	1043	136	37
+place	Teardown	root	145	1181	136	37
+place	Publish	root	145	1340	136	37
+place	root_end	root	203	1417	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	213,26	213,148		root_start	ChooseModel
+place-label	edge	edge0	0	113	66	200	42
+route	edge1	root	root
+section	edge1	edge1_s0	213,185	213,286		ChooseModel	Dataset
+place-label	edge	edge1	0	136	225	153.34375	21
+route	edge2	root	root
+section	edge2	edge2_s0	213,323	213,363		Dataset	Compute
+place-label	edge	edge2	0	0	0	0	0
+route	edge3	root	Compute
+section	edge3	edge3_s0	186.26666666666668,62	92,200	186.26666666666668,104 92,104	Compute_start	Local
+place-label	edge	edge3	0	51	144.5	81.6875	21
+route	edge4	root	Compute
+section	edge4	edge4_s0	183.73333333333335,62	278,200	183.73333333333335,92 278,92	Compute_start	Colab
+place-label	edge	edge4	0	178	134	200	42
+route	edge5	root	root
+section	edge5	edge5_s0	213,624	213,746		Compute	Train
+place-label	edge	edge5	0	113	664	200	42
+route	edge6	root	root
+section	edge6	edge6_s0	193.66666666666669,783	140.75,884	193.66666666666669,803 140.75,803	Train	Export
+place-label	edge	edge6	0	56.75000000000001	823	167.84375	21
+route	edge7	root	root
+section	edge7	edge7_s0	140.75,921	193.66666666666669,1043	140.75,1023 193.66666666666669,1023	Export	Evaluate
+place-label	edge	edge7	0	40.75000000000001	961	200	42
+route	edge8	root	root
+section	edge8	edge8_s0	232.33333333333334,1043	232.33333333333334,783	232.33333333333334,1023 285.25,1023 285.25,982 285.25,833.5 285.25,803 232.33333333333334,803	Evaluate	Train
+place-label	edge	edge8	0	248.75	892	72.375	21
+route	edge9	root	root
+section	edge9	edge9_s0	213,1080	213,1181		Evaluate	Teardown
+place-label	edge	edge9	0	181	1120	63.828125	21
+route	edge10	root	root
+section	edge10	edge10_s0	213,1218	213,1340		Teardown	Publish
+place-label	edge	edge10	0	113	1258	200	42
+route	edge11	root	root
+section	edge11	edge11_s0	213,1377	213,1417		Publish	root_end
+place-label	edge	edge11	0	0	0	0	0

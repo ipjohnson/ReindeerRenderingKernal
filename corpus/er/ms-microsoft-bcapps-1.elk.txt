@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 9e1e7e24cb999158
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-SHOP-0	root	100	81
+node	entity-SYNCHRONIZATION_INFO-1	root	215.53125	81
+node	entity-SHOP_LOCATION-2	root	158	81
+node	entity-PRODUCT-3	root	109.234375	81
+node	entity-ORDER_HEADER-4	root	156.703125	81
+node	entity-REGISTERED_STORE-5	root	186.78125	81
+edge	id_entity-SHOP-0_entity-SYNCHRONIZATION_INFO-1_0	root	entity-SHOP-0	entity-SYNCHRONIZATION_INFO-1
+label	edge	id_entity-SHOP-0_entity-SYNCHRONIZATION_INFO-1_0	0	tracks	37.34375	21
+option	edge-label	id_entity-SHOP-0_entity-SYNCHRONIZATION_INFO-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-SHOP-0_entity-SYNCHRONIZATION_INFO-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-SHOP-0_entity-SHOP_LOCATION-2_1	root	entity-SHOP-0	entity-SHOP_LOCATION-2
+label	edge	id_entity-SHOP-0_entity-SHOP_LOCATION-2_1	0	maps	34.234375	21
+option	edge-label	id_entity-SHOP-0_entity-SHOP_LOCATION-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-SHOP-0_entity-SHOP_LOCATION-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-SHOP-0_entity-PRODUCT-3_2	root	entity-SHOP-0	entity-PRODUCT-3
+label	edge	id_entity-SHOP-0_entity-PRODUCT-3_2	0	contains	52.15625	21
+option	edge-label	id_entity-SHOP-0_entity-PRODUCT-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-SHOP-0_entity-PRODUCT-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-SHOP-0_entity-ORDER_HEADER-4_3	root	entity-SHOP-0	entity-ORDER_HEADER-4
+label	edge	id_entity-SHOP-0_entity-ORDER_HEADER-4_3	0	contains	52.15625	21
+option	edge-label	id_entity-SHOP-0_entity-ORDER_HEADER-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-SHOP-0_entity-ORDER_HEADER-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-SHOP-0_entity-REGISTERED_STORE-5_4	root	entity-SHOP-0	entity-REGISTERED_STORE-5
+label	edge	id_entity-SHOP-0_entity-REGISTERED_STORE-5_4	0	OAuth tokens (by URL)	144.734375	21
+option	edge-label	id_entity-SHOP-0_entity-REGISTERED_STORE-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-SHOP-0_entity-REGISTERED_STORE-5_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1010.25	307
+place	entity-SHOP-0	root	470.1484375	12	100	81
+place	entity-SYNCHRONIZATION_INFO-1	root	12	214	215.53125	81
+place	entity-SHOP_LOCATION-2	root	267.53125	214	158	81
+place	entity-PRODUCT-3	root	465.53125	214	109.234375	81
+place	entity-ORDER_HEADER-4	root	614.765625	214	156.703125	81
+place	entity-REGISTERED_STORE-5	root	811.46875	214	186.78125	81
+route	id_entity-SHOP-0_entity-SYNCHRONIZATION_INFO-1_0	root	root
+section	id_entity-SHOP-0_entity-SYNCHRONIZATION_INFO-1_0	id_entity-SHOP-0_entity-SYNCHRONIZATION_INFO-1_0_s0	493.4817708333333,93	119.765625,214	493.4817708333333,113 119.765625,113	entity-SHOP-0	entity-SYNCHRONIZATION_INFO-1
+place-label	edge	id_entity-SHOP-0_entity-SYNCHRONIZATION_INFO-1_0	0	100.765625	153	37.34375	21
+route	id_entity-SHOP-0_entity-SHOP_LOCATION-2_1	root	root
+section	id_entity-SHOP-0_entity-SHOP_LOCATION-2_1	id_entity-SHOP-0_entity-SHOP_LOCATION-2_1_s0	506.8151041666667,93	346.53125,214	506.8151041666667,133 346.53125,133	entity-SHOP-0	entity-SHOP_LOCATION-2
+place-label	edge	id_entity-SHOP-0_entity-SHOP_LOCATION-2_1	0	329.03125	153	34.234375	21
+route	id_entity-SHOP-0_entity-PRODUCT-3_2	root	root
+section	id_entity-SHOP-0_entity-PRODUCT-3_2	id_entity-SHOP-0_entity-PRODUCT-3_2_s0	520.1484375,93	520.1484375,214		entity-SHOP-0	entity-PRODUCT-3
+place-label	edge	id_entity-SHOP-0_entity-PRODUCT-3_2	0	493.6484375	153	52.15625	21
+route	id_entity-SHOP-0_entity-ORDER_HEADER-4_3	root	root
+section	id_entity-SHOP-0_entity-ORDER_HEADER-4_3	id_entity-SHOP-0_entity-ORDER_HEADER-4_3_s0	533.4817708333334,93	693.1171875,214	533.4817708333334,133 693.1171875,133	entity-SHOP-0	entity-ORDER_HEADER-4
+place-label	edge	id_entity-SHOP-0_entity-ORDER_HEADER-4_3	0	666.6171875	153	52.15625	21
+route	id_entity-SHOP-0_entity-REGISTERED_STORE-5_4	root	root
+section	id_entity-SHOP-0_entity-REGISTERED_STORE-5_4	id_entity-SHOP-0_entity-REGISTERED_STORE-5_4_s0	546.8151041666666,93	904.859375,214	546.8151041666666,113 904.859375,113	entity-SHOP-0	entity-REGISTERED_STORE-5
+place-label	edge	id_entity-SHOP-0_entity-REGISTERED_STORE-5_4	0	832.359375	153	144.734375	21

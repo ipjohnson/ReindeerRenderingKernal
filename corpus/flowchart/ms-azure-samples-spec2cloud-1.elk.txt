@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f7809bc71b967e0c
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Client	root	152	45
+node	APIM	root	152	45
+node	App	root	152	66
+node	Cosmos	root	144	85.14869689941406
+node	KV	root	152	45
+node	AI	root	152	66
+edge	L_Client_APIM_0	root	Client	APIM
+label	edge	L_Client_APIM_0	0		0	0
+option	edge-label	L_Client_APIM_0	0	edgeLabels.inline	true
+option	edge-label	L_Client_APIM_0	0	edgeLabels.placement	CENTER
+edge	L_APIM_App_0	root	APIM	App
+label	edge	L_APIM_App_0	0		0	0
+option	edge-label	L_APIM_App_0	0	edgeLabels.inline	true
+option	edge-label	L_APIM_App_0	0	edgeLabels.placement	CENTER
+edge	L_App_Cosmos_0	root	App	Cosmos
+label	edge	L_App_Cosmos_0	0		0	0
+option	edge-label	L_App_Cosmos_0	0	edgeLabels.inline	true
+option	edge-label	L_App_Cosmos_0	0	edgeLabels.placement	CENTER
+edge	L_App_KV_0	root	App	KV
+label	edge	L_App_KV_0	0		0	0
+option	edge-label	L_App_KV_0	0	edgeLabels.inline	true
+option	edge-label	L_App_KV_0	0	edgeLabels.placement	CENTER
+edge	L_App_AI_0	root	App	AI
+label	edge	L_App_AI_0	0		0	0
+option	edge-label	L_App_AI_0	0	edgeLabels.inline	true
+option	edge-label	L_App_AI_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	752	300.14869689941406
+place	Client	root	12	137.14869689941406	152	45
+place	APIM	root	204	137.14869689941406	152	45
+place	App	root	396	126.64869689941406	152	66
+place	Cosmos	root	588	12	144	85.14869689941406
+place	KV	root	588	137.14869689941406	152	45
+place	AI	root	588	222.14869689941406	152	66
+route	L_Client_APIM_0	root	root
+section	L_Client_APIM_0	L_Client_APIM_0_s0	164,159.64869689941406	204,159.64869689941406		Client	APIM
+place-label	edge	L_Client_APIM_0	0	0	0	0	0
+route	L_APIM_App_0	root	root
+section	L_APIM_App_0	L_APIM_App_0_s0	356,159.64869689941406	396,159.64869689941406		APIM	App
+place-label	edge	L_APIM_App_0	0	0	0	0	0
+route	L_App_Cosmos_0	root	root
+section	L_App_Cosmos_0	L_App_Cosmos_0_s0	548,148.14869689941406	588,54.57434844970703	568,148.14869689941406 568,54.57434844970703	App	Cosmos
+place-label	edge	L_App_Cosmos_0	0	0	0	0	0
+route	L_App_KV_0	root	root
+section	L_App_KV_0	L_App_KV_0_s0	548,159.64869689941406	588,159.64869689941406		App	KV
+place-label	edge	L_App_KV_0	0	0	0	0	0
+route	L_App_AI_0	root	root
+section	L_App_AI_0	L_App_AI_0_s0	548,171.14869689941406	588,255.14869689941406	568,171.14869689941406 568,255.14869689941406	App	AI
+place-label	edge	L_App_AI_0	0	0	0	0	0

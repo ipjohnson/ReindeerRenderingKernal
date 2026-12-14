@@ -1,0 +1,84 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 42c0d6b6ed77008e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	F	root
+option	node	F		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	F		nodeSize.minimum	(197.859375, 0)
+option	node	F		spacing.baseValue	24
+option	node	F		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	F		elk.spacing.edgeEdge	20
+option	node	F		spacing.nodeNode	50
+option	node	F		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	F		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	F		elk.layered.mergeEdges	false
+option	node	F		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	F		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	F		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	F		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	F		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	F		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	F	0	Microsoft Foundry (Vert Agent)	189.859375	19
+node	A	F	166.65625	66
+option	node	A		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	T1	F	152	87
+node	T2	F	207.0625	87
+node	U	root	152	108
+node	B	root	152	108
+option	node	B		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_U_B_0	root	U	B
+label	edge	L_U_B_0	0	HTTP / SSE	75.984375	21
+option	edge-label	L_U_B_0	0	edgeLabels.inline	true
+option	edge-label	L_U_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_A_0	root	B	A
+label	edge	L_B_A_0	0	Foundry Responses API	150.984375	21
+option	edge-label	L_B_A_0	0	edgeLabels.inline	true
+option	edge-label	L_B_A_0	0	edgeLabels.placement	CENTER
+edge	L_A_T1_0	root	A	T1
+label	edge	L_A_T1_0	0		0	0
+option	edge-label	L_A_T1_0	0	edgeLabels.inline	true
+option	edge-label	L_A_T1_0	0	edgeLabels.placement	CENTER
+edge	L_A_T2_0	root	A	T2
+label	edge	L_A_T2_0	0		0	0
+option	edge-label	L_A_T2_0	0	edgeLabels.inline	true
+option	edge-label	L_A_T2_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	481.0625	737
+place	F	root	12	440	457.0625	285
+place-label	node	F	0	133.6015625	5	189.859375	19
+place	A	F	131.4375	48	166.65625	66
+place	T1	F	24	174	152	87
+place	T2	F	226	174	207.0625	87
+place	U	root	150.765625	12	152	108
+place	B	root	150.765625	221	152	108
+route	L_U_B_0	root	root
+section	L_U_B_0	L_U_B_0_s0	226.765625,120	226.765625,221		U	B
+place-label	edge	L_U_B_0	0	188.765625	160	75.984375	21
+route	L_B_A_0	root	root
+section	L_B_A_0	L_B_A_0_s0	226.765625,329	226.765625,488	226.765625,430	B	A
+place-label	edge	L_B_A_0	0	151.265625	369	150.984375	21
+route	L_A_T1_0	root	F
+section	L_A_T1_0	L_A_T1_0_s0	190.58958333333334,114	99.99999999999999,174	190.58958333333334,144 99.99999999999999,144	A	T1
+place-label	edge	L_A_T1_0	0	0	0	0	0
+route	L_A_T2_0	root	F
+section	L_A_T2_0	L_A_T2_0_s0	238.94166666666666,114	329.53125,174	238.94166666666666,144 329.53125,144	A	T2
+place-label	edge	L_A_T2_0	0	0	0	0	0

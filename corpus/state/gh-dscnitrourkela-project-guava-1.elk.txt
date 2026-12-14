@@ -1,0 +1,111 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0bb9b793ad5cf35c
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	InitiateByOrganizer	root	136	37
+node	Approver1	root	136	37
+node	Approver2	root	136	37
+node	ApproverN	root	136	37
+node	ReceivedByInitiator	root	136.625	37
+node	BatchProcessInit	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	InitiateByOrganizer
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	InitiateByOrganizer	Approver1
+label	edge	edge1	0		0	0
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Approver1	InitiateByOrganizer
+label	edge	edge2	0		0	0
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Approver1	Approver2
+label	edge	edge3	0		0	0
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Approver2	InitiateByOrganizer
+label	edge	edge4	0		0	0
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Approver2	ApproverN
+label	edge	edge5	0		0	0
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	ApproverN	InitiateByOrganizer
+label	edge	edge6	0		0	0
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	ApproverN	ReceivedByInitiator
+label	edge	edge7	0		0	0
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	ReceivedByInitiator	BatchProcessInit
+label	edge	edge8	0		0	0
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	BatchProcessInit	root_end
+label	edge	edge9	0		0	0
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	248.31249999999997	574
+place	root_start	root	138.66666666666666	12	14	14
+place	InitiateByOrganizer	root	80.66666666666666	66	136	37
+place	Approver1	root	12	163	136	37
+place	Approver2	root	55.99999999999999	240	136	37
+place	ApproverN	root	99.99999999999999	317	136	37
+place	ReceivedByInitiator	root	99.68749999999999	394	136.625	37
+place	BatchProcessInit	root	99.99999999999999	471	136	37
+place	root_end	root	158	548	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	148.66666666666666,26	148.66666666666666,66		root_start	InitiateByOrganizer
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	113.86666666666666,103	60.66666666666667,163	113.86666666666666,123 60.66666666666667,123	InitiateByOrganizer	Approver1
+place-label	edge	edge1	0	0	0	0	0
+route	edge2	root	root
+section	edge2	edge2_s0	99.33333333333334,163	137.06666666666666,103	99.33333333333334,143 137.06666666666666,143	Approver1	InitiateByOrganizer
+place-label	edge	edge2	0	0	0	0	0
+route	edge3	root	root
+section	edge3	edge3_s0	80,200	104.66666666666666,240	80,220 104.66666666666666,220	Approver1	Approver2
+place-label	edge	edge3	0	0	0	0	0
+route	edge4	root	root
+section	edge4	edge4_s0	143.33333333333334,240	160.26666666666665,103	143.33333333333334,220 168,220 168,181.5 168,123 160.26666666666665,123	Approver2	InitiateByOrganizer
+place-label	edge	edge4	0	0	0	0	0
+route	edge5	root	root
+section	edge5	edge5_s0	124,277	148.66666666666666,317	124,297 148.66666666666666,297	Approver2	ApproverN
+place-label	edge	edge5	0	0	0	0	0
+route	edge6	root	root
+section	edge6	edge6_s0	187.33333333333331,317	183.46666666666667,103	187.33333333333331,297 212.83333333333334,297 212.83333333333334,258.5 212.83333333333334,181.5 212.83333333333334,123 183.46666666666667,123	ApproverN	InitiateByOrganizer
+place-label	edge	edge6	0	0	0	0	0
+route	edge7	root	root
+section	edge7	edge7_s0	168,354	168,394		ApproverN	ReceivedByInitiator
+place-label	edge	edge7	0	0	0	0	0
+route	edge8	root	root
+section	edge8	edge8_s0	168,431	168,471		ReceivedByInitiator	BatchProcessInit
+place-label	edge	edge8	0	0	0	0	0
+route	edge9	root	root
+section	edge9	edge9_s0	168,508	168,548		BatchProcessInit	root_end
+place-label	edge	edge9	0	0	0	0	0

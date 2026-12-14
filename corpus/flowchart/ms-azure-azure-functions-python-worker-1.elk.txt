@@ -1,0 +1,157 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f7c72c202fa39734
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	E3	root
+option	node	E3		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	E3		nodeSize.minimum	(292.421875, 0)
+option	node	E3		spacing.baseValue	24
+option	node	E3		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	E3		elk.spacing.edgeEdge	20
+option	node	E3		spacing.nodeNode	50
+option	node	E3		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	E3		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	E3		elk.layered.mergeEdges	false
+option	node	E3		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	E3		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	E3		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	E3		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	E3		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	E3	0	Python 3.15+ (R2P2 — Rust to Python Proxy)	284.421875	19
+node	H3	E3	152	66
+node	P3	E3	152	87
+node	R3	E3	162.765625	108
+node	U3	E3	152	66
+node	E2	root
+option	node	E2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	E2		nodeSize.minimum	(270.625, 0)
+option	node	E2		spacing.baseValue	24
+option	node	E2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	E2		elk.spacing.edgeEdge	20
+option	node	E2		spacing.nodeNode	50
+option	node	E2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	E2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	E2		elk.layered.mergeEdges	false
+option	node	E2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	E2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	E2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	E2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	E2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	E2	0	Python 3.13 - 3.14 (Proxy + Runtime Split)	262.625	19
+node	H2	E2	152	66
+node	P2	E2	152	87
+node	R2	E2	152	129
+node	U2	E2	152	66
+node	E1	root
+option	node	E1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	E1		nodeSize.minimum	(169.109375, 0)
+option	node	E1		spacing.baseValue	24
+option	node	E1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	E1		elk.spacing.edgeEdge	20
+option	node	E1		spacing.nodeNode	50
+option	node	E1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	E1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	E1		elk.layered.mergeEdges	false
+option	node	E1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	E1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	E1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	E1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	E1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	E1	0	Python &lt;= 3.12 (Monolith)	161.109375	19
+node	H1	E1	152	66
+node	M1	E1	180.640625	87
+node	U1	E1	152	66
+edge	L_H1_M1_0	root	H1	M1
+label	edge	L_H1_M1_0	0	gRPC (grpcio + protobuf)	156.03125	21
+option	edge-label	L_H1_M1_0	0	edgeLabels.inline	true
+option	edge-label	L_H1_M1_0	0	edgeLabels.placement	CENTER
+edge	L_M1_U1_0	root	M1	U1
+label	edge	L_M1_U1_0	0		0	0
+option	edge-label	L_M1_U1_0	0	edgeLabels.inline	true
+option	edge-label	L_M1_U1_0	0	edgeLabels.placement	CENTER
+edge	L_H2_P2_0	root	H2	P2
+label	edge	L_H2_P2_0	0	gRPC (grpcio + protobuf)	156.03125	21
+option	edge-label	L_H2_P2_0	0	edgeLabels.inline	true
+option	edge-label	L_H2_P2_0	0	edgeLabels.placement	CENTER
+edge	L_P2_R2_0	root	P2	R2
+label	edge	L_P2_R2_0	0	In-Proc WorkerRequest\n+ injected protos	146.015625	42
+option	edge-label	L_P2_R2_0	0	edgeLabels.inline	true
+option	edge-label	L_P2_R2_0	0	edgeLabels.placement	CENTER
+edge	L_R2_U2_0	root	R2	U2
+label	edge	L_R2_U2_0	0		0	0
+option	edge-label	L_R2_U2_0	0	edgeLabels.inline	true
+option	edge-label	L_R2_U2_0	0	edgeLabels.placement	CENTER
+edge	L_H3_P3_0	root	H3	P3
+label	edge	L_H3_P3_0	0	Same gRPC Wire\n(Rust tonic + prost)	118.65625	42
+option	edge-label	L_H3_P3_0	0	edgeLabels.inline	true
+option	edge-label	L_H3_P3_0	0	edgeLabels.placement	CENTER
+edge	L_P3_R3_0	root	P3	R3
+label	edge	L_P3_R3_0	0	PyO3 FFI (GIL):\nHot Datum Tuples / Control Dicts	200	63
+option	edge-label	L_P3_R3_0	0	edgeLabels.inline	true
+option	edge-label	L_P3_R3_0	0	edgeLabels.placement	CENTER
+edge	L_R3_U3_0	root	R3	U3
+label	edge	L_R3_U3_0	0		0	0
+option	edge-label	L_R3_U3_0	0	edgeLabels.inline	true
+option	edge-label	L_R3_U3_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	879.6875	648
+place	E3	root	30.2109375	12	248	624
+place-label	node	E3	0	-18.2109375	5	284.421875	19
+place	H3	E3	48.000000000000014	48	152	66
+place	P3	E3	48.000000000000014	204	152	87
+place	R3	E3	42.617187500000014	402	162.765625	108
+place	U3	E3	48.000000000000014	534	152	66
+place	E2	root	365.71875	22.5	204.03125	603
+place-label	node	E2	0	-29.296875	5	262.625	19
+place	H2	E2	26.500000000000014	48	152	66
+place	P2	E2	26.500000000000014	183	152	87
+place	R2	E2	26.500000000000014	360	152	129
+place	U2	E2	26.500000000000014	513	152	66
+place	E1	root	639.046875	132	228.640625	384
+place-label	node	E1	0	33.765625	5	161.109375	19
+place	H1	E1	38.3203125	48	152	66
+place	M1	E1	24	183	180.640625	87
+place	U1	E1	38.3203125	294	152	66
+route	L_H1_M1_0	root	E1
+section	L_H1_M1_0	L_H1_M1_0_s0	114.32031249999999,114	114.32031249999999,183		H1	M1
+place-label	edge	L_H1_M1_0	0	35.820312499999986	138	156.03125	21
+route	L_M1_U1_0	root	E1
+section	L_M1_U1_0	L_M1_U1_0_s0	114.32031249999999,270	114.32031249999999,294		M1	U1
+place-label	edge	L_M1_U1_0	0	0	0	0	0
+route	L_H2_P2_0	root	E2
+section	L_H2_P2_0	L_H2_P2_0_s0	102.5,114	102.5,183		H2	P2
+place-label	edge	L_H2_P2_0	0	24	138	156.03125	21
+route	L_P2_R2_0	root	E2
+section	L_P2_R2_0	L_P2_R2_0_s0	102.5,270	102.5,360		P2	R2
+place-label	edge	L_P2_R2_0	0	29	294	146.015625	42
+route	L_R2_U2_0	root	E2
+section	L_R2_U2_0	L_R2_U2_0_s0	102.5,489	102.5,513		R2	U2
+place-label	edge	L_R2_U2_0	0	0	0	0	0
+route	L_H3_P3_0	root	E3
+section	L_H3_P3_0	L_H3_P3_0_s0	124,114	124,204		H3	P3
+place-label	edge	L_H3_P3_0	0	64.5	138	118.65625	42
+route	L_P3_R3_0	root	E3
+section	L_P3_R3_0	L_P3_R3_0_s0	124,291	124,402		P3	R3
+place-label	edge	L_P3_R3_0	0	24	315	200	63
+route	L_R3_U3_0	root	E3
+section	L_R3_U3_0	L_R3_U3_0_s0	124,510	124,534		R3	U3
+place-label	edge	L_R3_U3_0	0	0	0	0	0

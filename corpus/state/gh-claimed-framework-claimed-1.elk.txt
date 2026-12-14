@@ -1,0 +1,144 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 9ce866f43e64820b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Python	root	136	37
+node	C3	root	136	37
+node	R	root	136	37
+node	Notebooks	root	136	37
+node	...	root	136	37
+node	Kubeflow&nbsp;Component	root	149.875	37
+node	Kubernetes&nbsp;Job	root	136	37
+node	CLI	root	136	37
+node	LSF	root	136	37
+node	CWL	root	136	37
+node	Slurm	root	136	37
+node	IBM&nbsp;CPD&nbsp;(Watson&nbsp;Studio)	root	178.09375	37
+node	RedHat&nbsp;OpenShift&nbsp;Pipelines	root	190.328125	37
+node	....	root	136	37
+edge	edge0	root	Python	C3
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	R	C3
+label	edge	edge1	0		0	0
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Notebooks	C3
+label	edge	edge2	0		0	0
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	...	C3
+label	edge	edge3	0		0	0
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	C3	Kubeflow&nbsp;Component
+label	edge	edge4	0		0	0
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	C3	Kubernetes&nbsp;Job
+label	edge	edge5	0		0	0
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	C3	CLI
+label	edge	edge6	0		0	0
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	C3	LSF
+label	edge	edge7	0		0	0
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	C3	CWL
+label	edge	edge8	0		0	0
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	C3	Slurm
+label	edge	edge9	0		0	0
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	C3	IBM&nbsp;CPD&nbsp;(Watson&nbsp;Studio)
+label	edge	edge10	0		0	0
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	C3	RedHat&nbsp;OpenShift&nbsp;Pipelines
+label	edge	edge11	0		0	0
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+edge	edge12	root	C3	....
+label	edge	edge12	0		0	0
+option	edge-label	edge12	0	edgeLabels.inline	true
+option	edge-label	edge12	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1678.296875	295
+place	Python	root	465.875	12	136	37
+place	C3	root	729.875	109	136	37
+place	R	root	641.875	12	136	37
+place	Notebooks	root	817.875	12	136	37
+place	...	root	993.875	12	136	37
+place	Kubeflow&nbsp;Component	root	12	246	149.875	37
+place	Kubernetes&nbsp;Job	root	201.875	246	136	37
+place	CLI	root	377.875	246	136	37
+place	LSF	root	553.875	246	136	37
+place	CWL	root	729.875	246	136	37
+place	Slurm	root	905.875	246	136	37
+place	IBM&nbsp;CPD&nbsp;(Watson&nbsp;Studio)	root	1081.875	246	178.09375	37
+place	RedHat&nbsp;OpenShift&nbsp;Pipelines	root	1299.96875	246	190.328125	37
+place	....	root	1530.296875	246	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	533.875,49	763.075,109	533.875,89 763.075,89	Python	C3
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	709.875,49	786.275,109	709.875,69 786.275,69	R	C3
+place-label	edge	edge1	0	0	0	0	0
+route	edge2	root	root
+section	edge2	edge2_s0	885.875,49	809.475,109	885.875,69 809.475,69	Notebooks	C3
+place-label	edge	edge2	0	0	0	0	0
+route	edge3	root	root
+section	edge3	edge3_s0	1061.875,49	832.675,109	1061.875,89 832.675,89	...	C3
+place-label	edge	edge3	0	0	0	0	0
+route	edge4	root	root
+section	edge4	edge4_s0	751.475,146	86.9375,246	751.475,166 86.9375,166	C3	Kubeflow&nbsp;Component
+place-label	edge	edge4	0	0	0	0	0
+route	edge5	root	root
+section	edge5	edge5_s0	763.075,146	269.875,246	763.075,186 269.875,186	C3	Kubernetes&nbsp;Job
+place-label	edge	edge5	0	0	0	0	0
+route	edge6	root	root
+section	edge6	edge6_s0	774.675,146	445.875,246	774.675,206 445.875,206	C3	CLI
+place-label	edge	edge6	0	0	0	0	0
+route	edge7	root	root
+section	edge7	edge7_s0	786.275,146	621.875,246	786.275,226 621.875,226	C3	LSF
+place-label	edge	edge7	0	0	0	0	0
+route	edge8	root	root
+section	edge8	edge8_s0	797.875,146	797.875,246		C3	CWL
+place-label	edge	edge8	0	0	0	0	0
+route	edge9	root	root
+section	edge9	edge9_s0	809.475,146	973.875,246	809.475,226 973.875,226	C3	Slurm
+place-label	edge	edge9	0	0	0	0	0
+route	edge10	root	root
+section	edge10	edge10_s0	821.075,146	1170.921875,246	821.075,206 1170.921875,206	C3	IBM&nbsp;CPD&nbsp;(Watson&nbsp;Studio)
+place-label	edge	edge10	0	0	0	0	0
+route	edge11	root	root
+section	edge11	edge11_s0	832.675,146	1395.1328125,246	832.675,186 1395.1328125,186	C3	RedHat&nbsp;OpenShift&nbsp;Pipelines
+place-label	edge	edge11	0	0	0	0	0
+route	edge12	root	root
+section	edge12	edge12_s0	844.275,146	1598.296875,246	844.275,166 1598.296875,166	C3	....
+place-label	edge	edge12	0	0	0	0	0

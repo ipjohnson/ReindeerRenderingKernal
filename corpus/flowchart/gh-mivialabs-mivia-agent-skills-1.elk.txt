@@ -1,0 +1,86 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2088de32e9712b31
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	A	root	152	45
+node	B	root	152	45
+node	C	root	152	87
+node	D	root	152	66
+node	E	root	152	66
+node	F	root	152	66
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_C_0	root	B	C
+label	edge	L_B_C_0	0		0	0
+option	edge-label	L_B_C_0	0	edgeLabels.inline	true
+option	edge-label	L_B_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_D_0	root	C	D
+label	edge	L_C_D_0	0		0	0
+option	edge-label	L_C_D_0	0	edgeLabels.inline	true
+option	edge-label	L_C_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_A_0	root	D	A
+label	edge	L_D_A_0	0	Fails	29.5625	21
+option	edge-label	L_D_A_0	0	edgeLabels.inline	true
+option	edge-label	L_D_A_0	0	edgeLabels.placement	CENTER
+edge	L_D_E_0	root	D	E
+label	edge	L_D_E_0	0	Passes	45.921875	21
+option	edge-label	L_D_E_0	0	edgeLabels.inline	true
+option	edge-label	L_D_E_0	0	edgeLabels.placement	CENTER
+edge	L_E_C_0	root	E	C
+label	edge	L_E_C_0	0	Issue found	72.390625	21
+option	edge-label	L_E_C_0	0	edgeLabels.inline	true
+option	edge-label	L_E_C_0	0	edgeLabels.placement	CENTER
+edge	L_E_F_0	root	E	F
+label	edge	L_E_F_0	0	Clean	36.59375	21
+option	edge-label	L_E_F_0	0	edgeLabels.inline	true
+option	edge-label	L_E_F_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1298.515625	173.33333333333331
+place	A	root	12	73.24999999999999	152	45
+place	B	root	204	33	152	45
+place	C	root	396	12	152	87
+place	D	root	588	95.33333333333331	152	66
+place	E	root	865.921875	53.33333333333333	152	66
+place	F	root	1134.515625	53.33333333333333	152	66
+route	L_A_B_0	root	root
+section	L_A_B_0	L_A_B_0_s0	164,91.58333333333331	204,55.5	184,91.58333333333331 184,55.5	A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_B_C_0	root	root
+section	L_B_C_0	L_B_C_0_s0	356,55.5	396,55.5		B	C
+place-label	edge	L_B_C_0	0	0	0	0	0
+route	L_C_D_0	root	root
+section	L_C_D_0	L_C_D_0_s0	548,66.66666666666666	588,120.66666666666664	568,66.66666666666666 568,120.66666666666664	C	D
+place-label	edge	L_C_D_0	0	0	0	0	0
+route	L_D_A_0	root	root
+section	L_D_A_0	L_D_A_0_s0	588,135.99999999999997	164,99.91666666666666	472,136 184,136 184,99.91666666666666	D	A
+place-label	edge	L_D_A_0	0	265.21875	125	29.5625	21
+route	L_D_E_0	root	root
+section	L_D_E_0	L_D_E_0_s0	740,128.33333333333331	865.921875,94	845.921875,128.33333333333331 845.921875,94	D	E
+place-label	edge	L_D_E_0	0	780	117.33333333333331	45.921875	21
+route	L_E_C_0	root	root
+section	L_E_C_0	L_E_C_0_s0	865.921875,78.66666666666666	548,44.33333333333333	845.921875,78.66666666666666 845.921875,44.33333333333333 802.9609375,44.33333333333333	E	C
+place-label	edge	L_E_C_0	0	627.8046875	33.33333333333333	72.390625	21
+route	L_E_F_0	root	root
+section	L_E_F_0	L_E_F_0_s0	1017.921875,86.33333333333333	1134.515625,86.33333333333333		E	F
+place-label	edge	L_E_F_0	0	1057.921875	75.33333333333333	36.59375	21

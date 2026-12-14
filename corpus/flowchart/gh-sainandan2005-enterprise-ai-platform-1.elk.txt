@@ -1,0 +1,74 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f8144a6b7c9f7ad4
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Req	root	152	45
+node	Log	root	152	45
+node	QDrant	root	152	66
+node	traced	root	152	45
+node	LLM	root	152	45
+node	StdoutJSON	root	152	66
+node	Admin	root	152	66
+edge	L_Req_Log_0	root	Req	Log
+label	edge	L_Req_Log_0	0	new_correlation_id	117.53125	21
+option	edge-label	L_Req_Log_0	0	edgeLabels.inline	true
+option	edge-label	L_Req_Log_0	0	edgeLabels.placement	CENTER
+edge	L_QDrant_traced_0	root	QDrant	traced
+label	edge	L_QDrant_traced_0	0		0	0
+option	edge-label	L_QDrant_traced_0	0	edgeLabels.inline	true
+option	edge-label	L_QDrant_traced_0	0	edgeLabels.placement	CENTER
+edge	L_LLM_traced_0	root	LLM	traced
+label	edge	L_LLM_traced_0	0		0	0
+option	edge-label	L_LLM_traced_0	0	edgeLabels.inline	true
+option	edge-label	L_LLM_traced_0	0	edgeLabels.placement	CENTER
+edge	L_traced_StdoutJSON_0	root	traced	StdoutJSON
+label	edge	L_traced_StdoutJSON_0	0		0	0
+option	edge-label	L_traced_StdoutJSON_0	0	edgeLabels.inline	true
+option	edge-label	L_traced_StdoutJSON_0	0	edgeLabels.placement	CENTER
+edge	L_StdoutJSON_Admin_0	root	StdoutJSON	Admin
+label	edge	L_StdoutJSON_Admin_0	0		0	0
+option	edge-label	L_StdoutJSON_Admin_0	0	edgeLabels.inline	true
+option	edge-label	L_StdoutJSON_Admin_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	752	260
+place	Req	root	12	12	152	45
+place	Log	root	396	12	152	45
+place	QDrant	root	12	97	152	66
+place	traced	root	204	155.24999999999997	152	45
+place	LLM	root	12	203	152	45
+place	StdoutJSON	root	396	144.74999999999997	152	66
+place	Admin	root	588	144.74999999999997	152	66
+route	L_Req_Log_0	root	root
+section	L_Req_Log_0	L_Req_Log_0_s0	164,34.5	396,34.5		Req	Log
+place-label	edge	L_Req_Log_0	0	221.234375	23.5	117.53125	21
+route	L_QDrant_traced_0	root	root
+section	L_QDrant_traced_0	L_QDrant_traced_0_s0	164,130	204,173.58333333333331	184,130 184,173.58333333333331	QDrant	traced
+place-label	edge	L_QDrant_traced_0	0	0	0	0	0
+route	L_LLM_traced_0	root	root
+section	L_LLM_traced_0	L_LLM_traced_0_s0	164,225.5	204,181.91666666666666	184,225.5 184,181.91666666666666	LLM	traced
+place-label	edge	L_LLM_traced_0	0	0	0	0	0
+route	L_traced_StdoutJSON_0	root	root
+section	L_traced_StdoutJSON_0	L_traced_StdoutJSON_0_s0	356,177.74999999999997	396,177.74999999999997		traced	StdoutJSON
+place-label	edge	L_traced_StdoutJSON_0	0	0	0	0	0
+route	L_StdoutJSON_Admin_0	root	root
+section	L_StdoutJSON_Admin_0	L_StdoutJSON_Admin_0_s0	548,177.74999999999997	588,177.74999999999997		StdoutJSON	Admin
+place-label	edge	L_StdoutJSON_Admin_0	0	0	0	0	0

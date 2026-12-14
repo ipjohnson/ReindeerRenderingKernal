@@ -1,0 +1,79 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a341d6e300136392
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	proj	root	237.65625	45
+node	program	root	152	45
+node	factory	root	152.84375	45
+node	runner	root	152.34375	45
+node	yaml	root	152	66
+node	agent	root	157.296875	45
+edge	L_runner_factory_0	root	runner	factory
+label	edge	L_runner_factory_0	0	uses	29.578125	21
+option	edge-label	L_runner_factory_0	0	edgeLabels.inline	true
+option	edge-label	L_runner_factory_0	0	edgeLabels.placement	CENTER
+edge	L_factory_yaml_0	root	factory	yaml
+label	edge	L_factory_yaml_0	0	loads	33.46875	21
+option	edge-label	L_factory_yaml_0	0	edgeLabels.inline	true
+option	edge-label	L_factory_yaml_0	0	edgeLabels.placement	CENTER
+edge	L_factory_agent_0	root	factory	agent
+label	edge	L_factory_agent_0	0		0	0
+option	edge-label	L_factory_agent_0	0	edgeLabels.inline	true
+option	edge-label	L_factory_agent_0	0	edgeLabels.placement	CENTER
+edge	L_program_runner_0	root	program	runner
+label	edge	L_program_runner_0	0		0	0
+option	edge-label	L_program_runner_0	0	edgeLabels.inline	true
+option	edge-label	L_program_runner_0	0	edgeLabels.placement	CENTER
+edge	L_program_yaml_0	root	program	yaml
+label	edge	L_program_yaml_0	0		0	0
+option	edge-label	L_program_yaml_0	0	edgeLabels.inline	true
+option	edge-label	L_program_yaml_0	0	edgeLabels.placement	CENTER
+edge	L_program_agent_0	root	program	agent
+label	edge	L_program_agent_0	0		0	0
+option	edge-label	L_program_agent_0	0	edgeLabels.inline	true
+option	edge-label	L_program_agent_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	453.65625	491
+place	proj	root	12	12	237.65625	45
+place	program	root	289.65625	12	152	45
+place	factory	root	131.9921875	243	152.84375	45
+place	runner	root	132.2421875	97	152.34375	45
+place	yaml	root	278.5859375	413	152	66
+place	agent	root	242.7421875	328	157.296875	45
+route	L_runner_factory_0	root	root
+section	L_runner_factory_0	L_runner_factory_0_s0	208.4140625,142	208.4140625,243		runner	factory
+place-label	edge	L_runner_factory_0	0	193.4140625	182	29.578125	21
+route	L_factory_yaml_0	root	root
+section	L_factory_yaml_0	L_factory_yaml_0_s0	186.2734375,288	332.5859375,413	186.2734375,393 332.5859375,393	factory	yaml
+place-label	edge	L_factory_yaml_0	0	169.2734375	340	33.46875	21
+route	L_factory_agent_0	root	root
+section	L_factory_agent_0	L_factory_agent_0_s0	230.5546875,288	298.5078125,328	230.5546875,308 298.5078125,308	factory	agent
+place-label	edge	L_factory_agent_0	0	0	0	0	0
+route	L_program_runner_0	root	root
+section	L_program_runner_0	L_program_runner_0_s0	332.65625,57	208.4140625,97	332.65625,77 208.4140625,77	program	runner
+place-label	edge	L_program_runner_0	0	0	0	0	0
+route	L_program_yaml_0	root	root
+section	L_program_yaml_0	L_program_yaml_0_s0	398.65625,57	376.5859375,413	398.65625,77 420.0390625,77 420.0390625,119.5 420.0390625,192.5 420.0390625,265.5 420.0390625,350.5 420.0390625,393 376.5859375,393	program	yaml
+place-label	edge	L_program_yaml_0	0	0	0	0	0
+route	L_program_agent_0	root	root
+section	L_program_agent_0	L_program_agent_0_s0	365.65625,57	344.2734375,328	365.65625,77 344.2734375,77 344.2734375,119.5 344.2734375,192.5 344.2734375,265.5	program	agent
+place-label	edge	L_program_agent_0	0	0	0	0	0

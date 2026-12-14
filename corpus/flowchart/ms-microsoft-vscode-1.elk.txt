@@ -1,0 +1,108 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ef0e9ed9419c4962
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	UI	root	152	87
+node	Service	root	201.640625	66
+node	Providers	root	224.21875	66
+node	Connection	root	295.0625	66
+node	Cloud	root	172.875	87
+node	CloudStore	root	216.4375	87
+node	GitHub	root	152	66
+node	Projection	root	201.65625	87
+node	Authority	root	214.875	66
+node	Archive	root	152	87
+edge	L_UI_Service_0	root	UI	Service
+label	edge	L_UI_Service_0	0		0	0
+option	edge-label	L_UI_Service_0	0	edgeLabels.inline	true
+option	edge-label	L_UI_Service_0	0	edgeLabels.placement	CENTER
+edge	L_Service_Providers_0	root	Service	Providers
+label	edge	L_Service_Providers_0	0		0	0
+option	edge-label	L_Service_Providers_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_Providers_0	0	edgeLabels.placement	CENTER
+edge	L_Providers_Connection_0	root	Providers	Connection
+label	edge	L_Providers_Connection_0	0		0	0
+option	edge-label	L_Providers_Connection_0	0	edgeLabels.inline	true
+option	edge-label	L_Providers_Connection_0	0	edgeLabels.placement	CENTER
+edge	L_Providers_Cloud_0	root	Providers	Cloud
+label	edge	L_Providers_Cloud_0	0		0	0
+option	edge-label	L_Providers_Cloud_0	0	edgeLabels.inline	true
+option	edge-label	L_Providers_Cloud_0	0	edgeLabels.placement	CENTER
+edge	L_Cloud_CloudStore_0	root	Cloud	CloudStore
+label	edge	L_Cloud_CloudStore_0	0		0	0
+option	edge-label	L_Cloud_CloudStore_0	0	edgeLabels.inline	true
+option	edge-label	L_Cloud_CloudStore_0	0	edgeLabels.placement	CENTER
+edge	L_CloudStore_GitHub_0	root	CloudStore	GitHub
+label	edge	L_CloudStore_GitHub_0	0		0	0
+option	edge-label	L_CloudStore_GitHub_0	0	edgeLabels.inline	true
+option	edge-label	L_CloudStore_GitHub_0	0	edgeLabels.placement	CENTER
+edge	L_Connection_Projection_0	root	Connection	Projection
+label	edge	L_Connection_Projection_0	0		0	0
+option	edge-label	L_Connection_Projection_0	0	edgeLabels.inline	true
+option	edge-label	L_Connection_Projection_0	0	edgeLabels.placement	CENTER
+edge	L_Projection_Authority_0	root	Projection	Authority
+label	edge	L_Projection_Authority_0	0		0	0
+option	edge-label	L_Projection_Authority_0	0	edgeLabels.inline	true
+option	edge-label	L_Projection_Authority_0	0	edgeLabels.placement	CENTER
+edge	L_Archive_Projection_0	root	Archive	Projection
+label	edge	L_Archive_Projection_0	0		0	0
+option	edge-label	L_Archive_Projection_0	0	edgeLabels.inline	true
+option	edge-label	L_Archive_Projection_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	745.71875	683
+place	UI	root	181.20312500000003	12	152	87
+place	Service	root	156.38281250000003	139	201.640625	66
+place	Providers	root	145.09375000000003	245	224.21875	66
+place	Connection	root	246.65625	361.5	295.0625	66
+place	Cloud	root	33.78125	351	172.875	87
+place	CloudStore	root	12	478	216.4375	87
+place	GitHub	root	44.21875	605	152	66
+place	Projection	root	425.125	478	201.65625	87
+place	Authority	root	418.515625	605	214.875	66
+place	Archive	root	581.71875	351	152	87
+route	L_UI_Service_0	root	root
+section	L_UI_Service_0	L_UI_Service_0_s0	257.203125,99	257.203125,139		UI	Service
+place-label	edge	L_UI_Service_0	0	0	0	0	0
+route	L_Service_Providers_0	root	root
+section	L_Service_Providers_0	L_Service_Providers_0_s0	257.203125,205	257.203125,245		Service	Providers
+place-label	edge	L_Service_Providers_0	0	0	0	0	0
+route	L_Providers_Connection_0	root	root
+section	L_Providers_Connection_0	L_Providers_Connection_0_s0	291.23958333333337,311	394.1875,361.5	291.23958333333337,331 394.1875,331	Providers	Connection
+place-label	edge	L_Providers_Connection_0	0	0	0	0	0
+route	L_Providers_Cloud_0	root	root
+section	L_Providers_Cloud_0	L_Providers_Cloud_0_s0	223.16666666666669,311	120.21875,351	223.16666666666669,331 120.21875,331	Providers	Cloud
+place-label	edge	L_Providers_Cloud_0	0	0	0	0	0
+route	L_Cloud_CloudStore_0	root	root
+section	L_Cloud_CloudStore_0	L_Cloud_CloudStore_0_s0	120.21875,438	120.21875,478		Cloud	CloudStore
+place-label	edge	L_Cloud_CloudStore_0	0	0	0	0	0
+route	L_CloudStore_GitHub_0	root	root
+section	L_CloudStore_GitHub_0	L_CloudStore_GitHub_0_s0	120.21875,565	120.21875,605		CloudStore	GitHub
+place-label	edge	L_CloudStore_GitHub_0	0	0	0	0	0
+route	L_Connection_Projection_0	root	root
+section	L_Connection_Projection_0	L_Connection_Projection_0_s0	394.1875,427.5	495.67708333333326,478	394.1875,458 495.67708333333326,458	Connection	Projection
+place-label	edge	L_Connection_Projection_0	0	0	0	0	0
+route	L_Projection_Authority_0	root	root
+section	L_Projection_Authority_0	L_Projection_Authority_0_s0	525.9531249999999,565	525.9531249999999,605		Projection	Authority
+place-label	edge	L_Projection_Authority_0	0	0	0	0	0
+route	L_Archive_Projection_0	root	root
+section	L_Archive_Projection_0	L_Archive_Projection_0_s0	657.71875,438	556.2291666666666,478	657.71875,458 556.2291666666666,458	Archive	Projection
+place-label	edge	L_Archive_Projection_0	0	0	0	0	0

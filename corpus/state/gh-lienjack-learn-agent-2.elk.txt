@@ -1,0 +1,129 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 55f66384e52c3a2c
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Discovered	root	136	37
+node	Loaded	root	136	37
+node	Disabled	root	136	37
+node	Configured	root	136	37
+node	Started	root	136	37
+node	Ready	root	136	37
+node	Stopping	root	136	37
+node	Stopped	root	136	37
+node	Failed	root	136	37
+edge	edge0	root	root_start	Discovered
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Discovered	Loaded
+label	edge	edge1	0	"读取 manifest"	95.3125	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Loaded	Disabled
+label	edge	edge2	0	"策略禁用"	67.0625	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Loaded	Configured
+label	edge	edge3	0	"配置校验"	67.0625	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Configured	Started
+label	edge	edge4	0	"setup/start"	75.3125	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Started	Ready
+label	edge	edge5	0	"注册能力成功"	95.625	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Ready	Stopping
+label	edge	edge6	0	"session 结束/禁用"	122.3125	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Stopping	Stopped
+label	edge	edge7	0	"清理资源"	67.0625	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Loaded	Failed
+label	edge	edge8	0	"schema 错误"	91.421875	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Configured	Failed
+label	edge	edge9	0	"配置错误"	67.0625	21
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	Started	Failed
+label	edge	edge10	0	"启动失败"	67.0625	21
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	Failed	Stopped
+label	edge	edge11	0	"隔离并记录"	81.34375	21
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	459.5885416666667	963
+place	root_start	root	245.99999999999997	12	14	14
+place	Discovered	root	187.99999999999997	66	136	37
+place	Loaded	root	187.99999999999997	204	136	37
+place	Disabled	root	11.999999999999972	342	136	37
+place	Configured	root	187.99999999999997	342	136	37
+place	Started	root	117	480	136	37
+place	Ready	root	66.1875	638	136	37
+place	Stopping	root	66.1875	776	136	37
+place	Stopped	root	178.33333333333331	914	136	37
+place	Failed	root	286.16666666666663	638	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	255.99999999999997,26	255.99999999999997,66		root_start	Discovered
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	255.99999999999997,103	255.99999999999997,204		Discovered	Loaded
+place-label	edge	edge1	0	207.99999999999997	143	95.3125	21
+route	edge2	root	root
+section	edge2	edge2_s0	226.99999999999997,241	79.99999999999997,342	226.99999999999997,261 79.99999999999997,261	Loaded	Disabled
+place-label	edge	edge2	0	45.99999999999997	281	67.0625	21
+route	edge3	root	root
+section	edge3	edge3_s0	255.99999999999997,241	255.99999999999997,342		Loaded	Configured
+place-label	edge	edge3	0	221.99999999999997	281	67.0625	21
+route	edge4	root	root
+section	edge4	edge4_s0	236.66666666666663,379	185,480	236.66666666666663,399 185,399	Configured	Started
+place-label	edge	edge4	0	147	419	75.3125	21
+route	edge5	root	root
+section	edge5	edge5_s0	165.66666666666669,517	134.1875,638	165.66666666666669,537 134.1875,537	Started	Ready
+place-label	edge	edge5	0	86.1875	557	95.625	21
+route	edge6	root	root
+section	edge6	edge6_s0	134.1875,675	134.1875,776		Ready	Stopping
+place-label	edge	edge6	0	72.6875	715	122.3125	21
+route	edge7	root	root
+section	edge7	edge7_s0	134.1875,813	227,914	134.1875,894 227,894	Stopping	Stopped
+place-label	edge	edge7	0	100.1875	853	67.0625	21
+route	edge8	root	root
+section	edge8	edge8_s0	285,241	383.16666666666663,638	285,261 402.16666666666663,261 402.16666666666663,291.5 402.16666666666663,360.5 402.16666666666663,498.5 402.16666666666663,567.5 402.16666666666663,598 383.16666666666663,598	Loaded	Failed
+place-label	edge	edge8	0	356.16666666666663	419	91.421875	21
+route	edge9	root	root
+section	edge9	edge9_s0	275.3333333333333,379	354.16666666666663,638	275.3333333333333,399 334.3333333333333,399 334.3333333333333,429.5 334.3333333333333,567.5 334.3333333333333,598 354.16666666666663,598	Configured	Failed
+place-label	edge	edge9	0	300.3333333333333	488	67.0625	21
+route	edge10	root	root
+section	edge10	edge10_s0	204.33333333333334,517	325.16666666666663,638	204.33333333333334,537 235.8125,537 235.8125,618 325.16666666666663,618	Started	Failed
+place-label	edge	edge10	0	201.8125	557	67.0625	21
+route	edge11	root	root
+section	edge11	edge11_s0	354.16666666666663,675	265.66666666666663,914	354.16666666666663,725.5 354.16666666666663,863.5 354.16666666666663,894 265.66666666666663,894	Failed	Stopped
+place-label	edge	edge11	0	313.16666666666663	784	81.34375	21

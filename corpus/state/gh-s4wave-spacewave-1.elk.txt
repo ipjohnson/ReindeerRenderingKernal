@@ -1,0 +1,127 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6725d8fe44385b88
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	s0	root	136	58
+node	s1	root	136	58
+node	s2	root	136	79
+node	s3	root	136	58
+node	s4	root	136	79
+node	s5	root	136	58
+node	s6	root	136	79
+node	s7	root	136	58
+node	root_start	root	14	14
+edge	edge0	root	root_start	s0
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	s0	s1
+label	edge	edge1	0	Batch	35.8125	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	s0	s2
+label	edge	edge2	0	Request	52.15625	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	s1	s3
+label	edge	edge3	0	Batch	35.8125	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	s1	s4
+label	edge	edge4	0	Request	52.15625	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	s2	s0
+label	edge	edge5	0	Finish	37.359375	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	s3	s5
+label	edge	edge6	0	Batch	35.8125	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	s3	s6
+label	edge	edge7	0	Request	52.15625	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	s4	s1
+label	edge	edge8	0	Finish	37.359375	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	s5	s7
+label	edge	edge9	0	Request	52.15625	21
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	s6	s3
+label	edge	edge10	0	Finish	37.359375	21
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	s7	s5
+label	edge	edge11	0	Finish	37.359375	21
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	495.67708333333337	875
+place	s0	root	320.1822916666667	66	136	58
+place	s1	root	171.67708333333334	240.75	136	58
+place	s2	root	347.67708333333337	225	136	79
+place	s3	root	91.83854166666667	440.75	136	58
+place	s4	root	267.83854166666663	425	136	79
+place	s5	root	12	639	136	58
+place	s6	root	188	625	136	79
+place	s7	root	12	805	136	58
+place	root_start	root	378.18229166666674	12	14	14
+route	edge0	root	root
+section	edge0	edge0_s0	388.18229166666674,26	388.18229166666674,66		root_start	s0
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	359.1822916666667,124	239.67708333333334,240.75	359.1822916666667,144 239.67708333333334,144	s0	s1
+place-label	edge	edge1	0	221.67708333333334	164	35.8125	21
+route	edge2	root	root
+section	edge2	edge2_s0	388.18229166666674,124	396.34375,225	388.18229166666674,144 383.34895833333337,144 383.34895833333337,205 396.34375,205	s0	s2
+place-label	edge	edge2	0	356.84895833333337	164	52.15625	21
+route	edge3	root	root
+section	edge3	edge3_s0	210.67708333333334,298.75	159.83854166666669,440.75	210.67708333333334,324 159.83854166666669,324	s1	s3
+place-label	edge	edge3	0	141.83854166666669	364	35.8125	21
+route	edge4	root	root
+section	edge4	edge4_s0	239.67708333333334,298.75	316.50520833333337,425	239.67708333333334,344 303.5104166666667,344 303.5104166666667,405 316.50520833333337,405	s1	s4
+place-label	edge	edge4	0	277.0104166666667	364	52.15625	21
+route	edge5	root	root
+section	edge5	edge5_s0	435.01041666666674,225	417.18229166666674,124	435.01041666666674,205 448.00520833333337,205 448.00520833333337,144 417.18229166666674,144	s2	s0
+place-label	edge	edge5	0	429.00520833333337	164	37.359375	21
+route	edge6	root	root
+section	edge6	edge6_s0	130.83854166666669,498.75	80,639	130.83854166666669,524 80,524	s3	s5
+place-label	edge	edge6	0	62	564	35.8125	21
+route	edge7	root	root
+section	edge7	edge7_s0	159.83854166666669,498.75	236.66666666666669,625	159.83854166666669,544 223.671875,544 223.671875,605 236.66666666666669,605	s3	s6
+place-label	edge	edge7	0	197.171875	564	52.15625	21
+route	edge8	root	root
+section	edge8	edge8_s0	355.171875,425	268.67708333333337,298.75	355.171875,405 368.1666666666667,405 368.1666666666667,324 268.67708333333337,324	s4	s1
+place-label	edge	edge8	0	349.1666666666667	364	37.359375	21
+route	edge9	root	root
+section	edge9	edge9_s0	60.66666666666667,697	60.66666666666667,805	60.66666666666667,724 47.671875,724 47.671875,785 60.66666666666667,785	s5	s7
+place-label	edge	edge9	0	21.171875	744	52.15625	21
+route	edge10	root	root
+section	edge10	edge10_s0	275.33333333333337,625	188.83854166666669,498.75	275.33333333333337,605 288.328125,605 288.328125,524 188.83854166666669,524	s6	s3
+place-label	edge	edge10	0	269.328125	564	37.359375	21
+route	edge11	root	root
+section	edge11	edge11_s0	99.33333333333334,805	99.33333333333334,697	99.33333333333334,785 112.328125,785 112.328125,724 99.33333333333334,724	s7	s5
+place-label	edge	edge11	0	93.328125	744	37.359375	21

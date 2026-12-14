@@ -1,0 +1,214 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 1a656fdfcb3a9a12
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	A	root	171	171
+node	B	root	204	91
+node	SelS	root	216	112
+node	AtS	root	216	112
+node	DI	root	192	192
+node	DDes	root	204	91
+node	Cost	root	204	91
+node	DDec	root	216	112
+node	AP	root	171	171
+node	Arch	root	216	112
+node	DocCh	root	216	112
+node	ApplyFB	root	204	91
+node	Merge	root	204	91
+node	FinalApp	root	216	112
+node	RP	root	171	171
+node	Ship	root	204	91
+node	Refs	root	216	112
+node	Clear	root	216	112
+node	E	root	204	91
+node	D	root	204	91
+node	FC	root	216	112
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_SelS_0	root	B	SelS
+label	edge	L_B_SelS_0	0	Committed	67.6875	21
+option	edge-label	L_B_SelS_0	0	edgeLabels.inline	true
+option	edge-label	L_B_SelS_0	0	edgeLabels.placement	CENTER
+edge	L_SelS_AtS_0	root	SelS	AtS
+label	edge	L_SelS_AtS_0	0		0	0
+option	edge-label	L_SelS_AtS_0	0	edgeLabels.inline	true
+option	edge-label	L_SelS_AtS_0	0	edgeLabels.placement	CENTER
+edge	L_AtS_DI_0	root	AtS	DI
+label	edge	L_AtS_DI_0	0		0	0
+option	edge-label	L_AtS_DI_0	0	edgeLabels.inline	true
+option	edge-label	L_AtS_DI_0	0	edgeLabels.placement	CENTER
+edge	L_DI_DDes_0	root	DI	DDes
+label	edge	L_DI_DDes_0	0		0	0
+option	edge-label	L_DI_DDes_0	0	edgeLabels.inline	true
+option	edge-label	L_DI_DDes_0	0	edgeLabels.placement	CENTER
+edge	L_DDes_Cost_0	root	DDes	Cost
+label	edge	L_DDes_Cost_0	0		0	0
+option	edge-label	L_DDes_Cost_0	0	edgeLabels.inline	true
+option	edge-label	L_DDes_Cost_0	0	edgeLabels.placement	CENTER
+edge	L_Cost_DDec_0	root	Cost	DDec
+label	edge	L_Cost_DDec_0	0		0	0
+option	edge-label	L_Cost_DDec_0	0	edgeLabels.inline	true
+option	edge-label	L_Cost_DDec_0	0	edgeLabels.placement	CENTER
+edge	L_DDec_AP_0	root	DDec	AP
+label	edge	L_DDec_AP_0	0		0	0
+option	edge-label	L_DDec_AP_0	0	edgeLabels.inline	true
+option	edge-label	L_DDec_AP_0	0	edgeLabels.placement	CENTER
+edge	L_AP_Arch_0	root	AP	Arch
+label	edge	L_AP_Arch_0	0		0	0
+option	edge-label	L_AP_Arch_0	0	edgeLabels.inline	true
+option	edge-label	L_AP_Arch_0	0	edgeLabels.placement	CENTER
+edge	L_Arch_DocCh_0	root	Arch	DocCh
+label	edge	L_Arch_DocCh_0	0		0	0
+option	edge-label	L_Arch_DocCh_0	0	edgeLabels.inline	true
+option	edge-label	L_Arch_DocCh_0	0	edgeLabels.placement	CENTER
+edge	L_DocCh_ApplyFB_0	root	DocCh	ApplyFB
+label	edge	L_DocCh_ApplyFB_0	0		0	0
+option	edge-label	L_DocCh_ApplyFB_0	0	edgeLabels.inline	true
+option	edge-label	L_DocCh_ApplyFB_0	0	edgeLabels.placement	CENTER
+edge	L_ApplyFB_Merge_0	root	ApplyFB	Merge
+label	edge	L_ApplyFB_Merge_0	0		0	0
+option	edge-label	L_ApplyFB_Merge_0	0	edgeLabels.inline	true
+option	edge-label	L_ApplyFB_Merge_0	0	edgeLabels.placement	CENTER
+edge	L_Merge_FinalApp_0	root	Merge	FinalApp
+label	edge	L_Merge_FinalApp_0	0		0	0
+option	edge-label	L_Merge_FinalApp_0	0	edgeLabels.inline	true
+option	edge-label	L_Merge_FinalApp_0	0	edgeLabels.placement	CENTER
+edge	L_FinalApp_RP_0	root	FinalApp	RP
+label	edge	L_FinalApp_RP_0	0		0	0
+option	edge-label	L_FinalApp_RP_0	0	edgeLabels.inline	true
+option	edge-label	L_FinalApp_RP_0	0	edgeLabels.placement	CENTER
+edge	L_RP_Ship_0	root	RP	Ship
+label	edge	L_RP_Ship_0	0		0	0
+option	edge-label	L_RP_Ship_0	0	edgeLabels.inline	true
+option	edge-label	L_RP_Ship_0	0	edgeLabels.placement	CENTER
+edge	L_Ship_Refs_0	root	Ship	Refs
+label	edge	L_Ship_Refs_0	0		0	0
+option	edge-label	L_Ship_Refs_0	0	edgeLabels.inline	true
+option	edge-label	L_Ship_Refs_0	0	edgeLabels.placement	CENTER
+edge	L_Refs_Clear_0	root	Refs	Clear
+label	edge	L_Refs_Clear_0	0		0	0
+option	edge-label	L_Refs_Clear_0	0	edgeLabels.inline	true
+option	edge-label	L_Refs_Clear_0	0	edgeLabels.placement	CENTER
+edge	L_B_E_0	root	B	E
+label	edge	L_B_E_0	0	Won't Do	56.890625	21
+option	edge-label	L_B_E_0	0	edgeLabels.inline	true
+option	edge-label	L_B_E_0	0	edgeLabels.placement	CENTER
+edge	L_B_D_0	root	B	D
+label	edge	L_B_D_0	0	Deferred	54.46875	21
+option	edge-label	L_B_D_0	0	edgeLabels.inline	true
+option	edge-label	L_B_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_FC_0	root	D	FC
+label	edge	L_D_FC_0	0		0	0
+option	edge-label	L_D_FC_0	0	edgeLabels.inline	true
+option	edge-label	L_D_FC_0	0	edgeLabels.placement	CENTER
+edge	L_FC_B_0	root	FC	B
+label	edge	L_FC_B_0	0		0	0
+option	edge-label	L_FC_B_0	0	edgeLabels.inline	true
+option	edge-label	L_FC_B_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	795	2932
+place	A	root	406.49999999999994	12	171	171
+place	B	root	389.99999999999994	223	204	91
+place	SelS	root	12	435	216	112
+place	AtS	root	12	587	216	112
+place	DI	root	24	739	192	192
+place	DDes	root	18	971	204	91
+place	Cost	root	18	1102	204	91
+place	DDec	root	12	1233	216	112
+place	AP	root	34.5	1385	171	171
+place	Arch	root	12	1596	216	112
+place	DocCh	root	12	1748	216	112
+place	ApplyFB	root	18	1900	204	91
+place	Merge	root	18	2031	204	91
+place	FinalApp	root	12	2162	216	112
+place	RP	root	34.5	2314	171	171
+place	Ship	root	18	2525	204	91
+place	Refs	root	12	2656	216	112
+place	Clear	root	12	2808	216	112
+place	E	root	268	435	204	91
+place	D	root	511.99999999999994	445.5	204	91
+place	FC	root	567	587	216	112
+route	L_A_B_0	root	root
+section	L_A_B_0	L_A_B_0_s0	491.99999999999994,183	491.99999999999994,223		A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_B_SelS_0	root	root
+section	L_B_SelS_0	L_B_SelS_0_s0	436.79999999999995,314	120,435	436.79999999999995,334 120,334	B	SelS
+place-label	edge	L_B_SelS_0	0	86	374	67.6875	21
+route	L_SelS_AtS_0	root	root
+section	L_SelS_AtS_0	L_SelS_AtS_0_s0	120,547	120,587		SelS	AtS
+place-label	edge	L_SelS_AtS_0	0	0	0	0	0
+route	L_AtS_DI_0	root	root
+section	L_AtS_DI_0	L_AtS_DI_0_s0	120,699	120,739		AtS	DI
+place-label	edge	L_AtS_DI_0	0	0	0	0	0
+route	L_DI_DDes_0	root	root
+section	L_DI_DDes_0	L_DI_DDes_0_s0	120,931	120,971		DI	DDes
+place-label	edge	L_DI_DDes_0	0	0	0	0	0
+route	L_DDes_Cost_0	root	root
+section	L_DDes_Cost_0	L_DDes_Cost_0_s0	120,1062	120,1102		DDes	Cost
+place-label	edge	L_DDes_Cost_0	0	0	0	0	0
+route	L_Cost_DDec_0	root	root
+section	L_Cost_DDec_0	L_Cost_DDec_0_s0	120,1193	120,1233		Cost	DDec
+place-label	edge	L_Cost_DDec_0	0	0	0	0	0
+route	L_DDec_AP_0	root	root
+section	L_DDec_AP_0	L_DDec_AP_0_s0	120,1345	120,1385		DDec	AP
+place-label	edge	L_DDec_AP_0	0	0	0	0	0
+route	L_AP_Arch_0	root	root
+section	L_AP_Arch_0	L_AP_Arch_0_s0	120,1556	120,1596		AP	Arch
+place-label	edge	L_AP_Arch_0	0	0	0	0	0
+route	L_Arch_DocCh_0	root	root
+section	L_Arch_DocCh_0	L_Arch_DocCh_0_s0	120,1708	120,1748		Arch	DocCh
+place-label	edge	L_Arch_DocCh_0	0	0	0	0	0
+route	L_DocCh_ApplyFB_0	root	root
+section	L_DocCh_ApplyFB_0	L_DocCh_ApplyFB_0_s0	120,1860	120,1900		DocCh	ApplyFB
+place-label	edge	L_DocCh_ApplyFB_0	0	0	0	0	0
+route	L_ApplyFB_Merge_0	root	root
+section	L_ApplyFB_Merge_0	L_ApplyFB_Merge_0_s0	120,1991	120,2031		ApplyFB	Merge
+place-label	edge	L_ApplyFB_Merge_0	0	0	0	0	0
+route	L_Merge_FinalApp_0	root	root
+section	L_Merge_FinalApp_0	L_Merge_FinalApp_0_s0	120,2122	120,2162		Merge	FinalApp
+place-label	edge	L_Merge_FinalApp_0	0	0	0	0	0
+route	L_FinalApp_RP_0	root	root
+section	L_FinalApp_RP_0	L_FinalApp_RP_0_s0	120,2274	120,2314		FinalApp	RP
+place-label	edge	L_FinalApp_RP_0	0	0	0	0	0
+route	L_RP_Ship_0	root	root
+section	L_RP_Ship_0	L_RP_Ship_0_s0	120,2485	120,2525		RP	Ship
+place-label	edge	L_RP_Ship_0	0	0	0	0	0
+route	L_Ship_Refs_0	root	root
+section	L_Ship_Refs_0	L_Ship_Refs_0_s0	120,2616	120,2656		Ship	Refs
+place-label	edge	L_Ship_Refs_0	0	0	0	0	0
+route	L_Refs_Clear_0	root	root
+section	L_Refs_Clear_0	L_Refs_Clear_0_s0	120,2768	120,2808		Refs	Clear
+place-label	edge	L_Refs_Clear_0	0	0	0	0	0
+route	L_B_E_0	root	root
+section	L_B_E_0	L_B_E_0_s0	473.59999999999997,314	369.99999999999994,435	473.59999999999997,354 369.99999999999994,354	B	E
+place-label	edge	L_B_E_0	0	341.49999999999994	374	56.890625	21
+route	L_B_D_0	root	root
+section	L_B_D_0	L_B_D_0_s0	510.3999999999999,314	614,445.5	510.3999999999999,354 614,354	B	D
+place-label	edge	L_B_D_0	0	586.5	374	54.46875	21
+route	L_D_FC_0	root	root
+section	L_D_FC_0	L_D_FC_0_s0	614,536.5	642.3333333333333,587	614,567 642.3333333333333,567	D	FC
+place-label	edge	L_D_FC_0	0	0	0	0	0
+route	L_FC_B_0	root	root
+section	L_FC_B_0	L_FC_B_0_s0	707.6666666666665,587	547.1999999999999,314	707.6666666666665,567 736,567 736,491 736,384.5 736,334 547.1999999999999,334	FC	B
+place-label	edge	L_FC_B_0	0	0	0	0	0

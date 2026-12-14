@@ -1,0 +1,191 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 19b221aa64829d0f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	-	root
+node	-.	-
+option	node	-.		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	-.		nodeSize.minimum	(16, 0)
+option	node	-.		spacing.baseValue	24
+option	node	-.		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	-.		elk.spacing.edgeEdge	20
+option	node	-.		spacing.nodeNode	50
+option	node	-.		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	-.		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	-.		elk.layered.mergeEdges	false
+option	node	-.		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	-.		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	-.		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	-.		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	-.		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	-.	0		0	0
+node	-..	-.
+option	node	-..		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	-..		nodeSize.minimum	(16, 0)
+option	node	-..		spacing.baseValue	24
+option	node	-..		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	-..		elk.spacing.edgeEdge	20
+option	node	-..		spacing.nodeNode	50
+option	node	-..		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	-..		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	-..		elk.layered.mergeEdges	false
+option	node	-..		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	-..		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	-..		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	-..		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	-..		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	-..	0		0	0
+node	-..._g:a	-..
+option	node	-..._g:a		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	-..._g:a		nodeSize.minimum	(43.25, 0)
+option	node	-..._g:a		spacing.baseValue	24
+option	node	-..._g:a		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	-..._g:a		elk.spacing.edgeEdge	20
+option	node	-..._g:a		spacing.nodeNode	50
+option	node	-..._g:a		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	-..._g:a		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	-..._g:a		elk.layered.mergeEdges	false
+option	node	-..._g:a		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	-..._g:a		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	-..._g:a		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	-..._g:a		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	-..._g:a		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	-..._g:a	0	_g:a	27.25	19
+node	-..._g:a.ax	-..._g:a
+option	node	-..._g:a.ax		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	-..._g:a.ax		nodeSize.minimum	(34.6875, 0)
+option	node	-..._g:a.ax		spacing.baseValue	24
+option	node	-..._g:a.ax		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	-..._g:a.ax		elk.spacing.edgeEdge	20
+option	node	-..._g:a.ax		spacing.nodeNode	50
+option	node	-..._g:a.ax		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	-..._g:a.ax		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	-..._g:a.ax		elk.layered.mergeEdges	false
+option	node	-..._g:a.ax		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	-..._g:a.ax		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	-..._g:a.ax		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	-..._g:a.ax		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	-..._g:a.ax		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	-..._g:a.ax	0	AA	18.6875	19
+node	-..._g:a.ax.41	-..._g:a.ax
+option	node	-..._g:a.ax.41		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	-..._g:a.ax.41		nodeSize.minimum	(23.796875, 0)
+option	node	-..._g:a.ax.41		spacing.baseValue	24
+option	node	-..._g:a.ax.41		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	-..._g:a.ax.41		elk.spacing.edgeEdge	20
+option	node	-..._g:a.ax.41		spacing.nodeNode	50
+option	node	-..._g:a.ax.41		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	-..._g:a.ax.41		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	-..._g:a.ax.41		elk.layered.mergeEdges	false
+option	node	-..._g:a.ax.41		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	-..._g:a.ax.41		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	-..._g:a.ax.41		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	-..._g:a.ax.41		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	-..._g:a.ax.41		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	-..._g:a.ax.41	0	1	7.796875	19
+node	-..._g:a.ax.41.-	-..._g:a.ax.41
+option	node	-..._g:a.ax.41.-		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	-..._g:a.ax.41.-		nodeSize.minimum	(23.796875, 0)
+option	node	-..._g:a.ax.41.-		spacing.baseValue	24
+option	node	-..._g:a.ax.41.-		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	-..._g:a.ax.41.-		elk.spacing.edgeEdge	20
+option	node	-..._g:a.ax.41.-		spacing.nodeNode	50
+option	node	-..._g:a.ax.41.-		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	-..._g:a.ax.41.-		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	-..._g:a.ax.41.-		elk.layered.mergeEdges	false
+option	node	-..._g:a.ax.41.-		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	-..._g:a.ax.41.-		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	-..._g:a.ax.41.-		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	-..._g:a.ax.41.-		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	-..._g:a.ax.41.-		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	-..._g:a.ax.41.-	0	_ 	7.796875	19
+node	-..._g:a.ax.41.-.5_-	-..._g:a.ax.41.-
+option	node	-..._g:a.ax.41.-.5_-		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	-..._g:a.ax.41.-.5_-		nodeSize.minimum	(23.796875, 0)
+option	node	-..._g:a.ax.41.-.5_-		spacing.baseValue	24
+option	node	-..._g:a.ax.41.-.5_-		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	-..._g:a.ax.41.-.5_-		elk.spacing.edgeEdge	20
+option	node	-..._g:a.ax.41.-.5_-		spacing.nodeNode	50
+option	node	-..._g:a.ax.41.-.5_-		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	-..._g:a.ax.41.-.5_-		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	-..._g:a.ax.41.-.5_-		elk.layered.mergeEdges	false
+option	node	-..._g:a.ax.41.-.5_-		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	-..._g:a.ax.41.-.5_-		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	-..._g:a.ax.41.-.5_-		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	-..._g:a.ax.41.-.5_-		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	-..._g:a.ax.41.-.5_-		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	-..._g:a.ax.41.-.5_-	0	a 	7.796875	19
+node	-	-..._g:a.ax.41.-.5_-
+option	node	-		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	-		nodeSize.minimum	(50, 0)
+option	node	-		spacing.baseValue	24
+option	node	-		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	-		elk.spacing.edgeEdge	20
+option	node	-		spacing.nodeNode	50
+option	node	-		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	-		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	-		elk.layered.mergeEdges	false
+option	node	-		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	-		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	-		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	-		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	-		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	-	0	-	50	50
+node	-..._g:a.51	-..._g:a
+option	node	-..._g:a.51		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	-..._g:a.51		nodeSize.minimum	(31.578125, 0)
+option	node	-..._g:a.51		spacing.baseValue	24
+option	node	-..._g:a.51		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	-..._g:a.51		elk.spacing.edgeEdge	20
+option	node	-..._g:a.51		spacing.nodeNode	50
+option	node	-..._g:a.51		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	-..._g:a.51		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	-..._g:a.51		elk.layered.mergeEdges	false
+option	node	-..._g:a.51		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	-..._g:a.51		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	-..._g:a.51		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	-..._g:a.51		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	-..._g:a.51		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	-..._g:a.51	0	51	15.578125	19
+node	_P	-..._g:a.51	44.234375	102
+result
+place	root		0	0	586.234375	614
+place	-	root	12	12	562.234375	590
+place	-.	-	12	12	538.234375	566
+place-label	node	-.	0	0	0	0	0
+place	-..	-.	24	24	490.234375	518
+place-label	node	-..	0	0	0	0	0
+place	-..._g:a	-..	24	24	442.234375	470
+place-label	node	-..._g:a	0	207.4921875	5	27.25	19
+place	-..._g:a.ax	-..._g:a	24	48	252	398
+place-label	node	-..._g:a.ax	0	116.65625	5	18.6875	19
+place	-..._g:a.ax.41	-..._g:a.ax	24	48	204	326
+place-label	node	-..._g:a.ax.41	0	98.1015625	5	7.796875	19
+place	-..._g:a.ax.41.-	-..._g:a.ax.41	24	48	156	254
+place-label	node	-..._g:a.ax.41.-	0	74.1015625	5	7.796875	19
+place	-..._g:a.ax.41.-.5_-	-..._g:a.ax.41.-	24	48	108	182
+place-label	node	-..._g:a.ax.41.-.5_-	0	50.1015625	5	7.796875	19
+place	-	-..._g:a.ax.41.-.5_-	24	48	60	110
+place-label	node	-	0	5	5	50	50
+place	-..._g:a.51	-..._g:a	326	160	92.234375	174
+place-label	node	-..._g:a.51	0	38.328125	5	15.578125	19
+place	_P	-..._g:a.51	24	48	44.234375	102

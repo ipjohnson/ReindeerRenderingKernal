@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8de1385394064473
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	P	root	152	108
+node	S	root	152	108
+node	C	root	152	66
+edge	L_P_S_0	root	P	S
+label	edge	L_P_S_0	0		0	0
+option	edge-label	L_P_S_0	0	edgeLabels.inline	true
+option	edge-label	L_P_S_0	0	edgeLabels.placement	CENTER
+edge	L_S_C_0	root	S	C
+label	edge	L_S_C_0	0		0	0
+option	edge-label	L_S_C_0	0	edgeLabels.inline	true
+option	edge-label	L_S_C_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	560	132
+place	P	root	12	12	152	108
+place	S	root	204	12	152	108
+place	C	root	396	33	152	66
+route	L_P_S_0	root	root
+section	L_P_S_0	L_P_S_0_s0	164,66	204,66		P	S
+place-label	edge	L_P_S_0	0	0	0	0	0
+route	L_S_C_0	root	root
+section	L_S_C_0	L_S_C_0_s0	356,66	396,66		S	C
+place-label	edge	L_S_C_0	0	0	0	0	0

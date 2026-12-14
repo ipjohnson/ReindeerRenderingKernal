@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 7e795fa528be83f3
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-Host-0	root	100	81
+node	entity-CPU-1	root	100	81
+node	entity-GPU-2	root	100	81
+node	entity-rLLM Server-3	root	117.03125	81
+node	entity-AICI Runtime-4	root	123.25	81
+node	entity-Controller-5	root	100.703125	81
+node	entity-LLM token generation-6	root	160	102
+edge	id_entity-Host-0_entity-CPU-1_0	root	entity-Host-0	entity-CPU-1
+label	edge	id_entity-Host-0_entity-CPU-1_0	0		0	0
+option	edge-label	id_entity-Host-0_entity-CPU-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-Host-0_entity-CPU-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Host-0_entity-GPU-2_1	root	entity-Host-0	entity-GPU-2
+label	edge	id_entity-Host-0_entity-GPU-2_1	0		0	0
+option	edge-label	id_entity-Host-0_entity-GPU-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Host-0_entity-GPU-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-CPU-1_entity-rLLM Server-3_2	root	entity-CPU-1	entity-rLLM\sServer-3
+label	edge	id_entity-CPU-1_entity-rLLM Server-3_2	0	execute	49.046875	21
+option	edge-label	id_entity-CPU-1_entity-rLLM Server-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-CPU-1_entity-rLLM Server-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-CPU-1_entity-AICI Runtime-4_3	root	entity-CPU-1	entity-AICI\sRuntime-4
+label	edge	id_entity-CPU-1_entity-AICI Runtime-4_3	0	execute	49.046875	21
+option	edge-label	id_entity-CPU-1_entity-AICI Runtime-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-CPU-1_entity-AICI Runtime-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-AICI Runtime-4_entity-Controller-5_4	root	entity-AICI\sRuntime-4	entity-Controller-5
+label	edge	id_entity-AICI Runtime-4_entity-Controller-5_4	0	instantiate	63.828125	21
+option	edge-label	id_entity-AICI Runtime-4_entity-Controller-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-AICI Runtime-4_entity-Controller-5_4	0	edgeLabels.placement	CENTER
+edge	id_entity-GPU-2_entity-LLM token generation-6_5	root	entity-GPU-2	entity-LLM\stoken\sgeneration-6
+label	edge	id_entity-GPU-2_entity-LLM token generation-6_5	0	execute	49.046875	21
+option	edge-label	id_entity-GPU-2_entity-LLM token generation-6_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-GPU-2_entity-LLM token generation-6_5	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	504.28125	611
+place	entity-Host-0	root	198.06510416666663	12	100	81
+place	entity-CPU-1	root	100.5859375	133	100	81
+place	entity-GPU-2	root	362.28125	133	100	81
+place	entity-rLLM Server-3	root	12	315	117.03125	81
+place	entity-AICI Runtime-4	root	169.03125	325.5	123.25	81
+place	entity-Controller-5	root	180.3046875	518	100.703125	81
+place	entity-LLM token generation-6	root	332.28125	315	160	102
+route	id_entity-Host-0_entity-CPU-1_0	root	root
+section	id_entity-Host-0_entity-CPU-1_0	id_entity-Host-0_entity-CPU-1_0_s0	234.73177083333331,93	150.5859375,133	234.73177083333331,113 150.5859375,113	entity-Host-0	entity-CPU-1
+place-label	edge	id_entity-Host-0_entity-CPU-1_0	0	0	0	0	0
+route	id_entity-Host-0_entity-GPU-2_1	root	root
+section	id_entity-Host-0_entity-GPU-2_1	id_entity-Host-0_entity-GPU-2_1_s0	261.3984375,93	412.28125,133	261.3984375,113 412.28125,113	entity-Host-0	entity-GPU-2
+place-label	edge	id_entity-Host-0_entity-GPU-2_1	0	0	0	0	0
+route	id_entity-CPU-1_entity-rLLM Server-3_2	root	root
+section	id_entity-CPU-1_entity-rLLM Server-3_2	id_entity-CPU-1_entity-rLLM Server-3_2_s0	137.25260416666669,214	70.515625,315	137.25260416666669,234 70.515625,234	entity-CPU-1	entity-rLLM\sServer-3
+place-label	edge	id_entity-CPU-1_entity-rLLM Server-3_2	0	45.515625	254	49.046875	21
+route	id_entity-CPU-1_entity-AICI Runtime-4_3	root	root
+section	id_entity-CPU-1_entity-AICI Runtime-4_3	id_entity-CPU-1_entity-AICI Runtime-4_3_s0	163.91927083333334,214	230.65625,325.5	163.91927083333334,234 230.65625,234	entity-CPU-1	entity-AICI\sRuntime-4
+place-label	edge	id_entity-CPU-1_entity-AICI Runtime-4_3	0	205.65625	254	49.046875	21
+route	id_entity-AICI Runtime-4_entity-Controller-5_4	root	root
+section	id_entity-AICI Runtime-4_entity-Controller-5_4	id_entity-AICI Runtime-4_entity-Controller-5_4_s0	230.65625,406.5	230.65625,518		entity-AICI\sRuntime-4	entity-Controller-5
+place-label	edge	id_entity-AICI Runtime-4_entity-Controller-5_4	0	198.65625	457	63.828125	21
+route	id_entity-GPU-2_entity-LLM token generation-6_5	root	root
+section	id_entity-GPU-2_entity-LLM token generation-6_5	id_entity-GPU-2_entity-LLM token generation-6_5_s0	412.28125,214	412.28125,315		entity-GPU-2	entity-LLM\stoken\sgeneration-6
+place-label	edge	id_entity-GPU-2_entity-LLM token generation-6_5	0	387.28125	254	49.046875	21

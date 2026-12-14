@@ -1,0 +1,88 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a8535d17ce120c9b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	REPO	root	152	45
+node	SCAN	root	152	108
+node	ST	root	152	87
+node	PROJ	root	152	108
+node	CT	root	152	87
+node	GATE	root	152	45
+node	SKILLS	root	152	66
+edge	L_REPO_SCAN_0	root	REPO	SCAN
+label	edge	L_REPO_SCAN_0	0		0	0
+option	edge-label	L_REPO_SCAN_0	0	edgeLabels.inline	true
+option	edge-label	L_REPO_SCAN_0	0	edgeLabels.placement	CENTER
+edge	L_SCAN_ST_0	root	SCAN	ST
+label	edge	L_SCAN_ST_0	0		0	0
+option	edge-label	L_SCAN_ST_0	0	edgeLabels.inline	true
+option	edge-label	L_SCAN_ST_0	0	edgeLabels.placement	CENTER
+edge	L_REPO_PROJ_0	root	REPO	PROJ
+label	edge	L_REPO_PROJ_0	0		0	0
+option	edge-label	L_REPO_PROJ_0	0	edgeLabels.inline	true
+option	edge-label	L_REPO_PROJ_0	0	edgeLabels.placement	CENTER
+edge	L_PROJ_CT_0	root	PROJ	CT
+label	edge	L_PROJ_CT_0	0		0	0
+option	edge-label	L_PROJ_CT_0	0	edgeLabels.inline	true
+option	edge-label	L_PROJ_CT_0	0	edgeLabels.placement	CENTER
+edge	L_ST_GATE_0	root	ST	GATE
+label	edge	L_ST_GATE_0	0		0	0
+option	edge-label	L_ST_GATE_0	0	edgeLabels.inline	true
+option	edge-label	L_ST_GATE_0	0	edgeLabels.placement	CENTER
+edge	L_CT_GATE_0	root	CT	GATE
+label	edge	L_CT_GATE_0	0		0	0
+option	edge-label	L_CT_GATE_0	0	edgeLabels.inline	true
+option	edge-label	L_CT_GATE_0	0	edgeLabels.placement	CENTER
+edge	L_GATE_SKILLS_0	root	GATE	SKILLS
+label	edge	L_GATE_SKILLS_0	0		0	0
+option	edge-label	L_GATE_SKILLS_0	0	edgeLabels.inline	true
+option	edge-label	L_GATE_SKILLS_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	944	280
+place	REPO	root	12	117.49999999999999	152	45
+place	SCAN	root	204	12	152	108
+place	ST	root	396	22.5	152	87
+place	PROJ	root	204	160	152	108
+place	CT	root	396	170.5	152	87
+place	GATE	root	588	117.49999999999999	152	45
+place	SKILLS	root	780	106.99999999999999	152	66
+route	L_REPO_SCAN_0	root	root
+section	L_REPO_SCAN_0	L_REPO_SCAN_0_s0	164,135.83333333333331	204,66	184,135.83333333333331 184,66	REPO	SCAN
+place-label	edge	L_REPO_SCAN_0	0	0	0	0	0
+route	L_SCAN_ST_0	root	root
+section	L_SCAN_ST_0	L_SCAN_ST_0_s0	356,66	396,66		SCAN	ST
+place-label	edge	L_SCAN_ST_0	0	0	0	0	0
+route	L_REPO_PROJ_0	root	root
+section	L_REPO_PROJ_0	L_REPO_PROJ_0_s0	164,144.16666666666666	204,214	184,144.16666666666666 184,214	REPO	PROJ
+place-label	edge	L_REPO_PROJ_0	0	0	0	0	0
+route	L_PROJ_CT_0	root	root
+section	L_PROJ_CT_0	L_PROJ_CT_0_s0	356,214	396,214		PROJ	CT
+place-label	edge	L_PROJ_CT_0	0	0	0	0	0
+route	L_ST_GATE_0	root	root
+section	L_ST_GATE_0	L_ST_GATE_0_s0	548,66	588,135.83333333333331	568,66 568,135.83333333333331	ST	GATE
+place-label	edge	L_ST_GATE_0	0	0	0	0	0
+route	L_CT_GATE_0	root	root
+section	L_CT_GATE_0	L_CT_GATE_0_s0	548,214	588,144.16666666666666	568,214 568,144.16666666666666	CT	GATE
+place-label	edge	L_CT_GATE_0	0	0	0	0	0
+route	L_GATE_SKILLS_0	root	root
+section	L_GATE_SKILLS_0	L_GATE_SKILLS_0_s0	740,140	780,140		GATE	SKILLS
+place-label	edge	L_GATE_SKILLS_0	0	0	0	0	0

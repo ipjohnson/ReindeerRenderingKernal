@@ -1,0 +1,80 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 369f020eb36ec09d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	TurnstileFSM	root
+option	node	TurnstileFSM		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	TurnstileFSM		nodeSize.minimum	(90.71875, 0)
+option	node	TurnstileFSM		spacing.baseValue	24
+option	node	TurnstileFSM		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	TurnstileFSM		elk.spacing.edgeEdge	20
+option	node	TurnstileFSM		spacing.nodeNode	50
+option	node	TurnstileFSM		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	TurnstileFSM		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	TurnstileFSM		elk.layered.mergeEdges	false
+option	node	TurnstileFSM		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	TurnstileFSM		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	TurnstileFSM		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	TurnstileFSM		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	TurnstileFSM		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	TurnstileFSM		elk.algorithm	elk.layered
+option	node	TurnstileFSM		elk.direction	DOWN
+option	node	TurnstileFSM		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	TurnstileFSM	0	TurnstileFSM	82.71875	19
+node	TurnstileFSM_start	TurnstileFSM	14	14
+node	LOCKED	TurnstileFSM	136	37
+node	UNLOCKED	TurnstileFSM	136	37
+edge	edge0	root	TurnstileFSM_start	LOCKED
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	LOCKED	UNLOCKED
+label	edge	edge1	0	COINﬂ°°160¶ßﬂ°°8594¶ßﬂ°°160¶ßﬂ°°123¶ß\nunlock()\nﬂ°°125¶ß	61.46875	63
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	UNLOCKED	UNLOCKED
+label	edge	edge2	0	COINﬂ°°160¶ßﬂ°°8594¶ßﬂ°°160¶ßﬂ°°123¶ß\nreturnCoin()\nﬂ°°125¶ß	74.703125	63
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	UNLOCKED	LOCKED
+label	edge	edge3	0	PASSﬂ°°160¶ßﬂ°°8594¶ßﬂ°°160¶ßﬂ°°123¶ß\nlock()\nﬂ°°125¶ß	62.78125	63
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	300.71250000000003	417
+place	TurnstileFSM	root	12	12	276.71250000000003	393
+place-label	node	TurnstileFSM	0	96.99687500000002	5	82.71875	19
+place	TurnstileFSM_start	TurnstileFSM	170.30312500000002	48	14	14
+place	LOCKED	TurnstileFSM	113.103125	86	136	37
+place	UNLOCKED	TurnstileFSM	113.103125	319	136	37
+route	edge0	root	TurnstileFSM
+section	edge0	edge0_s0	181.10312500000003,62	181.103125,86		TurnstileFSM_start	LOCKED
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	TurnstileFSM
+section	edge1	edge1_s0	200.1697916666667,123	200.1697916666667,319	200.16979166666667,153 222.24375000000003,153 222.24375000000003,276 200.16979166666667,276	LOCKED	UNLOCKED
+place-label	edge	edge1	0	191.24375000000003	183	61.46875	63
+route	edge2	root	TurnstileFSM
+section	edge2	edge2_s0	113.103125,335.3333333333333	113.103125,339.6666666666667	101.103125,335.3333333333333 101.103125,339.6666666666667	UNLOCKED	UNLOCKED
+place-label	edge	edge2	0	24	306	74.703125	63
+route	edge3	root	TurnstileFSM
+section	edge3	edge3_s0	162.03645833333334,319	162.03645833333334,123	162.03645833333334,276 139.96250000000003,276 139.96250000000003,153 162.03645833333334,153	UNLOCKED	LOCKED
+place-label	edge	edge3	0	108.46250000000003	183	62.78125	63

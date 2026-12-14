@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ca676910de8c2239
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	U	root	152	45
+node	S	root	152	45
+node	H	root	152	66
+node	L	root	152	87
+edge	L_U_S_0	root	U	S
+label	edge	L_U_S_0	0		0	0
+option	edge-label	L_U_S_0	0	edgeLabels.inline	true
+option	edge-label	L_U_S_0	0	edgeLabels.placement	CENTER
+edge	L_S_H_0	root	S	H
+label	edge	L_S_H_0	0		0	0
+option	edge-label	L_S_H_0	0	edgeLabels.inline	true
+option	edge-label	L_S_H_0	0	edgeLabels.placement	CENTER
+edge	L_S_L_0	root	S	L
+label	edge	L_S_L_0	0		0	0
+option	edge-label	L_S_L_0	0	edgeLabels.inline	true
+option	edge-label	L_S_L_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	368	281
+place	U	root	108	12	152	45
+place	S	root	108	97	152	45
+place	H	root	12	182	152	66
+place	L	root	204	182	152	87
+route	L_U_S_0	root	root
+section	L_U_S_0	L_U_S_0_s0	184,57	184,97		U	S
+place-label	edge	L_U_S_0	0	0	0	0	0
+route	L_S_H_0	root	root
+section	L_S_H_0	L_S_H_0_s0	162,142	88,182	162,162 88,162	S	H
+place-label	edge	L_S_H_0	0	0	0	0	0
+route	L_S_L_0	root	root
+section	L_S_L_0	L_S_L_0_s0	206,142	280,182	206,162 280,162	S	L
+place-label	edge	L_S_L_0	0	0	0	0	0

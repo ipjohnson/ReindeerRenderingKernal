@@ -1,0 +1,95 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e6c9e58fe1603f52
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Create	root	152	45
+node	Version	root	152	45
+node	Evaluate	root	152	45
+node	Deploy	root	152	45
+node	Observe	root	152	45
+node	Improve	root	152	45
+node	Retire	root	152	45
+edge	L_Create_Version_0	root	Create	Version
+label	edge	L_Create_Version_0	0		0	0
+option	edge-label	L_Create_Version_0	0	edgeLabels.inline	true
+option	edge-label	L_Create_Version_0	0	edgeLabels.placement	CENTER
+edge	L_Version_Evaluate_0	root	Version	Evaluate
+label	edge	L_Version_Evaluate_0	0		0	0
+option	edge-label	L_Version_Evaluate_0	0	edgeLabels.inline	true
+option	edge-label	L_Version_Evaluate_0	0	edgeLabels.placement	CENTER
+edge	L_Evaluate_Deploy_0	root	Evaluate	Deploy
+label	edge	L_Evaluate_Deploy_0	0	passes gate	75.5	21
+option	edge-label	L_Evaluate_Deploy_0	0	edgeLabels.inline	true
+option	edge-label	L_Evaluate_Deploy_0	0	edgeLabels.placement	CENTER
+edge	L_Evaluate_Create_0	root	Evaluate	Create
+label	edge	L_Evaluate_Create_0	0	fails gate	56.046875	21
+option	edge-label	L_Evaluate_Create_0	0	edgeLabels.inline	true
+option	edge-label	L_Evaluate_Create_0	0	edgeLabels.placement	CENTER
+edge	L_Deploy_Observe_0	root	Deploy	Observe
+label	edge	L_Deploy_Observe_0	0		0	0
+option	edge-label	L_Deploy_Observe_0	0	edgeLabels.inline	true
+option	edge-label	L_Deploy_Observe_0	0	edgeLabels.placement	CENTER
+edge	L_Observe_Improve_0	root	Observe	Improve
+label	edge	L_Observe_Improve_0	0		0	0
+option	edge-label	L_Observe_Improve_0	0	edgeLabels.inline	true
+option	edge-label	L_Observe_Improve_0	0	edgeLabels.placement	CENTER
+edge	L_Improve_Create_0	root	Improve	Create
+label	edge	L_Improve_Create_0	0		0	0
+option	edge-label	L_Improve_Create_0	0	edgeLabels.inline	true
+option	edge-label	L_Improve_Create_0	0	edgeLabels.placement	CENTER
+edge	L_Deploy_Retire_0	root	Deploy	Retire
+label	edge	L_Deploy_Retire_0	0		0	0
+option	edge-label	L_Deploy_Retire_0	0	edgeLabels.inline	true
+option	edge-label	L_Deploy_Retire_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1251.5	175
+place	Create	root	12	91.25	152	45
+place	Version	root	204	17.75	152	45
+place	Evaluate	root	396	54.49999999999999	152	45
+place	Deploy	root	703.5	54.49999999999999	152	45
+place	Observe	root	895.5	12	152	45
+place	Improve	root	1087.5	75.75	152	45
+place	Retire	root	895.5	97	152	45
+route	L_Create_Version_0	root	root
+section	L_Create_Version_0	L_Create_Version_0_s0	164,107.5	204,40.25	184,107.5 184,40.25	Create	Version
+place-label	edge	L_Create_Version_0	0	0	0	0	0
+route	L_Version_Evaluate_0	root	root
+section	L_Version_Evaluate_0	L_Version_Evaluate_0_s0	356,40.25	396,72.83333333333333	376,40.25 376,72.83333333333333	Version	Evaluate
+place-label	edge	L_Version_Evaluate_0	0	0	0	0	0
+route	L_Evaluate_Deploy_0	root	root
+section	L_Evaluate_Deploy_0	L_Evaluate_Deploy_0_s0	548,77	703.5,77		Evaluate	Deploy
+place-label	edge	L_Evaluate_Deploy_0	0	588	66	75.5	21
+route	L_Evaluate_Create_0	root	root
+section	L_Evaluate_Create_0	L_Evaluate_Create_0_s0	396,81.16666666666666	164,113.75	376,81.16666666666666 376,113.75	Evaluate	Create
+place-label	edge	L_Evaluate_Create_0	0	251.9765625	102.75	56.046875	21
+route	L_Deploy_Observe_0	root	root
+section	L_Deploy_Observe_0	L_Deploy_Observe_0_s0	855.5,72.83333333333333	895.5,34.5	875.5,72.83333333333333 875.5,34.5	Deploy	Observe
+place-label	edge	L_Deploy_Observe_0	0	0	0	0	0
+route	L_Observe_Improve_0	root	root
+section	L_Observe_Improve_0	L_Observe_Improve_0_s0	1047.5,34.5	1087.5,94.08333333333331	1067.5,34.5 1067.5,94.08333333333331	Observe	Improve
+place-label	edge	L_Observe_Improve_0	0	0	0	0	0
+route	L_Improve_Create_0	root	root
+section	L_Improve_Create_0	L_Improve_Create_0_s0	1087.5,102.41666666666666	164,120	1067.5,102.41666666666666 1067.5,162 971.5,162 779.5,162 625.75,162 472,162 280,162 184,162 184,120	Improve	Create
+place-label	edge	L_Improve_Create_0	0	0	0	0	0
+route	L_Deploy_Retire_0	root	root
+section	L_Deploy_Retire_0	L_Deploy_Retire_0_s0	855.5,81.16666666666666	895.5,119.5	875.5,81.16666666666666 875.5,119.5	Deploy	Retire
+place-label	edge	L_Deploy_Retire_0	0	0	0	0	0

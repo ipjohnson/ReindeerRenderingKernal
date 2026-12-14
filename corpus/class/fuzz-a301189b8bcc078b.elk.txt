@@ -1,0 +1,36 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a301189b8bcc078b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Class09	root	76.9375	76
+node	C2	root	41.90625	76
+edge	id_Class09_C2_1	root	Class09	C2
+label	edge	id_Class09_C2_1	0	WhereprivateChimpClass09* C3	183.75	35.400001525878906
+option	edge-label	id_Class09_C2_1	0	edgeLabels.inline	true
+option	edge-label	id_Class09_C2_1	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	207.75	291.4000015258789
+place	Class09	root	65.53125	12	76.9375	76
+place	C2	root	83.046875	203.4000015258789	41.90625	76
+route	id_Class09_C2_1	root	root
+section	id_Class09_C2_1	id_Class09_C2_1_s0	104,88	104,203.4000015258789		Class09	C2
+place-label	edge	id_Class09_C2_1	0	12	128	183.75	35.400001525878906

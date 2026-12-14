@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a36990194f6d84f0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	n_PROC_01	root	152	171
+node	n_PROC_02	root	154.953125	171
+node	n_PROC_03	root	152	171
+node	n_PROC_04	root	152	171
+edge	L_n_PROC_01_n_PROC_02_0	root	n_PROC_01	n_PROC_02
+label	edge	L_n_PROC_01_n_PROC_02_0	0		0	0
+option	edge-label	L_n_PROC_01_n_PROC_02_0	0	edgeLabels.inline	true
+option	edge-label	L_n_PROC_01_n_PROC_02_0	0	edgeLabels.placement	CENTER
+edge	L_n_PROC_02_n_PROC_03_0	root	n_PROC_02	n_PROC_03
+label	edge	L_n_PROC_02_n_PROC_03_0	0		0	0
+option	edge-label	L_n_PROC_02_n_PROC_03_0	0	edgeLabels.inline	true
+option	edge-label	L_n_PROC_02_n_PROC_03_0	0	edgeLabels.placement	CENTER
+edge	L_n_PROC_03_n_PROC_04_0	root	n_PROC_03	n_PROC_04
+label	edge	L_n_PROC_03_n_PROC_04_0	0		0	0
+option	edge-label	L_n_PROC_03_n_PROC_04_0	0	edgeLabels.inline	true
+option	edge-label	L_n_PROC_03_n_PROC_04_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	178.953125	828
+place	n_PROC_01	root	13.4765625	12	152	171
+place	n_PROC_02	root	12	223	154.953125	171
+place	n_PROC_03	root	13.4765625	434	152	171
+place	n_PROC_04	root	13.4765625	645	152	171
+route	L_n_PROC_01_n_PROC_02_0	root	root
+section	L_n_PROC_01_n_PROC_02_0	L_n_PROC_01_n_PROC_02_0_s0	89.4765625,183	89.4765625,223		n_PROC_01	n_PROC_02
+place-label	edge	L_n_PROC_01_n_PROC_02_0	0	0	0	0	0
+route	L_n_PROC_02_n_PROC_03_0	root	root
+section	L_n_PROC_02_n_PROC_03_0	L_n_PROC_02_n_PROC_03_0_s0	89.4765625,394	89.4765625,434		n_PROC_02	n_PROC_03
+place-label	edge	L_n_PROC_02_n_PROC_03_0	0	0	0	0	0
+route	L_n_PROC_03_n_PROC_04_0	root	root
+section	L_n_PROC_03_n_PROC_04_0	L_n_PROC_03_n_PROC_04_0_s0	89.4765625,605	89.4765625,645		n_PROC_03	n_PROC_04
+place-label	edge	L_n_PROC_03_n_PROC_04_0	0	0	0	0	0

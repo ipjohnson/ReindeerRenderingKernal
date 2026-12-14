@@ -1,0 +1,221 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ece92b52e519ea0d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Services	root
+option	node	Services		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Services		nodeSize.minimum	(132.5, 0)
+option	node	Services		spacing.baseValue	24
+option	node	Services		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Services		elk.spacing.edgeEdge	20
+option	node	Services		spacing.nodeNode	50
+option	node	Services		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Services		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Services		elk.layered.mergeEdges	false
+option	node	Services		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Services		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Services		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Services		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Services		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Services		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Services	0	External Services	124.5	22
+node	Redis	Services	144	88.14869689941406
+option	node	Redis		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	OpenAI	Services	152	48
+option	node	OpenAI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	DTS	Services	144	112.148681640625
+option	node	DTS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Backend	root
+option	node	Backend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Backend		nodeSize.minimum	(123.609375, 0)
+option	node	Backend		spacing.baseValue	24
+option	node	Backend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Backend		elk.spacing.edgeEdge	20
+option	node	Backend		spacing.nodeNode	50
+option	node	Backend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Backend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Backend		elk.layered.mergeEdges	false
+option	node	Backend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Backend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Backend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Backend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Backend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Backend		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Backend	0	Azure Functions	115.609375	22
+node	Orch	Backend
+option	node	Orch		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Orch		nodeSize.minimum	(96.921875, 0)
+option	node	Orch		spacing.baseValue	24
+option	node	Orch		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Orch		elk.spacing.edgeEdge	20
+option	node	Orch		spacing.nodeNode	50
+option	node	Orch		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Orch		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Orch		elk.layered.mergeEdges	false
+option	node	Orch		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Orch		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Orch		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Orch		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Orch		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Orch		elk.algorithm	elk.layered
+option	node	Orch		elk.direction	DOWN
+option	node	Orch		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Orch	0	Orchestrator	88.921875	22
+node	DestAgent	Orch	152	72
+option	node	DestAgent		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ItinAgent	Orch	152	48
+option	node	ItinAgent		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	LocalAgent	Orch	152	48
+option	node	LocalAgent		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Stream	Orch	152	72
+option	node	Stream		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Approve	Orch	152	72
+node	Book	Orch	152	48
+node	Agent	Backend	152	72
+option	node	Agent		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Client	root
+option	node	Client		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Client		nodeSize.minimum	(48.90625, 0)
+option	node	Client		spacing.baseValue	24
+option	node	Client		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Client		elk.spacing.edgeEdge	20
+option	node	Client		spacing.nodeNode	50
+option	node	Client		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Client		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Client		elk.layered.mergeEdges	false
+option	node	Client		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Client		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Client		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Client		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Client		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Client		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Client	0	Client	40.90625	22
+node	UI	Client	152	48
+option	node	UI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	User	root	171.975341796875	48
+option	node	User		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_User_UI_0	root	User	UI
+label	edge	L_User_UI_0	0	interacts	60.46875	24
+option	edge-label	L_User_UI_0	0	edgeLabels.inline	true
+option	edge-label	L_User_UI_0	0	edgeLabels.placement	CENTER
+edge	L_UI_Agent_0	root	UI	Agent
+label	edge	L_UI_Agent_0	0	chat	30.25	24
+option	edge-label	L_UI_Agent_0	0	edgeLabels.inline	true
+option	edge-label	L_UI_Agent_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_OpenAI_0	root	Agent	OpenAI
+label	edge	L_Agent_OpenAI_0	0	LLM	31.125	24
+option	edge-label	L_Agent_OpenAI_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_OpenAI_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_Orch_0	root	Agent	Orch
+label	edge	L_Agent_Orch_0	0	tool	25.796875	24
+option	edge-label	L_Agent_Orch_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_Orch_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_Redis_0	root	Agent	Redis
+label	edge	L_Agent_Redis_0	0	stream	48.90625	24
+option	edge-label	L_Agent_Redis_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_Redis_0	0	edgeLabels.placement	CENTER
+edge	L_DestAgent_OpenAI_0	root	DestAgent	OpenAI
+label	edge	L_DestAgent_OpenAI_0	0	LLM	31.125	24
+option	edge-label	L_DestAgent_OpenAI_0	0	edgeLabels.inline	true
+option	edge-label	L_DestAgent_OpenAI_0	0	edgeLabels.placement	CENTER
+edge	L_ItinAgent_OpenAI_0	root	ItinAgent	OpenAI
+label	edge	L_ItinAgent_OpenAI_0	0	LLM	31.125	24
+option	edge-label	L_ItinAgent_OpenAI_0	0	edgeLabels.inline	true
+option	edge-label	L_ItinAgent_OpenAI_0	0	edgeLabels.placement	CENTER
+edge	L_LocalAgent_OpenAI_0	root	LocalAgent	OpenAI
+label	edge	L_LocalAgent_OpenAI_0	0	LLM	31.125	24
+option	edge-label	L_LocalAgent_OpenAI_0	0	edgeLabels.inline	true
+option	edge-label	L_LocalAgent_OpenAI_0	0	edgeLabels.placement	CENTER
+edge	L_Stream_Redis_0	root	Stream	Redis
+label	edge	L_Stream_Redis_0	0	progress	62.25	24
+option	edge-label	L_Stream_Redis_0	0	edgeLabels.inline	true
+option	edge-label	L_Stream_Redis_0	0	edgeLabels.placement	CENTER
+edge	L_Redis_UI_0	root	UI	Redis
+label	edge	L_Redis_UI_0	0	SSE	32.015625	24
+option	edge-label	L_Redis_UI_0	0	edgeLabels.inline	true
+option	edge-label	L_Redis_UI_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_DTS_0	root	Agent	DTS
+label	edge	L_Agent_DTS_0	0	state	34.6875	24
+option	edge-label	L_Agent_DTS_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_DTS_0	0	edgeLabels.placement	CENTER
+edge	L_Orch_DTS_0	root	Orch	DTS
+label	edge	L_Orch_DTS_0	0	state	34.6875	24
+option	edge-label	L_Orch_DTS_0	0	edgeLabels.inline	true
+option	edge-label	L_Orch_DTS_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1762.740966796875	919
+place	Services	root	1478.740966796875	407.01710611979166	272	429.29737854003906
+place-label	node	Services	0	73.75	5	124.5	22
+place	Redis	Services	96	317.148681640625	144	88.14869689941406
+place	OpenAI	Services	96	57.00000000000001	152	48
+place	DTS	Services	96	155	144	112.148681640625
+place	Backend	root	724.694091796875	12	531.796875	830
+place-label	node	Backend	0	208.09375	5	115.609375	22
+place	Orch	Backend	297.796875	76	200	685
+place-label	node	Orch	0	55.5390625	5	88.921875	22
+place	DestAgent	Orch	24	369	152	72
+place	ItinAgent	Orch	24	271	152	48
+place	LocalAgent	Orch	24	51	152	48
+place	Stream	Orch	24	589	152	72
+place	Approve	Orch	24	149	152	72
+place	Book	Orch	24	491	152	48
+place	Agent	Backend	24	548.5	152	72
+place	Client	root	334.444091796875	665.7814128875732	260	123
+place-label	node	Client	0	109.546875	5	40.90625	22
+place	UI	Client	24	51	152	48
+place	User	root	12	716.7814128875732	171.975341796875	48
+route	L_User_UI_0	root	root
+section	L_User_UI_0	L_User_UI_0_s0	183.975341796875,740.7814128875732	358.444091796875,740.7814128875732	324.444091796875,740.7814128875732	User	UI
+place-label	edge	L_User_UI_0	0	223.975341796875	728.2814128875732	60.46875	24
+route	L_UI_Agent_0	root	root
+section	L_UI_Agent_0	L_UI_Agent_0_s0	510.444091796875,736.3814128875732	748.694091796875,596.5	540.444091796875,736.3814128875732 540.444091796875,734.7814128875732 604.444091796875,734.7814128875732 624.444091796875,734.7814128875732 624.444091796875,596.5 714.694091796875,596.5	UI	Agent
+place-label	edge	L_UI_Agent_0	0	644.444091796875	584	30.25	24
+route	L_Agent_OpenAI_0	root	root
+section	L_Agent_OpenAI_0	L_Agent_OpenAI_0_s0	900.694091796875,581.38	1574.740966796875,480.09710611979165	930.694091796875,581.38 930.694091796875,75 1266.490966796875,75 1306.490966796875,75 1306.490966796875,231.25 1448.740966796875,231.25 1448.740966796875,470.01710611979166 1468.740966796875,470.01710611979166 1544.740966796875,470.01710611979166 1544.740966796875,480.09710611979165	Agent	OpenAI
+place-label	edge	L_Agent_OpenAI_0	0	1342.053466796875	218.75	31.125	24
+route	L_Agent_Orch_0	root	Backend
+section	L_Agent_Orch_0	L_Agent_Orch_0_s0	176,579.46	297.796875,396	218,579.46 218,396	Agent	Orch
+place-label	edge	L_Agent_Orch_0	0	248	383.5	25.796875	24
+route	L_Agent_Redis_0	root	root
+section	L_Agent_Redis_0	L_Agent_Redis_0_s0	900.694091796875,611.62	1574.740966796875,768.2401362101236	930.694091796875,611.62 930.694091796875,806 1266.490966796875,806 1286.490966796875,806 1286.490966796875,814.5314128875732 1408.740966796875,814.5314128875732 1408.740966796875,768.2401362101236 1468.740966796875,768.2401362101236	Agent	Redis
+place-label	edge	L_Agent_Redis_0	0	1333.162841796875	802.0314128875732	48.90625	24
+route	L_DestAgent_OpenAI_0	root	root
+section	L_DestAgent_OpenAI_0	L_DestAgent_OpenAI_0_s0	1198.490966796875,493	1574.740966796875,495.9371061197917	1232.490966796875,493 1266.490966796875,493 1286.490966796875,493 1286.490966796875,507.75 1408.740966796875,507.75 1408.740966796875,506.01710611979166 1468.740966796875,506.01710611979166 1544.740966796875,506.01710611979166 1544.740966796875,495.9371061197917	DestAgent	OpenAI
+place-label	edge	L_DestAgent_OpenAI_0	0	1342.053466796875	495.25	31.125	24
+route	L_ItinAgent_OpenAI_0	root	root
+section	L_ItinAgent_OpenAI_0	L_ItinAgent_OpenAI_0_s0	1198.490966796875,383	1574.740966796875,490.65710611979165	1232.490966796875,383 1266.490966796875,383 1286.490966796875,383 1286.490966796875,430.25 1408.740966796875,430.25 1408.740966796875,494.01710611979166 1468.740966796875,494.01710611979166 1532.740966796875,494.01710611979166 1532.740966796875,490.65710611979165	ItinAgent	OpenAI
+place-label	edge	L_ItinAgent_OpenAI_0	0	1342.053466796875	417.75	31.125	24
+route	L_LocalAgent_OpenAI_0	root	root
+section	L_LocalAgent_OpenAI_0	L_LocalAgent_OpenAI_0_s0	1198.490966796875,163	1574.740966796875,485.3771061197917	1232.490966796875,163 1266.490966796875,163 1286.490966796875,163 1286.490966796875,297.75 1428.740966796875,297.75 1428.740966796875,482.01710611979166 1468.740966796875,482.01710611979166 1532.740966796875,482.01710611979166 1532.740966796875,485.3771061197917	LocalAgent	OpenAI
+place-label	edge	L_LocalAgent_OpenAI_0	0	1342.053466796875	285.25	31.125	24
+route	L_Stream_Redis_0	root	root
+section	L_Stream_Redis_0	L_Stream_Redis_0_s0	1198.490966796875,713	1574.740966796875,751.6029619852702	1232.490966796875,713 1266.490966796875,713 1286.490966796875,713 1286.490966796875,685.9342046101888 1408.740966796875,685.9342046101888 1408.740966796875,621.1828938802083 1468.740966796875,621.1828938802083 1532.740966796875,621.1828938802083 1532.740966796875,751.6029619852702	Stream	Redis
+place-label	edge	L_Stream_Redis_0	0	1326.490966796875	673.4342046101888	62.25	24
+route	L_Redis_UI_0	root	root
+section	L_Redis_UI_0	L_Redis_UI_0_s0	510.444091796875,745.1814128875732	1574.740966796875,784.8773104349773	540.444091796875,745.1814128875732 540.444091796875,746.7814128875732 604.444091796875,746.7814128875732 624.444091796875,746.7814128875732 624.444091796875,894.5 659.569091796875,894.5 1357.615966796875,894.5 1428.740966796875,894.5 1428.740966796875,784.8773104349773 1468.740966796875,784.8773104349773	UI	Redis
+place-label	edge	L_Redis_UI_0	0	974.584716796875	882	32.015625	24
+route	L_Agent_DTS_0	root	root
+section	L_Agent_DTS_0	L_Agent_DTS_0_s0	900.694091796875,601.54	1574.740966796875,633.1828938802083	942.694091796875,601.54 942.694091796875,785 1266.490966796875,785 1286.490966796875,785 1286.490966796875,732.4342046101888 1428.740966796875,732.4342046101888 1428.740966796875,633.1828938802083 1468.740966796875,633.1828938802083	Agent	DTS
+place-label	edge	L_Agent_DTS_0	0	1340.272216796875	719.9342046101888	34.6875	24
+route	L_Orch_DTS_0	root	root
+section	L_Orch_DTS_0	L_Orch_DTS_0_s0	1222.490966796875,603	1574.740966796875,603	1266.490966796875,603 1286.490966796875,603 1286.490966796875,583.5314128875732 1408.740966796875,583.5314128875732 1408.740966796875,603 1468.740966796875,603	Orch	DTS
+place-label	edge	L_Orch_DTS_0	0	1340.272216796875	571.0314128875732	34.6875	24

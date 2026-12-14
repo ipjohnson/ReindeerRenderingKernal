@@ -1,0 +1,113 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3bbac47ffad2547d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Base	root	152	108
+node	UT	root	152	129
+node	YOCO	root	152	108
+node	RINS	root	152	108
+node	ParScale	root	152	108
+node	USD	root	152	129
+node	YOCOU	root	152	108
+node	Win	root	152	129
+node	Upper	root	152	129
+edge	L_Base_UT_0	root	Base	UT
+label	edge	L_Base_UT_0	0		0	0
+option	edge-label	L_Base_UT_0	0	edgeLabels.inline	true
+option	edge-label	L_Base_UT_0	0	edgeLabels.placement	CENTER
+edge	L_Base_YOCO_0	root	Base	YOCO
+label	edge	L_Base_YOCO_0	0		0	0
+option	edge-label	L_Base_YOCO_0	0	edgeLabels.inline	true
+option	edge-label	L_Base_YOCO_0	0	edgeLabels.placement	CENTER
+edge	L_UT_RINS_0	root	UT	RINS
+label	edge	L_UT_RINS_0	0		0	0
+option	edge-label	L_UT_RINS_0	0	edgeLabels.inline	true
+option	edge-label	L_UT_RINS_0	0	edgeLabels.placement	CENTER
+edge	L_UT_ParScale_0	root	UT	ParScale
+label	edge	L_UT_ParScale_0	0		0	0
+option	edge-label	L_UT_ParScale_0	0	edgeLabels.inline	true
+option	edge-label	L_UT_ParScale_0	0	edgeLabels.placement	CENTER
+edge	L_YOCO_USD_0	root	YOCO	USD
+label	edge	L_YOCO_USD_0	0		0	0
+option	edge-label	L_YOCO_USD_0	0	edgeLabels.inline	true
+option	edge-label	L_YOCO_USD_0	0	edgeLabels.placement	CENTER
+edge	L_RINS_USD_0	root	RINS	USD
+label	edge	L_RINS_USD_0	0		0	0
+option	edge-label	L_RINS_USD_0	0	edgeLabels.inline	true
+option	edge-label	L_RINS_USD_0	0	edgeLabels.placement	CENTER
+edge	L_USD_YOCOU_0	root	USD	YOCOU
+label	edge	L_USD_YOCOU_0	0		0	0
+option	edge-label	L_USD_YOCOU_0	0	edgeLabels.inline	true
+option	edge-label	L_USD_YOCOU_0	0	edgeLabels.placement	CENTER
+edge	L_YOCOU_Win_0	root	YOCOU	Win
+label	edge	L_YOCOU_Win_0	0		0	0
+option	edge-label	L_YOCOU_Win_0	0	edgeLabels.inline	true
+option	edge-label	L_YOCOU_Win_0	0	edgeLabels.placement	CENTER
+edge	L_UT_Upper_0	root	UT	Upper
+label	edge	L_UT_Upper_0	0		0	0
+option	edge-label	L_UT_Upper_0	0	edgeLabels.inline	true
+option	edge-label	L_UT_Upper_0	0	edgeLabels.placement	CENTER
+edge	L_Upper_YOCOU_0	root	Upper	YOCOU
+label	edge	L_Upper_YOCOU_0	0	rejected	49.8125	21
+option	edge-label	L_Upper_YOCOU_0	0	edgeLabels.inline	true
+option	edge-label	L_Upper_YOCOU_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	656	956
+place	Base	root	348	12	152	108
+place	UT	root	204	160	152	129
+place	YOCO	root	492	170.5	152	108
+place	RINS	root	396	339.5	152	108
+place	ParScale	root	204	329	152	108
+place	USD	root	444	498	152	129
+place	YOCOU	root	241	667	152	108
+place	Win	root	241	815	152	129
+place	Upper	root	12	329	152	129
+route	L_Base_UT_0	root	root
+section	L_Base_UT_0	L_Base_UT_0_s0	402,120	280,160	402,140 280,140	Base	UT
+place-label	edge	L_Base_UT_0	0	0	0	0	0
+route	L_Base_YOCO_0	root	root
+section	L_Base_YOCO_0	L_Base_YOCO_0_s0	446,120	568,170.5	446,140 568,140	Base	YOCO
+place-label	edge	L_Base_YOCO_0	0	0	0	0	0
+route	L_UT_RINS_0	root	root
+section	L_UT_RINS_0	L_UT_RINS_0_s0	313,289	472,339.5	313,309 472,309	UT	RINS
+place-label	edge	L_UT_RINS_0	0	0	0	0	0
+route	L_UT_ParScale_0	root	root
+section	L_UT_ParScale_0	L_UT_ParScale_0_s0	280,289	280,329		UT	ParScale
+place-label	edge	L_UT_ParScale_0	0	0	0	0	0
+route	L_YOCO_USD_0	root	root
+section	L_YOCO_USD_0	L_YOCO_USD_0_s0	568,278.5	542,498	568,393.5 568,478 542,478	YOCO	USD
+place-label	edge	L_YOCO_USD_0	0	0	0	0	0
+route	L_RINS_USD_0	root	root
+section	L_RINS_USD_0	L_RINS_USD_0_s0	472,447.5	498,498	472,478 498,478	RINS	USD
+place-label	edge	L_RINS_USD_0	0	0	0	0	0
+route	L_USD_YOCOU_0	root	root
+section	L_USD_YOCOU_0	L_USD_YOCOU_0_s0	520,627	339,667	520,647 339,647	USD	YOCOU
+place-label	edge	L_USD_YOCOU_0	0	0	0	0	0
+route	L_YOCOU_Win_0	root	root
+section	L_YOCOU_Win_0	L_YOCOU_Win_0_s0	317,775	317,815		YOCOU	Win
+place-label	edge	L_YOCOU_Win_0	0	0	0	0	0
+route	L_UT_Upper_0	root	root
+section	L_UT_Upper_0	L_UT_Upper_0_s0	247,289	88,329	247,309 88,309	UT	Upper
+place-label	edge	L_UT_Upper_0	0	0	0	0	0
+route	L_Upper_YOCOU_0	root	root
+section	L_Upper_YOCOU_0	L_Upper_YOCOU_0_s0	88,458	295,667	88,647 295,647	Upper	YOCOU
+place-label	edge	L_Upper_YOCOU_0	0	63	552	49.8125	21

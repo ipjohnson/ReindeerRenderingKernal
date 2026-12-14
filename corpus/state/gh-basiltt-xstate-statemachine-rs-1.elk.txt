@@ -1,0 +1,75 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5047d9d7152e69a3
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	m	root
+option	node	m		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	m		nodeSize.minimum	(19.671875, 0)
+option	node	m		spacing.baseValue	24
+option	node	m		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	m		elk.spacing.edgeEdge	20
+option	node	m		spacing.nodeNode	50
+option	node	m		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	m		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	m		elk.layered.mergeEdges	false
+option	node	m		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	m		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	m		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	m		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	m		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	m		elk.algorithm	elk.layered
+option	node	m		elk.direction	DOWN
+option	node	m		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	m	0	m	11.671875	19
+node	m_start	m	14	14
+node	a	m	136	37
+node	b	m	136	37
+edge	edge0	root	root_start	m
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	m_start	a
+label	edge	edge1	0		0	0
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	a	b
+label	edge	edge2	0	SET	27.234375	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	208	331
+place	root_start	root	94	12	14	14
+place	m	root	12	66	184	253
+place-label	node	m	0	86.1640625	5	11.671875	19
+place	m_start	m	81.2	48	14	14
+place	a	m	24	86	136	37
+place	b	m	24	192	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	104,26	104,66		root_start	m
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	m
+section	edge1	edge1_s0	92,62	92,86		m_start	a
+place-label	edge	edge1	0	0	0	0	0
+route	edge2	root	m
+section	edge2	edge2_s0	92,123	92,192		a	b
+place-label	edge	edge2	0	78	147	27.234375	21

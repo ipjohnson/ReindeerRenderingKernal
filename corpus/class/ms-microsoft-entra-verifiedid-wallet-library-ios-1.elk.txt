@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 15eeef9a25d16d47
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	RequestResolver	root	374.9765625	162
+node	VerifiedIdRequestInput	root	176.46875	102
+node	Any	root	50.453125	81
+node	RequestProcessor	root	373.421875	141
+node	VerifiedIdRequest	root	142.265625	135
+edge	id_RequestResolver_VerifiedIdRequestInput_1	root	RequestResolver	VerifiedIdRequestInput
+label	edge	id_RequestResolver_VerifiedIdRequestInput_1	0	uses	29.578125	21
+option	edge-label	id_RequestResolver_VerifiedIdRequestInput_1	0	edgeLabels.inline	true
+option	edge-label	id_RequestResolver_VerifiedIdRequestInput_1	0	edgeLabels.placement	CENTER
+edge	id_RequestResolver_Any_2	root	RequestResolver	Any
+label	edge	id_RequestResolver_Any_2	0	creates	45.921875	21
+option	edge-label	id_RequestResolver_Any_2	0	edgeLabels.inline	true
+option	edge-label	id_RequestResolver_Any_2	0	edgeLabels.placement	CENTER
+edge	id_RequestProcessor_Any_3	root	RequestProcessor	Any
+label	edge	id_RequestProcessor_Any_3	0	uses	29.578125	21
+option	edge-label	id_RequestProcessor_Any_3	0	edgeLabels.inline	true
+option	edge-label	id_RequestProcessor_Any_3	0	edgeLabels.placement	CENTER
+edge	id_RequestProcessor_VerifiedIdRequest_4	root	RequestProcessor	VerifiedIdRequest
+label	edge	id_RequestProcessor_VerifiedIdRequest_4	0	creates	45.921875	21
+option	edge-label	id_RequestProcessor_VerifiedIdRequest_4	0	edgeLabels.inline	true
+option	edge-label	id_RequestProcessor_VerifiedIdRequest_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	812.3984375	422
+place	RequestResolver	root	12	12	374.9765625	162
+place	VerifiedIdRequestInput	root	52.091145833333314	275	176.46875	102
+place	Any	root	389.78255208333337	275	50.453125	81
+place	RequestProcessor	root	426.9765625	33	373.421875	141
+place	VerifiedIdRequest	root	601.4583333333334	275	142.265625	135
+route	id_RequestResolver_VerifiedIdRequestInput_1	root	root
+section	id_RequestResolver_VerifiedIdRequestInput_1	id_RequestResolver_VerifiedIdRequestInput_1_s0	140.32552083333331,174	140.32552083333331,275		RequestResolver	VerifiedIdRequestInput
+place-label	edge	id_RequestResolver_VerifiedIdRequestInput_1	0	125.32552083333331	214	29.578125	21
+route	id_RequestResolver_Any_2	root	root
+section	id_RequestResolver_Any_2	id_RequestResolver_Any_2_s0	258.65104166666663,174	409.93359375000006,275	258.65104166666663,194 273.6809895833333,194 273.6809895833333,255 409.93359375000006,255	RequestResolver	Any
+place-label	edge	id_RequestResolver_Any_2	0	250.68098958333331	214	45.921875	21
+route	id_RequestProcessor_Any_3	root	root
+section	id_RequestProcessor_Any_3	id_RequestProcessor_Any_3_s0	554.7838541666666,174	420.0846354166667,275	554.7838541666666,194 548.0455729166666,194 548.0455729166666,255 420.0846354166667,255	RequestProcessor	Any
+place-label	edge	id_RequestProcessor_Any_3	0	533.0455729166666	214	29.578125	21
+route	id_RequestProcessor_VerifiedIdRequest_4	root	root
+section	id_RequestProcessor_VerifiedIdRequest_4	id_RequestProcessor_VerifiedIdRequest_4_s0	672.5911458333334,174	672.5911458333334,275		RequestProcessor	VerifiedIdRequest
+place-label	edge	id_RequestProcessor_VerifiedIdRequest_4	0	649.5911458333334	214	45.921875	21

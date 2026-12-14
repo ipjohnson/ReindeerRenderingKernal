@@ -1,0 +1,99 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 275328810281a58d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	ctx	root	152	66
+node	stage1	root	152	45
+node	stage2	root	152	66
+node	stage3	root	152	66
+node	stage4	root	152	66
+node	stage5	root	152	45
+node	stage6	root	152	66
+node	stage7	root	152	66
+node	output	root	152	66
+edge	L_ctx_stage1_0	root	ctx	stage1
+label	edge	L_ctx_stage1_0	0		0	0
+option	edge-label	L_ctx_stage1_0	0	edgeLabels.inline	true
+option	edge-label	L_ctx_stage1_0	0	edgeLabels.placement	CENTER
+edge	L_stage1_stage2_0	root	stage1	stage2
+label	edge	L_stage1_stage2_0	0		0	0
+option	edge-label	L_stage1_stage2_0	0	edgeLabels.inline	true
+option	edge-label	L_stage1_stage2_0	0	edgeLabels.placement	CENTER
+edge	L_stage2_stage3_0	root	stage2	stage3
+label	edge	L_stage2_stage3_0	0		0	0
+option	edge-label	L_stage2_stage3_0	0	edgeLabels.inline	true
+option	edge-label	L_stage2_stage3_0	0	edgeLabels.placement	CENTER
+edge	L_stage3_stage4_0	root	stage3	stage4
+label	edge	L_stage3_stage4_0	0		0	0
+option	edge-label	L_stage3_stage4_0	0	edgeLabels.inline	true
+option	edge-label	L_stage3_stage4_0	0	edgeLabels.placement	CENTER
+edge	L_stage4_stage5_0	root	stage4	stage5
+label	edge	L_stage4_stage5_0	0		0	0
+option	edge-label	L_stage4_stage5_0	0	edgeLabels.inline	true
+option	edge-label	L_stage4_stage5_0	0	edgeLabels.placement	CENTER
+edge	L_stage5_stage6_0	root	stage5	stage6
+label	edge	L_stage5_stage6_0	0		0	0
+option	edge-label	L_stage5_stage6_0	0	edgeLabels.inline	true
+option	edge-label	L_stage5_stage6_0	0	edgeLabels.placement	CENTER
+edge	L_stage6_stage7_0	root	stage6	stage7
+label	edge	L_stage6_stage7_0	0		0	0
+option	edge-label	L_stage6_stage7_0	0	edgeLabels.inline	true
+option	edge-label	L_stage6_stage7_0	0	edgeLabels.placement	CENTER
+edge	L_stage7_output_0	root	stage7	output
+label	edge	L_stage7_output_0	0		0	0
+option	edge-label	L_stage7_output_0	0	edgeLabels.inline	true
+option	edge-label	L_stage7_output_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	176	896
+place	ctx	root	12	12	152	66
+place	stage1	root	12	118	152	45
+place	stage2	root	12	203	152	66
+place	stage3	root	12	309	152	66
+place	stage4	root	12	415	152	66
+place	stage5	root	12	521	152	45
+place	stage6	root	12	606	152	66
+place	stage7	root	12	712	152	66
+place	output	root	12	818	152	66
+route	L_ctx_stage1_0	root	root
+section	L_ctx_stage1_0	L_ctx_stage1_0_s0	88,78	88,118		ctx	stage1
+place-label	edge	L_ctx_stage1_0	0	0	0	0	0
+route	L_stage1_stage2_0	root	root
+section	L_stage1_stage2_0	L_stage1_stage2_0_s0	88,163	88,203		stage1	stage2
+place-label	edge	L_stage1_stage2_0	0	0	0	0	0
+route	L_stage2_stage3_0	root	root
+section	L_stage2_stage3_0	L_stage2_stage3_0_s0	88,269	88,309		stage2	stage3
+place-label	edge	L_stage2_stage3_0	0	0	0	0	0
+route	L_stage3_stage4_0	root	root
+section	L_stage3_stage4_0	L_stage3_stage4_0_s0	88,375	88,415		stage3	stage4
+place-label	edge	L_stage3_stage4_0	0	0	0	0	0
+route	L_stage4_stage5_0	root	root
+section	L_stage4_stage5_0	L_stage4_stage5_0_s0	88,481	88,521		stage4	stage5
+place-label	edge	L_stage4_stage5_0	0	0	0	0	0
+route	L_stage5_stage6_0	root	root
+section	L_stage5_stage6_0	L_stage5_stage6_0_s0	88,566	88,606		stage5	stage6
+place-label	edge	L_stage5_stage6_0	0	0	0	0	0
+route	L_stage6_stage7_0	root	root
+section	L_stage6_stage7_0	L_stage6_stage7_0_s0	88,672	88,712		stage6	stage7
+place-label	edge	L_stage6_stage7_0	0	0	0	0	0
+route	L_stage7_output_0	root	root
+section	L_stage7_output_0	L_stage7_output_0_s0	88,778	88,818		stage7	output
+place-label	edge	L_stage7_output_0	0	0	0	0	0

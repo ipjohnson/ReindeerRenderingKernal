@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ec403a1fb244602d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Users	root	152	129
+node	Browser	root	152	66
+node	App	root	152	45
+node	DB	root	144	85.14869689941406
+node	Evidence	root	152	66
+edge	L_Users_Browser_0	root	Users	Browser
+label	edge	L_Users_Browser_0	0		0	0
+option	edge-label	L_Users_Browser_0	0	edgeLabels.inline	true
+option	edge-label	L_Users_Browser_0	0	edgeLabels.placement	CENTER
+edge	L_Browser_App_0	root	Browser	App
+label	edge	L_Browser_App_0	0		0	0
+option	edge-label	L_Browser_App_0	0	edgeLabels.inline	true
+option	edge-label	L_Browser_App_0	0	edgeLabels.placement	CENTER
+edge	L_App_DB_0	root	App	DB
+label	edge	L_App_DB_0	0		0	0
+option	edge-label	L_App_DB_0	0	edgeLabels.inline	true
+option	edge-label	L_App_DB_0	0	edgeLabels.placement	CENTER
+edge	L_Evidence_App_0	root	Evidence	App
+label	edge	L_Evidence_App_0	0		0	0
+option	edge-label	L_Evidence_App_0	0	edgeLabels.inline	true
+option	edge-label	L_Evidence_App_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	744	227.5
+place	Users	root	12	12	152	129
+place	Browser	root	204	43.5	152	66
+place	App	root	396	107	152	45
+place	DB	root	588	86.92565155029297	144	85.14869689941406
+place	Evidence	root	204	149.5	152	66
+route	L_Users_Browser_0	root	root
+section	L_Users_Browser_0	L_Users_Browser_0_s0	164,76.5	204,76.5		Users	Browser
+place-label	edge	L_Users_Browser_0	0	0	0	0	0
+route	L_Browser_App_0	root	root
+section	L_Browser_App_0	L_Browser_App_0_s0	356,76.5	396,125.33333333333331	376,76.5 376,125.33333333333331	Browser	App
+place-label	edge	L_Browser_App_0	0	0	0	0	0
+route	L_App_DB_0	root	root
+section	L_App_DB_0	L_App_DB_0_s0	548,129.5	588,129.5		App	DB
+place-label	edge	L_App_DB_0	0	0	0	0	0
+route	L_Evidence_App_0	root	root
+section	L_Evidence_App_0	L_Evidence_App_0_s0	356,182.5	396,133.66666666666666	376,182.5 376,133.66666666666666	Evidence	App
+place-label	edge	L_Evidence_App_0	0	0	0	0	0

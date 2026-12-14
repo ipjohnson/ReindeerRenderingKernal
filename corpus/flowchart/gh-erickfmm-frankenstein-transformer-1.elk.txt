@@ -1,0 +1,77 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d1193ae51c7ef067
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	G	root	152	48
+node	matrix	root	231.015625	120
+node	tied	root	209.875	120
+node	vec	root	198.25	96
+node	upd	root	152	48
+edge	L_G_matrix_0	root	G	matrix
+label	edge	L_G_matrix_0	0		0	0
+option	edge-label	L_G_matrix_0	0	edgeLabels.inline	true
+option	edge-label	L_G_matrix_0	0	edgeLabels.placement	CENTER
+edge	L_matrix_upd_0	root	matrix	upd
+label	edge	L_matrix_upd_0	0		0	0
+option	edge-label	L_matrix_upd_0	0	edgeLabels.inline	true
+option	edge-label	L_matrix_upd_0	0	edgeLabels.placement	CENTER
+edge	L_G_tied_0	root	G	tied
+label	edge	L_G_tied_0	0		0	0
+option	edge-label	L_G_tied_0	0	edgeLabels.inline	true
+option	edge-label	L_G_tied_0	0	edgeLabels.placement	CENTER
+edge	L_tied_upd_0	root	tied	upd
+label	edge	L_tied_upd_0	0		0	0
+option	edge-label	L_tied_upd_0	0	edgeLabels.inline	true
+option	edge-label	L_tied_upd_0	0	edgeLabels.placement	CENTER
+edge	L_G_vec_0	root	G	vec
+label	edge	L_G_vec_0	0		0	0
+option	edge-label	L_G_vec_0	0	edgeLabels.inline	true
+option	edge-label	L_G_vec_0	0	edgeLabels.placement	CENTER
+edge	L_vec_upd_0	root	vec	upd
+label	edge	L_vec_upd_0	0		0	0
+option	edge-label	L_vec_upd_0	0	edgeLabels.inline	true
+option	edge-label	L_vec_upd_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	743.140625	320
+place	G	root	311.953125	12	152	48
+place	matrix	root	12	100	231.015625	120
+place	tied	root	283.015625	100	209.875	120
+place	vec	root	532.890625	112	198.25	96
+place	upd	root	311.953125	260	152	48
+route	L_G_matrix_0	root	root
+section	L_G_matrix_0	L_G_matrix_0_s0	354.953125,60	127.5078125,100	354.953125,80 127.5078125,80	G	matrix
+place-label	edge	L_G_matrix_0	0	0	0	0	0
+route	L_matrix_upd_0	root	root
+section	L_matrix_upd_0	L_matrix_upd_0_s0	127.5078125,220	354.953125,260	127.5078125,240 354.953125,240	matrix	upd
+place-label	edge	L_matrix_upd_0	0	0	0	0	0
+route	L_G_tied_0	root	root
+section	L_G_tied_0	L_G_tied_0_s0	387.953125,60	387.953125,100		G	tied
+place-label	edge	L_G_tied_0	0	0	0	0	0
+route	L_tied_upd_0	root	root
+section	L_tied_upd_0	L_tied_upd_0_s0	387.953125,220	387.953125,260		tied	upd
+place-label	edge	L_tied_upd_0	0	0	0	0	0
+route	L_G_vec_0	root	root
+section	L_G_vec_0	L_G_vec_0_s0	420.953125,60	632.015625,112	420.953125,80 632.015625,80	G	vec
+place-label	edge	L_G_vec_0	0	0	0	0	0
+route	L_vec_upd_0	root	root
+section	L_vec_upd_0	L_vec_upd_0_s0	632.015625,208	420.953125,260	632.015625,240 420.953125,240	vec	upd
+place-label	edge	L_vec_upd_0	0	0	0	0	0

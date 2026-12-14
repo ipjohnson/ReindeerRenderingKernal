@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5a500d07d22c5809
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	P	root	152	45
+node	Pos	root	152	45
+node	R	root	152	87
+edge	L_P_Pos_0	root	P	Pos
+label	edge	L_P_Pos_0	0	occupies	55.265625	21
+option	edge-label	L_P_Pos_0	0	edgeLabels.inline	true
+option	edge-label	L_P_Pos_0	0	edgeLabels.placement	CENTER
+edge	L_R_P_0	root	R	P
+label	edge	L_R_P_0	0		0	0
+option	edge-label	L_R_P_0	0	edgeLabels.inline	true
+option	edge-label	L_R_P_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	655.265625	111
+place	P	root	204	33	152	45
+place	Pos	root	491.265625	33	152	45
+place	R	root	12	12	152	87
+route	L_P_Pos_0	root	root
+section	L_P_Pos_0	L_P_Pos_0_s0	356,55.5	491.265625,55.5		P	Pos
+place-label	edge	L_P_Pos_0	0	396	44.5	55.265625	21
+route	L_R_P_0	root	root
+section	L_R_P_0	L_R_P_0_s0	164,55.5	204,55.5		R	P
+place-label	edge	L_R_P_0	0	0	0	0	0

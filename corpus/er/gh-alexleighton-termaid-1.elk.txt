@@ -1,0 +1,117 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a2a11c390b0d3beb
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-HUB-0	root	100	81
+node	entity-SPOKE0-1	root	96.03125	81
+node	entity-SPOKE1-2	root	96.03125	81
+node	entity-SPOKE2-3	root	96.03125	81
+node	entity-SPOKE3-4	root	96.03125	81
+node	entity-SPOKE4-5	root	96.03125	81
+node	entity-SPOKE5-6	root	96.03125	81
+node	entity-SPOKE6-7	root	96.03125	81
+node	entity-SPOKE7-8	root	96.03125	81
+node	entity-SPOKE8-9	root	96.03125	81
+node	entity-SPOKE9-10	root	96.03125	81
+edge	id_entity-HUB-0_entity-SPOKE0-1_0	root	entity-HUB-0	entity-SPOKE0-1
+label	edge	id_entity-HUB-0_entity-SPOKE0-1_0	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE0-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE0-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-HUB-0_entity-SPOKE1-2_1	root	entity-HUB-0	entity-SPOKE1-2
+label	edge	id_entity-HUB-0_entity-SPOKE1-2_1	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE1-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE1-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-HUB-0_entity-SPOKE2-3_2	root	entity-HUB-0	entity-SPOKE2-3
+label	edge	id_entity-HUB-0_entity-SPOKE2-3_2	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE2-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE2-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-HUB-0_entity-SPOKE3-4_3	root	entity-HUB-0	entity-SPOKE3-4
+label	edge	id_entity-HUB-0_entity-SPOKE3-4_3	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE3-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE3-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-HUB-0_entity-SPOKE4-5_4	root	entity-HUB-0	entity-SPOKE4-5
+label	edge	id_entity-HUB-0_entity-SPOKE4-5_4	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE4-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE4-5_4	0	edgeLabels.placement	CENTER
+edge	id_entity-HUB-0_entity-SPOKE5-6_5	root	entity-HUB-0	entity-SPOKE5-6
+label	edge	id_entity-HUB-0_entity-SPOKE5-6_5	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE5-6_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE5-6_5	0	edgeLabels.placement	CENTER
+edge	id_entity-HUB-0_entity-SPOKE6-7_6	root	entity-HUB-0	entity-SPOKE6-7
+label	edge	id_entity-HUB-0_entity-SPOKE6-7_6	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE6-7_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE6-7_6	0	edgeLabels.placement	CENTER
+edge	id_entity-HUB-0_entity-SPOKE7-8_7	root	entity-HUB-0	entity-SPOKE7-8
+label	edge	id_entity-HUB-0_entity-SPOKE7-8_7	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE7-8_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE7-8_7	0	edgeLabels.placement	CENTER
+edge	id_entity-HUB-0_entity-SPOKE8-9_8	root	entity-HUB-0	entity-SPOKE8-9
+label	edge	id_entity-HUB-0_entity-SPOKE8-9_8	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE8-9_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE8-9_8	0	edgeLabels.placement	CENTER
+edge	id_entity-HUB-0_entity-SPOKE9-10_9	root	entity-HUB-0	entity-SPOKE9-10
+label	edge	id_entity-HUB-0_entity-SPOKE9-10_9	0	links	28.015625	21
+option	edge-label	id_entity-HUB-0_entity-SPOKE9-10_9	0	edgeLabels.inline	true
+option	edge-label	id_entity-HUB-0_entity-SPOKE9-10_9	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1344.3125	367
+place	entity-HUB-0	root	622.15625	12	100	81
+place	entity-SPOKE0-1	root	12	274	96.03125	81
+place	entity-SPOKE1-2	root	148.03125	274	96.03125	81
+place	entity-SPOKE2-3	root	284.0625	274	96.03125	81
+place	entity-SPOKE3-4	root	420.09375	274	96.03125	81
+place	entity-SPOKE4-5	root	556.125	274	96.03125	81
+place	entity-SPOKE5-6	root	692.15625	274	96.03125	81
+place	entity-SPOKE6-7	root	828.1875	274	96.03125	81
+place	entity-SPOKE7-8	root	964.21875	274	96.03125	81
+place	entity-SPOKE8-9	root	1100.25	274	96.03125	81
+place	entity-SPOKE9-10	root	1236.28125	274	96.03125	81
+route	id_entity-HUB-0_entity-SPOKE0-1_0	root	root
+section	id_entity-HUB-0_entity-SPOKE0-1_0	id_entity-HUB-0_entity-SPOKE0-1_0_s0	639.4289772727273,93	60.015625,274	639.4289772727273,113 60.015625,113	entity-HUB-0	entity-SPOKE0-1
+place-label	edge	id_entity-HUB-0_entity-SPOKE0-1_0	0	45.515625	213	28.015625	21
+route	id_entity-HUB-0_entity-SPOKE1-2_1	root	root
+section	id_entity-HUB-0_entity-SPOKE1-2_1	id_entity-HUB-0_entity-SPOKE1-2_1_s0	646.7017045454545,93	196.046875,274	646.7017045454545,133 196.046875,133	entity-HUB-0	entity-SPOKE1-2
+place-label	edge	id_entity-HUB-0_entity-SPOKE1-2_1	0	181.546875	213	28.015625	21
+route	id_entity-HUB-0_entity-SPOKE2-3_2	root	root
+section	id_entity-HUB-0_entity-SPOKE2-3_2	id_entity-HUB-0_entity-SPOKE2-3_2_s0	653.9744318181819,93	332.078125,274	653.9744318181819,153 332.078125,153	entity-HUB-0	entity-SPOKE2-3
+place-label	edge	id_entity-HUB-0_entity-SPOKE2-3_2	0	317.578125	213	28.015625	21
+route	id_entity-HUB-0_entity-SPOKE3-4_3	root	root
+section	id_entity-HUB-0_entity-SPOKE3-4_3	id_entity-HUB-0_entity-SPOKE3-4_3_s0	661.2471590909091,93	468.109375,274	661.2471590909091,173 468.109375,173	entity-HUB-0	entity-SPOKE3-4
+place-label	edge	id_entity-HUB-0_entity-SPOKE3-4_3	0	453.609375	213	28.015625	21
+route	id_entity-HUB-0_entity-SPOKE4-5_4	root	root
+section	id_entity-HUB-0_entity-SPOKE4-5_4	id_entity-HUB-0_entity-SPOKE4-5_4_s0	668.5198863636364,93	604.140625,274	668.5198863636364,193 604.140625,193	entity-HUB-0	entity-SPOKE4-5
+place-label	edge	id_entity-HUB-0_entity-SPOKE4-5_4	0	589.640625	213	28.015625	21
+route	id_entity-HUB-0_entity-SPOKE5-6_5	root	root
+section	id_entity-HUB-0_entity-SPOKE5-6_5	id_entity-HUB-0_entity-SPOKE5-6_5_s0	675.7926136363636,93	740.171875,274	675.7926136363636,193 740.171875,193	entity-HUB-0	entity-SPOKE5-6
+place-label	edge	id_entity-HUB-0_entity-SPOKE5-6_5	0	725.671875	213	28.015625	21
+route	id_entity-HUB-0_entity-SPOKE6-7_6	root	root
+section	id_entity-HUB-0_entity-SPOKE6-7_6	id_entity-HUB-0_entity-SPOKE6-7_6_s0	683.0653409090909,93	876.203125,274	683.0653409090909,173 876.203125,173	entity-HUB-0	entity-SPOKE6-7
+place-label	edge	id_entity-HUB-0_entity-SPOKE6-7_6	0	861.703125	213	28.015625	21
+route	id_entity-HUB-0_entity-SPOKE7-8_7	root	root
+section	id_entity-HUB-0_entity-SPOKE7-8_7	id_entity-HUB-0_entity-SPOKE7-8_7_s0	690.3380681818182,93	1012.234375,274	690.3380681818182,153 1012.234375,153	entity-HUB-0	entity-SPOKE7-8
+place-label	edge	id_entity-HUB-0_entity-SPOKE7-8_7	0	997.734375	213	28.015625	21
+route	id_entity-HUB-0_entity-SPOKE8-9_8	root	root
+section	id_entity-HUB-0_entity-SPOKE8-9_8	id_entity-HUB-0_entity-SPOKE8-9_8_s0	697.6107954545455,93	1148.265625,274	697.6107954545455,133 1148.265625,133	entity-HUB-0	entity-SPOKE8-9
+place-label	edge	id_entity-HUB-0_entity-SPOKE8-9_8	0	1133.765625	213	28.015625	21
+route	id_entity-HUB-0_entity-SPOKE9-10_9	root	root
+section	id_entity-HUB-0_entity-SPOKE9-10_9	id_entity-HUB-0_entity-SPOKE9-10_9_s0	704.8835227272727,93	1284.296875,274	704.8835227272727,113 1284.296875,113	entity-HUB-0	entity-SPOKE9-10
+place-label	edge	id_entity-HUB-0_entity-SPOKE9-10_9	0	1269.796875	213	28.015625	21

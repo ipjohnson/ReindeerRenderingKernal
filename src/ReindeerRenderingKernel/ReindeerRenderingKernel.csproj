@@ -4,6 +4,7 @@
     <PackageTags>graph;layout;layered;elk;aot</PackageTags>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="ReindeerRenderingKernel.Conformance" />
     <InternalsVisibleTo Include="ReindeerRenderingKernel.Tests" />
   </ItemGroup>
 </Project>

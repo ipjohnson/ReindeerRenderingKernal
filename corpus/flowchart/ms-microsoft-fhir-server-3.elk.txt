@@ -1,0 +1,116 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e8c5a22e7c6b25db
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	subGraph1	root
+option	node	subGraph1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph1		nodeSize.minimum	(186.203125, 0)
+option	node	subGraph1		spacing.baseValue	24
+option	node	subGraph1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph1		elk.spacing.edgeEdge	20
+option	node	subGraph1		spacing.nodeNode	50
+option	node	subGraph1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph1		elk.layered.mergeEdges	false
+option	node	subGraph1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph1		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph1	0	Updated Schema (ADR 002)	178.203125	19
+node	ResourceIdIntMap	subGraph1	152	66
+option	node	ResourceIdIntMap		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ResourceReferenceSearchParams	subGraph1	249.109375	45
+option	node	ResourceReferenceSearchParams		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	StringReferenceSearchParams	subGraph1	225.765625	45
+option	node	StringReferenceSearchParams		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	subGraph0	root
+option	node	subGraph0		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph0		nodeSize.minimum	(214.96875, 0)
+option	node	subGraph0		spacing.baseValue	24
+option	node	subGraph0		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph0		elk.spacing.edgeEdge	20
+option	node	subGraph0		spacing.nodeNode	50
+option	node	subGraph0		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph0		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph0		elk.layered.mergeEdges	false
+option	node	subGraph0		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph0		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph0		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph0		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph0		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph0		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph0	0	Existing Schema (Post-ADR 001)	206.96875	19
+node	CurrentResources	subGraph0	152	66
+option	node	CurrentResources		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	HistoryResources	subGraph0	152	66
+option	node	HistoryResources		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ReferenceSearchParam	subGraph0	186.078125	66
+option	node	ReferenceSearchParam		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_CurrentResources_ResourceIdIntMap_0	root	CurrentResources	ResourceIdIntMap
+label	edge	L_CurrentResources_ResourceIdIntMap_0	0	Uses Integer Mapping	136.96875	21
+option	edge-label	L_CurrentResources_ResourceIdIntMap_0	0	edgeLabels.inline	true
+option	edge-label	L_CurrentResources_ResourceIdIntMap_0	0	edgeLabels.placement	CENTER
+edge	L_HistoryResources_ResourceIdIntMap_0	root	HistoryResources	ResourceIdIntMap
+label	edge	L_HistoryResources_ResourceIdIntMap_0	0	Uses Integer Mapping	136.96875	21
+option	edge-label	L_HistoryResources_ResourceIdIntMap_0	0	edgeLabels.inline	true
+option	edge-label	L_HistoryResources_ResourceIdIntMap_0	0	edgeLabels.placement	CENTER
+edge	L_ReferenceSearchParam_ResourceReferenceSearchParams_0	root	ReferenceSearchParam	ResourceReferenceSearchParams
+label	edge	L_ReferenceSearchParam_ResourceReferenceSearchParams_0	0	Separated Into	91.859375	21
+option	edge-label	L_ReferenceSearchParam_ResourceReferenceSearchParams_0	0	edgeLabels.inline	true
+option	edge-label	L_ReferenceSearchParam_ResourceReferenceSearchParams_0	0	edgeLabels.placement	CENTER
+edge	L_ReferenceSearchParam_StringReferenceSearchParams_0	root	ReferenceSearchParam	StringReferenceSearchParams
+label	edge	L_ReferenceSearchParam_StringReferenceSearchParams_0	0	Separated Into	91.859375	21
+option	edge-label	L_ReferenceSearchParam_StringReferenceSearchParams_0	0	edgeLabels.inline	true
+option	edge-label	L_ReferenceSearchParam_StringReferenceSearchParams_0	0	edgeLabels.placement	CENTER
+edge	L_ResourceReferenceSearchParams_ResourceIdIntMap_0	root	ResourceReferenceSearchParams	ResourceIdIntMap
+label	edge	L_ResourceReferenceSearchParams_ResourceIdIntMap_0	0	Uses Integer Mapping	136.96875	21
+option	edge-label	L_ResourceReferenceSearchParams_ResourceIdIntMap_0	0	edgeLabels.inline	true
+option	edge-label	L_ResourceReferenceSearchParams_ResourceIdIntMap_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	826.6455729166667	661.96875
+place	subGraph1	root	12	349.96875	633.875	300
+place-label	node	subGraph1	0	227.8359375	5	178.203125	19
+place	ResourceIdIntMap	subGraph1	457.875	210	152	66
+place	ResourceReferenceSearchParams	subGraph1	24	48	249.109375	45
+place	StringReferenceSearchParams	subGraph1	323.109375	48	225.765625	45
+place	subGraph0	root	176.56744791666665	12	638.078125	216.96875
+place-label	node	subGraph0	0	215.5546875	5	206.96875	19
+place	CurrentResources	subGraph0	260.078125	48	152	66
+place	HistoryResources	subGraph0	462.078125	48	152	66
+place	ReferenceSearchParam	subGraph0	24	48	186.078125	66
+route	L_CurrentResources_ResourceIdIntMap_0	root	root
+section	L_CurrentResources_ResourceIdIntMap_0	L_CurrentResources_ResourceIdIntMap_0_s0	512.6455729166667,126	545.875,559.96875	512.6455729166667,238.96875 512.6455729166667,258.96875 512.52890625,258.96875 512.52890625,319.96875 572.875,319.96875 572.875,339.96875 572.875,517.96875 545.875,517.96875	CurrentResources	ResourceIdIntMap
+place-label	edge	L_CurrentResources_ResourceIdIntMap_0	0	444.02890625	278.96875	136.96875	21
+route	L_HistoryResources_ResourceIdIntMap_0	root	root
+section	L_HistoryResources_ResourceIdIntMap_0	L_HistoryResources_ResourceIdIntMap_0_s0	714.6455729166667,126	578.475,559.96875	714.6455729166667,238.96875 714.6455729166667,258.96875 692.01328125,258.96875 692.01328125,319.96875 599.675,319.96875 599.675,339.96875 599.675,529.96875 578.475,529.96875	HistoryResources	ResourceIdIntMap
+place-label	edge	L_HistoryResources_ResourceIdIntMap_0	0	623.51328125	278.96875	136.96875	21
+route	L_ReferenceSearchParam_ResourceReferenceSearchParams_0	root	root
+section	L_ReferenceSearchParam_ResourceReferenceSearchParams_0	L_ReferenceSearchParam_ResourceReferenceSearchParams_0_s0	266.1934895833333,126	160.5546875,397.96875	266.1934895833333,238.96875 266.1934895833333,258.96875 160.5546875,258.96875 160.5546875,339.96875	ReferenceSearchParam	ResourceReferenceSearchParams
+place-label	edge	L_ReferenceSearchParam_ResourceReferenceSearchParams_0	0	114.5546875	278.96875	91.859375	21
+route	L_ReferenceSearchParam_StringReferenceSearchParams_0	root	root
+section	L_ReferenceSearchParam_StringReferenceSearchParams_0	L_ReferenceSearchParam_StringReferenceSearchParams_0_s0	321.01953125,126	447.9921875,397.96875	321.01953125,238.96875 321.01953125,258.96875 378.16953125,258.96875 378.16953125,319.96875 447.9921875,319.96875 447.9921875,339.96875	ReferenceSearchParam	StringReferenceSearchParams
+place-label	edge	L_ReferenceSearchParam_StringReferenceSearchParams_0	0	332.16953125	278.96875	91.859375	21
+route	L_ResourceReferenceSearchParams_ResourceIdIntMap_0	root	subGraph1
+section	L_ResourceReferenceSearchParams_ResourceIdIntMap_0	L_ResourceReferenceSearchParams_ResourceIdIntMap_0_s0	148.5546875,93	501.275,210	148.5546875,168 501.275,168	ResourceReferenceSearchParams	ResourceIdIntMap
+place-label	edge	L_ResourceReferenceSearchParams_ResourceIdIntMap_0	0	80.0546875	117	136.96875	21

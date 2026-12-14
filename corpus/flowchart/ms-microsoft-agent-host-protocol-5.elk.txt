@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 36373b1284b7ee0a
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	S	root	154.9375	150
+node	CA	root	152	87
+node	CB	root	152	66
+node	CC	root	152	87
+edge	L_S_CA_0	root	S	CA
+label	edge	L_S_CA_0	0		0	0
+option	edge-label	L_S_CA_0	0	edgeLabels.inline	true
+option	edge-label	L_S_CA_0	0	edgeLabels.placement	CENTER
+edge	L_S_CB_0	root	S	CB
+label	edge	L_S_CB_0	0		0	0
+option	edge-label	L_S_CB_0	0	edgeLabels.inline	true
+option	edge-label	L_S_CB_0	0	edgeLabels.placement	CENTER
+edge	L_S_CC_0	root	S	CC
+label	edge	L_S_CC_0	0		0	0
+option	edge-label	L_S_CC_0	0	edgeLabels.inline	true
+option	edge-label	L_S_CC_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	560	301
+place	S	root	202.53125	12	154.9375	150
+place	CA	root	12	202	152	87
+place	CB	root	204	202	152	66
+place	CC	root	396	202	152	87
+route	L_S_CA_0	root	root
+section	L_S_CA_0	L_S_CA_0_s0	246.265625,162	88,202	246.265625,182 88,182	S	CA
+place-label	edge	L_S_CA_0	0	0	0	0	0
+route	L_S_CB_0	root	root
+section	L_S_CB_0	L_S_CB_0_s0	280,162	280,202		S	CB
+place-label	edge	L_S_CB_0	0	0	0	0	0
+route	L_S_CC_0	root	root
+section	L_S_CC_0	L_S_CC_0_s0	313.734375,162	472,202	313.734375,182 472,182	S	CC
+place-label	edge	L_S_CC_0	0	0	0	0	0

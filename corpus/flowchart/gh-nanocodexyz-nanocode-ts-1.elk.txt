@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 881e554fe237eb0f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	host	root	152	45
+node	module	root	178.296875	45
+node	sql	root	144	85.14869689941406
+node	dispatch	root	152	45
+node	tools	root	152	45
+node	published	root	152	45
+node	provider	root	152	66
+edge	L_host_module_0	root	host	module
+label	edge	L_host_module_0	0	command	61.46875	21
+option	edge-label	L_host_module_0	0	edgeLabels.inline	true
+option	edge-label	L_host_module_0	0	edgeLabels.placement	CENTER
+edge	L_module_sql_0	root	module	sql
+label	edge	L_module_sql_0	0	store and log	80.953125	21
+option	edge-label	L_module_sql_0	0	edgeLabels.inline	true
+option	edge-label	L_module_sql_0	0	edgeLabels.placement	CENTER
+edge	L_module_dispatch_0	root	module	dispatch
+label	edge	L_module_dispatch_0	0	http_start	58.375	21
+option	edge-label	L_module_dispatch_0	0	edgeLabels.inline	true
+option	edge-label	L_module_dispatch_0	0	edgeLabels.placement	CENTER
+edge	L_module_tools_0	root	module	tools
+label	edge	L_module_tools_0	0	tool_call	51.375	21
+option	edge-label	L_module_tools_0	0	edgeLabels.inline	true
+option	edge-label	L_module_tools_0	0	edgeLabels.placement	CENTER
+edge	L_module_published_0	root	module	published
+label	edge	L_module_published_0	0	events	41.25	21
+option	edge-label	L_module_published_0	0	edgeLabels.inline	true
+option	edge-label	L_module_published_0	0	edgeLabels.placement	CENTER
+edge	L_dispatch_provider_0	root	dispatch	provider
+label	edge	L_dispatch_provider_0	0		0	0
+option	edge-label	L_dispatch_provider_0	0	edgeLabels.inline	true
+option	edge-label	L_dispatch_provider_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1020.71875	364.14869689941406
+place	host	root	12	179.64869689941406	152	45
+place	module	root	305.46875	179.64869689941406	178.296875	45
+place	sql	root	664.71875	12	144	85.14869689941406
+place	dispatch	root	664.71875	137.14869689941406	152	45
+place	tools	root	664.71875	222.14869689941406	152	45
+place	published	root	664.71875	307.14869689941406	152	45
+place	provider	root	856.71875	126.64869689941406	152	66
+route	L_host_module_0	root	root
+section	L_host_module_0	L_host_module_0_s0	164,202.14869689941406	305.46875,202.14869689941406		host	module
+place-label	edge	L_host_module_0	0	204	191.14869689941406	61.46875	21
+route	L_module_sql_0	root	root
+section	L_module_sql_0	L_module_sql_0_s0	483.765625,194.64869689941406	664.71875,54.57434844970703	503.765625,194.64869689941406 503.765625,54.57434844970703	module	sql
+place-label	edge	L_module_sql_0	0	543.765625	43.57434844970703	80.953125	21
+route	L_module_dispatch_0	root	root
+section	L_module_dispatch_0	L_module_dispatch_0_s0	483.765625,199.64869689941406	664.71875,159.64869689941406	523.765625,199.64869689941406 523.765625,159.64869689941406	module	dispatch
+place-label	edge	L_module_dispatch_0	0	555.0546875	148.64869689941406	58.375	21
+route	L_module_tools_0	root	root
+section	L_module_tools_0	L_module_tools_0_s0	483.765625,204.64869689941406	664.71875,244.64869689941406	523.765625,204.64869689941406 523.765625,244.64869689941406	module	tools
+place-label	edge	L_module_tools_0	0	558.5546875	233.64869689941406	51.375	21
+route	L_module_published_0	root	root
+section	L_module_published_0	L_module_published_0_s0	483.765625,209.64869689941406	664.71875,329.64869689941406	503.765625,209.64869689941406 503.765625,329.64869689941406	module	published
+place-label	edge	L_module_published_0	0	563.6171875	318.64869689941406	41.25	21
+route	L_dispatch_provider_0	root	root
+section	L_dispatch_provider_0	L_dispatch_provider_0_s0	816.71875,159.64869689941406	856.71875,159.64869689941406		dispatch	provider
+place-label	edge	L_dispatch_provider_0	0	0	0	0	0

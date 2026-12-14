@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e2ca3455f7fb8c01
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-CUSTOMER-0	root	129.859375	119.25
+node	entity-ORDER-1	root	100	81
+node	entity-LINE_ITEM-2	root	112.359375	81
+edge	id_entity-CUSTOMER-0_entity-ORDER-1_0	root	entity-CUSTOMER-0	entity-ORDER-1
+label	edge	id_entity-CUSTOMER-0_entity-ORDER-1_0	0	places	40.46875	21
+option	edge-label	id_entity-CUSTOMER-0_entity-ORDER-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-CUSTOMER-0_entity-ORDER-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-ORDER-1_entity-LINE_ITEM-2_1	root	entity-ORDER-1	entity-LINE_ITEM-2
+label	edge	id_entity-ORDER-1_entity-LINE_ITEM-2_1	0	contains	52.15625	21
+option	edge-label	id_entity-ORDER-1_entity-LINE_ITEM-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-ORDER-1_entity-LINE_ITEM-2_1	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	153.859375	507.25
+place	entity-CUSTOMER-0	root	12	12	129.859375	119.25
+place	entity-ORDER-1	root	26.9296875	232.25	100	81
+place	entity-LINE_ITEM-2	root	20.75	414.25	112.359375	81
+route	id_entity-CUSTOMER-0_entity-ORDER-1_0	root	root
+section	id_entity-CUSTOMER-0_entity-ORDER-1_0	id_entity-CUSTOMER-0_entity-ORDER-1_0_s0	76.9296875,131.25	76.9296875,232.25		entity-CUSTOMER-0	entity-ORDER-1
+place-label	edge	id_entity-CUSTOMER-0_entity-ORDER-1_0	0	56.4296875	171.25	40.46875	21
+route	id_entity-ORDER-1_entity-LINE_ITEM-2_1	root	root
+section	id_entity-ORDER-1_entity-LINE_ITEM-2_1	id_entity-ORDER-1_entity-LINE_ITEM-2_1_s0	76.9296875,313.25	76.9296875,414.25		entity-ORDER-1	entity-LINE_ITEM-2
+place-label	edge	id_entity-ORDER-1_entity-LINE_ITEM-2_1	0	50.4296875	353.25	52.15625	21

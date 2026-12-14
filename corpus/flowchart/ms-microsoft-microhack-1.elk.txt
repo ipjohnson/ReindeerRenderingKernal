@@ -1,0 +1,142 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 06dda56cebaa3bf5
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	CLAIM	root	152	45
+node	INTAKE	root	152	66
+node	DECISION	root	152	66
+node	REVIEW	root	192	192
+node	HUMAN	root	152	45
+node	SECURE	root	152	66
+node	MESSAGE	root	152	45
+node	ACTIONS	root	152	87
+node	OCR	root	152	66
+node	IQ	root	152	87
+node	POLICIES	root	152	66
+node	POLICYIQ	root	152	66
+node	FIDES	root	152	66
+edge	L_CLAIM_INTAKE_0	root	CLAIM	INTAKE
+label	edge	L_CLAIM_INTAKE_0	0		0	0
+option	edge-label	L_CLAIM_INTAKE_0	0	edgeLabels.inline	true
+option	edge-label	L_CLAIM_INTAKE_0	0	edgeLabels.placement	CENTER
+edge	L_INTAKE_DECISION_0	root	INTAKE	DECISION
+label	edge	L_INTAKE_DECISION_0	0		0	0
+option	edge-label	L_INTAKE_DECISION_0	0	edgeLabels.inline	true
+option	edge-label	L_INTAKE_DECISION_0	0	edgeLabels.placement	CENTER
+edge	L_DECISION_REVIEW_0	root	DECISION	REVIEW
+label	edge	L_DECISION_REVIEW_0	0		0	0
+option	edge-label	L_DECISION_REVIEW_0	0	edgeLabels.inline	true
+option	edge-label	L_DECISION_REVIEW_0	0	edgeLabels.placement	CENTER
+edge	L_REVIEW_HUMAN_0	root	REVIEW	HUMAN
+label	edge	L_REVIEW_HUMAN_0	0	Yes	22.84375	21
+option	edge-label	L_REVIEW_HUMAN_0	0	edgeLabels.inline	true
+option	edge-label	L_REVIEW_HUMAN_0	0	edgeLabels.placement	CENTER
+edge	L_REVIEW_SECURE_0	root	REVIEW	SECURE
+label	edge	L_REVIEW_SECURE_0	0	No	17.90625	21
+option	edge-label	L_REVIEW_SECURE_0	0	edgeLabels.inline	true
+option	edge-label	L_REVIEW_SECURE_0	0	edgeLabels.placement	CENTER
+edge	L_HUMAN_SECURE_0	root	HUMAN	SECURE
+label	edge	L_HUMAN_SECURE_0	0		0	0
+option	edge-label	L_HUMAN_SECURE_0	0	edgeLabels.inline	true
+option	edge-label	L_HUMAN_SECURE_0	0	edgeLabels.placement	CENTER
+edge	L_MESSAGE_SECURE_0	root	MESSAGE	SECURE
+label	edge	L_MESSAGE_SECURE_0	0		0	0
+option	edge-label	L_MESSAGE_SECURE_0	0	edgeLabels.inline	true
+option	edge-label	L_MESSAGE_SECURE_0	0	edgeLabels.placement	CENTER
+edge	L_SECURE_ACTIONS_0	root	SECURE	ACTIONS
+label	edge	L_SECURE_ACTIONS_0	0		0	0
+option	edge-label	L_SECURE_ACTIONS_0	0	edgeLabels.inline	true
+option	edge-label	L_SECURE_ACTIONS_0	0	edgeLabels.placement	CENTER
+edge	L_OCR_INTAKE_0	root	OCR	INTAKE
+label	edge	L_OCR_INTAKE_0	0		0	0
+option	edge-label	L_OCR_INTAKE_0	0	edgeLabels.inline	true
+option	edge-label	L_OCR_INTAKE_0	0	edgeLabels.placement	CENTER
+edge	L_IQ_INTAKE_0	root	IQ	INTAKE
+label	edge	L_IQ_INTAKE_0	0		0	0
+option	edge-label	L_IQ_INTAKE_0	0	edgeLabels.inline	true
+option	edge-label	L_IQ_INTAKE_0	0	edgeLabels.placement	CENTER
+edge	L_POLICIES_POLICYIQ_0	root	POLICIES	POLICYIQ
+label	edge	L_POLICIES_POLICYIQ_0	0		0	0
+option	edge-label	L_POLICIES_POLICYIQ_0	0	edgeLabels.inline	true
+option	edge-label	L_POLICIES_POLICYIQ_0	0	edgeLabels.placement	CENTER
+edge	L_POLICYIQ_DECISION_0	root	POLICYIQ	DECISION
+label	edge	L_POLICYIQ_DECISION_0	0		0	0
+option	edge-label	L_POLICYIQ_DECISION_0	0	edgeLabels.inline	true
+option	edge-label	L_POLICYIQ_DECISION_0	0	edgeLabels.placement	CENTER
+edge	L_FIDES_SECURE_0	root	FIDES	SECURE
+label	edge	L_FIDES_SECURE_0	0		0	0
+option	edge-label	L_FIDES_SECURE_0	0	edgeLabels.inline	true
+option	edge-label	L_FIDES_SECURE_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1470.84375	459.1666666666667
+place	CLAIM	root	12	12	152	45
+place	INTAKE	root	224	134.66666666666663	152	66
+place	DECISION	root	416	213.5	152	66
+place	REVIEW	root	608	150.5	192	192
+place	HUMAN	root	902.84375	195.33333333333334	152	45
+place	SECURE	root	1114.84375	263.9166666666667	152	66
+place	MESSAGE	root	902.84375	296.1666666666667	152	45
+place	ACTIONS	root	1306.84375	253.41666666666669	152	87
+place	OCR	root	12	97	152	66
+place	IQ	root	12	203	152	87
+place	POLICIES	root	12	330	152	66
+place	POLICYIQ	root	224	330	152	66
+place	FIDES	root	902.84375	381.1666666666667	152	66
+route	L_CLAIM_INTAKE_0	root	root
+section	L_CLAIM_INTAKE_0	L_CLAIM_INTAKE_0_s0	164,34.5	224,156.16666666666663	204,34.5 204,156.16666666666663	CLAIM	INTAKE
+place-label	edge	L_CLAIM_INTAKE_0	0	0	0	0	0
+route	L_INTAKE_DECISION_0	root	root
+section	L_INTAKE_DECISION_0	L_INTAKE_DECISION_0_s0	376,167.66666666666663	416,238.83333333333334	396,167.66666666666663 396,238.83333333333334	INTAKE	DECISION
+place-label	edge	L_INTAKE_DECISION_0	0	0	0	0	0
+route	L_DECISION_REVIEW_0	root	root
+section	L_DECISION_REVIEW_0	L_DECISION_REVIEW_0_s0	568,246.5	608,246.5		DECISION	REVIEW
+place-label	edge	L_DECISION_REVIEW_0	0	0	0	0	0
+route	L_REVIEW_HUMAN_0	root	root
+section	L_REVIEW_HUMAN_0	L_REVIEW_HUMAN_0_s0	800,217.83333333333334	902.84375,217.83333333333334		REVIEW	HUMAN
+place-label	edge	L_REVIEW_HUMAN_0	0	840	206.83333333333334	22.84375	21
+route	L_REVIEW_SECURE_0	root	root
+section	L_REVIEW_SECURE_0	L_REVIEW_SECURE_0_s0	800,275.1666666666667	1114.84375,292.3166666666667	978.84375,275.1666666666667 1074.84375,275.1666666666667 1074.84375,292.3166666666667	REVIEW	SECURE
+place-label	edge	L_REVIEW_SECURE_0	0	842.46875	264.1666666666667	17.90625	21
+route	L_HUMAN_SECURE_0	root	root
+section	L_HUMAN_SECURE_0	L_HUMAN_SECURE_0_s0	1054.84375,217.83333333333334	1114.84375,283.1166666666667	1094.84375,217.83333333333334 1094.84375,283.1166666666667	HUMAN	SECURE
+place-label	edge	L_HUMAN_SECURE_0	0	0	0	0	0
+route	L_MESSAGE_SECURE_0	root	root
+section	L_MESSAGE_SECURE_0	L_MESSAGE_SECURE_0_s0	1054.84375,318.6666666666667	1114.84375,301.51666666666665	1074.84375,318.6666666666667 1074.84375,301.51666666666665	MESSAGE	SECURE
+place-label	edge	L_MESSAGE_SECURE_0	0	0	0	0	0
+route	L_SECURE_ACTIONS_0	root	root
+section	L_SECURE_ACTIONS_0	L_SECURE_ACTIONS_0_s0	1266.84375,296.9166666666667	1306.84375,296.9166666666667		SECURE	ACTIONS
+place-label	edge	L_SECURE_ACTIONS_0	0	0	0	0	0
+route	L_OCR_INTAKE_0	root	root
+section	L_OCR_INTAKE_0	L_OCR_INTAKE_0_s0	164,130	224,167.66666666666663	184,130 184,167.66666666666663	OCR	INTAKE
+place-label	edge	L_OCR_INTAKE_0	0	0	0	0	0
+route	L_IQ_INTAKE_0	root	root
+section	L_IQ_INTAKE_0	L_IQ_INTAKE_0_s0	164,246.5	224,179.16666666666663	184,246.5 184,179.16666666666663	IQ	INTAKE
+place-label	edge	L_IQ_INTAKE_0	0	0	0	0	0
+route	L_POLICIES_POLICYIQ_0	root	root
+section	L_POLICIES_POLICYIQ_0	L_POLICIES_POLICYIQ_0_s0	164,363	224,363		POLICIES	POLICYIQ
+place-label	edge	L_POLICIES_POLICYIQ_0	0	0	0	0	0
+route	L_POLICYIQ_DECISION_0	root	root
+section	L_POLICYIQ_DECISION_0	L_POLICYIQ_DECISION_0_s0	376,363	416,254.16666666666666	396,363 396,254.16666666666666	POLICYIQ	DECISION
+place-label	edge	L_POLICYIQ_DECISION_0	0	0	0	0	0
+route	L_FIDES_SECURE_0	root	root
+section	L_FIDES_SECURE_0	L_FIDES_SECURE_0_s0	1054.84375,414.1666666666667	1114.84375,310.7166666666667	1094.84375,414.1666666666667 1094.84375,310.7166666666667	FIDES	SECURE
+place-label	edge	L_FIDES_SECURE_0	0	0	0	0	0

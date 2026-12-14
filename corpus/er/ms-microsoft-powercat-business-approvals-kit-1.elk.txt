@@ -1,0 +1,171 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6d32aea168edbe7b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-Business Approval Process-0	root	160	102
+node	entity-Business Approval Data-1	root	160	102
+node	entity-Business Approval Stage-2	root	160	102
+node	entity-Business Approval Node-3	root	160	102
+node	entity-Business Approval Condition-4	root	160	102
+node	entity-Business Approval Version-5	root	160	102
+node	entity-Business Approval Published Workflow-6	root	160	123
+node	entity-Business Approval Workflow-7	root	160	102
+node	entity-Business Approval Runtime Data-8	root	160	102
+node	entity-Business Approval Runtime Stage Instance-9	root	160	123
+node	entity-Business Approval Runtime Data Instance-10	root	160	123
+node	entity-Business Approval Runtime Node Instance-11	root	160	123
+node	entity-Business Approval Instance-12	root	160	102
+node	entity-Business Approval Instance Log-13	root	160	102
+node	entity-Business Approval Instance Override-14	root	160	102
+node	entity-Business Approval Runtime Stage-15	root	160	102
+node	entity-Business Approval Runtime Node-16	root	160	102
+edge	id_entity-Business Approval Process-0_entity-Business Approval Data-1_0	root	entity-Business\sApproval\sProcess-0	entity-Business\sApproval\sData-1
+label	edge	id_entity-Business Approval Process-0_entity-Business Approval Data-1_0	0	input data	61.5	21
+option	edge-label	id_entity-Business Approval Process-0_entity-Business Approval Data-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Process-0_entity-Business Approval Data-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Process-0_entity-Business Approval Stage-2_1	root	entity-Business\sApproval\sProcess-0	entity-Business\sApproval\sStage-2
+label	edge	id_entity-Business Approval Process-0_entity-Business Approval Stage-2_1	0	stages	41.25	21
+option	edge-label	id_entity-Business Approval Process-0_entity-Business Approval Stage-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Process-0_entity-Business Approval Stage-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Stage-2_entity-Business Approval Node-3_2	root	entity-Business\sApproval\sStage-2	entity-Business\sApproval\sNode-3
+label	edge	id_entity-Business Approval Stage-2_entity-Business Approval Node-3_2	0	nodes	38.15625	21
+option	edge-label	id_entity-Business Approval Stage-2_entity-Business Approval Node-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Stage-2_entity-Business Approval Node-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Stage-2_entity-Business Approval Condition-4_3	root	entity-Business\sApproval\sStage-2	entity-Business\sApproval\sCondition-4
+label	edge	id_entity-Business Approval Stage-2_entity-Business Approval Condition-4_3	0	condition	56.046875	21
+option	edge-label	id_entity-Business Approval Stage-2_entity-Business Approval Condition-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Stage-2_entity-Business Approval Condition-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Process-0_entity-Business Approval Version-5_4	root	entity-Business\sApproval\sProcess-0	entity-Business\sApproval\sVersion-5
+label	edge	id_entity-Business Approval Process-0_entity-Business Approval Version-5_4	0	versions	52.140625	21
+option	edge-label	id_entity-Business Approval Process-0_entity-Business Approval Version-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Process-0_entity-Business Approval Version-5_4	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Version-5_entity-Business Approval Published Workflow-6_5	root	entity-Business\sApproval\sVersion-5	entity-Business\sApproval\sPublished\sWorkflow-6
+label	edge	id_entity-Business Approval Version-5_entity-Business Approval Published Workflow-6_5	0	published	59.9375	21
+option	edge-label	id_entity-Business Approval Version-5_entity-Business Approval Published Workflow-6_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Version-5_entity-Business Approval Published Workflow-6_5	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Version-5_entity-Business Approval Workflow-7_6	root	entity-Business\sApproval\sVersion-5	entity-Business\sApproval\sWorkflow-7
+label	edge	id_entity-Business Approval Version-5_entity-Business Approval Workflow-7_6	0	instance	52.15625	21
+option	edge-label	id_entity-Business Approval Version-5_entity-Business Approval Workflow-7_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Version-5_entity-Business Approval Workflow-7_6	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Version-5_entity-Business Approval Runtime Data-8_7	root	entity-Business\sApproval\sVersion-5	entity-Business\sApproval\sRuntime\sData-8
+label	edge	id_entity-Business Approval Version-5_entity-Business Approval Runtime Data-8_7	0	data	27.25	21
+option	edge-label	id_entity-Business Approval Version-5_entity-Business Approval Runtime Data-8_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Version-5_entity-Business Approval Runtime Data-8_7	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Stage Instance-9_8	root	entity-Business\sApproval\sWorkflow-7	entity-Business\sApproval\sRuntime\sStage\sInstance-9
+label	edge	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Stage Instance-9_8	0	stages	41.25	21
+option	edge-label	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Stage Instance-9_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Stage Instance-9_8	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Data Instance-10_9	root	entity-Business\sApproval\sWorkflow-7	entity-Business\sApproval\sRuntime\sData\sInstance-10
+label	edge	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Data Instance-10_9	0	data	27.25	21
+option	edge-label	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Data Instance-10_9	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Data Instance-10_9	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Runtime Stage Instance-9_entity-Business Approval Runtime Node Instance-11_10	root	entity-Business\sApproval\sRuntime\sStage\sInstance-9	entity-Business\sApproval\sRuntime\sNode\sInstance-11
+label	edge	id_entity-Business Approval Runtime Stage Instance-9_entity-Business Approval Runtime Node Instance-11_10	0	nodes	38.15625	21
+option	edge-label	id_entity-Business Approval Runtime Stage Instance-9_entity-Business Approval Runtime Node Instance-11_10	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Runtime Stage Instance-9_entity-Business Approval Runtime Node Instance-11_10	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Runtime Node Instance-11_entity-Business Approval Instance-12_11	root	entity-Business\sApproval\sRuntime\sNode\sInstance-11	entity-Business\sApproval\sInstance-12
+label	edge	id_entity-Business Approval Runtime Node Instance-11_entity-Business Approval Instance-12_11	0	approvals	60.703125	21
+option	edge-label	id_entity-Business Approval Runtime Node Instance-11_entity-Business Approval Instance-12_11	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Runtime Node Instance-11_entity-Business Approval Instance-12_11	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Instance-12_entity-Business Approval Instance Log-13_12	root	entity-Business\sApproval\sInstance-12	entity-Business\sApproval\sInstance\sLog-13
+label	edge	id_entity-Business Approval Instance-12_entity-Business Approval Instance Log-13_12	0	logs	25.6875	21
+option	edge-label	id_entity-Business Approval Instance-12_entity-Business Approval Instance Log-13_12	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Instance-12_entity-Business Approval Instance Log-13_12	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Instance-12_entity-Business Approval Instance Override-14_13	root	entity-Business\sApproval\sInstance-12	entity-Business\sApproval\sInstance\sOverride-14
+label	edge	id_entity-Business Approval Instance-12_entity-Business Approval Instance Override-14_13	0	overrides	57.59375	21
+option	edge-label	id_entity-Business Approval Instance-12_entity-Business Approval Instance Override-14_13	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Instance-12_entity-Business Approval Instance Override-14_13	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Version-5_entity-Business Approval Runtime Stage-15_14	root	entity-Business\sApproval\sVersion-5	entity-Business\sApproval\sRuntime\sStage-15
+label	edge	id_entity-Business Approval Version-5_entity-Business Approval Runtime Stage-15_14	0	stages	41.25	21
+option	edge-label	id_entity-Business Approval Version-5_entity-Business Approval Runtime Stage-15_14	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Version-5_entity-Business Approval Runtime Stage-15_14	0	edgeLabels.placement	CENTER
+edge	id_entity-Business Approval Runtime Stage-15_entity-Business Approval Runtime Node-16_15	root	entity-Business\sApproval\sRuntime\sStage-15	entity-Business\sApproval\sRuntime\sNode-16
+label	edge	id_entity-Business Approval Runtime Stage-15_entity-Business Approval Runtime Node-16_15	0	nodes	38.15625	21
+option	edge-label	id_entity-Business Approval Runtime Stage-15_entity-Business Approval Runtime Node-16_15	0	edgeLabels.inline	true
+option	edge-label	id_entity-Business Approval Runtime Stage-15_entity-Business Approval Runtime Node-16_15	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1284	1427
+place	entity-Business Approval Process-0	root	212	12	160	102
+place	entity-Business Approval Data-1	root	12	215	160	102
+place	entity-Business Approval Stage-2	root	212	215	160	102
+place	entity-Business Approval Node-3	root	112	438	160	102
+place	entity-Business Approval Condition-4	root	312	438	160	102
+place	entity-Business Approval Version-5	root	812	215	160	102
+place	entity-Business Approval Published Workflow-6	root	512	438	160	123
+place	entity-Business Approval Workflow-7	root	712	452	160	102
+place	entity-Business Approval Runtime Data-8	root	912	438	160	102
+place	entity-Business Approval Runtime Stage Instance-9	root	612.0000000000001	662	160	123
+place	entity-Business Approval Runtime Data Instance-10	root	812.0000000000001	662	160	123
+place	entity-Business Approval Runtime Node Instance-11	root	612.0000000000001	886	160	123
+place	entity-Business Approval Instance-12	root	612.0000000000001	1110	160	102
+place	entity-Business Approval Instance Log-13	root	512.0000000000001	1313	160	102
+place	entity-Business Approval Instance Override-14	root	712.0000000000001	1313	160	102
+place	entity-Business Approval Runtime Stage-15	root	1112	448.5	160	102
+place	entity-Business Approval Runtime Node-16	root	1112	662	160	102
+route	id_entity-Business Approval Process-0_entity-Business Approval Data-1_0	root	root
+section	id_entity-Business Approval Process-0_entity-Business Approval Data-1_0	id_entity-Business Approval Process-0_entity-Business Approval Data-1_0_s0	257,114	92,215	257,134 92,134	entity-Business\sApproval\sProcess-0	entity-Business\sApproval\sData-1
+place-label	edge	id_entity-Business Approval Process-0_entity-Business Approval Data-1_0	0	61	154	61.5	21
+route	id_entity-Business Approval Process-0_entity-Business Approval Stage-2_1	root	root
+section	id_entity-Business Approval Process-0_entity-Business Approval Stage-2_1	id_entity-Business Approval Process-0_entity-Business Approval Stage-2_1_s0	292,114	292,215		entity-Business\sApproval\sProcess-0	entity-Business\sApproval\sStage-2
+place-label	edge	id_entity-Business Approval Process-0_entity-Business Approval Stage-2_1	0	271	154	41.25	21
+route	id_entity-Business Approval Stage-2_entity-Business Approval Node-3_2	root	root
+section	id_entity-Business Approval Stage-2_entity-Business Approval Node-3_2	id_entity-Business Approval Stage-2_entity-Business Approval Node-3_2_s0	268.66666666666663,317	192,438	268.66666666666663,337 192,337	entity-Business\sApproval\sStage-2	entity-Business\sApproval\sNode-3
+place-label	edge	id_entity-Business Approval Stage-2_entity-Business Approval Node-3_2	0	172.5	377	38.15625	21
+route	id_entity-Business Approval Stage-2_entity-Business Approval Condition-4_3	root	root
+section	id_entity-Business Approval Stage-2_entity-Business Approval Condition-4_3	id_entity-Business Approval Stage-2_entity-Business Approval Condition-4_3_s0	315.33333333333337,317	392,438	315.33333333333337,337 392,337	entity-Business\sApproval\sStage-2	entity-Business\sApproval\sCondition-4
+place-label	edge	id_entity-Business Approval Stage-2_entity-Business Approval Condition-4_3	0	363.5	377	56.046875	21
+route	id_entity-Business Approval Process-0_entity-Business Approval Version-5_4	root	root
+section	id_entity-Business Approval Process-0_entity-Business Approval Version-5_4	id_entity-Business Approval Process-0_entity-Business Approval Version-5_4_s0	327,114	892,215	327,134 892,134	entity-Business\sApproval\sProcess-0	entity-Business\sApproval\sVersion-5
+place-label	edge	id_entity-Business Approval Process-0_entity-Business Approval Version-5_4	0	865.5	154	52.140625	21
+route	id_entity-Business Approval Version-5_entity-Business Approval Published Workflow-6_5	root	root
+section	id_entity-Business Approval Version-5_entity-Business Approval Published Workflow-6_5	id_entity-Business Approval Version-5_entity-Business Approval Published Workflow-6_5_s0	850,317	592,438	850,337 592,337	entity-Business\sApproval\sVersion-5	entity-Business\sApproval\sPublished\sWorkflow-6
+place-label	edge	id_entity-Business Approval Version-5_entity-Business Approval Published Workflow-6_5	0	562	377	59.9375	21
+route	id_entity-Business Approval Version-5_entity-Business Approval Workflow-7_6	root	root
+section	id_entity-Business Approval Version-5_entity-Business Approval Workflow-7_6	id_entity-Business Approval Version-5_entity-Business Approval Workflow-7_6_s0	878,317	792,452	878,357 792,357	entity-Business\sApproval\sVersion-5	entity-Business\sApproval\sWorkflow-7
+place-label	edge	id_entity-Business Approval Version-5_entity-Business Approval Workflow-7_6	0	765.5	377	52.15625	21
+route	id_entity-Business Approval Version-5_entity-Business Approval Runtime Data-8_7	root	root
+section	id_entity-Business Approval Version-5_entity-Business Approval Runtime Data-8_7	id_entity-Business Approval Version-5_entity-Business Approval Runtime Data-8_7_s0	906,317	992,438	906,357 992,357	entity-Business\sApproval\sVersion-5	entity-Business\sApproval\sRuntime\sData-8
+place-label	edge	id_entity-Business Approval Version-5_entity-Business Approval Runtime Data-8_7	0	978	377	27.25	21
+route	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Stage Instance-9_8	root	root
+section	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Stage Instance-9_8	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Stage Instance-9_8_s0	768.6666666666667,554	692.0000000000001,662	768.6666666666667,581 692.0000000000001,581	entity-Business\sApproval\sWorkflow-7	entity-Business\sApproval\sRuntime\sStage\sInstance-9
+place-label	edge	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Stage Instance-9_8	0	671.0000000000001	601	41.25	21
+route	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Data Instance-10_9	root	root
+section	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Data Instance-10_9	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Data Instance-10_9_s0	815.3333333333334,554	892.0000000000001,662	815.3333333333334,581 892.0000000000001,581	entity-Business\sApproval\sWorkflow-7	entity-Business\sApproval\sRuntime\sData\sInstance-10
+place-label	edge	id_entity-Business Approval Workflow-7_entity-Business Approval Runtime Data Instance-10_9	0	878.0000000000001	601	27.25	21
+route	id_entity-Business Approval Runtime Stage Instance-9_entity-Business Approval Runtime Node Instance-11_10	root	root
+section	id_entity-Business Approval Runtime Stage Instance-9_entity-Business Approval Runtime Node Instance-11_10	id_entity-Business Approval Runtime Stage Instance-9_entity-Business Approval Runtime Node Instance-11_10_s0	692.0000000000001,785	692.0000000000001,886		entity-Business\sApproval\sRuntime\sStage\sInstance-9	entity-Business\sApproval\sRuntime\sNode\sInstance-11
+place-label	edge	id_entity-Business Approval Runtime Stage Instance-9_entity-Business Approval Runtime Node Instance-11_10	0	672.5000000000001	825	38.15625	21
+route	id_entity-Business Approval Runtime Node Instance-11_entity-Business Approval Instance-12_11	root	root
+section	id_entity-Business Approval Runtime Node Instance-11_entity-Business Approval Instance-12_11	id_entity-Business Approval Runtime Node Instance-11_entity-Business Approval Instance-12_11_s0	692.0000000000001,1009	692.0000000000001,1110		entity-Business\sApproval\sRuntime\sNode\sInstance-11	entity-Business\sApproval\sInstance-12
+place-label	edge	id_entity-Business Approval Runtime Node Instance-11_entity-Business Approval Instance-12_11	0	661.5000000000001	1049	60.703125	21
+route	id_entity-Business Approval Instance-12_entity-Business Approval Instance Log-13_12	root	root
+section	id_entity-Business Approval Instance-12_entity-Business Approval Instance Log-13_12	id_entity-Business Approval Instance-12_entity-Business Approval Instance Log-13_12_s0	668.6666666666667,1212	592.0000000000001,1313	668.6666666666667,1232 592.0000000000001,1232	entity-Business\sApproval\sInstance-12	entity-Business\sApproval\sInstance\sLog-13
+place-label	edge	id_entity-Business Approval Instance-12_entity-Business Approval Instance Log-13_12	0	579.0000000000001	1252	25.6875	21
+route	id_entity-Business Approval Instance-12_entity-Business Approval Instance Override-14_13	root	root
+section	id_entity-Business Approval Instance-12_entity-Business Approval Instance Override-14_13	id_entity-Business Approval Instance-12_entity-Business Approval Instance Override-14_13_s0	715.3333333333335,1212	792.0000000000001,1313	715.3333333333335,1232 792.0000000000001,1232	entity-Business\sApproval\sInstance-12	entity-Business\sApproval\sInstance\sOverride-14
+place-label	edge	id_entity-Business Approval Instance-12_entity-Business Approval Instance Override-14_13	0	763.0000000000001	1252	57.59375	21
+route	id_entity-Business Approval Version-5_entity-Business Approval Runtime Stage-15_14	root	root
+section	id_entity-Business Approval Version-5_entity-Business Approval Runtime Stage-15_14	id_entity-Business Approval Version-5_entity-Business Approval Runtime Stage-15_14_s0	934,317	1192,448.5	934,337 1192,337	entity-Business\sApproval\sVersion-5	entity-Business\sApproval\sRuntime\sStage-15
+place-label	edge	id_entity-Business Approval Version-5_entity-Business Approval Runtime Stage-15_14	0	1171	377	41.25	21
+route	id_entity-Business Approval Runtime Stage-15_entity-Business Approval Runtime Node-16_15	root	root
+section	id_entity-Business Approval Runtime Stage-15_entity-Business Approval Runtime Node-16_15	id_entity-Business Approval Runtime Stage-15_entity-Business Approval Runtime Node-16_15_s0	1192,550.5	1192,662		entity-Business\sApproval\sRuntime\sStage-15	entity-Business\sApproval\sRuntime\sNode-16
+place-label	edge	id_entity-Business Approval Runtime Stage-15_entity-Business Approval Runtime Node-16_15	0	1172.5	601	38.15625	21

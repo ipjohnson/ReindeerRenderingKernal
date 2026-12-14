@@ -1,0 +1,194 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e3abb4e61a389293
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Cells	root
+option	node	Cells		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Cells		nodeSize.minimum	(149.625, 0)
+option	node	Cells		spacing.baseValue	24
+option	node	Cells		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Cells		elk.spacing.edgeEdge	20
+option	node	Cells		spacing.nodeNode	50
+option	node	Cells		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Cells		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Cells		elk.layered.mergeEdges	false
+option	node	Cells		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Cells		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Cells		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Cells		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Cells		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Cells		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Cells	0	Backend cells (private)	141.625	19
+node	CA	Cells	152	45
+option	node	CA		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CB	Cells	152	45
+option	node	CB		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	APIM	root
+option	node	APIM		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	APIM		nodeSize.minimum	(210.328125, 0)
+option	node	APIM		spacing.baseValue	24
+option	node	APIM		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	APIM		elk.spacing.edgeEdge	20
+option	node	APIM		spacing.nodeNode	50
+option	node	APIM		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	APIM		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	APIM		elk.layered.mergeEdges	false
+option	node	APIM		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	APIM		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	APIM		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	APIM		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	APIM		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	APIM		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	APIM	0	API Management (internal VNet)	202.328125	19
+node	P	APIM	152	150
+option	node	P		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Clients	root
+option	node	Clients		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Clients		nodeSize.minimum	(105.640625, 0)
+option	node	Clients		spacing.baseValue	24
+option	node	Clients		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Clients		elk.spacing.edgeEdge	20
+option	node	Clients		spacing.nodeNode	50
+option	node	Clients		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Clients		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Clients		elk.layered.mergeEdges	false
+option	node	Clients		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Clients		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Clients		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Clients		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Clients		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Clients	0	Tenants' agents	97.640625	19
+node	C1	Clients	152	45
+node	C2	Clients	152	45
+node	C3	Clients	152	66
+node	AS	root	152	66
+node	FW	root	152	66
+node	AGW	root	152	66
+option	node	AGW		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	TD	root	144	85.14869689941406
+option	node	TD		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	KV	root	144	85.14869689941406
+option	node	KV		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	EH	root	152	66
+option	node	EH		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AI	root	152	66
+option	node	AI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AC	root	152	45
+edge	L_Clients_AS_0	root	Clients	AS
+label	edge	L_Clients_AS_0	0	OAuth	39.703125	21
+option	edge-label	L_Clients_AS_0	0	edgeLabels.inline	true
+option	edge-label	L_Clients_AS_0	0	edgeLabels.placement	CENTER
+edge	L_Clients_FW_0	root	Clients	FW
+label	edge	L_Clients_FW_0	0		0	0
+option	edge-label	L_Clients_FW_0	0	edgeLabels.inline	true
+option	edge-label	L_Clients_FW_0	0	edgeLabels.placement	CENTER
+edge	L_FW_AGW_0	root	FW	AGW
+label	edge	L_FW_AGW_0	0		0	0
+option	edge-label	L_FW_AGW_0	0	edgeLabels.inline	true
+option	edge-label	L_FW_AGW_0	0	edgeLabels.placement	CENTER
+edge	L_AGW_P_0	root	AGW	P
+label	edge	L_AGW_P_0	0		0	0
+option	edge-label	L_AGW_P_0	0	edgeLabels.inline	true
+option	edge-label	L_AGW_P_0	0	edgeLabels.placement	CENTER
+edge	L_P_TD_0	root	P	TD
+label	edge	L_P_TD_0	0		0	0
+option	edge-label	L_P_TD_0	0	edgeLabels.inline	true
+option	edge-label	L_P_TD_0	0	edgeLabels.placement	CENTER
+edge	L_P_KV_0	root	P	KV
+label	edge	L_P_KV_0	0		0	0
+option	edge-label	L_P_KV_0	0	edgeLabels.inline	true
+option	edge-label	L_P_KV_0	0	edgeLabels.placement	CENTER
+edge	L_P_CA_0	root	P	CA
+label	edge	L_P_CA_0	0		0	0
+option	edge-label	L_P_CA_0	0	edgeLabels.inline	true
+option	edge-label	L_P_CA_0	0	edgeLabels.placement	CENTER
+edge	L_P_CB_0	root	P	CB
+label	edge	L_P_CB_0	0		0	0
+option	edge-label	L_P_CB_0	0	edgeLabels.inline	true
+option	edge-label	L_P_CB_0	0	edgeLabels.placement	CENTER
+edge	L_P_EH_0	root	P	EH
+label	edge	L_P_EH_0	0		0	0
+option	edge-label	L_P_EH_0	0	edgeLabels.inline	true
+option	edge-label	L_P_EH_0	0	edgeLabels.placement	CENTER
+edge	L_P_AI_0	root	P	AI
+label	edge	L_P_AI_0	0		0	0
+option	edge-label	L_P_AI_0	0	edgeLabels.inline	true
+option	edge-label	L_P_AI_0	0	edgeLabels.placement	CENTER
+edge	L_AC_APIM_0	root	AC	APIM
+label	edge	L_AC_APIM_0	0	registers	53.6875	21
+option	edge-label	L_AC_APIM_0	0	edgeLabels.inline	true
+option	edge-label	L_AC_APIM_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1170.328125	698.2973937988281
+place	Cells	root	958.328125	262.2973937988281	200	212
+place-label	node	Cells	0	29.1875	5	141.625	19
+place	CA	Cells	24	48	152	45
+place	CB	Cells	24	143	152	45
+place	APIM	root	646	295.62596522739955	212.328125	222
+place-label	node	APIM	0	5	5	202.328125	19
+place	P	APIM	24	48	152	150
+place	Clients	root	12	159.87596522739952	200	328
+place-label	node	Clients	0	51.1796875	5	97.640625	19
+place	C1	Clients	24	164	152	45
+place	C2	Clients	24	259	152	45
+place	C3	Clients	24	48	152	66
+place	AS	root	444	237.87596522739955	152	66
+place	FW	root	252	343.87596522739955	152	66
+place	AGW	root	444	343.87596522739955	152	66
+place	TD	root	958.328125	12	144	85.14869689941406
+place	KV	root	958.328125	137.14869689941406	144	85.14869689941406
+place	EH	root	958.328125	514.2973937988281	152	66
+place	AI	root	958.328125	620.2973937988281	152	66
+place	AC	root	252	449.87596522739955	152	45
+route	L_Clients_AS_0	root	root
+section	L_Clients_AS_0	L_Clients_AS_0_s0	212,272.5426318940662	444,270.87596522739955	232,272.5426318940662 232,270.87596522739955	Clients	AS
+place-label	edge	L_Clients_AS_0	0	308.1484375	259.87596522739955	39.703125	21
+route	L_Clients_FW_0	root	root
+section	L_Clients_FW_0	L_Clients_FW_0_s0	212,375.20929856073286	252,376.87596522739955	232,375.20929856073286 232,376.87596522739955	Clients	FW
+place-label	edge	L_Clients_FW_0	0	0	0	0	0
+route	L_FW_AGW_0	root	root
+section	L_FW_AGW_0	L_FW_AGW_0_s0	404,376.87596522739955	444,376.87596522739955		FW	AGW
+place-label	edge	L_FW_AGW_0	0	0	0	0	0
+route	L_AGW_P_0	root	root
+section	L_AGW_P_0	L_AGW_P_0_s0	596,376.87596522739955	670,418.62596522739955	616,376.87596522739955 616,418.62596522739955 636,418.62596522739955	AGW	P
+place-label	edge	L_AGW_P_0	0	0	0	0	0
+route	L_P_TD_0	root	root
+section	L_P_TD_0	L_P_TD_0_s0	822,372.7688223702567	958.328125,54.57434844970703	868.328125,372.76882237025666 888.328125,372.76882237025666 888.328125,54.57434844970703	P	TD
+place-label	edge	L_P_TD_0	0	0	0	0	0
+route	L_P_KV_0	root	root
+section	L_P_KV_0	L_P_KV_0_s0	822,391.1116795131138	958.328125,179.7230453491211	868.328125,391.1116795131138 908.328125,391.1116795131138 908.328125,179.7230453491211	P	KV
+place-label	edge	L_P_KV_0	0	0	0	0	0
+route	L_P_CA_0	root	root
+section	L_P_CA_0	L_P_CA_0_s0	822,409.45453665597097	982.328125,332.7973937988281	868.328125,409.45453665597097 928.328125,409.45453665597097 928.328125,332.7973937988281 948.328125,332.7973937988281	P	CA
+place-label	edge	L_P_CA_0	0	0	0	0	0
+route	L_P_CB_0	root	root
+section	L_P_CB_0	L_P_CB_0_s0	822,427.7973937988281	982.328125,427.7973937988281	868.328125,427.7973937988281 948.328125,427.7973937988281	P	CB
+place-label	edge	L_P_CB_0	0	0	0	0	0
+route	L_P_EH_0	root	root
+section	L_P_EH_0	L_P_EH_0_s0	822,446.1402509416853	958.328125,547.2973937988281	868.328125,446.1402509416853 908.328125,446.1402509416853 908.328125,547.2973937988281	P	EH
+place-label	edge	L_P_EH_0	0	0	0	0	0
+route	L_P_AI_0	root	root
+section	L_P_AI_0	L_P_AI_0_s0	822,464.4831080845424	958.328125,653.2973937988281	868.328125,464.4831080845424 888.328125,464.4831080845424 888.328125,653.2973937988281	P	AI
+place-label	edge	L_P_AI_0	0	0	0	0	0
+route	L_AC_APIM_0	root	root
+section	L_AC_APIM_0	L_AC_APIM_0_s0	404,472.37596522739955	646,430.62596522739955	616,472.37596522739955 616,430.62596522739955	AC	APIM
+place-label	edge	L_AC_APIM_0	0	493.15625	461.37596522739955	53.6875	21

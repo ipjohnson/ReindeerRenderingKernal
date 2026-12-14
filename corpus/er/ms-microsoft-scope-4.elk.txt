@@ -1,0 +1,133 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 72f8e9f0d290776f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-RUN-0	root	100	81
+node	entity-ITERATION-1	root	113.640625	81
+node	entity-LOG_EVENT-2	root	124.03125	81
+node	entity-SCENARIO-3	root	113.125	81
+node	entity-PERSONA-4	root	108.46875	81
+node	entity-WORKER_TYPE-5	root	147.359375	81
+node	entity-CODEBASE_REVISION-6	root	192.5	81
+node	entity-RESOURCE_REVISION-7	root	194.046875	81
+node	entity-CRITERION_RESULT-8	root	178.984375	81
+node	entity-CRITERION-9	root	117	81
+node	entity-CODEBASE-10	root	117.8125	81
+node	entity-RESOURCE-11	root	119.359375	81
+edge	id_entity-RUN-0_entity-ITERATION-1_0	root	entity-RUN-0	entity-ITERATION-1
+label	edge	id_entity-RUN-0_entity-ITERATION-1_0	0	has	22.578125	21
+option	edge-label	id_entity-RUN-0_entity-ITERATION-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-RUN-0_entity-ITERATION-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-RUN-0_entity-LOG_EVENT-2_1	root	entity-RUN-0	entity-LOG_EVENT-2
+label	edge	id_entity-RUN-0_entity-LOG_EVENT-2_1	0	produces	57.59375	21
+option	edge-label	id_entity-RUN-0_entity-LOG_EVENT-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-RUN-0_entity-LOG_EVENT-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-RUN-0_entity-SCENARIO-3_2	root	entity-RUN-0	entity-SCENARIO-3
+label	edge	id_entity-RUN-0_entity-SCENARIO-3_2	0	uses	29.578125	21
+option	edge-label	id_entity-RUN-0_entity-SCENARIO-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-RUN-0_entity-SCENARIO-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-RUN-0_entity-PERSONA-4_3	root	entity-RUN-0	entity-PERSONA-4
+label	edge	id_entity-RUN-0_entity-PERSONA-4_3	0	uses	29.578125	21
+option	edge-label	id_entity-RUN-0_entity-PERSONA-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-RUN-0_entity-PERSONA-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-RUN-0_entity-WORKER_TYPE-5_4	root	entity-RUN-0	entity-WORKER_TYPE-5
+label	edge	id_entity-RUN-0_entity-WORKER_TYPE-5_4	0	targets	42.8125	21
+option	edge-label	id_entity-RUN-0_entity-WORKER_TYPE-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-RUN-0_entity-WORKER_TYPE-5_4	0	edgeLabels.placement	CENTER
+edge	id_entity-RUN-0_entity-CODEBASE_REVISION-6_5	root	entity-RUN-0	entity-CODEBASE_REVISION-6
+label	edge	id_entity-RUN-0_entity-CODEBASE_REVISION-6_5	0	seeds	37.359375	21
+option	edge-label	id_entity-RUN-0_entity-CODEBASE_REVISION-6_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-RUN-0_entity-CODEBASE_REVISION-6_5	0	edgeLabels.placement	CENTER
+edge	id_entity-RUN-0_entity-RESOURCE_REVISION-7_6	root	entity-RUN-0	entity-RESOURCE_REVISION-7
+label	edge	id_entity-RUN-0_entity-RESOURCE_REVISION-7_6	0	provisions	63.03125	21
+option	edge-label	id_entity-RUN-0_entity-RESOURCE_REVISION-7_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-RUN-0_entity-RESOURCE_REVISION-7_6	0	edgeLabels.placement	CENTER
+edge	id_entity-ITERATION-1_entity-CRITERION_RESULT-8_7	root	entity-ITERATION-1	entity-CRITERION_RESULT-8
+label	edge	id_entity-ITERATION-1_entity-CRITERION_RESULT-8_7	0	evaluated_by	83.296875	21
+option	edge-label	id_entity-ITERATION-1_entity-CRITERION_RESULT-8_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-ITERATION-1_entity-CRITERION_RESULT-8_7	0	edgeLabels.placement	CENTER
+edge	id_entity-CRITERION-9_entity-CRITERION_RESULT-8_8	root	entity-CRITERION-9	entity-CRITERION_RESULT-8
+label	edge	id_entity-CRITERION-9_entity-CRITERION_RESULT-8_8	0	produces	57.59375	21
+option	edge-label	id_entity-CRITERION-9_entity-CRITERION_RESULT-8_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-CRITERION-9_entity-CRITERION_RESULT-8_8	0	edgeLabels.placement	CENTER
+edge	id_entity-CRITERION-9_entity-CRITERION-9_9	root	entity-CRITERION-9	entity-CRITERION-9
+label	edge	id_entity-CRITERION-9_entity-CRITERION-9_9	0	depends_on	77.078125	21
+option	edge-label	id_entity-CRITERION-9_entity-CRITERION-9_9	0	edgeLabels.inline	true
+option	edge-label	id_entity-CRITERION-9_entity-CRITERION-9_9	0	edgeLabels.placement	CENTER
+edge	id_entity-CODEBASE-10_entity-CODEBASE_REVISION-6_10	root	entity-CODEBASE-10	entity-CODEBASE_REVISION-6
+label	edge	id_entity-CODEBASE-10_entity-CODEBASE_REVISION-6_10	0	has	22.578125	21
+option	edge-label	id_entity-CODEBASE-10_entity-CODEBASE_REVISION-6_10	0	edgeLabels.inline	true
+option	edge-label	id_entity-CODEBASE-10_entity-CODEBASE_REVISION-6_10	0	edgeLabels.placement	CENTER
+edge	id_entity-RESOURCE-11_entity-RESOURCE_REVISION-7_11	root	entity-RESOURCE-11	entity-RESOURCE_REVISION-7
+label	edge	id_entity-RESOURCE-11_entity-RESOURCE_REVISION-7_11	0	has	22.578125	21
+option	edge-label	id_entity-RESOURCE-11_entity-RESOURCE_REVISION-7_11	0	edgeLabels.inline	true
+option	edge-label	id_entity-RESOURCE-11_entity-RESOURCE_REVISION-7_11	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1515.2499999999998	529
+place	entity-RUN-0	root	487.0312499999998	12	100	81
+place	entity-ITERATION-1	root	12	254	113.640625	81
+place	entity-LOG_EVENT-2	root	165.640625	254	124.03125	81
+place	entity-SCENARIO-3	root	329.6718749999998	254	113.125	81
+place	entity-PERSONA-4	root	482.7968749999998	254	108.46875	81
+place	entity-WORKER_TYPE-5	root	631.2656249999998	254	147.359375	81
+place	entity-CODEBASE_REVISION-6	root	818.6249999999998	254	192.5	81
+place	entity-RESOURCE_REVISION-7	root	1051.1249999999998	254	194.046875	81
+place	entity-CRITERION_RESULT-8	root	667.2929687499999	436	178.984375	81
+place	entity-CRITERION-9	root	1386.2499999999998	254	117	81
+place	entity-CODEBASE-10	root	1003.7421874999998	12	117.8125	81
+place	entity-RESOURCE-11	root	1199.0273437499998	12	119.359375	81
+route	id_entity-RUN-0_entity-ITERATION-1_0	root	root
+section	id_entity-RUN-0_entity-ITERATION-1_0	id_entity-RUN-0_entity-ITERATION-1_0_s0	507.0312499999998,93	68.8203125,254	507.0312499999998,113 68.8203125,113	entity-RUN-0	entity-ITERATION-1
+place-label	edge	id_entity-RUN-0_entity-ITERATION-1_0	0	57.3203125	173	22.578125	21
+route	id_entity-RUN-0_entity-LOG_EVENT-2_1	root	root
+section	id_entity-RUN-0_entity-LOG_EVENT-2_1	id_entity-RUN-0_entity-LOG_EVENT-2_1_s0	517.0312499999998,93	227.65625,254	517.0312499999998,133 227.65625,133	entity-RUN-0	entity-LOG_EVENT-2
+place-label	edge	id_entity-RUN-0_entity-LOG_EVENT-2_1	0	198.65625	173	57.59375	21
+route	id_entity-RUN-0_entity-SCENARIO-3_2	root	root
+section	id_entity-RUN-0_entity-SCENARIO-3_2	id_entity-RUN-0_entity-SCENARIO-3_2_s0	527.0312499999998,93	386.2343749999998,254	527.0312499999998,153 386.2343749999998,153	entity-RUN-0	entity-SCENARIO-3
+place-label	edge	id_entity-RUN-0_entity-SCENARIO-3_2	0	371.2343749999998	173	29.578125	21
+route	id_entity-RUN-0_entity-PERSONA-4_3	root	root
+section	id_entity-RUN-0_entity-PERSONA-4_3	id_entity-RUN-0_entity-PERSONA-4_3_s0	537.0312499999998,93	537.0312499999998,254		entity-RUN-0	entity-PERSONA-4
+place-label	edge	id_entity-RUN-0_entity-PERSONA-4_3	0	522.0312499999998	173	29.578125	21
+route	id_entity-RUN-0_entity-WORKER_TYPE-5_4	root	root
+section	id_entity-RUN-0_entity-WORKER_TYPE-5_4	id_entity-RUN-0_entity-WORKER_TYPE-5_4_s0	547.0312499999998,93	704.9453124999998,254	547.0312499999998,153 704.9453124999998,153	entity-RUN-0	entity-WORKER_TYPE-5
+place-label	edge	id_entity-RUN-0_entity-WORKER_TYPE-5_4	0	683.4453124999998	173	42.8125	21
+route	id_entity-RUN-0_entity-CODEBASE_REVISION-6_5	root	root
+section	id_entity-RUN-0_entity-CODEBASE_REVISION-6_5	id_entity-RUN-0_entity-CODEBASE_REVISION-6_5_s0	557.0312499999998,93	886.1249999999998,254	557.0312499999998,133 848.4296874999998,133 848.4296874999998,214 886.1249999999998,214	entity-RUN-0	entity-CODEBASE_REVISION-6
+place-label	edge	id_entity-RUN-0_entity-CODEBASE_REVISION-6_5	0	829.4296874999998	173	37.359375	21
+route	id_entity-RUN-0_entity-RESOURCE_REVISION-7_6	root	root
+section	id_entity-RUN-0_entity-RESOURCE_REVISION-7_6	id_entity-RUN-0_entity-RESOURCE_REVISION-7_6_s0	567.0312499999998,93	1119.1406249999998,254	567.0312499999998,113 1000.1171874999998,113 1000.1171874999998,234 1119.1406249999998,234	entity-RUN-0	entity-RESOURCE_REVISION-7
+place-label	edge	id_entity-RUN-0_entity-RESOURCE_REVISION-7_6	0	968.1171874999998	173	63.03125	21
+route	id_entity-ITERATION-1_entity-CRITERION_RESULT-8_7	root	root
+section	id_entity-ITERATION-1_entity-CRITERION_RESULT-8_7	id_entity-ITERATION-1_entity-CRITERION_RESULT-8_7_s0	68.8203125,335	730.2877604166665,436	68.8203125,416 730.2877604166665,416	entity-ITERATION-1	entity-CRITERION_RESULT-8
+place-label	edge	id_entity-ITERATION-1_entity-CRITERION_RESULT-8_7	0	26.8203125	375	83.296875	21
+route	id_entity-CRITERION-9_entity-CRITERION_RESULT-8_8	root	root
+section	id_entity-CRITERION-9_entity-CRITERION_RESULT-8_8	id_entity-CRITERION-9_entity-CRITERION_RESULT-8_8_s0	1444.7499999999998,335	783.2825520833333,436	1444.7499999999998,416 783.2825520833333,416	entity-CRITERION-9	entity-CRITERION_RESULT-8
+place-label	edge	id_entity-CRITERION-9_entity-CRITERION_RESULT-8_8	0	1415.7499999999998	375	57.59375	21
+route	id_entity-CRITERION-9_entity-CRITERION-9_9	root	root
+section	id_entity-CRITERION-9_entity-CRITERION-9_9	id_entity-CRITERION-9_entity-CRITERION-9_9_s0	1386.2499999999998,285	1386.2499999999998,304	1366.2499999999998,285 1366.2499999999998,304	entity-CRITERION-9	entity-CRITERION-9
+place-label	edge	id_entity-CRITERION-9_entity-CRITERION-9_9	0	1285.1718749999998	284	77.078125	21
+route	id_entity-CODEBASE-10_entity-CODEBASE_REVISION-6_10	root	root
+section	id_entity-CODEBASE-10_entity-CODEBASE_REVISION-6_10	id_entity-CODEBASE-10_entity-CODEBASE_REVISION-6_10_s0	1062.6484374999998,93	943.6249999999998,254	1062.6484374999998,214 943.6249999999998,214	entity-CODEBASE-10	entity-CODEBASE_REVISION-6
+place-label	edge	id_entity-CODEBASE-10_entity-CODEBASE_REVISION-6_10	0	1051.1484374999998	173	22.578125	21
+route	id_entity-RESOURCE-11_entity-RESOURCE_REVISION-7_11	root	root
+section	id_entity-RESOURCE-11_entity-RESOURCE_REVISION-7_11	id_entity-RESOURCE-11_entity-RESOURCE_REVISION-7_11_s0	1258.7070312499998,93	1177.1562499999998,254	1258.7070312499998,214 1177.1562499999998,214	entity-RESOURCE-11	entity-RESOURCE_REVISION-7
+place-label	edge	id_entity-RESOURCE-11_entity-RESOURCE_REVISION-7_11	0	1247.2070312499998	173	22.578125	21

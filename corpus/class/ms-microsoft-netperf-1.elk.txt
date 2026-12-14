@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3e503e149250da26
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Secnetperf_test_runs	root	451.0390625	282
+node	Environment	root	474.3203125	198
+node	Secnetperf_latency_stats	root	594.59375	282
+node	Secnetperf_builds_table	root	373.2265625	177
+node	Secnetperf_tests	root	347.9609375	156
+edge	id_Environment_Secnetperf_test_runs_1	root	Environment	Secnetperf_test_runs
+label	edge	id_Environment_Secnetperf_test_runs_1	0		0	0
+option	edge-label	id_Environment_Secnetperf_test_runs_1	0	edgeLabels.inline	true
+option	edge-label	id_Environment_Secnetperf_test_runs_1	0	edgeLabels.placement	CENTER
+edge	id_Secnetperf_tests_Secnetperf_test_runs_2	root	Secnetperf_tests	Secnetperf_test_runs
+label	edge	id_Secnetperf_tests_Secnetperf_test_runs_2	0		0	0
+option	edge-label	id_Secnetperf_tests_Secnetperf_test_runs_2	0	edgeLabels.inline	true
+option	edge-label	id_Secnetperf_tests_Secnetperf_test_runs_2	0	edgeLabels.placement	CENTER
+edge	id_Secnetperf_builds_table_Secnetperf_test_runs_3	root	Secnetperf_builds_table	Secnetperf_test_runs
+label	edge	id_Secnetperf_builds_table_Secnetperf_test_runs_3	0		0	0
+option	edge-label	id_Secnetperf_builds_table_Secnetperf_test_runs_3	0	edgeLabels.inline	true
+option	edge-label	id_Secnetperf_builds_table_Secnetperf_test_runs_3	0	edgeLabels.placement	CENTER
+edge	id_Secnetperf_latency_stats_Secnetperf_test_runs_4	root	Secnetperf_latency_stats	Secnetperf_test_runs
+label	edge	id_Secnetperf_latency_stats_Secnetperf_test_runs_4	0		0	0
+option	edge-label	id_Secnetperf_latency_stats_Secnetperf_test_runs_4	0	edgeLabels.inline	true
+option	edge-label	id_Secnetperf_latency_stats_Secnetperf_test_runs_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1934.1015625	648
+place	Secnetperf_test_runs	root	860.052734375	354	451.0390625	282
+place	Environment	root	12	96	474.3203125	198
+place	Secnetperf_latency_stats	root	526.3203125	12	594.59375	282
+place	Secnetperf_builds_table	root	1160.9140625	117	373.2265625	177
+place	Secnetperf_tests	root	1574.140625	138	347.9609375	156
+route	id_Environment_Secnetperf_test_runs_1	root	root
+section	id_Environment_Secnetperf_test_runs_1	id_Environment_Secnetperf_test_runs_1_s0	249.16015625,294	956.260546875,354	249.16015625,334 956.260546875,334	Environment	Secnetperf_test_runs
+place-label	edge	id_Environment_Secnetperf_test_runs_1	0	0	0	0	0
+route	id_Secnetperf_tests_Secnetperf_test_runs_2	root	root
+section	id_Secnetperf_tests_Secnetperf_test_runs_2	id_Secnetperf_tests_Secnetperf_test_runs_2_s0	1748.12109375,294	1214.883984375,354	1748.12109375,334 1214.883984375,334	Secnetperf_tests	Secnetperf_test_runs
+place-label	edge	id_Secnetperf_tests_Secnetperf_test_runs_2	0	0	0	0	0
+route	id_Secnetperf_builds_table_Secnetperf_test_runs_3	root	root
+section	id_Secnetperf_builds_table_Secnetperf_test_runs_3	id_Secnetperf_builds_table_Secnetperf_test_runs_3_s0	1347.52734375,294	1128.676171875,354	1347.52734375,314 1128.676171875,314	Secnetperf_builds_table	Secnetperf_test_runs
+place-label	edge	id_Secnetperf_builds_table_Secnetperf_test_runs_3	0	0	0	0	0
+route	id_Secnetperf_latency_stats_Secnetperf_test_runs_4	root	root
+section	id_Secnetperf_latency_stats_Secnetperf_test_runs_4	id_Secnetperf_latency_stats_Secnetperf_test_runs_4_s0	823.6171875,294	1042.468359375,354	823.6171875,314 1042.468359375,314	Secnetperf_latency_stats	Secnetperf_test_runs
+place-label	edge	id_Secnetperf_latency_stats_Secnetperf_test_runs_4	0	0	0	0	0

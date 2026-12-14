@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 357c56d33b90e730
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	aksSubnet	root	296.53125	87
+node	bastionSubnet	root	296.53125	87
+node	bastionSubnetNsg	root	293.421875	87
+node	virtualNetwork	root	243.609375	87
+node	vmSubnet	root	296.53125	87
+node	vmSubnetNsg	root	293.421875	87
+edge	L_aksSubnet_virtualNetwork_0	root	aksSubnet	virtualNetwork
+label	edge	L_aksSubnet_virtualNetwork_0	0		0	0
+option	edge-label	L_aksSubnet_virtualNetwork_0	0	edgeLabels.inline	true
+option	edge-label	L_aksSubnet_virtualNetwork_0	0	edgeLabels.placement	CENTER
+edge	L_bastionSubnet_virtualNetwork_0	root	bastionSubnet	virtualNetwork
+label	edge	L_bastionSubnet_virtualNetwork_0	0		0	0
+option	edge-label	L_bastionSubnet_virtualNetwork_0	0	edgeLabels.inline	true
+option	edge-label	L_bastionSubnet_virtualNetwork_0	0	edgeLabels.placement	CENTER
+edge	L_virtualNetwork_bastionSubnetNsg_0	root	virtualNetwork	bastionSubnetNsg
+label	edge	L_virtualNetwork_bastionSubnetNsg_0	0		0	0
+option	edge-label	L_virtualNetwork_bastionSubnetNsg_0	0	edgeLabels.inline	true
+option	edge-label	L_virtualNetwork_bastionSubnetNsg_0	0	edgeLabels.placement	CENTER
+edge	L_virtualNetwork_vmSubnetNsg_0	root	virtualNetwork	vmSubnetNsg
+label	edge	L_virtualNetwork_vmSubnetNsg_0	0		0	0
+option	edge-label	L_virtualNetwork_vmSubnetNsg_0	0	edgeLabels.inline	true
+option	edge-label	L_virtualNetwork_vmSubnetNsg_0	0	edgeLabels.placement	CENTER
+edge	L_vmSubnet_virtualNetwork_0	root	vmSubnet	virtualNetwork
+label	edge	L_vmSubnet_virtualNetwork_0	0		0	0
+option	edge-label	L_vmSubnet_virtualNetwork_0	0	edgeLabels.inline	true
+option	edge-label	L_vmSubnet_virtualNetwork_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	937.5625	365
+place	aksSubnet	root	12	12	296.53125	87
+place	bastionSubnet	root	12	139	296.53125	87
+place	bastionSubnetNsg	root	632.140625	75.5	293.421875	87
+place	virtualNetwork	root	348.53125	139	243.609375	87
+place	vmSubnet	root	12	266	296.53125	87
+place	vmSubnetNsg	root	632.140625	202.5	293.421875	87
+route	L_aksSubnet_virtualNetwork_0	root	root
+section	L_aksSubnet_virtualNetwork_0	L_aksSubnet_virtualNetwork_0_s0	308.53125,55.5	348.53125,165.75	328.53125,55.5 328.53125,165.75	aksSubnet	virtualNetwork
+place-label	edge	L_aksSubnet_virtualNetwork_0	0	0	0	0	0
+route	L_bastionSubnet_virtualNetwork_0	root	root
+section	L_bastionSubnet_virtualNetwork_0	L_bastionSubnet_virtualNetwork_0_s0	308.53125,182.5	348.53125,182.5		bastionSubnet	virtualNetwork
+place-label	edge	L_bastionSubnet_virtualNetwork_0	0	0	0	0	0
+route	L_virtualNetwork_bastionSubnetNsg_0	root	root
+section	L_virtualNetwork_bastionSubnetNsg_0	L_virtualNetwork_bastionSubnetNsg_0_s0	592.140625,171.33333333333331	632.140625,119	612.140625,171.33333333333331 612.140625,119	virtualNetwork	bastionSubnetNsg
+place-label	edge	L_virtualNetwork_bastionSubnetNsg_0	0	0	0	0	0
+route	L_virtualNetwork_vmSubnetNsg_0	root	root
+section	L_virtualNetwork_vmSubnetNsg_0	L_virtualNetwork_vmSubnetNsg_0_s0	592.140625,193.66666666666666	632.140625,246	612.140625,193.66666666666666 612.140625,246	virtualNetwork	vmSubnetNsg
+place-label	edge	L_virtualNetwork_vmSubnetNsg_0	0	0	0	0	0
+route	L_vmSubnet_virtualNetwork_0	root	root
+section	L_vmSubnet_virtualNetwork_0	L_vmSubnet_virtualNetwork_0_s0	308.53125,309.5	348.53125,199.25	328.53125,309.5 328.53125,199.25	vmSubnet	virtualNetwork
+place-label	edge	L_vmSubnet_virtualNetwork_0	0	0	0	0	0

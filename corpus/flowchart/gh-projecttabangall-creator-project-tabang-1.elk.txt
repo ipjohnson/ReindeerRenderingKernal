@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 33fc3e8006103c12
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	START	root	171.2268829345703	45
+node	LOGIN_PAGE	root	207	57
+node	LOGIN_INPUT	root	228	78
+node	LOGIN_SUBMIT	root	152	45
+node	LOGIN_VALID	root	171	171
+node	LOGIN_ERROR	root	207	57
+node	LOAD_PROFILE	root	152	45
+node	END	root	171.2268829345703	45
+edge	L_START_LOGIN_PAGE_0	root	START	LOGIN_PAGE
+label	edge	L_START_LOGIN_PAGE_0	0		0	0
+option	edge-label	L_START_LOGIN_PAGE_0	0	edgeLabels.inline	true
+option	edge-label	L_START_LOGIN_PAGE_0	0	edgeLabels.placement	CENTER
+edge	L_LOGIN_PAGE_LOGIN_INPUT_0	root	LOGIN_PAGE	LOGIN_INPUT
+label	edge	L_LOGIN_PAGE_LOGIN_INPUT_0	0		0	0
+option	edge-label	L_LOGIN_PAGE_LOGIN_INPUT_0	0	edgeLabels.inline	true
+option	edge-label	L_LOGIN_PAGE_LOGIN_INPUT_0	0	edgeLabels.placement	CENTER
+edge	L_LOGIN_INPUT_LOGIN_SUBMIT_0	root	LOGIN_INPUT	LOGIN_SUBMIT
+label	edge	L_LOGIN_INPUT_LOGIN_SUBMIT_0	0		0	0
+option	edge-label	L_LOGIN_INPUT_LOGIN_SUBMIT_0	0	edgeLabels.inline	true
+option	edge-label	L_LOGIN_INPUT_LOGIN_SUBMIT_0	0	edgeLabels.placement	CENTER
+edge	L_LOGIN_SUBMIT_LOGIN_VALID_0	root	LOGIN_SUBMIT	LOGIN_VALID
+label	edge	L_LOGIN_SUBMIT_LOGIN_VALID_0	0		0	0
+option	edge-label	L_LOGIN_SUBMIT_LOGIN_VALID_0	0	edgeLabels.inline	true
+option	edge-label	L_LOGIN_SUBMIT_LOGIN_VALID_0	0	edgeLabels.placement	CENTER
+edge	L_LOGIN_VALID_LOGIN_ERROR_0	root	LOGIN_VALID	LOGIN_ERROR
+label	edge	L_LOGIN_VALID_LOGIN_ERROR_0	0	No	17.90625	21
+option	edge-label	L_LOGIN_VALID_LOGIN_ERROR_0	0	edgeLabels.inline	true
+option	edge-label	L_LOGIN_VALID_LOGIN_ERROR_0	0	edgeLabels.placement	CENTER
+edge	L_LOGIN_ERROR_LOGIN_INPUT_0	root	LOGIN_ERROR	LOGIN_INPUT
+label	edge	L_LOGIN_ERROR_LOGIN_INPUT_0	0		0	0
+option	edge-label	L_LOGIN_ERROR_LOGIN_INPUT_0	0	edgeLabels.inline	true
+option	edge-label	L_LOGIN_ERROR_LOGIN_INPUT_0	0	edgeLabels.placement	CENTER
+edge	L_LOGIN_VALID_LOAD_PROFILE_0	root	LOGIN_VALID	LOAD_PROFILE
+label	edge	L_LOGIN_VALID_LOAD_PROFILE_0	0	Yes	22.84375	21
+option	edge-label	L_LOGIN_VALID_LOAD_PROFILE_0	0	edgeLabels.inline	true
+option	edge-label	L_LOGIN_VALID_LOAD_PROFILE_0	0	edgeLabels.placement	CENTER
+edge	L_LOAD_PROFILE_END_0	root	LOAD_PROFILE	END
+label	edge	L_LOAD_PROFILE_END_0	0		0	0
+option	edge-label	L_LOAD_PROFILE_END_0	0	edgeLabels.inline	true
+option	edge-label	L_LOAD_PROFILE_END_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	432.61344146728516	823
+place	START	root	111.46989186604817	12	171.2268829345703	45
+place	LOGIN_PAGE	root	93.58333333333333	97	207	57
+place	LOGIN_INPUT	root	83.08333333333333	194	228	78
+place	LOGIN_SUBMIT	root	174.33333333333334	312	152	45
+place	LOGIN_VALID	root	164.83333333333334	397	171	171
+place	LOGIN_ERROR	root	12	669	207	57
+place	LOAD_PROFILE	root	259	675	152	45
+place	END	root	249.38655853271484	766	171.2268829345703	45
+route	L_START_LOGIN_PAGE_0	root	root
+section	L_START_LOGIN_PAGE_0	L_START_LOGIN_PAGE_0_s0	197.08333333333331,57	197.08333333333331,97		START	LOGIN_PAGE
+place-label	edge	L_START_LOGIN_PAGE_0	0	0	0	0	0
+route	L_LOGIN_PAGE_LOGIN_INPUT_0	root	root
+section	L_LOGIN_PAGE_LOGIN_INPUT_0	L_LOGIN_PAGE_LOGIN_INPUT_0_s0	197.08333333333331,154	197.08333333333331,194		LOGIN_PAGE	LOGIN_INPUT
+place-label	edge	L_LOGIN_PAGE_LOGIN_INPUT_0	0	0	0	0	0
+route	L_LOGIN_INPUT_LOGIN_SUBMIT_0	root	root
+section	L_LOGIN_INPUT_LOGIN_SUBMIT_0	L_LOGIN_INPUT_LOGIN_SUBMIT_0_s0	231.75,272	250.33333333333334,312	231.75,292 250.33333333333334,292	LOGIN_INPUT	LOGIN_SUBMIT
+place-label	edge	L_LOGIN_INPUT_LOGIN_SUBMIT_0	0	0	0	0	0
+route	L_LOGIN_SUBMIT_LOGIN_VALID_0	root	root
+section	L_LOGIN_SUBMIT_LOGIN_VALID_0	L_LOGIN_SUBMIT_LOGIN_VALID_0_s0	250.33333333333334,357	250.33333333333334,397		LOGIN_SUBMIT	LOGIN_VALID
+place-label	edge	L_LOGIN_SUBMIT_LOGIN_VALID_0	0	0	0	0	0
+route	L_LOGIN_VALID_LOGIN_ERROR_0	root	root
+section	L_LOGIN_VALID_LOGIN_ERROR_0	L_LOGIN_VALID_LOGIN_ERROR_0_s0	225.16666666666669,568	146.66666666666669,669	225.16666666666669,588 156.16666666666669,588 156.16666666666669,649 146.66666666666669,649	LOGIN_VALID	LOGIN_ERROR
+place-label	edge	L_LOGIN_VALID_LOGIN_ERROR_0	0	147.16666666666669	608	17.90625	21
+route	L_LOGIN_ERROR_LOGIN_INPUT_0	root	root
+section	L_LOGIN_ERROR_LOGIN_INPUT_0	L_LOGIN_ERROR_LOGIN_INPUT_0_s0	84.33333333333334,669	162.41666666666669,272	84.33333333333334,649 87.83333333333334,649 87.83333333333334,618.5 87.83333333333334,482.5 87.83333333333334,334.5 87.83333333333334,292 162.41666666666669,292	LOGIN_ERROR	LOGIN_INPUT
+place-label	edge	L_LOGIN_ERROR_LOGIN_INPUT_0	0	0	0	0	0
+route	L_LOGIN_VALID_LOAD_PROFILE_0	root	root
+section	L_LOGIN_VALID_LOAD_PROFILE_0	L_LOGIN_VALID_LOAD_PROFILE_0_s0	275.5,568	335,675	275.5,588 335,588	LOGIN_VALID	LOAD_PROFILE
+place-label	edge	L_LOGIN_VALID_LOAD_PROFILE_0	0	323.5	608	22.84375	21
+route	L_LOAD_PROFILE_END_0	root	root
+section	L_LOAD_PROFILE_END_0	L_LOAD_PROFILE_END_0_s0	335,720	335,766		LOAD_PROFILE	END
+place-label	edge	L_LOAD_PROFILE_END_0	0	0	0	0	0

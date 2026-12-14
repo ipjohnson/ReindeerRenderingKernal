@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c81a07d8b7812039
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	R	root	150	51
+node	Foo	root	150	51
+node	Bar	root	150	51
+node	A	root	150	51
+node	B	root	150	51
+edge	L_R_Foo_0	root	R	Foo
+label	edge	L_R_Foo_0	0		0	0
+option	edge-label	L_R_Foo_0	0	edgeLabels.inline	true
+option	edge-label	L_R_Foo_0	0	edgeLabels.placement	CENTER
+edge	L_Foo_Bar_0	root	Foo	Bar
+label	edge	L_Foo_Bar_0	0		0	0
+option	edge-label	L_Foo_Bar_0	0	edgeLabels.inline	true
+option	edge-label	L_Foo_Bar_0	0	edgeLabels.placement	CENTER
+edge	L_Bar_A_0	root	Bar	A
+label	edge	L_Bar_A_0	0		0	0
+option	edge-label	L_Bar_A_0	0	edgeLabels.inline	true
+option	edge-label	L_Bar_A_0	0	edgeLabels.placement	CENTER
+edge	L_Bar_B_0	root	Bar	B
+label	edge	L_Bar_B_0	0		0	0
+option	edge-label	L_Bar_B_0	0	edgeLabels.inline	true
+option	edge-label	L_Bar_B_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	364	348
+place	R	root	107	12	150	51
+place	Foo	root	107	103	150	51
+place	Bar	root	107	194	150	51
+place	A	root	12	285	150	51
+place	B	root	202	285	150	51
+route	L_R_Foo_0	root	root
+section	L_R_Foo_0	L_R_Foo_0_s0	182,63	182,103		R	Foo
+place-label	edge	L_R_Foo_0	0	0	0	0	0
+route	L_Foo_Bar_0	root	root
+section	L_Foo_Bar_0	L_Foo_Bar_0_s0	182,154	182,194		Foo	Bar
+place-label	edge	L_Foo_Bar_0	0	0	0	0	0
+route	L_Bar_A_0	root	root
+section	L_Bar_A_0	L_Bar_A_0_s0	160.33333333333331,245	87,285	160.33333333333331,265 87,265	Bar	A
+place-label	edge	L_Bar_A_0	0	0	0	0	0
+route	L_Bar_B_0	root	root
+section	L_Bar_B_0	L_Bar_B_0_s0	203.66666666666666,245	277,285	203.66666666666666,265 277,265	Bar	B
+place-label	edge	L_Bar_B_0	0	0	0	0	0

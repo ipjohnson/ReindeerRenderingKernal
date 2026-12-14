@@ -1,0 +1,238 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d2f77b724b6b9c1e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	LEFT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	TRE	root
+option	node	TRE		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	TRE		nodeSize.minimum	(36, 0)
+option	node	TRE		spacing.baseValue	24
+option	node	TRE		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	TRE		elk.spacing.edgeEdge	20
+option	node	TRE		spacing.nodeNode	50
+option	node	TRE		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	TRE		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	TRE		elk.layered.mergeEdges	false
+option	node	TRE		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	TRE		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	TRE		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	TRE		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	TRE		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	TRE		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	TRE	0	TRE	28	19
+node	VNet	TRE
+option	node	VNet		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	VNet		nodeSize.minimum	(39.125, 0)
+option	node	VNet		spacing.baseValue	24
+option	node	VNet		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	VNet		elk.spacing.edgeEdge	20
+option	node	VNet		spacing.nodeNode	50
+option	node	VNet		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	VNet		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	VNet		elk.layered.mergeEdges	false
+option	node	VNet		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	VNet		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	VNet		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	VNet		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	VNet		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	VNet		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	VNet	0	VNet	31.125	19
+node	VM	VNet
+option	node	VM		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	VM		nodeSize.minimum	(29, 0)
+option	node	VM		spacing.baseValue	24
+option	node	VM		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	VM		elk.spacing.edgeEdge	20
+option	node	VM		spacing.nodeNode	50
+option	node	VM		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	VM		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	VM		elk.layered.mergeEdges	false
+option	node	VM		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	VM		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	VM		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	VM		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	VM		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	VM		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	VM	0	VM	21	19
+node	F	VM	152	45
+option	node	F		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	E	VNet	152	66
+option	node	E		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	G	VNet	152	108
+node	subGraph3	TRE
+option	node	subGraph3		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph3		nodeSize.minimum	(73.359375, 0)
+option	node	subGraph3		spacing.baseValue	24
+option	node	subGraph3		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph3		elk.spacing.edgeEdge	20
+option	node	subGraph3		spacing.nodeNode	50
+option	node	subGraph3		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph3		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph3		elk.layered.mergeEdges	false
+option	node	subGraph3		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph3		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph3		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph3		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph3		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph3		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph3	0	Core VNet	65.359375	19
+node	subGraph2	subGraph3
+option	node	subGraph2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph2		nodeSize.minimum	(110.75, 0)
+option	node	subGraph2		spacing.baseValue	24
+option	node	subGraph2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph2		elk.spacing.edgeEdge	20
+option	node	subGraph2		spacing.nodeNode	50
+option	node	subGraph2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph2		elk.layered.mergeEdges	false
+option	node	subGraph2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph2		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph2	0	Storage Account	102.75	19
+node	D	subGraph2	152	45
+option	node	D		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	C	subGraph3	152	171
+option	node	C		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	External	root
+option	node	External		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	External		nodeSize.minimum	(59.359375, 0)
+option	node	External		spacing.baseValue	24
+option	node	External		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	External		elk.spacing.edgeEdge	20
+option	node	External		spacing.nodeNode	50
+option	node	External		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	External		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	External		elk.layered.mergeEdges	false
+option	node	External		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	External		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	External		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	External		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	External		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	External		elk.algorithm	elk.layered
+option	node	External		elk.direction	DOWN
+option	node	External		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	External	0	External	51.359375	19
+node	B	External	152	66
+option	node	B		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	subGraph0	root
+option	node	subGraph0		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph0		nodeSize.minimum	(99.0625, 0)
+option	node	subGraph0		spacing.baseValue	24
+option	node	subGraph0		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph0		elk.spacing.edgeEdge	20
+option	node	subGraph0		spacing.nodeNode	50
+option	node	subGraph0		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph0		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph0		elk.layered.mergeEdges	false
+option	node	subGraph0		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph0		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph0		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph0		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph0		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph0		elk.algorithm	elk.layered
+option	node	subGraph0		elk.direction	DOWN
+option	node	subGraph0		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph0	0	.dev Container	91.0625	19
+node	A	subGraph0	150	72
+option	node	A		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0	1. Request to	83.28125	21
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_C_0	root	B	C
+label	edge	L_B_C_0	0	2. Attempts to hit	104.28125	21
+option	edge-label	L_B_C_0	0	edgeLabels.inline	true
+option	edge-label	L_B_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_D_0	root	C	D
+label	edge	L_C_D_0	0	3. App Gateway routes	141.640625	21
+option	edge-label	L_C_D_0	0	edgeLabels.inline	true
+option	edge-label	L_C_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_C_0	root	C	D
+label	edge	L_D_C_0	0	4. Responds	78.609375	21
+option	edge-label	L_D_C_0	0	edgeLabels.inline	true
+option	edge-label	L_D_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_B_0	root	B	C
+label	edge	L_C_B_0	0	5. Responds	78.609375	21
+option	edge-label	L_C_B_0	0	edgeLabels.inline	true
+option	edge-label	L_C_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_A_0	root	A	B
+label	edge	L_B_A_0	0	6. Acquires certificate	133.0625	21
+option	edge-label	L_B_A_0	0	edgeLabels.inline	true
+option	edge-label	L_B_A_0	0	edgeLabels.placement	CENTER
+edge	L_A_E_0	root	A	E
+label	edge	L_A_E_0	0	7. Stores Certificate	122.9375	21
+option	edge-label	L_A_E_0	0	edgeLabels.inline	true
+option	edge-label	L_A_E_0	0	edgeLabels.placement	CENTER
+edge	L_F_E_0	root	F	E
+label	edge	L_F_E_0	0	8. Pulls Certificate	112.828125	21
+option	edge-label	L_F_E_0	0	edgeLabels.inline	true
+option	edge-label	L_F_E_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1668.984375	760
+place	TRE	root	12	12	789.640625	736
+place-label	node	TRE	0	380.8203125	5	28	19
+place	VNet	TRE	148.8125	341	606.828125	371
+place-label	node	VNet	0	287.8515625	5	31.125	19
+place	VM	VNet	382.828125	48	200	117
+place-label	node	VM	0	89.5	5	21	19
+place	F	VM	24	48	152	45
+place	E	VNet	24	193.75	152	66
+place	G	VNet	401.828125	215	152	108
+place	subGraph3	TRE	24	48	731.640625	243
+place-label	node	subGraph3	0	333.140625	5	65.359375	19
+place	subGraph2	subGraph3	24	62.999999999999986	260	117
+place-label	node	subGraph2	0	78.625	5	102.75	19
+place	D	subGraph2	24	48	152	45
+place	C	subGraph3	555.640625	48	152	171
+place	External	root	1005.921875	116.39999999999998	200	138
+place-label	node	External	0	74.3203125	5	51.359375	19
+place	B	External	24	48	152	66
+place	subGraph0	root	1458.984375	130.5	198	144
+place-label	node	subGraph0	0	53.46875	5	91.0625	19
+place	A	subGraph0	24	48	150	72
+route	L_A_B_0	root	root
+section	L_A_B_0	L_A_B_0_s0	1482.984375,201.9	1181.921875,190	1448.984375,201.9 1428.984375,201.9 1428.984375,176.39999999999998 1235.921875,176.39999999999998 1235.921875,190 1215.921875,190	A	B
+place-label	edge	L_A_B_0	0	1280.8125	165.39999999999998	83.28125	21
+route	L_B_C_0	root	root
+section	L_B_C_0	L_B_C_0_s0	1029.921875,189.99999999999997	743.640625,168.6	995.921875,189.99999999999997 975.921875,189.99999999999997 975.921875,172.5 831.640625,172.5 831.640625,168.6 811.640625,168.6 777.640625,168.6	B	C
+place-label	edge	L_B_C_0	0	851.640625	161.5	104.28125	21
+route	L_C_D_0	root	subGraph3
+section	L_C_D_0	L_C_D_0_s0	555.640625,108.6	200,129.59999999999997	525.640625,108.6 525.640625,110.55 324,110.55 324,127.49999999999999 294,127.49999999999997 230,127.49999999999997 230,129.59999999999997	C	D
+place-label	edge	L_C_D_0	0	354	99.55	141.640625	21
+route	L_D_C_0	root	subGraph3
+section	L_D_C_0	L_D_C_0_s0	555.640625,158.39999999999998	200,137.39999999999998	525.640625,158.39999999999998 525.640625,156.45 324,156.45 324,139.5 294,139.49999999999997 230,139.49999999999997 230,137.39999999999998	C	D
+place-label	edge	L_D_C_0	0	385.515625	145.45	78.609375	21
+route	L_C_B_0	root	root
+section	L_C_B_0	L_C_B_0_s0	1029.921875,204.79999999999998	743.640625,218.39999999999998	995.921875,204.79999999999998 975.921875,204.79999999999998 975.921875,218.39999999999998 811.640625,218.39999999999998 777.640625,218.39999999999998	B	C
+place-label	edge	L_C_B_0	0	864.4765625	207.39999999999998	78.609375	21
+route	L_B_A_0	root	root
+section	L_B_A_0	L_B_A_0_s0	1482.984375,214.5	1181.921875,204.8	1448.984375,214.5 1408.984375,214.5 1408.984375,218.39999999999998 1235.921875,218.39999999999998 1235.921875,204.8 1215.921875,204.8	A	B
+place-label	edge	L_B_A_0	0	1255.921875	207.39999999999998	133.0625	21
+route	L_A_E_0	root	root
+section	L_A_E_0	L_A_E_0_s0	1482.984375,227.1	336.8125,587.1500000000001	1448.984375,227.1 1428.984375,227.1 1428.984375,503.5 1322.453125,503.5 903.78125,503.5 831.640625,503.5 831.640625,688 811.640625,688 777.640625,688 366.8125,688 366.8125,587.1500000000001	A	E
+place-label	edge	L_A_E_0	0	1044.453125	492.5	122.9375	21
+route	L_F_E_0	root	VNet
+section	L_F_E_0	L_F_E_0_s0	406.828125,118.5	176,219.35	372.828125,118.50000000000001 206,118.50000000000001 206,219.35	F	E
+place-label	edge	L_F_E_0	0	236	107.5	112.828125	21

@@ -1,0 +1,135 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e91516b64aba9023
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	ExternalTraffic	root	152	45
+node	AzureLB	root	152	87
+node	NSG	root	152	87
+node	AKSCluster	root	152	66
+node	IstioGateway	root	152	108
+node	GatewayResource	root	152	87
+node	RPFrontend	root	152	45
+node	Sessiongate	root	152	45
+node	AdminAPI	root	152	45
+node	KeyVault	root	152	45
+node	TLSCerts	root	152	45
+node	CSIStore	root	152	45
+node	DNSRecords	root	152	45
+edge	L_ExternalTraffic_AzureLB_0	root	ExternalTraffic	AzureLB
+label	edge	L_ExternalTraffic_AzureLB_0	0		0	0
+option	edge-label	L_ExternalTraffic_AzureLB_0	0	edgeLabels.inline	true
+option	edge-label	L_ExternalTraffic_AzureLB_0	0	edgeLabels.placement	CENTER
+edge	L_AzureLB_NSG_0	root	AzureLB	NSG
+label	edge	L_AzureLB_NSG_0	0		0	0
+option	edge-label	L_AzureLB_NSG_0	0	edgeLabels.inline	true
+option	edge-label	L_AzureLB_NSG_0	0	edgeLabels.placement	CENTER
+edge	L_NSG_AKSCluster_0	root	NSG	AKSCluster
+label	edge	L_NSG_AKSCluster_0	0		0	0
+option	edge-label	L_NSG_AKSCluster_0	0	edgeLabels.inline	true
+option	edge-label	L_NSG_AKSCluster_0	0	edgeLabels.placement	CENTER
+edge	L_AKSCluster_IstioGateway_0	root	AKSCluster	IstioGateway
+label	edge	L_AKSCluster_IstioGateway_0	0		0	0
+option	edge-label	L_AKSCluster_IstioGateway_0	0	edgeLabels.inline	true
+option	edge-label	L_AKSCluster_IstioGateway_0	0	edgeLabels.placement	CENTER
+edge	L_IstioGateway_GatewayResource_0	root	IstioGateway	GatewayResource
+label	edge	L_IstioGateway_GatewayResource_0	0		0	0
+option	edge-label	L_IstioGateway_GatewayResource_0	0	edgeLabels.inline	true
+option	edge-label	L_IstioGateway_GatewayResource_0	0	edgeLabels.placement	CENTER
+edge	L_GatewayResource_RPFrontend_0	root	GatewayResource	RPFrontend
+label	edge	L_GatewayResource_RPFrontend_0	0		0	0
+option	edge-label	L_GatewayResource_RPFrontend_0	0	edgeLabels.inline	true
+option	edge-label	L_GatewayResource_RPFrontend_0	0	edgeLabels.placement	CENTER
+edge	L_GatewayResource_Sessiongate_0	root	GatewayResource	Sessiongate
+label	edge	L_GatewayResource_Sessiongate_0	0		0	0
+option	edge-label	L_GatewayResource_Sessiongate_0	0	edgeLabels.inline	true
+option	edge-label	L_GatewayResource_Sessiongate_0	0	edgeLabels.placement	CENTER
+edge	L_GatewayResource_AdminAPI_0	root	GatewayResource	AdminAPI
+label	edge	L_GatewayResource_AdminAPI_0	0		0	0
+option	edge-label	L_GatewayResource_AdminAPI_0	0	edgeLabels.inline	true
+option	edge-label	L_GatewayResource_AdminAPI_0	0	edgeLabels.placement	CENTER
+edge	L_KeyVault_TLSCerts_0	root	KeyVault	TLSCerts
+label	edge	L_KeyVault_TLSCerts_0	0		0	0
+option	edge-label	L_KeyVault_TLSCerts_0	0	edgeLabels.inline	true
+option	edge-label	L_KeyVault_TLSCerts_0	0	edgeLabels.placement	CENTER
+edge	L_TLSCerts_CSIStore_0	root	TLSCerts	CSIStore
+label	edge	L_TLSCerts_CSIStore_0	0		0	0
+option	edge-label	L_TLSCerts_CSIStore_0	0	edgeLabels.inline	true
+option	edge-label	L_TLSCerts_CSIStore_0	0	edgeLabels.placement	CENTER
+edge	L_CSIStore_IstioGateway_0	root	CSIStore	IstioGateway
+label	edge	L_CSIStore_IstioGateway_0	0		0	0
+option	edge-label	L_CSIStore_IstioGateway_0	0	edgeLabels.inline	true
+option	edge-label	L_CSIStore_IstioGateway_0	0	edgeLabels.placement	CENTER
+edge	L_DNSRecords_AzureLB_0	root	DNSRecords	AzureLB
+label	edge	L_DNSRecords_AzureLB_0	0		0	0
+option	edge-label	L_DNSRecords_AzureLB_0	0	edgeLabels.inline	true
+option	edge-label	L_DNSRecords_AzureLB_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	560	789
+place	ExternalTraffic	root	17.5	12	152	45
+place	AzureLB	root	108	97	152	87
+place	NSG	root	108	224	152	87
+place	AKSCluster	root	108	351	152	66
+place	IstioGateway	root	204	457	152	108
+place	GatewayResource	root	204	605	152	87
+place	RPFrontend	root	12	732	152	45
+place	Sessiongate	root	204	732	152	45
+place	AdminAPI	root	396	732	152	45
+place	KeyVault	root	300	139	152	45
+place	TLSCerts	root	300	245	152	45
+place	CSIStore	root	300	361.5	152	45
+place	DNSRecords	root	209.5	12	152	45
+route	L_ExternalTraffic_AzureLB_0	root	root
+section	L_ExternalTraffic_AzureLB_0	L_ExternalTraffic_AzureLB_0_s0	93.5,57	162,97	93.5,77 162,77	ExternalTraffic	AzureLB
+place-label	edge	L_ExternalTraffic_AzureLB_0	0	0	0	0	0
+route	L_AzureLB_NSG_0	root	root
+section	L_AzureLB_NSG_0	L_AzureLB_NSG_0_s0	184,184	184,224		AzureLB	NSG
+place-label	edge	L_AzureLB_NSG_0	0	0	0	0	0
+route	L_NSG_AKSCluster_0	root	root
+section	L_NSG_AKSCluster_0	L_NSG_AKSCluster_0_s0	184,311	184,351		NSG	AKSCluster
+place-label	edge	L_NSG_AKSCluster_0	0	0	0	0	0
+route	L_AKSCluster_IstioGateway_0	root	root
+section	L_AKSCluster_IstioGateway_0	L_AKSCluster_IstioGateway_0_s0	184,417	258,457	184,437 258,437	AKSCluster	IstioGateway
+place-label	edge	L_AKSCluster_IstioGateway_0	0	0	0	0	0
+route	L_IstioGateway_GatewayResource_0	root	root
+section	L_IstioGateway_GatewayResource_0	L_IstioGateway_GatewayResource_0_s0	280,565	280,605		IstioGateway	GatewayResource
+place-label	edge	L_IstioGateway_GatewayResource_0	0	0	0	0	0
+route	L_GatewayResource_RPFrontend_0	root	root
+section	L_GatewayResource_RPFrontend_0	L_GatewayResource_RPFrontend_0_s0	247,692	88,732	247,712 88,712	GatewayResource	RPFrontend
+place-label	edge	L_GatewayResource_RPFrontend_0	0	0	0	0	0
+route	L_GatewayResource_Sessiongate_0	root	root
+section	L_GatewayResource_Sessiongate_0	L_GatewayResource_Sessiongate_0_s0	280,692	280,732		GatewayResource	Sessiongate
+place-label	edge	L_GatewayResource_Sessiongate_0	0	0	0	0	0
+route	L_GatewayResource_AdminAPI_0	root	root
+section	L_GatewayResource_AdminAPI_0	L_GatewayResource_AdminAPI_0_s0	313,692	472,732	313,712 472,712	GatewayResource	AdminAPI
+place-label	edge	L_GatewayResource_AdminAPI_0	0	0	0	0	0
+route	L_KeyVault_TLSCerts_0	root	root
+section	L_KeyVault_TLSCerts_0	L_KeyVault_TLSCerts_0_s0	376,184	376,245		KeyVault	TLSCerts
+place-label	edge	L_KeyVault_TLSCerts_0	0	0	0	0	0
+route	L_TLSCerts_CSIStore_0	root	root
+section	L_TLSCerts_CSIStore_0	L_TLSCerts_CSIStore_0_s0	376,290	376,361.5		TLSCerts	CSIStore
+place-label	edge	L_TLSCerts_CSIStore_0	0	0	0	0	0
+route	L_CSIStore_IstioGateway_0	root	root
+section	L_CSIStore_IstioGateway_0	L_CSIStore_IstioGateway_0_s0	376,406.5	302,457	376,437 302,437	CSIStore	IstioGateway
+place-label	edge	L_CSIStore_IstioGateway_0	0	0	0	0	0
+route	L_DNSRecords_AzureLB_0	root	root
+section	L_DNSRecords_AzureLB_0	L_DNSRecords_AzureLB_0_s0	285.5,57	206,97	285.5,77 206,77	DNSRecords	AzureLB
+place-label	edge	L_DNSRecords_AzureLB_0	0	0	0	0	0
