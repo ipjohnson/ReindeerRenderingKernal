@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Test dependencies -->
+    <PackageVersion Include="VerificationGlue.Tests" Version="1.0.0-rc.2" />
+    <PackageVersion Include="CsCheck" Version="5.0.2" />
+    <PackageVersion Include="VerificationGlue" Version="1.0.0-rc.2" />
+    <!-- The transpiler's parser. The compiler of the .NET 10 SDK's first release, which reads C# 14. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+  </ItemGroup>
+</Project>
