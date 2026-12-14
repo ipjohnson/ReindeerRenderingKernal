@@ -11,7 +11,8 @@ The engine is written in a subset of C# that `tools/Transpile` also writes as Ty
 The package `ReindeerRenderingKernel` targets .NET 10 and is AOT compatible. `RrkLayout.Layout` takes the graph elkjs
 takes, as `ElkNode`, and writes elkjs's layout into it. `RrkGraphBuilder` is the same graph by index, for a caller that
 wants no object graph. [docs/api.md](docs/api.md) gives the types and the options RRK reads. Any other option throws
-with its key named.
+with its key named. The TypeScript and Dart that `tools/Transpile` writes have the same entry, `layout(graph)` and
+`layoutAsync(graph)` over elkjs's JSON graph, written by hand in `src/ReindeerRenderingKernel/Rrk/Platform`.
 
 ## Layout
 
@@ -19,6 +20,8 @@ with its key named.
 - `src/ReindeerRenderingKernel/Common`: Java's random source, arithmetic and stable sort, as the engine needs them.
 - `src/ReindeerRenderingKernel/Elk`: the public object model of elkjs's graph, `RrkLayout`, and the reader of its
   options.
+- `src/ReindeerRenderingKernel/Rrk/Platform`: the same entry in TypeScript and Dart, which the transpiler writes beside
+  the engine.
 - `tools/Transpile`: the transpiler.
 - `tests/ReindeerRenderingKernel.Tests`: the engine's unit tests and the transpiler's tests.
 - `tests/ReindeerRenderingKernel.Conformance`: the conformance tests, which lay out every recorded graph and compare the

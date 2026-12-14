@@ -8,10 +8,20 @@ namespace ReindeerRenderingKernel.Transpile;
 public sealed record SourceFile(string Path, string Text);
 
 /// <summary>
-/// A unit: the sources each target writes as one module, library or package, and the units it may take types from.
+/// A unit: the sources each target writes as one module, library or package, the units it may take types from, and
+/// the files written by hand for each target that the unit's output holds beside the transpiled types.
 /// docs/transpile/subset.md names this repository's. The units are the same in every language.
 /// </summary>
-public sealed record Unit(string Name, IReadOnlyList<string> Uses, IReadOnlyList<SourceFile> Sources);
+public sealed record Unit(string Name, IReadOnlyList<string> Uses, IReadOnlyList<SourceFile> Sources, IReadOnlyList<PlatformFile>? Platform = null);
+
+/// <summary>
+/// A file of a <c>Platform</c> folder, written by hand for one target: <c>Platform/ts/ElkLayout.ts</c> is the file
+/// <c>ElkLayout.ts</c> of the target <c>ts</c>.
+/// </summary>
+/// <param name="Path">The file's path, which a problem names.</param>
+/// <param name="Target">The folder under <c>Platform</c>: <c>ts</c>, <c>dart</c> or <c>java</c>.</param>
+/// <param name="Name">The file's path under the target's folder, with <c>/</c> between folders.</param>
+public sealed record PlatformFile(string Path, string Target, string Name, string Text);
 
 /// <summary>
 /// What a run gives: the problems, and when there are none each written file by its path under the output folder,
@@ -39,6 +49,11 @@ public static class Transpiler
 				problems.Add(new Problem(unit.Name, 0, "unit", "A unit's name is lower case letters, which every target takes as a file and a package name."));
 			foreach (var used in unit.Uses.Where(used => units.All(other => other.Name != used) || used == unit.Name))
 				problems.Add(new Problem(unit.Name, 0, "unit", $"The unit {unit.Name} uses {used}, which is not another unit."));
+			foreach (var file in unit.Platform ?? [])
+			{
+				if (file.Target is not ("ts" or "dart" or "java"))
+					problems.Add(new Problem(file.Path, 0, "platform", "A file of a Platform folder is in the folder of its target: ts, dart or java."));
+			}
 		}
 
 		// Units lie one over the other, as projects do: what is left when no unit can be taken off the bottom is a cycle.
@@ -76,17 +91,26 @@ public static class Transpiler
 		// Each type is a file of its own in every target, beside a file per unit that TypeScript and Dart import.
 		foreach (var unit in lowered)
 		{
-			files[$"ts/{unit.Unit}.ts"] = TypeScriptEmitter.Index(unit);
-			files[$"dart/{unit.Unit}.dart"] = DartEmitter.Library(unit);
+			var platform = units.First(source => source.Name == unit.Unit).Platform ?? [];
+			files[$"ts/{unit.Unit}.ts"] = TypeScriptEmitter.Index(unit, Names(platform, "ts", ".ts"));
+			files[$"dart/{unit.Unit}.dart"] = DartEmitter.Library(unit, Names(platform, "dart", ".dart"));
 			foreach (var file in unit.Files())
 			{
 				files[$"ts/{unit.Unit}/{file.Identifier}.ts"] = new TypeScriptEmitter().Emit(file);
 				files[$"dart/{unit.Unit}/{DartEmitter.FileName(file.Identifier)}"] = new DartEmitter().Emit(file);
 				files[$"java/{unit.Unit}/{file.Identifier}.java"] = new JavaEmitter().Emit(file);
 			}
+
+			// A hand-written file sits in its unit's folder, so it imports the transpiled types as they import each other.
+			foreach (var file in platform)
+			{
+				var path = $"{file.Target}/{unit.Unit}/{file.Name}";
+				if (!files.TryAdd(path, file.Text))
+					problems.Add(new Problem(file.Path, 0, "platform", $"The file {path} is written by the transpiler and by hand."));
+			}
 		}
 
-		return new TranspileResult(problems, files);
+		return problems.Count > 0 ? new TranspileResult(problems, new Dictionary<string, string>()) : new TranspileResult(problems, files);
 	}
 
 	/// <summary>Writes a result's files under <paramref name="folder"/>, with each target's hand-written runtime beside them.</summary>
@@ -107,6 +131,31 @@ public static class Transpiler
 			.Order(StringComparer.Ordinal)
 			.Select(path => new SourceFile(path, File.ReadAllText(path))),
 	];
+
+	/// <summary>
+	/// The files of each <c>Platform</c> folder in a folder, without build output, by the target folder under
+	/// <c>Platform</c>. <see cref="Run(IReadOnlyList{Unit})"/> refuses a file outside a target's folder.
+	/// </summary>
+	public static IReadOnlyList<PlatformFile> Platform(string folder)
+	{
+		var found = new List<PlatformFile>();
+		foreach (var path in Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+		{
+			var parts = Path.GetRelativePath(folder, path).Split(Path.DirectorySeparatorChar);
+			var at = Array.IndexOf(parts, "Platform");
+			if (at < 0 || parts.Any(part => part is "bin" or "obj"))
+				continue;
+			found.Add(at + 2 < parts.Length
+				? new PlatformFile(path, parts[at + 1], string.Join('/', parts[(at + 2)..]), File.ReadAllText(path))
+				: new PlatformFile(path, "", parts[^1], File.ReadAllText(path)));
+		}
+
+		return found;
+	}
+
+	/// <summary>The names of a target's hand-written files that the unit's module or library names.</summary>
+	private static IEnumerable<string> Names(IReadOnlyList<PlatformFile> platform, string target, string extension) =>
+		platform.Where(file => file.Target == target && file.Name.EndsWith(extension, StringComparison.Ordinal)).Select(file => file.Name);
 
 	private static void WriteFile(string path, string text)
 	{

@@ -12,9 +12,10 @@ internal sealed class DartEmitter : Emitter
 
 	/// <summary>
 	/// A unit's library, <c>dart/&lt;unit&gt;.dart</c>. It holds the imports, and each type is a part of it in
-	/// <c>dart/&lt;unit&gt;/&lt;type&gt;.dart</c>, so the types share the library's scope and its private names.
+	/// <c>dart/&lt;unit&gt;/&lt;type&gt;.dart</c>, so the types share the library's scope and its private names. Each
+	/// hand-written file of <paramref name="platform"/> is a part too.
 	/// </summary>
-	public static string Library(LoweredUnit unit) => string.Join('\n', [
+	public static string Library(LoweredUnit unit, IEnumerable<string> platform) => string.Join('\n', [
 		Written,
 		"// ignore_for_file: unused_import",
 		"import 'dart:math' as math;",
@@ -24,6 +25,7 @@ internal sealed class DartEmitter : Emitter
 		.. unit.UsedUnits().Select(used => $"import '{used}.dart';"),
 		"",
 		.. unit.Files().Select(file => $"part '{unit.Unit}/{FileName(file.Identifier)}';"),
+		.. platform.Select(name => $"part '{unit.Unit}/{name}';"),
 		""]);
 
 	/// <summary>A type's file in snake case, as Dart names files: <c>RrkScratch</c> is <c>rrk_scratch.dart</c>.</summary>

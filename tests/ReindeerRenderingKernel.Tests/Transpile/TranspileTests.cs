@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text.Json.Nodes;
 using ReindeerRenderingKernel.Tests.Transpile.Probe;
 using ReindeerRenderingKernel.Transpile;
 
@@ -7,10 +8,60 @@ namespace ReindeerRenderingKernel.Tests.Transpile;
 /// <summary>
 /// Holds the transpiler of docs/transpile/subset.md: the subset's sources lower without a problem, a construct outside
 /// the subset is refused with its line and rule, and the TypeScript, Dart and Java it writes give .NET's results. The
-/// sources are three units, one over the other: rrk, the engine and its helpers, and the tests' samples and probe.
+/// sources are three units, one over the other: rrk, the engine and its helpers, and the tests' samples and probe. The
+/// TypeScript and Dart entries of docs/api.md, which rrk's Platform folder holds, give C#'s layout of elkjs's graph.
 /// </summary>
 public sealed class TranspileTests
 {
+	/// <summary>The recordings of <c>corpus</c> the entries lay out, spread over its files in path order.</summary>
+	private const int RecordingCount = 60;
+
+	// Each graph of graphs.jsonl in turn, the sync layout and the async one by turns, and its line: the graph the entry
+	// wrote into, or the exception.
+	private const string TypeScriptElkMain = """
+		import { readFileSync } from 'node:fs';
+		import { layout, layoutAsync } from './rrk.ts';
+
+		async function main(): Promise<void> {
+			const lines = readFileSync('graphs.jsonl', 'utf8').split('\n').filter((line) => line.length > 0);
+			for (let i = 0; i < lines.length; i++) {
+				const graph = JSON.parse(lines[i]);
+				try {
+					const result = i % 2 === 0 ? layout(graph) : await layoutAsync(graph);
+					console.log(result === graph ? JSON.stringify(graph) : 'not the graph it was given');
+				} catch (e: any) {
+					console.log(JSON.stringify({ error: e.name, key: e.key ?? null, message: e.message }));
+				}
+			}
+		}
+
+		await main();
+
+		""";
+
+	private const string DartElkMain = """
+		import 'dart:convert';
+		import 'dart:io';
+
+		import 'rrk.dart';
+
+		Future<void> main() async {
+		  final lines = File('graphs.jsonl').readAsLinesSync().where((line) => line.isNotEmpty).toList();
+		  for (var i = 0; i < lines.length; i++) {
+		    final graph = jsonDecode(lines[i]) as Map<String, dynamic>;
+		    try {
+		      final result = i.isEven ? layout(graph) : await layoutAsync(graph);
+		      print(identical(result, graph) ? jsonEncode(graph) : 'not the graph it was given');
+		    } on RrkOptionException catch (e) {
+		      print(jsonEncode({'error': 'RrkOptionException', 'key': e.key, 'message': e.message}));
+		    } on RrkException catch (e) {
+		      print(jsonEncode({'error': 'RrkException', 'key': null, 'message': e.message}));
+		    }
+		  }
+		}
+
+		""";
+
 	private const string TypeScriptMain = """
 		import { TranspileProbe } from './probe.ts';
 
@@ -117,6 +168,85 @@ public sealed class TranspileTests
 		result.Files.Keys.Should().Contain("java/probe/TranspileProbe.java");
 		result.Files.Keys.Should().Contain("ts/rrk/RrkScratch.ts");
 		result.Files.Keys.Should().Contain("dart/rrk/rrk_scratch.dart");
+		result.Files.Keys.Should().Contain("ts/rrk/ElkLayout.ts");
+		result.Files.Keys.Should().Contain("dart/rrk/elk_layout.dart");
+	}
+
+	[VerifyTest]
+	public void AUnitsPlatformFilesAreWrittenInItsFolderAndNamedByItsModuleAndLibrary()
+	{
+		var source = new SourceFile("Sample.cs", "internal static class Sample\n{\n\tpublic static int One() => 1;\n}\n");
+		PlatformFile[] platform =
+		[
+			new("Platform/ts/Entry.ts", "ts", "Entry.ts", "export const two = 2;\n"),
+			new("Platform/dart/entry.dart", "dart", "entry.dart", "part of '../rrk.dart';\n"),
+			new("Platform/java/Entry.java", "java", "Entry.java", "package rrk;\n"),
+			new("Platform/ts/notes.txt", "ts", "notes.txt", "notes"),
+		];
+
+		var result = Transpiler.Run([new Unit("rrk", [], [source], platform)]);
+
+		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
+		result.Files["ts/rrk/Entry.ts"].Should().Be("export const two = 2;\n");
+		result.Files["ts/rrk.ts"].Should().Contain("export * from './rrk/Entry.ts';");
+		result.Files["ts/rrk.ts"].Should().NotContain("notes.txt");
+		result.Files["ts/rrk/notes.txt"].Should().Be("notes");
+		result.Files["dart/rrk/entry.dart"].Should().Be("part of '../rrk.dart';\n");
+		result.Files["dart/rrk.dart"].Should().Contain("part 'rrk/entry.dart';");
+		result.Files["java/rrk/Entry.java"].Should().Be("package rrk;\n");
+	}
+
+	[VerifyTest]
+	public void APlatformFileOutsideATargetsFolderOrInTheTranspilersPlaceIsRefused()
+	{
+		var source = new SourceFile("Sample.cs", "internal static class Sample\n{\n}\n");
+
+		var outside = Transpiler.Run([new Unit("rrk", [], [source], [new PlatformFile("Platform/swift/Entry.swift", "swift", "Entry.swift", "")])]);
+		var taken = Transpiler.Run([new Unit("rrk", [], [source], [new PlatformFile("Platform/ts/Sample.ts", "ts", "Sample.ts", "")])]);
+
+		Single(outside.Problems).Should().Be(new Problem("Platform/swift/Entry.swift", 0, "platform", "A file of a Platform folder is in the folder of its target: ts, dart or java."));
+		outside.Files.Should().BeEmpty();
+		Single(taken.Problems).Should().Be(new Problem("Platform/ts/Sample.ts", 0, "platform", "The file ts/rrk/Sample.ts is written by the transpiler and by hand."));
+		taken.Files.Should().BeEmpty();
+	}
+
+	[VerifyTest]
+	public void ThePlatformFilesOfAFolderAreReadByTheirTargetWithoutBuildOutput()
+	{
+		var folder = Path.Combine(Path.GetTempPath(), "rrk-platform-" + Guid.NewGuid().ToString("N"));
+		try
+		{
+			foreach (var (path, text) in new[] { ("Platform/ts/Entry.ts", "ts"), ("Deep/Platform/dart/sub/entry.dart", "dart"), ("Platform/loose.txt", "loose"), ("bin/Platform/ts/Built.ts", "built"), ("Other.cs", "cs") })
+			{
+				var file = Path.Combine(folder, path);
+				Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+				File.WriteAllText(file, text);
+			}
+
+			var found = Transpiler.Platform(folder);
+
+			found.Select(file => (file.Target, file.Name, file.Text)).Should().Equal([("dart", "sub/entry.dart", "dart"), ("", "loose.txt", "loose"), ("ts", "Entry.ts", "ts")]);
+			Transpiler.Sources(folder).Select(file => Path.GetFileName(file.Path)).Should().Equal(["Other.cs"]);
+		}
+		finally
+		{
+			Directory.Delete(folder, recursive: true);
+		}
+	}
+
+	/// <summary>
+	/// The graphs the entries are held to are worth holding them to: C# lays out at least 50 of the recordings and every
+	/// graph of <see cref="ElkJsonGraphs.Accepted"/>, and refuses every graph of <see cref="ElkJsonGraphs.Refused"/>.
+	/// </summary>
+	[VerifyTest]
+	public void CSharpLaysOutFiftyRecordingsAndTheAcceptedGraphsAndRefusesTheRefusedOnes()
+	{
+		var recordings = ElkJsonGraphs.Recordings(Path.Combine(Repository(), "corpus"), RecordingCount);
+
+		recordings.Select(graph => graph.Name.Split('#')[0]).Distinct().Count().Should().Be(RecordingCount);
+		recordings.Count(graph => LaysOut(graph.Json)).Should().BeGreaterThanOrEqualTo(50);
+		ElkJsonGraphs.Accepted().Where(graph => !LaysOut(graph.Json)).Select(graph => graph.Name).Should().BeEmpty();
+		ElkJsonGraphs.Refused().Where(graph => LaysOut(graph.Json)).Select(graph => graph.Name).Should().BeEmpty();
 	}
 
 	[VerifyTest]
@@ -370,6 +500,30 @@ public sealed class TranspileTests
 	}
 
 	[VerifyTest]
+	public void TypeScriptsEntryGivesCSharpsLayoutOfEachElkGraph()
+	{
+		Skip.Unless(Runs("node", "--experimental-strip-types", "-e", "0"), "This needs a node that strips types, 22.6 or later.");
+		var graphs = ElkGraphs();
+		var folder = Emit("ts", "elk.ts", TypeScriptElkMain, "ts-elk", graphs);
+
+		var lines = Run(folder, "node", "--experimental-strip-types", "--no-warnings", "elk.ts");
+
+		ShouldGiveCSharpsLayouts(graphs, lines);
+	}
+
+	[VerifyTest]
+	public void DartsEntryGivesCSharpsLayoutOfEachElkGraph()
+	{
+		Skip.Unless(Runs("dart", "--version"), "This needs the Dart SDK on the path.");
+		var graphs = ElkGraphs();
+		var folder = Emit("dart", "elk.dart", DartElkMain, "dart-elk", graphs);
+
+		var lines = Run(folder, "dart", "run", "elk.dart");
+
+		ShouldGiveCSharpsLayouts(graphs, lines);
+	}
+
+	[VerifyTest]
 	public void JavaGivesDotNetsResultsAndTheJdksRandom()
 	{
 		var javac = JavaTool("javac");
@@ -386,36 +540,68 @@ public sealed class TranspileTests
 
 	private static TranspileResult Subset() => Transpiler.Run(Units());
 
+	private static List<(string Name, string Json)> ElkGraphs() =>
+		[.. ElkJsonGraphs.Recordings(Path.Combine(Repository(), "corpus"), RecordingCount), .. ElkJsonGraphs.Accepted(), .. ElkJsonGraphs.Refused()];
+
+	private static bool LaysOut(string json)
+	{
+		try
+		{
+			RrkLayout.Layout(ElkJsonGraphs.Node(JsonNode.Parse(json)!.AsObject()));
+			return true;
+		}
+		catch (RrkException)
+		{
+			return false;
+		}
+	}
+
+	private static void ShouldGiveCSharpsLayouts(List<(string Name, string Json)> graphs, string[] lines)
+	{
+		lines.Length.Should().Be(graphs.Count, $"{string.Join('\n', lines.Take(5))}");
+		var differences = graphs.Zip(lines).SelectMany(pair => ElkJsonGraphs.Differences(pair.First.Name, pair.First.Json, pair.Second)).ToList();
+		differences.Should().BeEmpty($"{differences.Count} differences\n{string.Join('\n', differences.Take(40))}");
+	}
+
 	/// <summary>
-	/// The unit rrk, the folders <c>Rrk</c> and <c>Common</c> with more sources in the engine's, and the tests' units over
-	/// it, each over the folders it lists in place.
+	/// The unit rrk, the folders <c>Rrk</c> and <c>Common</c> with more sources in the engine's and the entries of
+	/// <c>Rrk/Platform</c>, and the tests' units over it, each over the folders it lists in place.
 	/// </summary>
 	private static Unit[] Units(params SourceFile[] engine)
 	{
 		var repository = Repository();
 		var tests = Path.Combine(repository, "tests", "ReindeerRenderingKernel.Tests", "Transpile");
+		var common = Path.Combine(repository, "src", "ReindeerRenderingKernel", "Common");
 		return
 		[
-			new Unit("rrk", [], [.. Transpiler.Sources(EngineFolder()), .. Transpiler.Sources(Path.Combine(repository, "src", "ReindeerRenderingKernel", "Common")), .. engine]),
+			new Unit(
+				"rrk",
+				[],
+				[.. Transpiler.Sources(EngineFolder()), .. Transpiler.Sources(common), .. engine],
+				[.. Transpiler.Platform(EngineFolder()), .. Transpiler.Platform(common)]),
 			new Unit("samples", ["rrk"], Transpiler.Sources(Path.Combine(tests, "Samples"))),
 			new Unit("probe", ["rrk", "samples"], Transpiler.Sources(Path.Combine(tests, "Probe"))),
 		];
 	}
 
 	/// <summary>
-	/// The layered engine's folder, which with <c>Common</c> is the part of its project in the subset. <c>Layered</c>, the
-	/// engine's public shape, and <c>Glue</c> use records, lists and dictionaries, which the subset does not have yet.
+	/// The layered engine's folder, which with <c>Common</c> is the part of its project in the subset. <c>Elk</c>, the
+	/// object model of elkjs's graph, uses lists, dictionaries and the parsing of strings, which the subset does not have
+	/// yet, and <c>Rrk/Platform</c> is that part written by hand in TypeScript and Dart.
 	/// </summary>
 	private static string EngineFolder() => Path.Combine(Repository(), "src", "ReindeerRenderingKernel", "Rrk");
 
 	private static string[] Expected() => [.. Enumerable.Range(0, TranspileProbe.Count).Select(index => $"{index} {TranspileProbe.Run(index)}")];
 
-	/// <summary>Writes one target's files and its main to a folder of its own under .artifacts, and gives the folder.</summary>
-	private static string Emit(string target, string mainPath, string main)
+	/// <summary>
+	/// Writes one target's files and its main to a folder of its own under .artifacts, named <paramref name="name"/> or
+	/// the target, with <paramref name="graphs"/> one to a line in <c>graphs.jsonl</c>, and gives the folder.
+	/// </summary>
+	private static string Emit(string target, string mainPath, string main, string? name = null, List<(string Name, string Json)>? graphs = null)
 	{
 		var result = Subset();
 		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-		var root = Path.Combine(Repository(), ".artifacts", "transpile-tests", target);
+		var root = Path.Combine(Repository(), ".artifacts", "transpile-tests", name ?? target);
 		if (Directory.Exists(root))
 			Directory.Delete(root, recursive: true);
 		Transpiler.Write(result, root);
@@ -423,6 +609,8 @@ public sealed class TranspileTests
 		var mainFile = Path.Combine(folder, mainPath);
 		Directory.CreateDirectory(Path.GetDirectoryName(mainFile)!);
 		File.WriteAllText(mainFile, main);
+		if (graphs is not null)
+			File.WriteAllLines(Path.Combine(folder, "graphs.jsonl"), graphs.Select(graph => JsonNode.Parse(graph.Json)!.ToJsonString()));
 		return folder;
 	}
 
