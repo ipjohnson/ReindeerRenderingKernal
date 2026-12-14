@@ -694,7 +694,7 @@ internal sealed partial class Lowerer
 
 		// A target writes these differently from the operator alone, so the assignment is written out in full.
 		var wraps = Wraps(op, target.Type);
-		if (!wraps && op != BinaryOp.Remainder && !(op == BinaryOp.Divide && target.Type.Kind == Kind.Int))
+		if (!wraps && op != BinaryOp.Remainder && !(op == BinaryOp.Divide && target.Type.Kind == Kind.Int) && target.Type.Kind != Kind.Bool)
 			return new CompoundAssign(op, target, value, target.Type);
 		if (!IsPure(assignment.Left))
 			Report(assignment.Left, "expression", "The target of this assignment is written twice in the output, so it has no side effect.");

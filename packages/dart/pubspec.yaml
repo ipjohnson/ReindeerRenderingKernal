@@ -1,0 +1,15 @@
+name: reindeer_rendering_kernel
+# tools/packages/pack.sh writes the Version of src/ReindeerRenderingKernel here and in the heading of CHANGELOG.md.
+version: 0.0.0
+description: >-
+  A layered graph layout engine ported from the Eclipse Layout Kernel (ELK). It lays out elkjs's JSON graph and gives
+  elkjs's numbers.
+repository: https://github.com/ipjohnson/ReindeerRenderingKernal
+issue_tracker: https://github.com/ipjohnson/ReindeerRenderingKernal/issues
+topics:
+  - graph
+  - layout
+  - elk
+
+environment:
+  sdk: ^3.0.0

@@ -20,7 +20,7 @@ env:
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
 
 jobs:
-  # The aot job needs this one, so a pull request that fails to build or fails a test holds no macOS or Windows runner.
+  # The aot and packages jobs need this one, so a pull request that fails to build or fails a test holds no other runner.
   # node, the Dart SDK and the JDK let the transpile tests run every target.
   gate:
     name: gate (${{ matrix.configuration }})
@@ -67,6 +67,32 @@ jobs:
             echo "::error::These tests were skipped. Each transpile target's tools must be on the runner."
             exit 1
           fi
+
+  # Each package installs from its packed file alone into a scratch project and gives the NuGet package's layout.
+  packages:
+    name: packages
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22.23"
+
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: stable
+
+      - name: Pack and install the NuGet, npm and pub packages
+        run: bash tools/packages/pack.sh
 
   # The test project published with native AOT must give each test the outcome the JIT run gives it on the same runner.
   aot:

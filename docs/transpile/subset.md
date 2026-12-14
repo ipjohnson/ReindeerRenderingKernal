@@ -196,6 +196,7 @@ A parser makes it once for its source.
 | `char` | `number`, a UTF-16 unit | `int` | `char` |
 | `a / b` of ints | `Math.trunc(a / b)` | `a ~/ b` | `a / b` |
 | `a % b` | `a % b` | `a.remainder(b)` | `a % b` |
+| `b \|= x`, `b &= x`, `b ^= x` of bools | `b = (+b \| +x) !== 0` and so on | `b = b \| x` | `b = b \| x` |
 | `unchecked(a + b)`, `unchecked(a * b)` | `(a + b) \| 0`, `Math.imul(a, b)` | `(a + b).toSigned(32)` | `a + b` |
 | `(int)d` | `Math.trunc(d)` | `d.toInt()` | `(int) d` |
 | `(char)i` | `i & 0xFFFF` | `i & 0xFFFF` | `(char) i` |
@@ -208,6 +209,9 @@ A parser makes it once for its source.
   plain arithmetic, which is what keeps TypeScript and Dart fast. `src/ReindeerRenderingKernel` builds
   with `CheckForOverflowUnderflow` outside Release, so an overflow
   outside `unchecked` throws in the tests. `++` and `--` are not wrapped and stay outside `unchecked`.
+- **A target of `|=`, `&=` or `^=` on a bool, `%=`, or `/=` on an int has no side effect**, because the output writes
+  the assignment out in full, as `b = b | x`, and so reads the target twice. Each of these evaluates both sides, as C#
+  does.
 - **A cast from `double` to `int` is of a value in range.** Out of range and NaN differ between the targets.
 - **`Math` is the seven functions whose results IEEE 754 fixes**: `Floor`, `Ceiling`, `Sqrt`, `Abs`, `Min`, `Max` and
   `Sign`. Sine, cosine and powers differ between engines, so they come from transpiled code, as `JsMath` computes them
@@ -337,7 +341,8 @@ self loop hidden first, without model order and with it, on one scratch, the fou
   scratch, and the layer sweep into a nested graph whose external port dummies follow its parent's ports and give
   them their order, with a second nested graph swept on its own that orders its parent's east ports, twice on one
   scratch, and the two-sided greedy switch on a graph of three layers with crossing edges, an in-layer edge, a
-  successor constraint, a north edge and a long-edge dummy, twice on one scratch. The Java test also holds the transpiled `JavaRandom` to the JDK's own
+  successor constraint, a north edge and a long-edge dummy, twice on one scratch, and `|=`, `&=` and `^=` on bools
+  with the right side's side effects, each tested with `==`. The Java test also holds the transpiled `JavaRandom` to the JDK's own
   `java.util.Random`, `nextLong` and `setSeed` included.
 - **The lowerings were picked on allocation**, measured by hand on Node 22 and Dart 3.14 before the transpiler was
   written. A span as three values allocated nothing. A span returned as an object allocated one per call, and as one

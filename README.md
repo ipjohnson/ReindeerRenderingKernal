@@ -23,6 +23,11 @@ with its key named. The TypeScript and Dart that `tools/Transpile` writes have t
 - `src/ReindeerRenderingKernel/Rrk/Platform`: the same entry in TypeScript and Dart, which the transpiler writes beside
   the engine.
 - `tools/Transpile`: the transpiler.
+- `packages/npm`, `packages/dart`: the templates of the npm package `reindeer-rendering-kernel` and the pub package
+  `reindeer_rendering_kernel`, which hold the TypeScript and Dart the transpiler writes.
+- `tools/packages/pack.sh`: builds the NuGet, npm and pub packages into `.artifacts/packages`, each with the `Version` of
+  `src/ReindeerRenderingKernel`. It installs each from its file into a scratch project, lays out a recording of `corpus`
+  with it, and fails when a package misses a file, states another licence or gives a number other than C#'s.
 - `tests/ReindeerRenderingKernel.Tests`: the engine's unit tests and the transpiler's tests.
 - `tests/ReindeerRenderingKernel.Conformance`: the conformance tests, which lay out every recorded graph and compare the
   result with elkjs's, stage by stage and whole.
@@ -37,8 +42,8 @@ missing.
 
 `EPL-2.0 OR GPL-3.0-or-later`, ELK's licence: the Eclipse Public License 2.0, with GPL-3.0 as a secondary licence.
 [LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md) are ELK's. The files of `src/ReindeerRenderingKernel/Common` and
-`tools/Transpile` are MIT, as their SPDX headers say, under [LICENSE-MIT.md](LICENSE-MIT.md). The package holds all
-three. The diagrams the recordings in `corpus` are made from are under the licences
+`tools/Transpile` are MIT, as their SPDX headers say, under [LICENSE-MIT.md](LICENSE-MIT.md). Each package holds all
+three, named `LICENSE`, `NOTICE` and `LICENSE-MIT` in the pub package. The diagrams the recordings in `corpus` are made from are under the licences
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) names.
 
 The engine was written in [SplashTheMusical](https://github.com/ipjohnson/SplashTheMusical), and this repository keeps
