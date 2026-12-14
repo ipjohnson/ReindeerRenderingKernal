@@ -6,11 +6,17 @@
     <PackageReference Include="VerificationGlue.Tests" />
     <PackageReference Include="CsCheck" />
     <PackageReference Include="VerificationGlue" />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/ReindeerRenderingKernel/ReindeerRenderingKernel.csproj" />
+  </ItemGroup>
+  <!-- The transpiler's parser, Roslyn, is not trim safe, so the native AOT publish leaves out the transpiler's tests. -->
+  <ItemGroup Condition="'$(PublishAot)' != 'true'">
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <ProjectReference Include="../../tools/Transpile/ReindeerRenderingKernel.Transpile.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PublishAot)' == 'true'">
+    <Compile Remove="Transpile/TranspileTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Fixtures/**" CopyToOutputDirectory="PreserveNewest" />

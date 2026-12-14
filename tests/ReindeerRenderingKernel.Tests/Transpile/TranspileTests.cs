@@ -420,7 +420,9 @@ public sealed class TranspileTests
 			Directory.Delete(root, recursive: true);
 		Transpiler.Write(result, root);
 		var folder = Path.Combine(root, target);
-		File.WriteAllText(Path.Combine(folder, mainPath), main);
+		var mainFile = Path.Combine(folder, mainPath);
+		Directory.CreateDirectory(Path.GetDirectoryName(mainFile)!);
+		File.WriteAllText(mainFile, main);
 		return folder;
 	}
 
