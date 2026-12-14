@@ -69,8 +69,8 @@ public sealed class RrkCentreLabelTests
 		var name = "flowchart/e2e-flowchart-nightly-check-8292-elk-edge-label-jog";
 		var (_, record) = RrkCall.Records().First(r => r.Name == name);
 		var call = new RrkCall(record);
-		var edge = call.Input.Edges.First(e => e.Labels.Any(l => l.Placement == LabelPlacement.Center && l.Width > 0));
-		var index = Array.FindIndex(edge.Labels, l => l.Placement == LabelPlacement.Center && l.Width > 0);
+		var edge = call.Edges.First(e => e.Labels.Any(l => l.Placement == EdgeLabelPlacement.Center && l.Width > 0));
+		var index = edge.Labels.FindIndex(l => l.Placement == EdgeLabelPlacement.Center && l.Width > 0);
 		var route = call.Recorded.Edges[edge.Id];
 		var labels = route.Labels.ToList();
 		var own = labels[index];
@@ -81,7 +81,7 @@ public sealed class RrkCentreLabelTests
 	}
 
 	private static bool HasCentreLabel(RrkCall call) =>
-		call.Input.Edges.Any(e => e.Source != e.Target && e.Labels.Any(l => l.Placement == LabelPlacement.Center));
+		call.Edges.Any(e => e.Source != e.Target && e.Labels.Any(l => l.Placement == EdgeLabelPlacement.Center));
 
 	/// <summary>
 	/// Drives the call to <see cref="LayerSweepCrossingMinimizer"/>, holds and lays it out, and compares its centre label boxes
@@ -112,18 +112,18 @@ public sealed class RrkCentreLabelTests
 	private static int Compare(RrkCall call, LayeredLayout expected, LayeredLayout layout, bool horizontal, bool listed, Stats stats, List<string> problems)
 	{
 		var rounded = 0;
-		foreach (var edge in call.Input.Edges)
+		foreach (var edge in call.Edges)
 		{
 			if (edge.Source == edge.Target || !expected.Edges.TryGetValue(edge.Id, out var route))
 				continue;
 			var own = layout.Edges[edge.Id].Labels;
-			for (var i = 0; i < edge.Labels.Length; i++)
+			for (var i = 0; i < edge.Labels.Count; i++)
 			{
-				if (edge.Labels[i].Placement != LabelPlacement.Center)
+				if (edge.Labels[i].Placement != EdgeLabelPlacement.Center)
 					continue;
-				if (route.Labels.Count != edge.Labels.Length || own.Count != edge.Labels.Length)
+				if (route.Labels.Count != edge.Labels.Count || own.Count != edge.Labels.Count)
 				{
-					problems.Add($"{edge.Id} has {own.Count} label boxes, and the recording {route.Labels.Count}, of {edge.Labels.Length} labels");
+					problems.Add($"{edge.Id} has {own.Count} label boxes, and the recording {route.Labels.Count}, of {edge.Labels.Count} labels");
 					break;
 				}
 

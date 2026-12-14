@@ -23,7 +23,7 @@ public sealed class RrkPreOrderTests
 		foreach (var (name, record) in RrkCall.Records())
 		{
 			var call = new RrkCall(record);
-			if (call.Input.Root.Children.Any(n => n.Children.Count > 0))
+			if (call.Root.Children.Any(n => n.Children.Count > 0))
 				continue;
 			var graph = call.Fill();
 			if (graph.LayoutRuns() == 0 || !graph.IsLayered(graph.Run(0)))
@@ -112,7 +112,7 @@ public sealed class RrkPreOrderTests
 				continue;
 			var (from, to) = (nodeLayer[model.PortNode(model.Source(edge))], nodeLayer[model.PortNode(model.Target(edge))]);
 			if (from == to)
-				return $"the edge {call.Input.Edges[model.EdgeOrigin(edge)].Id} has both ends in layer {from}";
+				return $"the edge {call.Edges[model.EdgeOrigin(edge)].Id} has both ends in layer {from}";
 			if (from > to)
 				model.Reverse(edge);
 		}

@@ -82,7 +82,7 @@ public sealed class RrkImportTests
 		foreach (var (name, record) in RrkCall.Records())
 		{
 			var call = new RrkCall(record);
-			if (call.Input.Root.Children.Any(n => n.Children.Count > 0))
+			if (call.Root.Children.Any(n => n.Children.Count > 0))
 				continue;
 			flat++;
 			if (!logs.TryGetValue((name, record.Number), out var log))
@@ -146,9 +146,9 @@ public sealed class RrkImportTests
 		var root = run == 0;
 		for (var g = top; g < model.GraphCount; g++)
 		{
-			var owner = call.Nodes[model.GraphOrigin(g)];
-			var options = owner.Graph!;
-			var key = (options.SpacingBase, options.NodeNode, options.EdgeEdge, options.EdgeNodeBetweenLayers);
+			var origin = model.GraphOrigin(g);
+			var owner = call.Nodes[origin];
+			var key = (graph.HasSpacingBase(origin) ? graph.SpacingBase(origin) : 20, Spacing(graph, origin, SpacingOption.NodeNode), Spacing(graph, origin, SpacingOption.EdgeEdge), Spacing(graph, origin, SpacingOption.EdgeNodeBetweenLayers));
 			model.NodeTypeSpacings.Prepare(g);
 			var spacings = Enumerable.Range(0, RrkModel.SpacingOptions).Select(o => model.Spacing(g, (SpacingOption)o)).ToList();
 			if (!Expected.TryGetValue(key, out var expected))
@@ -156,12 +156,12 @@ public sealed class RrkImportTests
 			else if (!spacings.SequenceEqual(expected))
 				problems.Add($"the spacings of {owner.Id} are {string.Join(' ', spacings)}");
 
-			var padding = options.Padding ?? LayeredPadding.Default;
-			var label = options.Header is { Height: > 0 } header ? header.Height + 5 : 0;
-			double[] pads = [padding.Top + label, padding.Bottom, padding.Left, padding.Right];
+			var header = graph.NodeLabel(origin);
+			var label = header >= 0 && graph.LabelHeight[header] > 0 ? graph.LabelHeight[header] + 5 : 0;
+			double[] pads = [graph.Padding[origin * 4 + RrkModel.Top] + label, graph.Padding[origin * 4 + RrkModel.Bottom], graph.Padding[origin * 4 + RrkModel.Left], graph.Padding[origin * 4 + RrkModel.Right]];
 			if (!Enumerable.Range(0, 4).Select(i => model.GraphPadding[g * 4 + i]).SequenceEqual(pads))
 				problems.Add($"the padding of {owner.Id} is not {string.Join(' ', pads)}");
-			if (model.GraphDirection(g) != Direction(call.Nodes[run].Graph!.Direction))
+			if (model.GraphDirection(g) != Direction(graph.DirectionOf(run)))
 				problems.Add($"the graph of {owner.Id} is {model.GraphDirection(g)}");
 
 			var members = Items(model, model.LayerlessNodes(g));
@@ -173,16 +173,17 @@ public sealed class RrkImportTests
 
 			foreach (var node in members)
 			{
-				var origin = model.NodeOrigin(node);
-				if (model.NodeWidth[node] != graph.Width[origin] || model.NodeHeight[node] != graph.Height[origin])
-					problems.Add($"{call.Nodes[origin].Id} is not {graph.Width[origin]} by {graph.Height[origin]}");
+				var nodeOrigin = model.NodeOrigin(node);
+				var id = call.Nodes[nodeOrigin].Id;
+				if (model.NodeWidth[node] != graph.Width[nodeOrigin] || model.NodeHeight[node] != graph.Height[nodeOrigin])
+					problems.Add($"{id} is not {graph.Width[nodeOrigin]} by {graph.Height[nodeOrigin]}");
 				var order = root && model.NodeGraph(node) == top ? members.IndexOf(node) : -1;
 				if (model.NodeModelOrder(node) != order)
-					problems.Add($"{call.Nodes[origin].Id} has the model order {model.NodeModelOrder(node)}, not {order}");
+					problems.Add($"{id} has the model order {model.NodeModelOrder(node)}, not {order}");
 				var nested = model.NestedGraph(node);
-				var included = call.Nodes[origin].Graph is { Hierarchy: LayeredHierarchy.IncludeChildren } && graph.IsLayered(origin);
-				if ((nested >= 0) != included || model.IsCompound(node) != call.Nodes[origin].Children.Count > 0)
-					problems.Add($"{call.Nodes[origin].Id} has the nested graph {nested}");
+				var included = graph.HasChildren(nodeOrigin) && graph.Hierarchy(nodeOrigin) == HierarchyHandling.IncludeChildren && graph.IsLayered(nodeOrigin);
+				if ((nested >= 0) != included || model.IsCompound(node) != call.Nodes[nodeOrigin].Children.Count > 0)
+					problems.Add($"{id} has the nested graph {nested}");
 			}
 
 			if (root && g == top && model.MaxModelOrderNodes(g) != members.Count)
@@ -193,17 +194,17 @@ public sealed class RrkImportTests
 		for (var edge = 0; edge < model.EdgeCount; edge++)
 		{
 			var origin = model.EdgeOrigin(edge);
-			var id = call.Input.Edges[origin].Id;
+			var id = call.Edges[origin].Id;
 			var (source, target) = (model.Source(edge), model.Target(edge));
-			if (call.Nodes[model.NodeOrigin(model.PortNode(source))].Id != call.Input.Edges[origin].Source
-				|| call.Nodes[model.NodeOrigin(model.PortNode(target))].Id != call.Input.Edges[origin].Target
+			if (call.Nodes[model.NodeOrigin(model.PortNode(source))].Id != call.Edges[origin].Source
+				|| call.Nodes[model.NodeOrigin(model.PortNode(target))].Id != call.Edges[origin].Target
 				|| !Items(model, model.Outgoing(source)).SequenceEqual([edge]) || !Items(model, model.Incoming(target)).SequenceEqual([edge])
 				|| Items(model, model.Incoming(source)).Count != 0 || Items(model, model.Outgoing(target)).Count != 0)
 				problems.Add($"the edge {id} does not join its ends through ports of its own");
 			if (model.EdgeModelOrder(edge) != (root ? edge : -1))
 				problems.Add($"the edge {id} has the model order {model.EdgeModelOrder(edge)}");
 
-			var side = Direction(call.Nodes[run].Graph!.Direction) switch
+			var side = Direction(graph.DirectionOf(run)) switch
 			{
 				ReindeerRenderingKernel.Direction.Up => PortSide.North,
 				ReindeerRenderingKernel.Direction.Right => PortSide.East,
@@ -219,12 +220,12 @@ public sealed class RrkImportTests
 			if (model.PortNode(source) == model.PortNode(target))
 				properties[lgraph] |= 1 << (int)GraphProperties.SelfLoops;
 
-			var imported = call.Input.Edges[origin].Labels.Where(l => l.Width > 0 || l.Height > 0 || l.Blank).ToList();
+			var imported = call.Edges[origin].Labels.Where(l => l.Width > 0 || l.Height > 0 || l.Blank).ToList();
 			var labels = Items(model, model.EdgeLabels(edge));
 			if (!labels.Select(l => (model.LabelWidth[l], model.LabelHeight[l])).SequenceEqual(imported.Select(l => (l.Width, l.Height))))
 				problems.Add($"the labels of {id} differ");
 			foreach (var l in imported)
-				properties[lgraph] |= 1 << (int)(l.Placement == LabelPlacement.Center ? GraphProperties.CenterLabels : GraphProperties.EndLabels);
+				properties[lgraph] |= 1 << (int)(l.Placement == EdgeLabelPlacement.Center ? GraphProperties.CenterLabels : GraphProperties.EndLabels);
 		}
 
 		for (var g = top; g < model.GraphCount; g++)
@@ -304,13 +305,13 @@ public sealed class RrkImportTests
 		}
 	}
 
-	private static ReindeerRenderingKernel.Direction Direction(LayeredDirection direction) => direction switch
-	{
-		LayeredDirection.Up => ReindeerRenderingKernel.Direction.Up,
-		LayeredDirection.Right => ReindeerRenderingKernel.Direction.Right,
-		LayeredDirection.Left => ReindeerRenderingKernel.Direction.Left,
-		_ => ReindeerRenderingKernel.Direction.Down,
-	};
+	/// <summary>The direction ELK Layered lays out a graph of <paramref name="direction"/> in, which is right when it is undefined.</summary>
+	private static ReindeerRenderingKernel.Direction Direction(ReindeerRenderingKernel.Direction direction) =>
+		direction == ReindeerRenderingKernel.Direction.Undefined ? ReindeerRenderingKernel.Direction.Right : direction;
+
+	/// <summary>The spacing the node sets, or null.</summary>
+	private static double? Spacing(RrkGraph graph, int node, SpacingOption option) =>
+		graph.HasSpacing(node, option) ? graph.Spacing(node, option) : null;
 
 	private static PortSide Opposed(PortSide side) => side switch
 	{

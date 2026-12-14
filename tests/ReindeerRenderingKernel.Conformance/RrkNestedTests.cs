@@ -103,14 +103,14 @@ public sealed class RrkNestedTests
 				}
 			});
 			var layout = call.Export();
-			foreach (var container in Containers(call.Input.Root))
+			foreach (var container in Containers(call.Root))
 			{
 				if (!container.Children.All(c => SameBox(layout.Nodes[c.Id], call.Recorded.Nodes[c.Id])))
 					continue;
 				scored++;
 				var own = layout.Nodes[container.Id];
 				var elk = call.Recorded.Nodes[container.Id];
-				withExternalPorts += call.Input.Edges.Any(e => Crosses(container, e)) ? 1 : 0;
+				withExternalPorts += call.Edges.Any(e => Crosses(container, e)) ? 1 : 0;
 				var (minimumWidth, minimumHeight) = minimum[container.Id];
 				raisedToMinimum += elk.Width == minimumWidth || elk.Height == minimumHeight || elk.Width == minimumHeight || elk.Height == minimumWidth ? 1 : 0;
 				if (own.Width != elk.Width || own.Height != elk.Height)
@@ -192,13 +192,13 @@ public sealed class RrkNestedTests
 	/// <summary>Whether the call has a container, every container is laid out in the root's run, and the root by ELK Layered.</summary>
 	internal static bool IsNestedWithoutSeparateRuns(RrkCall call)
 	{
-		if (!call.Input.Root.Children.Any(n => n.Children.Count > 0))
+		if (!call.Root.Children.Any(n => n.Children.Count > 0))
 			return false;
 		var graph = call.Fill();
 		return graph.IsLayered(0) && graph.LayoutRuns() == 1;
 	}
 
-	private static IEnumerable<LayeredNode> Containers(LayeredNode node)
+	private static IEnumerable<ElkNode> Containers(ElkNode node)
 	{
 		foreach (var child in node.Children)
 		{
@@ -210,13 +210,13 @@ public sealed class RrkNestedTests
 		}
 	}
 
-	private static bool Crosses(LayeredNode container, LayeredEdge edge)
+	private static bool Crosses(ElkNode container, ElkEdge edge)
 	{
 		var inside = Descendants(container).Select(n => n.Id).ToHashSet(StringComparer.Ordinal);
 		return inside.Contains(edge.Source) != inside.Contains(edge.Target);
 	}
 
-	private static IEnumerable<LayeredNode> Descendants(LayeredNode node) =>
+	private static IEnumerable<ElkNode> Descendants(ElkNode node) =>
 		node.Children.SelectMany(c => Descendants(c).Prepend(c));
 
 	private static bool SameBox(LayeredBox own, LayeredBox elk) =>
@@ -235,13 +235,13 @@ public sealed class RrkNestedTests
 		public Layers(RrkCall call)
 		{
 			_call = call;
-			AddAbsolute(call.Input.Root, 0, 0);
+			AddAbsolute(call.Root, 0, 0);
 		}
 
-		private void AddAbsolute(LayeredNode node, double x, double y)
+		private void AddAbsolute(ElkNode node, double x, double y)
 		{
 			var box = _call.Recorded.Nodes[node.Id];
-			var (ax, ay) = node == _call.Input.Root ? (0.0, 0.0) : (x + box.X, y + box.Y);
+			var (ax, ay) = node == _call.Root ? (0.0, 0.0) : (x + box.X, y + box.Y);
 			_absolute[node.Id] = (ax, ay);
 			foreach (var child in node.Children)
 				AddAbsolute(child, ax, ay);
@@ -289,7 +289,7 @@ public sealed class RrkNestedTests
 			var lists = model.Lists;
 			var layers = model.Layers(graph);
 			var own = new List<List<string>>();
-			var direction = _call.Input.Root.Graph?.Direction ?? LayeredDirection.Down;
+			var direction = _call.Scratch.Graph.DirectionOf(0);
 			for (var l = 0; l < lists.Count(layers); l++)
 			{
 				var items = new List<string>();
@@ -357,7 +357,7 @@ public sealed class RrkNestedTests
 				return null;
 			var label = model.Lists.Get(model.RepresentedLabels(node), 0);
 			var elkEdge = model.EdgeOrigin(model.NodeOriginEdge(node));
-			var edge = _call.Input.Edges[elkEdge];
+			var edge = _call.Edges[elkEdge];
 			var route = _call.Recorded.Edges[edge.Id];
 			var index = model.LabelOrigin(label) - _call.Scratch.Graph.EdgeFirstLabel(elkEdge);
 			var labelBox = route.Labels[index];
@@ -372,11 +372,11 @@ public sealed class RrkNestedTests
 				yield return model.Lists.Get(nodes, n);
 		}
 
-		private static (double Start, double End) Along(LayeredBox box, LayeredDirection direction) => direction switch
+		private static (double Start, double End) Along(LayeredBox box, Direction direction) => direction switch
 		{
-			LayeredDirection.Up => (-(box.Y + box.Height), -box.Y),
-			LayeredDirection.Right => (box.X, box.X + box.Width),
-			LayeredDirection.Left => (-(box.X + box.Width), -box.X),
+			Direction.Up => (-(box.Y + box.Height), -box.Y),
+			Direction.Right or Direction.Undefined => (box.X, box.X + box.Width),
+			Direction.Left => (-(box.X + box.Width), -box.X),
 			_ => (box.Y, box.Y + box.Height),
 		};
 	}

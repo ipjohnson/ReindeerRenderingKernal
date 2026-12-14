@@ -255,7 +255,7 @@ internal sealed record ElkDiffTarget(string Name, IReadOnlyList<string> Measures
 		"layered engine",
 		[.. ComparerMeasures, ElkDifferential.Error],
 		(record, measures) => Scored(record, measures, graph =>
-			ElkLayoutComparer.ScoreExact(graph, ElkLayoutComparer.ElkLayout(record, graph), ElkDrawing.Result(record), LayeredEngine.Run(ElkLayeredInput.From(record.Input)))));
+			ElkLayoutComparer.ScoreExact(graph, ElkLayoutComparer.ElkLayout(record, graph), ElkDrawing.Result(record), ElkGraphs.Run(record.Input))));
 
 	/// <summary>The target a command line names: <c>layered</c>.</summary>
 	public static ElkDiffTarget Parse(string name) => name switch

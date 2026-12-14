@@ -123,7 +123,7 @@ public sealed class RrkSeparateTests
 	/// </summary>
 	internal static bool HasSeparateRun(RrkCall call)
 	{
-		if (call.Input.Edges.Count == 0)
+		if (call.Edges.Count == 0)
 			return false;
 		var graph = call.Fill();
 		for (var node = 0; node < graph.NodeCount; node++)

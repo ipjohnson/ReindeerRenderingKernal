@@ -2,7 +2,7 @@
 namespace ReindeerRenderingKernel;
 
 /// <summary>ELK's <c>Direction</c>, in its order: the direction a graph's layers follow each other in.</summary>
-internal enum Direction
+public enum Direction
 {
 	Undefined,
 	Right,

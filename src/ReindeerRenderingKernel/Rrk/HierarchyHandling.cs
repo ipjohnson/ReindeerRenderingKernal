@@ -2,7 +2,7 @@
 namespace ReindeerRenderingKernel;
 
 /// <summary>ELK's <c>HierarchyHandling</c>, in its order: whether a node's children are laid out in its parent's run.</summary>
-internal enum HierarchyHandling
+public enum HierarchyHandling
 {
 	Inherit,
 	IncludeChildren,

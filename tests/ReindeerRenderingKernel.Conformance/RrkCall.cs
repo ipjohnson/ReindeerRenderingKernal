@@ -1,14 +1,22 @@
 
 namespace ReindeerRenderingKernel.Conformance;
 
-/// <summary>One recorded ELK call for the new engine: its input in <see cref="RrkGraph"/>, its recorded layout, and its runs.</summary>
+/// <summary>
+/// One recorded ELK call for the new engine: its graph as mermaid.js gave it to elkjs, filled into
+/// <see cref="RrkGraph"/> by the reader of <see cref="RrkLayout"/>, its recorded layout, and its runs.
+/// </summary>
 internal sealed class RrkCall
 {
 	public readonly ElkRecord Record;
-	public readonly LayeredInput Input;
+
+	/// <summary>
+	/// The call's graph. A node whose algorithm RRK does not have, <c>elk.rectpacking</c>, has its algorithm's options
+	/// left out, so that the reader takes it, and <see cref="Fill"/> marks it as laid out by another algorithm.
+	/// </summary>
+	public readonly ElkNode Root;
+
 	public readonly LayeredLayout Recorded;
-	public readonly List<LayeredNode> Nodes = [];
-	public readonly RrkScratch Scratch = new();
+	public readonly RrkBuffers Buffers = new();
 	private readonly HashSet<string> _otherAlgorithm;
 
 	/// <summary>The root's <c>randomSeed</c>, as <c>elk-probe.mjs --option randomSeed=N</c> sets it.</summary>
@@ -18,15 +26,35 @@ internal sealed class RrkCall
 	public RrkCall(ElkRecord record, LayeredLayout? recorded = null)
 	{
 		Record = record;
-		Input = ElkLayeredInput.From(record.Input);
+		Root = ElkGraphs.From(record.Input);
 		Recorded = recorded ?? ElkDrawing.Result(record);
 		_otherAlgorithm = [.. record.Input.Options
-			.Where(o => o.OwnerKind == "node" && !o.IsProperty && o.Key == "elk.algorithm" && o.Value != "elk.layered")
+			.Where(o => o.OwnerKind == "node" && !o.IsProperty && o.Key == "elk.algorithm" && o.Value is not "elk.layered" and not "elk.box")
 			.Select(o => o.Owner)];
+		var pending = new Stack<ElkNode>([Root]);
+		while (pending.TryPop(out var node))
+		{
+			if (_otherAlgorithm.Contains(node.Id))
+			{
+				foreach (var key in node.LayoutOptions.Keys.Where(IsOtherAlgorithmKey).ToList())
+					node.LayoutOptions.Remove(key);
+			}
+
+			foreach (var child in node.Children)
+				pending.Push(child);
+		}
 	}
 
+	public RrkScratch Scratch => Buffers.Scratch;
+
+	/// <summary>The graph's nodes at their ids in <see cref="RrkGraph"/>, once <see cref="Fill"/> has run.</summary>
+	public List<ElkNode> Nodes => Buffers.Nodes;
+
+	/// <summary>The graph's edges, every one of the root's, at their ids in <see cref="RrkGraph"/>.</summary>
+	public List<ElkEdge> Edges => Root.Edges;
+
 	/// <summary>Whether every run of the call is ELK Layered's or <c>elk.box</c>, which the new engine lays out without the recording.</summary>
-	public bool NeedsNoRecording => _otherAlgorithm.All(owner => Record.Input.Options.Any(o => o.Owner == owner && o.OwnerKind == "node" && !o.IsProperty && o.Key == "elk.algorithm" && o.Value == "elk.box"));
+	public bool NeedsNoRecording => _otherAlgorithm.Count == 0;
 
 	/// <summary>Every recorded call a layered layout can take, third-party cases included, with its case.</summary>
 	public static IEnumerable<(string Name, ElkRecord Record)> Records()
@@ -42,8 +70,8 @@ internal sealed class RrkCall
 	/// <summary>Fills the graph from the input, with the nodes that ask for another algorithm than ELK Layered marked so.</summary>
 	public RrkGraph Fill()
 	{
+		ElkGraphReader.Fill(Buffers.Builder, Root, Buffers);
 		var graph = Scratch.Graph;
-		RrkLayered.Fill(graph, Input, Nodes);
 		graph.SetRandomSeed(0, RandomSeed);
 		for (var node = 0; node < Nodes.Count; node++)
 		{
@@ -133,7 +161,40 @@ internal sealed class RrkCall
 		return allocated;
 	}
 
-	public LayeredLayout Export() => RrkLayered.Layout(Scratch.Graph, Nodes, Input);
+	/// <summary>
+	/// ELK's result in <see cref="RrkGraph"/>: every node's box relative to its parent, and every edge's container,
+	/// section points and label boxes. It leaves <see cref="Root"/> as it is, so that the call fills alike again.
+	/// </summary>
+	public LayeredLayout Export()
+	{
+		var graph = Scratch.Graph;
+		var boxes = new Dictionary<string, LayeredBox>(Nodes.Count, StringComparer.Ordinal);
+		for (var node = 0; node < Nodes.Count; node++)
+			boxes.TryAdd(Nodes[node].Id, new LayeredBox(graph.X[node], graph.Y[node], graph.Width[node], graph.Height[node]));
+
+		var routes = new Dictionary<string, LayeredRoute>(Edges.Count, StringComparer.Ordinal);
+		for (var edge = 0; edge < Edges.Count; edge++)
+		{
+			var points = new LayeredPoint[Math.Max(graph.SectionPointCount(edge), 0)];
+			for (var i = 0; i < points.Length; i++)
+				points[i] = new LayeredPoint(graph.PointX[graph.SectionStart(edge) + i], graph.PointY[graph.SectionStart(edge) + i]);
+			var labels = new LayeredBox[graph.EdgeLabelCount(edge)];
+			for (var i = 0; i < labels.Length; i++)
+			{
+				var label = graph.EdgeFirstLabel(edge) + i;
+				labels[i] = new LayeredBox(graph.LabelX[label], graph.LabelY[label], graph.LabelWidth[label], graph.LabelHeight[label]);
+			}
+
+			var container = graph.Container(edge);
+			routes.Add(Edges[edge].Id, new LayeredRoute(container < 0 ? "" : Nodes[container].Id, points, labels));
+		}
+
+		return new LayeredLayout(boxes, routes);
+	}
+
+	/// <summary>Whether the key is <c>elk.algorithm</c> or an option of an algorithm RRK does not have.</summary>
+	private static bool IsOtherAlgorithmKey(string key) =>
+		key is "elk.algorithm" or "elk.aspectRatio" or "elk.contentAlignment" or "elk.expandNodes" || key.StartsWith("elk.rectpacking.", StringComparison.Ordinal);
 
 	/// <summary>A run of another algorithm than ELK Layered: <c>elk.box</c> with the new engine, and the others from the recording.</summary>
 	public void LayOutOther(int run)
@@ -204,7 +265,7 @@ internal sealed class RrkCall
 		for (var edge = 0; edge < model.EdgeCount; edge++)
 		{
 			var origin = model.EdgeOrigin(edge);
-			if (origin < 0 || !Recorded.Edges.TryGetValue(Input.Edges[origin].Id, out var route) || route.Points.Count < 2)
+			if (origin < 0 || !Recorded.Edges.TryGetValue(Edges[origin].Id, out var route) || route.Points.Count < 2)
 				continue;
 			var (edgeX, edgeY) = (transferrer.EdgeOffsetX(model, edge), transferrer.EdgeOffsetY(model, edge));
 			var collecting = ElkGraphLayoutTransferrer.CollectingGraph(model, edge);

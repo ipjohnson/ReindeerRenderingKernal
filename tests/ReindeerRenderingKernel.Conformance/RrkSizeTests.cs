@@ -52,7 +52,7 @@ public sealed class RrkSizeTests
 		foreach (var (name, record) in RrkCall.Records())
 		{
 			var call = new RrkCall(record);
-			if (call.Input.Root.Children.Any(n => n.Children.Count > 0))
+			if (call.Root.Children.Any(n => n.Children.Count > 0))
 				continue;
 			var graph = call.Fill();
 			if (!graph.IsLayered(0))
@@ -224,7 +224,7 @@ public sealed class RrkSizeTests
 		var mirrored = direction is ReindeerRenderingKernel.Direction.Left or ReindeerRenderingKernel.Direction.Up;
 		var offAlong = horizontal ? ElkGraphLayoutTransferrer.OffsetX(model, top) : ElkGraphLayoutTransferrer.OffsetY(model, top);
 		var offAcross = horizontal ? ElkGraphLayoutTransferrer.OffsetY(model, top) : ElkGraphLayoutTransferrer.OffsetX(model, top);
-		var rootId = call.Input.Root.Id;
+		var rootId = call.Root.Id;
 		var rootBox = call.Recorded.Nodes[rootId];
 
 		// Self loops keep the side their recorded ends lie on, set before the graph is turned to the internal direction.
@@ -323,7 +323,7 @@ public sealed class RrkSizeTests
 			var backwards = layerOf[model.PortNode(source)] > layerOf[model.PortNode(target)];
 			if (layerOf[model.PortNode(source)] == layerOf[model.PortNode(target)])
 			{
-				problems.Add($"the edge {call.Input.Edges[model.EdgeOrigin(edge)].Id} joins two nodes of one layer");
+				problems.Add($"the edge {call.Edges[model.EdgeOrigin(edge)].Id} joins two nodes of one layer");
 				return true;
 			}
 
@@ -456,7 +456,7 @@ public sealed class RrkSizeTests
 
 		endLabels?.Compare(call, layout, horizontal, across.Fits, canvas, acrossSize);
 
-		foreach (var edge in call.Input.Edges)
+		foreach (var edge in call.Edges)
 		{
 			if (!call.Recorded.Edges.TryGetValue(edge.Id, out var route) || route.Points.Count < 2)
 				continue;
@@ -527,7 +527,7 @@ public sealed class RrkSizeTests
 			}
 
 			var origin = model.EdgeOrigin(edge);
-			var box = call.Recorded.Edges[call.Input.Edges[origin].Id].Labels[model.LabelOrigin(centre[0]) - graph.EdgeFirstLabel(origin)];
+			var box = call.Recorded.Edges[call.Edges[origin].Id].Labels[model.LabelOrigin(centre[0]) - graph.EdgeFirstLabel(origin)];
 			var along = horizontal ? box.X + box.Width / 2 : box.Y + box.Height / 2;
 			labels.Add((mirrored ? -along : along, edge, centre[0]));
 		}
@@ -580,7 +580,7 @@ public sealed class RrkSizeTests
 		{
 			labelLayer[edge] = layerOf[dummy];
 			var origin = model.EdgeOrigin(edge);
-			var box = call.Recorded.Edges[call.Input.Edges[origin].Id].Labels[model.LabelOrigin(label) - graph.EdgeFirstLabel(origin)];
+			var box = call.Recorded.Edges[call.Edges[origin].Id].Labels[model.LabelOrigin(label) - graph.EdgeFirstLabel(origin)];
 			var target = horizontal ? box.Y : box.X;
 			var h = model.NodeHeight[dummy];
 			var lh = model.LabelHeight[label];
@@ -589,7 +589,7 @@ public sealed class RrkSizeTests
 				: Solve(y => y + (h - lh) / 2 + offset, target, target - (h - lh) / 2 - offset, false);
 			if (double.IsNaN(y))
 			{
-				problems.Add($"no place of the label dummy of {call.Input.Edges[origin].Id} gives its recorded label");
+				problems.Add($"no place of the label dummy of {call.Edges[origin].Id} gives its recorded label");
 				return false;
 			}
 
@@ -627,11 +627,11 @@ public sealed class RrkSizeTests
 			var anchors = new List<(double Across, int Edge)>();
 			foreach (var edge in crossing)
 			{
-				var route = call.Recorded.Edges[call.Input.Edges[model.EdgeOrigin(edge)].Id];
+				var route = call.Recorded.Edges[call.Edges[model.EdgeOrigin(edge)].Id];
 				var anchor = AnchorAt(route, middle, horizontal);
 				if (double.IsNaN(anchor))
 				{
-					problems.Add($"the route of {call.Input.Edges[model.EdgeOrigin(edge)].Id} has no anchor in layer {l}");
+					problems.Add($"the route of {call.Edges[model.EdgeOrigin(edge)].Id} has no anchor in layer {l}");
 					return false;
 				}
 
@@ -649,7 +649,7 @@ public sealed class RrkSizeTests
 				var y = Solve(y => 0.0 + y + portY + 0.0 + offset, across, across - offset - portY, false);
 				if (double.IsNaN(y))
 				{
-					problems.Add($"no place of the long-edge dummy of {call.Input.Edges[model.EdgeOrigin(edge)].Id} in layer {l} gives its recorded anchor");
+					problems.Add($"no place of the long-edge dummy of {call.Edges[model.EdgeOrigin(edge)].Id} in layer {l} gives its recorded anchor");
 					return false;
 				}
 
@@ -675,7 +675,7 @@ public sealed class RrkSizeTests
 			else if (dummyLabels.TryGetValue(node, out var entry) && double.IsNaN(middle))
 			{
 				var origin = model.EdgeOrigin(entry.Edge);
-				box = call.Recorded.Edges[call.Input.Edges[origin].Id].Labels[model.LabelOrigin(entry.Label) - graph.EdgeFirstLabel(origin)];
+				box = call.Recorded.Edges[call.Edges[origin].Id].Labels[model.LabelOrigin(entry.Label) - graph.EdgeFirstLabel(origin)];
 			}
 			else
 			{
@@ -765,7 +765,7 @@ public sealed class RrkSizeTests
 	private static double End(RrkCall call, RrkModel model, int port, bool horizontal, bool mirrored, bool vertical)
 	{
 		var edge = EdgeOf(model, port);
-		var route = call.Recorded.Edges[call.Input.Edges[model.EdgeOrigin(edge)].Id];
+		var route = call.Recorded.Edges[call.Edges[model.EdgeOrigin(edge)].Id];
 		var point = (model.Source(edge) == port) != model.IsReversed(edge) ? route.Points[0] : route.Points[^1];
 		var across = horizontal ? point.Y : point.X;
 		var along = horizontal ? point.X : point.Y;
@@ -775,7 +775,7 @@ public sealed class RrkSizeTests
 	/// <summary>The side of its node's recorded box the recorded end of a self loop's port lies on, before the graph is turned.</summary>
 	internal static PortSide SideOfEnd(RrkCall call, RrkModel model, int edge, int port)
 	{
-		var route = call.Recorded.Edges[call.Input.Edges[model.EdgeOrigin(edge)].Id];
+		var route = call.Recorded.Edges[call.Edges[model.EdgeOrigin(edge)].Id];
 		var point = model.Source(edge) == port ? route.Points[0] : route.Points[^1];
 		var box = call.Recorded.Nodes[call.Nodes[model.NodeOrigin(model.PortNode(port))].Id];
 		var distances = new (PortSide Side, double Distance)[]
@@ -846,7 +846,7 @@ public sealed class RrkSizeTests
 			foreach (var port in Items(model, model.Ports(lnode)))
 			{
 				var edge = EdgeOf(model, port);
-				if (!call.Recorded.Edges.TryGetValue(call.Input.Edges[model.EdgeOrigin(edge)].Id, out var route) || route.Points.Count < 2)
+				if (!call.Recorded.Edges.TryGetValue(call.Edges[model.EdgeOrigin(edge)].Id, out var route) || route.Points.Count < 2)
 					continue;
 				var point = model.Source(edge) == port ? route.Points[0] : route.Points[^1];
 				ends[port] = horizontal ? (point.X, point.Y) : (point.Y, point.X);

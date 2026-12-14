@@ -99,9 +99,9 @@ public sealed class RrkEndLabelTests
 	}
 
 	private static bool IsFlatWithEndLabels(RrkCall call) =>
-		!call.Input.Root.Children.Any(n => n.Children.Count > 0)
+		!call.Root.Children.Any(n => n.Children.Count > 0)
 		&& call.Fill().IsLayered(0)
-		&& call.Input.Edges.Any(e => e.Labels.Any(l => l.Placement != LabelPlacement.Center));
+		&& call.Edges.Any(e => e.Labels.Any(l => l.Placement != EdgeLabelPlacement.Center));
 }
 
 /// <summary>The end label boxes and the canvas across the layers that <see cref="RrkSizeTests.Score"/> compares for <see cref="RrkEndLabelTests"/>.</summary>
@@ -124,19 +124,19 @@ internal sealed class RrkEndLabelScore
 		if (!double.IsNaN(canvasAcross))
 		{
 			Canvases++;
-			SelfLoopCanvases += call.Input.Edges.Any(e => e.Source == e.Target) ? 1 : 0;
+			SelfLoopCanvases += call.Edges.Any(e => e.Source == e.Target) ? 1 : 0;
 			if (!Same(canvasAcross, recordedAcross, exact))
 				Problems.Add($"the canvas is {canvasAcross} across the layers, not {recordedAcross}");
 		}
 
-		foreach (var edge in call.Input.Edges)
+		foreach (var edge in call.Edges)
 		{
-			if (edge.Source == edge.Target || !call.Recorded.Edges.TryGetValue(edge.Id, out var route) || route.Labels.Count != edge.Labels.Length)
+			if (edge.Source == edge.Target || !call.Recorded.Edges.TryGetValue(edge.Id, out var route) || route.Labels.Count != edge.Labels.Count)
 				continue;
 			var own = layout.Edges[edge.Id].Labels;
-			for (var i = 0; i < edge.Labels.Length; i++)
+			for (var i = 0; i < edge.Labels.Count; i++)
 			{
-				if (edge.Labels[i].Placement == LabelPlacement.Center)
+				if (edge.Labels[i].Placement == EdgeLabelPlacement.Center)
 					continue;
 				Labels++;
 				var (box, recorded) = (own[i], route.Labels[i]);

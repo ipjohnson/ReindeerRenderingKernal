@@ -1,11 +1,9 @@
-using System.Globalization;
-using System.Text;
-
 namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
-/// The layered engine with a caller's <see cref="RrkBuffers"/> and <see cref="RrkCheck"/>: the same numbers to the bit
-/// as with new buffers and no check, on every graph of <see cref="LayeredGraphs"/> up to 100 nodes.
+/// <see cref="RrkLayout"/> with a caller's <see cref="RrkBuffers"/>, <see cref="RrkCheck"/> and
+/// <see cref="CancellationToken"/>: the same numbers to the bit as with new buffers and no check, on every graph of
+/// <see cref="LayeredGraphs"/> up to 100 nodes.
 /// </summary>
 public class LayeredScratchTests
 {
@@ -18,9 +16,8 @@ public class LayeredScratchTests
 		{
 			foreach (var name in LayeredGraphs.Names)
 			{
-				var input = LayeredGraphs.Get(name);
-				var expected = Dump(input, null);
-				var actual = Dump(input, shared);
+				var expected = Dump(name, null);
+				var actual = Dump(name, shared);
 				if (actual != expected)
 				{
 					problems.Add($"{name}, pass {pass}:\n{expected}\n---\n{actual}");
@@ -32,23 +29,10 @@ public class LayeredScratchTests
 	}
 
 	[VerifyTest]
-	public void LaysOutAGraphWithoutEdgesTheSameWithAndWithoutBuffers()
-	{
-		var buffers = new RrkBuffers();
-		foreach (var size in LayeredGraphs.Sizes)
-		{
-			var input = LayeredGraphs.Get("nodes-" + size.ToString(CultureInfo.InvariantCulture));
-			var expected = LayeredEngine.Run(input);
-			var actual = LayeredEngine.Run(input, buffers);
-			actual.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
-		}
-	}
-
-	[VerifyTest]
 	public void ReleaseEmptiesTheEnginesCollectionsAndKeepsItsScratch()
 	{
 		var buffers = new RrkBuffers();
-		_ = LayeredEngine.Run(LayeredGraphs.Get("nodes-100"), buffers);
+		_ = RrkLayout.Layout(LayeredGraphs.Get("nodes-100"), buffers);
 		var scratch = buffers.Scratch;
 
 		buffers.Index.Count.Should().Be(101);
@@ -56,6 +40,7 @@ public class LayeredScratchTests
 		buffers.Release();
 		buffers.Index.Count.Should().Be(0);
 		buffers.Nodes.Should().BeEmpty();
+		buffers.Edges.Should().BeEmpty();
 		buffers.Scratch.Should().BeSameAs(scratch);
 	}
 
@@ -63,19 +48,18 @@ public class LayeredScratchTests
 	public void TheEngineKeepsItsArraysInTheBuffersAndGivesTheSameLayoutAfterARelease()
 	{
 		var buffers = new RrkBuffers();
-		var input = LayeredGraphs.Get("graph-10");
-		var expected = RrkLayered.Run(input);
-		var first = RrkLayered.Run(input, buffers);
+		var expected = Dump("graph-10", null);
+		var first = Dump("graph-10", buffers);
 		var rrk = buffers.Scratch;
-		var second = RrkLayered.Run(input, buffers);
+		var second = Dump("graph-10", buffers);
 
 		buffers.Scratch.Should().BeSameAs(rrk);
 		buffers.Nodes.Should().HaveCount(11);
-		first.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
-		second.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
+		first.Should().Be(expected);
+		second.Should().Be(expected);
 		buffers.Release();
 		buffers.Nodes.Should().BeEmpty();
-		RrkLayered.Run(input, buffers).Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
+		Dump("graph-10", buffers).Should().Be(expected);
 	}
 
 	[VerifyTest]
@@ -83,10 +67,9 @@ public class LayeredScratchTests
 	{
 		var calls = 0;
 		var buffers = new RrkBuffers();
-		var input = LayeredGraphs.Get("graph-100");
-		var expected = Dump(input, null);
+		var expected = Dump("graph-100", null);
 
-		Dump(input, buffers, () => calls++).Should().Be(expected);
+		Dump("graph-100", buffers, () => calls++).Should().Be(expected);
 		calls.Should().BeGreaterThan(0);
 	}
 
@@ -94,9 +77,8 @@ public class LayeredScratchTests
 	public void ACheckThatThrowsStopsTheLayoutWithItsException()
 	{
 		var buffers = new RrkBuffers();
-		var input = LayeredGraphs.Get("graph-100");
 
-		Throws<OperationCanceledException>(() => RrkLayered.Run(input, buffers, static () => throw new OperationCanceledException()));
+		Throws<OperationCanceledException>(() => RrkLayout.Layout(LayeredGraphs.Get("graph-100"), buffers, static () => throw new OperationCanceledException()));
 	}
 
 	[VerifyTest]
@@ -104,31 +86,37 @@ public class LayeredScratchTests
 	{
 		var calls = 0;
 		var buffers = new RrkBuffers();
-		var input = LayeredGraphs.Get("graph-100");
-		_ = RrkLayered.Run(input, buffers, () => calls++);
+		_ = RrkLayout.Layout(LayeredGraphs.Get("graph-100"), buffers, () => calls++);
 		var after = calls;
 
-		_ = RrkLayered.Run(input, buffers);
+		_ = RrkLayout.Layout(LayeredGraphs.Get("graph-100"), buffers);
 		calls.Should().Be(after);
-		Throws<OperationCanceledException>(() => RrkLayered.Run(input, buffers, static () => throw new OperationCanceledException()));
-		RrkLayered.Run(input, buffers).Nodes.SequenceEqual(RrkLayered.Run(input).Nodes).Should().BeTrue();
+		Throws<OperationCanceledException>(() => RrkLayout.Layout(LayeredGraphs.Get("graph-100"), buffers, static () => throw new OperationCanceledException()));
+		Dump("graph-100", buffers).Should().Be(Dump("graph-100", null));
 	}
 
-	/// <summary>Every number of the layout: each node's box, and each edge's container, points and label boxes.</summary>
-	private static string Dump(LayeredInput input, RrkBuffers? buffers, RrkCheck? check = null)
+	[VerifyTest]
+	public void ATokenThatIsNotCancelledChangesNoNumber()
 	{
-		var layout = LayeredEngine.Run(input, buffers, check);
-		var text = new StringBuilder();
-		foreach (var (id, box) in layout.Nodes)
-		{
-			text.Append(CultureInfo.InvariantCulture, $"{id} {box.X:R} {box.Y:R} {box.Width:R} {box.Height:R}\n");
-		}
+		using var source = new CancellationTokenSource();
+		var expected = Dump("graph-100", null);
 
-		foreach (var (id, route) in layout.Edges)
-		{
-			text.Append(CultureInfo.InvariantCulture, $"{id} {route.Container} {string.Join(' ', route.Points.Select(p => $"{p.X:R},{p.Y:R}"))} | {string.Join(' ', route.Labels)}\n");
-		}
-
-		return text.ToString();
+		ElkTestGraphs.Dump(RrkLayout.Layout(LayeredGraphs.Get("graph-100"), source.Token, new RrkBuffers())).Should().Be(expected);
+		ElkTestGraphs.Dump(RrkLayout.Layout(LayeredGraphs.Get("graph-100"), CancellationToken.None)).Should().Be(expected);
 	}
+
+	[VerifyTest]
+	public void ACancelledTokenStopsTheLayout()
+	{
+		using var source = new CancellationTokenSource();
+		source.Cancel();
+		var graph = LayeredGraphs.Get("graph-10");
+
+		Throws<OperationCanceledException>(() => RrkLayout.Layout(graph, source.Token));
+		graph.Edges.Should().OnlyContain(e => e.Sections.Count == 0 && e.Container == null);
+	}
+
+	/// <summary>Every number of the layout of the graph <paramref name="name"/> of <see cref="LayeredGraphs"/>.</summary>
+	private static string Dump(string name, RrkBuffers? buffers, RrkCheck? check = null) =>
+		ElkTestGraphs.Dump(RrkLayout.Layout(LayeredGraphs.Get(name), buffers, check));
 }

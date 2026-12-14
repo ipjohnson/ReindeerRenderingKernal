@@ -3,7 +3,7 @@
 namespace ReindeerRenderingKernel;
 
 /// <summary>What <see cref="RrkScratch.StartChecking"/> calls to let the host stop a layout, by throwing.</summary>
-internal delegate void RrkCheck();
+public delegate void RrkCheck();
 
 /// <summary>
 /// The arrays the new engine reuses between calls, so a call allocates none once they are long enough. An array grows

@@ -84,7 +84,7 @@ public sealed class RrkRouteTests
 	}
 
 	internal static bool IsFlatWithEdges(RrkCall call) =>
-		!call.Input.Root.Children.Any(n => n.Children.Count > 0) && call.Fill().IsLayered(0) && call.Input.Edges.Count > 0;
+		!call.Root.Children.Any(n => n.Children.Count > 0) && call.Fill().IsLayered(0) && call.Edges.Count > 0;
 
 	/// <summary>
 	/// Drives the call to <see cref="LayerSweepCrossingMinimizer"/>, routes it and compares it with <paramref name="expected"/>.
@@ -157,13 +157,13 @@ public sealed class RrkRouteTests
 				problems.Add($"node {node.Id} lies at {ownAlong} along the layers, not {along}");
 		}
 
-		var (ownRoot, recordedRoot) = (layout.Nodes[call.Input.Root.Id], expected.Nodes[call.Input.Root.Id]);
+		var (ownRoot, recordedRoot) = (layout.Nodes[call.Root.Id], expected.Nodes[call.Root.Id]);
 		var (ownCanvas, canvas) = held.Horizontal ? (ownRoot.Width, recordedRoot.Width) : (ownRoot.Height, recordedRoot.Height);
 		stats.Canvases++;
 		if (ownCanvas != canvas)
 			problems.Add($"the canvas is {ownCanvas} along the layers, not {canvas}");
 
-		foreach (var edge in call.Input.Edges)
+		foreach (var edge in call.Edges)
 		{
 			if (edge.Source == edge.Target || !expected.Edges.TryGetValue(edge.Id, out var route) || route.Points.Count < 2)
 				continue;
@@ -366,7 +366,7 @@ public sealed class RrkRouteTests
 			return null;
 		var origin = model.EdgeOrigin(model.NodeOriginEdge(labelDummy));
 		var index = model.LabelOrigin(model.Lists.Get(labels, 0)) - held.Call.Scratch.Graph.EdgeFirstLabel(origin);
-		var input = held.Call.Input.Edges[origin];
+		var input = held.Call.Edges[origin];
 		if (!held.Call.Recorded.Edges.TryGetValue(input.Id, out var route) || index < 0 || index >= route.Labels.Count)
 			return null;
 		var box = route.Labels[index];

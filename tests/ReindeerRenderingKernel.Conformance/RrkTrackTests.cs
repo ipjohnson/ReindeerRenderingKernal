@@ -37,10 +37,10 @@ public sealed class RrkTrackTests
 		foreach (var (name, record) in RrkCall.Records())
 		{
 			var call = new RrkCall(record);
-			if (call.Input.Root.Children.Any(n => n.Children.Count > 0))
+			if (call.Root.Children.Any(n => n.Children.Count > 0))
 				continue;
 			var graph = call.Fill();
-			if (!graph.IsLayered(0) || call.Input.Edges.Count == 0)
+			if (!graph.IsLayered(0) || call.Edges.Count == 0)
 				continue;
 			stats.Calls++;
 			var found = new List<string>();
@@ -121,7 +121,7 @@ public sealed class RrkTrackTests
 		var padding = top * 4;
 		var offAcross = held.OffAcross;
 		var offAlong = model.GraphOffsetX[top] + model.GraphPadding[padding + (mirrored ? RrkModel.Right : RrkModel.Left)] + 0.0;
-		var rootBox = call.Recorded.Nodes[call.Input.Root.Id];
+		var rootBox = call.Recorded.Nodes[call.Root.Id];
 		var alongSize = horizontal ? rootBox.Width : rootBox.Height;
 		model.GraphWidth[top] = Solve(
 			w => { model.GraphWidth[top] = w; return model.ActualWidth(top); },
@@ -150,7 +150,7 @@ public sealed class RrkTrackTests
 		var tracks = new List<(int Gap, int Slot, double Recorded, string Edge)>();
 		foreach (var (origin, list) in held.Pieces)
 		{
-			var id = call.Input.Edges[origin].Id;
+			var id = call.Edges[origin].Id;
 			var points = held.Routes[origin];
 			var own = new List<(int Gap, double X, double Y)>();
 			foreach (var piece in list)

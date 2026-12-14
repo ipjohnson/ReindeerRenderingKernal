@@ -2,7 +2,7 @@
 namespace ReindeerRenderingKernel;
 
 /// <summary>ELK's <c>EdgeLabelPlacement</c>, in its order: where along its edge a label goes.</summary>
-internal enum EdgeLabelPlacement
+public enum EdgeLabelPlacement
 {
 	Center,
 	Head,

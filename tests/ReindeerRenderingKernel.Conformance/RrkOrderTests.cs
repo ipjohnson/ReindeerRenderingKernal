@@ -126,11 +126,11 @@ public sealed class RrkOrderTests
 	private static string SeedsFolder => Path.Combine(CorpusCheck.RepositoryRoot, "tests", "ReindeerRenderingKernel.Conformance", "Fixtures", "elk-seeds");
 
 	/// <summary>Whether the call has a container, as the design counts nested calls.</summary>
-	private static bool IsNested(RrkCall call) => call.Input.Root.Children.Any(n => n.Children.Count > 0);
+	private static bool IsNested(RrkCall call) => call.Root.Children.Any(n => n.Children.Count > 0);
 
 	private static bool IsFlat(RrkCall call)
 	{
-		if (call.Input.Root.Children.Any(n => n.Children.Count > 0))
+		if (call.Root.Children.Any(n => n.Children.Count > 0))
 			return false;
 		var graph = call.Fill();
 		return graph.LayoutRuns() == 1 && graph.IsLayered(graph.Run(0));
@@ -139,7 +139,7 @@ public sealed class RrkOrderTests
 	/// <summary>Lays the call out up to P3 and returns the first layer that differs from the log's order, or null.</summary>
 	private static string? Difference(RrkCall call, ElkLog? log)
 	{
-		var rootId = call.Input.Root.Id;
+		var rootId = call.Root.Id;
 		var placement = log?.Tasks.Select(t => t.Placement).FirstOrDefault(p => p is not null && p.Graph == rootId && p.IsSplit);
 		if (log is null || placement is null)
 			return "the log has no layers of BKNodePlacer";
@@ -202,7 +202,7 @@ public sealed class RrkOrderTests
 				{
 					if (difference is not null)
 						break;
-					var id = model.ParentNode(graph) < 0 ? (run == 0 ? call.Input.Root.Id : call.Nodes[run].Id) : call.Nodes[model.GraphOrigin(graph)].Id;
+					var id = model.ParentNode(graph) < 0 ? (run == 0 ? call.Root.Id : call.Nodes[run].Id) : call.Nodes[model.GraphOrigin(graph)].Id;
 					var logged = placements.Where(p => p.Graph == id).ToList();
 					if (logged.Count != 1)
 					{

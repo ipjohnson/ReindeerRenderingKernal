@@ -17,7 +17,7 @@ internal static class ElkBaseline
 	/// </summary>
 	/// <param name="thirdParty">Whether the <c>gh-*</c> and <c>ms-*</c> cases count too.</param>
 	public static List<CaseScore> RunEngine(string corpus, bool thirdParty) =>
-		Run(corpus, thirdParty, (record, graph, elk) => ElkLayoutComparer.ScoreExact(graph, elk, ElkDrawing.Result(record), LayeredEngine.Run(ElkLayeredInput.From(graph.Input))));
+		Run(corpus, thirdParty, (record, graph, elk) => ElkLayoutComparer.ScoreExact(graph, elk, ElkDrawing.Result(record), ElkGraphs.Run(graph.Input)));
 
 	private static List<CaseScore> Run(string corpus, bool thirdParty, Func<ElkRecord, ElkInputGraph, CandidateLayout, ElkLayoutScore> score)
 	{
@@ -35,9 +35,9 @@ internal static class ElkBaseline
 		return scores;
 	}
 
-	/// <summary>The layered engine on the input <see cref="ElkLayeredInput"/> builds from the graph's recorded input.</summary>
+	/// <summary>RRK on the graph's recorded input, through <see cref="RrkLayout"/>.</summary>
 	public static CandidateLayout Engine(ElkInputGraph graph) =>
-		ElkLayeredInput.Candidate(graph.Input, LayeredEngine.Run(ElkLayeredInput.From(graph.Input)));
+		ElkGraphs.Candidate(graph.Input, ElkGraphs.Run(graph.Input));
 
 	private static CaseScore Score(string name, string type, IReadOnlyList<ElkRecord> records, Func<ElkRecord, ElkInputGraph, CandidateLayout, ElkLayoutScore> score)
 	{

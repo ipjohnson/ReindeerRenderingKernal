@@ -6,7 +6,7 @@ namespace ReindeerRenderingKernel;
 /// <see cref="RrkGraph.ContentAlignmentBits"/>. Mermaid sets <see cref="HCenter"/> with <see cref="VTop"/> on a
 /// container with an algorithm of its own.
 /// </summary>
-internal enum ContentAlignment
+public enum ContentAlignment
 {
 	VTop,
 	VCenter,

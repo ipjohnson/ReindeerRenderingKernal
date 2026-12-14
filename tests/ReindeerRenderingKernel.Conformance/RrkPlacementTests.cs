@@ -143,7 +143,7 @@ public sealed class RrkPlacementTests
 
 	private static bool IsFlatWithANode(RrkCall call)
 	{
-		if (call.Input.Root.Children.Count == 0 || call.Input.Root.Children.Any(n => n.Children.Count > 0))
+		if (call.Root.Children.Count == 0 || call.Root.Children.Any(n => n.Children.Count > 0))
 			return false;
 		return call.Fill().IsLayered(0);
 	}
@@ -180,7 +180,7 @@ public sealed class RrkPlacementTests
 		var direction = model.GraphDirection(top);
 		var horizontal = direction is ReindeerRenderingKernel.Direction.Right or ReindeerRenderingKernel.Direction.Left;
 		var offset = horizontal ? ElkGraphLayoutTransferrer.OffsetY(model, top) : ElkGraphLayoutTransferrer.OffsetX(model, top);
-		var rootBox = call.Recorded.Nodes[call.Input.Root.Id];
+		var rootBox = call.Recorded.Nodes[call.Root.Id];
 		var size = horizontal ? model.ActualHeight(top) : model.ActualWidth(top);
 		var recordedSize = horizontal ? rootBox.Height : rootBox.Width;
 		if (size != recordedSize)
@@ -214,7 +214,7 @@ public sealed class RrkPlacementTests
 		{
 			var edge = RrkSizeTests.EdgeOf(model, port);
 			var origin = model.EdgeOrigin(edge);
-			if (origin < 0 || !call.Recorded.Edges.TryGetValue(call.Input.Edges[origin].Id, out var route) || route.Points.Count < 2)
+			if (origin < 0 || !call.Recorded.Edges.TryGetValue(call.Edges[origin].Id, out var route) || route.Points.Count < 2)
 				continue;
 			var atSource = model.Source(edge) == port;
 			var point = atSource != model.IsReversed(edge) ? route.Points[0] : route.Points[^1];
@@ -236,7 +236,7 @@ public sealed class RrkPlacementTests
 			stats.Ends++;
 			var recorded = horizontal ? point.Y : point.X;
 			if (own != recorded)
-				problems.Add($"{call.Input.Edges[origin].Id} has its end at {own} across the layers, not {recorded}");
+				problems.Add($"{call.Edges[origin].Id} has its end at {own} across the layers, not {recorded}");
 		}
 	}
 }

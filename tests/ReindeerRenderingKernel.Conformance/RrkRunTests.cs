@@ -1,8 +1,9 @@
+
 namespace ReindeerRenderingKernel.Conformance;
 
 /// <summary>
-/// <see cref="RrkLayered.Run"/>, the new engine whole from a <c>LayeredInput</c>, on every recorded call whose runs it
-/// lays out without the recording: with new buffers it gives what the driver gives the call, and with one
+/// <see cref="RrkLayout.Layout(ElkNode, RrkBuffers?, RrkCheck?)"/>, the public entry, on every recorded call whose runs
+/// it lays out without the recording: with new buffers it gives what the driver gives the call, and with one
 /// <see cref="RrkBuffers"/> that every call before it used it gives the same again, so the arrays and holders the
 /// buffers keep carry nothing from one call to the next.
 /// </summary>
@@ -22,8 +23,8 @@ public sealed class RrkRunTests
 			calls++;
 			call.Drive(null, (_, _) => { });
 			var driven = call.Export();
-			var fresh = RrkLayered.Run(call.Input);
-			var reused = RrkLayered.Run(call.Input, buffers);
+			var fresh = ElkGraphs.Layout(RrkLayout.Layout(ElkGraphs.From(record.Input)));
+			var reused = ElkGraphs.Layout(RrkLayout.Layout(ElkGraphs.From(record.Input), buffers));
 			if (RrkImportTests.FirstDifference(fresh, driven) is { } freshDifference)
 				problems.Add($"{name} layout {record.Number}, new buffers: {freshDifference}");
 			if (RrkImportTests.FirstDifference(reused, fresh) is { } reusedDifference)
