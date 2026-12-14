@@ -37,11 +37,11 @@
 # RrkNestedTests, RrkHierarchicalPortTests, RrkSelfLoopTests, RrkSeparateTests and RrkHierarchicalRouteTests read the
 # lines under #725, and list none: once P3 sweeps into nested graphs, every nested call has ELK's container sizes, the
 # four sizes of BKNodePlacer's layouts on every graph with external port dummies, and ELK's numbers. The layer test of RrkNestedTests reads no lines: every node of a nested call is in ELK's layer.
-# Under the issue lines that name ElkEngineTests: the cases where the engine STM draws with, LayeredEngine.Run, misses
-# ELK's numbers on a call. The test also holds "Same numbers" on 90% of the layered calls, third-party cases included.
-bug #687, ElkEngineTests: a container that asks for elk.rectpacking is laid out in layers, as the port leaves rectpacking out
+# Under the issue lines that name ElkEngineTests: the cases where RRK's public entry, RrkLayout.Layout, misses ELK's
+# numbers on a call. The test also holds "Same numbers" on 90% of the layered calls, third-party cases included.
+bug #687, ElkEngineTests: a container that asks for elk.rectpacking, which the port leaves out, so RRK throws RrkOptionException with its key named
 agentflow/docs-agentflow-012
-out-of-scope, ElkEngineTests: the root asks for elk.rectpacking, which docs/layered-layout/elk-port-design.md leaves out of the port
+out-of-scope, ElkEngineTests: the root asks for elk.rectpacking, which docs/layered-layout/elk-port-design.md leaves out of the port, so RRK throws RrkOptionException with its key named
 flowchart/e2e-flowchart-nightly-check-elk-container-algorithms-elk-rectpacking-layout-with-edges
 bug #720 the ends across the layers round with BKNodePlacer's balanced places, which ELK does not log
 class/gh-ghackenberg-course-maui-aspnet-1

@@ -139,7 +139,7 @@ internal static class ElkLayoutComparer
 	/// <param name="recorded">ELK's layout of the call in the engine's shape, as <c>ElkDrawing.Result</c> gives it.</param>
 	public static ElkLayoutScore ScoreExact(ElkInputGraph graph, CandidateLayout elk, LayeredLayout recorded, LayeredLayout layout)
 	{
-		var read = Score(graph, elk, ElkLayeredInput.Candidate(graph.Input, layout));
+		var read = Score(graph, elk, ElkGraphs.Candidate(graph.Input, layout));
 		return new ElkLayoutScore(read.LayerFailure, read.OrderFailure, BoxesExact(layout, recorded), RoutesExact(layout, recorded), Exact: true);
 	}
 

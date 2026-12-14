@@ -19,7 +19,8 @@ internal static class LayeredGraphs
 		.. Sizes.Select(n => "nodes-" + n.ToString(CultureInfo.InvariantCulture)),
 	];
 
-	public static LayeredInput Get(string name)
+	/// <summary>A new graph of the name each call, as a layout writes into the graph it lays out.</summary>
+	public static ElkNode Get(string name)
 	{
 		var dash = name.IndexOf('-', StringComparison.Ordinal);
 		var size = int.Parse(name[(dash + 1)..], CultureInfo.InvariantCulture);
@@ -27,19 +28,25 @@ internal static class LayeredGraphs
 		return name[..dash] switch
 		{
 			"graph" => input,
-			"nodes" => input with { Edges = [] },
+			"nodes" => WithoutEdges(input),
 			_ => throw new ArgumentException($"No graph {name}. Use one of {string.Join(", ", Names)}.", nameof(name)),
 		};
 	}
 
-	private static LayeredInput Flowchart(int count)
+	private static ElkNode WithoutEdges(ElkNode graph)
+	{
+		graph.Edges = [];
+		return graph;
+	}
+
+	private static ElkNode Flowchart(int count)
 	{
 		var random = new Xorshift((uint)count);
-		var nodes = new List<LayeredNode>(count);
-		var edges = new List<LayeredEdge>(count * 4 / 3);
+		var nodes = new List<ElkNode>(count);
+		var edges = new List<ElkEdge>(count * 4 / 3);
 		for (var i = 0; i < count; i++)
 		{
-			nodes.Add(new LayeredNode(Id(i), 60 + random.Next(80), 40, []));
+			nodes.Add(ElkTestGraphs.Leaf(Id(i), 60 + random.Next(80), 40));
 			if (i == 0)
 			{
 				continue;
@@ -54,16 +61,17 @@ internal static class LayeredGraphs
 			}
 		}
 
-		var options = new LayeredGraphOptions(LayeredDirection.Down, LayeredHierarchy.IncludeChildren, SpacingBase: 40, PortsSurrounding: 12);
-		return new LayeredInput(new LayeredNode("root", 0, 0, nodes, options), edges);
+		var root = ElkTestGraphs.Node("root", 0, 0, ElkTestGraphs.MermaidRoot(), [.. nodes]);
+		root.Edges = edges;
+		return root;
 	}
 
 	private static string Id(int i) => "n" + i.ToString(CultureInfo.InvariantCulture);
 
-	private static LayeredEdge Edge(int index, string source, string target, Xorshift random)
+	private static ElkEdge Edge(int index, string source, string target, Xorshift random)
 	{
-		var label = random.Next(10) == 0 ? new LayeredLabel(40, 20, LabelPlacement.Center, Inline: true) : new LayeredLabel(0, 0, LabelPlacement.Center, Inline: true);
-		return new LayeredEdge("e" + index.ToString(CultureInfo.InvariantCulture), source, target, [label]);
+		var id = "e" + index.ToString(CultureInfo.InvariantCulture);
+		return random.Next(10) == 0 ? ElkTestGraphs.Edge(id, source, target, 40, 20) : ElkTestGraphs.Edge(id, source, target);
 	}
 
 	/// <summary>Marsaglia's xorshift32, so the graphs do not depend on <see cref="Random"/>'s algorithm.</summary>

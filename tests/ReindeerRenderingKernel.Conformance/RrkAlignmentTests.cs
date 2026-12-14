@@ -42,10 +42,10 @@ public sealed class RrkAlignmentTests
 		foreach (var (name, record) in RrkCall.Records())
 		{
 			var call = new RrkCall(record);
-			if (call.Input.Root.Children.Any(n => n.Children.Count > 0))
+			if (call.Root.Children.Any(n => n.Children.Count > 0))
 				continue;
 			var graph = call.Fill();
-			if (!graph.IsLayered(0) || call.Input.Root.Children.Count == 0)
+			if (!graph.IsLayered(0) || call.Root.Children.Count == 0)
 				continue;
 			stats.Calls++;
 			if (!logs.TryGetValue((name, record.Number), out var log))
@@ -93,7 +93,7 @@ public sealed class RrkAlignmentTests
 			return;
 
 		var placer = scratch.Layered.NodePlacer;
-		var balanced = log.Tasks.Select(t => t.Placement).FirstOrDefault(p => p is not null && p.Graph == call.Input.Root.Id);
+		var balanced = log.Tasks.Select(t => t.Placement).FirstOrDefault(p => p is not null && p.Graph == call.Root.Id);
 		if (log.Fixed.Count != Alignments.Length || balanced is null || balanced.Sizes.Count != Alignments.Length)
 		{
 			problems.Add($"the log has {log.Fixed.Count} fixed alignments and {balanced?.Sizes.Count ?? 0} sizes of the balanced run");
@@ -140,7 +140,7 @@ public sealed class RrkAlignmentTests
 		var direction = model.GraphDirection(top);
 		var horizontal = direction is ReindeerRenderingKernel.Direction.Right or ReindeerRenderingKernel.Direction.Left;
 		var mirrored = direction is ReindeerRenderingKernel.Direction.Left or ReindeerRenderingKernel.Direction.Up;
-		var rootId = call.Input.Root.Id;
+		var rootId = call.Root.Id;
 
 		var realNodes = RrkSizeTests.Items(model, model.LayerlessNodes(top)).ToList();
 		foreach (var lnode in realNodes)
@@ -185,7 +185,7 @@ public sealed class RrkAlignmentTests
 			var (from, to) = (layerOf[model.PortNode(model.Source(edge))], layerOf[model.PortNode(model.Target(edge))]);
 			if (from == to)
 			{
-				problems.Add($"the edge {call.Input.Edges[model.EdgeOrigin(edge)].Id} joins two nodes of layer {from}");
+				problems.Add($"the edge {call.Edges[model.EdgeOrigin(edge)].Id} joins two nodes of layer {from}");
 				return -1;
 			}
 
@@ -289,7 +289,7 @@ public sealed class RrkAlignmentTests
 			var edge = model.NodeOriginEdge(lnode);
 			var origin = model.EdgeOrigin(edge);
 			var label = model.Lists.Get(model.RepresentedLabels(lnode), 0);
-			var route = call.Recorded.Edges[call.Input.Edges[origin].Id];
+			var route = call.Recorded.Edges[call.Edges[origin].Id];
 			var box = route.Labels[model.LabelOrigin(label) - graph.EdgeFirstLabel(origin)];
 			var center = horizontal ? box.X + box.Width / 2 : box.Y + box.Height / 2;
 			labelDummies.Add((mirrored ? -center : center, center, lnode, route));
@@ -311,7 +311,7 @@ public sealed class RrkAlignmentTests
 			var across = AcrossAt(route, center, horizontal);
 			if (double.IsNaN(across))
 			{
-				problems.Add($"the route of {call.Input.Edges[model.EdgeOrigin(model.NodeOriginEdge(lnode))].Id} does not cross the layer of its label");
+				problems.Add($"the route of {call.Edges[model.EdgeOrigin(model.NodeOriginEdge(lnode))].Id} does not cross the layer of its label");
 				return false;
 			}
 
@@ -340,7 +340,7 @@ public sealed class RrkAlignmentTests
 				continue;
 			var from = layerOf[model.PortNode(model.Source(edge))];
 			var to = layerOf[model.PortNode(model.Target(edge))];
-			var route = call.Recorded.Edges[call.Input.Edges[model.EdgeOrigin(edge)].Id];
+			var route = call.Recorded.Edges[call.Edges[model.EdgeOrigin(edge)].Id];
 			var segment = edge;
 			for (var l = from + 1; l < to; l++)
 			{
@@ -353,7 +353,7 @@ public sealed class RrkAlignmentTests
 				var across = AcrossAt(route, middles[l], horizontal);
 				if (double.IsNaN(across))
 				{
-					problems.Add($"the route of {call.Input.Edges[model.EdgeOrigin(edge)].Id} does not cross layer {l}");
+					problems.Add($"the route of {call.Edges[model.EdgeOrigin(edge)].Id} does not cross layer {l}");
 					return false;
 				}
 
@@ -388,7 +388,7 @@ public sealed class RrkAlignmentTests
 			{
 				var origin = model.EdgeOrigin(model.NodeOriginEdge(lnode));
 				var label = model.Lists.Get(model.RepresentedLabels(lnode), 0);
-				box = call.Recorded.Edges[call.Input.Edges[origin].Id].Labels[model.LabelOrigin(label) - graph.EdgeFirstLabel(origin)];
+				box = call.Recorded.Edges[call.Edges[origin].Id].Labels[model.LabelOrigin(label) - graph.EdgeFirstLabel(origin)];
 			}
 			else
 			{
@@ -439,7 +439,7 @@ public sealed class RrkAlignmentTests
 		for (var edge = 0; edge < model.EdgeCount; edge++)
 		{
 			var origin = model.EdgeOrigin(edge);
-			if (origin < 0 || !call.Recorded.Edges.TryGetValue(call.Input.Edges[origin].Id, out var route))
+			if (origin < 0 || !call.Recorded.Edges.TryGetValue(call.Edges[origin].Id, out var route))
 				continue;
 			if (model.IsSelfLoop(edge))
 			{

@@ -136,7 +136,7 @@ internal sealed class RrkHeldRoutes
 		foreach (var (origin, list) in Pieces)
 		{
 			list.Sort((x, y) => LayerOf(x).CompareTo(LayerOf(y)));
-			var input = Call.Input.Edges[origin];
+			var input = Call.Edges[origin];
 			if (!Call.Recorded.Edges.TryGetValue(input.Id, out var route) || route.Points.Count < 2)
 			{
 				problems.Add($"{input.Id} has no recorded route");
@@ -174,11 +174,11 @@ internal sealed class RrkHeldRoutes
 				verticals.Add(Sign * Along(points[i]));
 			VerticalsOf[origin] = verticals;
 			_gaps.AddRange(verticals);
-			if (route.Labels.Count == input.Labels.Length)
+			if (route.Labels.Count == input.Labels.Count)
 			{
-				for (var i = 0; i < input.Labels.Length; i++)
+				for (var i = 0; i < input.Labels.Count; i++)
 				{
-					if (input.Labels[i].Placement != LabelPlacement.Center)
+					if (input.Labels[i].Placement != EdgeLabelPlacement.Center)
 						continue;
 					var box = route.Labels[i];
 					var (from, to) = Horizontal ? (box.X, box.X + box.Width) : (box.Y, box.Y + box.Height);
@@ -216,7 +216,7 @@ internal sealed class RrkHeldRoutes
 				var before = verticals.Count(v => v < from);
 				if (verticals.Any(v => v >= from && v <= to))
 				{
-					problems.Add($"{Call.Input.Edges[origin].Id} turns where it crosses layer {l}");
+					problems.Add($"{Call.Edges[origin].Id} turns where it crosses layer {l}");
 					return false;
 				}
 
@@ -316,9 +316,9 @@ internal sealed class RrkHeldRoutes
 			if (model.Layer(node) != layer)
 				Switched++;
 			var origin = model.EdgeOrigin(model.NodeOriginEdge(node));
-			var input = Call.Input.Edges[origin];
-			var centre = Array.FindIndex(input.Labels, l => l.Placement == LabelPlacement.Center);
-			if (centre < 0 || !Call.Recorded.Edges.TryGetValue(input.Id, out var route) || route.Labels.Count != input.Labels.Length)
+			var input = Call.Edges[origin];
+			var centre = input.Labels.FindIndex(l => l.Placement == EdgeLabelPlacement.Center);
+			if (centre < 0 || !Call.Recorded.Edges.TryGetValue(input.Id, out var route) || route.Labels.Count != input.Labels.Count)
 				continue;
 			var box = route.Labels[centre];
 			var middle = Sign * (Horizontal ? box.X + box.Width / 2 : box.Y + box.Height / 2);

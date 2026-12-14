@@ -68,11 +68,11 @@ The files of `Common` keep their MIT SPDX headers. The package is under ELK's li
 
 - **A unit lists its folders in place.** The owner decided on 2026-12-10 that the transpiler enforces the subset where
   the code is. A unit is the folders it names, read where they are, and no code moves between projects to be
-  transpiled. A project may hold folders outside its unit: `ReindeerRenderingKernel` holds the folder
-  `Layered`, the engine's public shape of `LayeredEngine`, `LayeredInput` and `LayeredLayout`, and the folder `Glue`,
-  which fills `RrkGraph` from the records of `LayeredInput` and reads a `LayeredLayout` from it, because records, lists
-  and dictionaries are not in the subset yet. The unit `rrk` lists every folder of the project that is in the subset,
-  which is `Rrk` and `Common`.
+  transpiled. A project may hold folders outside its unit: `ReindeerRenderingKernel` holds the folder `Elk`, the
+  C# object model of elkjs's graph with `RrkLayout`, which reads its option strings and fills `RrkGraphBuilder` from
+  it, because lists, dictionaries and the parsing of strings are not in the subset yet. `RrkGraphBuilder`, the public
+  index-based graph with the run loop, is in `Rrk`. The unit `rrk` lists every folder of the project that is in the
+  subset, which is `Rrk` and `Common`.
 - **The engine is under ELK's licence in every language**, because it is a derived work of ELK, as
   [elk-port.md](../layered-layout/elk-port.md) says of the C#.
 - **A unit takes types only from the units it uses**, and two units do not use each other. The transpiler refuses

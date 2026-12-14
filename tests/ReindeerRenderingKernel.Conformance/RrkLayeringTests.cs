@@ -71,7 +71,7 @@ public sealed class RrkLayeringTests
 	}
 
 	private static bool IsFlat(RrkCall call) =>
-		!call.Input.Root.Children.Any(n => n.Children.Count > 0);
+		!call.Root.Children.Any(n => n.Children.Count > 0);
 
 	/// <summary>
 	/// The root's layers after <c>SortByInputModelProcessor</c> in the log, none when ELK ran no network simplex, as for a

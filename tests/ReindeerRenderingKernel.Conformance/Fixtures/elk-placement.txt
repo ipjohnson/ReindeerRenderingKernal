@@ -2,7 +2,7 @@
 # out the recorded input, the engine's boxes measure of ElkLayoutComparer.ScoreExact. ElkEngineTests
 # .EveryPlacementDifferenceIsListed fails when another case differs and when a listed case no longer does. A line
 # without a leading '#' and without a space is a case under the issue line above it.
-bug #687 a container that asks for elk.rectpacking is laid out in layers, as the port leaves rectpacking out
+bug #687 a container that asks for elk.rectpacking, which the port leaves out, so RRK throws RrkOptionException with its key named
 agentflow/docs-agentflow-012
-out-of-scope the root asks for elk.rectpacking, which docs/layered-layout/elk-port-design.md leaves out of the port
+out-of-scope the root asks for elk.rectpacking, which docs/layered-layout/elk-port-design.md leaves out of the port, so RRK throws RrkOptionException with its key named
 flowchart/e2e-flowchart-nightly-check-elk-container-algorithms-elk-rectpacking-layout-with-edges

@@ -8,14 +8,17 @@ The engine is written in a subset of C# that `tools/Transpile` also writes as Ty
 [docs/transpile/subset.md](docs/transpile/subset.md) gives the subset, and
 [docs/layered-layout/elk-port-design.md](docs/layered-layout/elk-port-design.md) gives the port's design.
 
-The package `ReindeerRenderingKernel` targets .NET 10 and is AOT compatible. It has no public API yet.
+The package `ReindeerRenderingKernel` targets .NET 10 and is AOT compatible. `RrkLayout.Layout` takes the graph elkjs
+takes, as `ElkNode`, and writes elkjs's layout into it. `RrkGraphBuilder` is the same graph by index, for a caller that
+wants no object graph. [docs/api.md](docs/api.md) gives the types and the options RRK reads. Any other option throws
+with its key named.
 
 ## Layout
 
 - `src/ReindeerRenderingKernel/Rrk`: the engine, ported from ELK's source.
 - `src/ReindeerRenderingKernel/Common`: Java's random source, arithmetic and stable sort, as the engine needs them.
-- `src/ReindeerRenderingKernel/Layered` and `Glue`: the engine's input and result, and the code that fills the engine's
-  graph from them.
+- `src/ReindeerRenderingKernel/Elk`: the public object model of elkjs's graph, `RrkLayout`, and the reader of its
+  options.
 - `tools/Transpile`: the transpiler.
 - `tests/ReindeerRenderingKernel.Tests`: the engine's unit tests and the transpiler's tests.
 - `tests/ReindeerRenderingKernel.Conformance`: the conformance tests, which lay out every recorded graph and compare the

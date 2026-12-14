@@ -2,5 +2,9 @@
 # measure of ElkLayoutComparer, or has a route whose points are not ELK's numbers, the engine's "Same bends". Each line
 # is the measure, layers or bends, a tab and the case. A line without a tab names the issue of the lines below it.
 # ElkEngineTests.EveryLayerAndRouteDifferenceIsListed holds the file.
-out-of-scope the root asks for elk.rectpacking, which docs/layered-layout/elk-port-design.md leaves out of the port: ELK returns no route, and the engine routes the edges in layers
+bug #687 a container that asks for elk.rectpacking, which the port leaves out, so RRK throws RrkOptionException with its key named
+layers	agentflow/docs-agentflow-012
+bends	agentflow/docs-agentflow-012
+out-of-scope the root asks for elk.rectpacking, which docs/layered-layout/elk-port-design.md leaves out of the port, so RRK throws RrkOptionException with its key named
+layers	flowchart/e2e-flowchart-nightly-check-elk-container-algorithms-elk-rectpacking-layout-with-edges
 bends	flowchart/e2e-flowchart-nightly-check-elk-container-algorithms-elk-rectpacking-layout-with-edges

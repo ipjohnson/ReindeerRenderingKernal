@@ -27,7 +27,7 @@ public sealed class RrkFlatTests
 			if (!IsFlatWithoutSelfLoops(call))
 				continue;
 			calls++;
-			withEdges += call.Input.Edges.Count > 0 ? 1 : 0;
+			withEdges += call.Edges.Count > 0 ? 1 : 0;
 			if (Difference(call, call.Recorded) is { } difference)
 				problems.Add($"{name} layout {record.Number}: {difference}");
 		}
@@ -55,8 +55,8 @@ public sealed class RrkFlatTests
 
 	/// <summary>Whether the call has no container and no self loop, and its root is laid out by ELK Layered.</summary>
 	internal static bool IsFlatWithoutSelfLoops(RrkCall call) =>
-		!call.Input.Root.Children.Any(n => n.Children.Count > 0)
-		&& !call.Input.Edges.Any(e => e.Source == e.Target)
+		!call.Root.Children.Any(n => n.Children.Count > 0)
+		&& !call.Edges.Any(e => e.Source == e.Target)
 		&& call.Fill().IsLayered(0);
 
 	/// <summary>Lays out the call with the new engine's driver and names the first number in which its export differs from <paramref name="expected"/>.</summary>

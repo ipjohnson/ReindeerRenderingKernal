@@ -32,7 +32,7 @@ public sealed class RrkCycleBreakingTests
 				for (var edge = 0; edge < model.EdgeCount; edge++)
 				{
 					if (model.IsReversed(edge) && model.EdgeOrigin(edge) >= 0)
-						reversed.Add(call.Input.Edges[model.EdgeOrigin(edge)].Id);
+						reversed.Add(call.Edges[model.EdgeOrigin(edge)].Id);
 				}
 			});
 
@@ -101,7 +101,7 @@ public sealed class RrkCycleBreakingTests
 			var origin = model.EdgeOrigin(edge);
 			if (origin < 0 || model.Source(edge) < 0)
 				continue;
-			var id = call.Input.Edges[origin].Id;
+			var id = call.Edges[origin].Id;
 			if (model.IsReversed(edge))
 				return $"edge {id} is still reversed";
 			var source = model.NodeOrigin(model.PortNode(model.Source(edge)));

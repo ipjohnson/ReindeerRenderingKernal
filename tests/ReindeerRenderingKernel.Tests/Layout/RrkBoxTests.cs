@@ -2,7 +2,7 @@ namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// <see cref="BoxLayoutProvider"/> on small graphs whose numbers are worked out by hand from ELK's <c>placeBoxes</c>,
-/// and <see cref="LayeredEngine"/> on graphs with a box node, whose runs <see cref="RrkLayered.Run"/> lays out in
+/// and <see cref="RrkLayout"/> on graphs with a box node, whose runs <see cref="RrkGraphBuilder.Layout"/> lays out in
 /// <c>RecursiveGraphLayoutEngine</c>'s order. RrkBoxTests in the conformance project holds the provider to the
 /// recordings.
 /// </summary>
@@ -143,83 +143,116 @@ public sealed class RrkBoxTests
 		(graph.Width[grp], graph.Height[grp]).Should().Be((182.0, 284.0));
 	}
 
-	private static readonly LayeredGraphOptions Layered = new(LayeredDirection.Down, LayeredHierarchy.IncludeChildren, 40);
+	/// <summary>The options the root of these graphs had: <c>DOWN</c>, its children in its run, a spacing base of 40.</summary>
+	private static Dictionary<string, string> Layered() => new(StringComparer.Ordinal)
+	{
+		["elk.direction"] = "DOWN",
+		["elk.hierarchyHandling"] = "INCLUDE_CHILDREN",
+		["elk.layered.cycleBreaking.strategy"] = "DEPTH_FIRST",
+		["elk.layered.nodePlacement.bk.fixedAlignment"] = "BALANCED",
+		["spacing.baseValue"] = "40",
+	};
 
-	private static readonly LayeredBoxOptions BoxOptions = new(Layered, null, false, LayeredContentAlignment.TopLeft);
+	/// <summary>The options of a layered root, which mermaid.js sets on the root alone.</summary>
+	private static Dictionary<string, string> LayeredRoot() => new(Layered(), StringComparer.Ordinal)
+	{
+		["elk.layered.considerModelOrder.strategy"] = "NODES_AND_EDGES",
+		["elk.layered.unnecessaryBendpoints"] = "true",
+	};
 
-	private static LayeredNode Leaf(string id) => new(id, 152, 45, []);
+	private static Dictionary<string, string> BoxRoot() => new(LayeredRoot(), StringComparer.Ordinal) { ["elk.algorithm"] = "elk.box" };
 
-	private static LayeredEdge Edge(string source, string target, double labelWidth = 0) =>
-		new($"{source}-{target}", source, target, [new LayeredLabel(labelWidth, labelWidth > 0 ? 21 : 0, LabelPlacement.Center, true)]);
+	private static ElkNode Leaf(string id) => ElkTestGraphs.Leaf(id);
+
+	private static ElkEdge Edge(string source, string target, double labelWidth = 0) =>
+		ElkTestGraphs.Edge($"{source}-{target}", source, target, labelWidth, labelWidth > 0 ? 21 : 0);
+
+	private static ElkNode Graph(ElkNode root, params ElkEdge[] edges)
+	{
+		root.Edges = [.. edges];
+		return root;
+	}
+
+	private static (double X, double Y, double Width, double Height) Box(ElkNode node) => (node.X, node.Y, node.Width, node.Height);
+
+	private static List<ElkPoint> Points(ElkEdge edge) =>
+		edge.Sections.Count == 0 ? [] : [edge.Sections[0].StartPoint, .. edge.Sections[0].BendPoints, edge.Sections[0].EndPoint];
 
 	[VerifyTest]
 	public void ABoxRootPlacesItsChildrenAndRoutesNoEdge()
 	{
 		// The numbers of flowchart/e2e-flowchart-nightly-check-elk-container-algorithms-elk-box-layout-with-edges.
-		var root = new LayeredNode("root", 0, 0, [Leaf("A"), Leaf("B"), Leaf("C")], BoxOptions);
-		var input = new LayeredInput(root, [Edge("A", "B", 48.265625), Edge("B", "C"), Edge("A", "C")]);
+		ElkNode[] leaves = [Leaf("A"), Leaf("B"), Leaf("C")];
+		var graph = Graph(ElkTestGraphs.Node("root", 0, 0, BoxRoot(), leaves), Edge("A", "B", 48.265625), Edge("B", "C"), Edge("A", "C"));
 
-		var layout = LayeredEngine.Run(input);
+		RrkLayout.Layout(graph);
 
-		layout.Nodes["root"].Should().Be(new LayeredBox(0, 0, 182, 195));
-		layout.Nodes["A"].Should().Be(new LayeredBox(15, 15, 152, 45));
-		layout.Nodes["B"].Should().Be(new LayeredBox(15, 75, 152, 45));
-		layout.Nodes["C"].Should().Be(new LayeredBox(15, 135, 152, 45));
-		var route = layout.Edges["A-B"];
-		route.Container.Should().Be("root");
-		route.Points.Should().BeEmpty();
-		route.Labels.Single().Should().Be(new LayeredBox(0, 0, 48.265625, 21));
-		layout.Edges["A-C"].Points.Should().BeEmpty();
+		Box(graph).Should().Be((0.0, 0.0, 182.0, 195.0));
+		Box(leaves[0]).Should().Be((15.0, 15.0, 152.0, 45.0));
+		Box(leaves[1]).Should().Be((15.0, 75.0, 152.0, 45.0));
+		Box(leaves[2]).Should().Be((15.0, 135.0, 152.0, 45.0));
+		var edge = graph.Edges[0];
+		edge.Container.Should().Be("root");
+		edge.Sections.Should().BeEmpty();
+		var label = edge.Labels.Single();
+		(label.X, label.Y, label.Width, label.Height).Should().Be((0.0, 0.0, 48.265625, 21.0));
+		graph.Edges[2].Sections.Should().BeEmpty();
 	}
 
 	[VerifyTest]
 	public void ABoxContainerIsALeafOfItsSizeToTheLayeredRunRoundIt()
 	{
-		var container = new LayeredBoxOptions(
-			Layered with
-			{
-				Hierarchy = LayeredHierarchy.SeparateChildren,
-				SpacingBase = 24,
-				NodeNode = 50,
-				Padding = new LayeredPadding(34, 15, 15, 15),
-				MinimumSize = (70.484375, 49),
-				Header = (54.484375, 19),
-			},
-			2,
-			true,
-			LayeredContentAlignment.HCenter | LayeredContentAlignment.VTop);
-		var grp = new LayeredNode("grp", 0, 0, [Leaf("a"), Leaf("b"), Leaf("c")], container);
-		var input = new LayeredInput(new LayeredNode("root", 0, 0, [grp, Leaf("start"), Leaf("done")], Layered), [Edge("start", "grp"), Edge("grp", "done"), Edge("a", "b")]);
+		var options = new Dictionary<string, string>(Layered(), StringComparer.Ordinal)
+		{
+			["elk.algorithm"] = "elk.box",
+			["elk.hierarchyHandling"] = "SEPARATE_CHILDREN",
+			["spacing.baseValue"] = "24",
+			["spacing.nodeNode"] = "50",
+			["elk.padding"] = "[top=34,left=15,bottom=15,right=15]",
+			["nodeSize.constraints"] = "[MINIMUM_SIZE, NODE_LABELS]",
+			["nodeSize.minimum"] = "(70.484375, 49)",
+			["nodeLabels.placement"] = "[H_CENTER V_TOP, INSIDE]",
+			["elk.aspectRatio"] = "2",
+			["elk.expandNodes"] = "true",
+			["elk.contentAlignment"] = "H_CENTER V_TOP",
+		};
+		ElkNode[] boxes = [Leaf("a"), Leaf("b"), Leaf("c")];
+		var grp = ElkTestGraphs.Node("grp", 0, 0, options, boxes);
+		grp.Labels = [new ElkLabel { Text = "grp", Width = 54.484375, Height = 19 }];
+		var (start, done) = (Leaf("start"), Leaf("done"));
+		var graph = Graph(ElkTestGraphs.Node("root", 0, 0, LayeredRoot(), grp, start, done), Edge("start", "grp"), Edge("grp", "done"), Edge("a", "b"));
 
-		var layout = LayeredEngine.Run(input);
+		RrkLayout.Layout(graph);
 
-		var box = layout.Nodes["grp"];
-		(box.Width, box.Height).Should().Be((182.0, 284.0));
-		layout.Nodes["a"].Should().Be(new LayeredBox(15, 34, 152, 45));
-		layout.Nodes["c"].Should().Be(new LayeredBox(15, 224, 152, 45));
-		layout.Nodes["start"].Y.Should().BeLessThan(box.Y);
-		layout.Nodes["done"].Y.Should().BeGreaterThan(box.Y + box.Height);
-		layout.Edges["start-grp"].Points.Count.Should().BeGreaterThan(1);
-		layout.Edges["grp-done"].Points.Count.Should().BeGreaterThan(1);
-		layout.Edges["a-b"].Points.Should().BeEmpty();
-		layout.Edges["a-b"].Container.Should().Be("grp");
+		(grp.Width, grp.Height).Should().Be((182.0, 284.0));
+		Box(boxes[0]).Should().Be((15.0, 34.0, 152.0, 45.0));
+		Box(boxes[2]).Should().Be((15.0, 224.0, 152.0, 45.0));
+		start.Y.Should().BeLessThan(grp.Y);
+		done.Y.Should().BeGreaterThan(grp.Y + grp.Height);
+		Points(graph.Edges[0]).Count.Should().BeGreaterThan(1);
+		Points(graph.Edges[1]).Count.Should().BeGreaterThan(1);
+		graph.Edges[2].Sections.Should().BeEmpty();
+		graph.Edges[2].Container.Should().Be("grp");
 	}
 
 	[VerifyTest]
 	public void ALayeredContainerInABoxRootIsLaidOutAloneAndPlacedAsOneBox()
 	{
-		var inner = Layered with { Padding = new LayeredPadding(24, 24, 24, 24) };
-		var group = new LayeredNode("G", 0, 0, [Leaf("x"), Leaf("y")], inner);
-		var input = new LayeredInput(new LayeredNode("root", 0, 0, [group, Leaf("A")], BoxOptions), [Edge("x", "y")]);
-		var alone = LayeredEngine.Run(new LayeredInput(group, [Edge("x", "y")]));
+		Dictionary<string, string> Inner(Dictionary<string, string> options) => new(options, StringComparer.Ordinal) { ["elk.padding"] = "[top=24,left=24,bottom=24,right=24]" };
+		ElkNode[] inner = [Leaf("x"), Leaf("y")];
+		var group = ElkTestGraphs.Node("G", 0, 0, Inner(Layered()), inner);
+		var a = Leaf("A");
+		var graph = Graph(ElkTestGraphs.Node("root", 0, 0, BoxRoot(), group, a), Edge("x", "y"));
+		ElkNode[] aloneInner = [Leaf("x"), Leaf("y")];
+		var alone = Graph(ElkTestGraphs.Node("G", 0, 0, Inner(LayeredRoot()), aloneInner), Edge("x", "y"));
+		RrkLayout.Layout(alone);
 
-		var layout = LayeredEngine.Run(input);
+		RrkLayout.Layout(graph);
 
-		var box = layout.Nodes["G"];
-		(box.Width, box.Height).Should().Be((alone.Nodes["G"].Width, alone.Nodes["G"].Height));
-		layout.Nodes["A"].Should().Be(new LayeredBox(15, 15, 152, 45));
-		box.Y.Should().Be(75);
-		layout.Nodes["x"].Should().Be(alone.Nodes["x"]);
-		VerifyEquivalent(layout.Edges["x-y"].Points.ToArray(), alone.Edges["x-y"].Points.ToArray());
+		(group.Width, group.Height).Should().Be((alone.Width, alone.Height));
+		Box(a).Should().Be((15.0, 15.0, 152.0, 45.0));
+		group.Y.Should().Be(75);
+		Box(inner[0]).Should().Be(Box(aloneInner[0]));
+		VerifyEquivalent(Points(graph.Edges[0]).ToArray(), Points(alone.Edges[0]).ToArray());
 	}
 }

@@ -66,10 +66,10 @@ public sealed class RrkSelfLoopTests
 				continue;
 			calls++;
 			flat += IsFlatWithSelfLoops(call) ? 1 : 0;
-			foreach (var edge in call.Input.Edges.Where(e => e.Source == e.Target))
+			foreach (var edge in call.Edges.Where(e => e.Source == e.Target))
 			{
 				loops++;
-				labels += edge.Labels.Length;
+				labels += edge.Labels.Count;
 			}
 
 			if (Difference(call, call.Recorded) is not { } difference)
@@ -93,7 +93,7 @@ public sealed class RrkSelfLoopTests
 		var (_, record) = RrkCall.Records().First(r => r.Name == name);
 		var call = new RrkCall(record);
 		IsFlatWithSelfLoops(call).Should().BeTrue(name);
-		var (id, route) = call.Recorded.Edges.First(e => call.Input.Edges.Single(i => i.Id == e.Key) is var edge && edge.Source == edge.Target && e.Value.Labels.Count > 0);
+		var (id, route) = call.Recorded.Edges.First(e => call.Edges.Single(i => i.Id == e.Key) is var edge && edge.Source == edge.Target && e.Value.Labels.Count > 0);
 		var labels = route.Labels.ToList();
 		var own = labels[0];
 		labels[0] = own with { Y = own.Y + 1 };
@@ -111,9 +111,9 @@ public sealed class RrkSelfLoopTests
 		var (_, record) = RrkCall.Records().First(r => r.Name == name);
 		var call = new RrkCall(record);
 		IsFlatWithSelfLoops(call).Should().BeTrue(name);
-		var (id, route) = call.Recorded.Edges.First(e => call.Input.Edges.Single(i => i.Id == e.Key) is var edge && edge.Source == edge.Target);
+		var (id, route) = call.Recorded.Edges.First(e => call.Edges.Single(i => i.Id == e.Key) is var edge && edge.Source == edge.Target);
 		var points = route.Points.ToList();
-		var box = call.Recorded.Nodes[call.Input.Edges.Single(e => e.Id == id).Source];
+		var box = call.Recorded.Nodes[call.Edges.Single(e => e.Id == id).Source];
 		points[0] = points[0] with { X = box.X + box.Width };
 		var edges = call.Recorded.Edges.ToDictionary(e => e.Key, e => e.Key == id ? route with { Points = points } : e.Value);
 
@@ -149,12 +149,12 @@ public sealed class RrkSelfLoopTests
 	}
 
 	/// <summary>Whether the call has a self loop and its root is laid out by ELK Layered.</summary>
-	private static bool HasSelfLoops(RrkCall call) => call.Input.Edges.Any(e => e.Source == e.Target) && call.Fill().IsLayered(0);
+	private static bool HasSelfLoops(RrkCall call) => call.Edges.Any(e => e.Source == e.Target) && call.Fill().IsLayered(0);
 
 	/// <summary>Whether the call has no container and a self loop, and its root is laid out by ELK Layered.</summary>
 	private static bool IsFlatWithSelfLoops(RrkCall call) =>
-		!call.Input.Root.Children.Any(n => n.Children.Count > 0)
-		&& call.Input.Edges.Any(e => e.Source == e.Target)
+		!call.Root.Children.Any(n => n.Children.Count > 0)
+		&& call.Edges.Any(e => e.Source == e.Target)
 		&& call.Fill().IsLayered(0);
 
 	/// <summary>
@@ -171,7 +171,7 @@ public sealed class RrkSelfLoopTests
 			for (var slEdge = 0; slEdge < slEdges.Count; slEdge++)
 			{
 				var lEdge = slEdges.LEdge(slEdge);
-				var id = call.Input.Edges[model.EdgeOrigin(lEdge)].Id;
+				var id = call.Edges[model.EdgeOrigin(lEdge)].Id;
 				var points = expected.Edges[id].Points;
 				var slPorts = model.SelfLoopPorts;
 				Compare(call, model, slPorts.LPort(slEdges.SLSource(slEdge)), points[0], $"the source of {id}", expected, problems, label);

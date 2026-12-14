@@ -146,7 +146,8 @@ public class ElkDifferentialTests
 			var input = Input(text);
 			var graph = new ElkInputGraph(input);
 			graph.Clusters.Count.Should().BeGreaterThan(0, text);
-			RrkLayered.Fill(new RrkGraph(), ElkLayeredInput.From(input), []);
+			var buffers = new RrkBuffers();
+			ElkGraphReader.Fill(buffers.Builder, ElkGraphs.From(input), buffers);
 		}
 	}
 
@@ -450,8 +451,18 @@ public class ElkDifferentialTests
 	/// <summary>A fake ELK that lays a graph out as the layered engine does, on a canvas 50 wider when the graph has a container.</summary>
 	private static ElkRecord? WiderWhenNested(string text) => Fake(text, 0, 50);
 
-	/// <summary>The input of a graph's text, as the records read it.</summary>
-	private static ElkInput Input(string text) => ElkRecords.Parse(["layout\t1", .. text.Split('\n'), "result"], "fake")[0].Input;
+	/// <summary>
+	/// The input of a graph's text, as the records read it, with the root options the probe gives a graph whose text sets
+	/// no <c>elk.algorithm</c>: mermaid's for a flowchart, and <c>DOWN</c> when the text sets no direction.
+	/// </summary>
+	private static ElkInput Input(string text)
+	{
+		var lines = text.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+		var root = new Dictionary<string, string>(ElkGraphs.MermaidRootOptions, StringComparer.Ordinal) { ["elk.direction"] = "DOWN" };
+		foreach (var line in lines.Where(l => l.StartsWith("option\tnode\troot\t\t", StringComparison.Ordinal)))
+			root.Remove(line.Split('\t')[4]);
+		return ElkRecords.Parse(["layout\t1", .. lines, .. root.Select(o => $"option\tnode\troot\t\t{o.Key}\t{o.Value}"), "result"], "fake")[0].Input;
+	}
 
 	/// <summary>
 	/// A record of the graph's text with the layered engine's layout as ELK's result. Each edge into a node with two or
