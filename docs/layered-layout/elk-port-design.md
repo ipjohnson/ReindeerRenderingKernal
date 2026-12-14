@@ -7,8 +7,10 @@ project, not a patch of the current engine's stages, and that it is written in a
 transpiled to TypeScript and Dart. This document is the design of that engine. It was written from ELK's Java source at
 the pinned version, read outside the repository, and from the recordings. None of ELK's source is committed.
 
-[design.md](design.md) stays the design of the current engine, its measures and its glue. This document replaces its
-Stages section as the plan for the engine's code, and keeps its measures.
+[design.md](design.md) stays the design of the engine STM drew with before the port, its measures and its glue. This
+document replaces its Stages section as the plan for the engine's code, and keeps its measures. Row 29 of the rollout
+deleted that engine, the folder `Layered`'s stages. Where a section written before row 29 says "the current engine", it
+means that engine, as it stood when the section was written.
 
 ## Decision summary
 
@@ -442,8 +444,8 @@ rewrites `LayeredGraph` and every stage that reads it, which is the port, done i
 written beside the old one is tested stage by stage against ELK's own intermediate state, while the old one keeps
 drawing.
 
-The cost is the new engine's size, about 15,000 lines, against the 6,659 lines of the current engine. The current
-engine's files and their tests are deleted by the last row.
+The cost is the new engine's size, about 15,000 lines, against the 6,659 lines of the current engine. The last row
+deleted the current engine's files and their tests.
 
 The public shape stays. `LayeredEngine.Run(LayeredInput, DagreScratch?, LayoutCheck?)` returns a `LayeredLayout`, and
 `LayeredInput`, `LayeredNode`, `LayeredGraphOptions`, `LayeredEdge`, `LayeredLabel`, `LayeredLayout` and `LayeredRoute`
@@ -493,8 +495,8 @@ the engine's own, and no code moves to another project to be transpiled.
 The new engine is the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, in the namespace
 `SplashTheMusical.Layout.Rrk`. `tools/SplashTheMusical.Transpile` lowers that folder as the unit `rrk`, over the unit
 `layout` that holds `SplashTheMusical.Common`. `TranspileTests` fails on a construct of the folder that the transpiler
-refuses, and names its file, its line and the rule. The current engine's folder `Layered` is not in the unit, and the
-last row of the rollout deletes it. The project builds with `CheckForOverflowUnderflow` outside Release, as Common does,
+refuses, and names its file, its line and the rule. The project's folders `Layered`, which since the last row of the
+rollout holds only the public shape, and `Glue` are not in the unit, as they use records, lists and dictionaries. The project builds with `CheckForOverflowUnderflow` outside Release, as Common does,
 so an `int` that overflows outside `unchecked` throws in the tests.
 
 The engine keeps these rules of its own, which the subset alone does not hold. Review holds them.
@@ -513,10 +515,7 @@ The engine keeps these rules of its own, which the subset alone does not hold. R
 ### Memory
 
 The engine reuses its memory through one object, `RrkScratch`, that `RrkBuffers` holds in a `DagreScratch`'s engine
-slot, so the caller's `MermaidBufferPool` keeps it between calls. It is not a field of the current engine's
-`LayeredScratch`, because a render whose scratch the pool trims makes that one again, and its bytes are held to the
-line. The model is held as arrays indexed by
-element id: the nodes' types, layers, positions, sizes and margins in `int[]` and `double[]`, the ports and edges the
+slot, so the caller's `MermaidBufferPool` keeps it between calls. The model is held as arrays indexed by element id: the nodes' types, layers, positions, sizes and margins in `int[]` and `double[]`, the ports and edges the
 same way, and each list as an `int[]` with a count. An array starts as one of the empty arrays `RrkScratch.NoInts`,
 `NoDoubles` and `NoBools`, first grows to 4, and then grows by doubling and never shrinks. An array of several values
 per element, such as a node's four margins, grows with the element arrays to their length times that number. A run
@@ -547,21 +546,33 @@ engine's size. It is not ported, and the two cases stay in their ledgers under t
 
 ## How exactness is held
 
-Today four measures of `ElkLayoutComparer` judge a layout against a recording. A leaf must be in ELK's layer, each layer
-in ELK's order, each box must overlap ELK's by `MinOverlap`, 0.8, with the canvas within `CanvasTolerance`, 5%, and each
-edge must have ELK's number of bends, with points on a straight run within `Epsilon`, 0.01. A case that differs fails
-`ElkEngineEntriesTests.EveryOrderDifferenceIsListed`, `EveryLayerAndBendDifferenceIsListed` or
-`EveryPlacementDifferenceIsListed` unless `Fixtures/elk-order.txt`, `elk-layers-and-bends.txt` or `elk-placement.txt`
-lists it. The stage shares are held by the other tests of `ElkEngineEntriesTests`, and the drawing by `ElkDrawingTests`
-and the ledgers at L3.
+The engine is held to ELK's numbers, "Same numbers". The recordings write every number as JavaScript's `String`
+writes it, which round-trips, so `double.Parse` gives ELK's double. `ElkLayoutComparer.Exact` compares every node's x,
+y, width and height, every route's container and points and every label box with `==`, and names the first that
+differs with both values. A call passes when every number is equal.
 
-A box that overlaps ELK's by 80% can be 10 units off. Issues #590, #584 and #602 are misses of a few units that pass
-the boxes measure. The port aims at ELK's numbers, so it is held to them.
+`ElkLayoutComparer.ScoreExact` scores the engine on the comparer's four measures. Layers and order are read from the
+engine's boxes, as from ELK's: along the layout direction a layer is a run of leaves whose extents overlap, and its
+order is the leaves' order across. The boxes measure fails on the first node or label box that is not ELK's, and the
+bends measure on the first route whose container or points are not ELK's. `ElkBaseline.RunEngine` scores every case
+with an ELK recording, third-party cases included, and counts its calls with "Same numbers".
 
-**A fifth measure, "Same numbers".** The recordings write every number as JavaScript's `String` writes it, which
-round-trips, so `double.Parse` gives ELK's double. `ElkLayoutComparer.Exact` compares every node's x, y, width and
-height, every section's points and every label box with `==`, and names the first that differs with both values. A case
-passes when every number is equal.
+`ElkEngineTests` holds the engine on that score:
+
+- `TheEngineHasElksNumbersOnNinetyPercentOfTheLayeredCalls` fails when fewer than 90% of the layered calls have ELK's
+  numbers, the share the owner set on 2026-12-12.
+- `EveryCaseWithoutElksNumbersIsListedUnderItsIssue` fails on a case without ELK's numbers that `Fixtures/rrk-exact.txt`
+  does not list under an issue line that names the test, and on a listed case that has them.
+- `EveryOrderDifferenceIsListed`, `EveryLayerAndRouteDifferenceIsListed` and `EveryPlacementDifferenceIsListed` do
+  the same for the cases whose order, layers or routes, and boxes, differ, with `Fixtures/elk-order.txt`,
+  `elk-layers-and-bends.txt` and `elk-placement.txt`.
+
+The drawing is held by `ElkDrawingTests` and by the ledgers at L3 and `corpus/l4` at L4.
+
+`ElkLayoutComparer.Score` keeps the measures with tolerances for the dagre port and Mermaider's Sugiyama, which do not
+port ELK: each box must overlap ELK's by `MinOverlap`, 0.8, with the canvas within `CanvasTolerance`, 5%, and each edge
+must have ELK's number of bends, with points on a straight run within `Epsilon`, 0.01. A box that overlaps ELK's by 80%
+can be 10 units off, which is why the engine is not scored so.
 
 **Stage fixtures from ELK's log.** elkjs returns ELK's log when `layout` is called with `{ logging: true }`: the
 processors that ran, each layer's order and each port list after `SortByInputModelProcessor`, and the sizes of the
@@ -604,22 +615,17 @@ their rounding are exact there. A margin held for a self loop can still miss ELK
 
 **Tightening.** Each row of the rollout scores its stage exactly, with `==`, on the cases its target names. A case its
 stage cannot yet match is listed in `Fixtures/rrk-exact.txt` under its issue, and the test fails when a listed case
-becomes exact, as the other lists do. Row 29 switches `ElkLayoutComparer`'s boxes and bends measures to "Same numbers"
-for the engine, keeps the overlap and bend measures for the dagre port and Mermaider's Sugiyama, and leaves only listed
-cases.
-
-The switch needs "Same numbers" on 90% of the layered calls, not all of them, as the owner decided on 2026-12-12. STM
-draws with the new engine once it reaches 90%, and later pull requests clear the listed calls under their issues.
+becomes exact, as the other lists do. Later pull requests clear the listed calls under their issues.
 
 ## Rollout
 
 Each row is one pull request of up to about 800 changed lines, tests included. Rows 1 to 4 build the model, the
 fixtures and the driver that every stage uses. From row 5, each stage is built and scored with the stages before it held
-at ELK's state from the logs and the recordings, as `ElkEngineEntries` does today, so rows whose "Depends on" is met can
-run in parallel. The stage rows are ordered by the cases they clear: of the current engine's 130 differences on the
-committed recordings, 61 are first by boxes, 38 by order, 17 by layers and 14 by bends, and elk-port.md's 313 over the
-third-party cases too rank in the same order. So placement comes first, then ordering, layering and routing. Nested
-graphs, separate runs, `elk.box` and the budget follow, and the last row switches STM over.
+at ELK's state from the logs and the recordings, as `ElkEngineEntries` did for the current engine, so rows whose
+"Depends on" is met can run in parallel. The stage rows are ordered by the cases they clear: of the current engine's 130
+differences on the committed recordings, 61 are first by boxes, 38 by order, 17 by layers and 14 by bends, and
+elk-port.md's 313 over the third-party cases too rank in the same order. So placement comes first, then ordering,
+layering and routing. Nested graphs, separate runs, `elk.box` and the budget follow, and the last row switches STM over.
 
 "Flat calls" are the recorded calls without a container, and "nested calls" the others. A share is of the calls a
 measure applies to, over all seven types, as `mise run baseline` counts them. Each row names the ELK classes it follows
@@ -809,3 +815,26 @@ randomized tries with their crossing counts take most of the layout. `nodes-100`
 scratch, from the model order sort of its one layer. Every other row, `graph-1000` and the three recorded flowcharts
 without a reused scratch among them, is within the dagre port's time. The ratios are those of two runs on a shared
 macOS machine, the larger of the two for each row, and CI's `benchmarks` job judges them on its own runner.
+
+Row 29 met its target: `LayeredEngine.Run` runs the new engine whole through `RrkLayered.Run`, and 3,057 of the 3,059
+layered calls, third-party cases included, have ELK's numbers, 99.9%. The other 2 ask for `elk.rectpacking`, which the
+port leaves out, as [elk.box and elk.rectpacking](#elkbox-and-elkrectpacking) says: `agentflow/docs-agentflow-012`
+under #687, and the flowchart nightly case of `elk.rectpacking` out of scope. `rrk-exact.txt` lists them for
+`ElkEngineTests`, which holds the share to 90% and every other case to ELK's numbers. The folder `Layered` keeps only
+the public shape, `LayeredEngine`, `LayeredInput` and `LayeredLayout`. Its stages, `LayeredScratch`, `RrkBoxRuns`,
+`ElkEngineEntries`, `NestedOrderSpikes`, `LayeredHandles` and their tests are deleted. `ElkLayoutComparer.ScoreExact`
+scores the engine's boxes and bends as "Same numbers", the boxes measure on every node and label box and the bends
+measure on every route's points, and `Score` keeps the overlap and bend measures for the dagre port and Mermaider's
+Sugiyama. `elk-order.txt` lists no case, and `elk-layers-and-bends.txt` and `elk-placement.txt` the `elk.rectpacking`
+calls. The glue refuses with `LayeredException` the input `LayeredGraph.Build` refused, fills `RrkGraph` from an
+explicit stack, so that a tree 2,500 containers deep takes no deep stack, and turns an `InvalidOperationException` of
+the engine, a part of ELK the port does not have, into a `LayeredException`. The engine calls the render's
+`LayoutCheck` between two processors and on every 1,024th iteration of P3's sweep through
+`RrkScratch.StartChecking`, which changes no number. The ledgers lose every entry the current engine's layout caused.
+They gain two requirement cases under #727, which fail L3 when drawn from ELK's recorded result too. Of the issues of
+[today's differences](#todays-differences-as-elks-source-explains-them), #418, #436, #452, #584 and #590 have no case
+left. #602 keeps six shape theme flowcharts. Their layout is ELK's on the recorded input, and their drawing from
+ELK's recorded result passes, but STM's drawing misses an edge's box. So the cause is in the input STM gives the
+engine, which `ElkInputTests` holds only to its tolerance. It was not traced. #643 keeps its four class cases, which have no layered call the
+recordings hold, as mermaid.js repeats a node id in them, and whose leaf `FlowchartElk.EngineInput` gives no graph
+options, so the class is not sized round its label.

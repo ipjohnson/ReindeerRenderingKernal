@@ -15,28 +15,51 @@ internal static class RrkLayered
 	/// <summary>
 	/// Lays out <paramref name="input"/> with the new engine whole: each layout run in <c>RecursiveGraphLayoutEngine</c>'s
 	/// order, a run of <c>elk.box</c> by <see cref="BoxLayoutProvider"/> and every other by
-	/// <see cref="LayeredLayoutProvider"/>. The result is the same with and without <paramref name="scratch"/>.
+	/// <see cref="LayeredLayoutProvider"/>. The result is the same with and without <paramref name="scratch"/> and
+	/// <paramref name="check"/>.
 	/// </summary>
 	/// <param name="scratch">
 	/// The caller's buffers, whose <see cref="RrkBuffers"/> the engine reuses, or null for new ones. One instance serves
 	/// one layout at a time.
 	/// </param>
-	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null)
+	/// <param name="check">
+	/// Called on every <see cref="RrkScratch.CheckInterval"/>th iteration of the crossing minimiser's loops and between
+	/// two processors, so that its callback can stop the layout by throwing. Null for none.
+	/// </param>
+	/// <exception cref="LayeredException">
+	/// A node id or an edge id repeats, a node appears twice in the tree, a size is negative or not finite, the root or a
+	/// node with children has no graph options, an edge ends on a node the graph lacks, or the graph needs a part of ELK
+	/// the port does not have.
+	/// </exception>
+	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null, LayoutCheck? check = null)
 	{
 		var buffers = scratch?.Rrk;
 		var rrk = buffers?.Scratch ?? new RrkScratch();
 		var nodes = buffers?.Nodes ?? [];
 		var index = buffers?.Index ?? new Dictionary<string, int>(StringComparer.Ordinal);
 		var graph = rrk.Graph;
-		Fill(graph, input, nodes, index);
-		var runs = graph.LayoutRuns();
-		for (var i = 0; i < runs; i++)
+		Fill(graph, input, nodes, index, buffers?.Pending ?? []);
+		if (check is not null && check != LayoutCheck.None)
+			rrk.StartChecking(check.Now);
+		try
 		{
-			var run = graph.Run(i);
-			if (graph.IsBox(run))
-				rrk.Box.Layout(run);
-			else
-				LayeredLayoutProvider.Layout(rrk, run);
+			var runs = graph.LayoutRuns();
+			for (var i = 0; i < runs; i++)
+			{
+				var run = graph.Run(i);
+				if (graph.IsBox(run))
+					rrk.Box.Layout(run);
+				else
+					LayeredLayoutProvider.Layout(rrk, run);
+			}
+		}
+		catch (InvalidOperationException e)
+		{
+			throw new LayeredException($"The layered engine does not lay out this graph: {e.Message}", e);
+		}
+		finally
+		{
+			rrk.StopChecking();
 		}
 
 		return Layout(graph, nodes, input);
@@ -47,18 +70,29 @@ internal static class RrkLayered
 	/// <paramref name="nodes"/> gets each node of the input at its id in the graph.
 	/// </summary>
 	public static void Fill(RrkGraph graph, LayeredInput input, List<LayeredNode> nodes) =>
-		Fill(graph, input, nodes, new Dictionary<string, int>(StringComparer.Ordinal));
+		Fill(graph, input, nodes, new Dictionary<string, int>(StringComparer.Ordinal), []);
 
 	/// <summary>
 	/// Fills <paramref name="graph"/> as <see cref="Fill(RrkGraph, LayeredInput, List{LayeredNode})"/> does, with
-	/// <paramref name="index"/>, which it empties first, from each node's id to its id in the graph.
+	/// <paramref name="index"/>, which it empties first, from each node's id to its id in the graph, and
+	/// <paramref name="pending"/>, the nodes it has yet to add, so that a deep tree takes no deep stack.
 	/// </summary>
-	public static void Fill(RrkGraph graph, LayeredInput input, List<LayeredNode> nodes, Dictionary<string, int> index)
+	/// <exception cref="LayeredException">The input is one <see cref="Run"/> refuses.</exception>
+	public static void Fill(RrkGraph graph, LayeredInput input, List<LayeredNode> nodes, Dictionary<string, int> index, Stack<(LayeredNode Node, int Parent)> pending)
 	{
 		graph.Reset();
 		nodes.Clear();
 		index.Clear();
-		AddNode(graph, input.Root, -1, nodes, index);
+		pending.Clear();
+		pending.Push((input.Root, -1));
+		while (pending.Count > 0)
+		{
+			var (node, parent) = pending.Pop();
+			var id = AddNode(graph, node, parent, nodes, index);
+			var children = node.Children;
+			for (var i = children.Count - 1; i >= 0; i--)
+				pending.Push((children[i], id));
+		}
 
 		// Mermaid sets considerModelOrder.strategy NODES_AND_EDGES and unnecessaryBendpoints on the root alone.
 		graph.SetConsiderModelOrder(0, true);
@@ -66,7 +100,9 @@ internal static class RrkLayered
 
 		foreach (var edge in input.Edges)
 		{
-			graph.AddEdge(index[edge.Source], index[edge.Target]);
+			if (!index.TryGetValue(edge.Source, out var source) || !index.TryGetValue(edge.Target, out var target))
+				throw new LayeredException($"The edge '{edge.Id}' ends on a node the graph lacks.");
+			graph.AddEdge(source, target);
 			foreach (var label in edge.Labels)
 			{
 				var placement = label.Placement switch
@@ -88,6 +124,7 @@ internal static class RrkLayered
 	/// and every edge's section and label boxes relative to the node that contains it. An edge without a section has no
 	/// points.
 	/// </summary>
+	/// <exception cref="LayeredException">Two edges of the input have one id.</exception>
 	public static LayeredLayout Layout(RrkGraph graph, IReadOnlyList<LayeredNode> nodes, LayeredInput input)
 	{
 		var boxes = new Dictionary<string, LayeredBox>(nodes.Count, StringComparer.Ordinal);
@@ -112,7 +149,8 @@ internal static class RrkLayered
 			}
 
 			var container = graph.Container(edge);
-			routes.TryAdd(input.Edges[edge].Id, new LayeredRoute(container < 0 ? "" : nodes[container].Id, points, labels));
+			if (!routes.TryAdd(input.Edges[edge].Id, new LayeredRoute(container < 0 ? "" : nodes[container].Id, points, labels)))
+				throw new LayeredException($"Two edges have the id '{input.Edges[edge].Id}'.");
 		}
 
 		return new LayeredLayout(boxes, routes);
@@ -137,11 +175,23 @@ internal static class RrkLayered
 		return bits;
 	}
 
-	private static void AddNode(RrkGraph graph, LayeredNode node, int parent, List<LayeredNode> nodes, Dictionary<string, int> index)
+	private static int AddNode(RrkGraph graph, LayeredNode node, int parent, List<LayeredNode> nodes, Dictionary<string, int> index)
 	{
+		if (index.TryGetValue(node.Id, out var other))
+		{
+			throw new LayeredException(ReferenceEquals(nodes[other], node)
+				? $"The node '{node.Id}' appears twice in the tree."
+				: $"Two nodes have the id '{node.Id}'.");
+		}
+
+		if (!double.IsFinite(node.Width) || !double.IsFinite(node.Height) || node.Width < 0 || node.Height < 0)
+			throw new LayeredException($"The node '{node.Id}' has the size {node.Width} x {node.Height}.");
+		if ((parent < 0 || node.Children.Count > 0) && node.Graph is null)
+			throw new LayeredException($"The node '{node.Id}' is the root or has children, and has no graph options.");
+
 		var id = graph.AddNode(parent, node.Width, node.Height);
 		nodes.Add(node);
-		index.TryAdd(node.Id, id);
+		index.Add(node.Id, id);
 		graph.SetFirstLayer(id, node.FirstLayer);
 		graph.SetCenterPorts(id, node.CenterPorts);
 		if (node.Graph is { } options)
@@ -182,7 +232,6 @@ internal static class RrkLayered
 			}
 		}
 
-		foreach (var child in node.Children)
-			AddNode(graph, child, id, nodes, index);
+		return id;
 	}
 }

@@ -4,6 +4,11 @@ On 2026-12-10 the owner decided that the engine is ported from ELK, into the pac
 the rules of [elk-port.md](elk-port.md). From that date the engine follows ELK's source. The statements below that no
 part of the design comes from ELK's source, or that no ELK source was read, describe the work before that date.
 
+Row 29 of [the port's rollout](elk-port-design.md#rollout) deleted the engine this document designs: its stages in the
+folder `Layered`, `ElkEngineEntries` and their tests. STM draws with the port of ELK in the folder `Rrk`, and
+[elk-port-design.md](elk-port-design.md) is its design. This document keeps the measures, the options in scope and the
+history of the stages, and its statements about the stages' files describe the code before that row.
+
 This is the design of the layered layout library of ipjohnson/SplashTheMusical#25, from issue #231. The library
 reproduces the layouts mermaid.js 12.3.0 gets from ELK. It was written under the clean-room rules that
 [elk-port.md](elk-port.md) replaced, and no part of this design comes from ELK's source. The owner approves it in the
@@ -1313,7 +1318,7 @@ counted once both have warmed up, with `GC.GetAllocatedBytesForCurrentThread`.
 
 Since row 28 of [the port's rollout](elk-port-design.md#rollout), the engine the budget measures is the new engine of
 the folder `Rrk`, whole, through `RrkLayered.Run` with the `RrkBuffers` that a `DagreScratch` holds in its engine slot.
-The rest of this section describes the current engine of the folder `Layered`, which row 29 deletes.
+The rest of this section describes the engine of the folder `Layered` that row 29 deleted.
 
 The graphs are those of `LayoutCases` in `tests/SplashTheMusical.Benchmarks.Layouts`: the seeded graphs of
 `DagreGraphs.Flowchart` of 2, 3, 4, 5, 10, 100 and 1,000 nodes, their nodes without their edges, and the calls mermaid.js

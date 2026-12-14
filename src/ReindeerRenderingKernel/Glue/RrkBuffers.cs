@@ -6,8 +6,7 @@ namespace SplashTheMusical.Layout.Rrk;
 
 /// <summary>
 /// The new engine's buffers in a <see cref="DagreScratch"/>'s engine slot: its <see cref="RrkScratch"/>, and the input's
-/// nodes and their index that <see cref="RrkLayered.Run"/> fills. They are an object of their own, not fields of the
-/// current engine's <see cref="LayeredScratch"/>, so a render that makes that one again pays nothing for them.
+/// nodes and their index that <see cref="RrkLayered.Run"/> fills.
 /// </summary>
 internal sealed class RrkBuffers : IEngineScratch
 {
@@ -19,7 +18,10 @@ internal sealed class RrkBuffers : IEngineScratch
 	/// <summary>Each node's id in <see cref="RrkScratch.Graph"/> by its id in the input.</summary>
 	public readonly Dictionary<string, int> Index = new(StringComparer.Ordinal);
 
-	public long Size => Nodes.Capacity + Index.EnsureCapacity(0);
+	/// <summary>The nodes <see cref="RrkLayered.Fill(RrkGraph, LayeredInput, List{LayeredNode}, Dictionary{string, int}, Stack{ValueTuple{LayeredNode, int}})"/> has yet to add.</summary>
+	public readonly Stack<(LayeredNode Node, int Parent)> Pending = new();
+
+	public long Size => Nodes.Capacity + Index.EnsureCapacity(0) + Pending.EnsureCapacity(0);
 
 	public bool HoldsNoGraph => Nodes.Count == 0;
 
@@ -27,6 +29,7 @@ internal sealed class RrkBuffers : IEngineScratch
 	{
 		Nodes.Clear();
 		Index.Clear();
+		Pending.Clear();
 	}
 }
 

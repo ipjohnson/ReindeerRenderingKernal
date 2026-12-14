@@ -5,8 +5,9 @@ namespace SplashTheMusical.Tests.Layout;
 
 /// <summary>
 /// <see cref="BoxLayoutProvider"/> on small graphs whose numbers are worked out by hand from ELK's <c>placeBoxes</c>,
-/// and <see cref="LayeredEngine"/> on graphs with a box node, which it gives to <see cref="RrkBoxRuns"/>. RrkBoxTests in
-/// the conformance project holds the provider to the recordings.
+/// and <see cref="LayeredEngine"/> on graphs with a box node, whose runs <see cref="RrkLayered.Run"/> lays out in
+/// <c>RecursiveGraphLayoutEngine</c>'s order. RrkBoxTests in the conformance project holds the provider to the
+/// recordings.
 /// </summary>
 public sealed class RrkBoxTests
 {

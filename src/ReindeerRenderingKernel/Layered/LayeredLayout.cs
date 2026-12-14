@@ -22,4 +22,15 @@ internal sealed record LayeredRoute(
 	IReadOnlyList<LayeredBox> Labels);
 
 /// <summary>A graph the layered engine refuses to lay out.</summary>
-internal sealed class LayeredException(string message) : Exception(message);
+internal sealed class LayeredException : Exception
+{
+	public LayeredException(string message)
+		: base(message)
+	{
+	}
+
+	public LayeredException(string message, Exception inner)
+		: base(message, inner)
+	{
+	}
+}

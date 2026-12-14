@@ -68,10 +68,11 @@ as one module, library or package. Each lies over the ones it uses, as the .NET 
 
 - **A unit lists its folders in place.** The owner decided on 2026-12-10 that the transpiler enforces the subset where
   the code is. A unit is the folders it names, read where they are, and no code moves between projects to be
-  transpiled. A project may hold folders outside its unit: `SplashTheMusical.ReindeerRenderingKernel` holds the current
-  engine's folder `Layered`, which is not transpiled and which the port's last row deletes, and the folder `Glue`, which
-  fills `RrkGraph` from the records of `LayeredInput` and reads a `LayeredLayout` from it, because records, lists and
-  dictionaries are not in the subset yet.
+  transpiled. A project may hold folders outside its unit: `SplashTheMusical.ReindeerRenderingKernel` holds the folder
+  `Layered`, the engine's public shape of `LayeredEngine`, `LayeredInput` and `LayeredLayout`, and the folder `Glue`,
+  which fills `RrkGraph` from the records of `LayeredInput` and reads a `LayeredLayout` from it, because records, lists
+  and dictionaries are not in the subset yet. The unit `rrk` lists every folder of the project that is in the subset,
+  which is `Rrk`.
 - **The engine is a unit of its own**, because it is a derived work of ELK in every language, as
   [elk-port.md](../layered-layout/elk-port.md) says of the C#.
 - **`layout` is under the engine**, because the engine ranks with the dagre port. So the MIT code is two units, not

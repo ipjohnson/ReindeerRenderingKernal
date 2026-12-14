@@ -8,8 +8,8 @@ using SplashTheMusical.Layout.Rrk;
 namespace SplashTheMusical.Tests.Layout;
 
 /// <summary>
-/// The layered engine with a caller's <see cref="DagreScratch"/>: the same values to the bit as with new buffers, on
-/// every graph of <see cref="LayoutCases"/> up to 100 nodes, through every stage that exists.
+/// The layered engine with a caller's <see cref="DagreScratch"/>: the same numbers to the bit as with new buffers, on
+/// every graph of <see cref="LayoutCases"/> up to 100 nodes.
 /// </summary>
 public class LayeredScratchTests
 {
@@ -59,7 +59,7 @@ public class LayeredScratchTests
 		_ = LayeredEngine.Run(LayoutCases.Get("nodes-100").Layered[0], scratch);
 		var used = scratch.Size;
 
-		scratch.Layered!.Index.Count.Should().Be(101);
+		scratch.Rrk!.Index.Count.Should().Be(101);
 		scratch.HoldsNoGraph.Should().BeFalse();
 		scratch.Release();
 		scratch.HoldsNoGraph.Should().BeTrue();
@@ -90,70 +90,24 @@ public class LayeredScratchTests
 	}
 
 	[VerifyTest]
-	public void AnEngineWhoseSlotHoldsTheOthersBuffersLaysOutWithNewOnes()
+	public void AnInstanceThatKeepsNothingHasNoBuffersForTheEngine()
 	{
-		var input = LayoutCases.Get("graph-10").Layered[0];
-		var current = new DagreScratch();
-		_ = LayeredEngine.Run(input, current);
-		var fresh = new DagreScratch();
-		_ = RrkLayered.Run(input, fresh);
-
-		current.Rrk.Should().BeNull();
-		fresh.Layered.Should().BeNull();
-		RrkLayered.Run(input, current).Nodes.SequenceEqual(RrkLayered.Run(input).Nodes).Should().BeTrue();
-		LayeredEngine.Run(input, fresh).Nodes.SequenceEqual(LayeredEngine.Run(input).Nodes).Should().BeTrue();
+		DagreScratch.Unpooled().Rrk.Should().BeNull();
 	}
 
-	[VerifyTest]
-	public void AnInstanceThatKeepsNothingHasNoCollectionsForTheEngine()
-	{
-		DagreScratch.Unpooled().Layered.Should().BeNull();
-	}
-
-	/// <summary>Every value the stages write, from the build through S8 and the output.</summary>
+	/// <summary>Every number of the layout: each node's box, and each edge's container, points and label boxes.</summary>
 	private static string Dump(LayeredInput input, DagreScratch? scratch)
 	{
-		var graph = LayeredGraph.Build(input, scratch);
+		var layout = LayeredEngine.Run(input, scratch);
 		var text = new StringBuilder();
-		if (graph.Edges.Count > 0)
+		foreach (var (id, box) in layout.Nodes)
 		{
-			CycleBreaking.Run(graph);
-			Layering.Run(graph);
-			Ordering.Run(graph);
-			var geometry = Placement.Run(graph);
-			Routing.Run(graph, geometry);
-			SelfLoops.Run(graph, geometry);
-			Labels.Run(graph, geometry);
-		}
-		else
-		{
-			EdgeFreePlacement.Run(graph);
+			text.Append(CultureInfo.InvariantCulture, $"{id} {box.X:R} {box.Y:R} {box.Width:R} {box.Height:R}\n");
 		}
 
-		foreach (var node in graph.Nodes)
+		foreach (var (id, route) in layout.Edges)
 		{
-			text.Append(CultureInfo.InvariantCulture, $"{node.Id} {node.Layer} {node.Order} {node.X:R} {node.Y:R} {node.Width:R} {node.Height:R}\n");
-		}
-
-		foreach (var edge in graph.Edges)
-		{
-			text.Append(CultureInfo.InvariantCulture, $"{edge.Id} {edge.Reversed} {string.Join(',', edge.Dummies)}");
-			if (edge.Route is { } route)
-			{
-				text.Append(CultureInfo.InvariantCulture, $" {string.Join(' ', route.Points.Select(p => $"{p.X:R},{p.Y:R}"))} | {string.Join(' ', route.Labels)}");
-			}
-
-			text.Append('\n');
-		}
-
-		foreach (var layer in graph.Layers)
-		{
-			text.Append(string.Join(',', layer)).Append('\n');
-		}
-
-		foreach (var (id, box) in graph.ToLayout().Nodes)
-		{
-			text.Append(CultureInfo.InvariantCulture, $"{id} {box}\n");
+			text.Append(CultureInfo.InvariantCulture, $"{id} {route.Container} {string.Join(' ', route.Points.Select(p => $"{p.X:R},{p.Y:R}"))} | {string.Join(' ', route.Labels)}\n");
 		}
 
 		return text.ToString();

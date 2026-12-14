@@ -44,12 +44,9 @@ internal record LayeredGraphOptions(
 
 /// <summary>
 /// The options of a node whose children <c>elk.box</c> lays out in place of ELK Layered. Its
-/// <see cref="LayeredGraphOptions.Padding"/> is 15 on every side when null.
+/// <see cref="LayeredGraphOptions.Padding"/> is 15 on every side when null. <c>RrkLayered.Fill</c> copies them onto
+/// the node of <see cref="Rrk.RrkGraph"/>.
 /// </summary>
-/// <remarks>
-/// The options of <c>elk.box</c> are a record of their own, so the copies of <see cref="LayeredGraphOptions"/> that
-/// <see cref="SeparateRuns"/> makes for each run stay their size.
-/// </remarks>
 internal sealed record LayeredBoxOptions : LayeredGraphOptions
 {
 	/// <param name="graph">The options the node has besides those of <c>elk.box</c>.</param>

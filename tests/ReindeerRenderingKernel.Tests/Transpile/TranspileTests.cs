@@ -400,7 +400,10 @@ public sealed class TranspileTests
 		];
 	}
 
-	/// <summary>The new layered engine's folder. The current engine's folder Layered is not transpiled.</summary>
+	/// <summary>
+	/// The layered engine's folder, the one folder of its project in the subset. <c>Layered</c>, the engine's public
+	/// shape, and <c>Glue</c> use records, lists and dictionaries, which the subset does not have yet.
+	/// </summary>
 	private static string EngineFolder() => Path.Combine(Repository(), "src", "SplashTheMusical.ReindeerRenderingKernel", "Rrk");
 
 	private static string[] Expected() => [.. Enumerable.Range(0, TranspileProbe.Count).Select(index => $"{index} {TranspileProbe.Run(index)}")];

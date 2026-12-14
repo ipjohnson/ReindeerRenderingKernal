@@ -279,6 +279,7 @@ internal sealed class LayerSweepCrossingMinimizer
 		improved |= SweepInHierarchicalNodes(lists.Get(nodes, first), forward, firstSweep);
 		for (var i = forward ? 1 : length - 2; forward ? i < length : i >= 0; i += forward ? 1 : -1)
 		{
+			_scratch.Tick();
 			improved |= MinimizeCrossings(graph, nodes, i, forward, firstSweep && !graph.FirstTryWithInitialOrder);
 			improved |= DistributePortsWhileSweeping(graph, nodes, i, forward);
 			improved |= SweepInHierarchicalNodes(lists.Get(nodes, i), forward, firstSweep);
@@ -314,6 +315,7 @@ internal sealed class LayerSweepCrossingMinimizer
 		var improved = false;
 		for (var n = 0; n < lists.Count(layer); n++)
 		{
+			_scratch.Tick();
 			var node = lists.Get(layer, n);
 			var nested = model.NestedGraph(node);
 			if (nested >= 0 && !_graphInfoHolders[_holderOfGraph[nested]]!.DontSweepInto)

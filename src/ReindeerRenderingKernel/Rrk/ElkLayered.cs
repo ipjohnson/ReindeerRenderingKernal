@@ -333,6 +333,7 @@ internal sealed class ElkLayered
 
 	private void Process(RrkModel model, int graph, LayoutProcessor processor)
 	{
+		_scratch.CheckNow();
 		if (_tracing)
 			Record(model, graph, processor);
 		switch (processor)
