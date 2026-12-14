@@ -28,6 +28,8 @@ with its key named. The TypeScript and Dart that `tools/Transpile` writes have t
 - `tools/packages/pack.sh`: builds the NuGet, npm and pub packages into `.artifacts/packages`, each with the `Version` of
   `src/ReindeerRenderingKernel`. It installs each from its file into a scratch project, lays out a recording of `corpus`
   with it, and fails when a package misses a file, states another licence or gives a number other than C#'s.
+- `tools/benchmarks/run.sh`: times those packages and elkjs on every recording of `corpus` and writes
+  [docs/benchmarks.md](docs/benchmarks.md). CI does not run it.
 - `tests/ReindeerRenderingKernel.Tests`: the engine's unit tests and the transpiler's tests.
 - `tests/ReindeerRenderingKernel.Conformance`: the conformance tests, which lay out every recorded graph and compare the
   result with elkjs's, stage by stage and whole.
