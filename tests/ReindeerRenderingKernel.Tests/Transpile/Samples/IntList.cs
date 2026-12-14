@@ -1,4 +1,4 @@
-namespace SplashTheMusical.Tests.Transpile.Samples;
+namespace ReindeerRenderingKernel.Tests.Transpile.Samples;
 
 /// <summary>
 /// A list of ints that grows by doubling, as the engine's scratch does. Its parts are two files, and it has several

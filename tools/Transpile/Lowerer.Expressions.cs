@@ -1,8 +1,9 @@
+// SPDX-License-Identifier: MIT
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace SplashTheMusical.Transpile;
+namespace ReindeerRenderingKernel.Transpile;
 
 internal sealed partial class Lowerer
 {

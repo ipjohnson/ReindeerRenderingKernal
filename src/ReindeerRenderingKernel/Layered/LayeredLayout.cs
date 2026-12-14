@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
 
-namespace SplashTheMusical.Layout.Layered;
+namespace ReindeerRenderingKernel;
 
 /// <summary>The layered engine's result, in the shape ELK gives its result.</summary>
 /// <param name="Nodes">The box of every node, the root included, with x and y relative to the node's parent.</param>

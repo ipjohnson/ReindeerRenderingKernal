@@ -1,7 +1,6 @@
 using System.Globalization;
-using SplashTheMusical.Layout.Rrk;
 
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// The new engine's port distributors, <see cref="AbstractBarycenterPortDistributor"/> with the ranks of

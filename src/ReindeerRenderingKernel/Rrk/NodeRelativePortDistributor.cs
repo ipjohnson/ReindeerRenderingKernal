@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>NodeRelativePortDistributor</c>: the node at index <c>i</c> of a layer spreads its ports' ranks over

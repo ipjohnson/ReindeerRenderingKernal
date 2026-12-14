@@ -1,4 +1,5 @@
-namespace SplashTheMusical.Transpile;
+// SPDX-License-Identifier: MIT
+namespace ReindeerRenderingKernel.Transpile;
 
 /// <summary>
 /// Writes Dart for the VM and for ahead-of-time compilation, where an int has 64 bits: arithmetic inside
@@ -7,7 +8,7 @@ namespace SplashTheMusical.Transpile;
 /// </summary>
 internal sealed class DartEmitter : Emitter
 {
-	private const string Written = "// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.";
+	private const string Written = "// Written by tools/Transpile from C#. Do not edit.";
 
 	/// <summary>
 	/// A unit's library, <c>dart/&lt;unit&gt;.dart</c>. It holds the imports, and each type is a part of it in

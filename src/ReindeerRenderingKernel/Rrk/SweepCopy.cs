@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>SweepCopy</c>: the order of the nodes of a node order and of each node's ports, kept while the sweeps change

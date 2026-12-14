@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>EndLabelPostprocessor</c>: moves the end label cells of each normal or external port node by the node's

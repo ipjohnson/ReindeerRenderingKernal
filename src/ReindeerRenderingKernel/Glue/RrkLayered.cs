@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-using SplashTheMusical.Layout.Dagre;
-using SplashTheMusical.Layout.Layered;
 
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// The new engine's glue to the layered engine's public shape: it fills <see cref="RrkGraph"/> from a
@@ -15,12 +13,11 @@ internal static class RrkLayered
 	/// <summary>
 	/// Lays out <paramref name="input"/> with the new engine whole: each layout run in <c>RecursiveGraphLayoutEngine</c>'s
 	/// order, a run of <c>elk.box</c> by <see cref="BoxLayoutProvider"/> and every other by
-	/// <see cref="LayeredLayoutProvider"/>. The result is the same with and without <paramref name="scratch"/> and
+	/// <see cref="LayeredLayoutProvider"/>. The result is the same with and without <paramref name="buffers"/> and
 	/// <paramref name="check"/>.
 	/// </summary>
-	/// <param name="scratch">
-	/// The caller's buffers, whose <see cref="RrkBuffers"/> the engine reuses, or null for new ones. One instance serves
-	/// one layout at a time.
+	/// <param name="buffers">
+	/// The caller's buffers, which the engine reuses, or null for new ones. One instance serves one layout at a time.
 	/// </param>
 	/// <param name="check">
 	/// Called on every <see cref="RrkScratch.CheckInterval"/>th iteration of the crossing minimiser's loops and between
@@ -31,16 +28,15 @@ internal static class RrkLayered
 	/// node with children has no graph options, an edge ends on a node the graph lacks, or the graph needs a part of ELK
 	/// the port does not have.
 	/// </exception>
-	public static LayeredLayout Run(LayeredInput input, DagreScratch? scratch = null, LayoutCheck? check = null)
+	public static LayeredLayout Run(LayeredInput input, RrkBuffers? buffers = null, RrkCheck? check = null)
 	{
-		var buffers = scratch?.Rrk;
 		var rrk = buffers?.Scratch ?? new RrkScratch();
 		var nodes = buffers?.Nodes ?? [];
 		var index = buffers?.Index ?? new Dictionary<string, int>(StringComparer.Ordinal);
 		var graph = rrk.Graph;
 		Fill(graph, input, nodes, index, buffers?.Pending ?? []);
-		if (check is not null && check != LayoutCheck.None)
-			rrk.StartChecking(check.Now);
+		if (check is not null)
+			rrk.StartChecking(check);
 		try
 		{
 			var runs = graph.LayoutRuns();

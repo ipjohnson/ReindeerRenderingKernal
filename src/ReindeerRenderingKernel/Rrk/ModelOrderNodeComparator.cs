@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>ModelOrderNodeComparator</c> for the strategy <c>NODES_AND_EDGES</c>: orders the nodes of a layer by their

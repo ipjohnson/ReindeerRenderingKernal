@@ -1,6 +1,6 @@
 # Design of the layered layout engine
 
-On 2026-12-10 the owner decided that the engine is ported from ELK, into the package `SplashTheMusical.ReindeerRenderingKernel` under
+On 2026-12-10 the owner decided that the engine is ported from ELK, into the package `ReindeerRenderingKernel` under
 the rules of [elk-port.md](elk-port.md). From that date the engine follows ELK's source. The statements below that no
 part of the design comes from ELK's source, or that no ELK source was read, describe the work before that date.
 
@@ -92,7 +92,7 @@ The 4 cases of the two other algorithms are 0.2% of the recordings. Every other 
 
 ## The library
 
-The engine is `src/SplashTheMusical.ReindeerRenderingKernel/Layered`, namespace `SplashTheMusical.Layout.Layered`. Like the dagre port,
+The engine is `src/ReindeerRenderingKernel/Layered`, namespace `ReindeerRenderingKernel`. Like the dagre port,
 its types are internal and the core reaches them through `InternalsVisibleTo`. It does not reference the core and
 knows nothing of Mermaid. It takes no option strings. The core's ELK glue reads mermaid's option strings and builds the
 typed input.
@@ -146,10 +146,10 @@ internal sealed record LayeredRoute(
 	IReadOnlyList<LayeredBox> Labels);               // in the container's coordinates
 ```
 
-`LayeredEngine.Run(LayeredInput, DagreScratch?)` returns a `LayeredLayout` or throws `LayeredException` on a graph it
-refuses. A refused graph is one with an edge to a node that is not in the graph, or with a cycle of containment. It is
-deterministic and holds no state. Its caller may pass a `DagreScratch`, whose buffers the engine reuses from one call
-to the next, and the result is the same with and without one. [Cost](#cost) records the decision. It is held to the
+`LayeredEngine.Run(LayeredInput, RrkBuffers?, RrkCheck?)` returns a `LayeredLayout` or throws `LayeredException` on a
+graph it refuses. A refused graph is one with an edge to a node that is not in the graph, or with a cycle of
+containment. It is deterministic and holds no state. Its caller may pass an `RrkBuffers`, whose buffers the engine
+reuses from one call to the next, and the result is the same with and without one. [Cost](#cost) records the decision. It is held to the
 dagre port's limit: `ResourceLimits.Default.RenderDeadline` for 5,000 nodes, and to the dagre port's time and bytes on
 every graph both lay out.
 
@@ -1039,7 +1039,7 @@ recordings every approach draws what the engine draws today, because a flat grap
   kept through the sweeps, as `Ordering.PortOrder` does in the spike. `Ordering`'s count of the kept order counts each
   link at its port's place on a node with fixed ends, as `Ordering.Offsets` ranks the ports, with the accumulator tree
   of Barth, Jünger and Mutzel (2004) over a slot per port rather than the spike's count pair by pair. It touches
-  `SeparateRuns.cs` and `Ordering.cs`, tests in `tests/SplashTheMusical.Tests/Layout`, this section, and the
+  `SeparateRuns.cs` and `Ordering.cs`, tests in `tests/ReindeerRenderingKernel.Tests/Layout`, this section, and the
   `Fixtures/elk-*.txt` entries, ledgers and `corpus/l4` outcomes of the recordings it changes. Its size is m, about
   300 to 500 changed lines, the most of them tests. The trigger keeps the second pass to graphs with such ports and
   must be scored against H's numbers, which run the second pass on every nested graph.

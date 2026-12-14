@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-using SplashTheMusical.Common;
 
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>Spacings</c>: which spacing option separates two nodes by their <see cref="NodeType"/>s, horizontally across

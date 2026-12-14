@@ -1,4 +1,4 @@
-namespace SplashTheMusical.Tests.Transpile.Samples;
+namespace ReindeerRenderingKernel.Tests.Transpile.Samples;
 
 /// <summary>Infinities, NaN, Math.Ceiling and Math.Sign, and tables that are static readonly arrays of constants.</summary>
 internal static class Extremes

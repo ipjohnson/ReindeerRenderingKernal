@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-using SplashTheMusical.Common;
 
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>BKAligner</c>: groups the nodes of one layout of <see cref="BKNodePlacer"/> into blocks that are drawn

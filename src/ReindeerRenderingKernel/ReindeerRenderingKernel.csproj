@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>A layered graph layout engine derived from the layered algorithm of the Eclipse Layout Kernel (ELK), giving the numbers elkjs gives.</Description>
+    <PackageTags>graph;layout;layered;elk;aot</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ReindeerRenderingKernel.Tests" />
+  </ItemGroup>
+</Project>

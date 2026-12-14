@@ -1,4 +1,5 @@
-namespace SplashTheMusical.Common;
+// SPDX-License-Identifier: MIT
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// The generator of <c>java.util.Random</c>, from the algorithm its documentation gives. The seed's 48 bits are two

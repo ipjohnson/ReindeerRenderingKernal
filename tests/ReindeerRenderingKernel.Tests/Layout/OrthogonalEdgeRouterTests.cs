@@ -1,7 +1,4 @@
-using SplashTheMusical.Common;
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// <see cref="OrthogonalEdgeRouter"/>'s places of the layers and widths of the gaps, and the routing directions of

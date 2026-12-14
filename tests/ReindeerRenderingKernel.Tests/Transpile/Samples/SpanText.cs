@@ -1,4 +1,4 @@
-namespace SplashTheMusical.Tests.Transpile.Samples;
+namespace ReindeerRenderingKernel.Tests.Transpile.Samples;
 
 /// <summary>Span idioms of STM's parsers and writers, as a sample the transpiler's tests run in every target.</summary>
 internal static class SpanText

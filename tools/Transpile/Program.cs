@@ -1,8 +1,9 @@
-using SplashTheMusical.Transpile;
+// SPDX-License-Identifier: MIT
+using ReindeerRenderingKernel.Transpile;
 
 if (args.Length < 2)
 {
-	Console.Error.WriteLine("usage: SplashTheMusical.Transpile <output folder> <unit>[:<used unit>,...]=<folder>[,<folder>...] ...");
+	Console.Error.WriteLine("usage: ReindeerRenderingKernel.Transpile <output folder> <unit>[:<used unit>,...]=<folder>[,<folder>...] ...");
 	return 2;
 }
 

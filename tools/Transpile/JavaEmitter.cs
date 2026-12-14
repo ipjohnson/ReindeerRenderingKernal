@@ -1,4 +1,5 @@
-namespace SplashTheMusical.Transpile;
+// SPDX-License-Identifier: MIT
+namespace ReindeerRenderingKernel.Transpile;
 
 /// <summary>
 /// Writes Java. Its int wraps and its char is a UTF-16 unit, as C#'s are, so arithmetic is written as it stands. A
@@ -9,14 +10,14 @@ internal sealed class JavaEmitter : Emitter
 {
 	protected override void Header(Module module)
 	{
-		Line("// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.");
-		Line($"package stm.{module.Unit};");
+		Line("// Written by tools/Transpile from C#. Do not edit.");
+		Line($"package {module.Unit};");
 		Line();
-		Line("import stm.runtime.StmRuntime;");
+		Line("import runtime.StmRuntime;");
 		foreach (var import in module.Imports.Where(import => import.Unit != module.Unit))
 		{
 			foreach (var type in import.Types)
-				Line($"import stm.{import.Unit}.{type};");
+				Line($"import {import.Unit}.{type};");
 		}
 	}
 

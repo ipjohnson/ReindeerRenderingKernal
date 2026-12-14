@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-using SplashTheMusical.Common;
 
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>intermediate.loops.routing.RoutingDirector</c>: picks the leftmost and rightmost port of each hyper loop of

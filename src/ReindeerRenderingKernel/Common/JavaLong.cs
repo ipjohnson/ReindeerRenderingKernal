@@ -1,4 +1,5 @@
-namespace SplashTheMusical.Common;
+// SPDX-License-Identifier: MIT
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// A Java <c>long</c> as its two halves of 32 bits, because TypeScript and Dart on the web have no 64-bit integer. Its

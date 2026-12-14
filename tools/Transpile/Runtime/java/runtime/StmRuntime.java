@@ -1,5 +1,6 @@
-// The hand-written part of the Java target. tools/SplashTheMusical.Transpile copies it beside what it writes.
-package stm.runtime;
+// SPDX-License-Identifier: MIT
+// The hand-written part of the Java target. tools/Transpile copies it beside what it writes.
+package runtime;
 
 public final class StmRuntime {
 	public static final char[] EMPTY_U16 = new char[0];

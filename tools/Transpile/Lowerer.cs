@@ -1,8 +1,9 @@
+// SPDX-License-Identifier: MIT
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace SplashTheMusical.Transpile;
+namespace ReindeerRenderingKernel.Transpile;
 
 /// <summary>
 /// The front end: reads C# with Roslyn's semantic model and lowers it to the tree of Ir.cs. A construct it has no

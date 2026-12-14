@@ -1,7 +1,4 @@
-using SplashTheMusical.Common;
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// The new engine's <see cref="HierarchicalPortOrthogonalEdgeRouter"/> on small graphs worked out by hand from ELK's

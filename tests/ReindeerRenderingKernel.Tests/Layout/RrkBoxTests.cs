@@ -1,7 +1,4 @@
-using SplashTheMusical.Layout.Layered;
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// <see cref="BoxLayoutProvider"/> on small graphs whose numbers are worked out by hand from ELK's <c>placeBoxes</c>,

@@ -1,6 +1,4 @@
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// <see cref="RrkModel.Reverse"/>, <see cref="DepthFirstCycleBreaker"/>, <see cref="EdgeAndLayerConstraintEdgeReverser"/>,

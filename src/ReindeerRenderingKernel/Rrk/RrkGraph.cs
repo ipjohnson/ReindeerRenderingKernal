@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's graph of <c>ElkNode</c>, <c>ElkEdge</c> and <c>ElkLabel</c> as mermaid gives it to elkjs, with the layout options

@@ -1,6 +1,4 @@
-using SplashTheMusical.Common;
-
-namespace SplashTheMusical.Tests.Transpile.Samples;
+namespace ReindeerRenderingKernel.Tests.Transpile.Samples;
 
 /// <summary>A stable merge sort over spans with a comparer, the shape the layered engine sorts with.</summary>
 internal static class SampleSort

@@ -1,4 +1,4 @@
-namespace SplashTheMusical.Tests.Transpile.Samples;
+namespace ReindeerRenderingKernel.Tests.Transpile.Samples;
 
 /// <summary>A lexer in the shape of STM's: a ref struct over the source that hands out each word as a slice.</summary>
 internal ref struct WordReader

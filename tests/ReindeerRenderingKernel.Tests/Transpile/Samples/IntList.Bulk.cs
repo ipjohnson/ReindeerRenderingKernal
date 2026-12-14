@@ -1,4 +1,4 @@
-namespace SplashTheMusical.Tests.Transpile.Samples;
+namespace ReindeerRenderingKernel.Tests.Transpile.Samples;
 
 /// <summary>The part of <see cref="IntList"/> that fills, clears and copies its array.</summary>
 internal sealed partial class IntList

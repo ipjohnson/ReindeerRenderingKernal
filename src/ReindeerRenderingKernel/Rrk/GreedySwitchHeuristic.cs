@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>GreedySwitchHeuristic</c> of the type <c>TWO_SIDED_GREEDY_SWITCH</c>: walks down the free layer and switches

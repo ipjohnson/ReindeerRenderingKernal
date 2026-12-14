@@ -1,4 +1,5 @@
-namespace SplashTheMusical.Transpile;
+// SPDX-License-Identifier: MIT
+namespace ReindeerRenderingKernel.Transpile;
 
 /// <summary>
 /// Writes TypeScript that Node runs with its types stripped, so it uses no enum, namespace or parameter property. An
@@ -9,7 +10,7 @@ internal sealed class TypeScriptEmitter : Emitter
 {
 	private string _emptyReturn = "return;";
 
-	private const string Written = "// Written by tools/SplashTheMusical.Transpile from C#. Do not edit.";
+	private const string Written = "// Written by tools/Transpile from C#. Do not edit.";
 
 	/// <summary>A unit's module, <c>ts/&lt;unit&gt;.ts</c>, which exports each type from its file <c>ts/&lt;unit&gt;/&lt;type&gt;.ts</c>.</summary>
 	public static string Index(LoweredUnit unit) => string.Join('\n', [

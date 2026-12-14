@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>The edges of ELK's <c>LEdge</c> with their bend points, and the labels of <c>LLabel</c>.</summary>
 internal sealed partial class RrkModel

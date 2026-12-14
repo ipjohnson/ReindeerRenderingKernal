@@ -1,7 +1,8 @@
+// SPDX-License-Identifier: MIT
 using System.Globalization;
 using System.Text;
 
-namespace SplashTheMusical.Transpile;
+namespace ReindeerRenderingKernel.Transpile;
 
 /// <summary>What the three emitters share: statements, and the expressions every target writes the same way.</summary>
 internal abstract class Emitter

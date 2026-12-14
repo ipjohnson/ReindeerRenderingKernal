@@ -1,6 +1,4 @@
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// The new engine's centre label processors on hand-built layered graphs: <see cref="LabelDummySwitcher"/>,

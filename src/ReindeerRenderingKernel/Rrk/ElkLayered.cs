@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>What <see cref="ElkLayered.Observe"/> calls after each processor, with its graph.</summary>
 internal delegate void ProcessorObserver(int graph, LayoutProcessor processor);

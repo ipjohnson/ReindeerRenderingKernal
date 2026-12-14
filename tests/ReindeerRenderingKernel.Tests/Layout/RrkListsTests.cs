@@ -1,7 +1,6 @@
 using CsCheck;
-using SplashTheMusical.Layout.Rrk;
 
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 public sealed class RrkListsTests
 {

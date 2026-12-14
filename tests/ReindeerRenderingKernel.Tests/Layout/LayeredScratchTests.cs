@@ -1,37 +1,29 @@
 using System.Globalization;
 using System.Text;
-using SplashTheMusical.Benchmarks;
-using SplashTheMusical.Layout.Dagre;
-using SplashTheMusical.Layout.Layered;
-using SplashTheMusical.Layout.Rrk;
 
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
-/// The layered engine with a caller's <see cref="DagreScratch"/>: the same numbers to the bit as with new buffers, on
-/// every graph of <see cref="LayoutCases"/> up to 100 nodes.
+/// The layered engine with a caller's <see cref="RrkBuffers"/> and <see cref="RrkCheck"/>: the same numbers to the bit
+/// as with new buffers and no check, on every graph of <see cref="LayeredGraphs"/> up to 100 nodes.
 /// </summary>
 public class LayeredScratchTests
 {
-	private static readonly string[] Cases = [.. LayoutCases.Names.Where(n => n is not "graph-1000")];
-
 	[VerifyTest]
-	public void GivesTheSameValuesWithNewBuffersAndWithAScratchEveryCaseShares()
+	public void GivesTheSameValuesWithNewBuffersAndWithBuffersEveryCaseShares()
 	{
-		var shared = new DagreScratch();
+		var shared = new RrkBuffers();
 		var problems = new List<string>();
 		foreach (var pass in new[] { 1, 2 })
 		{
-			foreach (var name in Cases)
+			foreach (var name in LayeredGraphs.Names)
 			{
-				foreach (var input in LayoutCases.Get(name).Layered)
+				var input = LayeredGraphs.Get(name);
+				var expected = Dump(input, null);
+				var actual = Dump(input, shared);
+				if (actual != expected)
 				{
-					var expected = Dump(input, null);
-					var actual = Dump(input, shared);
-					if (actual != expected)
-					{
-						problems.Add($"{name}, pass {pass}:\n{expected}\n---\n{actual}");
-					}
+					problems.Add($"{name}, pass {pass}:\n{expected}\n---\n{actual}");
 				}
 			}
 		}
@@ -40,65 +32,92 @@ public class LayeredScratchTests
 	}
 
 	[VerifyTest]
-	public void LaysOutAGraphWithoutEdgesTheSameWithAndWithoutAScratch()
+	public void LaysOutAGraphWithoutEdgesTheSameWithAndWithoutBuffers()
 	{
-		var scratch = new DagreScratch();
-		foreach (var size in LayoutCases.EdgelessSizes)
+		var buffers = new RrkBuffers();
+		foreach (var size in LayeredGraphs.Sizes)
 		{
-			var input = LayoutCases.Get("nodes-" + size.ToString(CultureInfo.InvariantCulture)).Layered[0];
+			var input = LayeredGraphs.Get("nodes-" + size.ToString(CultureInfo.InvariantCulture));
 			var expected = LayeredEngine.Run(input);
-			var actual = LayeredEngine.Run(input, scratch);
+			var actual = LayeredEngine.Run(input, buffers);
 			actual.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
 		}
 	}
 
 	[VerifyTest]
-	public void ReleaseEmptiesTheEnginesCollectionsAndClearLetsThemGo()
+	public void ReleaseEmptiesTheEnginesCollectionsAndKeepsItsScratch()
 	{
-		var scratch = new DagreScratch();
-		_ = LayeredEngine.Run(LayoutCases.Get("nodes-100").Layered[0], scratch);
-		var used = scratch.Size;
+		var buffers = new RrkBuffers();
+		_ = LayeredEngine.Run(LayeredGraphs.Get("nodes-100"), buffers);
+		var scratch = buffers.Scratch;
 
-		scratch.Rrk!.Index.Count.Should().Be(101);
-		scratch.HoldsNoGraph.Should().BeFalse();
-		scratch.Release();
-		scratch.HoldsNoGraph.Should().BeTrue();
-		scratch.Size.Should().Be(used);
-		scratch.Clear();
-		scratch.Size.Should().BeLessThan(used);
+		buffers.Index.Count.Should().Be(101);
+		buffers.Nodes.Should().HaveCount(101);
+		buffers.Release();
+		buffers.Index.Count.Should().Be(0);
+		buffers.Nodes.Should().BeEmpty();
+		buffers.Scratch.Should().BeSameAs(scratch);
 	}
 
 	[VerifyTest]
-	public void TheNewEngineKeepsItsArraysInTheScratchAndReleaseLetsGoOfTheInput()
+	public void TheEngineKeepsItsArraysInTheBuffersAndGivesTheSameLayoutAfterARelease()
 	{
-		var scratch = new DagreScratch();
-		var input = LayoutCases.Get("graph-10").Layered[0];
+		var buffers = new RrkBuffers();
+		var input = LayeredGraphs.Get("graph-10");
 		var expected = RrkLayered.Run(input);
-		var first = RrkLayered.Run(input, scratch);
-		var rrk = scratch.Rrk!.Scratch;
-		var second = RrkLayered.Run(input, scratch);
+		var first = RrkLayered.Run(input, buffers);
+		var rrk = buffers.Scratch;
+		var second = RrkLayered.Run(input, buffers);
 
-		scratch.Rrk!.Scratch.Should().BeSameAs(rrk);
-		scratch.Rrk!.Nodes.Should().HaveCount(11);
+		buffers.Scratch.Should().BeSameAs(rrk);
+		buffers.Nodes.Should().HaveCount(11);
 		first.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
 		second.Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
-		scratch.Release();
-		scratch.Rrk!.Nodes.Should().BeEmpty();
-		scratch.HoldsNoGraph.Should().BeTrue();
-		DagreScratch.Unpooled().Rrk.Should().BeNull();
-		RrkLayered.Run(input, DagreScratch.Unpooled()).Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
+		buffers.Release();
+		buffers.Nodes.Should().BeEmpty();
+		RrkLayered.Run(input, buffers).Nodes.SequenceEqual(expected.Nodes).Should().BeTrue();
 	}
 
 	[VerifyTest]
-	public void AnInstanceThatKeepsNothingHasNoBuffersForTheEngine()
+	public void ACheckThatDoesNotThrowIsCalledAndChangesNoNumber()
 	{
-		DagreScratch.Unpooled().Rrk.Should().BeNull();
+		var calls = 0;
+		var buffers = new RrkBuffers();
+		var input = LayeredGraphs.Get("graph-100");
+		var expected = Dump(input, null);
+
+		Dump(input, buffers, () => calls++).Should().Be(expected);
+		calls.Should().BeGreaterThan(0);
+	}
+
+	[VerifyTest]
+	public void ACheckThatThrowsStopsTheLayoutWithItsException()
+	{
+		var buffers = new RrkBuffers();
+		var input = LayeredGraphs.Get("graph-100");
+
+		Throws<OperationCanceledException>(() => RrkLayered.Run(input, buffers, static () => throw new OperationCanceledException()));
+	}
+
+	[VerifyTest]
+	public void TheCheckOfOneLayoutIsNotCalledInTheNextLayoutWithTheSameBuffers()
+	{
+		var calls = 0;
+		var buffers = new RrkBuffers();
+		var input = LayeredGraphs.Get("graph-100");
+		_ = RrkLayered.Run(input, buffers, () => calls++);
+		var after = calls;
+
+		_ = RrkLayered.Run(input, buffers);
+		calls.Should().Be(after);
+		Throws<OperationCanceledException>(() => RrkLayered.Run(input, buffers, static () => throw new OperationCanceledException()));
+		RrkLayered.Run(input, buffers).Nodes.SequenceEqual(RrkLayered.Run(input).Nodes).Should().BeTrue();
 	}
 
 	/// <summary>Every number of the layout: each node's box, and each edge's container, points and label boxes.</summary>
-	private static string Dump(LayeredInput input, DagreScratch? scratch)
+	private static string Dump(LayeredInput input, RrkBuffers? buffers, RrkCheck? check = null)
 	{
-		var layout = LayeredEngine.Run(input, scratch);
+		var layout = LayeredEngine.Run(input, buffers, check);
 		var text = new StringBuilder();
 		foreach (var (id, box) in layout.Nodes)
 		{

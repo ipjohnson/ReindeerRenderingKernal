@@ -1,14 +1,13 @@
 using System.Diagnostics;
-using SplashTheMusical.Common;
-using SplashTheMusical.Tests.Transpile.Probe;
-using SplashTheMusical.Transpile;
+using ReindeerRenderingKernel.Tests.Transpile.Probe;
+using ReindeerRenderingKernel.Transpile;
 
-namespace SplashTheMusical.Tests.Transpile;
+namespace ReindeerRenderingKernel.Tests.Transpile;
 
 /// <summary>
 /// Holds the transpiler of docs/transpile/subset.md: the subset's sources lower without a problem, a construct outside
 /// the subset is refused with its line and rule, and the TypeScript, Dart and Java it writes give .NET's results. The
-/// sources are four units, one over the other: layout, the new layered engine as rrk, and the tests' samples and probe.
+/// sources are three units, one over the other: rrk, the engine and its helpers, and the tests' samples and probe.
 /// </summary>
 public sealed class TranspileTests
 {
@@ -35,11 +34,11 @@ public sealed class TranspileTests
 	// The last line holds the transpiled JavaRandom to the JDK's own java.util.Random, nextLong and setSeed of a long
 	// included.
 	private const string JavaMain = """
-		package stm;
+		package main;
 
-		import stm.layout.JavaLong;
-		import stm.layout.JavaRandom;
-		import stm.probe.TranspileProbe;
+		import probe.TranspileProbe;
+		import rrk.JavaLong;
+		import rrk.JavaRandom;
 
 		public final class Main {
 			public static void main(String[] args) {
@@ -105,17 +104,17 @@ public sealed class TranspileTests
 		var result = Subset();
 
 		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-		foreach (var unit in new[] { "layout", "rrk", "samples", "probe" })
+		foreach (var unit in new[] { "rrk", "samples", "probe" })
 		{
 			result.Files.Keys.Should().Contain($"ts/{unit}.ts");
 			result.Files.Keys.Should().Contain($"dart/{unit}.dart");
 		}
 
-		result.Files.Keys.Should().Contain("java/stm/layout/JavaRandom.java");
-		result.Files.Keys.Should().Contain("java/stm/layout/StableSort.java");
-		result.Files.Keys.Should().Contain("java/stm/rrk/RrkScratch.java");
-		result.Files.Keys.Should().Contain("java/stm/samples/SpanText.java");
-		result.Files.Keys.Should().Contain("java/stm/probe/TranspileProbe.java");
+		result.Files.Keys.Should().Contain("java/rrk/JavaRandom.java");
+		result.Files.Keys.Should().Contain("java/rrk/StableSort.java");
+		result.Files.Keys.Should().Contain("java/rrk/RrkScratch.java");
+		result.Files.Keys.Should().Contain("java/samples/SpanText.java");
+		result.Files.Keys.Should().Contain("java/probe/TranspileProbe.java");
 		result.Files.Keys.Should().Contain("ts/rrk/RrkScratch.ts");
 		result.Files.Keys.Should().Contain("dart/rrk/rrk_scratch.dart");
 	}
@@ -130,14 +129,15 @@ public sealed class TranspileTests
 		var result = Transpiler.Run([source]);
 
 		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-		result.Files["ts/stm.ts"].Should().Contain("export type { Step } from './stm/Step.ts';");
-		result.Files["ts/stm.ts"].Should().Contain("export { Sample } from './stm/Sample.ts';");
-		result.Files["ts/stm/Sample.ts"].Should().Contain("import { Other } from './Other.ts';");
-		result.Files["ts/stm/Sample.ts"].Should().Contain("import { type Step } from './Step.ts';");
-		result.Files["ts/stm/Other.ts"].Should().NotContain("import { Sample }");
-		result.Files["dart/stm.dart"].Should().Contain("part 'stm/sample.dart';");
-		result.Files["dart/stm/sample.dart"].Should().Contain("part of '../stm.dart';");
-		result.Files["java/stm/stm/Sample.java"].Should().NotContain("import stm.stm.");
+		result.Files["ts/rrk.ts"].Should().Contain("export type { Step } from './rrk/Step.ts';");
+		result.Files["ts/rrk.ts"].Should().Contain("export { Sample } from './rrk/Sample.ts';");
+		result.Files["ts/rrk/Sample.ts"].Should().Contain("import { Other } from './Other.ts';");
+		result.Files["ts/rrk/Sample.ts"].Should().Contain("import { type Step } from './Step.ts';");
+		result.Files["ts/rrk/Other.ts"].Should().NotContain("import { Sample }");
+		result.Files["dart/rrk.dart"].Should().Contain("part 'rrk/sample.dart';");
+		result.Files["dart/rrk/sample.dart"].Should().Contain("part of '../rrk.dart';");
+		result.Files["java/rrk/Sample.java"].Should().Contain("package rrk;");
+		result.Files["java/rrk/Sample.java"].Should().NotContain("import rrk.");
 	}
 
 	/// <summary>
@@ -150,7 +150,7 @@ public sealed class TranspileTests
 		var path = Path.Combine(EngineFolder(), "Wide.cs");
 		var wide = new SourceFile(
 			path,
-			"// SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later\nnamespace SplashTheMusical.Layout.Rrk;\n\ninternal static class Wide\n{\n\tpublic static long Twice(long value) => value * 2;\n}\n");
+			"// SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later\nnamespace ReindeerRenderingKernel;\n\ninternal static class Wide\n{\n\tpublic static long Twice(long value) => value * 2;\n}\n");
 
 		var result = Transpiler.Run(Units(wide));
 
@@ -173,7 +173,7 @@ public sealed class TranspileTests
 		allowed.Problems.Should().BeEmpty($"{string.Join('\n', allowed.Problems)}");
 		allowed.Files["ts/above/Above.ts"].Should().Contain("import { Below } from '../below/Below.ts';");
 		allowed.Files["dart/above.dart"].Should().Contain("import 'below.dart';");
-		allowed.Files["java/stm/above/Above.java"].Should().Contain("import stm.below.Below;");
+		allowed.Files["java/above/Above.java"].Should().Contain("import below.Below;");
 		circular.Problems.Select(problem => problem.Rule).Should().Equal(["unit", "unit"]);
 		circular.Files.Should().BeEmpty();
 	}
@@ -260,9 +260,9 @@ public sealed class TranspileTests
 		var split = Transpiler.Run([new Unit("below", [], [first]), new Unit("above", ["below"], [second])]);
 
 		merged.Problems.Should().BeEmpty($"{string.Join('\n', merged.Problems)}");
-		merged.Files["ts/stm/Both.ts"].Split("export class Both").Length.Should().Be(2);
-		merged.Files["dart/stm/both.dart"].Should().Contain("static int two()");
-		merged.Files["java/stm/stm/Both.java"].Should().Contain("public static int one()");
+		merged.Files["ts/rrk/Both.ts"].Split("export class Both").Length.Should().Be(2);
+		merged.Files["dart/rrk/both.dart"].Should().Contain("static int two()");
+		merged.Files["java/rrk/Both.java"].Should().Contain("public static int one()");
 		split.Problems.Where(problem => problem.Rule == "unit").Should().NotBeEmpty($"{string.Join('\n', split.Problems)}");
 		split.Files.Should().BeEmpty();
 	}
@@ -375,36 +375,38 @@ public sealed class TranspileTests
 		var javac = JavaTool("javac");
 		var java = JavaTool("java");
 		Skip.Unless(Runs(javac, "-version") && Runs(java, "-version"), "This needs a JDK on the path or in JAVA_HOME.");
-		var folder = Emit("java", Path.Combine("stm", "Main.java"), JavaMain);
-		var sources = Directory.GetFiles(Path.Combine(folder, "stm"), "*.java", SearchOption.AllDirectories);
+		var folder = Emit("java", Path.Combine("main", "Main.java"), JavaMain);
+		var sources = Directory.GetFiles(folder, "*.java", SearchOption.AllDirectories);
 
 		Run(folder, javac, ["-Xlint:all", "-Werror", "-d", "classes", .. sources]);
-		var lines = Run(folder, java, "-cp", "classes", "stm.Main");
+		var lines = Run(folder, java, "-cp", "classes", "main.Main");
 
 		lines.Should().Equal([.. Expected(), "java.util.Random true"]);
 	}
 
 	private static TranspileResult Subset() => Transpiler.Run(Units());
 
-	/// <summary>The units of mise run transpile, each over the folders it lists in place, with more sources in the engine's.</summary>
+	/// <summary>
+	/// The unit rrk, the folders <c>Rrk</c> and <c>Common</c> with more sources in the engine's, and the tests' units over
+	/// it, each over the folders it lists in place.
+	/// </summary>
 	private static Unit[] Units(params SourceFile[] engine)
 	{
 		var repository = Repository();
-		var tests = Path.Combine(repository, "tests", "SplashTheMusical.Tests", "Transpile");
+		var tests = Path.Combine(repository, "tests", "ReindeerRenderingKernel.Tests", "Transpile");
 		return
 		[
-			new Unit("layout", [], Transpiler.Sources(Path.Combine(repository, "src", "SplashTheMusical.Common"))),
-			new Unit("rrk", ["layout"], [.. Transpiler.Sources(EngineFolder()), .. engine]),
-			new Unit("samples", ["layout"], Transpiler.Sources(Path.Combine(tests, "Samples"))),
-			new Unit("probe", ["layout", "rrk", "samples"], Transpiler.Sources(Path.Combine(tests, "Probe"))),
+			new Unit("rrk", [], [.. Transpiler.Sources(EngineFolder()), .. Transpiler.Sources(Path.Combine(repository, "src", "ReindeerRenderingKernel", "Common")), .. engine]),
+			new Unit("samples", ["rrk"], Transpiler.Sources(Path.Combine(tests, "Samples"))),
+			new Unit("probe", ["rrk", "samples"], Transpiler.Sources(Path.Combine(tests, "Probe"))),
 		];
 	}
 
 	/// <summary>
-	/// The layered engine's folder, the one folder of its project in the subset. <c>Layered</c>, the engine's public
-	/// shape, and <c>Glue</c> use records, lists and dictionaries, which the subset does not have yet.
+	/// The layered engine's folder, which with <c>Common</c> is the part of its project in the subset. <c>Layered</c>, the
+	/// engine's public shape, and <c>Glue</c> use records, lists and dictionaries, which the subset does not have yet.
 	/// </summary>
-	private static string EngineFolder() => Path.Combine(Repository(), "src", "SplashTheMusical.ReindeerRenderingKernel", "Rrk");
+	private static string EngineFolder() => Path.Combine(Repository(), "src", "ReindeerRenderingKernel", "Rrk");
 
 	private static string[] Expected() => [.. Enumerable.Range(0, TranspileProbe.Count).Select(index => $"{index} {TranspileProbe.Run(index)}")];
 
@@ -463,11 +465,11 @@ public sealed class TranspileTests
 	{
 		for (var folder = AppContext.BaseDirectory; folder is not null; folder = Path.GetDirectoryName(folder))
 		{
-			if (File.Exists(Path.Combine(folder, "SplashTheMusical.slnx")))
+			if (File.Exists(Path.Combine(folder, "ReindeerRenderingKernel.slnx")))
 				return folder;
 		}
 
-		throw new InvalidOperationException("SplashTheMusical.slnx not found above " + AppContext.BaseDirectory);
+		throw new InvalidOperationException("ReindeerRenderingKernel.slnx not found above " + AppContext.BaseDirectory);
 	}
 
 	private sealed class DocumentedRandom(int seed)

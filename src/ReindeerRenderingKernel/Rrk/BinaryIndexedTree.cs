@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>BinaryIndexedTree</c>: a Fenwick tree that counts entries at the indices 0 to <c>maxNum - 1</c> and sums the

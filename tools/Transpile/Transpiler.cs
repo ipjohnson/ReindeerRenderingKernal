@@ -1,20 +1,21 @@
+// SPDX-License-Identifier: MIT
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace SplashTheMusical.Transpile;
+namespace ReindeerRenderingKernel.Transpile;
 
 /// <summary>A C# source the transpiler reads.</summary>
 public sealed record SourceFile(string Path, string Text);
 
 /// <summary>
 /// A unit: the sources each target writes as one module, library or package, and the units it may take types from.
-/// docs/transpile/subset.md names STM's three. The units are the same in every language.
+/// docs/transpile/subset.md names this repository's. The units are the same in every language.
 /// </summary>
 public sealed record Unit(string Name, IReadOnlyList<string> Uses, IReadOnlyList<SourceFile> Sources);
 
 /// <summary>
 /// What a run gives: the problems, and when there are none each written file by its path under the output folder,
-/// such as <c>ts/layout/JavaRandom.ts</c>.
+/// such as <c>ts/rrk/JavaRandom.ts</c>.
 /// </summary>
 public sealed record TranspileResult(IReadOnlyList<Problem> Problems, IReadOnlyDictionary<string, string> Files);
 
@@ -26,8 +27,8 @@ public static class Transpiler
 {
 	private const string Usings = "global using System;\nglobal using System.Collections.Generic;\n";
 
-	/// <summary>Sources as the one unit <c>stm</c>.</summary>
-	public static TranspileResult Run(IReadOnlyList<SourceFile> sources) => Run([new Unit("stm", [], sources)]);
+	/// <summary>Sources as the one unit <c>rrk</c>.</summary>
+	public static TranspileResult Run(IReadOnlyList<SourceFile> sources) => Run([new Unit("rrk", [], sources)]);
 
 	public static TranspileResult Run(IReadOnlyList<Unit> units)
 	{
@@ -81,7 +82,7 @@ public static class Transpiler
 			{
 				files[$"ts/{unit.Unit}/{file.Identifier}.ts"] = new TypeScriptEmitter().Emit(file);
 				files[$"dart/{unit.Unit}/{DartEmitter.FileName(file.Identifier)}"] = new DartEmitter().Emit(file);
-				files[$"java/stm/{unit.Unit}/{file.Identifier}.java"] = new JavaEmitter().Emit(file);
+				files[$"java/{unit.Unit}/{file.Identifier}.java"] = new JavaEmitter().Emit(file);
 			}
 		}
 

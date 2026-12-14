@@ -1,4 +1,5 @@
-namespace SplashTheMusical.Common;
+// SPDX-License-Identifier: MIT
+namespace ReindeerRenderingKernel;
 
 /// <summary>A comparer of two ids, as <c>java.util.Comparator</c>'s <c>compare</c>.</summary>
 internal delegate int IntComparison(int left, int right);

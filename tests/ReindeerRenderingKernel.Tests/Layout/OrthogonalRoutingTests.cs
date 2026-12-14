@@ -1,7 +1,4 @@
-using SplashTheMusical.Common;
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// <see cref="OrthogonalRoutingGenerator"/> with <see cref="HyperEdgeSegments"/>, <see cref="HyperEdgeCycleDetector"/>,

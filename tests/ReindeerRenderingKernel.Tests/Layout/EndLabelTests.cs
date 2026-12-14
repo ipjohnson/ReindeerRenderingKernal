@@ -1,6 +1,4 @@
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// <see cref="EndLabelPreprocessor"/> with <see cref="RectangleStripOverlapRemover"/>, <see cref="EndLabelSorter"/>

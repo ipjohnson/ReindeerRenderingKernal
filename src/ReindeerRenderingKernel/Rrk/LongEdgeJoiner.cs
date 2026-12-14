@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>LongEdgeJoiner</c>: joins the two edges at each <see cref="NodeType.LongEdge"/> dummy into one, with the

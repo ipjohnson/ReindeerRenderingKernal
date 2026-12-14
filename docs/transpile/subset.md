@@ -1,13 +1,13 @@
 # The transpiled subset of C#
 
-STM's C# is the one source of a TypeScript, a Dart and a Java STM. `tools/SplashTheMusical.Transpile` reads C# with
+RRK's C# is the one source of a TypeScript, a Dart and a Java RRK. `tools/Transpile` reads C# with
 Roslyn and writes the three. This document is the rule for what that C# may use, and it gives the lowering of each
 construct. The owner set the direction on 2026-12-10: C# stays the source and keeps its speed, and `Span` and
 `stackalloc` are in the subset.
 
-`src/SplashTheMusical.Common` holds the helpers of the layered engine of
+`src/ReindeerRenderingKernel/Common` holds the helpers of the layered engine of
 [the ELK port's design](../layered-layout/elk-port-design.md): `JavaRandom` with `JavaLong` and the log of its draws,
-`StableSort` and `JavaMath`. The engine itself is written in the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, which holds
+`StableSort` and `JavaMath`. The engine itself is written in the folder `src/ReindeerRenderingKernel/Rrk`, which holds
 `RrkScratch`, the graph model it owns, `RrkModel` with its lists and `Spacings`, ELK's graph as mermaid gives it,
 `RrkGraph`, its import and export, `ElkGraphImporter` and `ElkGraphLayoutTransferrer`, the drivers that pick and
 run each graph's processors, `GraphConfigurator`, `AlgorithmAssembler`, `ElkLayered` and `GraphTransformer`, the
@@ -34,7 +34,7 @@ and Köpf's four layouts of `BKNodePlacer` with `NeighborhoodInformation`, `BKAl
 `EndLabelSorter` and `EndLabelPostprocessor`, and the hierarchical port processors
 `HierarchicalPortConstraintProcessor`, `HierarchicalPortDummySizeProcessor` and `HierarchicalPortPositionProcessor`
 with `InvertedPortProcessor` and `HyperedgeDummyMerger`, so far.
-`tests/SplashTheMusical.Tests/Transpile/Samples` holds span code in the shape of STM's parsers and a sample of each
+`tests/ReindeerRenderingKernel.Tests/Transpile/Samples` holds span code in the shape of SplashTheMusical's parsers and a sample of each
 construct the layered engine needs. The transpiler lowers all of them, and each target gives .NET's
 results.
 
@@ -57,35 +57,33 @@ and the output of each target equals .NET's.
 
 ## Units
 
-The owner decided on 2026-12-10 that STM is three units, the same in every language. A unit is what a target writes
-as one module, library or package. Each lies over the ones it uses, as the .NET projects do.
+RRK is one unit, the same in every language, so each language gets one package. A unit is what a target writes as one
+module, library or package. A unit lies over the ones it uses, as the .NET projects do.
 
 | Unit | C# sources | Licence | Uses |
 |---|---|---|---|
-| `layout` | `SplashTheMusical.Layout`, `SplashTheMusical.Common` | MIT | nothing |
-| `rrk` | the folder `Rrk` of `SplashTheMusical.ReindeerRenderingKernel` | `EPL-2.0 OR GPL-3.0-or-later` | `layout` |
-| `stm` | `SplashTheMusical` | MIT | `layout`, `rrk` |
+| `rrk` | the folders `Rrk` and `Common` of `src/ReindeerRenderingKernel` | `EPL-2.0 OR GPL-3.0-or-later` | nothing |
+
+The files of `Common` keep their MIT SPDX headers. The package is under ELK's licence, as the .NET package is.
 
 - **A unit lists its folders in place.** The owner decided on 2026-12-10 that the transpiler enforces the subset where
   the code is. A unit is the folders it names, read where they are, and no code moves between projects to be
-  transpiled. A project may hold folders outside its unit: `SplashTheMusical.ReindeerRenderingKernel` holds the folder
+  transpiled. A project may hold folders outside its unit: `ReindeerRenderingKernel` holds the folder
   `Layered`, the engine's public shape of `LayeredEngine`, `LayeredInput` and `LayeredLayout`, and the folder `Glue`,
   which fills `RrkGraph` from the records of `LayeredInput` and reads a `LayeredLayout` from it, because records, lists
   and dictionaries are not in the subset yet. The unit `rrk` lists every folder of the project that is in the subset,
-  which is `Rrk`.
-- **The engine is a unit of its own**, because it is a derived work of ELK in every language, as
+  which is `Rrk` and `Common`.
+- **The engine is under ELK's licence in every language**, because it is a derived work of ELK, as
   [elk-port.md](../layered-layout/elk-port.md) says of the C#.
-- **`layout` is under the engine**, because the engine ranks with the dagre port. So the MIT code is two units, not
-  one: one unit over and under `rrk` would be two packages that import each other.
 - **A unit takes types only from the units it uses**, and two units do not use each other. The transpiler refuses
   both with the rule `unit`.
 - **A type's name is its own in all the units.** The output has no namespaces, so the transpiler refuses two types of
   one name with the rule `type`, even in two namespaces.
-- **A unit is `ts/<unit>.ts`, `dart/<unit>.dart` and the Java package `stm.<unit>`.** What C# leaves `internal` is
+- **A unit is `ts/<unit>.ts`, `dart/<unit>.dart` and the Java package `<unit>`.** What C# leaves `internal` is
   `public` in Java, where another unit is another package.
 - **Each type is a file of its own in every target**, so a reviewer reads the output a type at a time, as the C#. A
   type `RrkScratch` of `rrk` is `ts/rrk/RrkScratch.ts`, `dart/rrk/rrk_scratch.dart` and
-  `java/stm/rrk/RrkScratch.java`. `ts/<unit>.ts` exports each type from its file. `dart/<unit>.dart` is the library
+  `java/rrk/RrkScratch.java`. `ts/<unit>.ts` exports each type from its file. `dart/<unit>.dart` is the library
   that holds the imports, and each type is a `part` of it, so the types share its scope. A TypeScript file imports
   each type it names from that type's file, in its unit or in one its unit uses.
 - **A static field's value names no other type of its unit**, because TypeScript loads the files of a unit in the
@@ -93,15 +91,15 @@ as one module, library or package. Each lies over the ones it uses, as the .NET 
   static fields are made. The transpiler refuses such a value with the rule `load`. A constant is folded, so it is
   not a reference.
 
-Today `layout` is `SplashTheMusical.Common` and `rrk` is the folder `Rrk`. `TranspileTests` runs them with two units of
-the tests, the samples over `layout` and the probe over the other three. Packages per language are not built yet.
+`TranspileTests` runs `rrk` with two units of the tests, the samples over `rrk` and the probe over the other two.
+Packages per language are not built yet.
 
 ## What is not transpiled
 
 A folder named `Platform` in a transpiled project is skipped. It is for what has no lowering and is written by hand in
 each language instead, such as the clock. No project has one yet.
 
-`tools/SplashTheMusical.Transpile/Runtime` is the hand-written part of each target today: the empty arrays, the copy
+`tools/Transpile/Runtime` is the hand-written part of each target today: the empty arrays, the copy
 of a string's UTF-16 units, and the arena that `stackalloc` lowers to.
 
 ## Spans
@@ -189,8 +187,8 @@ A parser makes it once for its source.
 | `double.IsNaN(d)` | `Number.isNaN(d)` | `d.isNaN` | `Double.isNaN(d)` |
 
 - **Int arithmetic wraps to 32 bits only inside `unchecked`.** Outside it the C# does not overflow, and the output is
-  plain arithmetic, which is what keeps TypeScript and Dart fast. `src/SplashTheMusical.Common` and
-  `src/SplashTheMusical.ReindeerRenderingKernel` build with `CheckForOverflowUnderflow` outside Release, so an overflow
+  plain arithmetic, which is what keeps TypeScript and Dart fast. `src/ReindeerRenderingKernel` builds
+  with `CheckForOverflowUnderflow` outside Release, so an overflow
   outside `unchecked` throws in the tests. `++` and `--` are not wrapped and stay outside `unchecked`.
 - **A cast from `double` to `int` is of a value in range.** Out of range and NaN differ between the targets.
 - **`Math` is the seven functions whose results IEEE 754 fixes**: `Floor`, `Ceiling`, `Sqrt`, `Abs`, `Min`, `Max` and
@@ -283,9 +281,9 @@ Each of these has a lowering to write here and to emit before code uses it. The 
 
 ## Refused
 
-- A static field that changes, which AGENTS.md refuses in all of STM.
+- A static field that changes, which SplashTheMusical's AGENTS.md refuses in all of its code.
 - `MemoryMarshal`, `Unsafe`, pointers, and `ref` locals and returns.
-- Reflection, `dynamic` and regex, which AGENTS.md refuses in all of STM.
+- Reflection, `dynamic` and regex, which SplashTheMusical's AGENTS.md refuses in all of its code.
 - A `Math` function outside the seven.
 
 ## What was measured, and what was not
@@ -333,9 +331,17 @@ self loop hidden first, without model order and with it, on one scratch, the fou
 - **Fills and copies allocate nothing in TypeScript**, measured on Node 22 once warm. A million rounds of `fill` and
   `arrayCopy` on typed arrays and arrays of objects, within one array and between two, ran without a scavenge.
 - **Not measured:** times, which need a quiet machine and a budget per target. Allocation in Java. Dart compiled for
-  the web, where an int is a double and `toSigned(32)` does not hold for a product. One of STM's own parsers.
+  the web, where an int is a double and `toSigned(32)` does not hold for a product. One of SplashTheMusical's own parsers.
 
 ## Running it
 
-`mise run transpile` writes the three targets to `.artifacts/transpile`, as the four units of the tests. `TranspileTests` runs each target and skips
-one whose tools are missing: a `node` of 22.6 or later, the Dart SDK, and a JDK on the path or in `JAVA_HOME`.
+This command writes the three targets to `.artifacts/transpile`, as the three units of the tests:
+
+```bash
+dotnet run --project tools/Transpile -- .artifacts/transpile \
+  rrk=src/ReindeerRenderingKernel/Rrk,src/ReindeerRenderingKernel/Common \
+  samples:rrk=tests/ReindeerRenderingKernel.Tests/Transpile/Samples \
+  probe:rrk,samples=tests/ReindeerRenderingKernel.Tests/Transpile/Probe
+```
+
+`TranspileTests` runs each target and skips one whose tools are missing: a `node` of 22.6 or later, the Dart SDK, and a JDK on the path or in `JAVA_HOME`.

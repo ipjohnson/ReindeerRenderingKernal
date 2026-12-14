@@ -1,4 +1,5 @@
-namespace SplashTheMusical.Common;
+// SPDX-License-Identifier: MIT
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// The functions of Java's <c>Math</c>, <c>Double</c> and <c>Integer</c> that ELK's layered algorithm calls, with the

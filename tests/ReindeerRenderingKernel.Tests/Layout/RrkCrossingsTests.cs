@@ -1,7 +1,6 @@
 using CsCheck;
-using SplashTheMusical.Layout.Rrk;
 
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// The new engine's crossing counters, <see cref="AllCrossingsCounter"/>, <see cref="CrossingsCounter"/> and

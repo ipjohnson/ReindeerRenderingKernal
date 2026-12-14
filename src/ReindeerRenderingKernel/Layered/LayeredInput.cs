@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
 
-namespace SplashTheMusical.Layout.Layered;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// The graph the layered engine lays out: a tree of nodes under <paramref name="Root"/> and the edges between them. The
@@ -45,7 +45,7 @@ internal record LayeredGraphOptions(
 /// <summary>
 /// The options of a node whose children <c>elk.box</c> lays out in place of ELK Layered. Its
 /// <see cref="LayeredGraphOptions.Padding"/> is 15 on every side when null. <c>RrkLayered.Fill</c> copies them onto
-/// the node of <see cref="Rrk.RrkGraph"/>.
+/// the node of <see cref="RrkGraph"/>.
 /// </summary>
 internal sealed record LayeredBoxOptions : LayeredGraphOptions
 {

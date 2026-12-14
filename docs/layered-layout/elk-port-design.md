@@ -2,7 +2,7 @@
 
 On 2026-12-10 the owner decided that STM's layered engine becomes a port of ELK, under the rules of
 [elk-port.md](elk-port.md), so that STM lays out a graph diagram exactly as mermaid.js with ELK does. The same day, at
-19:54 UTC, the owner directed that the port is a new engine written from ELK's source in the `SplashTheMusical.ReindeerRenderingKernel`
+19:54 UTC, the owner directed that the port is a new engine written from ELK's source in the `ReindeerRenderingKernel`
 project, not a patch of the current engine's stages, and that it is written in a subset of C# that can later be
 transpiled to TypeScript and Dart. This document is the design of that engine. It was written from ELK's Java source at
 the pinned version, read outside the repository, and from the recordings. None of ELK's source is committed.
@@ -447,7 +447,7 @@ drawing.
 The cost is the new engine's size, about 15,000 lines, against the 6,659 lines of the current engine. The last row
 deleted the current engine's files and their tests.
 
-The public shape stays. `LayeredEngine.Run(LayeredInput, DagreScratch?, LayoutCheck?)` returns a `LayeredLayout`, and
+The public shape stays. `LayeredEngine.Run(LayeredInput, RrkBuffers?, RrkCheck?)` returns a `LayeredLayout`, and
 `LayeredInput`, `LayeredNode`, `LayeredGraphOptions`, `LayeredEdge`, `LayeredLabel`, `LayeredLayout` and `LayeredRoute`
 keep their fields. The glue of `FlowchartElkEngine.cs` and `ElkLayeredInput.cs` builds the input as before.
 
@@ -492,16 +492,16 @@ The engine is the single source of a later TypeScript, Dart and Java engine. Wha
 The owner decided on 2026-12-10 that the transpiler holds the subset in place. There is no list of banned constructs of
 the engine's own, and no code moves to another project to be transpiled.
 
-The new engine is the folder `src/SplashTheMusical.ReindeerRenderingKernel/Rrk`, in the namespace
-`SplashTheMusical.Layout.Rrk`. `tools/SplashTheMusical.Transpile` lowers that folder as the unit `rrk`, over the unit
-`layout` that holds `SplashTheMusical.Common`. `TranspileTests` fails on a construct of the folder that the transpiler
+The new engine is the folder `src/ReindeerRenderingKernel/Rrk`, in the namespace
+`ReindeerRenderingKernel`. `tools/Transpile` lowers that folder with the folder `Common` beside it as the unit `rrk`.
+`TranspileTests` fails on a construct of the folder that the transpiler
 refuses, and names its file, its line and the rule. The project's folders `Layered`, which since the last row of the
-rollout holds only the public shape, and `Glue` are not in the unit, as they use records, lists and dictionaries. The project builds with `CheckForOverflowUnderflow` outside Release, as Common does,
+rollout holds only the public shape, and `Glue` are not in the unit, as they use records, lists and dictionaries. The project builds with `CheckForOverflowUnderflow` outside Release,
 so an `int` that overflows outside `unchecked` throws in the tests.
 
 The engine keeps these rules of its own, which the subset alone does not hold. Review holds them.
 
-- **One stable sort, `StableSort`** of `SplashTheMusical.Common`, through `RrkScratch.Sort`. It is GWT's merge sort, so
+- **One stable sort, `StableSort`** of `Common`, through `RrkScratch.Sort`. It is GWT's merge sort, so
   it asks a comparer the comparisons elkjs asks, in the same order. The engine sorts nothing another way.
 - **No iteration over a dictionary**, a set, or their keys and values, once the subset has them. A dictionary is for
   lookups, as [Iteration order](#iteration-order) says.
@@ -514,8 +514,7 @@ The engine keeps these rules of its own, which the subset alone does not hold. R
 
 ### Memory
 
-The engine reuses its memory through one object, `RrkScratch`, that `RrkBuffers` holds in a `DagreScratch`'s engine
-slot, so the caller's `MermaidBufferPool` keeps it between calls. The model is held as arrays indexed by element id: the nodes' types, layers, positions, sizes and margins in `int[]` and `double[]`, the ports and edges the
+The engine reuses its memory through one object, `RrkScratch`, that the caller's `RrkBuffers` holds between calls. The model is held as arrays indexed by element id: the nodes' types, layers, positions, sizes and margins in `int[]` and `double[]`, the ports and edges the
 same way, and each list as an `int[]` with a count. An array starts as one of the empty arrays `RrkScratch.NoInts`,
 `NoDoubles` and `NoBools`, first grows to 4, and then grows by doubling and never shrinks. An array of several values
 per element, such as a node's four margins, grows with the element arrays to their length times that number. A run

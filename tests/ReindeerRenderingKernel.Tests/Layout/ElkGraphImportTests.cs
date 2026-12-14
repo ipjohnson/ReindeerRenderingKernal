@@ -1,6 +1,4 @@
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// <see cref="RrkGraph"/>, <see cref="ElkGraphImporter"/> and <see cref="ElkGraphLayoutTransferrer"/> on one graph whose

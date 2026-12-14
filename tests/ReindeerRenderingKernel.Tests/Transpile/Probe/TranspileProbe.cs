@@ -1,13 +1,11 @@
-using SplashTheMusical.Common;
-using SplashTheMusical.Layout.Rrk;
-using SplashTheMusical.Tests.Transpile.Samples;
+using ReindeerRenderingKernel.Tests.Transpile.Samples;
 
-namespace SplashTheMusical.Tests.Transpile.Probe;
+namespace ReindeerRenderingKernel.Tests.Transpile.Probe;
 
 /// <summary>
 /// What the transpiler's tests run in .NET and in each target: every probe gives one <c>int</c>, and a target passes
-/// when it gives .NET's. It is the top unit of the tests' four, over the samples, the new engine and Common, as the core
-/// is over the engine and the layout project.
+/// when it gives .NET's. It is the top unit of the tests' three, over the samples and the unit rrk of the engine and
+/// Common.
 /// </summary>
 internal static class TranspileProbe
 {

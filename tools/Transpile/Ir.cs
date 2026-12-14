@@ -1,4 +1,5 @@
-namespace SplashTheMusical.Transpile;
+// SPDX-License-Identifier: MIT
+namespace ReindeerRenderingKernel.Transpile;
 
 /// <summary>
 /// The tree the front end lowers C# into and the three emitters print. A span is already three values here, an array,

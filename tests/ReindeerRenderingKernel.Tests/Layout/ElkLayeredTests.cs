@@ -1,6 +1,4 @@
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// <see cref="AlgorithmAssembler"/>, <see cref="GraphConfigurator"/>, <see cref="ElkLayered"/> with

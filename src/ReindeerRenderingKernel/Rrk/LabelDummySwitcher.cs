@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// ELK's <c>intermediate.LabelDummySwitcher</c> with its default strategy <c>MEDIAN_LAYER</c>, which mermaid does not

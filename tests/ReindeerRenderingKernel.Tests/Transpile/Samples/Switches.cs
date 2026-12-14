@@ -1,4 +1,4 @@
-namespace SplashTheMusical.Tests.Transpile.Samples;
+namespace ReindeerRenderingKernel.Tests.Transpile.Samples;
 
 /// <summary>The kinds of ELK's LNode that mermaid's options make. The engine's arrays hold them as ints.</summary>
 internal enum NodeKind

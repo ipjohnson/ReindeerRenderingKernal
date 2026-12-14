@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
-namespace SplashTheMusical.Layout.Rrk;
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// The model's ordered lists of ids, such as a node's ports or a layer's nodes, which ELK holds as <c>ArrayList</c>s.

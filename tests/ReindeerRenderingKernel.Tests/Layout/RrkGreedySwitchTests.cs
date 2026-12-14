@@ -1,7 +1,4 @@
-using SplashTheMusical.Common;
-using SplashTheMusical.Layout.Rrk;
-
-namespace SplashTheMusical.Tests.Layout;
+namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
 /// The new engine's two-sided greedy switch: <see cref="LayerSweepCrossingMinimizer"/> of the type

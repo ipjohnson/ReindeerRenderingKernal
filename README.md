@@ -1,2 +1,34 @@
-# ReindeerRenderingKernal
-A C# port of mermaid ELK engine
+# ReindeerRenderingKernel
+
+ReindeerRenderingKernel (RRK) is a layered graph layout engine for .NET. It is a port of the layered algorithm of the
+[Eclipse Layout Kernel](https://github.com/eclipse-elk/elk) (ELK) 0.12.1, the version the elkjs that mermaid.js uses is
+built from, and it aims to give elkjs's numbers for the graphs mermaid.js gives ELK.
+
+The engine is written in a subset of C# that `tools/Transpile` also writes as TypeScript, Dart and Java.
+[docs/transpile/subset.md](docs/transpile/subset.md) gives the subset, and
+[docs/layered-layout/elk-port-design.md](docs/layered-layout/elk-port-design.md) gives the port's design.
+
+The package `ReindeerRenderingKernel` targets .NET 10 and is AOT compatible. It has no public API yet.
+
+## Layout
+
+- `src/ReindeerRenderingKernel/Rrk`: the engine, ported from ELK's source.
+- `src/ReindeerRenderingKernel/Common`: Java's random source, arithmetic and stable sort, as the engine needs them.
+- `src/ReindeerRenderingKernel/Layered` and `Glue`: the engine's input and result, and the code that fills the engine's
+  graph from them.
+- `tools/Transpile`: the transpiler.
+- `tests/ReindeerRenderingKernel.Tests`: the engine's unit tests and the transpiler's tests.
+
+`dotnet test ReindeerRenderingKernel.slnx` builds and runs the tests. The transpiler's tests run the TypeScript, Dart
+and Java it writes when `node` 22.6 or later, the Dart SDK and a JDK are installed, and skip a target whose tools are
+missing.
+
+## License
+
+`EPL-2.0 OR GPL-3.0-or-later`, ELK's licence: the Eclipse Public License 2.0, with GPL-3.0 as a secondary licence.
+[LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md) are ELK's. The files of `src/ReindeerRenderingKernel/Common` and
+`tools/Transpile` are MIT, as their SPDX headers say, under [LICENSE-MIT.md](LICENSE-MIT.md). The package holds all
+three.
+
+The engine was written in [SplashTheMusical](https://github.com/ipjohnson/SplashTheMusical), and this repository keeps
+its history.

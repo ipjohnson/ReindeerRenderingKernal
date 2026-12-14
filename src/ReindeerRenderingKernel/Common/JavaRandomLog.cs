@@ -1,4 +1,5 @@
-namespace SplashTheMusical.Common;
+// SPDX-License-Identifier: MIT
+namespace ReindeerRenderingKernel;
 
 /// <summary>
 /// The seeds and draws of the <see cref="JavaRandom"/>s that record in it, in the order they were made, each with the
