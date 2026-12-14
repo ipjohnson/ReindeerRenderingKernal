@@ -1,0 +1,31 @@
+{
+  "name": "reindeer-rendering-kernel",
+  "version": "0.0.0",
+  "description": "A layered graph layout engine ported from the Eclipse Layout Kernel (ELK). It lays out elkjs's JSON graph and gives elkjs's numbers.",
+  "keywords": ["graph", "layout", "layered", "elk", "elkjs"],
+  "license": "EPL-2.0 OR GPL-3.0-or-later",
+  "author": "Ian Johnson",
+  "homepage": "https://github.com/ipjohnson/ReindeerRenderingKernal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ipjohnson/ReindeerRenderingKernal.git"
+  },
+  "bugs": "https://github.com/ipjohnson/ReindeerRenderingKernal/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/rrk.d.ts",
+      "default": "./dist/rrk.js"
+    }
+  },
+  "main": "./dist/rrk.js",
+  "types": "./dist/rrk.d.ts",
+  "sideEffects": false,
+  "files": ["dist", "LICENSE.md", "NOTICE.md", "LICENSE-MIT.md"],
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

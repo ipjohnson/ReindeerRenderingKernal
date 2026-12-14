@@ -76,6 +76,8 @@ not check them. `Clear` empties the builder for the next graph and keeps its arr
 
 The module `ts/rrk.ts` that `tools/Transpile` writes exports the entry of `ts/rrk/ElkLayout.ts`. It takes elkjs's
 graph as JSON gives it and writes the layout into the same objects, as the C# does.
+The npm package `reindeer-rendering-kernel` is this module built into ES modules with `.d.ts` files, so a caller of
+the package imports from `'reindeer-rendering-kernel'`.
 
 ```ts
 import { layout, layoutAsync } from './rrk.ts';
@@ -105,6 +107,8 @@ await layoutAsync(graph);
 The library `dart/rrk.dart` holds the same entry, `dart/rrk/elk_layout.dart`, over `Map<String, dynamic>`, as
 `jsonDecode` gives the graph. A map of the graph takes a `double`, so a map literal of a child is typed
 `<String, dynamic>{...}`.
+The pub package `reindeer_rendering_kernel` holds the library, and a caller imports
+`package:reindeer_rendering_kernel/reindeer_rendering_kernel.dart`.
 
 ```dart
 import 'dart:convert';
