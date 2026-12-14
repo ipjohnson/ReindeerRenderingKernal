@@ -1,0 +1,162 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source bf08dd5f157c1bb0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	invoke	root	152	45
+node	check	root	213	213
+node	conductor	root	152	45
+node	direct	root	152	45
+node	read_c	root	152	66
+node	actions	root	152	66
+node	ask	root	152	45
+node	create	root	152	45
+node	board	root	152	66
+node	checkpoint	root	152	66
+node	done	root	152	45
+node	read_d	root	152	66
+node	interactive	root	152	66
+node	socratic	root	152	45
+node	generates	root	152	45
+node	boards	root	152	45
+edge	L_invoke_check_0	root	invoke	check
+label	edge	L_invoke_check_0	0		0	0
+option	edge-label	L_invoke_check_0	0	edgeLabels.inline	true
+option	edge-label	L_invoke_check_0	0	edgeLabels.placement	CENTER
+edge	L_check_conductor_0	root	check	conductor
+label	edge	L_check_conductor_0	0	Yes	22.84375	21
+option	edge-label	L_check_conductor_0	0	edgeLabels.inline	true
+option	edge-label	L_check_conductor_0	0	edgeLabels.placement	CENTER
+edge	L_check_direct_0	root	check	direct
+label	edge	L_check_direct_0	0	No	17.90625	21
+option	edge-label	L_check_direct_0	0	edgeLabels.inline	true
+option	edge-label	L_check_direct_0	0	edgeLabels.placement	CENTER
+edge	L_conductor_read_c_0	root	conductor	read_c
+label	edge	L_conductor_read_c_0	0		0	0
+option	edge-label	L_conductor_read_c_0	0	edgeLabels.inline	true
+option	edge-label	L_conductor_read_c_0	0	edgeLabels.placement	CENTER
+edge	L_read_c_actions_0	root	read_c	actions
+label	edge	L_read_c_actions_0	0		0	0
+option	edge-label	L_read_c_actions_0	0	edgeLabels.inline	true
+option	edge-label	L_read_c_actions_0	0	edgeLabels.placement	CENTER
+edge	L_actions_ask_0	root	actions	ask
+label	edge	L_actions_ask_0	0		0	0
+option	edge-label	L_actions_ask_0	0	edgeLabels.inline	true
+option	edge-label	L_actions_ask_0	0	edgeLabels.placement	CENTER
+edge	L_actions_create_0	root	actions	create
+label	edge	L_actions_create_0	0		0	0
+option	edge-label	L_actions_create_0	0	edgeLabels.inline	true
+option	edge-label	L_actions_create_0	0	edgeLabels.placement	CENTER
+edge	L_actions_board_0	root	actions	board
+label	edge	L_actions_board_0	0		0	0
+option	edge-label	L_actions_board_0	0	edgeLabels.inline	true
+option	edge-label	L_actions_board_0	0	edgeLabels.placement	CENTER
+edge	L_actions_checkpoint_0	root	actions	checkpoint
+label	edge	L_actions_checkpoint_0	0		0	0
+option	edge-label	L_actions_checkpoint_0	0	edgeLabels.inline	true
+option	edge-label	L_actions_checkpoint_0	0	edgeLabels.placement	CENTER
+edge	L_actions_done_0	root	actions	done
+label	edge	L_actions_done_0	0		0	0
+option	edge-label	L_actions_done_0	0	edgeLabels.inline	true
+option	edge-label	L_actions_done_0	0	edgeLabels.placement	CENTER
+edge	L_direct_read_d_0	root	direct	read_d
+label	edge	L_direct_read_d_0	0		0	0
+option	edge-label	L_direct_read_d_0	0	edgeLabels.inline	true
+option	edge-label	L_direct_read_d_0	0	edgeLabels.placement	CENTER
+edge	L_read_d_interactive_0	root	read_d	interactive
+label	edge	L_read_d_interactive_0	0		0	0
+option	edge-label	L_read_d_interactive_0	0	edgeLabels.inline	true
+option	edge-label	L_read_d_interactive_0	0	edgeLabels.placement	CENTER
+edge	L_interactive_socratic_0	root	interactive	socratic
+label	edge	L_interactive_socratic_0	0		0	0
+option	edge-label	L_interactive_socratic_0	0	edgeLabels.inline	true
+option	edge-label	L_interactive_socratic_0	0	edgeLabels.placement	CENTER
+edge	L_interactive_generates_0	root	interactive	generates
+label	edge	L_interactive_generates_0	0		0	0
+option	edge-label	L_interactive_generates_0	0	edgeLabels.inline	true
+option	edge-label	L_interactive_generates_0	0	edgeLabels.placement	CENTER
+edge	L_interactive_boards_0	root	interactive	boards
+label	edge	L_interactive_boards_0	0		0	0
+option	edge-label	L_interactive_boards_0	0	edgeLabels.inline	true
+option	edge-label	L_interactive_boards_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1520	806
+place	invoke	root	780	12	152	45
+place	check	root	749.5	97	213	213
+place	conductor	root	396	411	152	45
+place	direct	root	1164	411	152	45
+place	read_c	root	396	496	152	66
+place	actions	root	396	602	152	66
+place	ask	root	12	728	152	45
+place	create	root	204	728	152	45
+place	board	root	396	728	152	66
+place	checkpoint	root	588	728	152	66
+place	done	root	780	728	152	45
+place	read_d	root	1164	496	152	66
+place	interactive	root	1164	602	152	66
+place	socratic	root	972	728	152	45
+place	generates	root	1164	728	152	45
+place	boards	root	1356	728	152	45
+route	L_invoke_check_0	root	root
+section	L_invoke_check_0	L_invoke_check_0_s0	856,57	856,97		invoke	check
+place-label	edge	L_invoke_check_0	0	0	0	0	0
+route	L_check_conductor_0	root	root
+section	L_check_conductor_0	L_check_conductor_0_s0	823.8333333333334,310	472,411	823.8333333333334,330 472,330	check	conductor
+place-label	edge	L_check_conductor_0	0	460.5	350	22.84375	21
+route	L_check_direct_0	root	root
+section	L_check_direct_0	L_check_direct_0_s0	888.1666666666667,310	1240,411	888.1666666666667,330 1240,330	check	direct
+place-label	edge	L_check_direct_0	0	1231	350	17.90625	21
+route	L_conductor_read_c_0	root	root
+section	L_conductor_read_c_0	L_conductor_read_c_0_s0	472,456	472,496		conductor	read_c
+place-label	edge	L_conductor_read_c_0	0	0	0	0	0
+route	L_read_c_actions_0	root	root
+section	L_read_c_actions_0	L_read_c_actions_0_s0	472,562	472,602		read_c	actions
+place-label	edge	L_read_c_actions_0	0	0	0	0	0
+route	L_actions_ask_0	root	root
+section	L_actions_ask_0	L_actions_ask_0_s0	428,668	88,728	428,688 88,688	actions	ask
+place-label	edge	L_actions_ask_0	0	0	0	0	0
+route	L_actions_create_0	root	root
+section	L_actions_create_0	L_actions_create_0_s0	450,668	280,728	450,708 280,708	actions	create
+place-label	edge	L_actions_create_0	0	0	0	0	0
+route	L_actions_board_0	root	root
+section	L_actions_board_0	L_actions_board_0_s0	472,668	472,728		actions	board
+place-label	edge	L_actions_board_0	0	0	0	0	0
+route	L_actions_checkpoint_0	root	root
+section	L_actions_checkpoint_0	L_actions_checkpoint_0_s0	494,668	664,728	494,708 664,708	actions	checkpoint
+place-label	edge	L_actions_checkpoint_0	0	0	0	0	0
+route	L_actions_done_0	root	root
+section	L_actions_done_0	L_actions_done_0_s0	516,668	856,728	516,688 856,688	actions	done
+place-label	edge	L_actions_done_0	0	0	0	0	0
+route	L_direct_read_d_0	root	root
+section	L_direct_read_d_0	L_direct_read_d_0_s0	1240,456	1240,496		direct	read_d
+place-label	edge	L_direct_read_d_0	0	0	0	0	0
+route	L_read_d_interactive_0	root	root
+section	L_read_d_interactive_0	L_read_d_interactive_0_s0	1240,562	1240,602		read_d	interactive
+place-label	edge	L_read_d_interactive_0	0	0	0	0	0
+route	L_interactive_socratic_0	root	root
+section	L_interactive_socratic_0	L_interactive_socratic_0_s0	1207,668	1048,728	1207,688 1048,688	interactive	socratic
+place-label	edge	L_interactive_socratic_0	0	0	0	0	0
+route	L_interactive_generates_0	root	root
+section	L_interactive_generates_0	L_interactive_generates_0_s0	1240,668	1240,728		interactive	generates
+place-label	edge	L_interactive_generates_0	0	0	0	0	0
+route	L_interactive_boards_0	root	root
+section	L_interactive_boards_0	L_interactive_boards_0_s0	1273,668	1432,728	1273,688 1432,688	interactive	boards
+place-label	edge	L_interactive_boards_0	0	0	0	0	0

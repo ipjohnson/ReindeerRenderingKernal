@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4ef3854c6274e86e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	s0	root	136	58
+node	s1	root	136	79
+node	s2	root	136	58
+node	s3	root	136	58
+node	root_start	root	14	14
+edge	edge0	root	root_start	s0
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	s0	s1
+label	edge	edge1	0	read effective rules and exact-head checks	200	42
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	s1	s2
+label	edge	edge2	0	check base, protection, required checks and conversations	200	63
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	s1	s3
+label	edge	edge3	0	check base, protection, required checks and conversations	200	63
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	444	538
+place	s0	root	154	66	136	58
+place	s1	root	154	246	136	79
+place	s2	root	44	468	136	58
+place	s3	root	264	468	136	58
+place	root_start	root	211.99999999999997	12	14	14
+route	edge0	root	root
+section	edge0	edge0_s0	221.99999999999997,26	222,66		root_start	s0
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	222,124	222,246		s0	s1
+place-label	edge	edge1	0	122	164	200	42
+route	edge2	root	root
+section	edge2	edge2_s0	202.66666666666669,325	112,468	202.66666666666669,345 112,345	s1	s2
+place-label	edge	edge2	0	12	365	200	63
+route	edge3	root	root
+section	edge3	edge3_s0	241.33333333333334,325	332,468	241.33333333333334,345 332,345	s1	s3
+place-label	edge	edge3	0	232	365	200	63

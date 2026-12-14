@@ -1,0 +1,265 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 695783c1da8eea9d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	master	root
+option	node	master		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	master		nodeSize.minimum	(335.578125, 0)
+option	node	master		spacing.baseValue	24
+option	node	master		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	master		elk.spacing.edgeEdge	20
+option	node	master		spacing.nodeNode	50
+option	node	master		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	master		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	master		elk.layered.mergeEdges	false
+option	node	master		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	master		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	master		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	master		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	master		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	master		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	master	0	wta-master (singleton) — hand-rolled N:1 multiplexer	327.578125	19
+node	ASC	master	171.328125	108
+option	node	ASC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	HH	master	152	108
+node	MAP	master	152	108
+node	MC	master	158.078125	129
+option	node	MC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	REG	master	152	171
+option	node	REG		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	HOOK	master	152	129
+node	WATCH	master	152	129
+node	CSC	master	170.53125	129
+option	node	CSC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	helper	root
+option	node	helper		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	helper		nodeSize.minimum	(531.34375, 0)
+option	node	helper		spacing.baseValue	24
+option	node	helper		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	helper		elk.spacing.edgeEdge	20
+option	node	helper		spacing.nodeNode	50
+option	node	helper		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	helper		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	helper		elk.layered.mergeEdges	false
+option	node	helper		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	helper		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	helper		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	helper		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	helper		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	helper		elk.algorithm	elk.layered
+option	node	helper		elk.direction	RIGHT
+option	node	helper		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	helper	0	wta-helper[1..N] — app.rs: ONE ~16K-line monolith (tangled, no module boundaries)	523.34375	19
+node	REACTOR	helper	152	129
+node	TUI	helper	152	66
+node	CONN	helper	152	66
+node	TAB	helper	152	87
+node	AFX	helper	173.625	87
+node	CTX	helper	152	108
+node	REC	helper	166.640625	108
+node	SESS	helper	152	66
+node	MOD	helper	190.796875	87
+node	PERM	helper	152	87
+node	WC	helper	170.53125	108
+option	node	WC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CLI	root	152	129
+option	node	CLI		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_TUI_REACTOR_0	root	TUI	REACTOR
+label	edge	L_TUI_REACTOR_0	0		0	0
+option	edge-label	L_TUI_REACTOR_0	0	edgeLabels.inline	true
+option	edge-label	L_TUI_REACTOR_0	0	edgeLabels.placement	CENTER
+edge	L_CONN_REACTOR_0	root	CONN	REACTOR
+label	edge	L_CONN_REACTOR_0	0		0	0
+option	edge-label	L_CONN_REACTOR_0	0	edgeLabels.inline	true
+option	edge-label	L_CONN_REACTOR_0	0	edgeLabels.placement	CENTER
+edge	L_TAB_REACTOR_0	root	TAB	REACTOR
+label	edge	L_TAB_REACTOR_0	0		0	0
+option	edge-label	L_TAB_REACTOR_0	0	edgeLabels.inline	true
+option	edge-label	L_TAB_REACTOR_0	0	edgeLabels.placement	CENTER
+edge	L_AFX_REACTOR_0	root	AFX	REACTOR
+label	edge	L_AFX_REACTOR_0	0		0	0
+option	edge-label	L_AFX_REACTOR_0	0	edgeLabels.inline	true
+option	edge-label	L_AFX_REACTOR_0	0	edgeLabels.placement	CENTER
+edge	L_CTX_REACTOR_0	root	CTX	REACTOR
+label	edge	L_CTX_REACTOR_0	0		0	0
+option	edge-label	L_CTX_REACTOR_0	0	edgeLabels.inline	true
+option	edge-label	L_CTX_REACTOR_0	0	edgeLabels.placement	CENTER
+edge	L_REC_REACTOR_0	root	REC	REACTOR
+label	edge	L_REC_REACTOR_0	0		0	0
+option	edge-label	L_REC_REACTOR_0	0	edgeLabels.inline	true
+option	edge-label	L_REC_REACTOR_0	0	edgeLabels.placement	CENTER
+edge	L_SESS_REACTOR_0	root	SESS	REACTOR
+label	edge	L_SESS_REACTOR_0	0		0	0
+option	edge-label	L_SESS_REACTOR_0	0	edgeLabels.inline	true
+option	edge-label	L_SESS_REACTOR_0	0	edgeLabels.placement	CENTER
+edge	L_MOD_REACTOR_0	root	MOD	REACTOR
+label	edge	L_MOD_REACTOR_0	0		0	0
+option	edge-label	L_MOD_REACTOR_0	0	edgeLabels.inline	true
+option	edge-label	L_MOD_REACTOR_0	0	edgeLabels.placement	CENTER
+edge	L_PERM_REACTOR_0	root	PERM	REACTOR
+label	edge	L_PERM_REACTOR_0	0		0	0
+option	edge-label	L_PERM_REACTOR_0	0	edgeLabels.inline	true
+option	edge-label	L_PERM_REACTOR_0	0	edgeLabels.placement	CENTER
+edge	L_REACTOR_WC_0	root	REACTOR	WC
+label	edge	L_REACTOR_WC_0	0		0	0
+option	edge-label	L_REACTOR_WC_0	0	edgeLabels.inline	true
+option	edge-label	L_REACTOR_WC_0	0	edgeLabels.placement	CENTER
+edge	L_WC_ASC_0	root	WC	ASC
+label	edge	L_WC_ASC_0	0	ACP/pipe: initialize, session/new, prompt	200	42
+option	edge-label	L_WC_ASC_0	0	edgeLabels.inline	true
+option	edge-label	L_WC_ASC_0	0	edgeLabels.placement	CENTER
+edge	L_ASC_HH_0	root	ASC	HH
+label	edge	L_ASC_HH_0	0		0	0
+option	edge-label	L_ASC_HH_0	0	edgeLabels.inline	true
+option	edge-label	L_ASC_HH_0	0	edgeLabels.placement	CENTER
+edge	L_HH_CSC_0	root	HH	CSC
+label	edge	L_HH_CSC_0	0	verbatim forward	104.265625	21
+option	edge-label	L_HH_CSC_0	0	edgeLabels.inline	true
+option	edge-label	L_HH_CSC_0	0	edgeLabels.placement	CENTER
+edge	L_CSC_CLI_0	root	CSC	CLI
+label	edge	L_CSC_CLI_0	0	ACP/stdio	62.25	21
+option	edge-label	L_CSC_CLI_0	0	edgeLabels.inline	true
+option	edge-label	L_CSC_CLI_0	0	edgeLabels.placement	CENTER
+edge	L_CLI_MC_0	root	MC	CLI
+label	edge	L_CLI_MC_0	0	session_notification / request_permission / terminal/* / fs/*	200	63
+option	edge-label	L_CLI_MC_0	0	edgeLabels.inline	true
+option	edge-label	L_CLI_MC_0	0	edgeLabels.placement	CENTER
+edge	L_MC_MAP_0	root	MC	MAP
+label	edge	L_MC_MAP_0	0	lookup owner by SessionId	167.328125	21
+option	edge-label	L_MC_MAP_0	0	edgeLabels.inline	true
+option	edge-label	L_MC_MAP_0	0	edgeLabels.placement	CENTER
+edge	L_MC_ASC_0	root	MC	ASC
+label	edge	L_MC_ASC_0	0	re-dispatch to owning helper	175.890625	21
+option	edge-label	L_MC_ASC_0	0	edgeLabels.inline	true
+option	edge-label	L_MC_ASC_0	0	edgeLabels.placement	CENTER
+edge	L_HH_REG_0	root	HH	REG
+label	edge	L_HH_REG_0	0	session/new → upsert (Class A live)	200	42
+option	edge-label	L_HH_REG_0	0	edgeLabels.inline	true
+option	edge-label	L_HH_REG_0	0	edgeLabels.placement	CENTER
+edge	L_HOOK_REG_0	root	HOOK	REG
+label	edge	L_HOOK_REG_0	0	upsert Class B (hook-owned)	180.53125	21
+option	edge-label	L_HOOK_REG_0	0	edgeLabels.inline	true
+option	edge-label	L_HOOK_REG_0	0	edgeLabels.placement	CENTER
+edge	L_WATCH_REG_0	root	WATCH	REG
+label	edge	L_WATCH_REG_0	0	fallback status (born-bound / untracked)	200	42
+option	edge-label	L_WATCH_REG_0	0	edgeLabels.inline	true
+option	edge-label	L_WATCH_REG_0	0	edgeLabels.placement	CENTER
+edge	L_CLI_REG_0	root	REG	CLI
+label	edge	L_CLI_REG_0	0	ACP session/list → history rows (host + WSL)	200	42
+option	edge-label	L_CLI_REG_0	0	edgeLabels.inline	true
+option	edge-label	L_CLI_REG_0	0	edgeLabels.placement	CENTER
+edge	L_REG_MC_0	root	REG	MC
+label	edge	L_REG_MC_0	0	answers session/list from own registry (live + agent-listed history)	200	63
+option	edge-label	L_REG_MC_0	0	edgeLabels.inline	true
+option	edge-label	L_REG_MC_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1915.0625	2386
+place	master	root	317.07421875	691	673.45703125	1401
+place-label	node	master	0	172.939453125	5	327.578125	19
+place	ASC	master	478.12890625	903	171.328125	108
+place	HH	master	466.05963541666665	1071	152	108
+place	MAP	master	246.51953125	903	152	108
+place	MC	master	322.084765625	621	158.078125	129
+place	REG	master	77.36666666666667	303	152	171
+place	HOOK	master	266.1333333333333	48	152	129
+place	WATCH	master	55.633333333333326	48	152	129
+place	CSC	master	456.79401041666665	1248	170.53125	129
+place	helper	root	12	12	1891.0625	537
+place-label	node	helper	0	683.859375	5	523.34375	19
+place	REACTOR	helper	842.8125	252	152	129
+place	TUI	helper	226	90	152	66
+place	CONN	helper	428	90	152	66
+place	TAB	helper	630	69	152	87
+place	AFX	helper	832	69	173.625	87
+place	CTX	helper	1055.625	48	152	108
+place	REC	helper	1257.625	48	166.640625	108
+place	SESS	helper	1474.265625	90	152	66
+place	MOD	helper	1676.265625	69	190.796875	87
+place	PERM	helper	24	69	152	87
+place	WC	helper	833.546875	405	170.53125	108
+place	CLI	root	481.833984375	2245	152	129
+route	L_TUI_REACTOR_0	root	helper
+section	L_TUI_REACTOR_0	L_TUI_REACTOR_0_s0	302,156	879.6925,252	302,210 879.6925,210	TUI	REACTOR
+place-label	edge	L_TUI_REACTOR_0	0	0	0	0	0
+route	L_CONN_REACTOR_0	root	helper
+section	L_CONN_REACTOR_0	L_CONN_REACTOR_0_s0	504,156	892.7325,252	504,198 892.7325,198	CONN	REACTOR
+place-label	edge	L_CONN_REACTOR_0	0	0	0	0	0
+route	L_TAB_REACTOR_0	root	helper
+section	L_TAB_REACTOR_0	L_TAB_REACTOR_0_s0	706,156	905.7725,252	706,186 905.7725,186	TAB	REACTOR
+place-label	edge	L_TAB_REACTOR_0	0	0	0	0	0
+route	L_AFX_REACTOR_0	root	helper
+section	L_AFX_REACTOR_0	L_AFX_REACTOR_0_s0	918.8125,156	918.8125,252		AFX	REACTOR
+place-label	edge	L_AFX_REACTOR_0	0	0	0	0	0
+route	L_CTX_REACTOR_0	root	helper
+section	L_CTX_REACTOR_0	L_CTX_REACTOR_0_s0	1131.625,156	931.8525,252	1131.625,186 931.8525,186	CTX	REACTOR
+place-label	edge	L_CTX_REACTOR_0	0	0	0	0	0
+route	L_REC_REACTOR_0	root	helper
+section	L_REC_REACTOR_0	L_REC_REACTOR_0_s0	1340.9453125,156	944.8924999999999,252	1340.9453125,198 944.8924999999999,198	REC	REACTOR
+place-label	edge	L_REC_REACTOR_0	0	0	0	0	0
+route	L_SESS_REACTOR_0	root	helper
+section	L_SESS_REACTOR_0	L_SESS_REACTOR_0_s0	1550.265625,156	957.9325,252	1550.265625,210 957.9325,210	SESS	REACTOR
+place-label	edge	L_SESS_REACTOR_0	0	0	0	0	0
+route	L_MOD_REACTOR_0	root	helper
+section	L_MOD_REACTOR_0	L_MOD_REACTOR_0_s0	1771.6640625,156	970.9725,252	1771.6640625,222 970.9725,222	MOD	REACTOR
+place-label	edge	L_MOD_REACTOR_0	0	0	0	0	0
+route	L_PERM_REACTOR_0	root	helper
+section	L_PERM_REACTOR_0	L_PERM_REACTOR_0_s0	99.99999999999999,156	866.6525,252	99.99999999999999,222 866.6525,222	PERM	REACTOR
+place-label	edge	L_PERM_REACTOR_0	0	0	0	0	0
+route	L_REACTOR_WC_0	root	helper
+section	L_REACTOR_WC_0	L_REACTOR_WC_0_s0	918.8125,381	918.8125,405		REACTOR	WC
+place-label	edge	L_REACTOR_WC_0	0	0	0	0	0
+route	L_WC_ASC_0	root	root
+section	L_WC_ASC_0	L_WC_ASC_0_s0	930.8125,525	905.821875,1594	930.8125,559 930.8125,681 930.8125,1564 905.821875,1564	WC	ASC
+place-label	edge	L_WC_ASC_0	0	830.8125	599	200	42
+route	L_ASC_HH_0	root	master
+section	L_ASC_HH_0	L_ASC_HH_0_s0	563.79296875,1011	563.79296875,1071		ASC	HH
+place-label	edge	L_ASC_HH_0	0	0	0	0	0
+route	L_HH_CSC_0	root	master
+section	L_HH_CSC_0	L_HH_CSC_0_s0	542.0596354166667,1179	542.0596354166667,1248		HH	CSC
+place-label	edge	L_HH_CSC_0	0	489.55963541666665	1203	104.265625	21
+route	L_CSC_CLI_0	root	root
+section	L_CSC_CLI_0	L_CSC_CLI_0_s0	859.1338541666667,2068	590.833984375,2245	859.1338541666667,2102 859.1338541666667,2122 776.6138020833333,2122 776.6138020833333,2225 590.833984375,2225	CSC	CLI
+place-label	edge	L_CSC_CLI_0	0	745.1138020833333	2163	62.25	21
+route	L_CLI_MC_0	root	root
+section	L_CLI_MC_0	L_CLI_MC_0_s0	684.078515625,1441	557.833984375,2245	684.078515625,1471 542.59375,1471 542.59375,2102 542.59375,2225 557.833984375,2225	MC	CLI
+place-label	edge	L_CLI_MC_0	0	442.59375	2142	200	63
+route	L_MC_MAP_0	root	master
+section	L_MC_MAP_0	L_MC_MAP_0_s0	401.123828125,750	322.51953125,903	401.123828125,792 322.51953125,792	MC	MAP
+place-label	edge	L_MC_MAP_0	0	238.51953125	822	167.328125	21
+route	L_MC_ASC_0	root	master
+section	L_MC_ASC_0	L_MC_ASC_0_s0	435.24335937499995,750	538.83828125,903	435.24335937499995,780 513.84765625,780 513.84765625,873 538.83828125,873	MC	ASC
+place-label	edge	L_MC_ASC_0	0	425.84765625	822	175.890625	21
+route	L_HH_REG_0	root	master
+section	L_HH_REG_0	L_HH_REG_0_s0	520.3263020833333,1071	153.36666666666667,474	520.3263020833333,1041 149,1041 149,504 153.36666666666667,504	HH	REG
+place-label	edge	L_HH_REG_0	0	49	664.5	200	42
+route	L_HOOK_REG_0	root	master
+section	L_HOOK_REG_0	L_HOOK_REG_0_s0	342.1333333333333,177	175.09999999999997,303	342.1333333333333,273 175.09999999999997,273	HOOK	REG
+place-label	edge	L_HOOK_REG_0	0	251.63333333333333	211.5	180.53125	21
+route	L_WATCH_REG_0	root	master
+section	L_WATCH_REG_0	L_WATCH_REG_0_s0	131.63333333333333,177	131.63333333333333,303		WATCH	REG
+place-label	edge	L_WATCH_REG_0	0	31.633333333333326	201	200	42
+route	L_CLI_REG_0	root	root
+section	L_CLI_REG_0	L_CLI_REG_0_s0	437.84088541666665,1165	524.833984375,2245	437.84088541666665,1195 353.07421875,1195 353.07421875,2102 353.07421875,2122 322.59375,2122 322.59375,2225 524.833984375,2225	REG	CLI
+place-label	edge	L_CLI_REG_0	0	222.59375	2152.5	200	42
+route	L_REG_MC_0	root	master
+section	L_REG_MC_0	L_REG_MC_0_s0	185.96666666666664,474	401.123828125,621	185.96666666666664,504 401.123828125,504	REG	MC
+place-label	edge	L_REG_MC_0	0	301.123828125	534	200	63

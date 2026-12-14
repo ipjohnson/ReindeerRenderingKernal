@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c727afb36e2a061b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	menu__root	root	152	129
+node	action__install	root	152	150
+node	action__repair_infrastructure	root	152	150
+node	action__status	root	152	129
+edge	L_menu__root_action__install_0	root	menu__root	action__install
+label	edge	L_menu__root_action__install_0	0		0	0
+option	edge-label	L_menu__root_action__install_0	0	edgeLabels.inline	true
+option	edge-label	L_menu__root_action__install_0	0	edgeLabels.placement	CENTER
+edge	L_menu__root_action__repair_infrastructure_0	root	menu__root	action__repair_infrastructure
+label	edge	L_menu__root_action__repair_infrastructure_0	0		0	0
+option	edge-label	L_menu__root_action__repair_infrastructure_0	0	edgeLabels.inline	true
+option	edge-label	L_menu__root_action__repair_infrastructure_0	0	edgeLabels.placement	CENTER
+edge	L_menu__root_action__status_0	root	menu__root	action__status
+label	edge	L_menu__root_action__status_0	0		0	0
+option	edge-label	L_menu__root_action__status_0	0	edgeLabels.inline	true
+option	edge-label	L_menu__root_action__status_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	560	343
+place	menu__root	root	204	12	152	129
+place	action__install	root	12	181	152	150
+place	action__repair_infrastructure	root	204	181	152	150
+place	action__status	root	396	181	152	129
+route	L_menu__root_action__install_0	root	root
+section	L_menu__root_action__install_0	L_menu__root_action__install_0_s0	247,141	88,181	247,161 88,161	menu__root	action__install
+place-label	edge	L_menu__root_action__install_0	0	0	0	0	0
+route	L_menu__root_action__repair_infrastructure_0	root	root
+section	L_menu__root_action__repair_infrastructure_0	L_menu__root_action__repair_infrastructure_0_s0	280,141	280,181		menu__root	action__repair_infrastructure
+place-label	edge	L_menu__root_action__repair_infrastructure_0	0	0	0	0	0
+route	L_menu__root_action__status_0	root	root
+section	L_menu__root_action__status_0	L_menu__root_action__status_0_s0	313,141	472,181	313,161 472,161	menu__root	action__status
+place-label	edge	L_menu__root_action__status_0	0	0	0	0	0

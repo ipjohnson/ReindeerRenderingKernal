@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 692180180078edaa
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-Author-0	root	437.703125	159
+node	entity-Book-1	root	448.609375	198.75
+node	entity-AuthorBook-2	root	547.484375	159
+edge	id_entity-Author-0_entity-AuthorBook-2_0	root	entity-Author-0	entity-AuthorBook-2
+label	edge	id_entity-Author-0_entity-AuthorBook-2_0	0	links to	43.578125	21
+option	edge-label	id_entity-Author-0_entity-AuthorBook-2_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-Author-0_entity-AuthorBook-2_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Book-1_entity-AuthorBook-2_1	root	entity-Book-1	entity-AuthorBook-2
+label	edge	id_entity-Book-1_entity-AuthorBook-2_1	0	links to	43.578125	21
+option	edge-label	id_entity-Book-1_entity-AuthorBook-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Book-1_entity-AuthorBook-2_1	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	950.3125	482.75
+place	entity-Author-0	root	12	51.75	437.703125	159
+place	entity-Book-1	root	489.703125	12	448.609375	198.75
+place	entity-AuthorBook-2	root	198.6875	311.75	547.484375	159
+route	id_entity-Author-0_entity-AuthorBook-2_0	root	root
+section	id_entity-Author-0_entity-AuthorBook-2_0	id_entity-Author-0_entity-AuthorBook-2_0_s0	230.8515625,210.75	384.515625,311.75	230.8515625,291.75 384.515625,291.75	entity-Author-0	entity-AuthorBook-2
+place-label	edge	id_entity-Author-0_entity-AuthorBook-2_0	0	208.8515625	250.75	43.578125	21
+route	id_entity-Book-1_entity-AuthorBook-2_1	root	root
+section	id_entity-Book-1_entity-AuthorBook-2_1	id_entity-Book-1_entity-AuthorBook-2_1_s0	714.0078125,210.75	560.34375,311.75	714.0078125,291.75 560.34375,291.75	entity-Book-1	entity-AuthorBook-2
+place-label	edge	id_entity-Book-1_entity-AuthorBook-2_1	0	692.0078125	250.75	43.578125	21

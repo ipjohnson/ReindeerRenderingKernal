@@ -1,0 +1,135 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 05ae44d317bc1e31
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	feature	root	152	45
+node	prDev	root	152	66
+node	sandbox	root	152	45
+node	develop	root	152	45
+node	devDeploy	root	152	87
+node	devEnv	root	152	45
+node	release	root	152	45
+node	qaDeploy	root	152	87
+node	qaEnv	root	152	45
+node	prProd	root	152	87
+node	main	root	152	45
+node	prodDeploy	root	152	150
+node	prodEnv	root	152	45
+edge	L_feature_prDev_0	root	feature	prDev
+label	edge	L_feature_prDev_0	0		0	0
+option	edge-label	L_feature_prDev_0	0	edgeLabels.inline	true
+option	edge-label	L_feature_prDev_0	0	edgeLabels.placement	CENTER
+edge	L_prDev_sandbox_0	root	prDev	sandbox
+label	edge	L_prDev_sandbox_0	0		0	0
+option	edge-label	L_prDev_sandbox_0	0	edgeLabels.inline	true
+option	edge-label	L_prDev_sandbox_0	0	edgeLabels.placement	CENTER
+edge	L_prDev_develop_0	root	prDev	develop
+label	edge	L_prDev_develop_0	0		0	0
+option	edge-label	L_prDev_develop_0	0	edgeLabels.inline	true
+option	edge-label	L_prDev_develop_0	0	edgeLabels.placement	CENTER
+edge	L_develop_devDeploy_0	root	develop	devDeploy
+label	edge	L_develop_devDeploy_0	0		0	0
+option	edge-label	L_develop_devDeploy_0	0	edgeLabels.inline	true
+option	edge-label	L_develop_devDeploy_0	0	edgeLabels.placement	CENTER
+edge	L_devDeploy_devEnv_0	root	devDeploy	devEnv
+label	edge	L_devDeploy_devEnv_0	0		0	0
+option	edge-label	L_devDeploy_devEnv_0	0	edgeLabels.inline	true
+option	edge-label	L_devDeploy_devEnv_0	0	edgeLabels.placement	CENTER
+edge	L_develop_release_0	root	develop	release
+label	edge	L_develop_release_0	0		0	0
+option	edge-label	L_develop_release_0	0	edgeLabels.inline	true
+option	edge-label	L_develop_release_0	0	edgeLabels.placement	CENTER
+edge	L_release_qaDeploy_0	root	release	qaDeploy
+label	edge	L_release_qaDeploy_0	0		0	0
+option	edge-label	L_release_qaDeploy_0	0	edgeLabels.inline	true
+option	edge-label	L_release_qaDeploy_0	0	edgeLabels.placement	CENTER
+edge	L_qaDeploy_qaEnv_0	root	qaDeploy	qaEnv
+label	edge	L_qaDeploy_qaEnv_0	0		0	0
+option	edge-label	L_qaDeploy_qaEnv_0	0	edgeLabels.inline	true
+option	edge-label	L_qaDeploy_qaEnv_0	0	edgeLabels.placement	CENTER
+edge	L_release_prProd_0	root	release	prProd
+label	edge	L_release_prProd_0	0		0	0
+option	edge-label	L_release_prProd_0	0	edgeLabels.inline	true
+option	edge-label	L_release_prProd_0	0	edgeLabels.placement	CENTER
+edge	L_prProd_main_0	root	prProd	main
+label	edge	L_prProd_main_0	0		0	0
+option	edge-label	L_prProd_main_0	0	edgeLabels.inline	true
+option	edge-label	L_prProd_main_0	0	edgeLabels.placement	CENTER
+edge	L_main_prodDeploy_0	root	main	prodDeploy
+label	edge	L_main_prodDeploy_0	0		0	0
+option	edge-label	L_main_prodDeploy_0	0	edgeLabels.inline	true
+option	edge-label	L_main_prodDeploy_0	0	edgeLabels.placement	CENTER
+edge	L_prodDeploy_prodEnv_0	root	prodDeploy	prodEnv
+label	edge	L_prodDeploy_prodEnv_0	0		0	0
+option	edge-label	L_prodDeploy_prodEnv_0	0	edgeLabels.inline	true
+option	edge-label	L_prodDeploy_prodEnv_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1520	375.5
+place	feature	root	12	104.91666666666669	152	45
+place	prDev	root	204	94.41666666666669	152	66
+place	sandbox	root	396	62.416666666666686	152	45
+place	develop	root	396	147.41666666666669	152	45
+place	devDeploy	root	588	12	152	87
+place	devEnv	root	780	33	152	45
+place	release	root	588	202.5	152	45
+place	qaDeploy	root	780	118.00000000000001	152	87
+place	qaEnv	root	972	139	152	45
+place	prProd	root	780	245	152	87
+place	main	root	972	266	152	45
+place	prodDeploy	root	1164	213.5	152	150
+place	prodEnv	root	1356	266	152	45
+route	L_feature_prDev_0	root	root
+section	L_feature_prDev_0	L_feature_prDev_0_s0	164,127.41666666666669	204,127.41666666666669		feature	prDev
+place-label	edge	L_feature_prDev_0	0	0	0	0	0
+route	L_prDev_sandbox_0	root	root
+section	L_prDev_sandbox_0	L_prDev_sandbox_0_s0	356,119.75000000000001	396,84.91666666666669	376,119.75000000000001 376,84.91666666666669	prDev	sandbox
+place-label	edge	L_prDev_sandbox_0	0	0	0	0	0
+route	L_prDev_develop_0	root	root
+section	L_prDev_develop_0	L_prDev_develop_0_s0	356,135.08333333333334	396,169.91666666666669	376,135.08333333333334 376,169.91666666666669	prDev	develop
+place-label	edge	L_prDev_develop_0	0	0	0	0	0
+route	L_develop_devDeploy_0	root	root
+section	L_develop_devDeploy_0	L_develop_devDeploy_0_s0	548,165.75	588,55.5	568,165.75 568,55.5	develop	devDeploy
+place-label	edge	L_develop_devDeploy_0	0	0	0	0	0
+route	L_devDeploy_devEnv_0	root	root
+section	L_devDeploy_devEnv_0	L_devDeploy_devEnv_0_s0	740,55.5	780,55.5		devDeploy	devEnv
+place-label	edge	L_devDeploy_devEnv_0	0	0	0	0	0
+route	L_develop_release_0	root	root
+section	L_develop_release_0	L_develop_release_0_s0	548,174.08333333333334	588,225	568,174.08333333333334 568,225	develop	release
+place-label	edge	L_develop_release_0	0	0	0	0	0
+route	L_release_qaDeploy_0	root	root
+section	L_release_qaDeploy_0	L_release_qaDeploy_0_s0	740,220.83333333333334	780,161.5	760,220.83333333333334 760,161.5	release	qaDeploy
+place-label	edge	L_release_qaDeploy_0	0	0	0	0	0
+route	L_qaDeploy_qaEnv_0	root	root
+section	L_qaDeploy_qaEnv_0	L_qaDeploy_qaEnv_0_s0	932,161.5	972,161.5		qaDeploy	qaEnv
+place-label	edge	L_qaDeploy_qaEnv_0	0	0	0	0	0
+route	L_release_prProd_0	root	root
+section	L_release_prProd_0	L_release_prProd_0_s0	740,229.16666666666669	780,288.5	760,229.16666666666669 760,288.5	release	prProd
+place-label	edge	L_release_prProd_0	0	0	0	0	0
+route	L_prProd_main_0	root	root
+section	L_prProd_main_0	L_prProd_main_0_s0	932,288.5	972,288.5		prProd	main
+place-label	edge	L_prProd_main_0	0	0	0	0	0
+route	L_main_prodDeploy_0	root	root
+section	L_main_prodDeploy_0	L_main_prodDeploy_0_s0	1124,288.5	1164,288.5		main	prodDeploy
+place-label	edge	L_main_prodDeploy_0	0	0	0	0	0
+route	L_prodDeploy_prodEnv_0	root	root
+section	L_prodDeploy_prodEnv_0	L_prodDeploy_prodEnv_0_s0	1316,288.5	1356,288.5		prodDeploy	prodEnv
+place-label	edge	L_prodDeploy_prodEnv_0	0	0	0	0	0

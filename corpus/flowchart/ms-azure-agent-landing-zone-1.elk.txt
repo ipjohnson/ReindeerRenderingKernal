@@ -1,0 +1,151 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f2cc0d989083c3f2
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Foundry	root
+option	node	Foundry		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Foundry		nodeSize.minimum	(140.3125, 0)
+option	node	Foundry		spacing.baseValue	24
+option	node	Foundry		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Foundry		elk.spacing.edgeEdge	20
+option	node	Foundry		spacing.nodeNode	50
+option	node	Foundry		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Foundry		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Foundry		elk.layered.mergeEdges	false
+option	node	Foundry		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Foundry		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Foundry		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Foundry		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Foundry		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Foundry		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Foundry	0	Managed by Foundry	132.3125	19
+node	GW	Foundry	152	66
+option	node	GW		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Agent	Foundry	152	87
+option	node	Agent		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Router	Foundry	162.4375	66
+node	Strat	Foundry	152	66
+option	node	Strat		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	User	root	152	45
+node	UI	root	152	66
+option	node	UI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Conv	root	152	66
+option	node	Conv		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Toolbox	root	152	66
+option	node	Toolbox		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Search	root	152	45
+node	Ingest	root	152	66
+node	ACA	root	152	87
+node	Cosmos	root	152	87
+edge	L_User_UI_0	root	User	UI
+label	edge	L_User_UI_0	0		0	0
+option	edge-label	L_User_UI_0	0	edgeLabels.inline	true
+option	edge-label	L_User_UI_0	0	edgeLabels.placement	CENTER
+edge	L_UI_GW_0	root	UI	GW
+label	edge	L_UI_GW_0	0		0	0
+option	edge-label	L_UI_GW_0	0	edgeLabels.inline	true
+option	edge-label	L_UI_GW_0	0	edgeLabels.placement	CENTER
+edge	L_GW_Agent_0	root	GW	Agent
+label	edge	L_GW_Agent_0	0		0	0
+option	edge-label	L_GW_Agent_0	0	edgeLabels.inline	true
+option	edge-label	L_GW_Agent_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_Router_0	root	Agent	Router
+label	edge	L_Agent_Router_0	0		0	0
+option	edge-label	L_Agent_Router_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_Router_0	0	edgeLabels.placement	CENTER
+edge	L_Router_Strat_0	root	Router	Strat
+label	edge	L_Router_Strat_0	0		0	0
+option	edge-label	L_Router_Strat_0	0	edgeLabels.inline	true
+option	edge-label	L_Router_Strat_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_Conv_0	root	Agent	Conv
+label	edge	L_Agent_Conv_0	0		0	0
+option	edge-label	L_Agent_Conv_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_Conv_0	0	edgeLabels.placement	CENTER
+edge	L_Strat_Toolbox_0	root	Strat	Toolbox
+label	edge	L_Strat_Toolbox_0	0		0	0
+option	edge-label	L_Strat_Toolbox_0	0	edgeLabels.inline	true
+option	edge-label	L_Strat_Toolbox_0	0	edgeLabels.placement	CENTER
+edge	L_Toolbox_Search_0	root	Toolbox	Search
+label	edge	L_Toolbox_Search_0	0		0	0
+option	edge-label	L_Toolbox_Search_0	0	edgeLabels.inline	true
+option	edge-label	L_Toolbox_Search_0	0	edgeLabels.placement	CENTER
+edge	L_Toolbox_Ingest_0	root	Toolbox	Ingest
+label	edge	L_Toolbox_Ingest_0	0		0	0
+option	edge-label	L_Toolbox_Ingest_0	0	edgeLabels.inline	true
+option	edge-label	L_Toolbox_Ingest_0	0	edgeLabels.placement	CENTER
+edge	L_UI_ACA_0	root	UI	ACA
+label	edge	L_UI_ACA_0	0	optional	49.046875	21
+option	edge-label	L_UI_ACA_0	0	edgeLabels.inline	true
+option	edge-label	L_UI_ACA_0	0	edgeLabels.placement	CENTER
+edge	L_ACA_Cosmos_0	root	ACA	Cosmos
+label	edge	L_ACA_Cosmos_0	0		0	0
+option	edge-label	L_ACA_Cosmos_0	0	edgeLabels.inline	true
+option	edge-label	L_ACA_Cosmos_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1586.4375	376.25000000000006
+place	Foundry	root	406	12	774.4375	171.5
+place-label	node	Foundry	0	321.0625	5	132.3125	19
+place	GW	Foundry	24	58.5	152	66
+place	Agent	Foundry	200	48	152	87
+place	Router	Foundry	412	81.50000000000001	162.4375	66
+place	Strat	Foundry	598.4375	81.50000000000001	152	66
+place	User	root	12	154.58333333333337	152	45
+place	UI	root	204	144.08333333333337	152	66
+place	Conv	root	1230.4375	17.500000000000057	152	66
+place	Toolbox	root	1230.4375	123.50000000000003	152	66
+place	Search	root	1422.4375	86.25000000000003	152	45
+place	Ingest	root	1422.4375	171.25000000000003	152	66
+place	ACA	root	1230.4375	277.25000000000006	152	87
+place	Cosmos	root	1422.4375	277.25000000000006	152	87
+route	L_User_UI_0	root	root
+section	L_User_UI_0	L_User_UI_0_s0	164,177.08333333333337	204,177.08333333333337		User	UI
+place-label	edge	L_User_UI_0	0	0	0	0	0
+route	L_UI_GW_0	root	root
+section	L_UI_GW_0	L_UI_GW_0_s0	356,169.41666666666669	430,103.5	376,169.41666666666669 376,103.5 396,103.5	UI	GW
+place-label	edge	L_UI_GW_0	0	0	0	0	0
+route	L_GW_Agent_0	root	Foundry
+section	L_GW_Agent_0	L_GW_Agent_0_s0	176,91.5	200,91.5		GW	Agent
+place-label	edge	L_GW_Agent_0	0	0	0	0	0
+route	L_Agent_Router_0	root	Foundry
+section	L_Agent_Router_0	L_Agent_Router_0_s0	352,102.4	412,114.50000000000001	382,102.4 382,114.50000000000001	Agent	Router
+place-label	edge	L_Agent_Router_0	0	0	0	0	0
+route	L_Router_Strat_0	root	Foundry
+section	L_Router_Strat_0	L_Router_Strat_0_s0	574.4375,114.50000000000001	598.4375,114.50000000000001		Router	Strat
+place-label	edge	L_Router_Strat_0	0	0	0	0	0
+route	L_Agent_Conv_0	root	root
+section	L_Agent_Conv_0	L_Agent_Conv_0_s0	758,92.60000000000001	1230.4375,50.50000000000006	788,92.60000000000001 788,80.50000000000001 1190.4375,80.5 1210.4375,80.5 1210.4375,50.50000000000006	Agent	Conv
+place-label	edge	L_Agent_Conv_0	0	0	0	0	0
+route	L_Strat_Toolbox_0	root	root
+section	L_Strat_Toolbox_0	L_Strat_Toolbox_0_s0	1156.4375,126.50000000000001	1230.4375,156.50000000000003	1190.4375,126.50000000000001 1210.4375,126.50000000000001 1210.4375,156.50000000000003	Strat	Toolbox
+place-label	edge	L_Strat_Toolbox_0	0	0	0	0	0
+route	L_Toolbox_Search_0	root	root
+section	L_Toolbox_Search_0	L_Toolbox_Search_0_s0	1382.4375,148.83333333333337	1422.4375,108.75000000000003	1402.4375,148.83333333333337 1402.4375,108.75000000000003	Toolbox	Search
+place-label	edge	L_Toolbox_Search_0	0	0	0	0	0
+route	L_Toolbox_Ingest_0	root	root
+section	L_Toolbox_Ingest_0	L_Toolbox_Ingest_0_s0	1382.4375,164.16666666666669	1422.4375,204.25000000000003	1402.4375,164.16666666666669 1402.4375,204.25000000000003	Toolbox	Ingest
+place-label	edge	L_Toolbox_Ingest_0	0	0	0	0	0
+route	L_UI_ACA_0	root	root
+section	L_UI_ACA_0	L_UI_ACA_0_s0	356,184.75000000000003	1230.4375,320.75000000000006	376,184.75000000000003 376,320.75000000000006	UI	ACA
+place-label	edge	L_UI_ACA_0	0	768.6953125	309.75000000000006	49.046875	21
+route	L_ACA_Cosmos_0	root	root
+section	L_ACA_Cosmos_0	L_ACA_Cosmos_0_s0	1382.4375,320.75000000000006	1422.4375,320.75000000000006		ACA	Cosmos
+place-label	edge	L_ACA_Cosmos_0	0	0	0	0	0

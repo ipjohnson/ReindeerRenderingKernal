@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 78784a960f93d0d4
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	WMS	root	152	129
+node	UDF	root	152	108
+node	BE	root	176.46609497070312	66
+node	ACT	root	152	108
+node	P	root	152	108
+node	R	root	144	127.148681640625
+edge	L_WMS_UDF_0	root	WMS	UDF
+label	edge	L_WMS_UDF_0	0	Shortage facts	90.28125	21
+option	edge-label	L_WMS_UDF_0	0	edgeLabels.inline	true
+option	edge-label	L_WMS_UDF_0	0	edgeLabels.placement	CENTER
+edge	L_UDF_BE_0	root	UDF	BE
+label	edge	L_UDF_BE_0	0	Normalized finding	115.953125	21
+option	edge-label	L_UDF_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_UDF_BE_0	0	edgeLabels.placement	CENTER
+edge	L_BE_ACT_0	root	BE	ACT
+label	edge	L_BE_ACT_0	0	Item and stock context	140.078125	21
+option	edge-label	L_BE_ACT_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_ACT_0	0	edgeLabels.placement	CENTER
+edge	L_ACT_P_0	root	ACT	P
+label	edge	L_ACT_P_0	0	Pipeline parameters	124.515625	21
+option	edge-label	L_ACT_P_0	0	edgeLabels.inline	true
+option	edge-label	L_ACT_P_0	0	edgeLabels.placement	CENTER
+edge	L_P_R_0	root	P	R
+label	edge	L_P_R_0	0	Saved request	90.296875	21
+option	edge-label	L_P_R_0	0	edgeLabels.inline	true
+option	edge-label	L_P_R_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	200.46609497070312	1175.148681640625
+place	WMS	root	24.233047485351562	12	152	129
+place	UDF	root	24.233047485351562	242	152	108
+place	BE	root	12	451	176.46609497070312	66
+place	ACT	root	24.233047485351562	618	152	108
+place	P	root	24.233047485351562	827	152	108
+place	R	root	28.233047485351562	1036	144	127.148681640625
+route	L_WMS_UDF_0	root	root
+section	L_WMS_UDF_0	L_WMS_UDF_0_s0	100.23304748535156,141	100.23304748535156,242		WMS	UDF
+place-label	edge	L_WMS_UDF_0	0	54.73304748535156	181	90.28125	21
+route	L_UDF_BE_0	root	root
+section	L_UDF_BE_0	L_UDF_BE_0_s0	100.23304748535156,350	100.23304748535156,451		UDF	BE
+place-label	edge	L_UDF_BE_0	0	42.23304748535156	390	115.953125	21
+route	L_BE_ACT_0	root	root
+section	L_BE_ACT_0	L_BE_ACT_0_s0	100.23304748535156,517	100.23304748535156,618		BE	ACT
+place-label	edge	L_BE_ACT_0	0	29.733047485351562	557	140.078125	21
+route	L_ACT_P_0	root	root
+section	L_ACT_P_0	L_ACT_P_0_s0	100.23304748535156,726	100.23304748535156,827		ACT	P
+place-label	edge	L_ACT_P_0	0	37.73304748535156	766	124.515625	21
+route	L_P_R_0	root	root
+section	L_P_R_0	L_P_R_0_s0	100.23304748535156,935	100.23304748535156,1036		P	R
+place-label	edge	L_P_R_0	0	54.73304748535156	975	90.296875	21

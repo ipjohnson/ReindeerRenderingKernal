@@ -1,0 +1,36 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5ecd8d6ee02e6276
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	OpenTelemetrySdk	root	323.453125	198
+node	note0	root	282.03125	33
+edge	edgeNote0	root	note0	OpenTelemetrySdk
+label	edge	edgeNote0	0		0	0
+option	edge-label	edgeNote0	0	edgeLabels.inline	true
+option	edge-label	edgeNote0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	347.453125	295
+place	OpenTelemetrySdk	root	12	85	323.453125	198
+place	note0	root	32.7109375	12	282.03125	33
+route	edgeNote0	root	root
+section	edgeNote0	edgeNote0_s0	173.7265625,45	173.7265625,85		note0	OpenTelemetrySdk
+place-label	edge	edgeNote0	0	0	0	0	0

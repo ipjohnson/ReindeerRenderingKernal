@@ -1,0 +1,36 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8c6a300d40e3b252
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-Blogs-0	root	358.640625	198.75
+node	entity-Posts-1	root	435.9375	238.5
+edge	id_entity-Blogs-0_entity-Posts-1_0	root	entity-Blogs-0	entity-Posts-1
+label	edge	id_entity-Blogs-0_entity-Posts-1_0	0	1 対多	40.25	21
+option	edge-label	id_entity-Blogs-0_entity-Posts-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-Blogs-0_entity-Posts-1_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	459.9375	562.25
+place	entity-Blogs-0	root	50.6484375	12	358.640625	198.75
+place	entity-Posts-1	root	12	311.75	435.9375	238.5
+route	id_entity-Blogs-0_entity-Posts-1_0	root	root
+section	id_entity-Blogs-0_entity-Posts-1_0	id_entity-Blogs-0_entity-Posts-1_0_s0	229.96875,210.75	229.96875,311.75		entity-Blogs-0	entity-Posts-1
+place-label	edge	id_entity-Blogs-0_entity-Posts-1_0	0	209.46875	250.75	40.25	21

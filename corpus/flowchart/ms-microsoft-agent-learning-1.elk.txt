@@ -1,0 +1,144 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0db126a8b97bcda2
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	RG	root
+option	node	RG		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	RG		nodeSize.minimum	(107.625, 0)
+option	node	RG		spacing.baseValue	24
+option	node	RG		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	RG		elk.spacing.edgeEdge	20
+option	node	RG		spacing.nodeNode	50
+option	node	RG		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	RG		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	RG		elk.layered.mergeEdges	false
+option	node	RG		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	RG		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	RG		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	RG		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	RG		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	RG		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	RG	0	Resource group	99.625	19
+node	VNET	RG
+option	node	VNET		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	VNET		nodeSize.minimum	(113.078125, 0)
+option	node	VNET		spacing.baseValue	24
+option	node	VNET		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	VNET		elk.spacing.edgeEdge	20
+option	node	VNET		spacing.nodeNode	50
+option	node	VNET		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	VNET		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	VNET		elk.layered.mergeEdges	false
+option	node	VNET		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	VNET		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	VNET		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	VNET		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	VNET		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	VNET		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	VNET	0	VNet 10.0.0.0/16	105.078125	19
+node	PESUB	VNET
+option	node	PESUB		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	PESUB		nodeSize.minimum	(235.28125, 0)
+option	node	PESUB		spacing.baseValue	24
+option	node	PESUB		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	PESUB		elk.spacing.edgeEdge	20
+option	node	PESUB		spacing.nodeNode	50
+option	node	PESUB		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	PESUB		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	PESUB		elk.layered.mergeEdges	false
+option	node	PESUB		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	PESUB		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	PESUB		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	PESUB		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	PESUB		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	PESUB		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	PESUB	0	private-endpoints subnet 10.0.2.0/24	227.28125	19
+node	CPE	PESUB	152	66
+option	node	CPE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SPE	PESUB	152	66
+option	node	SPE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	VMSUB	VNET
+option	node	VMSUB		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	VMSUB		nodeSize.minimum	(146.546875, 0)
+option	node	VMSUB		spacing.baseValue	24
+option	node	VMSUB		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	VMSUB		elk.spacing.edgeEdge	20
+option	node	VMSUB		spacing.nodeNode	50
+option	node	VMSUB		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	VMSUB		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	VMSUB		elk.layered.mergeEdges	false
+option	node	VMSUB		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	VMSUB		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	VMSUB		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	VMSUB		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	VMSUB		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	VMSUB		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	VMSUB	0	vm subnet 10.0.1.0/24	138.546875	19
+node	VM	VMSUB	152	108
+option	node	VM		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	COSMOS	RG	152	129
+option	node	COSMOS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	STG	RG	152	87
+option	node	STG		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_VM_CPE_0	root	VM	CPE
+label	edge	L_VM_CPE_0	0	managed identity	106.640625	21
+option	edge-label	L_VM_CPE_0	0	edgeLabels.inline	true
+option	edge-label	L_VM_CPE_0	0	edgeLabels.placement	CENTER
+edge	L_CPE_COSMOS_0	root	CPE	COSMOS
+label	edge	L_CPE_COSMOS_0	0		0	0
+option	edge-label	L_CPE_COSMOS_0	0	edgeLabels.inline	true
+option	edge-label	L_CPE_COSMOS_0	0	edgeLabels.placement	CENTER
+edge	L_VM_SPE_0	root	VM	SPE
+label	edge	L_VM_SPE_0	0	managed identity	106.640625	21
+option	edge-label	L_VM_SPE_0	0	edgeLabels.inline	true
+option	edge-label	L_VM_SPE_0	0	edgeLabels.placement	CENTER
+edge	L_SPE_STG_0	root	SPE	STG
+label	edge	L_SPE_STG_0	0		0	0
+option	edge-label	L_SPE_STG_0	0	edgeLabels.inline	true
+option	edge-label	L_SPE_STG_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1035.921875	422
+place	RG	root	12	12	1011.921875	398
+place-label	node	RG	0	456.1484375	5	99.625	19
+place	VNET	RG	24	48	741.921875	326
+place-label	node	VNET	0	318.421875	5	105.078125	19
+place	PESUB	VNET	470.640625	48	237.28125	254
+place-label	node	PESUB	0	5	5	227.28125	19
+place	CPE	PESUB	24	48	152	66
+place	SPE	PESUB	24	164	152	66
+place	VMSUB	VNET	24	85	200	180
+place-label	node	VMSUB	0	30.7265625	5	138.546875	19
+place	VM	VMSUB	24	48	152	108
+place	COSMOS	RG	835.921875	91.5	152	129
+place	STG	RG	835.921875	270.5	152	87
+route	L_VM_CPE_0	root	VNET
+section	L_VM_CPE_0	L_VM_CPE_0_s0	200,172.6	494.640625,129	234,172.6 264,172.6 264,132.3 430.640625,132.3 430.640625,129 460.640625,129	VM	CPE
+place-label	edge	L_VM_CPE_0	0	294	121.30000000000001	106.640625	21
+route	L_CPE_COSMOS_0	root	RG
+section	L_CPE_COSMOS_0	L_CPE_COSMOS_0_s0	670.640625,177	835.921875,156	741.921875,177 775.921875,177 805.921875,177 805.921875,156	CPE	COSMOS
+place-label	edge	L_CPE_COSMOS_0	0	0	0	0	0
+route	L_VM_SPE_0	root	VNET
+section	L_VM_SPE_0	L_VM_SPE_0_s0	200,201.4	494.640625,245	234,201.39999999999998 264,201.39999999999998 264,241.7 430.640625,241.7 430.640625,245 460.640625,245	VM	SPE
+place-label	edge	L_VM_SPE_0	0	294	230.7	106.640625	21
+route	L_SPE_STG_0	root	RG
+section	L_SPE_STG_0	L_SPE_STG_0_s0	670.640625,293	835.921875,314	741.921875,293 775.921875,293 805.921875,293 805.921875,314	SPE	STG
+place-label	edge	L_SPE_STG_0	0	0	0	0	0

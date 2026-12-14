@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 09dfe9de003e9d35
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Backend	root	152	87
+node	Provider	root	152	108
+node	Decision	root	213	213
+node	Cosmos	root	152	87
+node	PG	root	152	108
+edge	L_Backend_Provider_0	root	Backend	Provider
+label	edge	L_Backend_Provider_0	0		0	0
+option	edge-label	L_Backend_Provider_0	0	edgeLabels.inline	true
+option	edge-label	L_Backend_Provider_0	0	edgeLabels.placement	CENTER
+edge	L_Provider_Decision_0	root	Provider	Decision
+label	edge	L_Provider_Decision_0	0		0	0
+option	edge-label	L_Provider_Decision_0	0	edgeLabels.inline	true
+option	edge-label	L_Provider_Decision_0	0	edgeLabels.placement	CENTER
+edge	L_Decision_Cosmos_0	root	Decision	Cosmos
+label	edge	L_Decision_Cosmos_0	0	cosmosdb (default)	119.0625	21
+option	edge-label	L_Decision_Cosmos_0	0	edgeLabels.inline	true
+option	edge-label	L_Decision_Cosmos_0	0	edgeLabels.placement	CENTER
+edge	L_Decision_PG_0	root	Decision	PG
+label	edge	L_Decision_PG_0	0	postgresql	64.59375	21
+option	edge-label	L_Decision_PG_0	0	edgeLabels.inline	true
+option	edge-label	L_Decision_PG_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	368	721
+place	Backend	root	107.99999999999999	12	152	87
+place	Provider	root	107.99999999999999	139	152	108
+place	Decision	root	77.49999999999999	287	213	213
+place	Cosmos	root	12	601	152	87
+place	PG	root	204	601	152	108
+route	L_Backend_Provider_0	root	root
+section	L_Backend_Provider_0	L_Backend_Provider_0_s0	184,99	184,139		Backend	Provider
+place-label	edge	L_Backend_Provider_0	0	0	0	0	0
+route	L_Provider_Decision_0	root	root
+section	L_Provider_Decision_0	L_Provider_Decision_0_s0	184,247	184,287		Provider	Decision
+place-label	edge	L_Provider_Decision_0	0	0	0	0	0
+route	L_Decision_Cosmos_0	root	root
+section	L_Decision_Cosmos_0	L_Decision_Cosmos_0_s0	151.83333333333331,500	88,601	151.83333333333331,520 88,520	Decision	Cosmos
+place-label	edge	L_Decision_Cosmos_0	0	28	540	119.0625	21
+route	L_Decision_PG_0	root	root
+section	L_Decision_PG_0	L_Decision_PG_0_s0	216.16666666666669,500	280,601	216.16666666666669,520 280,520	Decision	PG
+place-label	edge	L_Decision_PG_0	0	247.5	540	64.59375	21

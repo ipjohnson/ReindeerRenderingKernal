@@ -1,0 +1,86 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source bfba79e4d22dc696
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Q1	root	234	234
+node	GW	root	152	66
+node	Q2	root	234	234
+node	OA	root	152	66
+node	Q3	root	234	234
+node	BI	root	152	66
+edge	L_Q1_GW_0	root	Q1	GW
+label	edge	L_Q1_GW_0	0	Yes	22.84375	21
+option	edge-label	L_Q1_GW_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_GW_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_Q2_0	root	Q1	Q2
+label	edge	L_Q1_Q2_0	0	No, single team	97.28125	21
+option	edge-label	L_Q1_Q2_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_Q2_0	0	edgeLabels.placement	CENTER
+edge	L_GW_Q2_0	root	GW	Q2
+label	edge	L_GW_Q2_0	0		0	0
+option	edge-label	L_GW_Q2_0	0	edgeLabels.inline	true
+option	edge-label	L_GW_Q2_0	0	edgeLabels.placement	CENTER
+edge	L_Q2_OA_0	root	Q2	OA
+label	edge	L_Q2_OA_0	0	Yes	22.84375	21
+option	edge-label	L_Q2_OA_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2_OA_0	0	edgeLabels.placement	CENTER
+edge	L_Q2_Q3_0	root	Q2	Q3
+label	edge	L_Q2_Q3_0	0	No (managed identity / service)	193.765625	21
+option	edge-label	L_Q2_Q3_0	0	edgeLabels.inline	true
+option	edge-label	L_Q2_Q3_0	0	edgeLabels.placement	CENTER
+edge	L_OA_Q3_0	root	OA	Q3
+label	edge	L_OA_Q3_0	0		0	0
+option	edge-label	L_OA_Q3_0	0	edgeLabels.inline	true
+option	edge-label	L_OA_Q3_0	0	edgeLabels.placement	CENTER
+edge	L_Q3_BI_0	root	Q3	BI
+label	edge	L_Q3_BI_0	0	Yes	22.84375	21
+option	edge-label	L_Q3_BI_0	0	edgeLabels.inline	true
+option	edge-label	L_Q3_BI_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	325.109375	1307
+place	Q1	root	35.171874999999986	12	234	234
+place	GW	root	28.171875	347	152	66
+place	Q2	root	35.171874999999986	453	234	234
+place	OA	root	12	788	152	66
+place	Q3	root	35.171874999999986	894	234	234
+place	BI	root	76.17187499999999	1229	152	66
+route	L_Q1_GW_0	root	root
+section	L_Q1_GW_0	L_Q1_GW_0_s0	116.50520833333333,246	104.171875,347	116.50520833333333,266 104.171875,266	Q1	GW
+place-label	edge	L_Q1_GW_0	0	92.671875	286	22.84375	21
+route	L_Q1_Q2_0	root	root
+section	L_Q1_Q2_0	L_Q1_Q2_0_s0	187.83854166666669,246	187.83854166666669,453	187.83854166666669,266 200.171875,266 200.171875,380 200.171875,433 187.83854166666669,433	Q1	Q2
+place-label	edge	L_Q1_Q2_0	0	151.171875	286	97.28125	21
+route	L_GW_Q2_0	root	root
+section	L_GW_Q2_0	L_GW_Q2_0_s0	104.171875,413	116.50520833333333,453	104.171875,433 116.50520833333333,433	GW	Q2
+place-label	edge	L_GW_Q2_0	0	0	0	0	0
+route	L_Q2_OA_0	root	root
+section	L_Q2_OA_0	L_Q2_OA_0_s0	116.50520833333333,687	88,788	116.50520833333333,707 88,707	Q2	OA
+place-label	edge	L_Q2_OA_0	0	76.5	727	22.84375	21
+route	L_Q2_Q3_0	root	root
+section	L_Q2_Q3_0	L_Q2_Q3_0_s0	187.83854166666669,687	187.83854166666669,894	187.83854166666669,707 216.34375,707 216.34375,821 216.34375,874 187.83854166666669,874	Q2	Q3
+place-label	edge	L_Q2_Q3_0	0	119.34375	727	193.765625	21
+route	L_OA_Q3_0	root	root
+section	L_OA_Q3_0	L_OA_Q3_0_s0	88,854	116.50520833333333,894	88,874 116.50520833333333,874	OA	Q3
+place-label	edge	L_OA_Q3_0	0	0	0	0	0
+route	L_Q3_BI_0	root	root
+section	L_Q3_BI_0	L_Q3_BI_0_s0	152.171875,1128	152.171875,1229		Q3	BI
+place-label	edge	L_Q3_BI_0	0	140.671875	1168	22.84375	21

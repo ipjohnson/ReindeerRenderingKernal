@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 53643b57801004ad
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	DB	root	158.859375	108
+node	Backend	root	186.890625	87
+node	MQTT	root	182.1875	66
+node	React	root	152	66
+node	Cards	root	159.609375	66
+node	Charts	root	152	66
+node	Streams	root	152	87
+edge	L_DB_Backend_0	root	DB	Backend
+label	edge	L_DB_Backend_0	0	persisted historical/latest data	184.4375	21
+option	edge-label	L_DB_Backend_0	0	edgeLabels.inline	true
+option	edge-label	L_DB_Backend_0	0	edgeLabels.placement	CENTER
+edge	L_Backend_React_0	root	Backend	React
+label	edge	L_Backend_React_0	0	initial snapshot + polling	149.046875	21
+option	edge-label	L_Backend_React_0	0	edgeLabels.inline	true
+option	edge-label	L_Backend_React_0	0	edgeLabels.placement	CENTER
+edge	L_MQTT_React_0	root	MQTT	React
+label	edge	L_MQTT_React_0	0	live topic updates	108.1875	21
+option	edge-label	L_MQTT_React_0	0	edgeLabels.inline	true
+option	edge-label	L_MQTT_React_0	0	edgeLabels.placement	CENTER
+edge	L_React_Cards_0	root	React	Cards
+label	edge	L_React_Cards_0	0		0	0
+option	edge-label	L_React_Cards_0	0	edgeLabels.inline	true
+option	edge-label	L_React_Cards_0	0	edgeLabels.placement	CENTER
+edge	L_React_Charts_0	root	React	Charts
+label	edge	L_React_Charts_0	0		0	0
+option	edge-label	L_React_Charts_0	0	edgeLabels.inline	true
+option	edge-label	L_React_Charts_0	0	edgeLabels.placement	CENTER
+edge	L_React_Streams_0	root	React	Streams
+label	edge	L_React_Streams_0	0		0	0
+option	edge-label	L_React_Streams_0	0	edgeLabels.inline	true
+option	edge-label	L_React_Streams_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1214.84375	323
+place	DB	root	12	50.66666666666666	158.859375	108
+place	Backend	root	435.296875	61.16666666666666	186.890625	87
+place	MQTT	root	440	188.16666666666666	182.1875	66
+place	React	root	851.234375	118	152	66
+place	Cards	root	1043.234375	12	159.609375	66
+place	Charts	root	1043.234375	118	152	66
+place	Streams	root	1043.234375	224	152	87
+route	L_DB_Backend_0	root	root
+section	L_DB_Backend_0	L_DB_Backend_0_s0	170.859375,104.66666666666666	435.296875,104.66666666666666		DB	Backend
+place-label	edge	L_DB_Backend_0	0	210.859375	93.66666666666666	184.4375	21
+route	L_Backend_React_0	root	root
+section	L_Backend_React_0	L_Backend_React_0_s0	622.1875,104.66666666666666	851.234375,143.33333333333331	831.234375,104.66666666666666 831.234375,143.33333333333331	Backend	React
+place-label	edge	L_Backend_React_0	0	662.1875	93.66666666666666	149.046875	21
+route	L_MQTT_React_0	root	root
+section	L_MQTT_React_0	L_MQTT_React_0_s0	622.1875,221.16666666666666	851.234375,158.66666666666666	831.234375,221.16666666666666 831.234375,158.66666666666666	MQTT	React
+place-label	edge	L_MQTT_React_0	0	682.6171875	210.16666666666666	108.1875	21
+route	L_React_Cards_0	root	root
+section	L_React_Cards_0	L_React_Cards_0_s0	1003.234375,139.5	1043.234375,45	1023.234375,139.5 1023.234375,45	React	Cards
+place-label	edge	L_React_Cards_0	0	0	0	0	0
+route	L_React_Charts_0	root	root
+section	L_React_Charts_0	L_React_Charts_0_s0	1003.234375,151	1043.234375,151		React	Charts
+place-label	edge	L_React_Charts_0	0	0	0	0	0
+route	L_React_Streams_0	root	root
+section	L_React_Streams_0	L_React_Streams_0_s0	1003.234375,162.5	1043.234375,267.5	1023.234375,162.5 1023.234375,267.5	React	Streams
+place-label	edge	L_React_Streams_0	0	0	0	0	0

@@ -1,0 +1,68 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source fad41fdfdb6f8ddc
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	CLOSED	root	136	37
+node	OPEN	root	136	37
+node	HALF_OPEN	root	136	37
+edge	edge0	root	root_start	CLOSED
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	CLOSED	OPEN
+label	edge	edge1	0	Consecutive failures >= threshold	200	42
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	OPEN	HALF_OPEN
+label	edge	edge2	0	Cooldown period elapsed	158	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	HALF_OPEN	CLOSED
+label	edge	edge3	0	Probe request succeeds	150.984375	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	HALF_OPEN	OPEN
+label	edge	edge4	0	Probe request fails	116.734375	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	457.1848958333333	412
+place	root_start	root	251.49999999999997	12	14	14
+place	CLOSED	root	193.49999999999997	66	136	37
+place	OPEN	root	101.74999999999997	225	136	37
+place	HALF_OPEN	root	180.5	363	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	261.5,26	261.5,66		root_start	CLOSED
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	242.16666666666663,103	169.74999999999997,225	242.16666666666663,123 169.74999999999997,123	CLOSED	OPEN
+place-label	edge	edge1	0	69.74999999999997	143	200	42
+route	edge2	root	root
+section	edge2	edge2_s0	150.41666666666666,262	219.5,363	150.41666666666666,282 91,282 91,343 219.5,343	OPEN	HALF_OPEN
+place-label	edge	edge2	0	12	302	158	21
+route	edge3	root	root
+section	edge3	edge3_s0	277.5,363	280.8333333333333,103	277.5,343 369.7005208333333,343 369.7005208333333,312.5 369.7005208333333,164 369.7005208333333,123 280.8333333333333,123	HALF_OPEN	CLOSED
+place-label	edge	edge3	0	294.2005208333333	233	150.984375	21
+route	edge4	root	root
+section	edge4	edge4_s0	248.5,363	189.08333333333331,262	248.5,282 189.08333333333331,282	HALF_OPEN	OPEN
+place-label	edge	edge4	0	190	302	116.734375	21

@@ -1,0 +1,291 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3e706b12c0b27224
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	RG	root
+option	node	RG		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	RG		nodeSize.minimum	(290.484375, 0)
+option	node	RG		spacing.baseValue	24
+option	node	RG		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	RG		elk.spacing.edgeEdge	20
+option	node	RG		spacing.nodeNode	50
+option	node	RG		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	RG		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	RG		elk.layered.mergeEdges	false
+option	node	RG		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	RG		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	RG		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	RG		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	RG		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	RG		elk.algorithm	elk.layered
+option	node	RG		elk.direction	RIGHT
+option	node	RG		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	RG	0	AKS resource group — single resource group	282.484375	19
+node	DataServices	RG
+option	node	DataServices		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	DataServices		nodeSize.minimum	(8, 0)
+option	node	DataServices		spacing.baseValue	24
+option	node	DataServices		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	DataServices		elk.spacing.edgeEdge	20
+option	node	DataServices		spacing.nodeNode	50
+option	node	DataServices		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	DataServices		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	DataServices		elk.layered.mergeEdges	false
+option	node	DataServices		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	DataServices		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	DataServices		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	DataServices		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	DataServices		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	DataServices		elk.algorithm	elk.layered
+option	node	DataServices		elk.direction	RIGHT
+option	node	DataServices		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	DataServices	0		0	0
+node	Redis	DataServices	144	127.148681640625
+option	node	Redis		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Cosmos	DataServices	144	127.148681640625
+option	node	Cosmos		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	KV	DataServices	144	106.14868927001953
+option	node	KV		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	EventHubs	DataServices	144	148.14869689941406
+option	node	EventHubs		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AKS	RG
+option	node	AKS		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AKS		nodeSize.minimum	(81.140625, 0)
+option	node	AKS		spacing.baseValue	24
+option	node	AKS		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AKS		elk.spacing.edgeEdge	20
+option	node	AKS		spacing.nodeNode	50
+option	node	AKS		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AKS		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AKS		elk.layered.mergeEdges	false
+option	node	AKS		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AKS		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AKS		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AKS		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AKS		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AKS		elk.algorithm	elk.layered
+option	node	AKS		elk.direction	RIGHT
+option	node	AKS		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AKS	0	AKS cluster	73.140625	19
+node	GitrestNode	AKS
+option	node	GitrestNode		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	GitrestNode		nodeSize.minimum	(72.59375, 0)
+option	node	GitrestNode		spacing.baseValue	24
+option	node	GitrestNode		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	GitrestNode		elk.spacing.edgeEdge	20
+option	node	GitrestNode		spacing.nodeNode	50
+option	node	GitrestNode		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	GitrestNode		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	GitrestNode		elk.layered.mergeEdges	false
+option	node	GitrestNode		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	GitrestNode		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	GitrestNode		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	GitrestNode		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	GitrestNode		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	GitrestNode		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	GitrestNode	0	gitrestpool	64.59375	19
+node	Gitrest	GitrestNode	152	45
+option	node	Gitrest		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	GeneralPool	AKS
+option	node	GeneralPool		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	GeneralPool		nodeSize.minimum	(120.109375, 0)
+option	node	GeneralPool		spacing.baseValue	24
+option	node	GeneralPool		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	GeneralPool		elk.spacing.edgeEdge	20
+option	node	GeneralPool		spacing.nodeNode	50
+option	node	GeneralPool		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	GeneralPool		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	GeneralPool		elk.layered.mergeEdges	false
+option	node	GeneralPool		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	GeneralPool		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	GeneralPool		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	GeneralPool		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	GeneralPool		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	GeneralPool		elk.algorithm	elk.layered
+option	node	GeneralPool		elk.direction	RIGHT
+option	node	GeneralPool		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	GeneralPool	0	general node pool	112.109375	19
+node	N3	GeneralPool
+option	node	N3		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	N3		nodeSize.minimum	(50.828125, 0)
+option	node	N3		spacing.baseValue	24
+option	node	N3		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	N3		elk.spacing.edgeEdge	20
+option	node	N3		spacing.nodeNode	50
+option	node	N3		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	N3		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	N3		elk.layered.mergeEdges	false
+option	node	N3		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	N3		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	N3		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	N3		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	N3		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	N3	0	node 3	42.828125	19
+node	A3	N3	152	45
+node	N2	GeneralPool
+option	node	N2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	N2		nodeSize.minimum	(50.828125, 0)
+option	node	N2		spacing.baseValue	24
+option	node	N2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	N2		elk.spacing.edgeEdge	20
+option	node	N2		spacing.nodeNode	50
+option	node	N2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	N2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	N2		elk.layered.mergeEdges	false
+option	node	N2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	N2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	N2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	N2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	N2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	N2	0	node 2	42.828125	19
+node	A2	N2	152	45
+node	N1	GeneralPool
+option	node	N1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	N1		nodeSize.minimum	(50.828125, 0)
+option	node	N1		spacing.baseValue	24
+option	node	N1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	N1		elk.spacing.edgeEdge	20
+option	node	N1		spacing.nodeNode	50
+option	node	N1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	N1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	N1		elk.layered.mergeEdges	false
+option	node	N1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	N1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	N1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	N1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	N1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	N1	0	node 1	42.828125	19
+node	A1	N1	152	45
+node	More	GeneralPool	152	45
+node	AFD	RG	152	192
+option	node	AFD		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Storage	RG	144	127.148681640625
+option	node	Storage		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Client	root	152	45
+option	node	Client		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_N1_N2_0	root	N1	N2
+label	edge	L_N1_N2_0	0		0	0
+option	edge-label	L_N1_N2_0	0	edgeLabels.inline	true
+option	edge-label	L_N1_N2_0	0	edgeLabels.placement	CENTER
+edge	L_N2_N3_0	root	N2	N3
+label	edge	L_N2_N3_0	0		0	0
+option	edge-label	L_N2_N3_0	0	edgeLabels.inline	true
+option	edge-label	L_N2_N3_0	0	edgeLabels.placement	CENTER
+edge	L_N3_More_0	root	N3	More
+label	edge	L_N3_More_0	0		0	0
+option	edge-label	L_N3_More_0	0	edgeLabels.inline	true
+option	edge-label	L_N3_More_0	0	edgeLabels.placement	CENTER
+edge	L_Client_AFD_0	root	Client	AFD
+label	edge	L_Client_AFD_0	0		0	0
+option	edge-label	L_Client_AFD_0	0	edgeLabels.inline	true
+option	edge-label	L_Client_AFD_0	0	edgeLabels.placement	CENTER
+edge	L_AFD_GeneralPool_0	root	AFD	GeneralPool
+label	edge	L_AFD_GeneralPool_0	0	alfred, nexus, historian	140.859375	21
+option	edge-label	L_AFD_GeneralPool_0	0	edgeLabels.inline	true
+option	edge-label	L_AFD_GeneralPool_0	0	edgeLabels.placement	CENTER
+edge	L_GeneralPool_Gitrest_0	root	GeneralPool	Gitrest
+label	edge	L_GeneralPool_Gitrest_0	0	historian	52.921875	21
+option	edge-label	L_GeneralPool_Gitrest_0	0	edgeLabels.inline	true
+option	edge-label	L_GeneralPool_Gitrest_0	0	edgeLabels.placement	CENTER
+edge	L_Gitrest_Storage_0	root	Gitrest	Storage
+label	edge	L_Gitrest_Storage_0	0		0	0
+option	edge-label	L_Gitrest_Storage_0	0	edgeLabels.inline	true
+option	edge-label	L_Gitrest_Storage_0	0	edgeLabels.placement	CENTER
+edge	L_GeneralPool_Redis_0	root	GeneralPool	Redis
+label	edge	L_GeneralPool_Redis_0	0		0	0
+option	edge-label	L_GeneralPool_Redis_0	0	edgeLabels.inline	true
+option	edge-label	L_GeneralPool_Redis_0	0	edgeLabels.placement	CENTER
+edge	L_GeneralPool_Cosmos_0	root	GeneralPool	Cosmos
+label	edge	L_GeneralPool_Cosmos_0	0		0	0
+option	edge-label	L_GeneralPool_Cosmos_0	0	edgeLabels.inline	true
+option	edge-label	L_GeneralPool_Cosmos_0	0	edgeLabels.placement	CENTER
+edge	L_GeneralPool_EventHubs_0	root	GeneralPool	EventHubs
+label	edge	L_GeneralPool_EventHubs_0	0	Kafka over SASL_SSL/PLAIN :9093	200	42
+option	edge-label	L_GeneralPool_EventHubs_0	0	edgeLabels.inline	true
+option	edge-label	L_GeneralPool_EventHubs_0	0	edgeLabels.placement	CENTER
+edge	L_GeneralPool_KV_0	root	GeneralPool	KV
+label	edge	L_GeneralPool_KV_0	0	reads secrets	84.046875	21
+option	edge-label	L_GeneralPool_KV_0	0	edgeLabels.inline	true
+option	edge-label	L_GeneralPool_KV_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2469.78125	802.5947494506836
+place	RG	root	214	12	2243.78125	778.5947494506836
+place-label	node	RG	0	980.6484375	5	282.484375	19
+place	DataServices	RG	2027.78125	48	192	706.5947494506836
+place-label	node	DataServices	0	0	0	0	0
+place	Redis	DataServices	24	180.14868927001953	144	127.148681640625
+place	Cosmos	DataServices	24	357.29737091064453	144	127.148681640625
+place	KV	DataServices	24	24	144	106.14868927001953
+place	EventHubs	DataServices	24	534.4460525512695	144	148.14869689941406
+place	AKS	RG	374.859375	300.43454513549807	1300.921875	296.6
+place-label	node	AKS	0	613.890625	5	73.140625	19
+place	GitrestNode	AKS	1066.921875	155.60000000000002	200	117
+place-label	node	GitrestNode	0	67.703125	5	64.59375	19
+place	Gitrest	GitrestNode	24	48	152	45
+place	GeneralPool	AKS	24	48	872	189
+place-label	node	GeneralPool	0	379.9453125	5	112.109375	19
+place	N3	GeneralPool	472	48	200	117
+place-label	node	N3	0	78.5859375	5	42.828125	19
+place	A3	N3	24	48	152	45
+place	N2	GeneralPool	248	48	200	117
+place-label	node	N2	0	78.5859375	5	42.828125	19
+place	A2	N2	24	48	152	45
+place	N1	GeneralPool	24	48	200	117
+place-label	node	N1	0	78.5859375	5	42.828125	19
+place	A1	N1	24	48	152	45
+place	More	GeneralPool	696	84	152	45
+place	AFD	RG	24	346.93454513549807	152	192
+place	Storage	RG	1757.78125	601.1588897705078	144	127.148681640625
+place	Client	root	12	432.43454513549807	152	45
+route	L_N1_N2_0	root	GeneralPool
+section	L_N1_N2_0	L_N1_N2_0_s0	224,106.5	248,106.5		N1	N2
+place-label	edge	L_N1_N2_0	0	0	0	0	0
+route	L_N2_N3_0	root	GeneralPool
+section	L_N2_N3_0	L_N2_N3_0_s0	448,106.5	472,106.5		N2	N3
+place-label	edge	L_N2_N3_0	0	0	0	0	0
+route	L_N3_More_0	root	GeneralPool
+section	L_N3_More_0	L_N3_More_0_s0	672,106.5	696,106.5		N3	More
+place-label	edge	L_N3_More_0	0	0	0	0	0
+route	L_Client_AFD_0	root	root
+section	L_Client_AFD_0	L_Client_AFD_0_s0	164,454.93454513549807	238,454.93454513549807	204,454.93454513549807	Client	AFD
+place-label	edge	L_Client_AFD_0	0	0	0	0	0
+route	L_AFD_GeneralPool_0	root	RG
+section	L_AFD_GeneralPool_0	L_AFD_GeneralPool_0_s0	176,442.93454513549807	398.859375,442.93454513549807	364.859375,442.93454513549807	AFD	GeneralPool
+place-label	edge	L_AFD_GeneralPool_0	0	200	431.93454513549807	140.859375	21
+route	L_GeneralPool_Gitrest_0	root	AKS
+section	L_GeneralPool_Gitrest_0	L_GeneralPool_Gitrest_0_s0	896,198.3	1090.921875,226.10000000000008	926,198.3 926,226.10000000000002 1056.921875,226.10000000000008	GeneralPool	Gitrest
+place-label	edge	L_GeneralPool_Gitrest_0	0	980	215.10000000000002	52.921875	21
+route	L_Gitrest_Storage_0	root	RG
+section	L_Gitrest_Storage_0	L_Gitrest_Storage_0_s0	1617.78125,526.5345451354981	1757.78125,664.7332305908204	1651.78125,526.5345451354981 1685.78125,526.5345451354982 1715.78125,526.5345451354982 1715.78125,664.7332305908204	Gitrest	Storage
+place-label	edge	L_Gitrest_Storage_0	0	0	0	0	0
+route	L_GeneralPool_Redis_0	root	RG
+section	L_GeneralPool_Redis_0	L_GeneralPool_Redis_0_s0	1270.859375,415.0345451354981	2051.78125,291.72303009033203	1300.859375,415.0345451354981 1300.859375,394.13454513549806 1685.78125,394.1345451354981 1727.78125,394.1345451354981 1727.78125,291.72303009033203 2017.78125,291.72303009033203	GeneralPool	Redis
+place-label	edge	L_GeneralPool_Redis_0	0	0	0	0	0
+route	L_GeneralPool_Cosmos_0	root	RG
+section	L_GeneralPool_Cosmos_0	L_GeneralPool_Cosmos_0_s0	1270.859375,442.93454513549807	2051.78125,468.87171173095703	1312.859375,442.93454513549807 1312.859375,418.58454513549805 1685.78125,418.58454513549805 1987.78125,418.58454513549805 1987.78125,468.87171173095703 2017.78125,468.87171173095703	GeneralPool	Cosmos
+place-label	edge	L_GeneralPool_Cosmos_0	0	0	0	0	0
+route	L_GeneralPool_EventHubs_0	root	RG
+section	L_GeneralPool_EventHubs_0	L_GeneralPool_EventHubs_0_s0	1270.859375,470.83454513549805	2051.78125,656.5204010009766	1324.859375,470.83454513549805 1324.859375,443.0345451354981 1685.78125,443.0345451354981 1727.78125,443.0345451354981 1727.78125,529.6588897705078 1987.78125,529.6588897705078 1987.78125,656.5204010009766 2017.78125,656.5204010009766	GeneralPool	EventHubs
+place-label	edge	L_GeneralPool_EventHubs_0	0	1757.78125	508.15888977050787	200	42
+route	L_GeneralPool_KV_0	root	RG
+section	L_GeneralPool_KV_0	L_GeneralPool_KV_0_s0	1270.859375,387.13454513549806	2051.78125,125.07434463500977	1300.859375,387.13454513549806 1300.859375,369.68454513549807 1685.78125,369.68454513549807 1715.78125,369.68454513549807 1715.78125,196.17368736267088 1987.78125,196.17368736267088 1987.78125,125.07434463500974 2017.78125,125.07434463500977	GeneralPool	KV
+place-label	edge	L_GeneralPool_KV_0	0	1815.7578125	185.17368736267088	84.046875	21

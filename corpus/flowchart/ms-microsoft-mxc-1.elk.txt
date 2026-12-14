@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3da5604a7ab71e0b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	App	root	152	66
+node	SDK	root	152	87
+node	Backend	root	152	66
+node	Container	root	152	108
+edge	L_App_SDK_0	root	App	SDK
+label	edge	L_App_SDK_0	0		0	0
+option	edge-label	L_App_SDK_0	0	edgeLabels.inline	true
+option	edge-label	L_App_SDK_0	0	edgeLabels.placement	CENTER
+edge	L_SDK_Backend_0	root	SDK	Backend
+label	edge	L_SDK_Backend_0	0		0	0
+option	edge-label	L_SDK_Backend_0	0	edgeLabels.inline	true
+option	edge-label	L_SDK_Backend_0	0	edgeLabels.placement	CENTER
+edge	L_Backend_Container_0	root	Backend	Container
+label	edge	L_Backend_Container_0	0		0	0
+option	edge-label	L_Backend_Container_0	0	edgeLabels.inline	true
+option	edge-label	L_Backend_Container_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	752	132
+place	App	root	12	33	152	66
+place	SDK	root	204	22.5	152	87
+place	Backend	root	396	33	152	66
+place	Container	root	588	12	152	108
+route	L_App_SDK_0	root	root
+section	L_App_SDK_0	L_App_SDK_0_s0	164,66	204,66		App	SDK
+place-label	edge	L_App_SDK_0	0	0	0	0	0
+route	L_SDK_Backend_0	root	root
+section	L_SDK_Backend_0	L_SDK_Backend_0_s0	356,66	396,66		SDK	Backend
+place-label	edge	L_SDK_Backend_0	0	0	0	0	0
+route	L_Backend_Container_0	root	root
+section	L_Backend_Container_0	L_Backend_Container_0_s0	548,66	588,66		Backend	Container
+place-label	edge	L_Backend_Container_0	0	0	0	0	0

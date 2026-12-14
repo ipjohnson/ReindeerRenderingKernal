@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3a64b2b38e63dfe8
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-E-DOCUMENT-0	root	134.890625	81
+node	entity-E-DOCUMENT-SERVICE-STATUS-1	root	160	102
+node	entity-E-DOCUMENT-LOG-2	root	160	102
+node	entity-E-DOC-DATA-STORAGE-3	root	160	102
+node	entity-E-DOCUMENT-INTEGRATION-LOG-4	root	160	123
+node	entity-E-DOCUMENT-MESSAGE-5	root	160	102
+edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-SERVICE-STATUS-1_0	root	entity-E-DOCUMENT-0	entity-E-DOCUMENT-SERVICE-STATUS-1
+label	edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-SERVICE-STATUS-1_0	0	has statuses	78.609375	21
+option	edge-label	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-SERVICE-STATUS-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-SERVICE-STATUS-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-LOG-2_1	root	entity-E-DOCUMENT-0	entity-E-DOCUMENT-LOG-2
+label	edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-LOG-2_1	0	has log entries	91.0625	21
+option	edge-label	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-LOG-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-LOG-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-E-DOCUMENT-LOG-2_entity-E-DOC-DATA-STORAGE-3_2	root	entity-E-DOCUMENT-LOG-2	entity-E-DOC-DATA-STORAGE-3
+label	edge	id_entity-E-DOCUMENT-LOG-2_entity-E-DOC-DATA-STORAGE-3_2	0	references blob	96.515625	21
+option	edge-label	id_entity-E-DOCUMENT-LOG-2_entity-E-DOC-DATA-STORAGE-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-E-DOCUMENT-LOG-2_entity-E-DOC-DATA-STORAGE-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-INTEGRATION-LOG-4_3	root	entity-E-DOCUMENT-0	entity-E-DOCUMENT-INTEGRATION-LOG-4
+label	edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-INTEGRATION-LOG-4_3	0	has comms log	94.15625	21
+option	edge-label	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-INTEGRATION-LOG-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-INTEGRATION-LOG-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-MESSAGE-5_4	root	entity-E-DOCUMENT-0	entity-E-DOCUMENT-MESSAGE-5
+label	edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-MESSAGE-5_4	0	has messages	90.28125	21
+option	edge-label	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-MESSAGE-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-MESSAGE-5_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	784	552
+place	entity-E-DOCUMENT-0	root	324.5546875	12	134.890625	81
+place	entity-E-DOCUMENT-SERVICE-STATUS-1	root	12	214	160	102
+place	entity-E-DOCUMENT-LOG-2	root	212	224.5	160	102
+place	entity-E-DOC-DATA-STORAGE-3	root	212	438	160	102
+place	entity-E-DOCUMENT-INTEGRATION-LOG-4	root	412	214	160	123
+place	entity-E-DOCUMENT-MESSAGE-5	root	612	214	160	102
+route	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-SERVICE-STATUS-1_0	root	root
+section	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-SERVICE-STATUS-1_0	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-SERVICE-STATUS-1_0_s0	357.5328125,93	92,214	357.5328125,113 92,113	entity-E-DOCUMENT-0	entity-E-DOCUMENT-SERVICE-STATUS-1
+place-label	edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-SERVICE-STATUS-1_0	0	52.5	153	78.609375	21
+route	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-LOG-2_1	root	root
+section	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-LOG-2_1	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-LOG-2_1_s0	380.5109375,93	292,224.5	380.5109375,133 292,133	entity-E-DOCUMENT-0	entity-E-DOCUMENT-LOG-2
+place-label	edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-LOG-2_1	0	246	153	91.0625	21
+route	id_entity-E-DOCUMENT-LOG-2_entity-E-DOC-DATA-STORAGE-3_2	root	root
+section	id_entity-E-DOCUMENT-LOG-2_entity-E-DOC-DATA-STORAGE-3_2	id_entity-E-DOCUMENT-LOG-2_entity-E-DOC-DATA-STORAGE-3_2_s0	292,326.5	292,438		entity-E-DOCUMENT-LOG-2	entity-E-DOC-DATA-STORAGE-3
+place-label	edge	id_entity-E-DOCUMENT-LOG-2_entity-E-DOC-DATA-STORAGE-3_2	0	243.5	377	96.515625	21
+route	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-INTEGRATION-LOG-4_3	root	root
+section	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-INTEGRATION-LOG-4_3	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-INTEGRATION-LOG-4_3_s0	403.4890625,93	492,214	403.4890625,133 492,133	entity-E-DOCUMENT-0	entity-E-DOCUMENT-INTEGRATION-LOG-4
+place-label	edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-INTEGRATION-LOG-4_3	0	444.5	153	94.15625	21
+route	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-MESSAGE-5_4	root	root
+section	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-MESSAGE-5_4	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-MESSAGE-5_4_s0	426.4671875,93	692,214	426.4671875,113 692,113	entity-E-DOCUMENT-0	entity-E-DOCUMENT-MESSAGE-5
+place-label	edge	id_entity-E-DOCUMENT-0_entity-E-DOCUMENT-MESSAGE-5_4	0	646.5	153	90.28125	21

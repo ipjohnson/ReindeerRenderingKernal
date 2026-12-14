@@ -1,0 +1,164 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5a05d7e2e71d698d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	New	root	136	37
+node	Paying	root
+option	node	Paying		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Paying		nodeSize.minimum	(50.8125, 0)
+option	node	Paying		spacing.baseValue	24
+option	node	Paying		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Paying		elk.spacing.edgeEdge	20
+option	node	Paying		spacing.nodeNode	50
+option	node	Paying		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Paying		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Paying		elk.layered.mergeEdges	false
+option	node	Paying		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Paying		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Paying		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Paying		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Paying		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Paying		elk.algorithm	elk.layered
+option	node	Paying		elk.direction	DOWN
+option	node	Paying		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	Paying	0	Paying	42.8125	19
+node	Paying_start	Paying	14	14
+node	Authorising	Paying	136	37
+node	Captured	Paying	136	37
+node	Paying_end	Paying	14.013293266296387	14
+node	check	root	136	37
+node	Shipped	root	136	37
+node	Cancelled	root	136	37
+option	node	Cancelled		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	root_end	root	14.013293266296387	14
+node	Cancelled----parent	root
+option	node	Cancelled----parent		spacing.baseValue	24
+option	node	Cancelled----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Cancelled----parent		elk.spacing.edgeEdge	20
+option	node	Cancelled----parent		spacing.nodeNode	50
+option	node	Cancelled----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Cancelled----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Cancelled----parent		elk.layered.mergeEdges	false
+option	node	Cancelled----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Cancelled----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Cancelled----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Cancelled----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Cancelled----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Cancelled----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Cancelled----parent	0	refund if charged	105.078125	19
+node	Cancelled----note-10	Cancelled----parent	150	51
+option	node	Cancelled----note-10		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	edge0	root	root_start	New
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	New	Paying
+label	edge	edge1	0	checkout	56.046875	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Paying_start	Authorising
+label	edge	edge2	0		0	0
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Authorising	Captured
+label	edge	edge3	0	approved	58.390625	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Captured	Paying_end
+label	edge	edge4	0		0	0
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Paying	check
+label	edge	edge5	0		0	0
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	check	Shipped
+label	edge	edge6	0	paid	26.46875	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	check	Cancelled
+label	edge	edge7	0	declined	52.15625	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Shipped	root_end
+label	edge	edge8	0		0	0
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Cancelled	root_end
+label	edge	edge9	0		0	0
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	Cancelled-Cancelled----note-10	root	Cancelled	Cancelled----note-10
+label	edge	Cancelled-Cancelled----note-10	0		0	0
+option	edge-label	Cancelled-Cancelled----note-10	0	edgeLabels.inline	true
+option	edge-label	Cancelled-Cancelled----note-10	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	386.33333333333337	895
+place	root_start	root	158	12	14	14
+place	New	root	99.99999999999999	66	136	37
+place	Paying	root	75.99999999999999	204	184	291
+place-label	node	Paying	0	70.59375	5	42.8125	19
+place	Paying_start	Paying	81.2	48	14	14
+place	Authorising	Paying	24	86	136	37
+place	Captured	Paying	24	192	136	37
+place	Paying_end	Paying	81.2	253	14.013293266296387	14
+place	check	root	99.99999999999999	535	136	37
+place	Shipped	root	12	673	136	37
+place	Cancelled	root	188	673	136	37
+place	root_end	root	71.99556891123453	760	14.013293266296387	14
+place	Cancelled----parent	root	176.33333333333337	760	198	123
+place-label	node	Cancelled----parent	0	46.4609375	5	105.078125	19
+place	Cancelled----note-10	Cancelled----parent	24	48	150	51
+route	edge0	root	root
+section	edge0	edge0_s0	168,26	168,66		root_start	New
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	168,103	168,204		New	Paying
+place-label	edge	edge1	0	139.5	143	56.046875	21
+route	edge2	root	Paying
+section	edge2	edge2_s0	92,62	92,86		Paying_start	Authorising
+place-label	edge	edge2	0	0	0	0	0
+route	edge3	root	Paying
+section	edge3	edge3_s0	92,123	92,192		Authorising	Captured
+place-label	edge	edge3	0	62.5	147	58.390625	21
+route	edge4	root	Paying
+section	edge4	edge4_s0	92,229	92,253		Captured	Paying_end
+place-label	edge	edge4	0	0	0	0	0
+route	edge5	root	root
+section	edge5	edge5_s0	168,495	168,535		Paying	check
+place-label	edge	edge5	0	0	0	0	0
+route	edge6	root	root
+section	edge6	edge6_s0	148.66666666666666,572	80,673	148.66666666666666,592 80,592	check	Shipped
+place-label	edge	edge6	0	66.5	612	26.46875	21
+route	edge7	root	root
+section	edge7	edge7_s0	187.33333333333331,572	256,673	187.33333333333331,592 256,592	check	Cancelled
+place-label	edge	edge7	0	229.5	612	52.15625	21
+route	edge8	root	root
+section	edge8	edge8_s0	80,710	79.99999999999999,760		Shipped	root_end
+place-label	edge	edge8	0	0	0	0	0
+route	edge9	root	root
+section	edge9	edge9_s0	236.66666666666669,710	78.00443108876544,760	236.66666666666669,730 78.00443108876544,730	Cancelled	root_end
+place-label	edge	edge9	0	0	0	0	0
+route	Cancelled-Cancelled----note-10	root	root
+section	Cancelled-Cancelled----note-10	Cancelled-Cancelled----note-10_s0	275.33333333333337,710	275.33333333333337,808	275.33333333333337,750	Cancelled	Cancelled----note-10
+place-label	edge	Cancelled-Cancelled----note-10	0	0	0	0	0

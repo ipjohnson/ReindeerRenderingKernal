@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c4c884abc59a82a4
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Browser	root	152	45
+node	YARP	root	152	45
+node	Vite	root	152	66
+edge	L_Browser_YARP_0	root	Browser	YARP
+label	edge	L_Browser_YARP_0	0		0	0
+option	edge-label	L_Browser_YARP_0	0	edgeLabels.inline	true
+option	edge-label	L_Browser_YARP_0	0	edgeLabels.placement	CENTER
+edge	L_YARP_Vite_0	root	YARP	Vite
+label	edge	L_YARP_Vite_0	0		0	0
+option	edge-label	L_YARP_Vite_0	0	edgeLabels.inline	true
+option	edge-label	L_YARP_Vite_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	560	90
+place	Browser	root	12	22.5	152	45
+place	YARP	root	204	22.5	152	45
+place	Vite	root	396	12	152	66
+route	L_Browser_YARP_0	root	root
+section	L_Browser_YARP_0	L_Browser_YARP_0_s0	164,45	204,45		Browser	YARP
+place-label	edge	L_Browser_YARP_0	0	0	0	0	0
+route	L_YARP_Vite_0	root	root
+section	L_YARP_Vite_0	L_YARP_Vite_0_s0	356,45	396,45		YARP	Vite
+place-label	edge	L_YARP_Vite_0	0	0	0	0	0

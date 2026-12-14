@@ -1,0 +1,108 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f0fb2f7305a61144
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Terminal	root	152	66
+node	Shutdown	root	192	192
+node	Existing	root	152	66
+node	Remove	root	152	45
+node	State	root	154.96875	45
+node	Poll	root	152	87
+node	Grpc	root	152	87
+node	Ready	root	152	87
+node	Assign	root	152	87
+node	Http	root	152	66
+edge	L_Terminal_Shutdown_0	root	Terminal	Shutdown
+label	edge	L_Terminal_Shutdown_0	0		0	0
+option	edge-label	L_Terminal_Shutdown_0	0	edgeLabels.inline	true
+option	edge-label	L_Terminal_Shutdown_0	0	edgeLabels.placement	CENTER
+edge	L_Shutdown_Existing_0	root	Shutdown	Existing
+label	edge	L_Shutdown_Existing_0	0	Yes	22.84375	21
+option	edge-label	L_Shutdown_Existing_0	0	edgeLabels.inline	true
+option	edge-label	L_Shutdown_Existing_0	0	edgeLabels.placement	CENTER
+edge	L_Shutdown_Remove_0	root	Shutdown	Remove
+label	edge	L_Shutdown_Remove_0	0	No	17.90625	21
+option	edge-label	L_Shutdown_Remove_0	0	edgeLabels.inline	true
+option	edge-label	L_Shutdown_Remove_0	0	edgeLabels.placement	CENTER
+edge	L_Remove_State_0	root	Remove	State
+label	edge	L_Remove_State_0	0		0	0
+option	edge-label	L_Remove_State_0	0	edgeLabels.inline	true
+option	edge-label	L_Remove_State_0	0	edgeLabels.placement	CENTER
+edge	L_State_Poll_0	root	State	Poll
+label	edge	L_State_Poll_0	0		0	0
+option	edge-label	L_State_Poll_0	0	edgeLabels.inline	true
+option	edge-label	L_State_Poll_0	0	edgeLabels.placement	CENTER
+edge	L_State_Grpc_0	root	State	Grpc
+label	edge	L_State_Grpc_0	0		0	0
+option	edge-label	L_State_Grpc_0	0	edgeLabels.inline	true
+option	edge-label	L_State_Grpc_0	0	edgeLabels.placement	CENTER
+edge	L_State_Ready_0	root	State	Ready
+label	edge	L_State_Ready_0	0		0	0
+option	edge-label	L_State_Ready_0	0	edgeLabels.inline	true
+option	edge-label	L_State_Ready_0	0	edgeLabels.placement	CENTER
+edge	L_State_Assign_0	root	State	Assign
+label	edge	L_State_Assign_0	0		0	0
+option	edge-label	L_State_Assign_0	0	edgeLabels.inline	true
+option	edge-label	L_State_Assign_0	0	edgeLabels.placement	CENTER
+edge	L_State_Http_0	root	State	Http
+label	edge	L_State_Http_0	0		0	0
+option	edge-label	L_State_Http_0	0	edgeLabels.inline	true
+option	edge-label	L_State_Http_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	944	721
+place	Terminal	root	300	12	152	66
+place	Shutdown	root	280	118	192	192
+place	Existing	root	204	411	152	66
+place	Remove	root	396	421.5	152	45
+place	State	root	394.515625	517	154.96875	45
+place	Poll	root	12	622	152	87
+place	Grpc	root	204.00000000000006	622	152	87
+place	Ready	root	396.00000000000006	622	152	87
+place	Assign	root	588	622	152	87
+place	Http	root	780	622	152	66
+route	L_Terminal_Shutdown_0	root	root
+section	L_Terminal_Shutdown_0	L_Terminal_Shutdown_0_s0	376,78	376,118		Terminal	Shutdown
+place-label	edge	L_Terminal_Shutdown_0	0	0	0	0	0
+route	L_Shutdown_Existing_0	root	root
+section	L_Shutdown_Existing_0	L_Shutdown_Existing_0_s0	347.33333333333337,310	280,411	347.33333333333337,330 280,330	Shutdown	Existing
+place-label	edge	L_Shutdown_Existing_0	0	268.5	350	22.84375	21
+route	L_Shutdown_Remove_0	root	root
+section	L_Shutdown_Remove_0	L_Shutdown_Remove_0_s0	404.6666666666667,310	472,421.5	404.6666666666667,330 472,330	Shutdown	Remove
+place-label	edge	L_Shutdown_Remove_0	0	463	350	17.90625	21
+route	L_Remove_State_0	root	root
+section	L_Remove_State_0	L_Remove_State_0_s0	472,466.5	472,517		Remove	State
+place-label	edge	L_Remove_State_0	0	0	0	0	0
+route	L_State_Poll_0	root	root
+section	L_State_Poll_0	L_State_Poll_0_s0	427.0104166666667,562	88,622	427.0104166666667,582 88,582	State	Poll
+place-label	edge	L_State_Poll_0	0	0	0	0	0
+route	L_State_Grpc_0	root	root
+section	L_State_Grpc_0	L_State_Grpc_0_s0	449.50520833333337,562	280.00000000000006,622	449.50520833333337,602 280.00000000000006,602	State	Grpc
+place-label	edge	L_State_Grpc_0	0	0	0	0	0
+route	L_State_Ready_0	root	root
+section	L_State_Ready_0	L_State_Ready_0_s0	472,562	472.00000000000006,622		State	Ready
+place-label	edge	L_State_Ready_0	0	0	0	0	0
+route	L_State_Assign_0	root	root
+section	L_State_Assign_0	L_State_Assign_0_s0	494.4947916666667,562	664,622	494.4947916666667,602 664,602	State	Assign
+place-label	edge	L_State_Assign_0	0	0	0	0	0
+route	L_State_Http_0	root	root
+section	L_State_Http_0	L_State_Http_0_s0	516.9895833333334,562	856,622	516.9895833333334,582 856,582	State	Http
+place-label	edge	L_State_Http_0	0	0	0	0	0

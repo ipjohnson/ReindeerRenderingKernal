@@ -1,0 +1,267 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4b00d2cf79184fb0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	ENV	root
+option	node	ENV		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	ENV		nodeSize.minimum	(131.046875, 0)
+option	node	ENV		spacing.baseValue	24
+option	node	ENV		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	ENV		elk.spacing.edgeEdge	20
+option	node	ENV		spacing.nodeNode	50
+option	node	ENV		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	ENV		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	ENV		elk.layered.mergeEdges	false
+option	node	ENV		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	ENV		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	ENV		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	ENV		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	ENV		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	ENV		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	ENV	0	📊 Security Profiles	123.046875	19
+node	DEV	ENV	152	66
+option	node	DEV		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	STAGE	ENV	152	87
+option	node	STAGE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	PROD	ENV	152	66
+option	node	PROD		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	VNET	root
+option	node	VNET		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	VNET		nodeSize.minimum	(245.421875, 0)
+option	node	VNET		spacing.baseValue	24
+option	node	VNET		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	VNET		elk.spacing.edgeEdge	20
+option	node	VNET		spacing.nodeNode	50
+option	node	VNET		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	VNET		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	VNET		elk.layered.mergeEdges	false
+option	node	VNET		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	VNET		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	VNET		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	VNET		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	VNET		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	VNET		elk.algorithm	elk.layered
+option	node	VNET		elk.direction	DOWN
+option	node	VNET		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	VNET	0	🛡️ Enterprise VNet - Network Isolated	237.421875	19
+node	SECURITY	VNET
+option	node	SECURITY		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	SECURITY		nodeSize.minimum	(166.0625, 0)
+option	node	SECURITY		spacing.baseValue	24
+option	node	SECURITY		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	SECURITY		elk.spacing.edgeEdge	20
+option	node	SECURITY		spacing.nodeNode	50
+option	node	SECURITY		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	SECURITY		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	SECURITY		elk.layered.mergeEdges	false
+option	node	SECURITY		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	SECURITY		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	SECURITY		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	SECURITY		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	SECURITY		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	SECURITY		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	SECURITY	0	🔐 Security & Operations	158.0625	19
+node	MI	SECURITY	152	87
+option	node	MI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	RBAC	SECURITY	152	66
+node	CICD	SECURITY	152	87
+option	node	CICD		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	PLATFORM	VNET
+option	node	PLATFORM		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	PLATFORM		nodeSize.minimum	(167.625, 0)
+option	node	PLATFORM		spacing.baseValue	24
+option	node	PLATFORM		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	PLATFORM		elk.spacing.edgeEdge	20
+option	node	PLATFORM		spacing.nodeNode	50
+option	node	PLATFORM		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	PLATFORM		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	PLATFORM		elk.layered.mergeEdges	false
+option	node	PLATFORM		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	PLATFORM		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	PLATFORM		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	PLATFORM		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	PLATFORM		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	PLATFORM		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	PLATFORM	0	☁️ Platform & Data Layer	159.625	19
+node	AOAI	PLATFORM	152	87
+option	node	AOAI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	COSMOS	PLATFORM	152	87
+option	node	COSMOS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ACR	PLATFORM	152	108
+option	node	ACR		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AGENTS	VNET
+option	node	AGENTS		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AGENTS		nodeSize.minimum	(131.078125, 0)
+option	node	AGENTS		spacing.baseValue	24
+option	node	AGENTS		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AGENTS		elk.spacing.edgeEdge	20
+option	node	AGENTS		spacing.nodeNode	50
+option	node	AGENTS		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AGENTS		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AGENTS		elk.layered.mergeEdges	false
+option	node	AGENTS		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AGENTS		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AGENTS		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AGENTS		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AGENTS		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AGENTS		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AGENTS	0	🤖 Agentic AI Layer	123.078125	19
+node	BE	AGENTS	152	108
+option	node	BE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MCP	AGENTS	152	87
+option	node	MCP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	FE	VNET	152	108
+option	node	FE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	User	root	152	87
+option	node	User		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	GAP	root	152	150
+edge	L_User_FE_0	root	User	FE
+label	edge	L_User_FE_0	0	🔒 HTTPS	67.78125	21
+option	edge-label	L_User_FE_0	0	edgeLabels.inline	true
+option	edge-label	L_User_FE_0	0	edgeLabels.placement	CENTER
+edge	L_BE_MCP_0	root	BE	MCP
+label	edge	L_BE_MCP_0	0	Internal HTTP	87.140625	21
+option	edge-label	L_BE_MCP_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_MCP_0	0	edgeLabels.placement	CENTER
+edge	L_FE_BE_0	root	FE	BE
+label	edge	L_FE_BE_0	0		0	0
+option	edge-label	L_FE_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_FE_BE_0	0	edgeLabels.placement	CENTER
+edge	L_BE_AOAI_0	root	BE	AOAI
+label	edge	L_BE_AOAI_0	0		0	0
+option	edge-label	L_BE_AOAI_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_AOAI_0	0	edgeLabels.placement	CENTER
+edge	L_MCP_COSMOS_0	root	MCP	COSMOS
+label	edge	L_MCP_COSMOS_0	0		0	0
+option	edge-label	L_MCP_COSMOS_0	0	edgeLabels.inline	true
+option	edge-label	L_MCP_COSMOS_0	0	edgeLabels.placement	CENTER
+edge	L_BE_MI_0	root	BE	MI
+label	edge	L_BE_MI_0	0	auth	27.25	21
+option	edge-label	L_BE_MI_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_MI_0	0	edgeLabels.placement	CENTER
+edge	L_MCP_MI_0	root	MCP	MI
+label	edge	L_MCP_MI_0	0	auth	27.25	21
+option	edge-label	L_MCP_MI_0	0	edgeLabels.inline	true
+option	edge-label	L_MCP_MI_0	0	edgeLabels.placement	CENTER
+edge	L_MI_AOAI_0	root	MI	AOAI
+label	edge	L_MI_AOAI_0	0		0	0
+option	edge-label	L_MI_AOAI_0	0	edgeLabels.inline	true
+option	edge-label	L_MI_AOAI_0	0	edgeLabels.placement	CENTER
+edge	L_MI_COSMOS_0	root	MI	COSMOS
+label	edge	L_MI_COSMOS_0	0		0	0
+option	edge-label	L_MI_COSMOS_0	0	edgeLabels.inline	true
+option	edge-label	L_MI_COSMOS_0	0	edgeLabels.placement	CENTER
+edge	L_ACR_BE_0	root	BE	ACR
+label	edge	L_ACR_BE_0	0	pull	21.796875	21
+option	edge-label	L_ACR_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_ACR_BE_0	0	edgeLabels.placement	CENTER
+edge	L_ACR_MCP_0	root	MCP	ACR
+label	edge	L_ACR_MCP_0	0	pull	21.796875	21
+option	edge-label	L_ACR_MCP_0	0	edgeLabels.inline	true
+option	edge-label	L_ACR_MCP_0	0	edgeLabels.placement	CENTER
+edge	L_CICD_DEV_0	root	CICD	DEV
+label	edge	L_CICD_DEV_0	0		0	0
+option	edge-label	L_CICD_DEV_0	0	edgeLabels.inline	true
+option	edge-label	L_CICD_DEV_0	0	edgeLabels.placement	CENTER
+edge	L_CICD_STAGE_0	root	CICD	STAGE
+label	edge	L_CICD_STAGE_0	0		0	0
+option	edge-label	L_CICD_STAGE_0	0	edgeLabels.inline	true
+option	edge-label	L_CICD_STAGE_0	0	edgeLabels.placement	CENTER
+edge	L_CICD_PROD_0	root	CICD	PROD
+label	edge	L_CICD_PROD_0	0		0	0
+option	edge-label	L_CICD_PROD_0	0	edgeLabels.inline	true
+option	edge-label	L_CICD_PROD_0	0	edgeLabels.placement	CENTER
+edge	L_User_GAP_0	root	User	GAP
+label	edge	L_User_GAP_0	0	❌ Don't do this	99.28125	21
+option	edge-label	L_User_GAP_0	0	edgeLabels.inline	true
+option	edge-label	L_User_GAP_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1207.9	1744.0625
+place	ENV	root	591.9000000000001	1573.0625	604	159
+place-label	node	ENV	0	240.4765625	5	123.046875	19
+place	DEV	ENV	226	48	152	66
+place	STAGE	ENV	24	48	152	87
+place	PROD	ENV	428	48	152	66
+place	VNET	root	204	210	983.3	1283.0625
+place-label	node	VNET	0	372.9390625	5	237.421875	19
+place	SECURITY	VNET	355.29999999999995	747	604	168.0625
+place-label	node	SECURITY	0	222.96875	5	158.0625	19
+place	MI	SECURITY	226	48	152	87
+place	RBAC	SECURITY	24	58.5	152	66
+place	CICD	SECURITY	428	48	152	87
+place	PLATFORM	VNET	24	1007.0625	604	252
+place-label	node	PLATFORM	0	222.1875	5	159.625	19
+place	AOAI	PLATFORM	226	120	152	87
+place	COSMOS	PLATFORM	428	120	152	87
+place	ACR	PLATFORM	24	120	152	108
+place	AGENTS	VNET	199.76000000000002	190	272.53999999999996	384
+place-label	node	AGENTS	0	74.73093749999998	5	123.078125	19
+place	BE	AGENTS	28.039999999999992	48	152	108
+place	MCP	AGENTS	72.53999999999999	273	152	87
+place	FE	VNET	227.8	48	152	108
+place	User	root	52.50000000000014	12	152	87
+place	GAP	root	12	210	152	150
+route	L_User_FE_0	root	root
+section	L_User_FE_0	L_User_FE_0_s0	150.50000000000014,99	507.79999999999995,258	150.50000000000014,119 507.8,119 507.79999999999995,200	User	FE
+place-label	edge	L_User_FE_0	0	473.8	139	67.78125	21
+route	L_BE_MCP_0	root	AGENTS
+section	L_BE_MCP_0	L_BE_MCP_0_s0	117.07999999999998,156	148.53999999999996,273	117.07999999999998,198 148.53999999999996,198	BE	MCP
+place-label	edge	L_BE_MCP_0	0	104.53999999999996	228	87.140625	21
+route	L_FE_BE_0	root	VNET
+section	L_FE_BE_0	L_FE_BE_0_s0	303.79999999999995,156	303.80000000000007,238	303.80000000000007,180	FE	BE
+place-label	edge	L_FE_BE_0	0	0	0	0	0
+route	L_BE_AOAI_0	root	VNET
+section	L_BE_AOAI_0	L_BE_AOAI_0_s0	290.76000000000005,346	304.26666666666665,1127.0625	290.76000000000005,388 259.30000000000007,388 259.3,584 259.3,614 274.4015625,614 274.4015625,955.0625 218.99999999999997,955.0625 218.99999999999997,997.0625 218.99999999999997,1097.0625 304.26666666666665,1097.0625	BE	AOAI
+place-label	edge	L_BE_AOAI_0	0	0	0	0	0
+route	L_MCP_COSMOS_0	root	VNET
+section	L_MCP_COSMOS_0	L_MCP_COSMOS_0_s0	348.3,550	506.26666666666665,1127.0625	348.29999999999995,584 348.29999999999995,614 342.29999999999995,614 342.29999999999995,955.0625 421,955.0625 421,997.0625 421,1097.0625 506.26666666666665,1097.0625	MCP	COSMOS
+place-label	edge	L_MCP_COSMOS_0	0	0	0	0	0
+route	L_BE_MI_0	root	VNET
+section	L_BE_MI_0	L_BE_MI_0_s0	342.92,346	679.0333333333333,795	342.92,376 436.30000000000007,376 436.3,584 436.3,614 680.925,614 680.925,707 679.0333333333333,707 679.0333333333333,737	BE	MI
+place-label	edge	L_BE_MI_0	0	666.9250000000001	656	27.25	21
+route	L_MCP_MI_0	root	VNET
+section	L_MCP_MI_0	L_MCP_MI_0_s0	380.90000000000003,550	635.5666666666666,795	380.9,584 380.9,626 633.675,626 633.675,707 635.5666666666666,707 635.5666666666666,737	MCP	MI
+place-label	edge	L_MCP_MI_0	0	619.6750000000001	656	27.25	21
+route	L_MI_AOAI_0	root	VNET
+section	L_MI_AOAI_0	L_MI_AOAI_0_s0	635.5666666666666,882	347.7333333333333,1127.0625	635.5666666666666,925.0625 635.5666666666666,955.0625 432.99999999999994,955.0625 433,997.0625 433,1085.0625 347.7333333333333,1085.0625	MI	AOAI
+place-label	edge	L_MI_AOAI_0	0	0	0	0	0
+route	L_MI_COSMOS_0	root	VNET
+section	L_MI_COSMOS_0	L_MI_COSMOS_0_s0	679.0333333333333,882	549.7333333333333,1127.0625	679.0333333333332,925.0625 679.0333333333332,967.0625 549.7333333333333,967.0625 549.7333333333333,997.0625	MI	COSMOS
+place-label	edge	L_MI_COSMOS_0	0	0	0	0	0
+route	L_ACR_BE_0	root	VNET
+section	L_ACR_BE_0	L_ACR_BE_0_s0	264.68000000000006,346	102.26666666666665,1127.0625	264.68000000000006,376 235.76000000000005,376 235.76000000000002,584 235.76000000000002,614 205.36333333333334,614 205.36333333333334,955.0625 102.26666666666665,955.0625 102.26666666666665,997.0625	BE	ACR
+place-label	edge	L_ACR_BE_0	0	194.36333333333337	656	21.796875	21
+route	L_ACR_MCP_0	root	VNET
+section	L_ACR_MCP_0	L_ACR_MCP_0_s0	315.70000000000005,550	145.7333333333333,1127.0625	315.7,584 315.7,614 314.6015625,614 314.6015625,967.0625 230.99999999999997,967.0625 230.99999999999997,997.0625 230.99999999999997,1085.0625 145.7333333333333,1085.0625	MCP	ACR
+place-label	edge	L_ACR_MCP_0	0	303.6015625	656	21.796875	21
+route	L_CICD_DEV_0	root	root
+section	L_CICD_DEV_0	L_CICD_DEV_0_s0	1063.3,1092	893.9000000000001,1621.0625	1063.3,1135.0625 1063.3,1503.0625 1063.3,1543.0625 893.9000000000001,1543.0625 893.9000000000001,1563.0625	CICD	DEV
+place-label	edge	L_CICD_DEV_0	0	0	0	0	0
+route	L_CICD_STAGE_0	root	root
+section	L_CICD_STAGE_0	L_CICD_STAGE_0_s0	1030.6999999999998,1092	691.9000000000001,1621.0625	1030.6999999999998,1135.0625 1030.6999999999998,1503.0625 1030.6999999999998,1523.0625 691.9000000000001,1523.0625 691.9000000000001,1563.0625	CICD	STAGE
+place-label	edge	L_CICD_STAGE_0	0	0	0	0	0
+route	L_CICD_PROD_0	root	root
+section	L_CICD_PROD_0	L_CICD_PROD_0_s0	1095.9,1092	1095.9,1621.0625	1095.9,1135.0625 1095.9,1503.0625 1095.9,1563.0625	CICD	PROD
+place-label	edge	L_CICD_PROD_0	0	0	0	0	0
+route	L_User_GAP_0	root	root
+section	L_User_GAP_0	L_User_GAP_0_s0	106.50000000000014,99	88,210	106.50000000000014,119 88,119	User	GAP
+place-label	edge	L_User_GAP_0	0	38	139	99.28125	21

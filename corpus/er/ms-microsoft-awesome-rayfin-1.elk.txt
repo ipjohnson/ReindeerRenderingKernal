@@ -1,0 +1,104 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 50878557b01b2464
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-Customer-0	root	176.96875	238.5
+node	entity-Region-1	root	187.859375	159
+node	entity-UserProfile-2	root	365.921875	238.5
+node	entity-Job-3	root	746.015625	477
+node	entity-JobLog-4	root	510.984375	278.25
+node	entity-TaskItem-5	root	213.546875	198.75
+node	entity-Equipment-6	root	203.40625	198.75
+node	entity-UserRegion-7	root	131.0625	79.5
+edge	id_entity-Customer-0_entity-Job-3_0	root	entity-Customer-0	entity-Job-3
+label	edge	id_entity-Customer-0_entity-Job-3_0	0	has	22.578125	21
+option	edge-label	id_entity-Customer-0_entity-Job-3_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-Customer-0_entity-Job-3_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Region-1_entity-Job-3_1	root	entity-Region-1	entity-Job-3
+label	edge	id_entity-Region-1_entity-Job-3_1	0	covers	41.234375	21
+option	edge-label	id_entity-Region-1_entity-Job-3_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Region-1_entity-Job-3_1	0	edgeLabels.placement	CENTER
+edge	id_entity-UserProfile-2_entity-Job-3_2	root	entity-UserProfile-2	entity-Job-3
+label	edge	id_entity-UserProfile-2_entity-Job-3_2	0	assigned as technician	141.65625	21
+option	edge-label	id_entity-UserProfile-2_entity-Job-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-UserProfile-2_entity-Job-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-UserProfile-2_entity-Job-3_3	root	entity-UserProfile-2	entity-Job-3
+label	edge	id_entity-UserProfile-2_entity-Job-3_3	0	created by	65.375	21
+option	edge-label	id_entity-UserProfile-2_entity-Job-3_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-UserProfile-2_entity-Job-3_3	0	edgeLabels.placement	CENTER
+edge	id_entity-Job-3_entity-JobLog-4_4	root	entity-Job-3	entity-JobLog-4
+label	edge	id_entity-Job-3_entity-JobLog-4_4	0	logs	25.6875	21
+option	edge-label	id_entity-Job-3_entity-JobLog-4_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-Job-3_entity-JobLog-4_4	0	edgeLabels.placement	CENTER
+edge	id_entity-Job-3_entity-TaskItem-5_5	root	entity-Job-3	entity-TaskItem-5
+label	edge	id_entity-Job-3_entity-TaskItem-5_5	0	contains	52.15625	21
+option	edge-label	id_entity-Job-3_entity-TaskItem-5_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-Job-3_entity-TaskItem-5_5	0	edgeLabels.placement	CENTER
+edge	id_entity-Job-3_entity-Equipment-6_6	root	entity-Job-3	entity-Equipment-6
+label	edge	id_entity-Job-3_entity-Equipment-6_6	0	includes	51.375	21
+option	edge-label	id_entity-Job-3_entity-Equipment-6_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-Job-3_entity-Equipment-6_6	0	edgeLabels.placement	CENTER
+edge	id_entity-UserProfile-2_entity-UserRegion-7_7	root	entity-UserProfile-2	entity-UserRegion-7
+label	edge	id_entity-UserProfile-2_entity-UserRegion-7_7	0	belongs to	64.609375	21
+option	edge-label	id_entity-UserProfile-2_entity-UserRegion-7_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-UserProfile-2_entity-UserRegion-7_7	0	edgeLabels.placement	CENTER
+edge	id_entity-Region-1_entity-UserRegion-7_8	root	entity-Region-1	entity-UserRegion-7
+label	edge	id_entity-Region-1_entity-UserRegion-7_8	0	assigned to	71.609375	21
+option	edge-label	id_entity-Region-1_entity-UserRegion-7_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-Region-1_entity-UserRegion-7_8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1142.412109375	1239.75
+place	entity-Customer-0	root	723.9837239583335	12	176.96875	238.5
+place	entity-Region-1	root	12	91.5	187.859375	159
+place	entity-UserProfile-2	root	279.6497395833335	12	365.921875	238.5
+place	entity-Job-3	root	211.13606770833348	371.5	746.015625	477
+place	entity-JobLog-4	root	619.4277343750001	949.5	510.984375	278.25
+place	entity-TaskItem-5	root	122.47460937500011	949.5	213.546875	198.75
+place	entity-Equipment-6	root	376.0214843750001	949.5	203.40625	198.75
+place	entity-UserRegion-7	root	30.932291666666742	371.5	131.0625	79.5
+route	id_entity-Customer-0_entity-Job-3_0	root	root
+section	id_entity-Customer-0_entity-Job-3_0	id_entity-Customer-0_entity-Job-3_0_s0	812.4680989583335,250.5	801.9485677083335,371.5	812.4680989583335,351.5 801.9485677083335,351.5	entity-Customer-0	entity-Job-3
+place-label	edge	id_entity-Customer-0_entity-Job-3_0	0	800.9680989583335	310.5	22.578125	21
+route	id_entity-Region-1_entity-Job-3_1	root	root
+section	id_entity-Region-1_entity-Job-3_1	id_entity-Region-1_entity-Job-3_1_s0	133.90625,250.5	366.3391927083335,371.5	133.90625,290.5 325.2714843750001,290.5 325.2714843750001,351.5 366.3391927083335,351.5	entity-Region-1	entity-Job-3
+place-label	edge	id_entity-Region-1_entity-Job-3_1	0	304.2714843750001	310.5	41.234375	21
+route	id_entity-UserProfile-2_entity-Job-3_2	root	root
+section	id_entity-UserProfile-2_entity-Job-3_2	id_entity-UserProfile-2_entity-Job-3_2_s0	462.6106770833335,250.5	511.5423177083335,371.5	462.6106770833335,270.5 511.5423177083334,270.5	entity-UserProfile-2	entity-Job-3
+place-label	edge	id_entity-UserProfile-2_entity-Job-3_2	0	440.5423177083334	310.5	141.65625	21
+route	id_entity-UserProfile-2_entity-Job-3_3	root	root
+section	id_entity-UserProfile-2_entity-Job-3_3	id_entity-UserProfile-2_entity-Job-3_3_s0	549.0911458333335,250.5	656.7454427083335,371.5	549.0911458333335,270.5 645.9720052083335,270.5 645.9720052083335,351.5 656.7454427083335,351.5	entity-UserProfile-2	entity-Job-3
+place-label	edge	id_entity-UserProfile-2_entity-Job-3_3	0	612.9720052083335	310.5	65.375	21
+route	id_entity-Job-3_entity-JobLog-4_4	root	root
+section	id_entity-Job-3_entity-JobLog-4_4	id_entity-Job-3_entity-JobLog-4_4_s0	765.6477864583335,848.5	874.9199218750001,949.5	765.6477864583335,868.5 874.9199218750001,868.5	entity-Job-3	entity-JobLog-4
+place-label	edge	id_entity-Job-3_entity-JobLog-4_4	0	861.9199218750001	888.5	25.6875	21
+route	id_entity-Job-3_entity-TaskItem-5_5	root	root
+section	id_entity-Job-3_entity-TaskItem-5_5	id_entity-Job-3_entity-TaskItem-5_5_s0	402.6399739583335,848.5	229.2480468750001,949.5	402.6399739583335,868.5 229.2480468750001,868.5	entity-Job-3	entity-TaskItem-5
+place-label	edge	id_entity-Job-3_entity-TaskItem-5_5	0	202.7480468750001	888.5	52.15625	21
+route	id_entity-Job-3_entity-Equipment-6_6	root	root
+section	id_entity-Job-3_entity-Equipment-6_6	id_entity-Job-3_entity-Equipment-6_6_s0	584.1438802083335,848.5	477.7246093750001,949.5	584.1438802083335,868.5 477.7246093750001,868.5	entity-Job-3	entity-Equipment-6
+place-label	edge	id_entity-Job-3_entity-Equipment-6_6	0	451.7246093750001	888.5	51.375	21
+route	id_entity-UserProfile-2_entity-UserRegion-7_7	root	root
+section	id_entity-UserProfile-2_entity-UserRegion-7_7	id_entity-UserProfile-2_entity-UserRegion-7_7_s0	376.1302083333335,250.5	114.97395833333337,371.5	376.1302083333335,270.5 151.0859375,270.5 151.0859375,351.5 114.97395833333337,351.5	entity-UserProfile-2	entity-UserRegion-7
+place-label	edge	id_entity-UserProfile-2_entity-UserRegion-7_7	0	118.5859375	310.5	64.609375	21
+route	id_entity-Region-1_entity-UserRegion-7_8	root	root
+section	id_entity-Region-1_entity-UserRegion-7_8	id_entity-Region-1_entity-UserRegion-7_8_s0	77.953125,250.5	77.95312500000011,371.5	77.953125,270.5 62.9765625,270.5 62.9765625,351.5 77.95312500000011,351.5	entity-Region-1	entity-UserRegion-7
+place-label	edge	id_entity-Region-1_entity-UserRegion-7_8	0	26.9765625	310.5	71.609375	21

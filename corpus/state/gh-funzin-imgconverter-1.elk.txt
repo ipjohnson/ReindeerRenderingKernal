@@ -1,0 +1,127 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 14444bb471584e05
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	legend	root
+option	node	legend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	legend		nodeSize.minimum	(54.71875, 0)
+option	node	legend		spacing.baseValue	24
+option	node	legend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	legend		elk.spacing.edgeEdge	20
+option	node	legend		spacing.nodeNode	50
+option	node	legend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	legend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	legend		elk.layered.mergeEdges	false
+option	node	legend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	legend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	legend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	legend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	legend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	legend		elk.algorithm	elk.layered
+option	node	legend		elk.direction	DOWN
+option	node	legend		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	legend	0	Legend	46.71875	19
+node	lg0	legend	136	37
+node	lg1	legend	136	37
+node	lg2	legend	136	37
+node	s0	root	136	37
+node	s1	root	136	37
+node	s2	root	136	37
+node	s3	root	136	58
+node	s4	root	136	37
+node	root_start	root	14	14
+edge	edge0	root	root_start	s0
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	root_start	s1
+label	edge	edge1	0		0	0
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	s0	s1
+label	edge	edge2	0	a tab is current	92.609375	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	s0	s2
+label	edge	edge3	0	you click the icon [and this tab has no id]	200	42
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	s1	s0
+label	edge	edge4	0	the tab goes away	113.640625	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	s1	s3
+label	edge	edge5	0	you click the icon	106.609375	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	s2	s4
+label	edge	edge6	0	a tab is current	92.609375	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	s4	s2
+label	edge	edge7	0	the tab goes away	113.640625	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	s4	s3
+label	edge	edge8	0	you click the icon	106.609375	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	535.015625	848
+place	legend	root	12	12	184	231
+place-label	node	legend	0	68.640625	5	46.71875	19
+place	lg0	legend	24	48	136	37
+place	lg1	legend	24	109	136	37
+place	lg2	legend	24	170	136	37
+place	s0	root	165.36197916666663	303	136	37
+place	s1	root	129.30468749999994	502	136	37
+place	s2	root	336.82031249999994	502	136	37
+place	s3	root	269.54166666666663	778	136	58
+place	s4	root	336.82031249999994	640	136	37
+place	root_start	root	235.99999999999994	229	14	14
+route	edge0	root	root
+section	edge0	edge0_s0	243.99999999999994,243	233.36197916666663,303	243.99999999999994,283 233.36197916666663,283	root_start	s0
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	241.99999999999994,243	226.30468749999994,502	241.99999999999994,263 498.80729166666663,263 498.80729166666663,321.5 498.80729166666663,421 498.80729166666663,462 226.30468749999994,462	root_start	s1
+place-label	edge	edge1	0	0	0	0	0
+route	edge2	root	root
+section	edge2	edge2_s0	204.36197916666663,340	168.30468749999994,502	204.36197916666663,360 79.05729166666663,360 79.05729166666663,462 168.30468749999994,462	s0	s1
+place-label	edge	edge2	0	32.55729166666663	410.5	92.609375	21
+route	edge3	root	root
+section	edge3	edge3_s0	262.36197916666663,340	404.82031249999994,502	262.36197916666663,360 378.80729166666663,360 378.80729166666663,482 404.82031249999994,482	s0	s2
+place-label	edge	edge3	0	278.80729166666663	400	200	42
+route	edge4	root	root
+section	edge4	edge4_s0	197.30468749999994,502	233.36197916666663,340	197.30468749999994,462 202.16666666666663,462 202.16666666666663,380 233.36197916666663,380	s1	s0
+place-label	edge	edge4	0	145.16666666666663	410.5	113.640625	21
+route	edge5	root	root
+section	edge5	edge5_s0	197.30468749999994,539	318.2083333333333,778	197.30468749999994,589.5 197.30468749999994,727.5 197.30468749999994,758 318.2083333333333,758	s1	s3
+place-label	edge	edge5	0	143.80468749999994	648	106.609375	21
+route	edge6	root	root
+section	edge6	edge6_s0	385.48697916666663,539	385.48697916666663,640	385.48697916666663,559 343.265625,559 343.265625,620 385.48697916666663,620	s2	s4
+place-label	edge	edge6	0	296.765625	579	92.609375	21
+route	edge7	root	root
+section	edge7	edge7_s0	424.1536458333333,640	424.1536458333333,539	424.1536458333333,620 466.375,620 466.375,559 424.1536458333333,559	s4	s2
+place-label	edge	edge7	0	409.375	579	113.640625	21
+route	edge8	root	root
+section	edge8	edge8_s0	404.82031249999994,677	356.875,778	404.82031249999994,758 356.875,758	s4	s3
+place-label	edge	edge8	0	351.32031249999994	717	106.609375	21

@@ -1,0 +1,135 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c16c9fc9e5f18d54
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	STD	root
+option	node	STD		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	STD		nodeSize.minimum	(280.390625, 0)
+option	node	STD		spacing.baseValue	24
+option	node	STD		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	STD		elk.spacing.edgeEdge	20
+option	node	STD		spacing.nodeNode	50
+option	node	STD		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	STD		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	STD		elk.layered.mergeEdges	false
+option	node	STD		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	STD		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	STD		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	STD		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	STD		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	STD	0	Pengaturan agen standar (Capability Hosts)	272.390625	19
+node	B1	STD	152	66
+node	C1	STD	207.890625	66
+node	C2	STD	165.859375	87
+node	C3	STD	190.75	66
+node	BASIC	root
+option	node	BASIC		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	BASIC		nodeSize.minimum	(209.59375, 0)
+option	node	BASIC		spacing.baseValue	24
+option	node	BASIC		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	BASIC		elk.spacing.edgeEdge	20
+option	node	BASIC		spacing.nodeNode	50
+option	node	BASIC		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	BASIC		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	BASIC		elk.layered.mergeEdges	false
+option	node	BASIC		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	BASIC		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	BASIC		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	BASIC		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	BASIC		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	BASIC	0	Pengaturan agen dasar (default)	201.59375	19
+node	A1	BASIC	152	66
+node	M1	BASIC	152	87
+node	M2	BASIC	152	66
+node	M3	BASIC	152	66
+node	Q	root	318	318
+edge	L_Q_BASIC_0	root	Q	BASIC
+label	edge	L_Q_BASIC_0	0	Tidak	33.71875	21
+option	edge-label	L_Q_BASIC_0	0	edgeLabels.inline	true
+option	edge-label	L_Q_BASIC_0	0	edgeLabels.placement	CENTER
+edge	L_Q_STD_0	root	Q	STD
+label	edge	L_Q_STD_0	0	Ya	16.09375	21
+option	edge-label	L_Q_STD_0	0	edgeLabels.inline	true
+option	edge-label	L_Q_STD_0	0	edgeLabels.placement	CENTER
+edge	L_A1_M1_0	root	A1	M1
+label	edge	L_A1_M1_0	0		0	0
+option	edge-label	L_A1_M1_0	0	edgeLabels.inline	true
+option	edge-label	L_A1_M1_0	0	edgeLabels.placement	CENTER
+edge	L_A1_M2_0	root	A1	M2
+label	edge	L_A1_M2_0	0		0	0
+option	edge-label	L_A1_M2_0	0	edgeLabels.inline	true
+option	edge-label	L_A1_M2_0	0	edgeLabels.placement	CENTER
+edge	L_A1_M3_0	root	A1	M3
+label	edge	L_A1_M3_0	0		0	0
+option	edge-label	L_A1_M3_0	0	edgeLabels.inline	true
+option	edge-label	L_A1_M3_0	0	edgeLabels.placement	CENTER
+edge	L_B1_C1_0	root	B1	C1
+label	edge	L_B1_C1_0	0		0	0
+option	edge-label	L_B1_C1_0	0	edgeLabels.inline	true
+option	edge-label	L_B1_C1_0	0	edgeLabels.placement	CENTER
+edge	L_B1_C2_0	root	B1	C2
+label	edge	L_B1_C2_0	0		0	0
+option	edge-label	L_B1_C2_0	0	edgeLabels.inline	true
+option	edge-label	L_B1_C2_0	0	edgeLabels.placement	CENTER
+edge	L_B1_C3_0	root	B1	C3
+label	edge	L_B1_C3_0	0		0	0
+option	edge-label	L_B1_C3_0	0	edgeLabels.inline	true
+option	edge-label	L_B1_C3_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1380.5	728
+place	STD	root	656	431	712.5	285
+place-label	node	STD	0	220.0546875	5	272.390625	19
+place	B1	STD	292.6953125	48	152	66
+place	C1	STD	264.75	174	207.890625	66
+place	C2	STD	522.640625	174	165.859375	87
+place	C3	STD	24	174	190.75	66
+place	BASIC	root	12	431	604	285
+place-label	node	BASIC	0	201.203125	5	201.59375	19
+place	A1	BASIC	226	48	152	66
+place	M1	BASIC	226	174	152	87
+place	M2	BASIC	428	174	152	66
+place	M3	BASIC	24	174	152	66
+place	Q	root	504.125	12	318	318
+route	L_Q_BASIC_0	root	root
+section	L_Q_BASIC_0	L_Q_BASIC_0_s0	613.4583333333334,330	314,431	613.4583333333334,350 314,350	Q	BASIC
+place-label	edge	L_Q_BASIC_0	0	297	370	33.71875	21
+route	L_Q_STD_0	root	root
+section	L_Q_STD_0	L_Q_STD_0_s0	712.7916666666666,330	1012.25,431	712.7916666666666,350 1012.25,350	Q	STD
+place-label	edge	L_Q_STD_0	0	1003.75	370	16.09375	21
+route	L_A1_M1_0	root	BASIC
+section	L_A1_M1_0	L_A1_M1_0_s0	302,114	302,174		A1	M1
+place-label	edge	L_A1_M1_0	0	0	0	0	0
+route	L_A1_M2_0	root	BASIC
+section	L_A1_M2_0	L_A1_M2_0_s0	334.59999999999997,114	504,174	334.59999999999997,144 504,144	A1	M2
+place-label	edge	L_A1_M2_0	0	0	0	0	0
+route	L_A1_M3_0	root	BASIC
+section	L_A1_M3_0	L_A1_M3_0_s0	269.4,114	99.99999999999999,174	269.4,144 99.99999999999999,144	A1	M3
+place-label	edge	L_A1_M3_0	0	0	0	0	0
+route	L_B1_C1_0	root	STD
+section	L_B1_C1_0	L_B1_C1_0_s0	368.6953125,114	368.6953125,174		B1	C1
+place-label	edge	L_B1_C1_0	0	0	0	0	0
+route	L_B1_C2_0	root	STD
+section	L_B1_C2_0	L_B1_C2_0_s0	401.29531249999997,114	605.5703125,174	401.29531249999997,144 605.5703125,144	B1	C2
+place-label	edge	L_B1_C2_0	0	0	0	0	0
+route	L_B1_C3_0	root	STD
+section	L_B1_C3_0	L_B1_C3_0_s0	336.0953125,114	119.37499999999999,174	336.0953125,144 119.37499999999999,144	B1	C3
+place-label	edge	L_B1_C3_0	0	0	0	0	0

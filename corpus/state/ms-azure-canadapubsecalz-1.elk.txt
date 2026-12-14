@@ -1,0 +1,134 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 190a43a69c586a28
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	ManagementGroups	root	136	58
+node	CustomRoles	root	136	37
+node	Logging	root	136	37
+node	Policy	root	136	37
+node	HubNetworking	root	136	79
+node	Identity	root	136	37
+node	Archetypes	root	136	58
+node	root_start	root	14	14
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	ManagementGroups
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	ManagementGroups	CustomRoles
+label	edge	edge1	0		0	0
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	ManagementGroups	Logging
+label	edge	edge2	0		0	0
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	CustomRoles	Logging
+label	edge	edge3	0		0	0
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Logging	Policy
+label	edge	edge4	0		0	0
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Policy	HubNetworking
+label	edge	edge5	0		0	0
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Policy	Archetypes
+label	edge	edge6	0		0	0
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	HubNetworking	Identity
+label	edge	edge7	0		0	0
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	HubNetworking	Archetypes
+label	edge	edge8	0		0	0
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Policy	root_end
+label	edge	edge9	0		0	0
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	Identity	root_end
+label	edge	edge10	0		0	0
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	HubNetworking	root_end
+label	edge	edge11	0		0	0
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+edge	edge12	root	Archetypes	root_end
+label	edge	edge12	0		0	0
+option	edge-label	edge12	0	edgeLabels.inline	true
+option	edge-label	edge12	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	358	698
+place	ManagementGroups	root	208.33333333333337	66	136	58
+place	CustomRoles	root	140.50000000000003	164	136	37
+place	Logging	root	208.33333333333337	241	136	37
+place	Policy	root	208.33333333333337	318	136	37
+place	HubNetworking	root	81.00000000000001	395	136	79
+place	Identity	root	12	524.5	136	37
+place	Archetypes	root	189	514	136	58
+place	root_start	root	266.33333333333337	12	14	14
+place	root_end	root	190.39468269348146	672	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	276.33333333333337,26	276.33333333333337,66		root_start	ManagementGroups
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	257.00000000000006,124	208.50000000000003,164	257.00000000000006,144 208.50000000000003,144	ManagementGroups	CustomRoles
+place-label	edge	edge1	0	0	0	0	0
+route	edge2	root	root
+section	edge2	edge2_s0	295.6666666666667,124	295.6666666666667,241	295.6666666666667,144 296.50000000000006,144 296.50000000000006,182.5 296.50000000000006,221 295.6666666666667,221	ManagementGroups	Logging
+place-label	edge	edge2	0	0	0	0	0
+route	edge3	root	root
+section	edge3	edge3_s0	208.50000000000003,201	257.00000000000006,241	208.50000000000003,221 257.00000000000006,221	CustomRoles	Logging
+place-label	edge	edge3	0	0	0	0	0
+route	edge4	root	root
+section	edge4	edge4_s0	276.33333333333337,278	276.33333333333337,318		Logging	Policy
+place-label	edge	edge4	0	0	0	0	0
+route	edge5	root	root
+section	edge5	edge5_s0	247.33333333333337,355	149,395	247.33333333333337,375 149,375	Policy	HubNetworking
+place-label	edge	edge5	0	0	0	0	0
+route	edge6	root	root
+section	edge6	edge6_s0	276.33333333333337,355	276.3333333333333,514	276.33333333333337,434.5	Policy	Archetypes
+place-label	edge	edge6	0	0	0	0	0
+route	edge7	root	root
+section	edge7	edge7_s0	120.00000000000001,474	80,524.5	120.00000000000001,494 80,494	HubNetworking	Identity
+place-label	edge	edge7	0	0	0	0	0
+route	edge8	root	root
+section	edge8	edge8_s0	178,474	237.66666666666669,514	178,494 237.66666666666669,494	HubNetworking	Archetypes
+place-label	edge	edge8	0	0	0	0	0
+route	edge9	root	root
+section	edge9	edge9_s0	305.33333333333337,355	195.60531730651857,672	305.33333333333337,375 345,375 345,434.5 345,543 345,592 195.60531730651857,592	Policy	root_end
+place-label	edge	edge9	0	0	0	0	0
+route	edge10	root	root
+section	edge10	edge10_s0	80,561.5	199.19734134674073,672	80,652 199.19734134674073,652	Identity	root_end
+place-label	edge	edge10	0	0	0	0	0
+route	edge11	root	root
+section	edge11	edge11_s0	149,474	198,672	149,494 168,494 168,543 168,632 198,632	HubNetworking	root_end
+place-label	edge	edge11	0	0	0	0	0
+route	edge12	root	root
+section	edge12	edge12_s0	257,572	196.8026586532593,672	257,612 196.8026586532593,612	Archetypes	root_end
+place-label	edge	edge12	0	0	0	0	0

@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0677cd365740dbfa
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-CATEGORY-0	root	224.4375	119.25
+node	entity-BOOKS-1	root	200.3125	238.5
+node	entity-PUBLISHES-2	root	279.734375	198.75
+node	entity-AUTHORS-3	root	210.4375	159
+edge	id_entity-CATEGORY-0_entity-BOOKS-1_0	root	entity-CATEGORY-0	entity-BOOKS-1
+label	edge	id_entity-CATEGORY-0_entity-BOOKS-1_0	0	classifies	56.796875	21
+option	edge-label	id_entity-CATEGORY-0_entity-BOOKS-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-CATEGORY-0_entity-BOOKS-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-BOOKS-1_entity-PUBLISHES-2_1	root	entity-BOOKS-1	entity-PUBLISHES-2
+label	edge	id_entity-BOOKS-1_entity-PUBLISHES-2_1	0	book_id	49.046875	21
+option	edge-label	id_entity-BOOKS-1_entity-PUBLISHES-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-BOOKS-1_entity-PUBLISHES-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-AUTHORS-3_entity-PUBLISHES-2_2	root	entity-AUTHORS-3	entity-PUBLISHES-2
+label	edge	id_entity-AUTHORS-3_entity-PUBLISHES-2_2	0	author_id	58.390625	21
+option	edge-label	id_entity-AUTHORS-3_entity-PUBLISHES-2_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-AUTHORS-3_entity-PUBLISHES-2_2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	486.8125	782.5
+place	entity-CATEGORY-0	root	12	12	224.4375	119.25
+place	entity-BOOKS-1	root	24.0625	232.25	200.3125	238.5
+place	entity-PUBLISHES-2	root	107.0390625	571.75	279.734375	198.75
+place	entity-AUTHORS-3	root	264.375	311.75	210.4375	159
+route	id_entity-CATEGORY-0_entity-BOOKS-1_0	root	root
+section	id_entity-CATEGORY-0_entity-BOOKS-1_0	id_entity-CATEGORY-0_entity-BOOKS-1_0_s0	124.21875,131.25	124.21875,232.25		entity-CATEGORY-0	entity-BOOKS-1
+place-label	edge	id_entity-CATEGORY-0_entity-BOOKS-1_0	0	95.71875	171.25	56.796875	21
+route	id_entity-BOOKS-1_entity-PUBLISHES-2_1	root	root
+section	id_entity-BOOKS-1_entity-PUBLISHES-2_1	id_entity-BOOKS-1_entity-PUBLISHES-2_1_s0	124.21875,470.75	203.6171875,571.75	124.21875,551.75 203.6171875,551.75	entity-BOOKS-1	entity-PUBLISHES-2
+place-label	edge	id_entity-BOOKS-1_entity-PUBLISHES-2_1	0	99.21875	510.75	49.046875	21
+route	id_entity-AUTHORS-3_entity-PUBLISHES-2_2	root	root
+section	id_entity-AUTHORS-3_entity-PUBLISHES-2_2	id_entity-AUTHORS-3_entity-PUBLISHES-2_2_s0	369.59375,470.75	290.1953125,571.75	369.59375,551.75 290.1953125,551.75	entity-AUTHORS-3	entity-PUBLISHES-2
+place-label	edge	id_entity-AUTHORS-3_entity-PUBLISHES-2_2	0	340.09375	510.75	58.390625	21

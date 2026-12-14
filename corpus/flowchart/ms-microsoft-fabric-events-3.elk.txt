@@ -1,0 +1,116 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 9c49051ba5284695
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	GAP	root
+option	node	GAP		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	GAP		nodeSize.minimum	(209.59375, 0)
+option	node	GAP		spacing.baseValue	24
+option	node	GAP		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	GAP		elk.spacing.edgeEdge	20
+option	node	GAP		spacing.nodeNode	50
+option	node	GAP		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	GAP		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	GAP		elk.layered.mergeEdges	false
+option	node	GAP		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	GAP		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	GAP		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	GAP		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	GAP		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	GAP		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	GAP	0	Gap: A milestone alone does not<br>identify a usable campaign	201.59375	40
+node	M	GAP	152	150
+option	node	M		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	D	GAP	213	213
+option	node	D		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	S	root	144	148.14869689941406
+node	L	root	152	108
+option	node	L		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	C	root	144	148.14869689941406
+option	node	C		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	P	root	144	169.14871215820312
+option	node	P		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	R	root	144	148.14869689941406
+option	node	R		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	N	root	152	108
+option	node	N		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_S_L_0	root	S	L
+label	edge	L_S_L_0	0	Review milestones	116.71875	21
+option	edge-label	L_S_L_0	0	edgeLabels.inline	true
+option	edge-label	L_S_L_0	0	edgeLabels.placement	CENTER
+edge	L_L_M_0	root	L	M
+label	edge	L_L_M_0	0	Milestone context	108.953125	21
+option	edge-label	L_L_M_0	0	edgeLabels.inline	true
+option	edge-label	L_L_M_0	0	edgeLabels.placement	CENTER
+edge	L_C_M_0	root	C	M
+label	edge	L_C_M_0	0	Campaign details	108.171875	21
+option	edge-label	L_C_M_0	0	edgeLabels.inline	true
+option	edge-label	L_C_M_0	0	edgeLabels.placement	CENTER
+edge	L_M_D_0	root	M	D
+label	edge	L_M_D_0	0	Check match	81.703125	21
+option	edge-label	L_M_D_0	0	edgeLabels.inline	true
+option	edge-label	L_M_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_P_0	root	D	P
+label	edge	L_D_P_0	0	Active	38.125	21
+option	edge-label	L_D_P_0	0	edgeLabels.inline	true
+option	edge-label	L_D_P_0	0	edgeLabels.placement	CENTER
+edge	L_D_R_0	root	D	R
+label	edge	L_D_R_0	0	Missing	47.46875	21
+option	edge-label	L_D_R_0	0	edgeLabels.inline	true
+option	edge-label	L_D_R_0	0	edgeLabels.placement	CENTER
+edge	L_D_N_0	root	D	N
+label	edge	L_D_N_0	0	Inactive	48.25	21
+option	edge-label	L_D_N_0	0	edgeLabels.inline	true
+option	edge-label	L_D_N_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	544	1337.4461059570312
+place	GAP	root	137.5	520.2973937988281	261	525
+place-label	node	GAP	0	29.703125	5	201.59375	40
+place	M	GAP	54.5	69	152	150
+place	D	GAP	24	288	213	213
+place	S	root	105.99999999999997	12	144	148.14869689941406
+place	L	root	101.99999999999997	281.2230453491211	152	108
+place	C	root	294	261.14869689941406	144	148.14869689941406
+place	P	root	12	1156.2973937988281	144	169.14871215820312
+place	R	root	196	1156.2973937988281	144	148.14869689941406
+place	N	root	380	1156.2973937988281	152	108
+route	L_S_L_0	root	root
+section	L_S_L_0	L_S_L_0_s0	177.99999999999997,160.14869689941406	177.99999999999997,281.2230453491211		S	L
+place-label	edge	L_S_L_0	0	119.49999999999997	200.14869689941406	116.71875	21
+route	L_L_M_0	root	root
+section	L_L_M_0	L_L_M_0_s0	177.99999999999997,389.2230453491211	246.26666666666665,589.2973937988281	177.99999999999997,490.2973937988281 246.26666666666665,490.2973937988281 246.26666666666665,510.2973937988281	L	M
+place-label	edge	L_L_M_0	0	123.49999999999997	449.2973937988281	108.953125	21
+route	L_C_M_0	root	root
+section	L_C_M_0	L_C_M_0_s0	366,409.2973937988281	289.7333333333333,589.2973937988281	366,490.2973937988281 289.7333333333333,490.2973937988281 289.7333333333333,510.2973937988281	C	M
+place-label	edge	L_C_M_0	0	311.5	449.2973937988281	108.171875	21
+route	L_M_D_0	root	GAP
+section	L_M_D_0	L_M_D_0_s0	130.5,219	130.5,288		M	D
+place-label	edge	L_M_D_0	0	89.49999999999999	243	81.703125	21
+route	L_D_P_0	root	root
+section	L_D_P_0	L_D_P_0_s0	220.14999999999998,1021.2973937988281	84,1156.2973937988281	220.14999999999998,1055.2973937988281 220.14999999999998,1075.2973937988281 84,1075.2973937988281	D	P
+place-label	edge	L_D_P_0	0	64.5	1095.2973937988281	38.125	21
+route	L_D_R_0	root	root
+section	L_D_R_0	L_D_R_0_s0	268,1021.2973937988281	268,1156.2973937988281	268,1055.2973937988281	D	R
+place-label	edge	L_D_R_0	0	244	1095.2973937988281	47.46875	21
+route	L_D_N_0	root	root
+section	L_D_N_0	L_D_N_0_s0	315.84999999999997,1021.2973937988281	456,1156.2973937988281	315.84999999999997,1055.2973937988281 315.84999999999997,1075.2973937988281 456,1075.2973937988281	D	N
+place-label	edge	L_D_N_0	0	431.5	1095.2973937988281	48.25	21

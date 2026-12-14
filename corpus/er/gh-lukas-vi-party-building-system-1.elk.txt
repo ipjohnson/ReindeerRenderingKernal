@@ -1,0 +1,176 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source b9ddc203a0431d13
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-USERS-0	root	100	81
+node	entity-USER_ROLES-1	root	134.15625	81
+node	entity-ROLES-2	root	100	81
+node	entity-ROLE_PERMISSIONS-3	root	183.15625	81
+node	entity-PERMISSIONS-4	root	137.25	81
+node	entity-ORG_UNITS-5	root	121.6875	81
+node	entity-BRANCHES-6	root	117.796875	81
+node	entity-REGISTRATION_REQUESTS-7	root	228.78125	81
+node	entity-APPLICANT_PROFILES-8	root	194.828125	81
+node	entity-USER_PROFILES-9	root	155.9375	81
+node	entity-WORKFLOW_INSTANCES-10	root	210.875	81
+node	entity-WORKFLOW_STEP_RECORDS-11	root	246.140625	81
+node	entity-WORKFLOW_STEP_DEFINITIONS-12	root	264.8125	81
+node	entity-ATTACHMENTS-13	root	142.921875	81
+node	entity-WECHAT_BINDINGS-14	root	175.09375	81
+node	entity-AUDIT_LOGS-15	root	128.703125	81
+edge	id_entity-USERS-0_entity-USER_ROLES-1_0	root	entity-USERS-0	entity-USER_ROLES-1
+label	edge	id_entity-USERS-0_entity-USER_ROLES-1_0	0	has	22.578125	21
+option	edge-label	id_entity-USERS-0_entity-USER_ROLES-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-USER_ROLES-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-ROLES-2_entity-USER_ROLES-1_1	root	entity-ROLES-2	entity-USER_ROLES-1
+label	edge	id_entity-ROLES-2_entity-USER_ROLES-1_1	0	assigned	56.046875	21
+option	edge-label	id_entity-ROLES-2_entity-USER_ROLES-1_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-ROLES-2_entity-USER_ROLES-1_1	0	edgeLabels.placement	CENTER
+edge	id_entity-ROLES-2_entity-ROLE_PERMISSIONS-3_2	root	entity-ROLES-2	entity-ROLE_PERMISSIONS-3
+label	edge	id_entity-ROLES-2_entity-ROLE_PERMISSIONS-3_2	0	grants	38.921875	21
+option	edge-label	id_entity-ROLES-2_entity-ROLE_PERMISSIONS-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-ROLES-2_entity-ROLE_PERMISSIONS-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-PERMISSIONS-4_entity-ROLE_PERMISSIONS-3_3	root	entity-PERMISSIONS-4	entity-ROLE_PERMISSIONS-3
+label	edge	id_entity-PERMISSIONS-4_entity-ROLE_PERMISSIONS-3_3	0	mapped	50.59375	21
+option	edge-label	id_entity-PERMISSIONS-4_entity-ROLE_PERMISSIONS-3_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-PERMISSIONS-4_entity-ROLE_PERMISSIONS-3_3	0	edgeLabels.placement	CENTER
+edge	id_entity-ORG_UNITS-5_entity-BRANCHES-6_4	root	entity-ORG_UNITS-5	entity-BRANCHES-6
+label	edge	id_entity-ORG_UNITS-5_entity-BRANCHES-6_4	0	contains	52.15625	21
+option	edge-label	id_entity-ORG_UNITS-5_entity-BRANCHES-6_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-ORG_UNITS-5_entity-BRANCHES-6_4	0	edgeLabels.placement	CENTER
+edge	id_entity-ORG_UNITS-5_entity-USERS-0_5	root	entity-ORG_UNITS-5	entity-USERS-0
+label	edge	id_entity-ORG_UNITS-5_entity-USERS-0_5	0	manages	57.59375	21
+option	edge-label	id_entity-ORG_UNITS-5_entity-USERS-0_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-ORG_UNITS-5_entity-USERS-0_5	0	edgeLabels.placement	CENTER
+edge	id_entity-BRANCHES-6_entity-USERS-0_6	root	entity-BRANCHES-6	entity-USERS-0
+label	edge	id_entity-BRANCHES-6_entity-USERS-0_6	0	includes	51.375	21
+option	edge-label	id_entity-BRANCHES-6_entity-USERS-0_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-BRANCHES-6_entity-USERS-0_6	0	edgeLabels.placement	CENTER
+edge	id_entity-USERS-0_entity-REGISTRATION_REQUESTS-7_7	root	entity-USERS-0	entity-REGISTRATION_REQUESTS-7
+label	edge	id_entity-USERS-0_entity-REGISTRATION_REQUESTS-7_7	0	submits	48.234375	21
+option	edge-label	id_entity-USERS-0_entity-REGISTRATION_REQUESTS-7_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-REGISTRATION_REQUESTS-7_7	0	edgeLabels.placement	CENTER
+edge	id_entity-USERS-0_entity-APPLICANT_PROFILES-8_8	root	entity-USERS-0	entity-APPLICANT_PROFILES-8
+label	edge	id_entity-USERS-0_entity-APPLICANT_PROFILES-8_8	0	owns	32.6875	21
+option	edge-label	id_entity-USERS-0_entity-APPLICANT_PROFILES-8_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-APPLICANT_PROFILES-8_8	0	edgeLabels.placement	CENTER
+edge	id_entity-USERS-0_entity-USER_PROFILES-9_9	root	entity-USERS-0	entity-USER_PROFILES-9
+label	edge	id_entity-USERS-0_entity-USER_PROFILES-9_9	0	maintains	59.921875	21
+option	edge-label	id_entity-USERS-0_entity-USER_PROFILES-9_9	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-USER_PROFILES-9_9	0	edgeLabels.placement	CENTER
+edge	id_entity-APPLICANT_PROFILES-8_entity-WORKFLOW_INSTANCES-10_10	root	entity-APPLICANT_PROFILES-8	entity-WORKFLOW_INSTANCES-10
+label	edge	id_entity-APPLICANT_PROFILES-8_entity-WORKFLOW_INSTANCES-10_10	0	has	22.578125	21
+option	edge-label	id_entity-APPLICANT_PROFILES-8_entity-WORKFLOW_INSTANCES-10_10	0	edgeLabels.inline	true
+option	edge-label	id_entity-APPLICANT_PROFILES-8_entity-WORKFLOW_INSTANCES-10_10	0	edgeLabels.placement	CENTER
+edge	id_entity-WORKFLOW_INSTANCES-10_entity-WORKFLOW_STEP_RECORDS-11_11	root	entity-WORKFLOW_INSTANCES-10	entity-WORKFLOW_STEP_RECORDS-11
+label	edge	id_entity-WORKFLOW_INSTANCES-10_entity-WORKFLOW_STEP_RECORDS-11_11	0	contains	52.15625	21
+option	edge-label	id_entity-WORKFLOW_INSTANCES-10_entity-WORKFLOW_STEP_RECORDS-11_11	0	edgeLabels.inline	true
+option	edge-label	id_entity-WORKFLOW_INSTANCES-10_entity-WORKFLOW_STEP_RECORDS-11_11	0	edgeLabels.placement	CENTER
+edge	id_entity-WORKFLOW_STEP_DEFINITIONS-12_entity-WORKFLOW_STEP_RECORDS-11_12	root	entity-WORKFLOW_STEP_DEFINITIONS-12	entity-WORKFLOW_STEP_RECORDS-11
+label	edge	id_entity-WORKFLOW_STEP_DEFINITIONS-12_entity-WORKFLOW_STEP_RECORDS-11_12	0	defines	45.15625	21
+option	edge-label	id_entity-WORKFLOW_STEP_DEFINITIONS-12_entity-WORKFLOW_STEP_RECORDS-11_12	0	edgeLabels.inline	true
+option	edge-label	id_entity-WORKFLOW_STEP_DEFINITIONS-12_entity-WORKFLOW_STEP_RECORDS-11_12	0	edgeLabels.placement	CENTER
+edge	id_entity-WORKFLOW_STEP_RECORDS-11_entity-ATTACHMENTS-13_13	root	entity-WORKFLOW_STEP_RECORDS-11	entity-ATTACHMENTS-13
+label	edge	id_entity-WORKFLOW_STEP_RECORDS-11_entity-ATTACHMENTS-13_13	0	includes	51.375	21
+option	edge-label	id_entity-WORKFLOW_STEP_RECORDS-11_entity-ATTACHMENTS-13_13	0	edgeLabels.inline	true
+option	edge-label	id_entity-WORKFLOW_STEP_RECORDS-11_entity-ATTACHMENTS-13_13	0	edgeLabels.placement	CENTER
+edge	id_entity-USERS-0_entity-WECHAT_BINDINGS-14_14	root	entity-USERS-0	entity-WECHAT_BINDINGS-14
+label	edge	id_entity-USERS-0_entity-WECHAT_BINDINGS-14_14	0	binds	33.46875	21
+option	edge-label	id_entity-USERS-0_entity-WECHAT_BINDINGS-14_14	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-WECHAT_BINDINGS-14_14	0	edgeLabels.placement	CENTER
+edge	id_entity-USERS-0_entity-AUDIT_LOGS-15_15	root	entity-USERS-0	entity-AUDIT_LOGS-15
+label	edge	id_entity-USERS-0_entity-AUDIT_LOGS-15_15	0	operates	54.484375	21
+option	edge-label	id_entity-USERS-0_entity-AUDIT_LOGS-15_15	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-AUDIT_LOGS-15_15	0	edgeLabels.placement	CENTER
+edge	id_entity-WORKFLOW_STEP_RECORDS-11_entity-AUDIT_LOGS-15_16	root	entity-WORKFLOW_STEP_RECORDS-11	entity-AUDIT_LOGS-15
+label	edge	id_entity-WORKFLOW_STEP_RECORDS-11_entity-AUDIT_LOGS-15_16	0	logs	25.6875	21
+option	edge-label	id_entity-WORKFLOW_STEP_RECORDS-11_entity-AUDIT_LOGS-15_16	0	edgeLabels.inline	true
+option	edge-label	id_entity-WORKFLOW_STEP_RECORDS-11_entity-AUDIT_LOGS-15_16	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1668.3125	1237
+place	entity-USERS-0	root	786.4062500000001	376	100	81
+place	entity-USER_ROLES-1	root	247.69531250000006	598	134.15625	81
+place	entity-ROLES-2	root	201.2890625000001	376	100	81
+place	entity-ROLE_PERMISSIONS-3	root	21.343750000000043	598	183.15625	81
+place	entity-PERMISSIONS-4	root	12	376	137.25	81
+place	entity-ORG_UNITS-5	root	775.5625000000001	12	121.6875	81
+place	entity-BRANCHES-6	root	713.5585937500001	194	117.796875	81
+place	entity-REGISTRATION_REQUESTS-7	root	1212.4375	598	228.78125	81
+place	entity-APPLICANT_PROFILES-8	root	977.6093750000001	598	194.828125	81
+place	entity-USER_PROFILES-9	root	421.85156250000006	598	155.9375	81
+place	entity-WORKFLOW_INSTANCES-10	root	969.5859375000001	780	210.875	81
+place	entity-WORKFLOW_STEP_RECORDS-11	root	813.03125	962	246.140625	81
+place	entity-WORKFLOW_STEP_DEFINITIONS-12	root	664.7734375000001	780	264.8125	81
+place	entity-ATTACHMENTS-13	root	902.3307291666667	1144	142.921875	81
+place	entity-WECHAT_BINDINGS-14	root	1481.21875	598	175.09375	81
+place	entity-AUDIT_LOGS-15	root	693.2070312500001	1144	128.703125	81
+route	id_entity-USERS-0_entity-USER_ROLES-1_0	root	root
+section	id_entity-USERS-0_entity-USER_ROLES-1_0	id_entity-USERS-0_entity-USER_ROLES-1_0_s0	807.8348214285716,457	333.79947916666674,598	807.8348214285716,477 344.2968750000001,477 344.2968750000001,578 333.79947916666674,578	entity-USERS-0	entity-USER_ROLES-1
+place-label	edge	id_entity-USERS-0_entity-USER_ROLES-1_0	0	332.7968750000001	537	22.578125	21
+route	id_entity-ROLES-2_entity-USER_ROLES-1_1	root	root
+section	id_entity-ROLES-2_entity-USER_ROLES-1_1	id_entity-ROLES-2_entity-USER_ROLES-1_1_s0	264.6223958333335,457	295.74739583333337,598	264.6223958333335,477 285.2500000000001,477 285.2500000000001,578 295.74739583333337,578	entity-ROLES-2	entity-USER_ROLES-1
+place-label	edge	id_entity-ROLES-2_entity-USER_ROLES-1_1	0	256.7500000000001	537	56.046875	21
+route	id_entity-ROLES-2_entity-ROLE_PERMISSIONS-3_2	root	root
+section	id_entity-ROLES-2_entity-ROLE_PERMISSIONS-3_2	id_entity-ROLES-2_entity-ROLE_PERMISSIONS-3_2_s0	237.9557291666668,457	140.11458333333337,598	237.9557291666668,477 185.56770833333334,477 185.56770833333334,578 140.11458333333337,578	entity-ROLES-2	entity-ROLE_PERMISSIONS-3
+place-label	edge	id_entity-ROLES-2_entity-ROLE_PERMISSIONS-3_2	0	166.06770833333334	537	38.921875	21
+route	id_entity-PERMISSIONS-4_entity-ROLE_PERMISSIONS-3_3	root	root
+section	id_entity-PERMISSIONS-4_entity-ROLE_PERMISSIONS-3_3	id_entity-PERMISSIONS-4_entity-ROLE_PERMISSIONS-3_3_s0	80.625,457	85.7291666666667,598	80.625,578 85.7291666666667,578	entity-PERMISSIONS-4	entity-ROLE_PERMISSIONS-3
+place-label	edge	id_entity-PERMISSIONS-4_entity-ROLE_PERMISSIONS-3_3	0	55.125	537	50.59375	21
+route	id_entity-ORG_UNITS-5_entity-BRANCHES-6_4	root	root
+section	id_entity-ORG_UNITS-5_entity-BRANCHES-6_4	id_entity-ORG_UNITS-5_entity-BRANCHES-6_4_s0	819.4583333333335,93	772.4570312500001,194	819.4583333333335,113 772.4570312500001,113	entity-ORG_UNITS-5	entity-BRANCHES-6
+place-label	edge	id_entity-ORG_UNITS-5_entity-BRANCHES-6_4	0	745.9570312500001	133	52.15625	21
+route	id_entity-ORG_UNITS-5_entity-USERS-0_5	root	root
+section	id_entity-ORG_UNITS-5_entity-USERS-0_5	id_entity-ORG_UNITS-5_entity-USERS-0_5_s0	853.3541666666667,93	849.7395833333335,376	853.3541666666667,113 900.3554687500001,113 900.3554687500001,143.5 900.3554687500001,325.5 900.3554687500001,356 849.7395833333335,356	entity-ORG_UNITS-5	entity-USERS-0
+place-label	edge	id_entity-ORG_UNITS-5_entity-USERS-0_5	0	871.3554687500001	224	57.59375	21
+route	id_entity-BRANCHES-6_entity-USERS-0_6	root	root
+section	id_entity-BRANCHES-6_entity-USERS-0_6	id_entity-BRANCHES-6_entity-USERS-0_6_s0	772.4570312500001,275	823.0729166666667,376	772.4570312500001,356 823.0729166666667,356	entity-BRANCHES-6	entity-USERS-0
+place-label	edge	id_entity-BRANCHES-6_entity-USERS-0_6	0	746.4570312500001	315	51.375	21
+route	id_entity-USERS-0_entity-REGISTRATION_REQUESTS-7_7	root	root
+section	id_entity-USERS-0_entity-REGISTRATION_REQUESTS-7_7	id_entity-USERS-0_entity-REGISTRATION_REQUESTS-7_7_s0	853.5491071428572,457	1326.828125,598	853.5491071428572,497 1326.828125,497	entity-USERS-0	entity-REGISTRATION_REQUESTS-7
+place-label	edge	id_entity-USERS-0_entity-REGISTRATION_REQUESTS-7_7	0	1302.328125	537	48.234375	21
+route	id_entity-USERS-0_entity-APPLICANT_PROFILES-8_8	root	root
+section	id_entity-USERS-0_entity-APPLICANT_PROFILES-8_8	id_entity-USERS-0_entity-APPLICANT_PROFILES-8_8_s0	842.1205357142859,457	1075.0234375,598	842.1205357142859,517 1075.0234375,517	entity-USERS-0	entity-APPLICANT_PROFILES-8
+place-label	edge	id_entity-USERS-0_entity-APPLICANT_PROFILES-8_8	0	1058.5234375	537	32.6875	21
+route	id_entity-USERS-0_entity-USER_PROFILES-9_9	root	root
+section	id_entity-USERS-0_entity-USER_PROFILES-9_9	id_entity-USERS-0_entity-USER_PROFILES-9_9_s0	819.263392857143,457	499.82031250000006,598	819.263392857143,497 499.82031250000006,497	entity-USERS-0	entity-USER_PROFILES-9
+place-label	edge	id_entity-USERS-0_entity-USER_PROFILES-9_9	0	469.82031250000006	537	59.921875	21
+route	id_entity-APPLICANT_PROFILES-8_entity-WORKFLOW_INSTANCES-10_10	root	root
+section	id_entity-APPLICANT_PROFILES-8_entity-WORKFLOW_INSTANCES-10_10	id_entity-APPLICANT_PROFILES-8_entity-WORKFLOW_INSTANCES-10_10_s0	1075.0234375,679	1075.0234375,780		entity-APPLICANT_PROFILES-8	entity-WORKFLOW_INSTANCES-10
+place-label	edge	id_entity-APPLICANT_PROFILES-8_entity-WORKFLOW_INSTANCES-10_10	0	1063.5234375	719	22.578125	21
+route	id_entity-WORKFLOW_INSTANCES-10_entity-WORKFLOW_STEP_RECORDS-11_11	root	root
+section	id_entity-WORKFLOW_INSTANCES-10_entity-WORKFLOW_STEP_RECORDS-11_11	id_entity-WORKFLOW_INSTANCES-10_entity-WORKFLOW_STEP_RECORDS-11_11_s0	1075.0234375,861	973.7916666666666,962	1075.0234375,942 973.7916666666666,942	entity-WORKFLOW_INSTANCES-10	entity-WORKFLOW_STEP_RECORDS-11
+place-label	edge	id_entity-WORKFLOW_INSTANCES-10_entity-WORKFLOW_STEP_RECORDS-11_11	0	1048.5234375	901	52.15625	21
+route	id_entity-WORKFLOW_STEP_DEFINITIONS-12_entity-WORKFLOW_STEP_RECORDS-11_12	root	root
+section	id_entity-WORKFLOW_STEP_DEFINITIONS-12_entity-WORKFLOW_STEP_RECORDS-11_12	id_entity-WORKFLOW_STEP_DEFINITIONS-12_entity-WORKFLOW_STEP_RECORDS-11_12_s0	797.1796875000001,861	898.4114583333334,962	797.1796875000001,942 898.4114583333334,942	entity-WORKFLOW_STEP_DEFINITIONS-12	entity-WORKFLOW_STEP_RECORDS-11
+place-label	edge	id_entity-WORKFLOW_STEP_DEFINITIONS-12_entity-WORKFLOW_STEP_RECORDS-11_12	0	774.1796875000001	901	45.15625	21
+route	id_entity-WORKFLOW_STEP_RECORDS-11_entity-ATTACHMENTS-13_13	root	root
+section	id_entity-WORKFLOW_STEP_RECORDS-11_entity-ATTACHMENTS-13_13	id_entity-WORKFLOW_STEP_RECORDS-11_entity-ATTACHMENTS-13_13_s0	973.7916666666666,1043	973.7916666666667,1144		entity-WORKFLOW_STEP_RECORDS-11	entity-ATTACHMENTS-13
+place-label	edge	id_entity-WORKFLOW_STEP_RECORDS-11_entity-ATTACHMENTS-13_13	0	947.7916666666667	1083	51.375	21
+route	id_entity-USERS-0_entity-WECHAT_BINDINGS-14_14	root	root
+section	id_entity-USERS-0_entity-WECHAT_BINDINGS-14_14	id_entity-USERS-0_entity-WECHAT_BINDINGS-14_14_s0	864.9776785714287,457	1568.765625,598	864.9776785714287,477 1568.765625,477	entity-USERS-0	entity-WECHAT_BINDINGS-14
+place-label	edge	id_entity-USERS-0_entity-WECHAT_BINDINGS-14_14	0	1551.765625	537	33.46875	21
+route	id_entity-USERS-0_entity-AUDIT_LOGS-15_15	root	root
+section	id_entity-USERS-0_entity-AUDIT_LOGS-15_15	id_entity-USERS-0_entity-AUDIT_LOGS-15_15_s0	830.6919642857144,457	739.4414062500001,1144	830.6919642857144,517 597.7890625000001,517 597.7890625000001,547.5 597.7890625000001,638.5 597.7890625000001,729.5 597.7890625000001,911.5 597.7890625000001,1002.5 597.7890625000001,1093.5 597.7890625000001,1124 739.4414062500001,1124	entity-USERS-0	entity-AUDIT_LOGS-15
+place-label	edge	id_entity-USERS-0_entity-AUDIT_LOGS-15_15	0	570.2890625000001	810	54.484375	21
+route	id_entity-WORKFLOW_STEP_RECORDS-11_entity-AUDIT_LOGS-15_16	root	root
+section	id_entity-WORKFLOW_STEP_RECORDS-11_entity-AUDIT_LOGS-15_16	id_entity-WORKFLOW_STEP_RECORDS-11_entity-AUDIT_LOGS-15_16_s0	898.4114583333334,1043	775.6757812500001,1144	898.4114583333334,1063 857.2539062500001,1063 857.2539062500001,1124 775.6757812500001,1124	entity-WORKFLOW_STEP_RECORDS-11	entity-AUDIT_LOGS-15
+place-label	edge	id_entity-WORKFLOW_STEP_RECORDS-11_entity-AUDIT_LOGS-15_16	0	844.2539062500001	1083	25.6875	21

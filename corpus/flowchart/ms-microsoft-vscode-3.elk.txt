@@ -1,0 +1,233 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ff2543e4bb6dbe8e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Group	root
+option	node	Group		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Group		nodeSize.minimum	(242.234375, 0)
+option	node	Group		spacing.baseValue	24
+option	node	Group		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Group		elk.spacing.edgeEdge	20
+option	node	Group		spacing.nodeNode	50
+option	node	Group		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Group		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Group		elk.layered.mergeEdges	false
+option	node	Group		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Group		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Group		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Group		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Group		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Group		elk.algorithm	elk.layered
+option	node	Group		elk.direction	DOWN
+option	node	Group		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Group	0	Comparison group with peer sessions	234.234375	19
+node	A1	Group	152	66
+option	node	A1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	A2	Group	152	66
+option	node	A2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AN	Group	152	66
+option	node	AN		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Judge	Group	152	87
+option	node	Judge		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Synthesis	Group	152	129
+option	node	Synthesis		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Composer	root	152	66
+node	Setup	root	152	129
+node	Service	root	203.96875	87
+option	node	Service		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Grid	root	152	87
+option	node	Grid		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Terminal	root	213	213
+option	node	Terminal		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Manifest	root	152	171
+option	node	Manifest		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Context	root	152	87
+option	node	Context		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Verdict	root	152	66
+option	node	Verdict		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Result	root	152	87
+option	node	Result		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_Composer_Setup_0	root	Composer	Setup
+label	edge	L_Composer_Setup_0	0		0	0
+option	edge-label	L_Composer_Setup_0	0	edgeLabels.inline	true
+option	edge-label	L_Composer_Setup_0	0	edgeLabels.placement	CENTER
+edge	L_Setup_Service_0	root	Setup	Service
+label	edge	L_Setup_Service_0	0	Done, then Run N Attempts	170.4375	21
+option	edge-label	L_Setup_Service_0	0	edgeLabels.inline	true
+option	edge-label	L_Setup_Service_0	0	edgeLabels.placement	CENTER
+edge	L_Service_A1_0	root	Service	A1
+label	edge	L_Service_A1_0	0	createAndSendNewChatRequest	206.25	21
+option	edge-label	L_Service_A1_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_A1_0	0	edgeLabels.placement	CENTER
+edge	L_Service_A2_0	root	Service	A2
+label	edge	L_Service_A2_0	0	createAndSendNewChatRequest	206.25	21
+option	edge-label	L_Service_A2_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_A2_0	0	edgeLabels.placement	CENTER
+edge	L_Service_AN_0	root	Service	AN
+label	edge	L_Service_AN_0	0	createAndSendNewChatRequest	206.25	21
+option	edge-label	L_Service_AN_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_AN_0	0	edgeLabels.placement	CENTER
+edge	L_Service_Grid_0	root	Service	Grid
+label	edge	L_Service_Grid_0	0	Open comparison	110.515625	21
+option	edge-label	L_Service_Grid_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_Grid_0	0	edgeLabels.placement	CENTER
+edge	L_Grid_A1_0	root	Grid	A1
+label	edge	L_Grid_A1_0	0		0	0
+option	edge-label	L_Grid_A1_0	0	edgeLabels.inline	true
+option	edge-label	L_Grid_A1_0	0	edgeLabels.placement	CENTER
+edge	L_Grid_A2_0	root	Grid	A2
+label	edge	L_Grid_A2_0	0		0	0
+option	edge-label	L_Grid_A2_0	0	edgeLabels.inline	true
+option	edge-label	L_Grid_A2_0	0	edgeLabels.placement	CENTER
+edge	L_Grid_AN_0	root	Grid	AN
+label	edge	L_Grid_AN_0	0		0	0
+option	edge-label	L_Grid_AN_0	0	edgeLabels.inline	true
+option	edge-label	L_Grid_AN_0	0	edgeLabels.placement	CENTER
+edge	L_A1_Terminal_0	root	A1	Terminal
+label	edge	L_A1_Terminal_0	0		0	0
+option	edge-label	L_A1_Terminal_0	0	edgeLabels.inline	true
+option	edge-label	L_A1_Terminal_0	0	edgeLabels.placement	CENTER
+edge	L_A2_Terminal_0	root	A2	Terminal
+label	edge	L_A2_Terminal_0	0		0	0
+option	edge-label	L_A2_Terminal_0	0	edgeLabels.inline	true
+option	edge-label	L_A2_Terminal_0	0	edgeLabels.placement	CENTER
+edge	L_AN_Terminal_0	root	AN	Terminal
+label	edge	L_AN_Terminal_0	0		0	0
+option	edge-label	L_AN_Terminal_0	0	edgeLabels.inline	true
+option	edge-label	L_AN_Terminal_0	0	edgeLabels.placement	CENTER
+edge	L_Terminal_Judge_0	root	Judge	Terminal
+label	edge	L_Terminal_Judge_0	0	Only when Judge configured	177.453125	21
+option	edge-label	L_Terminal_Judge_0	0	edgeLabels.inline	true
+option	edge-label	L_Terminal_Judge_0	0	edgeLabels.placement	CENTER
+edge	L_Judge_Manifest_0	root	Judge	Manifest
+label	edge	L_Judge_Manifest_0	0	1. readAttemptComparison comparisonId	200	42
+option	edge-label	L_Judge_Manifest_0	0	edgeLabels.inline	true
+option	edge-label	L_Judge_Manifest_0	0	edgeLabels.placement	CENTER
+edge	L_Manifest_Judge_0	root	Judge	Manifest
+label	edge	L_Manifest_Judge_0	0		0	0
+option	edge-label	L_Manifest_Judge_0	0	edgeLabels.inline	true
+option	edge-label	L_Manifest_Judge_0	0	edgeLabels.placement	CENTER
+edge	L_Judge_Context_0	root	Judge	Context
+label	edge	L_Judge_Context_0	0	2. get_session_context exact target\nonly when more transcript evidence is needed	200	84
+option	edge-label	L_Judge_Context_0	0	edgeLabels.inline	true
+option	edge-label	L_Judge_Context_0	0	edgeLabels.placement	CENTER
+edge	L_Context_Judge_0	root	Judge	Context
+label	edge	L_Context_Judge_0	0		0	0
+option	edge-label	L_Context_Judge_0	0	edgeLabels.inline	true
+option	edge-label	L_Context_Judge_0	0	edgeLabels.placement	CENTER
+edge	L_Judge_Verdict_0	root	Judge	Verdict
+label	edge	L_Judge_Verdict_0	0	3. completeAttemptComparison successfully	200	42
+option	edge-label	L_Judge_Verdict_0	0	edgeLabels.inline	true
+option	edge-label	L_Judge_Verdict_0	0	edgeLabels.placement	CENTER
+edge	L_Verdict_Result_0	root	Verdict	Result
+label	edge	L_Verdict_Result_0	0	Render in Judge chat	133.09375	21
+option	edge-label	L_Verdict_Result_0	0	edgeLabels.inline	true
+option	edge-label	L_Verdict_Result_0	0	edgeLabels.placement	CENTER
+edge	L_Result_A1_0	root	A1	Result
+label	edge	L_Result_A1_0	0	Focus winner explicitly	140.0625	21
+option	edge-label	L_Result_A1_0	0	edgeLabels.inline	true
+option	edge-label	L_Result_A1_0	0	edgeLabels.placement	CENTER
+edge	L_Result_Synthesis_0	root	Synthesis	Result
+label	edge	L_Result_Synthesis_0	0	Synthesize explicitly, only when configured	200	42
+option	edge-label	L_Result_Synthesis_0	0	edgeLabels.inline	true
+option	edge-label	L_Result_Synthesis_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1587.3720982142859	1664.234375
+place	Group	root	567.3720982142858	733	1008	244.234375
+place-label	node	Group	0	386.8828125	5	234.234375	19
+place	A1	Group	630	79.5	152	66
+place	A2	Group	226	69	152	66
+place	AN	Group	428	69	152	66
+place	Judge	Group	24	90	152	87
+place	Synthesis	Group	832	48	152	129
+place	Composer	root	1084.9285714285716	12	152	66
+place	Setup	root	1084.9285714285716	118	152	129
+place	Service	root	1058.9441964285716	348	203.96875	87
+place	Grid	root	831.2226190476191	576	152	87
+place	Terminal	root	919.0142857142857	1251.234375	213	213
+place	Manifest	root	96.00000000000003	1251.234375	152	171
+place	Context	root	337	1251.234375	152	87
+place	Verdict	root	542.5	1324.734375	152	66
+place	Result	root	1174.5343750000002	1565.234375	152	87
+route	L_Composer_Setup_0	root	root
+section	L_Composer_Setup_0	L_Composer_Setup_0_s0	1160.9285714285716,78	1160.9285714285716,118		Composer	Setup
+place-label	edge	L_Composer_Setup_0	0	0	0	0	0
+route	L_Setup_Service_0	root	root
+section	L_Setup_Service_0	L_Setup_Service_0_s0	1160.9285714285716,247	1160.9285714285716,348		Setup	Service
+place-label	edge	L_Setup_Service_0	0	1075.4285714285716	287	170.4375	21
+route	L_Service_A1_0	root	root
+section	L_Service_A1_0	L_Service_A1_0_s0	1216.1191964285713,435	1295.105431547619,812.5	1216.1191964285713,455 1311.988244047619,455 1311.988244047619,619.5 1311.988244047619,683 1295.105431547619,683 1295.105431547619,723	Service	A1
+place-label	edge	L_Service_A1_0	0	1208.488244047619	515	206.25	21
+route	L_Service_A2_0	root	root
+section	L_Service_A2_0	L_Service_A2_0_s0	1105.7379464285714,435	847.6387648809524,802	1105.7379464285714,455 728.972619047619,455 728.972619047619,619.5 728.972619047619,683 847.6387648809524,683 847.6387648809524,723	Service	A2
+place-label	edge	L_Service_A2_0	0	625.472619047619	515	206.25	21
+route	L_Service_AN_0	root	root
+section	L_Service_AN_0	L_Service_AN_0_s0	1179.3254464285715,435	1093.105431547619,802	1179.3254464285715,495 1085.738244047619,495 1085.738244047619,619.5 1085.738244047619,703 1093.105431547619,703 1093.105431547619,723	Service	AN
+place-label	edge	L_Service_AN_0	0	982.2382440476191	515	206.25	21
+route	L_Service_Grid_0	root	root
+section	L_Service_Grid_0	L_Service_Grid_0_s0	1142.5316964285714,435	907.2226190476191,576	1142.5316964285714,475 907.2226190476191,475	Service	Grid
+place-label	edge	L_Service_Grid_0	0	851.7226190476191	515	110.515625	21
+route	L_Grid_A1_0	root	root
+section	L_Grid_A1_0	L_Grid_A1_0_s0	940.2226190476191,663	1251.6387648809523,812.5	940.2226190476191,683 1251.6387648809523,683 1251.6387648809523,723	Grid	A1
+place-label	edge	L_Grid_A1_0	0	0	0	0	0
+route	L_Grid_A2_0	root	root
+section	L_Grid_A2_0	L_Grid_A2_0_s0	874.2226190476191,663	891.1054315476191,802	874.2226190476191,683 891.1054315476191,683 891.1054315476191,723	Grid	A2
+place-label	edge	L_Grid_A2_0	0	0	0	0	0
+route	L_Grid_AN_0	root	root
+section	L_Grid_AN_0	L_Grid_AN_0_s0	907.2226190476191,663	1049.6387648809523,802	907.2226190476191,703 1049.6387648809523,703 1049.6387648809523,723	Grid	AN
+place-label	edge	L_Grid_AN_0	0	0	0	0	0
+route	L_A1_Terminal_0	root	root
+section	L_A1_Terminal_0	L_A1_Terminal_0_s0	1251.6387648809523,878.5	1083.4142857142856,1251.234375	1251.6387648809523,987.234375 1251.6387648809523,1007.234375 1091.5095982142857,1007.234375 1091.5095982142857,1149.234375 1091.5095982142857,1211.234375 1083.4142857142856,1211.234375	A1	Terminal
+place-label	edge	L_A1_Terminal_0	0	0	0	0	0
+route	L_A2_Terminal_0	root	root
+section	L_A2_Terminal_0	L_A2_Terminal_0_s0	869.3720982142858,868	1006.2142857142858,1251.234375	869.3720982142858,987.234375 869.3720982142858,1007.234375 959.4408482142858,1007.234375 959.4408482142858,1149.234375 959.4408482142858,1211.234375 1006.2142857142858,1211.234375	A2	Terminal
+place-label	edge	L_A2_Terminal_0	0	0	0	0	0
+route	L_AN_Terminal_0	root	root
+section	L_AN_Terminal_0	L_AN_Terminal_0_s0	1071.3720982142859,868	1044.8142857142857,1251.234375	1071.3720982142859,987.234375 1071.3720982142859,1007.234375 1070.5095982142857,1007.234375 1070.5095982142857,1149.234375 1070.5095982142857,1211.234375 1044.8142857142857,1211.234375	AN	Terminal
+place-label	edge	L_AN_Terminal_0	0	0	0	0	0
+route	L_Terminal_Judge_0	root	root
+section	L_Terminal_Judge_0	L_Terminal_Judge_0_s0	713.9435267857143,910	967.6142857142858,1251.234375	713.9435267857143,987.234375 713.9435267857143,1007.234375 827.5000000000001,1007.234375 827.5000000000001,1231.234375 967.6142857142858,1231.234375	Judge	Terminal
+place-label	edge	L_Terminal_Judge_0	0	738.5	1138.734375	177.453125	21
+route	L_Judge_Manifest_0	root	root
+section	L_Judge_Manifest_0	L_Judge_Manifest_0_s0	620.8006696428572,910	150,1251.234375	620.8006696428572,987.234375 620.8006696428572,1007.234375 112,1007.234375 112,1211.234375 150,1211.234375	Judge	Manifest
+place-label	edge	L_Judge_Manifest_0	0	12	1128.234375	200	42
+route	L_Manifest_Judge_0	root	root
+section	L_Manifest_Judge_0	L_Manifest_Judge_0_s0	639.4292410714286,910	194,1251.234375	639.4292410714286,987.234375 639.4292410714286,1027.234375 232,1027.234375 232,1149.234375 232,1211.234375 194,1211.234375	Judge	Manifest
+place-label	edge	L_Manifest_Judge_0	0	0	0	0	0
+route	L_Judge_Context_0	root	root
+section	L_Judge_Context_0	L_Judge_Context_0_s0	658.0578125000001,910	391,1251.234375	658.0578125000001,987.234375 658.0578125000001,1047.234375 353,1047.234375 353,1211.234375 391,1211.234375	Judge	Context
+place-label	edge	L_Judge_Context_0	0	253	1107.234375	200	84
+route	L_Context_Judge_0	root	root
+section	L_Context_Judge_0	L_Context_Judge_0_s0	676.6863839285714,910	435,1251.234375	676.6863839285714,987.234375 676.6863839285714,1067.234375 473,1067.234375 473,1149.234375 473,1211.234375 435,1211.234375	Judge	Context
+place-label	edge	L_Context_Judge_0	0	0	0	0	0
+route	L_Judge_Verdict_0	root	root
+section	L_Judge_Verdict_0	L_Judge_Verdict_0_s0	695.3149553571429,910	618.5,1324.734375	695.3149553571429,987.234375 695.3149553571429,1087.234375 618.5,1087.234375	Judge	Verdict
+place-label	edge	L_Judge_Verdict_0	0	518.5	1128.234375	200	42
+route	L_Verdict_Result_0	root	root
+section	L_Verdict_Result_0	L_Verdict_Result_0_s0	618.5,1390.734375	1217.5343750000002,1565.234375	618.5,1545.234375 1217.5343750000002,1545.234375	Verdict	Result
+place-label	edge	L_Verdict_Result_0	0	551.5	1504.234375	133.09375	21
+route	L_Result_A1_0	root	root
+section	L_Result_A1_0	L_Result_A1_0_s0	1295.105431547619,878.5	1250.5343750000002,1565.234375	1295.105431547619,987.234375 1295.105431547619,1027.234375 1250.8830357142858,1027.234375 1250.8830357142858,1149.234375 1250.8830357142858,1514.734375 1250.8830357142858,1545.234375 1250.5343750000002,1545.234375	A1	Result
+place-label	edge	L_Result_A1_0	0	1180.3830357142856	1347.234375	140.0625	21
+route	L_Result_Synthesis_0	root	root
+section	L_Result_Synthesis_0	L_Result_Synthesis_0_s0	1475.3720982142859,910	1283.5343750000002,1565.234375	1475.3720982142859,987.234375 1475.3720982142859,1007.234375 1440.445535714286,1007.234375 1440.445535714286,1149.234375 1440.445535714286,1514.734375 1440.445535714286,1545.234375 1283.5343750000002,1545.234375	Synthesis	Result
+place-label	edge	L_Result_Synthesis_0	0	1340.445535714286	1336.734375	200	42

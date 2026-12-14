@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ae66d0b4b34ad2f7
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	START	root	176.46609497070312	66
+node	Q1	root	192	192
+node	QUICK	root	152	87
+node	LOCAL	root	152	129
+node	DEMO	root	152	66
+node	NEXT	root	171	171
+node	ARCH	root	152	87
+node	CUSTOM	root	152	87
+edge	L_START_Q1_0	root	START	Q1
+label	edge	L_START_Q1_0	0		0	0
+option	edge-label	L_START_Q1_0	0	edgeLabels.inline	true
+option	edge-label	L_START_Q1_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_QUICK_0	root	Q1	QUICK
+label	edge	L_Q1_QUICK_0	0	No	17.90625	21
+option	edge-label	L_Q1_QUICK_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_QUICK_0	0	edgeLabels.placement	CENTER
+edge	L_Q1_LOCAL_0	root	Q1	LOCAL
+label	edge	L_Q1_LOCAL_0	0	Yes	22.84375	21
+option	edge-label	L_Q1_LOCAL_0	0	edgeLabels.inline	true
+option	edge-label	L_Q1_LOCAL_0	0	edgeLabels.placement	CENTER
+edge	L_QUICK_DEMO_0	root	QUICK	DEMO
+label	edge	L_QUICK_DEMO_0	0		0	0
+option	edge-label	L_QUICK_DEMO_0	0	edgeLabels.inline	true
+option	edge-label	L_QUICK_DEMO_0	0	edgeLabels.placement	CENTER
+edge	L_LOCAL_DEMO_0	root	LOCAL	DEMO
+label	edge	L_LOCAL_DEMO_0	0		0	0
+option	edge-label	L_LOCAL_DEMO_0	0	edgeLabels.inline	true
+option	edge-label	L_LOCAL_DEMO_0	0	edgeLabels.placement	CENTER
+edge	L_DEMO_NEXT_0	root	DEMO	NEXT
+label	edge	L_DEMO_NEXT_0	0		0	0
+option	edge-label	L_DEMO_NEXT_0	0	edgeLabels.inline	true
+option	edge-label	L_DEMO_NEXT_0	0	edgeLabels.placement	CENTER
+edge	L_NEXT_ARCH_0	root	NEXT	ARCH
+label	edge	L_NEXT_ARCH_0	0		0	0
+option	edge-label	L_NEXT_ARCH_0	0	edgeLabels.inline	true
+option	edge-label	L_NEXT_ARCH_0	0	edgeLabels.placement	CENTER
+edge	L_NEXT_CUSTOM_0	root	NEXT	CUSTOM
+label	edge	L_NEXT_CUSTOM_0	0		0	0
+option	edge-label	L_NEXT_CUSTOM_0	0	edgeLabels.inline	true
+option	edge-label	L_NEXT_CUSTOM_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	368	996
+place	START	root	95.76695251464844	12	176.46609497070312	66
+place	Q1	root	88	118	192	192
+place	QUICK	root	12.000000000000028	432	152	87
+place	LOCAL	root	204.00000000000003	411	152	129
+place	DEMO	root	108.00000000000003	580	152	66
+place	NEXT	root	98.50000000000003	686	171	171
+place	ARCH	root	12	897	152	87
+place	CUSTOM	root	204	897	152	87
+route	L_START_Q1_0	root	root
+section	L_START_Q1_0	L_START_Q1_0_s0	184,78	184,118		START	Q1
+place-label	edge	L_START_Q1_0	0	0	0	0	0
+route	L_Q1_QUICK_0	root	root
+section	L_Q1_QUICK_0	L_Q1_QUICK_0_s0	155.33333333333334,310	88.00000000000003,432	155.33333333333334,330 88.00000000000003,330	Q1	QUICK
+place-label	edge	L_Q1_QUICK_0	0	79.00000000000003	350	17.90625	21
+route	L_Q1_LOCAL_0	root	root
+section	L_Q1_LOCAL_0	L_Q1_LOCAL_0_s0	212.66666666666669,310	280,411	212.66666666666669,330 280,330	Q1	LOCAL
+place-label	edge	L_Q1_LOCAL_0	0	268.5	350	22.84375	21
+route	L_QUICK_DEMO_0	root	root
+section	L_QUICK_DEMO_0	L_QUICK_DEMO_0_s0	88.00000000000003,519	162.00000000000003,580	88.00000000000003,560 162.00000000000003,560	QUICK	DEMO
+place-label	edge	L_QUICK_DEMO_0	0	0	0	0	0
+route	L_LOCAL_DEMO_0	root	root
+section	L_LOCAL_DEMO_0	L_LOCAL_DEMO_0_s0	280,540	206.00000000000003,580	280,560 206.00000000000003,560	LOCAL	DEMO
+place-label	edge	L_LOCAL_DEMO_0	0	0	0	0	0
+route	L_DEMO_NEXT_0	root	root
+section	L_DEMO_NEXT_0	L_DEMO_NEXT_0_s0	184.00000000000003,646	184.00000000000003,686		DEMO	NEXT
+place-label	edge	L_DEMO_NEXT_0	0	0	0	0	0
+route	L_NEXT_ARCH_0	root	root
+section	L_NEXT_ARCH_0	L_NEXT_ARCH_0_s0	158.83333333333334,857	88,897	158.83333333333334,877 88,877	NEXT	ARCH
+place-label	edge	L_NEXT_ARCH_0	0	0	0	0	0
+route	L_NEXT_CUSTOM_0	root	root
+section	L_NEXT_CUSTOM_0	L_NEXT_CUSTOM_0_s0	209.16666666666669,857	280,897	209.16666666666669,877 280,877	NEXT	CUSTOM
+place-label	edge	L_NEXT_CUSTOM_0	0	0	0	0	0

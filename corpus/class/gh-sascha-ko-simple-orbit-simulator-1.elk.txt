@@ -1,0 +1,106 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 9df38cb2fe1bc9ca
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	SpaceObject	root	487.0234375	324
+node	FixedObject	root	104.140625	81
+node	FreeObject	root	353.5703125	156
+node	Simulation	root	340.3125	261
+node	SimpleVector	root	365.6015625	408
+node	CollisionReport	root	286.6171875	261
+node	Physics	root	538.4140625	156
+node	logs	root	464.0234375	162
+node	csvLog	root	433.2421875	177
+edge	id_SpaceObject_FixedObject_1	root	SpaceObject	FixedObject
+label	edge	id_SpaceObject_FixedObject_1	0		0	0
+option	edge-label	id_SpaceObject_FixedObject_1	0	edgeLabels.inline	true
+option	edge-label	id_SpaceObject_FixedObject_1	0	edgeLabels.placement	CENTER
+edge	id_SpaceObject_FreeObject_2	root	SpaceObject	FreeObject
+label	edge	id_SpaceObject_FreeObject_2	0		0	0
+option	edge-label	id_SpaceObject_FreeObject_2	0	edgeLabels.inline	true
+option	edge-label	id_SpaceObject_FreeObject_2	0	edgeLabels.placement	CENTER
+edge	id_Simulation_SpaceObject_3	root	Simulation	SpaceObject
+label	edge	id_Simulation_SpaceObject_3	0	manages (aggregation)	144.765625	21
+option	edge-label	id_Simulation_SpaceObject_3	0	edgeLabels.inline	true
+option	edge-label	id_Simulation_SpaceObject_3	0	edgeLabels.placement	CENTER
+edge	id_SpaceObject_SimpleVector_4	root	SpaceObject	SimpleVector
+label	edge	id_SpaceObject_SimpleVector_4	0	has position/force (composition)	197.65625	21
+option	edge-label	id_SpaceObject_SimpleVector_4	0	edgeLabels.inline	true
+option	edge-label	id_SpaceObject_SimpleVector_4	0	edgeLabels.placement	CENTER
+edge	id_CollisionReport_SimpleVector_5	root	CollisionReport	SimpleVector
+label	edge	id_CollisionReport_SimpleVector_5	0	collision point (composition)	171.96875	21
+option	edge-label	id_CollisionReport_SimpleVector_5	0	edgeLabels.inline	true
+option	edge-label	id_CollisionReport_SimpleVector_5	0	edgeLabels.placement	CENTER
+edge	id_Simulation_CollisionReport_6	root	Simulation	CollisionReport
+label	edge	id_Simulation_CollisionReport_6	0	creates	45.921875	21
+option	edge-label	id_Simulation_CollisionReport_6	0	edgeLabels.inline	true
+option	edge-label	id_Simulation_CollisionReport_6	0	edgeLabels.placement	CENTER
+edge	id_FreeObject_Physics_7	root	FreeObject	Physics
+label	edge	id_FreeObject_Physics_7	0	uses for gravity	94.9375	21
+option	edge-label	id_FreeObject_Physics_7	0	edgeLabels.inline	true
+option	edge-label	id_FreeObject_Physics_7	0	edgeLabels.placement	CENTER
+edge	id_logs_SpaceObject_8	root	logs	SpaceObject
+label	edge	id_logs_SpaceObject_8	0	logs data	56.828125	21
+option	edge-label	id_logs_SpaceObject_8	0	edgeLabels.inline	true
+option	edge-label	id_logs_SpaceObject_8	0	edgeLabels.placement	CENTER
+edge	id_csvLog_logs_9	root	csvLog	logs
+label	edge	id_csvLog_logs_9	0	provides stream	99.59375	21
+option	edge-label	id_csvLog_logs_9	0	edgeLabels.inline	true
+option	edge-label	id_csvLog_logs_9	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1116.62890625	1828
+place	SpaceObject	root	338.6171875	652	487.0234375	324
+place	FixedObject	root	514.49609375	1016	104.140625	81
+place	FreeObject	root	658.63671875	1016	353.5703125	156
+place	Simulation	root	38.537760416666686	290	340.3125	261
+place	SimpleVector	root	74.9921875	1212	365.6015625	408
+place	CollisionReport	root	12	683.5	286.6171875	261
+place	Physics	root	566.21484375	1660	538.4140625	156
+place	logs	root	427.95442708333326	339.5	464.0234375	162
+place	csvLog	root	443.34505208333326	12	433.2421875	177
+route	id_SpaceObject_FixedObject_1	root	root
+section	id_SpaceObject_FixedObject_1	id_SpaceObject_FixedObject_1_s0	582.12890625,976	566.56640625,1016	582.12890625,996 566.56640625,996	SpaceObject	FixedObject
+place-label	edge	id_SpaceObject_FixedObject_1	0	0	0	0	0
+route	id_SpaceObject_FreeObject_2	root	root
+section	id_SpaceObject_FreeObject_2	id_SpaceObject_FreeObject_2_s0	698.884765625,976	835.421875,1016	698.884765625,996 835.421875,996	SpaceObject	FreeObject
+place-label	edge	id_SpaceObject_FreeObject_2	0	0	0	0	0
+route	id_Simulation_SpaceObject_3	root	root
+section	id_Simulation_SpaceObject_3	id_Simulation_SpaceObject_3_s0	262.07942708333337,551	504.29166666666663,652	262.07942708333337,571 448.2249348958333,571 448.2249348958333,632 504.29166666666663,632	Simulation	SpaceObject
+place-label	edge	id_Simulation_SpaceObject_3	0	375.7249348958333	591	144.765625	21
+route	id_SpaceObject_SimpleVector_4	root	root
+section	id_SpaceObject_SimpleVector_4	id_SpaceObject_SimpleVector_4_s0	465.373046875,976	315.39322916666663,1212	465.373046875,996 360.27734375,996 360.27734375,1192 315.39322916666663,1192	SpaceObject	SimpleVector
+place-label	edge	id_SpaceObject_SimpleVector_4	0	261.27734375	1083.5	197.65625	21
+route	id_CollisionReport_SimpleVector_5	root	root
+section	id_CollisionReport_SimpleVector_5	id_CollisionReport_SimpleVector_5_s0	155.30859375,944.5	200.19270833333331,1212	155.30859375,1192 200.19270833333331,1192	CollisionReport	SimpleVector
+place-label	edge	id_CollisionReport_SimpleVector_5	0	69.30859375	1083.5	171.96875	21
+route	id_Simulation_CollisionReport_6	root	root
+section	id_Simulation_CollisionReport_6	id_Simulation_CollisionReport_6_s0	155.30859375,551	155.30859375,683.5		Simulation	CollisionReport
+place-label	edge	id_Simulation_CollisionReport_6	0	132.30859375	591	45.921875	21
+route	id_FreeObject_Physics_7	root	root
+section	id_FreeObject_Physics_7	id_FreeObject_Physics_7_s0	835.421875,1172	835.421875,1660		FreeObject	Physics
+place-label	edge	id_FreeObject_Physics_7	0	787.921875	1405.5	94.9375	21
+route	id_logs_SpaceObject_8	root	root
+section	id_logs_SpaceObject_8	id_logs_SpaceObject_8_s0	659.9661458333333,501.5	659.9661458333333,652		logs	SpaceObject
+place-label	edge	id_logs_SpaceObject_8	0	631.4661458333333	591	56.828125	21
+route	id_csvLog_logs_9	root	root
+section	id_csvLog_logs_9	id_csvLog_logs_9_s0	659.9661458333333,189	659.9661458333333,339.5		csvLog	logs
+place-label	edge	id_csvLog_logs_9	0	609.9661458333333	229	99.59375	21

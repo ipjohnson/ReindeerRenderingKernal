@@ -1,0 +1,260 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a82d02ebead6da24
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Start	root	152	108
+node	Inputs	root	152	108
+node	Identity	root	152	108
+node	Catalog	root	192	192
+node	CatalogInputs	root	192	192
+node	RequestDetails	root	152	66
+node	ConfirmEmail	root	152	87
+node	Approved	root	192	192
+node	Blocked	root	152	66
+node	SendEmail	root	152	66
+node	Group	root	192	192
+node	CreateGroup	root	152	87
+node	VerifyOwners	root	152	66
+node	Register	root	152	87
+node	Package	root	192	192
+node	CreatePackage	root	152	87
+node	ConfigurePackage	root	152	66
+node	Policy	root	152	108
+node	Workspace	root	152	87
+node	Assignment	root	192	192
+node	Grant	root	152	87
+node	Verify	root	152	66
+node	Complete	root	152	108
+edge	L_Start_Inputs_0	root	Start	Inputs
+label	edge	L_Start_Inputs_0	0		0	0
+option	edge-label	L_Start_Inputs_0	0	edgeLabels.inline	true
+option	edge-label	L_Start_Inputs_0	0	edgeLabels.placement	CENTER
+edge	L_Inputs_Identity_0	root	Inputs	Identity
+label	edge	L_Inputs_Identity_0	0		0	0
+option	edge-label	L_Inputs_Identity_0	0	edgeLabels.inline	true
+option	edge-label	L_Inputs_Identity_0	0	edgeLabels.placement	CENTER
+edge	L_Identity_Catalog_0	root	Identity	Catalog
+label	edge	L_Identity_Catalog_0	0		0	0
+option	edge-label	L_Identity_Catalog_0	0	edgeLabels.inline	true
+option	edge-label	L_Identity_Catalog_0	0	edgeLabels.placement	CENTER
+edge	L_Catalog_CatalogInputs_0	root	Catalog	CatalogInputs
+label	edge	L_Catalog_CatalogInputs_0	0	No	17.90625	21
+option	edge-label	L_Catalog_CatalogInputs_0	0	edgeLabels.inline	true
+option	edge-label	L_Catalog_CatalogInputs_0	0	edgeLabels.placement	CENTER
+edge	L_CatalogInputs_RequestDetails_0	root	CatalogInputs	RequestDetails
+label	edge	L_CatalogInputs_RequestDetails_0	0	No	17.90625	21
+option	edge-label	L_CatalogInputs_RequestDetails_0	0	edgeLabels.inline	true
+option	edge-label	L_CatalogInputs_RequestDetails_0	0	edgeLabels.placement	CENTER
+edge	L_RequestDetails_CatalogInputs_0	root	RequestDetails	CatalogInputs
+label	edge	L_RequestDetails_CatalogInputs_0	0		0	0
+option	edge-label	L_RequestDetails_CatalogInputs_0	0	edgeLabels.inline	true
+option	edge-label	L_RequestDetails_CatalogInputs_0	0	edgeLabels.placement	CENTER
+edge	L_CatalogInputs_ConfirmEmail_0	root	CatalogInputs	ConfirmEmail
+label	edge	L_CatalogInputs_ConfirmEmail_0	0	Yes	22.84375	21
+option	edge-label	L_CatalogInputs_ConfirmEmail_0	0	edgeLabels.inline	true
+option	edge-label	L_CatalogInputs_ConfirmEmail_0	0	edgeLabels.placement	CENTER
+edge	L_ConfirmEmail_Approved_0	root	ConfirmEmail	Approved
+label	edge	L_ConfirmEmail_Approved_0	0		0	0
+option	edge-label	L_ConfirmEmail_Approved_0	0	edgeLabels.inline	true
+option	edge-label	L_ConfirmEmail_Approved_0	0	edgeLabels.placement	CENTER
+edge	L_Approved_Blocked_0	root	Approved	Blocked
+label	edge	L_Approved_Blocked_0	0	No	17.90625	21
+option	edge-label	L_Approved_Blocked_0	0	edgeLabels.inline	true
+option	edge-label	L_Approved_Blocked_0	0	edgeLabels.placement	CENTER
+edge	L_Approved_SendEmail_0	root	Approved	SendEmail
+label	edge	L_Approved_SendEmail_0	0	Yes	22.84375	21
+option	edge-label	L_Approved_SendEmail_0	0	edgeLabels.inline	true
+option	edge-label	L_Approved_SendEmail_0	0	edgeLabels.placement	CENTER
+edge	L_SendEmail_Blocked_0	root	SendEmail	Blocked
+label	edge	L_SendEmail_Blocked_0	0		0	0
+option	edge-label	L_SendEmail_Blocked_0	0	edgeLabels.inline	true
+option	edge-label	L_SendEmail_Blocked_0	0	edgeLabels.placement	CENTER
+edge	L_Catalog_Group_0	root	Catalog	Group
+label	edge	L_Catalog_Group_0	0	Yes	22.84375	21
+option	edge-label	L_Catalog_Group_0	0	edgeLabels.inline	true
+option	edge-label	L_Catalog_Group_0	0	edgeLabels.placement	CENTER
+edge	L_Group_CreateGroup_0	root	Group	CreateGroup
+label	edge	L_Group_CreateGroup_0	0	No	17.90625	21
+option	edge-label	L_Group_CreateGroup_0	0	edgeLabels.inline	true
+option	edge-label	L_Group_CreateGroup_0	0	edgeLabels.placement	CENTER
+edge	L_Group_VerifyOwners_0	root	Group	VerifyOwners
+label	edge	L_Group_VerifyOwners_0	0	Yes	22.84375	21
+option	edge-label	L_Group_VerifyOwners_0	0	edgeLabels.inline	true
+option	edge-label	L_Group_VerifyOwners_0	0	edgeLabels.placement	CENTER
+edge	L_CreateGroup_VerifyOwners_0	root	CreateGroup	VerifyOwners
+label	edge	L_CreateGroup_VerifyOwners_0	0		0	0
+option	edge-label	L_CreateGroup_VerifyOwners_0	0	edgeLabels.inline	true
+option	edge-label	L_CreateGroup_VerifyOwners_0	0	edgeLabels.placement	CENTER
+edge	L_VerifyOwners_Register_0	root	VerifyOwners	Register
+label	edge	L_VerifyOwners_Register_0	0		0	0
+option	edge-label	L_VerifyOwners_Register_0	0	edgeLabels.inline	true
+option	edge-label	L_VerifyOwners_Register_0	0	edgeLabels.placement	CENTER
+edge	L_Register_Package_0	root	Register	Package
+label	edge	L_Register_Package_0	0		0	0
+option	edge-label	L_Register_Package_0	0	edgeLabels.inline	true
+option	edge-label	L_Register_Package_0	0	edgeLabels.placement	CENTER
+edge	L_Package_CreatePackage_0	root	Package	CreatePackage
+label	edge	L_Package_CreatePackage_0	0	No	17.90625	21
+option	edge-label	L_Package_CreatePackage_0	0	edgeLabels.inline	true
+option	edge-label	L_Package_CreatePackage_0	0	edgeLabels.placement	CENTER
+edge	L_Package_ConfigurePackage_0	root	Package	ConfigurePackage
+label	edge	L_Package_ConfigurePackage_0	0	Yes	22.84375	21
+option	edge-label	L_Package_ConfigurePackage_0	0	edgeLabels.inline	true
+option	edge-label	L_Package_ConfigurePackage_0	0	edgeLabels.placement	CENTER
+edge	L_CreatePackage_ConfigurePackage_0	root	CreatePackage	ConfigurePackage
+label	edge	L_CreatePackage_ConfigurePackage_0	0		0	0
+option	edge-label	L_CreatePackage_ConfigurePackage_0	0	edgeLabels.inline	true
+option	edge-label	L_CreatePackage_ConfigurePackage_0	0	edgeLabels.placement	CENTER
+edge	L_ConfigurePackage_Policy_0	root	ConfigurePackage	Policy
+label	edge	L_ConfigurePackage_Policy_0	0		0	0
+option	edge-label	L_ConfigurePackage_Policy_0	0	edgeLabels.inline	true
+option	edge-label	L_ConfigurePackage_Policy_0	0	edgeLabels.placement	CENTER
+edge	L_Policy_Workspace_0	root	Policy	Workspace
+label	edge	L_Policy_Workspace_0	0		0	0
+option	edge-label	L_Policy_Workspace_0	0	edgeLabels.inline	true
+option	edge-label	L_Policy_Workspace_0	0	edgeLabels.placement	CENTER
+edge	L_Workspace_Assignment_0	root	Workspace	Assignment
+label	edge	L_Workspace_Assignment_0	0		0	0
+option	edge-label	L_Workspace_Assignment_0	0	edgeLabels.inline	true
+option	edge-label	L_Workspace_Assignment_0	0	edgeLabels.placement	CENTER
+edge	L_Assignment_Grant_0	root	Assignment	Grant
+label	edge	L_Assignment_Grant_0	0	No	17.90625	21
+option	edge-label	L_Assignment_Grant_0	0	edgeLabels.inline	true
+option	edge-label	L_Assignment_Grant_0	0	edgeLabels.placement	CENTER
+edge	L_Assignment_Verify_0	root	Assignment	Verify
+label	edge	L_Assignment_Verify_0	0	Yes	22.84375	21
+option	edge-label	L_Assignment_Verify_0	0	edgeLabels.inline	true
+option	edge-label	L_Assignment_Verify_0	0	edgeLabels.placement	CENTER
+edge	L_Grant_Verify_0	root	Grant	Verify
+label	edge	L_Grant_Verify_0	0		0	0
+option	edge-label	L_Grant_Verify_0	0	edgeLabels.inline	true
+option	edge-label	L_Grant_Verify_0	0	edgeLabels.placement	CENTER
+edge	L_Verify_Complete_0	root	Verify	Complete
+label	edge	L_Verify_Complete_0	0		0	0
+option	edge-label	L_Verify_Complete_0	0	edgeLabels.inline	true
+option	edge-label	L_Verify_Complete_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	661.1666666666667	3020
+place	Start	root	248.66666666666663	12	152	108
+place	Inputs	root	248.66666666666663	160	152	108
+place	Identity	root	248.66666666666663	308	152	108
+place	Catalog	root	228.66666666666663	456	192	192
+place	CatalogInputs	root	14	749	192	192
+place	RequestDetails	root	12	1042	152	66
+place	ConfirmEmail	root	204	1042	152	87
+place	Approved	root	184	1169	192	192
+place	Blocked	root	204	1760	152	66
+place	SendEmail	root	252.50000000000003	1591	152	66
+place	Group	root	457.16666666666663	749	192	192
+place	CreateGroup	root	429.1666666666667	1042	152	87
+place	VerifyOwners	root	477.1666666666667	1211	152	66
+place	Register	root	477.1666666666667	1401	152	87
+place	Package	root	457.1666666666667	1528	192	192
+place	CreatePackage	root	429.16666666666674	1866	152	87
+place	ConfigurePackage	root	477.16666666666674	1993	152	66
+place	Policy	root	477.16666666666674	2099	152	108
+place	Workspace	root	477.16666666666674	2247	152	87
+place	Assignment	root	457.16666666666674	2374	192	192
+place	Grant	root	429.16666666666674	2667	152	87
+place	Verify	root	477.16666666666674	2794	152	66
+place	Complete	root	477.16666666666674	2900	152	108
+route	L_Start_Inputs_0	root	root
+section	L_Start_Inputs_0	L_Start_Inputs_0_s0	324.66666666666663,120	324.66666666666663,160		Start	Inputs
+place-label	edge	L_Start_Inputs_0	0	0	0	0	0
+route	L_Inputs_Identity_0	root	root
+section	L_Inputs_Identity_0	L_Inputs_Identity_0_s0	324.66666666666663,268	324.66666666666663,308		Inputs	Identity
+place-label	edge	L_Inputs_Identity_0	0	0	0	0	0
+route	L_Identity_Catalog_0	root	root
+section	L_Identity_Catalog_0	L_Identity_Catalog_0_s0	324.66666666666663,416	324.66666666666663,456		Identity	Catalog
+place-label	edge	L_Identity_Catalog_0	0	0	0	0	0
+route	L_Catalog_CatalogInputs_0	root	root
+section	L_Catalog_CatalogInputs_0	L_Catalog_CatalogInputs_0_s0	296,648	110,749	296,668 110,668	Catalog	CatalogInputs
+place-label	edge	L_Catalog_CatalogInputs_0	0	101	688	17.90625	21
+route	L_CatalogInputs_RequestDetails_0	root	root
+section	L_CatalogInputs_RequestDetails_0	L_CatalogInputs_RequestDetails_0_s0	67,941	66,1042	67,961 66,961	CatalogInputs	RequestDetails
+place-label	edge	L_CatalogInputs_RequestDetails_0	0	57	981	17.90625	21
+route	L_RequestDetails_CatalogInputs_0	root	root
+section	L_RequestDetails_CatalogInputs_0	L_RequestDetails_CatalogInputs_0_s0	110,1042	110,941	110,991.5	RequestDetails	CatalogInputs
+place-label	edge	L_RequestDetails_CatalogInputs_0	0	0	0	0	0
+route	L_CatalogInputs_ConfirmEmail_0	root	root
+section	L_CatalogInputs_ConfirmEmail_0	L_CatalogInputs_ConfirmEmail_0_s0	153,941	280,1042	153,961 280,961	CatalogInputs	ConfirmEmail
+place-label	edge	L_CatalogInputs_ConfirmEmail_0	0	268.5	981	22.84375	21
+route	L_ConfirmEmail_Approved_0	root	root
+section	L_ConfirmEmail_Approved_0	L_ConfirmEmail_Approved_0_s0	280,1129	280,1169		ConfirmEmail	Approved
+place-label	edge	L_ConfirmEmail_Approved_0	0	0	0	0	0
+route	L_Approved_Blocked_0	root	root
+section	L_Approved_Blocked_0	L_Approved_Blocked_0_s0	251.33333333333334,1361	258,1760	251.33333333333334,1381 231.5,1381 231.5,1624 231.5,1740 258,1740	Approved	Blocked
+place-label	edge	L_Approved_Blocked_0	0	222.5	1434	17.90625	21
+route	L_Approved_SendEmail_0	root	root
+section	L_Approved_SendEmail_0	L_Approved_SendEmail_0_s0	308.6666666666667,1361	328.5,1591	308.6666666666667,1381 328.5,1381	Approved	SendEmail
+place-label	edge	L_Approved_SendEmail_0	0	317	1434	22.84375	21
+route	L_SendEmail_Blocked_0	root	root
+section	L_SendEmail_Blocked_0	L_SendEmail_Blocked_0_s0	328.5,1657	302,1760	328.5,1740 302,1740	SendEmail	Blocked
+place-label	edge	L_SendEmail_Blocked_0	0	0	0	0	0
+route	L_Catalog_Group_0	root	root
+section	L_Catalog_Group_0	L_Catalog_Group_0_s0	353.3333333333333,648	553.1666666666666,749	353.3333333333333,668 553.1666666666666,668	Catalog	Group
+place-label	edge	L_Catalog_Group_0	0	541.6666666666666	688	22.84375	21
+route	L_Group_CreateGroup_0	root	root
+section	L_Group_CreateGroup_0	L_Group_CreateGroup_0_s0	524.5,941	505.1666666666667,1042	524.5,961 505.1666666666667,961	Group	CreateGroup
+place-label	edge	L_Group_CreateGroup_0	0	496.1666666666667	981	17.90625	21
+route	L_Group_VerifyOwners_0	root	root
+section	L_Group_VerifyOwners_0	L_Group_VerifyOwners_0_s0	581.8333333333334,941	575.1666666666667,1211	581.8333333333334,961 601.1666666666667,961 601.1666666666667,1085.5 601.1666666666667,1149 575.1666666666667,1149	Group	VerifyOwners
+place-label	edge	L_Group_VerifyOwners_0	0	589.6666666666667	981	22.84375	21
+route	L_CreateGroup_VerifyOwners_0	root	root
+section	L_CreateGroup_VerifyOwners_0	L_CreateGroup_VerifyOwners_0_s0	505.1666666666667,1129	531.1666666666667,1211	505.1666666666667,1149 531.1666666666667,1149	CreateGroup	VerifyOwners
+place-label	edge	L_CreateGroup_VerifyOwners_0	0	0	0	0	0
+route	L_VerifyOwners_Register_0	root	root
+section	L_VerifyOwners_Register_0	L_VerifyOwners_Register_0_s0	553.1666666666667,1277	553.1666666666667,1401		VerifyOwners	Register
+place-label	edge	L_VerifyOwners_Register_0	0	0	0	0	0
+route	L_Register_Package_0	root	root
+section	L_Register_Package_0	L_Register_Package_0_s0	553.1666666666667,1488	553.1666666666667,1528		Register	Package
+place-label	edge	L_Register_Package_0	0	0	0	0	0
+route	L_Package_CreatePackage_0	root	root
+section	L_Package_CreatePackage_0	L_Package_CreatePackage_0_s0	524.5,1720	505.16666666666674,1866	524.5,1740 505.16666666666674,1740	Package	CreatePackage
+place-label	edge	L_Package_CreatePackage_0	0	496.16666666666674	1782.5	17.90625	21
+route	L_Package_ConfigurePackage_0	root	root
+section	L_Package_ConfigurePackage_0	L_Package_ConfigurePackage_0_s0	581.8333333333334,1720	575.1666666666667,1993	581.8333333333334,1740 601.1666666666667,1740 601.1666666666667,1909.5 601.1666666666667,1973 575.1666666666667,1973	Package	ConfigurePackage
+place-label	edge	L_Package_ConfigurePackage_0	0	589.6666666666667	1782.5	22.84375	21
+route	L_CreatePackage_ConfigurePackage_0	root	root
+section	L_CreatePackage_ConfigurePackage_0	L_CreatePackage_ConfigurePackage_0_s0	505.16666666666674,1953	531.1666666666667,1993	505.16666666666674,1973 531.1666666666667,1973	CreatePackage	ConfigurePackage
+place-label	edge	L_CreatePackage_ConfigurePackage_0	0	0	0	0	0
+route	L_ConfigurePackage_Policy_0	root	root
+section	L_ConfigurePackage_Policy_0	L_ConfigurePackage_Policy_0_s0	553.1666666666667,2059	553.1666666666667,2099		ConfigurePackage	Policy
+place-label	edge	L_ConfigurePackage_Policy_0	0	0	0	0	0
+route	L_Policy_Workspace_0	root	root
+section	L_Policy_Workspace_0	L_Policy_Workspace_0_s0	553.1666666666667,2207	553.1666666666667,2247		Policy	Workspace
+place-label	edge	L_Policy_Workspace_0	0	0	0	0	0
+route	L_Workspace_Assignment_0	root	root
+section	L_Workspace_Assignment_0	L_Workspace_Assignment_0_s0	553.1666666666667,2334	553.1666666666667,2374		Workspace	Assignment
+place-label	edge	L_Workspace_Assignment_0	0	0	0	0	0
+route	L_Assignment_Grant_0	root	root
+section	L_Assignment_Grant_0	L_Assignment_Grant_0_s0	524.5,2566	505.16666666666674,2667	524.5,2586 505.16666666666674,2586	Assignment	Grant
+place-label	edge	L_Assignment_Grant_0	0	496.16666666666674	2606	17.90625	21
+route	L_Assignment_Verify_0	root	root
+section	L_Assignment_Verify_0	L_Assignment_Verify_0_s0	581.8333333333334,2566	575.1666666666667,2794	581.8333333333334,2586 601.1666666666667,2586 601.1666666666667,2710.5 601.1666666666667,2774 575.1666666666667,2774	Assignment	Verify
+place-label	edge	L_Assignment_Verify_0	0	589.6666666666667	2606	22.84375	21
+route	L_Grant_Verify_0	root	root
+section	L_Grant_Verify_0	L_Grant_Verify_0_s0	505.16666666666674,2754	531.1666666666667,2794	505.16666666666674,2774 531.1666666666667,2774	Grant	Verify
+place-label	edge	L_Grant_Verify_0	0	0	0	0	0
+route	L_Verify_Complete_0	root	root
+section	L_Verify_Complete_0	L_Verify_Complete_0_s0	553.1666666666667,2860	553.1666666666667,2900		Verify	Complete
+place-label	edge	L_Verify_Complete_0	0	0	0	0	0

@@ -1,0 +1,140 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 464ffe29cd926d2b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Caller	root	152	45
+node	FD	root	152	66
+node	Agent	root	152	66
+node	CP	root	152	45
+node	SS	root	144	148.14869689941406
+node	MS	root	144	127.148681640625
+node	Q	root	152	108
+node	SoR	root	144	127.148681640625
+node	Cosmos	root	144	148.14869689941406
+node	FM	root	144	127.148681640625
+node	Erase	root	152	66
+node	Audit	root	144	106.14868927001953
+edge	L_Caller_FD_0	root	Caller	FD
+label	edge	L_Caller_FD_0	0	bearer token	78.609375	21
+option	edge-label	L_Caller_FD_0	0	edgeLabels.inline	true
+option	edge-label	L_Caller_FD_0	0	edgeLabels.placement	CENTER
+edge	L_FD_Agent_0	root	FD	Agent
+label	edge	L_FD_Agent_0	0	verified tenant + user	131.140625	21
+option	edge-label	L_FD_Agent_0	0	edgeLabels.inline	true
+option	edge-label	L_FD_Agent_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_CP_0	root	Agent	CP
+label	edge	L_Agent_CP_0	0	before_turn / after_turn	143.203125	21
+option	edge-label	L_Agent_CP_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_CP_0	0	edgeLabels.placement	CENTER
+edge	L_CP_SS_0	root	CP	SS
+label	edge	L_CP_SS_0	0	keys from verified principal	165.734375	21
+option	edge-label	L_CP_SS_0	0	edgeLabels.inline	true
+option	edge-label	L_CP_SS_0	0	edgeLabels.placement	CENTER
+edge	L_CP_MS_0	root	CP	MS
+label	edge	L_CP_MS_0	0	top-k search, scoped	129.96875	21
+option	edge-label	L_CP_MS_0	0	edgeLabels.inline	true
+option	edge-label	L_CP_MS_0	0	edgeLabels.placement	CENTER
+edge	L_CP_Q_0	root	CP	Q
+label	edge	L_CP_Q_0	0	candidates	67.71875	21
+option	edge-label	L_CP_Q_0	0	edgeLabels.inline	true
+option	edge-label	L_CP_Q_0	0	edgeLabels.placement	CENTER
+edge	L_Q_MS_0	root	Q	MS
+label	edge	L_Q_MS_0	0	allowed only	77.0625	21
+option	edge-label	L_Q_MS_0	0	edgeLabels.inline	true
+option	edge-label	L_Q_MS_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_SoR_0	root	Agent	SoR
+label	edge	L_Agent_SoR_0	0	authorized tool calls	123.75	21
+option	edge-label	L_Agent_SoR_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_SoR_0	0	edgeLabels.placement	CENTER
+edge	L_SS_Cosmos_0	root	SS	Cosmos
+label	edge	L_SS_Cosmos_0	0	production	65.390625	21
+option	edge-label	L_SS_Cosmos_0	0	edgeLabels.inline	true
+option	edge-label	L_SS_Cosmos_0	0	edgeLabels.placement	CENTER
+edge	L_MS_FM_0	root	MS	FM
+label	edge	L_MS_FM_0	0	production	65.390625	21
+option	edge-label	L_MS_FM_0	0	edgeLabels.inline	true
+option	edge-label	L_MS_FM_0	0	edgeLabels.placement	CENTER
+edge	L_Erase_SS_0	root	Erase	SS
+label	edge	L_Erase_SS_0	0	erase user	66.15625	21
+option	edge-label	L_Erase_SS_0	0	edgeLabels.inline	true
+option	edge-label	L_Erase_SS_0	0	edgeLabels.placement	CENTER
+edge	L_Erase_MS_0	root	Erase	MS
+label	edge	L_Erase_MS_0	0	erase scope	76.28125	21
+option	edge-label	L_Erase_MS_0	0	edgeLabels.inline	true
+option	edge-label	L_Erase_MS_0	0	edgeLabels.placement	CENTER
+edge	L_CP_Audit_0	root	CP	Audit
+label	edge	L_CP_Audit_0	0	ids, reasons, counts	124.515625	21
+option	edge-label	L_CP_Audit_0	0	edgeLabels.inline	true
+option	edge-label	L_CP_Audit_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2233.140625	603.1909713745117
+place	Caller	root	12	255.79057693481448	152	45
+place	FD	root	322.609375	245.29057693481448	152	66
+place	Agent	root	685.75	245.29057693481448	152	66
+place	CP	root	1060.953125	188.51409085591635	152	45
+place	SS	root	1481.3541666666667	443.0422744750976	144	148.14869689941406
+place	MS	root	1787.75	50.16497484842938	144	127.148681640625
+place	Q	root	1478.6875	74	152	108
+place	SoR	root	1060.953125	277.7534065246582	144	127.148681640625
+place	Cosmos	root	1787.75	443.0422744750976	144	148.14869689941406
+place	FM	root	2077.140625	50.16497484842938	144	127.148681640625
+place	Erase	root	1060.953125	497.8080724080403	152	66
+place	Audit	root	1478.6875	222	144	106.14868927001953
+route	L_Caller_FD_0	root	root
+section	L_Caller_FD_0	L_Caller_FD_0_s0	164,278.29057693481445	322.609375,278.29057693481445		Caller	FD
+place-label	edge	L_Caller_FD_0	0	204	267.29057693481445	78.609375	21
+route	L_FD_Agent_0	root	root
+section	L_FD_Agent_0	L_FD_Agent_0_s0	474.609375,278.29057693481445	685.75,278.29057693481445		FD	Agent
+place-label	edge	L_FD_Agent_0	0	514.609375	267.29057693481445	131.140625	21
+route	L_Agent_CP_0	root	root
+section	L_Agent_CP_0	L_Agent_CP_0_s0	837.75,270.6239102681478	1060.953125,211.01409085591635	857.75,270.6239102681478 857.75,211.01409085591635	Agent	CP
+place-label	edge	L_Agent_CP_0	0	877.75	200.01409085591635	143.203125	21
+route	L_CP_SS_0	root	root
+section	L_CP_SS_0	L_CP_SS_0_s0	1212.953125,218.51409085591635	1481.3541666666667,495.7585067749023	1232.953125,218.51409085591635 1232.953125,332.6115169525146 1458.6875,332.6115169525146 1458.6875,495.7585067749023	CP	SS
+place-label	edge	L_CP_SS_0	0	1272.953125	321.6115169525146	165.734375	21
+route	L_CP_MS_0	root	root
+section	L_CP_MS_0	L_CP_MS_0_s0	1212.953125,203.51409085591635	1787.75,86.95214525858563	1232.953125,203.51409085591635 1232.953125,23 1355.8203125,23 1709.21875,23 1767.75,23 1767.75,86.95214525858563	CP	MS
+place-label	edge	L_CP_MS_0	0	1489.703125	12.000000000000002	129.96875	21
+route	L_CP_Q_0	root	root
+section	L_CP_Q_0	L_CP_Q_0_s0	1212.953125,208.51409085591635	1478.6875,128	1252.953125,208.51409085591635 1252.953125,128	CP	Q
+place-label	edge	L_CP_Q_0	0	1321.9609375	117	67.71875	21
+route	L_Q_MS_0	root	root
+section	L_Q_MS_0	L_Q_MS_0_s0	1630.6875,128	1787.75,113.73931566874188	1767.75,128 1767.75,113.73931566874188	Q	MS
+place-label	edge	L_Q_MS_0	0	1670.6875	117	77.0625	21
+route	L_Agent_SoR_0	root	root
+section	L_Agent_SoR_0	L_Agent_SoR_0_s0	837.75,285.95724360148114	1060.953125,341.3277473449707	857.75,285.95724360148114 857.75,341.3277473449707	Agent	SoR
+place-label	edge	L_Agent_SoR_0	0	887.4765625	330.3277473449707	123.75	21
+route	L_SS_Cosmos_0	root	root
+section	L_SS_Cosmos_0	L_SS_Cosmos_0_s0	1625.3541666666667,517.1166229248047	1787.75,517.1166229248047		SS	Cosmos
+place-label	edge	L_SS_Cosmos_0	0	1676.5234375	506.11662292480463	65.390625	21
+route	L_MS_FM_0	root	root
+section	L_MS_FM_0	L_MS_FM_0_s0	1931.75,113.73931566874188	2077.140625,113.73931566874188		MS	FM
+place-label	edge	L_MS_FM_0	0	1971.75	102.73931566874188	65.390625	21
+route	L_Erase_SS_0	root	root
+section	L_Erase_SS_0	L_Erase_SS_0_s0	1212.953125,538.474739074707	1481.3541666666667,538.474739074707		Erase	SS
+place-label	edge	L_Erase_SS_0	0	1322.7421875	527.474739074707	66.15625	21
+route	L_Erase_MS_0	root	root
+section	L_Erase_MS_0	L_Erase_MS_0_s0	1212.953125,523.1414057413737	1787.75,140.52648607889813	1232.953125,523.1414057413737 1232.953125,392.0422744750976 1355.8203125,392.0422744750976 1709.21875,392.0422744750976 1767.75,392.0422744750976 1767.75,140.52648607889813	Erase	MS
+place-label	edge	L_Erase_MS_0	0	1516.546875	381.0422744750976	76.28125	21
+route	L_CP_Audit_0	root	root
+section	L_CP_Audit_0	L_CP_Audit_0_s0	1212.953125,213.51409085591635	1478.6875,275.0743446350097	1252.953125,213.51409085591635 1252.953125,275.0743446350097	CP	Audit
+place-label	edge	L_CP_Audit_0	0	1293.5625	264.07434463500977	124.515625	21

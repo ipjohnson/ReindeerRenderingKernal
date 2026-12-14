@@ -1,0 +1,308 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 630cc76f1604789f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Corp	root
+option	node	Corp		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Corp		nodeSize.minimum	(304.625, 0)
+option	node	Corp		spacing.baseValue	24
+option	node	Corp		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Corp		elk.spacing.edgeEdge	20
+option	node	Corp		spacing.nodeNode	50
+option	node	Corp		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Corp		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Corp		elk.layered.mergeEdges	false
+option	node	Corp		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Corp		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Corp		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Corp		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Corp		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Corp		elk.algorithm	elk.layered
+option	node	Corp		elk.direction	DOWN
+option	node	Corp		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Corp	0	🏢 Your organisation (single Entra tenant)	296.625	22
+node	Users	Corp
+option	node	Users		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Users		nodeSize.minimum	(146.3125, 0)
+option	node	Users		spacing.baseValue	24
+option	node	Users		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Users		elk.spacing.edgeEdge	20
+option	node	Users		spacing.nodeNode	50
+option	node	Users		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Users		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Users		elk.layered.mergeEdges	false
+option	node	Users		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Users		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Users		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Users		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Users		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Users		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Users	0	👥 Your employees	138.3125	22
+node	Eng	Users	152	120
+option	node	Eng		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Slack	Users	152	96
+option	node	Slack		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Azure	Corp
+option	node	Azure		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Azure		nodeSize.minimum	(199.671875, 0)
+option	node	Azure		spacing.baseValue	24
+option	node	Azure		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Azure		elk.spacing.edgeEdge	20
+option	node	Azure		spacing.nodeNode	50
+option	node	Azure		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Azure		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Azure		elk.layered.mergeEdges	false
+option	node	Azure		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Azure		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Azure		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Azure		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Azure		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Azure		elk.algorithm	elk.layered
+option	node	Azure		elk.direction	DOWN
+option	node	Azure		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Azure	0	☁️ Your Azure subscription	191.671875	22
+node	AKSContent	Azure
+option	node	AKSContent		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AKSContent		nodeSize.minimum	(8, 0)
+option	node	AKSContent		spacing.baseValue	24
+option	node	AKSContent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AKSContent		elk.spacing.edgeEdge	20
+option	node	AKSContent		spacing.nodeNode	50
+option	node	AKSContent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AKSContent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AKSContent		elk.layered.mergeEdges	false
+option	node	AKSContent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AKSContent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AKSContent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AKSContent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AKSContent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AKSContent		elk.algorithm	elk.layered
+option	node	AKSContent		elk.direction	DOWN
+option	node	AKSContent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AKSContent	0		0	0
+node	SBX2	AKSContent
+option	node	SBX2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	SBX2		nodeSize.minimum	(192.4375, 0)
+option	node	SBX2		spacing.baseValue	24
+option	node	SBX2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	SBX2		elk.spacing.edgeEdge	20
+option	node	SBX2		spacing.nodeNode	50
+option	node	SBX2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	SBX2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	SBX2		elk.layered.mergeEdges	false
+option	node	SBX2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	SBX2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	SBX2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	SBX2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	SBX2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	SBX2		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	SBX2	0	📦 KarsSandbox 'ops-bot'	184.4375	22
+node	OC2	SBX2	152	48
+node	IR2	SBX2	152	48
+option	node	IR2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SBX1	AKSContent
+option	node	SBX1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	SBX1		nodeSize.minimum	(228.890625, 0)
+option	node	SBX1		spacing.baseValue	24
+option	node	SBX1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	SBX1		elk.spacing.edgeEdge	20
+option	node	SBX1		spacing.nodeNode	50
+option	node	SBX1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	SBX1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	SBX1		elk.layered.mergeEdges	false
+option	node	SBX1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	SBX1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	SBX1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	SBX1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	SBX1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	SBX1		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	SBX1	0	📦 KarsSandbox 'research-bot'	220.890625	22
+node	OC1	SBX1	152	72
+option	node	OC1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	IR1	SBX1	152	72
+option	node	IR1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CTRL	AKSContent	152	48
+node	REG	AKSContent	152	48
+option	node	REG		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	RLY	AKSContent	152	48
+option	node	RLY		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	PG	AKSContent	144	88.14869689941406
+node	AKS	Azure	144	160.14869689941406
+option	node	AKS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ACR	Azure	144	112.148681640625
+node	AGW	Azure	144	136.14869689941406
+option	node	AGW		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	FND	Azure	144	160.14869689941406
+option	node	FND		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	KV	Azure	144	88.14869689941406
+node	LAW	Azure	144	136.14869689941406
+option	node	LAW		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Ops	Corp
+option	node	Ops		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Ops		nodeSize.minimum	(107.59375, 0)
+option	node	Ops		spacing.baseValue	24
+option	node	Ops		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Ops		elk.spacing.edgeEdge	20
+option	node	Ops		spacing.nodeNode	50
+option	node	Ops		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Ops		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Ops		elk.layered.mergeEdges	false
+option	node	Ops		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Ops		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Ops		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Ops		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Ops		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Ops		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Ops	0	Platform team	99.59375	22
+node	OpsLaptop	Ops	152	120
+option	node	OpsLaptop		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_AKS_AKSContent_0	root	AKS	AKSContent
+label	edge	L_AKS_AKSContent_0	0		0	0
+option	edge-label	L_AKS_AKSContent_0	0	edgeLabels.inline	true
+option	edge-label	L_AKS_AKSContent_0	0	edgeLabels.placement	CENTER
+edge	L_OpsLaptop_AKS_0	root	OpsLaptop	AKS
+label	edge	L_OpsLaptop_AKS_0	0	kars up\nkars add	61.375	48
+option	edge-label	L_OpsLaptop_AKS_0	0	edgeLabels.inline	true
+option	edge-label	L_OpsLaptop_AKS_0	0	edgeLabels.placement	CENTER
+edge	L_IR1_FND_0	root	IR1	FND
+label	edge	L_IR1_FND_0	0	Workload Identity\nOIDC	123.328125	48
+option	edge-label	L_IR1_FND_0	0	edgeLabels.inline	true
+option	edge-label	L_IR1_FND_0	0	edgeLabels.placement	CENTER
+edge	L_IR2_FND_0	root	IR2	FND
+label	edge	L_IR2_FND_0	0	Workload Identity	123.328125	24
+option	edge-label	L_IR2_FND_0	0	edgeLabels.inline	true
+option	edge-label	L_IR2_FND_0	0	edgeLabels.placement	CENTER
+edge	L_IR1_LAW_0	root	IR1	LAW
+label	edge	L_IR1_LAW_0	0	audit chain	77.390625	24
+option	edge-label	L_IR1_LAW_0	0	edgeLabels.inline	true
+option	edge-label	L_IR1_LAW_0	0	edgeLabels.placement	CENTER
+edge	L_IR2_LAW_0	root	IR2	LAW
+label	edge	L_IR2_LAW_0	0	audit chain	77.390625	24
+option	edge-label	L_IR2_LAW_0	0	edgeLabels.inline	true
+option	edge-label	L_IR2_LAW_0	0	edgeLabels.placement	CENTER
+edge	L_AGW_REG_0	root	AGW	REG
+label	edge	L_AGW_REG_0	0	private endpoint	113.859375	24
+option	edge-label	L_AGW_REG_0	0	edgeLabels.inline	true
+option	edge-label	L_AGW_REG_0	0	edgeLabels.placement	CENTER
+edge	L_AGW_RLY_0	root	AGW	RLY
+label	edge	L_AGW_RLY_0	0	private endpoint	113.859375	24
+option	edge-label	L_AGW_RLY_0	0	edgeLabels.inline	true
+option	edge-label	L_AGW_RLY_0	0	edgeLabels.placement	CENTER
+edge	L_REG_PG_0	root	REG	PG
+label	edge	L_REG_PG_0	0		0	0
+option	edge-label	L_REG_PG_0	0	edgeLabels.inline	true
+option	edge-label	L_REG_PG_0	0	edgeLabels.placement	CENTER
+edge	L_RLY_PG_0	root	RLY	PG
+label	edge	L_RLY_PG_0	0		0	0
+option	edge-label	L_RLY_PG_0	0	edgeLabels.inline	true
+option	edge-label	L_RLY_PG_0	0	edgeLabels.placement	CENTER
+edge	L_KV_AKS_0	root	KV	AKS
+label	edge	L_KV_AKS_0	0	secrets via CSI	107.59375	24
+option	edge-label	L_KV_AKS_0	0	edgeLabels.inline	true
+option	edge-label	L_KV_AKS_0	0	edgeLabels.placement	CENTER
+edge	L_OpsLaptop_AGW_0	root	OpsLaptop	AGW
+label	edge	L_OpsLaptop_AGW_0	0	kars mesh promote\n--allow-ip \nkars pair generate	136.9375	72
+option	edge-label	L_OpsLaptop_AGW_0	0	edgeLabels.inline	true
+option	edge-label	L_OpsLaptop_AGW_0	0	edgeLabels.placement	CENTER
+edge	L_Eng_AGW_0	root	Eng	AGW
+label	edge	L_Eng_AGW_0	0	one-time token\nin NemoClaw chat	129.828125	48
+option	edge-label	L_Eng_AGW_0	0	edgeLabels.inline	true
+option	edge-label	L_Eng_AGW_0	0	edgeLabels.placement	CENTER
+edge	L_Slack_OC1_0	root	Slack	OC1
+label	edge	L_Slack_OC1_0	0	webhook	64.046875	24
+option	edge-label	L_Slack_OC1_0	0	edgeLabels.inline	true
+option	edge-label	L_Slack_OC1_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1277.5041666666666	2044.9228973388672
+place	Corp	root	12	12	1253.5041666666666	2020.9228973388672
+place-label	node	Corp	0	478.4395833333333	5	296.625	22
+place	Users	Corp	413.2640625	51	402	195
+place-label	node	Users	0	131.84375	5	138.3125	22
+place	Eng	Users	226	51	152	120
+place	Slack	Users	24	75	152	96
+place	Azure	Corp	24	458	1205.5041666666666	1538.9228973388672
+place-label	node	Azure	0	506.9161458333333	5	191.671875	22
+place	AKSContent	Azure	24.780729166666674	613.4460754394531	1076.9333333333334	563.328125
+place-label	node	AKSContent	0	0	0	0	0
+place	SBX2	AKSContent	125.5	334.890625	402	194.4375
+place-label	node	SBX2	0	108.78125	5	184.4375	22
+place	OC2	SBX2	226	51	152	48
+place	IR2	SBX2	24	51	152	48
+place	SBX1	AKSContent	24	34	402	230.890625
+place-label	node	SBX1	0	90.5546875	5	220.890625	22
+place	OC1	SBX1	24	51	152	72
+place	IR1	SBX1	226	51	152	72
+place	CTRL	AKSContent	476	125.4453125	152	48
+place	REG	AKSContent	900.9333333333334	125.4453125	152	48
+place	RLY	AKSContent	698.9333333333334	125.4453125	152	48
+place	PG	AKSContent	803.9333333333334	334.890625	144	88.14869689941406
+place	AKS	Azure	1037.5041666666666	383.29737854003906	144	160.14869689941406
+place	ACR	Azure	659.1447916666667	51	144	112.148681640625
+place	AGW	Azure	764.3255208333334	187.148681640625	144	136.14869689941406
+place	FND	Azure	59.64999999999998	1354.7742004394531	144	160.14869689941406
+place	KV	Azure	995.5041666666667	74.99998474121094	144	88.14869689941406
+place	LAW	Azure	351.6015625	1354.7742004394531	144	136.14869689941406
+place	Ops	Corp	952.4562500000001	51	200	195
+place-label	node	Ops	0	50.203125	5	99.59375	22
+place	OpsLaptop	Ops	24	51	152	120
+route	L_AKS_AKSContent_0	root	Azure
+section	L_AKS_AKSContent_0	L_AKS_AKSContent_0_s0	1109.5041666666666,543.4460754394531	1013.7140625000001,613.4460754394531	1109.5041666666666,573.4460754394531 1013.7140625000001,573.4460754394531	AKS	AKSContent
+place-label	edge	L_AKS_AKSContent_0	0	0	0	0	0
+route	L_OpsLaptop_AKS_0	root	Corp
+section	L_OpsLaptop_AKS_0	L_OpsLaptop_AKS_0_s0	1074.1895833333333,222	1153.9041666666667,841.2973785400391	1074.1895833333333,256 1074.1895833333333,286 1163.3708333333334,286 1163.3708333333334,418 1175.5041666666666,418 1175.5041666666666,448 1175.5041666666666,811.2973785400391 1153.9041666666667,811.2973785400391	OpsLaptop	AKS
+place-label	edge	L_OpsLaptop_AKS_0	0	1132.3708333333334	328	61.375	48
+route	L_IR1_FND_0	root	Azure
+section	L_IR1_FND_0	L_IR1_FND_0_s0	329.0473958333333,770.4460754394531	111.24999999999997,1354.7742004394531	329.0473958333333,888.3367004394531 329.0473958333333,918.3367004394531 137.28072916666667,918.3367004394531 137.28072916666667,1186.7742004394531 137.28072916666667,1216.7742004394531 86,1216.7742004394531 86,1324.7742004394531 111.24999999999997,1324.7742004394531	IR1	FND
+place-label	edge	L_IR1_FND_0	0	24	1246.7742004394531	123.328125	48
+route	L_IR2_FND_0	root	Azure
+section	L_IR2_FND_0	L_IR2_FND_0_s0	228.54739583333333,1047.3367004394531	152.04999999999995,1354.7742004394531	228.54739583333333,1152.7742004394531 228.54739583333333,1186.7742004394531 228.54739583333333,1216.7742004394531 229.328125,1216.7742004394531 229.328125,1324.7742004394531 152.04999999999995,1324.7742004394531	IR2	FND
+place-label	edge	L_IR2_FND_0	0	167.328125	1258.7742004394531	123.328125	24
+route	L_IR1_LAW_0	root	Azure
+section	L_IR1_LAW_0	L_IR1_LAW_0_s0	372.51406249999997,770.4460754394531	444.0015625,1354.7742004394531	372.51406249999997,888.3367004394531 372.51406249999997,918.3367004394531 564.2807291666667,918.3367004394531 564.2807291666667,1186.7742004394531 564.2807291666667,1216.7742004394531 448.88489583333336,1216.7742004394531 448.88489583333336,1324.7742004394531 444.0015625,1324.7742004394531	IR1	LAW
+place-label	edge	L_IR1_LAW_0	0	409.8848958333333	1258.7742004394531	77.390625	24
+route	L_IR2_LAW_0	root	Azure
+section	L_IR2_LAW_0	L_IR2_LAW_0_s0	272.01406249999997,1047.3367004394531	403.2015625,1354.7742004394531	272.01406249999997,1152.7742004394531 272.0140625,1186.7742004394531 272.0140625,1216.7742004394531 349.65625,1216.7742004394531 349.65625,1324.7742004394531 403.2015625,1324.7742004394531	IR2	LAW
+place-label	edge	L_IR2_LAW_0	0	310.65625	1258.7742004394531	77.390625	24
+route	L_AGW_REG_0	root	Azure
+section	L_AGW_REG_0	L_AGW_REG_0_s0	856.7255208333333,323.29737854003906	1001.7140625000001,738.8913879394531	856.7255208333333,353.29737854003906 910.4744791666668,353.29737854003906 910.4744791666668,573.4460754394531 1001.7140625000001,573.4460754394531 1001.7140625000001,603.4460754394531	AGW	REG
+place-label	edge	L_AGW_REG_0	0	853.4744791666667	451.3717269897461	113.859375	24
+route	L_AGW_RLY_0	root	Azure
+section	L_AGW_RLY_0	L_AGW_RLY_0_s0	815.9255208333334,323.29737854003906	799.7140625000001,738.8913879394531	815.9255208333334,353.29737854003906 776.6151041666667,353.29737854003906 776.6151041666667,573.4460754394531 799.7140625000001,573.4460754394531 799.7140625000001,603.4460754394531	AGW	RLY
+place-label	edge	L_AGW_RLY_0	0	719.6151041666667	451.3717269897461	113.859375	24
+route	L_REG_PG_0	root	AKSContent
+section	L_REG_PG_0	L_REG_PG_0_s0	976.9333333333334,173.4453125	896.3333333333334,334.890625	976.9333333333334,304.890625 896.3333333333334,304.890625	REG	PG
+place-label	edge	L_REG_PG_0	0	0	0	0	0
+route	L_RLY_PG_0	root	AKSContent
+section	L_RLY_PG_0	L_RLY_PG_0_s0	774.9333333333334,173.4453125	855.5333333333334,334.890625	774.9333333333334,304.890625 855.5333333333334,304.890625	RLY	PG
+place-label	edge	L_RLY_PG_0	0	0	0	0	0
+route	L_KV_AKS_0	root	Azure
+section	L_KV_AKS_0	L_KV_AKS_0_s0	1067.5041666666666,163.148681640625	1089.1041666666667,383.29737854003906	1067.5041666666666,353.29737854003906 1089.1041666666667,353.29737854003906	KV	AKS
+place-label	edge	L_KV_AKS_0	0	1013.5041666666667	243.22303009033203	107.59375	24
+route	L_OpsLaptop_AGW_0	root	Corp
+section	L_OpsLaptop_AGW_0	L_OpsLaptop_AGW_0_s0	1030.7229166666666,222	880.7255208333333,645.148681640625	1030.7229166666666,256 1030.7229166666666,286 936.9895833333334,286 936.9895833333334,418 880.7255208333333,418 880.7255208333333,448	OpsLaptop	AGW
+place-label	edge	L_OpsLaptop_AGW_0	0	868.4895833333334	316	136.9375	72
+route	L_Eng_AGW_0	root	Corp
+section	L_Eng_AGW_0	L_Eng_AGW_0_s0	715.2640625,222	839.9255208333334,645.148681640625	715.2640625,256 715.2640625,286 783.6614583333334,286 783.6614583333334,418 839.9255208333334,418 839.9255208333334,448	Eng	AGW
+place-label	edge	L_Eng_AGW_0	0	718.6614583333334	328	129.828125	48
+route	L_Slack_OC1_0	root	Corp
+section	L_Slack_OC1_0	L_Slack_OC1_0_s0	513.2640625,222	172.78072916666667,1156.4460754394531	513.2640625,256 513.2640625,286 349.0890625,286 349.0890625,418 172.78072916666667,418 172.78072916666667,448 172.78072916666667,1061.4460754394531 172.78072916666667,1095.4460754394531	Slack	OC1
+place-label	edge	L_Slack_OC1_0	0	316.5890625	340	64.046875	24

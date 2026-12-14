@@ -1,0 +1,99 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6d340fb040cda3ca
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	User1	root	152	45
+node	LLM	root	152	66
+node	User2	root	152	45
+node	UserN	root	152	45
+node	GPU	root	152	45
+node	aicirt	root	152	45
+node	Worker1	root	152	66
+node	Worker2	root	152	66
+node	WorkerM	root	152	66
+edge	L_User1_LLM_0	root	User1	LLM
+label	edge	L_User1_LLM_0	0	HTTP	36.5625	21
+option	edge-label	L_User1_LLM_0	0	edgeLabels.inline	true
+option	edge-label	L_User1_LLM_0	0	edgeLabels.placement	CENTER
+edge	L_User2_LLM_0	root	User2	LLM
+label	edge	L_User2_LLM_0	0	HTTP	36.5625	21
+option	edge-label	L_User2_LLM_0	0	edgeLabels.inline	true
+option	edge-label	L_User2_LLM_0	0	edgeLabels.placement	CENTER
+edge	L_UserN_LLM_0	root	UserN	LLM
+label	edge	L_UserN_LLM_0	0	HTTP	36.5625	21
+option	edge-label	L_UserN_LLM_0	0	edgeLabels.inline	true
+option	edge-label	L_UserN_LLM_0	0	edgeLabels.placement	CENTER
+edge	L_LLM_GPU_0	root	LLM	GPU
+label	edge	L_LLM_GPU_0	0	CUDA/pytorch	89.46875	21
+option	edge-label	L_LLM_GPU_0	0	edgeLabels.inline	true
+option	edge-label	L_LLM_GPU_0	0	edgeLabels.placement	CENTER
+edge	L_LLM_aicirt_0	root	LLM	aicirt
+label	edge	L_LLM_aicirt_0	0	POSIX SHM	77.796875	21
+option	edge-label	L_LLM_aicirt_0	0	edgeLabels.inline	true
+option	edge-label	L_LLM_aicirt_0	0	edgeLabels.placement	CENTER
+edge	L_aicirt_Worker1_0	root	aicirt	Worker1
+label	edge	L_aicirt_Worker1_0	0	Sockets+SHM	89.09375	21
+option	edge-label	L_aicirt_Worker1_0	0	edgeLabels.inline	true
+option	edge-label	L_aicirt_Worker1_0	0	edgeLabels.placement	CENTER
+edge	L_aicirt_Worker2_0	root	aicirt	Worker2
+label	edge	L_aicirt_Worker2_0	0	Sockets+SHM	89.09375	21
+option	edge-label	L_aicirt_Worker2_0	0	edgeLabels.inline	true
+option	edge-label	L_aicirt_Worker2_0	0	edgeLabels.placement	CENTER
+edge	L_aicirt_WorkerM_0	root	aicirt	WorkerM
+label	edge	L_aicirt_WorkerM_0	0	Sockets+SHM	89.09375	21
+option	edge-label	L_aicirt_WorkerM_0	0	edgeLabels.inline	true
+option	edge-label	L_aicirt_WorkerM_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	571	549
+place	User1	root	12	12	152	45
+place	LLM	root	198.5	158	152	66
+place	User2	root	204	12	152	45
+place	UserN	root	396	12	152	45
+place	GPU	root	34	325	152	45
+place	aicirt	root	226	325	152	45
+place	Worker1	root	23	471	152	66
+place	Worker2	root	215	471	152	66
+place	WorkerM	root	407	471	152	66
+route	L_User1_LLM_0	root	root
+section	L_User1_LLM_0	L_User1_LLM_0_s0	88,57	241.5,158	88,138 241.5,138	User1	LLM
+place-label	edge	L_User1_LLM_0	0	69.5	97	36.5625	21
+route	L_User2_LLM_0	root	root
+section	L_User2_LLM_0	L_User2_LLM_0_s0	280,57	274.5,158	280,138 274.5,138	User2	LLM
+place-label	edge	L_User2_LLM_0	0	261.5	97	36.5625	21
+route	L_UserN_LLM_0	root	root
+section	L_UserN_LLM_0	L_UserN_LLM_0_s0	472,57	307.5,158	472,138 307.5,138	UserN	LLM
+place-label	edge	L_UserN_LLM_0	0	453.5	97	36.5625	21
+route	L_LLM_GPU_0	root	root
+section	L_LLM_GPU_0	L_LLM_GPU_0_s0	252.5,224	110,325	252.5,244 110,244	LLM	GPU
+place-label	edge	L_LLM_GPU_0	0	65	264	89.46875	21
+route	L_LLM_aicirt_0	root	root
+section	L_LLM_aicirt_0	L_LLM_aicirt_0_s0	296.5,224	302,325	296.5,244 302,244	LLM	aicirt
+place-label	edge	L_LLM_aicirt_0	0	263	264	77.796875	21
+route	L_aicirt_Worker1_0	root	root
+section	L_aicirt_Worker1_0	L_aicirt_Worker1_0_s0	269,370	99,471	269,390 99,390	aicirt	Worker1
+place-label	edge	L_aicirt_Worker1_0	0	54	410	89.09375	21
+route	L_aicirt_Worker2_0	root	root
+section	L_aicirt_Worker2_0	L_aicirt_Worker2_0_s0	302,370	291,471	302,390 291,390	aicirt	Worker2
+place-label	edge	L_aicirt_Worker2_0	0	246	410	89.09375	21
+route	L_aicirt_WorkerM_0	root	root
+section	L_aicirt_WorkerM_0	L_aicirt_WorkerM_0_s0	335,370	483,471	335,390 483,390	aicirt	WorkerM
+place-label	edge	L_aicirt_WorkerM_0	0	438	410	89.09375	21

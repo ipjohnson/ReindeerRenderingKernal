@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6aa4568ecd8ceeb4
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	places_index_new_mills_html	root	152	129
+node	places_index_new_mills_html_s1_Page_body	root	152	45
+node	places_index_new_mills_html_s1_Page_body_i1	root	160.640625	66
+edge	L_places_index_new_mills_html_places_index_new_mills_html_s1_Page_body_0	root	places_index_new_mills_html	places_index_new_mills_html_s1_Page_body
+label	edge	L_places_index_new_mills_html_places_index_new_mills_html_s1_Page_body_0	0		0	0
+option	edge-label	L_places_index_new_mills_html_places_index_new_mills_html_s1_Page_body_0	0	edgeLabels.inline	true
+option	edge-label	L_places_index_new_mills_html_places_index_new_mills_html_s1_Page_body_0	0	edgeLabels.placement	CENTER
+edge	L_places_index_new_mills_html_s1_Page_body_places_index_new_mills_html_s1_Page_body_i1_0	root	places_index_new_mills_html_s1_Page_body	places_index_new_mills_html_s1_Page_body_i1
+label	edge	L_places_index_new_mills_html_s1_Page_body_places_index_new_mills_html_s1_Page_body_i1_0	0		0	0
+option	edge-label	L_places_index_new_mills_html_s1_Page_body_places_index_new_mills_html_s1_Page_body_i1_0	0	edgeLabels.inline	true
+option	edge-label	L_places_index_new_mills_html_s1_Page_body_places_index_new_mills_html_s1_Page_body_i1_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	184.640625	344
+place	places_index_new_mills_html	root	16.3203125	12	152	129
+place	places_index_new_mills_html_s1_Page_body	root	16.3203125	181	152	45
+place	places_index_new_mills_html_s1_Page_body_i1	root	12	266	160.640625	66
+route	L_places_index_new_mills_html_places_index_new_mills_html_s1_Page_body_0	root	root
+section	L_places_index_new_mills_html_places_index_new_mills_html_s1_Page_body_0	L_places_index_new_mills_html_places_index_new_mills_html_s1_Page_body_0_s0	92.3203125,141	92.3203125,181		places_index_new_mills_html	places_index_new_mills_html_s1_Page_body
+place-label	edge	L_places_index_new_mills_html_places_index_new_mills_html_s1_Page_body_0	0	0	0	0	0
+route	L_places_index_new_mills_html_s1_Page_body_places_index_new_mills_html_s1_Page_body_i1_0	root	root
+section	L_places_index_new_mills_html_s1_Page_body_places_index_new_mills_html_s1_Page_body_i1_0	L_places_index_new_mills_html_s1_Page_body_places_index_new_mills_html_s1_Page_body_i1_0_s0	92.3203125,226	92.3203125,266		places_index_new_mills_html_s1_Page_body	places_index_new_mills_html_s1_Page_body_i1
+place-label	edge	L_places_index_new_mills_html_s1_Page_body_places_index_new_mills_html_s1_Page_body_i1_0	0	0	0	0	0

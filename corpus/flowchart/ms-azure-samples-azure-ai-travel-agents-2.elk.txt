@@ -1,0 +1,174 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0052a78e8f8bb03e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	TOOLS	root
+option	node	TOOLS		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	TOOLS		nodeSize.minimum	(120.3125, 0)
+option	node	TOOLS		spacing.baseValue	24
+option	node	TOOLS		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	TOOLS		elk.spacing.edgeEdge	20
+option	node	TOOLS		spacing.nodeNode	50
+option	node	TOOLS		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	TOOLS		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	TOOLS		elk.layered.mergeEdges	false
+option	node	TOOLS		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	TOOLS		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	TOOLS		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	TOOLS		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	TOOLS		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	TOOLS		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	TOOLS	0	MCP Tool Servers	112.3125	19
+node	CQ	TOOLS	152	87
+node	DR	TOOLS	152	108
+node	IP	TOOLS	152	87
+node	API	root
+option	node	API		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	API		nodeSize.minimum	(250, 0)
+option	node	API		spacing.baseValue	24
+option	node	API		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	API		elk.spacing.edgeEdge	20
+option	node	API		spacing.nodeNode	50
+option	node	API		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	API		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	API		elk.layered.mergeEdges	false
+option	node	API		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	API		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	API		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	API		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	API		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	API		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	API	0	TypeScript API - Express.js - Port 4000	242	19
+node	LLAMA	API
+option	node	LLAMA		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	LLAMA		nodeSize.minimum	(229, 0)
+option	node	LLAMA		spacing.baseValue	24
+option	node	LLAMA		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	LLAMA		elk.spacing.edgeEdge	20
+option	node	LLAMA		spacing.nodeNode	50
+option	node	LLAMA		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	LLAMA		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	LLAMA		elk.layered.mergeEdges	false
+option	node	LLAMA		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	LLAMA		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	LLAMA		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	LLAMA		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	LLAMA		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	LLAMA		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	LLAMA	0	LlamaIndex.TS Orchestration Layer	221	19
+node	MCP_CLIENT	LLAMA
+option	node	MCP_CLIENT		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	MCP_CLIENT		nodeSize.minimum	(148.59375, 0)
+option	node	MCP_CLIENT		spacing.baseValue	24
+option	node	MCP_CLIENT		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	MCP_CLIENT		elk.spacing.edgeEdge	20
+option	node	MCP_CLIENT		spacing.nodeNode	50
+option	node	MCP_CLIENT		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	MCP_CLIENT		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	MCP_CLIENT		elk.layered.mergeEdges	false
+option	node	MCP_CLIENT		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	MCP_CLIENT		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	MCP_CLIENT		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	MCP_CLIENT		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	MCP_CLIENT		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	MCP_CLIENT	0	MCP Client Integration	140.59375	19
+node	HTTP	MCP_CLIENT	152	66
+node	SSE	MCP_CLIENT	152	66
+node	AGENTS	LLAMA
+option	node	AGENTS		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AGENTS		nodeSize.minimum	(140.015625, 0)
+option	node	AGENTS		spacing.baseValue	24
+option	node	AGENTS		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AGENTS		elk.spacing.edgeEdge	20
+option	node	AGENTS		spacing.nodeNode	50
+option	node	AGENTS		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AGENTS		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AGENTS		elk.layered.mergeEdges	false
+option	node	AGENTS		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AGENTS		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AGENTS		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AGENTS		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AGENTS		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	AGENTS	0	Multi-Agent Workflow	132.015625	19
+node	TA	AGENTS	152	66
+node	CQA	AGENTS	167.40625	45
+node	DRA	AGENTS	248.359375	45
+node	IPA	AGENTS	173.65625	45
+node	EA	AGENTS	152	45
+node	Frontend	root
+option	node	Frontend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Frontend		nodeSize.minimum	(197.109375, 0)
+option	node	Frontend		spacing.baseValue	24
+option	node	Frontend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Frontend		elk.spacing.edgeEdge	20
+option	node	Frontend		spacing.nodeNode	50
+option	node	Frontend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Frontend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Frontend		elk.layered.mergeEdges	false
+option	node	Frontend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Frontend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Frontend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Frontend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Frontend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Frontend		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Frontend	0	Frontend - Angular - Port 4200	189.109375	19
+node	UI	Frontend	152	45
+option	node	UI		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_UI_API_0	root	UI	API
+label	edge	L_UI_API_0	0	HTTP/SSE	68.46875	21
+option	edge-label	L_UI_API_0	0	edgeLabels.inline	true
+option	edge-label	L_UI_API_0	0	edgeLabels.placement	CENTER
+edge	L_LLAMA_TOOLS_0	root	LLAMA	TOOLS
+label	edge	L_LLAMA_TOOLS_0	0	MCP Protocol	86.109375	21
+option	edge-label	L_LLAMA_TOOLS_0	0	edgeLabels.inline	true
+option	edge-label	L_LLAMA_TOOLS_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1789.421875	928.109375
+place	TOOLS	root	630.7109375	736.109375	604	180
+place-label	node	TOOLS	0	245.84375	5	112.3125	19
+place	CQ	TOOLS	226	58.5	152	87
+place	DR	TOOLS	428	48	152	108
+place	IP	TOOLS	24	58.5	152	87
+place	API	root	76	322.109375	1701.421875	303
+place-label	node	API	0	729.7109375	5	242	19
+place	LLAMA	API	36	48	1641.421875	231
+place-label	node	LLAMA	0	710.2109375	5	221	19
+place	MCP_CLIENT	LLAMA	24	48	402	150.59375
+place-label	node	MCP_CLIENT	0	130.703125	5	140.59375	19
+place	HTTP	MCP_CLIENT	24	48	152	66
+place	SSE	MCP_CLIENT	226	48	152	66
+place	AGENTS	LLAMA	476	52.2890625	1141.421875	142.015625
+place-label	node	AGENTS	0	504.703125	5	132.015625	19
+place	TA	AGENTS	322.359375	48	152	66
+place	CQA	AGENTS	524.359375	58.5	167.40625	45
+place	DRA	AGENTS	24	58.5	248.359375	45
+place	IPA	AGENTS	741.765625	58.5	173.65625	45
+place	EA	AGENTS	965.421875	58.5	152	45
+place	Frontend	root	12	12	200	199.109375
+place-label	node	Frontend	0	5.4453125	5	189.109375	19
+place	UI	Frontend	24	48	152	45
+route	L_UI_API_0	root	root
+section	L_UI_API_0	L_UI_API_0_s0	111.99999999999999,105	112,322.109375	111.99999999999999,221.109375	UI	API
+place-label	edge	L_UI_API_0	0	77.5	261.109375	68.46875	21
+route	L_LLAMA_TOOLS_0	root	root
+section	L_LLAMA_TOOLS_0	L_LLAMA_TOOLS_0_s0	932.7109375,601.109375	932.7109375,736.109375	932.7109375,635.109375	LLAMA	TOOLS
+place-label	edge	L_LLAMA_TOOLS_0	0	889.2109375	675.109375	86.109375	21

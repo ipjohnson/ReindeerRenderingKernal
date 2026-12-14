@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 87c88e7d95b7604a
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Service	root	152	45
+node	Repository	root	152	45
+node	Domain	root	152	45
+edge	L_Service_Repository_0	root	Service	Repository
+label	edge	L_Service_Repository_0	0		0	0
+option	edge-label	L_Service_Repository_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_Repository_0	0	edgeLabels.placement	CENTER
+edge	L_Repository_Domain_0	root	Repository	Domain
+label	edge	L_Repository_Domain_0	0		0	0
+option	edge-label	L_Repository_Domain_0	0	edgeLabels.inline	true
+option	edge-label	L_Repository_Domain_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	560	69
+place	Service	root	12	12	152	45
+place	Repository	root	204	12	152	45
+place	Domain	root	396	12	152	45
+route	L_Service_Repository_0	root	root
+section	L_Service_Repository_0	L_Service_Repository_0_s0	164,34.5	204,34.5		Service	Repository
+place-label	edge	L_Service_Repository_0	0	0	0	0	0
+route	L_Repository_Domain_0	root	root
+section	L_Repository_Domain_0	L_Repository_Domain_0_s0	356,34.5	396,34.5		Repository	Domain
+place-label	edge	L_Repository_Domain_0	0	0	0	0	0

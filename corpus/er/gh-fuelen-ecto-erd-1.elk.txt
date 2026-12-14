@@ -1,0 +1,106 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 82667213b770d60d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-api_keys-0	root	95.265625	81
+node	entity-users-1	root	100	81
+node	entity-plans-2	root	100	81
+node	entity-subscriptions-3	root	121.703125	81
+node	entity-categories-4	root	104.59375	81
+node	entity-comments-5	root	104.578125	81
+node	entity-posts-6	root	100	81
+node	entity-tags-7	root	100	81
+node	entity-posts_tags-8	root	107.71875	81
+edge	id_entity-categories-4_entity-posts-6_0	root	entity-categories-4	entity-posts-6
+label	edge	id_entity-categories-4_entity-posts-6_0	0		0	0
+option	edge-label	id_entity-categories-4_entity-posts-6_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-categories-4_entity-posts-6_0	0	edgeLabels.placement	CENTER
+edge	id_entity-plans-2_entity-subscriptions-3_1	root	entity-plans-2	entity-subscriptions-3
+label	edge	id_entity-plans-2_entity-subscriptions-3_1	0		0	0
+option	edge-label	id_entity-plans-2_entity-subscriptions-3_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-plans-2_entity-subscriptions-3_1	0	edgeLabels.placement	CENTER
+edge	id_entity-posts-6_entity-comments-5_2	root	entity-posts-6	entity-comments-5
+label	edge	id_entity-posts-6_entity-comments-5_2	0		0	0
+option	edge-label	id_entity-posts-6_entity-comments-5_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-posts-6_entity-comments-5_2	0	edgeLabels.placement	CENTER
+edge	id_entity-posts-6_entity-posts_tags-8_3	root	entity-posts-6	entity-posts_tags-8
+label	edge	id_entity-posts-6_entity-posts_tags-8_3	0		0	0
+option	edge-label	id_entity-posts-6_entity-posts_tags-8_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-posts-6_entity-posts_tags-8_3	0	edgeLabels.placement	CENTER
+edge	id_entity-tags-7_entity-posts_tags-8_4	root	entity-tags-7	entity-posts_tags-8
+label	edge	id_entity-tags-7_entity-posts_tags-8_4	0		0	0
+option	edge-label	id_entity-tags-7_entity-posts_tags-8_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-tags-7_entity-posts_tags-8_4	0	edgeLabels.placement	CENTER
+edge	id_entity-users-1_entity-api_keys-0_5	root	entity-users-1	entity-api_keys-0
+label	edge	id_entity-users-1_entity-api_keys-0_5	0		0	0
+option	edge-label	id_entity-users-1_entity-api_keys-0_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-users-1_entity-api_keys-0_5	0	edgeLabels.placement	CENTER
+edge	id_entity-users-1_entity-comments-5_6	root	entity-users-1	entity-comments-5
+label	edge	id_entity-users-1_entity-comments-5_6	0		0	0
+option	edge-label	id_entity-users-1_entity-comments-5_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-users-1_entity-comments-5_6	0	edgeLabels.placement	CENTER
+edge	id_entity-users-1_entity-posts-6_7	root	entity-users-1	entity-posts-6
+label	edge	id_entity-users-1_entity-posts-6_7	0		0	0
+option	edge-label	id_entity-users-1_entity-posts-6_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-users-1_entity-posts-6_7	0	edgeLabels.placement	CENTER
+edge	id_entity-users-1_entity-subscriptions-3_8	root	entity-users-1	entity-subscriptions-3
+label	edge	id_entity-users-1_entity-subscriptions-3_8	0		0	0
+option	edge-label	id_entity-users-1_entity-subscriptions-3_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-users-1_entity-subscriptions-3_8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	585.1666666666666	367
+place	entity-api_keys-0	root	197.90104166666666	153	95.265625	81
+place	entity-users-1	root	161.21744791666663	12	100	81
+place	entity-plans-2	root	12	12	100	81
+place	entity-subscriptions-3	root	18.098958333333314	153	121.703125	81
+place	entity-categories-4	root	344.203125	12	104.59375	81
+place	entity-comments-5	root	221.07812499999997	274	104.578125	81
+place	entity-posts-6	root	333.16666666666663	153	100	81
+place	entity-tags-7	root	473.16666666666663	153	100	81
+place	entity-posts_tags-8	root	405.9739583333333	274	107.71875	81
+route	id_entity-categories-4_entity-posts-6_0	root	root
+section	id_entity-categories-4_entity-posts-6_0	id_entity-categories-4_entity-posts-6_0_s0	396.5,93	396.5,153		entity-categories-4	entity-posts-6
+place-label	edge	id_entity-categories-4_entity-posts-6_0	0	0	0	0	0
+route	id_entity-plans-2_entity-subscriptions-3_1	root	root
+section	id_entity-plans-2_entity-subscriptions-3_1	id_entity-plans-2_entity-subscriptions-3_1_s0	62,93	62,153		entity-plans-2	entity-subscriptions-3
+place-label	edge	id_entity-plans-2_entity-subscriptions-3_1	0	0	0	0	0
+route	id_entity-posts-6_entity-comments-5_2	root	root
+section	id_entity-posts-6_entity-comments-5_2	id_entity-posts-6_entity-comments-5_2_s0	369.8333333333333,234	287.46354166666663,274	369.8333333333333,254 287.46354166666663,254	entity-posts-6	entity-comments-5
+place-label	edge	id_entity-posts-6_entity-comments-5_2	0	0	0	0	0
+route	id_entity-posts-6_entity-posts_tags-8_3	root	root
+section	id_entity-posts-6_entity-posts_tags-8_3	id_entity-posts-6_entity-posts_tags-8_3_s0	396.5,234	445.21354166666663,274	396.5,254 445.21354166666663,254	entity-posts-6	entity-posts_tags-8
+place-label	edge	id_entity-posts-6_entity-posts_tags-8_3	0	0	0	0	0
+route	id_entity-tags-7_entity-posts_tags-8_4	root	root
+section	id_entity-tags-7_entity-posts_tags-8_4	id_entity-tags-7_entity-posts_tags-8_4_s0	523.1666666666666,234	474.453125,274	523.1666666666666,254 474.453125,254	entity-tags-7	entity-posts_tags-8
+place-label	edge	id_entity-tags-7_entity-posts_tags-8_4	0	0	0	0	0
+route	id_entity-users-1_entity-api_keys-0_5	root	root
+section	id_entity-users-1_entity-api_keys-0_5	id_entity-users-1_entity-api_keys-0_5_s0	219.21744791666663,93	245.53385416666666,153	219.21744791666663,133 245.53385416666666,133	entity-users-1	entity-api_keys-0
+place-label	edge	id_entity-users-1_entity-api_keys-0_5	0	0	0	0	0
+route	id_entity-users-1_entity-comments-5_6	root	root
+section	id_entity-users-1_entity-comments-5_6	id_entity-users-1_entity-comments-5_6_s0	203.21744791666663,93	259.2708333333333,274	203.21744791666663,133 176.90104166666663,133 176.90104166666663,193.5 176.90104166666663,254 259.2708333333333,254	entity-users-1	entity-comments-5
+place-label	edge	id_entity-users-1_entity-comments-5_6	0	0	0	0	0
+route	id_entity-users-1_entity-posts-6_7	root	root
+section	id_entity-users-1_entity-posts-6_7	id_entity-users-1_entity-posts-6_7_s0	235.21744791666663,93	369.8333333333333,153	235.21744791666663,113 369.8333333333333,113	entity-users-1	entity-posts-6
+place-label	edge	id_entity-users-1_entity-posts-6_7	0	0	0	0	0
+route	id_entity-users-1_entity-subscriptions-3_8	root	root
+section	id_entity-users-1_entity-subscriptions-3_8	id_entity-users-1_entity-subscriptions-3_8_s0	187.21744791666663,93	95.90104166666663,153	187.21744791666663,113 95.90104166666663,113	entity-users-1	entity-subscriptions-3
+place-label	edge	id_entity-users-1_entity-subscriptions-3_8	0	0	0	0	0

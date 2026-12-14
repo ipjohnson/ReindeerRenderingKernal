@@ -1,0 +1,104 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f69a88aaa5ba8b60
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Creating	root	136	37
+node	Activating	root	136	37
+node	Valid	root	136	37
+node	Deactivating	root	136	37
+node	Invalid	root	136	37
+node	root_end	root	14.013293266296387	14
+node	Migrating	root	136	37
+edge	edge0	root	root_start	Creating
+label	edge	edge0	0	message needs activation	161.875	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Creating	Activating
+label	edge	edge1	0	instance and context created	179.015625	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Activating	Valid
+label	edge	edge2	0	OnActivateAsync completes	174.296875	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Valid	Deactivating
+label	edge	edge3	0	collection, failure, migration, or request	200	42
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Deactivating	Invalid
+label	edge	edge4	0	stop accepting new turns	154.875	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Invalid	root_end
+label	edge	edge5	0	unregister and dispose	141.65625	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Valid	Migrating
+label	edge	edge6	0	migration selected	113.625	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Migrating	Deactivating
+label	edge	edge7	0	dehydrate state	96.515625	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Deactivating	Creating
+label	edge	edge8	0	target rehydrates same grain identity	200	42
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	570.3333333333333	991
+place	root_start	root	309.99999999999994	12	14	14
+place	Creating	root	251.99999999999994	127	136	37
+place	Activating	root	147.99999999999997	265	136	37
+place	Valid	root	147.99999999999997	406.3333333333333	136	37
+place	Deactivating	root	251.99999999999997	689	136	37
+place	Invalid	root	251.99999999999997	827	136	37
+place	root_end	root	310	965	14.013293266296387	14
+place	Migrating	root	252	548.5	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	319.99999999999994,26	319.99999999999994,127		root_start	Creating
+place-label	edge	edge0	0	238.99999999999994	66	161.875	21
+route	edge1	root	root
+section	edge1	edge1_s0	300.66666666666663,164	215.99999999999997,265	300.66666666666663,184 215.99999999999997,184	Creating	Activating
+place-label	edge	edge1	0	125.99999999999997	204	179.015625	21
+route	edge2	root	root
+section	edge2	edge2_s0	215.99999999999997,302	215.99999999999997,406.3333333333333		Activating	Valid
+place-label	edge	edge2	0	128.49999999999997	342	174.296875	21
+route	edge3	root	root
+section	edge3	edge3_s0	196.66666666666663,443.3333333333333	291,689	196.66666666666663,465 112,465 112,495.5 112,638.5 112,669 291,669	Valid	Deactivating
+place-label	edge	edge3	0	12	546	200	42
+route	edge4	root	root
+section	edge4	edge4_s0	319.99999999999994,726	319.99999999999994,827		Deactivating	Invalid
+place-label	edge	edge4	0	242.49999999999997	766	154.875	21
+route	edge5	root	root
+section	edge5	edge5_s0	319.99999999999994,864	319.99999999999994,965		Invalid	root_end
+place-label	edge	edge5	0	248.99999999999997	904	141.65625	21
+route	edge6	root	root
+section	edge6	edge6_s0	235.33333333333331,443.3333333333333	320,548.5	235.33333333333331,465 320,465	Valid	Migrating
+place-label	edge	edge6	0	263	485	113.625	21
+route	edge7	root	root
+section	edge7	edge7_s0	320,585.5	319.99999999999994,689		Migrating	Deactivating
+place-label	edge	edge7	0	271.5	628	96.515625	21
+route	edge8	root	root
+section	edge8	edge8_s0	348.99999999999994,689	339.3333333333333,164	348.99999999999994,669 458.3333333333333,669 458.3333333333333,638.5 458.3333333333333,567 458.3333333333333,495.5 458.3333333333333,352.5 458.3333333333333,283.5 458.3333333333333,214.5 458.3333333333333,184 339.3333333333333,184	Deactivating	Creating
+place-label	edge	edge8	0	358.3333333333333	403	200	42

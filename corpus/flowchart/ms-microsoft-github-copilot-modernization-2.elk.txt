@@ -1,0 +1,231 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e089cee02cd0d10b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Util	root
+option	node	Util		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Util		nodeSize.minimum	(53.125, 0)
+option	node	Util		spacing.baseValue	24
+option	node	Util		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Util		elk.spacing.edgeEdge	20
+option	node	Util		spacing.nodeNode	50
+option	node	Util		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Util		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Util		elk.layered.mergeEdges	false
+option	node	Util		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Util		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Util		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Util		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Util		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Util	0	Utilities	45.125	19
+node	Lombok	Util	152	45
+node	Jackson	Util	152	45
+node	Sec	root
+option	node	Sec		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Sec		nodeSize.minimum	(58.578125, 0)
+option	node	Sec		spacing.baseValue	24
+option	node	Sec		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Sec		elk.spacing.edgeEdge	20
+option	node	Sec		spacing.nodeNode	50
+option	node	Sec		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Sec		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Sec		elk.layered.mergeEdges	false
+option	node	Sec		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Sec		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Sec		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Sec		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Sec		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Sec	0	Security	50.578125	19
+node	SpringSec	Sec	152	45
+node	Log	root
+option	node	Log		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Log		nodeSize.minimum	(57.828125, 0)
+option	node	Log		spacing.baseValue	24
+option	node	Log		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Log		elk.spacing.edgeEdge	20
+option	node	Log		spacing.nodeNode	50
+option	node	Log		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Log		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Log		elk.layered.mergeEdges	false
+option	node	Log		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Log		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Log		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Log		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Log		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Log	0	Logging	49.828125	19
+node	SLF4J	Log	152	45
+node	Logback	Log	152	45
+node	Cache	root
+option	node	Cache		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Cache		nodeSize.minimum	(59.375, 0)
+option	node	Cache		spacing.baseValue	24
+option	node	Cache		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Cache		elk.spacing.edgeEdge	20
+option	node	Cache		spacing.nodeNode	50
+option	node	Cache		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Cache		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Cache		elk.layered.mergeEdges	false
+option	node	Cache		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Cache		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Cache		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Cache		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Cache		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Cache	0	Caching	51.375	19
+node	Redis	Cache	152	45
+node	Messaging	root
+option	node	Messaging		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Messaging		nodeSize.minimum	(75.703125, 0)
+option	node	Messaging		spacing.baseValue	24
+option	node	Messaging		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Messaging		elk.spacing.edgeEdge	20
+option	node	Messaging		spacing.nodeNode	50
+option	node	Messaging		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Messaging		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Messaging		elk.layered.mergeEdges	false
+option	node	Messaging		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Messaging		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Messaging		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Messaging		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Messaging		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Messaging	0	Messaging	67.703125	19
+node	Kafka	Messaging	152	45
+node	DB	root
+option	node	DB		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	DB		nodeSize.minimum	(112.265625, 0)
+option	node	DB		spacing.baseValue	24
+option	node	DB		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	DB		elk.spacing.edgeEdge	20
+option	node	DB		spacing.nodeNode	50
+option	node	DB		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	DB		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	DB		elk.layered.mergeEdges	false
+option	node	DB		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	DB		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	DB		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	DB		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	DB		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	DB	0	Database / ORM	104.265625	19
+node	Hibernate	DB	152	45
+node	PgDriver	DB	152	66
+node	Web	root
+option	node	Web		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Web		nodeSize.minimum	(117.4375, 0)
+option	node	Web		spacing.baseValue	24
+option	node	Web		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Web		elk.spacing.edgeEdge	20
+option	node	Web		spacing.nodeNode	50
+option	node	Web		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Web		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Web		elk.layered.mergeEdges	false
+option	node	Web		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Web		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Web		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Web		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Web		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Web	0	Web Frameworks	109.4375	19
+node	SpringMVC	Web	152	45
+node	Thymeleaf	Web	152	45
+node	App	root	152	45
+edge	L_App_Web_0	root	App	Web
+label	edge	L_App_Web_0	0	web	25.6875	21
+option	edge-label	L_App_Web_0	0	edgeLabels.inline	true
+option	edge-label	L_App_Web_0	0	edgeLabels.placement	CENTER
+edge	L_App_DB_0	root	App	DB
+label	edge	L_App_DB_0	0	persistence	71.59375	21
+option	edge-label	L_App_DB_0	0	edgeLabels.inline	true
+option	edge-label	L_App_DB_0	0	edgeLabels.placement	CENTER
+edge	L_App_Messaging_0	root	App	Messaging
+label	edge	L_App_Messaging_0	0	messaging	67.703125	21
+option	edge-label	L_App_Messaging_0	0	edgeLabels.inline	true
+option	edge-label	L_App_Messaging_0	0	edgeLabels.placement	CENTER
+edge	L_App_Cache_0	root	App	Cache
+label	edge	L_App_Cache_0	0	caching	48.265625	21
+option	edge-label	L_App_Cache_0	0	edgeLabels.inline	true
+option	edge-label	L_App_Cache_0	0	edgeLabels.placement	CENTER
+edge	L_App_Log_0	root	App	Log
+label	edge	L_App_Log_0	0	logging	45.15625	21
+option	edge-label	L_App_Log_0	0	edgeLabels.inline	true
+option	edge-label	L_App_Log_0	0	edgeLabels.placement	CENTER
+edge	L_App_Sec_0	root	App	Sec
+label	edge	L_App_Sec_0	0	security	48.234375	21
+option	edge-label	L_App_Sec_0	0	edgeLabels.inline	true
+option	edge-label	L_App_Sec_0	0	edgeLabels.placement	CENTER
+edge	L_App_Util_0	root	App	Util
+label	edge	L_App_Util_0	0	utilities	42.796875	21
+option	edge-label	L_App_Util_0	0	edgeLabels.inline	true
+option	edge-label	L_App_Util_0	0	edgeLabels.placement	CENTER
+edge	L_SLF4J_Logback_0	root	SLF4J	Logback
+label	edge	L_SLF4J_Logback_0	0	implementation	94.9375	21
+option	edge-label	L_SLF4J_Logback_0	0	edgeLabels.inline	true
+option	edge-label	L_SLF4J_Logback_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	862.53125	1389
+place	Util	root	355.59375	1165	200	212
+place-label	node	Util	0	77.4375	5	45.125	19
+place	Lombok	Util	24	48	152	45
+place	Jackson	Util	24	143	152	45
+place	Sec	root	355.59375	1008	200	117
+place-label	node	Sec	0	74.7109375	5	50.578125	19
+place	SpringSec	Sec	24	48	152	45
+place	Log	root	355.59375	851	494.9375	117
+place-label	node	Log	0	222.5546875	5	49.828125	19
+place	SLF4J	Log	24	48	152	45
+place	Logback	Log	318.9375	48	152	45
+place	Cache	root	355.59375	694	200	117
+place-label	node	Cache	0	74.3125	5	51.375	19
+place	Redis	Cache	24	48	152	45
+place	Messaging	root	355.59375	537	200	117
+place-label	node	Messaging	0	66.1484375	5	67.703125	19
+place	Kafka	Messaging	24	48	152	45
+place	DB	root	355.59375	264	200	233
+place-label	node	DB	0	47.8671875	5	104.265625	19
+place	Hibernate	DB	24	48	152	45
+place	PgDriver	DB	24	143	152	66
+place	Web	root	355.59375	12	200	212
+place-label	node	Web	0	45.28125	5	109.4375	19
+place	SpringMVC	Web	24	48	152	45
+place	Thymeleaf	Web	24	143	152	45
+place	App	root	12	730	152	45
+route	L_App_Web_0	root	root
+section	L_App_Web_0	L_App_Web_0_s0	164,743.125	355.59375,118	184,743.125 184,118	App	Web
+place-label	edge	L_App_Web_0	0	266.953125	107	25.6875	21
+route	L_App_DB_0	root	root
+section	L_App_DB_0	L_App_DB_0_s0	164,746.25	355.59375,380.5	204,746.25 204,380.5	App	DB
+place-label	edge	L_App_DB_0	0	244	369.5	71.59375	21
+route	L_App_Messaging_0	root	root
+section	L_App_Messaging_0	L_App_Messaging_0_s0	164,749.375	355.59375,595.5	224,749.375 224,595.5	App	Messaging
+place-label	edge	L_App_Messaging_0	0	245.9453125	584.5	67.703125	21
+route	L_App_Cache_0	root	root
+section	L_App_Cache_0	L_App_Cache_0_s0	164,752.5	355.59375,752.5		App	Cache
+place-label	edge	L_App_Cache_0	0	255.6640625	741.5	48.265625	21
+route	L_App_Log_0	root	root
+section	L_App_Log_0	L_App_Log_0_s0	164,755.625	355.59375,909.5	224,755.625 224,909.5	App	Log
+place-label	edge	L_App_Log_0	0	257.21875	898.5	45.15625	21
+route	L_App_Sec_0	root	root
+section	L_App_Sec_0	L_App_Sec_0_s0	164,758.75	355.59375,1066.5	204,758.75 204,1066.5	App	Sec
+place-label	edge	L_App_Sec_0	0	255.6796875	1055.5	48.234375	21
+route	L_App_Util_0	root	root
+section	L_App_Util_0	L_App_Util_0_s0	164,761.875	355.59375,1271	184,761.875 184,1271	App	Util
+place-label	edge	L_App_Util_0	0	258.3984375	1260	42.796875	21
+route	L_SLF4J_Logback_0	root	Log
+section	L_SLF4J_Logback_0	L_SLF4J_Logback_0_s0	176,70.5	318.9375,70.5		SLF4J	Logback
+place-label	edge	L_SLF4J_Logback_0	0	200	59.5	94.9375	21

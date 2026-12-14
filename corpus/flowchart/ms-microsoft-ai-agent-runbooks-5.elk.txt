@@ -1,0 +1,140 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 1a0e6aa1aec08597
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	U	root	171.2268829345703	45
+node	CS	root	152	66
+node	FIQ	root	228	133
+node	AIS	root	144	106.14868927001953
+node	DV	root	144	85.14869689941406
+node	SQL	root	144	85.14869689941406
+node	FAB	root	144	106.14868927001953
+node	CRM	root	144	85.14869689941406
+node	SP	root	152	66
+node	OD	root	152	45
+node	BLOB	root	152	66
+node	AOAI	root	152	66
+edge	L_U_CS_0	root	U	CS
+label	edge	L_U_CS_0	0	natural language query	143.234375	21
+option	edge-label	L_U_CS_0	0	edgeLabels.inline	true
+option	edge-label	L_U_CS_0	0	edgeLabels.placement	CENTER
+edge	L_CS_FIQ_0	root	CS	FIQ
+label	edge	L_CS_FIQ_0	0		0	0
+option	edge-label	L_CS_FIQ_0	0	edgeLabels.inline	true
+option	edge-label	L_CS_FIQ_0	0	edgeLabels.placement	CENTER
+edge	L_FIQ_AIS_0	root	FIQ	AIS
+label	edge	L_FIQ_AIS_0	0	document search	107.40625	21
+option	edge-label	L_FIQ_AIS_0	0	edgeLabels.inline	true
+option	edge-label	L_FIQ_AIS_0	0	edgeLabels.placement	CENTER
+edge	L_FIQ_DV_0	root	FIQ	DV
+label	edge	L_FIQ_DV_0	0	structured records	112.828125	21
+option	edge-label	L_FIQ_DV_0	0	edgeLabels.inline	true
+option	edge-label	L_FIQ_DV_0	0	edgeLabels.placement	CENTER
+edge	L_FIQ_SQL_0	root	FIQ	SQL
+label	edge	L_FIQ_SQL_0	0	relational data	87.953125	21
+option	edge-label	L_FIQ_SQL_0	0	edgeLabels.inline	true
+option	edge-label	L_FIQ_SQL_0	0	edgeLabels.placement	CENTER
+edge	L_FIQ_FAB_0	root	FIQ	FAB
+label	edge	L_FIQ_FAB_0	0	analytics & reports	115.171875	21
+option	edge-label	L_FIQ_FAB_0	0	edgeLabels.inline	true
+option	edge-label	L_FIQ_FAB_0	0	edgeLabels.placement	CENTER
+edge	L_FIQ_CRM_0	root	FIQ	CRM
+label	edge	L_FIQ_CRM_0	0	CRM data	63.03125	21
+option	edge-label	L_FIQ_CRM_0	0	edgeLabels.inline	true
+option	edge-label	L_FIQ_CRM_0	0	edgeLabels.placement	CENTER
+edge	L_AIS_SP_0	root	AIS	SP
+label	edge	L_AIS_SP_0	0		0	0
+option	edge-label	L_AIS_SP_0	0	edgeLabels.inline	true
+option	edge-label	L_AIS_SP_0	0	edgeLabels.placement	CENTER
+edge	L_AIS_OD_0	root	AIS	OD
+label	edge	L_AIS_OD_0	0		0	0
+option	edge-label	L_AIS_OD_0	0	edgeLabels.inline	true
+option	edge-label	L_AIS_OD_0	0	edgeLabels.placement	CENTER
+edge	L_AIS_BLOB_0	root	AIS	BLOB
+label	edge	L_AIS_BLOB_0	0		0	0
+option	edge-label	L_AIS_BLOB_0	0	edgeLabels.inline	true
+option	edge-label	L_AIS_BLOB_0	0	edgeLabels.placement	CENTER
+edge	L_FIQ_AOAI_0	root	FIQ	AOAI
+label	edge	L_FIQ_AOAI_0	0	grounded prompt + context	167.734375	21
+option	edge-label	L_FIQ_AOAI_0	0	edgeLabels.inline	true
+option	edge-label	L_FIQ_AOAI_0	0	edgeLabels.placement	CENTER
+edge	L_AOAI_CS_0	root	AOAI	CS
+label	edge	L_AOAI_CS_0	0	cited, grounded response	158	21
+option	edge-label	L_AOAI_CS_0	0	edgeLabels.inline	true
+option	edge-label	L_AOAI_CS_0	0	edgeLabels.placement	CENTER
+edge	L_CS_U_0	root	CS	U
+label	edge	L_CS_U_0	0	answer + source links	135.015625	21
+option	edge-label	L_CS_U_0	0	edgeLabels.inline	true
+option	edge-label	L_CS_U_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1280.75	782.1486892700195
+place	U	root	873.1979424612863	12	171.2268829345703	45
+place	CS	root	882.8113839285714	158	152	66
+place	FIQ	root	626	264	228	133
+place	AIS	root	127.5	538	144	106.14868927001953
+place	DV	root	311.5	538	144	85.14869689941406
+place	SQL	root	495.5	538	144	85.14869689941406
+place	FAB	root	679.5	538	144	106.14868927001953
+place	CRM	root	863.5	538	144	85.14869689941406
+place	SP	root	12	704.1486892700195	152	66
+place	OD	root	204	704.1486892700195	152	45
+place	BLOB	root	396	704.1486892700195	152	66
+place	AOAI	root	1091.75	538	152	66
+route	L_U_CS_0	root	root
+section	L_U_CS_0	L_U_CS_0_s0	933.6069034394764,57	936.8113839285714,158	933.6069034394764,77 879.1941964285714,77 879.1941964285714,138 936.8113839285714,138	U	CS
+place-label	edge	L_U_CS_0	0	807.1941964285714	97	143.234375	21
+route	L_CS_FIQ_0	root	root
+section	L_CS_FIQ_0	L_CS_FIQ_0_s0	936.8113839285714,224	740,264	936.8113839285714,244 740,244	CS	FIQ
+place-label	edge	L_CS_FIQ_0	0	0	0	0	0
+route	L_FIQ_AIS_0	root	root
+section	L_FIQ_AIS_0	L_FIQ_AIS_0_s0	665.7142857142857,397	199.5,538	665.7142857142857,417 199.5,417	FIQ	AIS
+place-label	edge	L_FIQ_AIS_0	0	145.5	477	107.40625	21
+route	L_FIQ_DV_0	root	root
+section	L_FIQ_DV_0	L_FIQ_DV_0_s0	695.4285714285714,397	383.5,538	695.4285714285714,437 383.5,437	FIQ	DV
+place-label	edge	L_FIQ_DV_0	0	327	477	112.828125	21
+route	L_FIQ_SQL_0	root	root
+section	L_FIQ_SQL_0	L_FIQ_SQL_0_s0	725.1428571428571,397	567.5,538	725.1428571428571,457 567.5,457	FIQ	SQL
+place-label	edge	L_FIQ_SQL_0	0	523.5	477	87.953125	21
+route	L_FIQ_FAB_0	root	root
+section	L_FIQ_FAB_0	L_FIQ_FAB_0_s0	754.8571428571429,397	751.5,538	754.8571428571429,417 751.5,417	FIQ	FAB
+place-label	edge	L_FIQ_FAB_0	0	693.5	477	115.171875	21
+route	L_FIQ_CRM_0	root	root
+section	L_FIQ_CRM_0	L_FIQ_CRM_0_s0	784.5714285714286,397	935.5,538	784.5714285714286,437 935.5,437	FIQ	CRM
+place-label	edge	L_FIQ_CRM_0	0	903.5	477	63.03125	21
+route	L_AIS_SP_0	root	root
+section	L_AIS_SP_0	L_AIS_SP_0_s0	168.5,644.1486892700195	88,704.1486892700195	168.5,664.1486892700195 88,664.1486892700195	AIS	SP
+place-label	edge	L_AIS_SP_0	0	0	0	0	0
+route	L_AIS_OD_0	root	root
+section	L_AIS_OD_0	L_AIS_OD_0_s0	199.5,644.1486892700195	280,704.1486892700195	199.5,684.1486892700195 280,684.1486892700195	AIS	OD
+place-label	edge	L_AIS_OD_0	0	0	0	0	0
+route	L_AIS_BLOB_0	root	root
+section	L_AIS_BLOB_0	L_AIS_BLOB_0_s0	230.5,644.1486892700195	472,704.1486892700195	230.5,664.1486892700195 472,664.1486892700195	AIS	BLOB
+place-label	edge	L_AIS_BLOB_0	0	0	0	0	0
+route	L_FIQ_AOAI_0	root	root
+section	L_FIQ_AOAI_0	L_FIQ_AOAI_0_s0	814.2857142857143,397	1145.75,538	814.2857142857143,417 1086.015625,417 1086.015625,518 1145.75,518	FIQ	AOAI
+place-label	edge	L_FIQ_AOAI_0	0	1002.015625	477	167.734375	21
+route	L_AOAI_CS_0	root	root
+section	L_AOAI_CS_0	L_AOAI_CS_0_s0	1189.75,538	980.8113839285714,224	1189.75,487.5 1189.75,244 980.8113839285714,244	AOAI	CS
+place-label	edge	L_AOAI_CS_0	0	1110.75	320	158	21
+route	L_CS_U_0	root	root
+section	L_CS_U_0	L_CS_U_0_s0	980.8113839285714,158	984.0158644176665,57	980.8113839285714,138 1038.4285714285716,138 1038.4285714285716,77 984.0158644176665,77	CS	U
+place-label	edge	L_CS_U_0	0	970.4285714285714	97	135.015625	21

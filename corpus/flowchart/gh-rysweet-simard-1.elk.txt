@@ -1,0 +1,162 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f74833d89428a12b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Action	root	152	66
+node	Rails	root	152	66
+node	Live	root	152	66
+node	Repo	root	152	45
+node	Admission	root	152	66
+node	Worktree	root	200.609375	45
+node	Fresh	root	184.53125	45
+node	Subordinate	root	153.421875	45
+node	Tmux	root	152	45
+node	Single	root	152	66
+node	Prompt	root	159.65625	66
+node	Agent	root	152	66
+node	PR	root	152	66
+node	Merge	root	152	66
+node	Deploy	root	152	66
+node	Registry	root	155.765625	66
+edge	L_Action_Rails_0	root	Action	Rails
+label	edge	L_Action_Rails_0	0		0	0
+option	edge-label	L_Action_Rails_0	0	edgeLabels.inline	true
+option	edge-label	L_Action_Rails_0	0	edgeLabels.placement	CENTER
+edge	L_Rails_Live_0	root	Rails	Live
+label	edge	L_Rails_Live_0	0		0	0
+option	edge-label	L_Rails_Live_0	0	edgeLabels.inline	true
+option	edge-label	L_Rails_Live_0	0	edgeLabels.placement	CENTER
+edge	L_Live_Repo_0	root	Live	Repo
+label	edge	L_Live_Repo_0	0		0	0
+option	edge-label	L_Live_Repo_0	0	edgeLabels.inline	true
+option	edge-label	L_Live_Repo_0	0	edgeLabels.placement	CENTER
+edge	L_Repo_Admission_0	root	Repo	Admission
+label	edge	L_Repo_Admission_0	0		0	0
+option	edge-label	L_Repo_Admission_0	0	edgeLabels.inline	true
+option	edge-label	L_Repo_Admission_0	0	edgeLabels.placement	CENTER
+edge	L_Admission_Worktree_0	root	Admission	Worktree
+label	edge	L_Admission_Worktree_0	0		0	0
+option	edge-label	L_Admission_Worktree_0	0	edgeLabels.inline	true
+option	edge-label	L_Admission_Worktree_0	0	edgeLabels.placement	CENTER
+edge	L_Worktree_Fresh_0	root	Worktree	Fresh
+label	edge	L_Worktree_Fresh_0	0		0	0
+option	edge-label	L_Worktree_Fresh_0	0	edgeLabels.inline	true
+option	edge-label	L_Worktree_Fresh_0	0	edgeLabels.placement	CENTER
+edge	L_Fresh_Subordinate_0	root	Fresh	Subordinate
+label	edge	L_Fresh_Subordinate_0	0		0	0
+option	edge-label	L_Fresh_Subordinate_0	0	edgeLabels.inline	true
+option	edge-label	L_Fresh_Subordinate_0	0	edgeLabels.placement	CENTER
+edge	L_Subordinate_Tmux_0	root	Subordinate	Tmux
+label	edge	L_Subordinate_Tmux_0	0		0	0
+option	edge-label	L_Subordinate_Tmux_0	0	edgeLabels.inline	true
+option	edge-label	L_Subordinate_Tmux_0	0	edgeLabels.placement	CENTER
+edge	L_Tmux_Single_0	root	Tmux	Single
+label	edge	L_Tmux_Single_0	0		0	0
+option	edge-label	L_Tmux_Single_0	0	edgeLabels.inline	true
+option	edge-label	L_Tmux_Single_0	0	edgeLabels.placement	CENTER
+edge	L_Single_Prompt_0	root	Single	Prompt
+label	edge	L_Single_Prompt_0	0		0	0
+option	edge-label	L_Single_Prompt_0	0	edgeLabels.inline	true
+option	edge-label	L_Single_Prompt_0	0	edgeLabels.placement	CENTER
+edge	L_Prompt_Agent_0	root	Prompt	Agent
+label	edge	L_Prompt_Agent_0	0		0	0
+option	edge-label	L_Prompt_Agent_0	0	edgeLabels.inline	true
+option	edge-label	L_Prompt_Agent_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_PR_0	root	Agent	PR
+label	edge	L_Agent_PR_0	0		0	0
+option	edge-label	L_Agent_PR_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_PR_0	0	edgeLabels.placement	CENTER
+edge	L_PR_Merge_0	root	PR	Merge
+label	edge	L_PR_Merge_0	0		0	0
+option	edge-label	L_PR_Merge_0	0	edgeLabels.inline	true
+option	edge-label	L_PR_Merge_0	0	edgeLabels.placement	CENTER
+edge	L_Merge_Deploy_0	root	Merge	Deploy
+label	edge	L_Merge_Deploy_0	0		0	0
+option	edge-label	L_Merge_Deploy_0	0	edgeLabels.inline	true
+option	edge-label	L_Merge_Deploy_0	0	edgeLabels.placement	CENTER
+edge	L_Subordinate_Registry_0	root	Subordinate	Registry
+label	edge	L_Subordinate_Registry_0	0		0	0
+option	edge-label	L_Subordinate_Registry_0	0	edgeLabels.inline	true
+option	edge-label	L_Subordinate_Registry_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2957.984375	185.5
+place	Action	root	12	59.75	152	66
+place	Rails	root	204	59.75	152	66
+place	Live	root	396	59.75	152	66
+place	Repo	root	588	70.25	152	45
+place	Admission	root	780	59.75	152	66
+place	Worktree	root	972	70.25	200.609375	45
+place	Fresh	root	1212.609375	70.25	184.53125	45
+place	Subordinate	root	1437.140625	70.25	153.421875	45
+place	Tmux	root	1632.4453125	22.5	152	45
+place	Single	root	1826.328125	12	152	66
+place	Prompt	root	2018.328125	12	159.65625	66
+place	Agent	root	2217.984375	12	152	66
+place	PR	root	2409.984375	12	152	66
+place	Merge	root	2601.984375	12	152	66
+place	Deploy	root	2793.984375	12	152	66
+place	Registry	root	1630.5625	107.5	155.765625	66
+route	L_Action_Rails_0	root	root
+section	L_Action_Rails_0	L_Action_Rails_0_s0	164,92.75	204,92.75		Action	Rails
+place-label	edge	L_Action_Rails_0	0	0	0	0	0
+route	L_Rails_Live_0	root	root
+section	L_Rails_Live_0	L_Rails_Live_0_s0	356,92.75	396,92.75		Rails	Live
+place-label	edge	L_Rails_Live_0	0	0	0	0	0
+route	L_Live_Repo_0	root	root
+section	L_Live_Repo_0	L_Live_Repo_0_s0	548,92.75	588,92.75		Live	Repo
+place-label	edge	L_Live_Repo_0	0	0	0	0	0
+route	L_Repo_Admission_0	root	root
+section	L_Repo_Admission_0	L_Repo_Admission_0_s0	740,92.75	780,92.75		Repo	Admission
+place-label	edge	L_Repo_Admission_0	0	0	0	0	0
+route	L_Admission_Worktree_0	root	root
+section	L_Admission_Worktree_0	L_Admission_Worktree_0_s0	932,92.75	972,92.75		Admission	Worktree
+place-label	edge	L_Admission_Worktree_0	0	0	0	0	0
+route	L_Worktree_Fresh_0	root	root
+section	L_Worktree_Fresh_0	L_Worktree_Fresh_0_s0	1172.609375,92.75	1212.609375,92.75		Worktree	Fresh
+place-label	edge	L_Worktree_Fresh_0	0	0	0	0	0
+route	L_Fresh_Subordinate_0	root	root
+section	L_Fresh_Subordinate_0	L_Fresh_Subordinate_0_s0	1397.140625,92.75	1437.140625,92.75		Fresh	Subordinate
+place-label	edge	L_Fresh_Subordinate_0	0	0	0	0	0
+route	L_Subordinate_Tmux_0	root	root
+section	L_Subordinate_Tmux_0	L_Subordinate_Tmux_0_s0	1590.5625,88.58333333333334	1632.4453125,45	1610.5625,88.58333333333334 1610.5625,45	Subordinate	Tmux
+place-label	edge	L_Subordinate_Tmux_0	0	0	0	0	0
+route	L_Tmux_Single_0	root	root
+section	L_Tmux_Single_0	L_Tmux_Single_0_s0	1784.4453125,45	1826.328125,45		Tmux	Single
+place-label	edge	L_Tmux_Single_0	0	0	0	0	0
+route	L_Single_Prompt_0	root	root
+section	L_Single_Prompt_0	L_Single_Prompt_0_s0	1978.328125,45	2018.328125,45		Single	Prompt
+place-label	edge	L_Single_Prompt_0	0	0	0	0	0
+route	L_Prompt_Agent_0	root	root
+section	L_Prompt_Agent_0	L_Prompt_Agent_0_s0	2177.984375,45	2217.984375,45		Prompt	Agent
+place-label	edge	L_Prompt_Agent_0	0	0	0	0	0
+route	L_Agent_PR_0	root	root
+section	L_Agent_PR_0	L_Agent_PR_0_s0	2369.984375,45	2409.984375,45		Agent	PR
+place-label	edge	L_Agent_PR_0	0	0	0	0	0
+route	L_PR_Merge_0	root	root
+section	L_PR_Merge_0	L_PR_Merge_0_s0	2561.984375,45	2601.984375,45		PR	Merge
+place-label	edge	L_PR_Merge_0	0	0	0	0	0
+route	L_Merge_Deploy_0	root	root
+section	L_Merge_Deploy_0	L_Merge_Deploy_0_s0	2753.984375,45	2793.984375,45		Merge	Deploy
+place-label	edge	L_Merge_Deploy_0	0	0	0	0	0
+route	L_Subordinate_Registry_0	root	root
+section	L_Subordinate_Registry_0	L_Subordinate_Registry_0_s0	1590.5625,96.91666666666667	1630.5625,140.5	1610.5625,96.91666666666667 1610.5625,140.5	Subordinate	Registry
+place-label	edge	L_Subordinate_Registry_0	0	0	0	0	0

@@ -1,0 +1,120 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c9f9a3eedfaefc43
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Terminal	root
+option	node	Terminal		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Terminal		nodeSize.minimum	(60.90625, 0)
+option	node	Terminal		spacing.baseValue	24
+option	node	Terminal		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Terminal		elk.spacing.edgeEdge	20
+option	node	Terminal		spacing.nodeNode	50
+option	node	Terminal		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Terminal		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Terminal		elk.layered.mergeEdges	false
+option	node	Terminal		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Terminal		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Terminal		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Terminal		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Terminal		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Terminal		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Terminal	0	Terminal	52.90625	19
+node	A	Terminal	152	66
+node	B	Terminal	158.8125	45
+option	node	B		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	C	root	152	66
+option	node	C		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	D	root	178	87
+node	E	root	233.5	45
+node	F	root	193.828125	45
+node	G	root	152	45
+node	H	root	221.546875	87
+node	I	root	172.8125	45
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_C_0	root	B	C
+label	edge	L_B_C_0	0		0	0
+option	edge-label	L_B_C_0	0	edgeLabels.inline	true
+option	edge-label	L_B_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_D_0	root	C	D
+label	edge	L_C_D_0	0		0	0
+option	edge-label	L_C_D_0	0	edgeLabels.inline	true
+option	edge-label	L_C_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_E_0	root	D	E
+label	edge	L_D_E_0	0	success	50.578125	21
+option	edge-label	L_D_E_0	0	edgeLabels.inline	true
+option	edge-label	L_D_E_0	0	edgeLabels.placement	CENTER
+edge	L_D_F_0	root	D	F
+label	edge	L_D_F_0	0	failure	38.140625	21
+option	edge-label	L_D_F_0	0	edgeLabels.inline	true
+option	edge-label	L_D_F_0	0	edgeLabels.placement	CENTER
+edge	L_E_G_0	root	E	G
+label	edge	L_E_G_0	0		0	0
+option	edge-label	L_E_G_0	0	edgeLabels.inline	true
+option	edge-label	L_E_G_0	0	edgeLabels.placement	CENTER
+edge	L_G_H_0	root	G	H
+label	edge	L_G_H_0	0		0	0
+option	edge-label	L_G_H_0	0	edgeLabels.inline	true
+option	edge-label	L_G_H_0	0	edgeLabels.placement	CENTER
+edge	L_F_I_0	root	F	I
+label	edge	L_F_I_0	0		0	0
+option	edge-label	L_F_I_0	0	edgeLabels.inline	true
+option	edge-label	L_F_I_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	491.328125	832
+place	Terminal	root	152.17578125000003	12	206.8125	207
+place-label	node	Terminal	0	76.953125	5	52.90625	19
+place	A	Terminal	27.40625	48	152	66
+place	B	Terminal	24	138	158.8125	45
+place	C	root	179.58203125	269	152	66
+place	D	root	166.58203125	375	178	87
+place	E	root	12	563	233.5	45
+place	F	root	285.5	563	193.828125	45
+place	G	root	52.75	648	152	45
+place	H	root	17.9765625	733	221.546875	87
+place	I	root	296.0078125	648	172.8125	45
+route	L_A_B_0	root	Terminal
+section	L_A_B_0	L_A_B_0_s0	103.40624999999999,114	103.40624999999999,138		A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_B_C_0	root	root
+section	L_B_C_0	L_B_C_0_s0	255.58203125,195	255.58203125,269	255.58203125,229	B	C
+place-label	edge	L_B_C_0	0	0	0	0	0
+route	L_C_D_0	root	root
+section	L_C_D_0	L_C_D_0_s0	255.58203125,335	255.58203125,375		C	D
+place-label	edge	L_C_D_0	0	0	0	0	0
+route	L_D_E_0	root	root
+section	L_D_E_0	L_D_E_0_s0	229.24869791666666,462	128.75,563	229.24869791666666,482 128.75,482	D	E
+place-label	edge	L_D_E_0	0	103.25	502	50.578125	21
+route	L_D_F_0	root	root
+section	L_D_F_0	L_D_F_0_s0	281.9153645833333,462	382.4140625,563	281.9153645833333,482 382.4140625,482	D	F
+place-label	edge	L_D_F_0	0	362.9140625	502	38.140625	21
+route	L_E_G_0	root	root
+section	L_E_G_0	L_E_G_0_s0	128.75,608	128.75,648		E	G
+place-label	edge	L_E_G_0	0	0	0	0	0
+route	L_G_H_0	root	root
+section	L_G_H_0	L_G_H_0_s0	128.75,693	128.75,733		G	H
+place-label	edge	L_G_H_0	0	0	0	0	0
+route	L_F_I_0	root	root
+section	L_F_I_0	L_F_I_0_s0	382.4140625,608	382.4140625,648		F	I
+place-label	edge	L_F_I_0	0	0	0	0	0

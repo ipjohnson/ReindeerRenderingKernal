@@ -1,0 +1,70 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0ec5ea24724baaf4
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	IF	root	152	66
+node	IR	root	152	66
+node	ISS	root	152	87
+node	EX2	root	152	66
+node	WB	root	152	45
+edge	L_IF_IR_0	root	IF	IR
+label	edge	L_IF_IR_0	0		0	0
+option	edge-label	L_IF_IR_0	0	edgeLabels.inline	true
+option	edge-label	L_IF_IR_0	0	edgeLabels.placement	CENTER
+edge	L_IR_ISS_0	root	IR	ISS
+label	edge	L_IR_ISS_0	0		0	0
+option	edge-label	L_IR_ISS_0	0	edgeLabels.inline	true
+option	edge-label	L_IR_ISS_0	0	edgeLabels.placement	CENTER
+edge	L_ISS_EX2_0	root	ISS	EX2
+label	edge	L_ISS_EX2_0	0		0	0
+option	edge-label	L_ISS_EX2_0	0	edgeLabels.inline	true
+option	edge-label	L_ISS_EX2_0	0	edgeLabels.placement	CENTER
+edge	L_ISS_WB_0	root	ISS	WB
+label	edge	L_ISS_WB_0	0		0	0
+option	edge-label	L_ISS_WB_0	0	edgeLabels.inline	true
+option	edge-label	L_ISS_WB_0	0	edgeLabels.placement	CENTER
+edge	L_EX2_WB_0	root	EX2	WB
+label	edge	L_EX2_WB_0	0		0	0
+option	edge-label	L_EX2_WB_0	0	edgeLabels.inline	true
+option	edge-label	L_EX2_WB_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	944	127
+place	IF	root	12	38.50000000000001	152	66
+place	IR	root	204	38.50000000000001	152	66
+place	ISS	root	396	28.000000000000007	152	87
+place	EX2	root	588	12	152	66
+place	WB	root	780	49	152	45
+route	L_IF_IR_0	root	root
+section	L_IF_IR_0	L_IF_IR_0_s0	164,71.5	204,71.5		IF	IR
+place-label	edge	L_IF_IR_0	0	0	0	0	0
+route	L_IR_ISS_0	root	root
+section	L_IR_ISS_0	L_IR_ISS_0_s0	356,71.5	396,71.5		IR	ISS
+place-label	edge	L_IR_ISS_0	0	0	0	0	0
+route	L_ISS_EX2_0	root	root
+section	L_ISS_EX2_0	L_ISS_EX2_0_s0	548,60.333333333333336	588,45	568,60.333333333333336 568,45	ISS	EX2
+place-label	edge	L_ISS_EX2_0	0	0	0	0	0
+route	L_ISS_WB_0	root	root
+section	L_ISS_WB_0	L_ISS_WB_0_s0	548,82.66666666666666	780,75.66666666666666	568,82.66666666666666 568,98 664,98 760,98 760,75.66666666666666	ISS	WB
+place-label	edge	L_ISS_WB_0	0	0	0	0	0
+route	L_EX2_WB_0	root	root
+section	L_EX2_WB_0	L_EX2_WB_0_s0	740,45	780,67.33333333333334	760,45 760,67.33333333333334	EX2	WB
+place-label	edge	L_EX2_WB_0	0	0	0	0	0

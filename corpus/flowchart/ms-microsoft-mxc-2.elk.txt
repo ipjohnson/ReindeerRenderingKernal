@@ -1,0 +1,86 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8c97734156c5a255
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	W	root	152	45
+node	C	root	152	45
+node	N	root	152	45
+node	P	root	152	45
+node	L	root	152	66
+node	M	root	152	87
+edge	L_W_C_0	root	W	C
+label	edge	L_W_C_0	0	proxy and DNS	94.9375	21
+option	edge-label	L_W_C_0	0	edgeLabels.inline	true
+option	edge-label	L_W_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_N_0	root	C	N
+label	edge	L_C_N_0	0	no networkProxy: CIDR and port filter	200	42
+option	edge-label	L_C_N_0	0	edgeLabels.inline	true
+option	edge-label	L_C_N_0	0	edgeLabels.placement	CENTER
+edge	L_C_P_0	root	C	P
+label	edge	L_C_P_0	0	networkProxy: proxy endpoint only	200	42
+option	edge-label	L_C_P_0	0	edgeLabels.inline	true
+option	edge-label	L_C_P_0	0	edgeLabels.placement	CENTER
+edge	L_P_N_0	root	P	N
+label	edge	L_P_N_0	0		0	0
+option	edge-label	L_P_N_0	0	edgeLabels.inline	true
+option	edge-label	L_P_N_0	0	edgeLabels.placement	CENTER
+edge	L_C_L_0	root	C	L
+label	edge	L_C_L_0	0	hostLoopback allow	122.984375	21
+option	edge-label	L_C_L_0	0	edgeLabels.inline	true
+option	edge-label	L_C_L_0	0	edgeLabels.placement	CENTER
+edge	L_M_C_0	root	M	C
+label	edge	L_M_C_0	0	relay	30.359375	21
+option	edge-label	L_M_C_0	0	edgeLabels.inline	true
+option	edge-label	L_M_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_W_0	root	C	W
+label	edge	L_C_W_0	0	relay to container port	135.40625	21
+option	edge-label	L_C_W_0	0	edgeLabels.inline	true
+option	edge-label	L_C_W_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1082.359375	331.5
+place	W	root	726.359375	265	152	45
+place	C	root	274.359375	169.5	152	45
+place	N	root	918.359375	40.91666666666666	152	45
+place	P	root	726.359375	74	152	45
+place	L	root	726.359375	159	152	66
+place	M	root	12	148.5	152	87
+route	L_W_C_0	root	root
+section	L_W_C_0	L_W_C_0_s0	726.359375,283.3333333333333	426.359375,196.16666666666666	706.359375,283.3333333333333 706.359375,266.5 466.359375,266.5 466.359375,196.16666666666666	W	C
+place-label	edge	L_W_C_0	0	538.890625	255.5	94.9375	21
+route	L_C_N_0	root	root
+section	L_C_N_0	L_C_N_0_s0	426.359375,183.66666666666669	918.359375,59.25	446.359375,183.66666666666669 446.359375,33.5 802.359375,33.5 898.359375,33.5 898.359375,59.25	C	N
+place-label	edge	L_C_N_0	0	486.359375	12	200	42
+route	L_C_P_0	root	root
+section	L_C_P_0	L_C_P_0_s0	426.359375,187.83333333333331	726.359375,96.5	466.359375,187.83333333333331 466.359375,96.5	C	P
+place-label	edge	L_C_P_0	0	486.359375	75	200	42
+route	L_P_N_0	root	root
+section	L_P_N_0	L_P_N_0_s0	878.359375,96.5	918.359375,67.58333333333331	898.359375,96.5 898.359375,67.58333333333331	P	N
+place-label	edge	L_P_N_0	0	0	0	0	0
+route	L_C_L_0	root	root
+section	L_C_L_0	L_C_L_0_s0	426.359375,192	726.359375,192		C	L
+place-label	edge	L_C_L_0	0	524.8671875	181	122.984375	21
+route	L_M_C_0	root	root
+section	L_M_C_0	L_M_C_0_s0	164,192	274.359375,192		M	C
+place-label	edge	L_M_C_0	0	204	181	30.359375	21
+route	L_C_W_0	root	root
+section	L_C_W_0	L_C_W_0_s0	426.359375,200.33333333333331	726.359375,291.6666666666667	446.359375,200.33333333333331 446.359375,308.5 706.359375,308.5 706.359375,291.6666666666667	C	W
+place-label	edge	L_C_W_0	0	518.65625	297.5	135.40625	21

@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d1b0c21546b5d37d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Host	root	152	108
+node	Vmm	root	152	108
+node	Backend	root	152	87
+node	Guest	root	152	108
+node	Workload	root	152	66
+node	Artifacts	root	152	108
+edge	L_Host_Vmm_0	root	Host	Vmm
+label	edge	L_Host_Vmm_0	0		0	0
+option	edge-label	L_Host_Vmm_0	0	edgeLabels.inline	true
+option	edge-label	L_Host_Vmm_0	0	edgeLabels.placement	CENTER
+edge	L_Vmm_Backend_0	root	Vmm	Backend
+label	edge	L_Vmm_Backend_0	0		0	0
+option	edge-label	L_Vmm_Backend_0	0	edgeLabels.inline	true
+option	edge-label	L_Vmm_Backend_0	0	edgeLabels.placement	CENTER
+edge	L_Vmm_Guest_0	root	Vmm	Guest
+label	edge	L_Vmm_Guest_0	0		0	0
+option	edge-label	L_Vmm_Guest_0	0	edgeLabels.inline	true
+option	edge-label	L_Vmm_Guest_0	0	edgeLabels.placement	CENTER
+edge	L_Guest_Workload_0	root	Guest	Workload
+label	edge	L_Guest_Workload_0	0		0	0
+option	edge-label	L_Guest_Workload_0	0	edgeLabels.inline	true
+option	edge-label	L_Guest_Workload_0	0	edgeLabels.placement	CENTER
+edge	L_Vmm_Artifacts_0	root	Vmm	Artifacts
+label	edge	L_Vmm_Artifacts_0	0		0	0
+option	edge-label	L_Vmm_Artifacts_0	0	edgeLabels.inline	true
+option	edge-label	L_Vmm_Artifacts_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	560	534
+place	Host	root	204	12	152	108
+place	Vmm	root	204	160	152	108
+place	Backend	root	12	308	152	87
+place	Guest	root	204	308	152	108
+place	Workload	root	204	456	152	66
+place	Artifacts	root	396	308	152	108
+route	L_Host_Vmm_0	root	root
+section	L_Host_Vmm_0	L_Host_Vmm_0_s0	280,120	280,160		Host	Vmm
+place-label	edge	L_Host_Vmm_0	0	0	0	0	0
+route	L_Vmm_Backend_0	root	root
+section	L_Vmm_Backend_0	L_Vmm_Backend_0_s0	247,268	88,308	247,288 88,288	Vmm	Backend
+place-label	edge	L_Vmm_Backend_0	0	0	0	0	0
+route	L_Vmm_Guest_0	root	root
+section	L_Vmm_Guest_0	L_Vmm_Guest_0_s0	280,268	280,308		Vmm	Guest
+place-label	edge	L_Vmm_Guest_0	0	0	0	0	0
+route	L_Guest_Workload_0	root	root
+section	L_Guest_Workload_0	L_Guest_Workload_0_s0	280,416	280,456		Guest	Workload
+place-label	edge	L_Guest_Workload_0	0	0	0	0	0
+route	L_Vmm_Artifacts_0	root	root
+section	L_Vmm_Artifacts_0	L_Vmm_Artifacts_0_s0	313,268	472,308	313,288 472,288	Vmm	Artifacts
+place-label	edge	L_Vmm_Artifacts_0	0	0	0	0	0

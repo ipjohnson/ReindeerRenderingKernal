@@ -1,0 +1,153 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c4818aa5587b15b4
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Routing	root
+option	node	Routing		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Routing		nodeSize.minimum	(78.15625, 0)
+option	node	Routing		spacing.baseValue	24
+option	node	Routing		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Routing		elk.spacing.edgeEdge	20
+option	node	Routing		spacing.nodeNode	50
+option	node	Routing		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Routing		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Routing		elk.layered.mergeEdges	false
+option	node	Routing		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Routing		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Routing		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Routing		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Routing		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Routing		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Routing	0	🔀 Routing	70.15625	19
+node	F	Routing	152	66
+option	node	F		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	G	Routing	152	45
+option	node	G		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	H	Routing	152	45
+option	node	H		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Triage	root
+option	node	Triage		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Triage		nodeSize.minimum	(108.515625, 0)
+option	node	Triage		spacing.baseValue	24
+option	node	Triage		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Triage		elk.spacing.edgeEdge	20
+option	node	Triage		spacing.nodeNode	50
+option	node	Triage		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Triage		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Triage		elk.layered.mergeEdges	false
+option	node	Triage		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Triage		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Triage		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Triage		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Triage		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Triage		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Triage	0	🩺 Triage Agent	100.515625	19
+node	B	Triage	152	66
+option	node	B		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	C	Triage	152	66
+node	D	Triage	152	45
+node	E	Triage	171	171
+option	node	E		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Patient	root
+option	node	Patient		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Patient		nodeSize.minimum	(101.484375, 0)
+option	node	Patient		spacing.baseValue	24
+option	node	Patient		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Patient		elk.spacing.edgeEdge	20
+option	node	Patient		spacing.nodeNode	50
+option	node	Patient		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Patient		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Patient		elk.layered.mergeEdges	false
+option	node	Patient		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Patient		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Patient		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Patient		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Patient		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Patient		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Patient	0	📞 Patient Call	93.484375	19
+node	A	Patient	152	66
+option	node	A		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_C_0	root	B	C
+label	edge	L_B_C_0	0		0	0
+option	edge-label	L_B_C_0	0	edgeLabels.inline	true
+option	edge-label	L_B_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_D_0	root	C	D
+label	edge	L_C_D_0	0		0	0
+option	edge-label	L_C_D_0	0	edgeLabels.inline	true
+option	edge-label	L_C_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_E_0	root	D	E
+label	edge	L_D_E_0	0		0	0
+option	edge-label	L_D_E_0	0	edgeLabels.inline	true
+option	edge-label	L_D_E_0	0	edgeLabels.placement	CENTER
+edge	L_E_F_0	root	E	F
+label	edge	L_E_F_0	0	ROUTINE	63	21
+option	edge-label	L_E_F_0	0	edgeLabels.inline	true
+option	edge-label	L_E_F_0	0	edgeLabels.placement	CENTER
+edge	L_E_G_0	root	E	G
+label	edge	L_E_G_0	0	URGENT	59.125	21
+option	edge-label	L_E_G_0	0	edgeLabels.inline	true
+option	edge-label	L_E_G_0	0	edgeLabels.placement	CENTER
+edge	L_E_H_0	root	E	H
+label	edge	L_E_H_0	0	EMERGENCY	90.234375	21
+option	edge-label	L_E_H_0	0	edgeLabels.inline	true
+option	edge-label	L_E_H_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	628	973
+place	Routing	root	12	823	604	138
+place-label	node	Routing	0	266.921875	5	70.15625	19
+place	F	Routing	24	48	152	66
+place	G	Routing	226	48	152	45
+place	H	Routing	428	48	152	45
+place	Triage	root	204.5	210	219	492
+place-label	node	Triage	0	59.2421875	5	100.515625	19
+place	B	Triage	33.5	48	152	66
+place	C	Triage	33.5	138	152	66
+place	D	Triage	33.5	228	152	45
+place	E	Triage	24	297	171	171
+place	Patient	root	214	12	200	138
+place-label	node	Patient	0	53.2578125	5	93.484375	19
+place	A	Patient	24	48	152	66
+route	L_A_B_0	root	root
+section	L_A_B_0	L_A_B_0_s0	314,126	314,258	314,160 314,200	A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_B_C_0	root	Triage
+section	L_B_C_0	L_B_C_0_s0	109.49999999999999,114	109.49999999999999,138		B	C
+place-label	edge	L_B_C_0	0	0	0	0	0
+route	L_C_D_0	root	Triage
+section	L_C_D_0	L_C_D_0_s0	109.49999999999999,204	109.49999999999999,228		C	D
+place-label	edge	L_C_D_0	0	0	0	0	0
+route	L_D_E_0	root	Triage
+section	L_D_E_0	L_D_E_0_s0	109.49999999999999,273	109.49999999999999,297		D	E
+place-label	edge	L_D_E_0	0	0	0	0	0
+route	L_E_F_0	root	root
+section	L_E_F_0	L_E_F_0_s0	276.65,678	111.99999999999999,871	276.65,712 276.65,732 172.25,732 172.25,793 112,793 112,813	E	F
+place-label	edge	L_E_F_0	0	140.75	752	63	21
+route	L_E_G_0	root	root
+section	L_E_G_0	L_E_G_0_s0	314,678	314,871	314,712 314,813	E	G
+place-label	edge	L_E_G_0	0	284	752	59.125	21
+route	L_E_H_0	root	root
+section	L_E_H_0	L_E_H_0_s0	351.34999999999997,678	516,871	351.34999999999997,712 351.34999999999997,732 462.3125,732 462.3125,793 516,793 516,813	E	H
+place-label	edge	L_E_H_0	0	416.8125	752	90.234375	21

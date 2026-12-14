@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e6860785cc68f3fe
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Animal	root	139.578125	177
+node	Duck	root	153.5703125	156
+node	Fish	root	126.328125	135
+node	Zebra	root	123.625	135
+edge	id_Animal_Duck_1	root	Animal	Duck
+label	edge	id_Animal_Duck_1	0		0	0
+option	edge-label	id_Animal_Duck_1	0	edgeLabels.inline	true
+option	edge-label	id_Animal_Duck_1	0	edgeLabels.placement	CENTER
+edge	id_Animal_Fish_2	root	Animal	Fish
+label	edge	id_Animal_Fish_2	0		0	0
+option	edge-label	id_Animal_Fish_2	0	edgeLabels.inline	true
+option	edge-label	id_Animal_Fish_2	0	edgeLabels.placement	CENTER
+edge	id_Animal_Zebra_3	root	Animal	Zebra
+label	edge	id_Animal_Zebra_3	0		0	0
+option	edge-label	id_Animal_Zebra_3	0	edgeLabels.inline	true
+option	edge-label	id_Animal_Zebra_3	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	507.5234375	397
+place	Animal	root	198.9453125	12	139.578125	177
+place	Duck	root	12	229	153.5703125	156
+place	Fish	root	205.5703125	229	126.328125	135
+place	Zebra	root	371.8984375	229	123.625	135
+route	id_Animal_Duck_1	root	root
+section	id_Animal_Duck_1	id_Animal_Duck_1_s0	238.83984375,189	88.78515625,229	238.83984375,209 88.78515625,209	Animal	Duck
+place-label	edge	id_Animal_Duck_1	0	0	0	0	0
+route	id_Animal_Fish_2	root	root
+section	id_Animal_Fish_2	id_Animal_Fish_2_s0	268.734375,189	268.734375,229		Animal	Fish
+place-label	edge	id_Animal_Fish_2	0	0	0	0	0
+route	id_Animal_Zebra_3	root	root
+section	id_Animal_Zebra_3	id_Animal_Zebra_3_s0	298.62890625,189	433.7109375,229	298.62890625,209 433.7109375,209	Animal	Zebra
+place-label	edge	id_Animal_Zebra_3	0	0	0	0	0

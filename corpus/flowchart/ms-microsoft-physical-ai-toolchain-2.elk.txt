@@ -1,0 +1,99 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5b7be1967cae0d51
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Edge	root	152	66
+node	Raw	root	144	106.14868927001953
+node	EGT	root	152	66
+node	EGS	root	152	45
+node	Func	root	152	66
+node	DLQ	root	144	106.14868927001953
+node	Conv	root	146.171875	106.4278335571289
+node	Fabric	root	152	45
+node	Lakehouse	root	154.1875	87
+edge	L_Edge_Raw_0	root	Edge	Raw
+label	edge	L_Edge_Raw_0	0	.bag.zst PUT	80.921875	21
+option	edge-label	L_Edge_Raw_0	0	edgeLabels.inline	true
+option	edge-label	L_Edge_Raw_0	0	edgeLabels.placement	CENTER
+edge	L_Raw_EGT_0	root	Raw	EGT
+label	edge	L_Raw_EGT_0	0		0	0
+option	edge-label	L_Raw_EGT_0	0	edgeLabels.inline	true
+option	edge-label	L_Raw_EGT_0	0	edgeLabels.placement	CENTER
+edge	L_EGT_EGS_0	root	EGT	EGS
+label	edge	L_EGT_EGS_0	0	advanced filter .bag/.bag.zst/.mcap	200	42
+option	edge-label	L_EGT_EGS_0	0	edgeLabels.inline	true
+option	edge-label	L_EGT_EGS_0	0	edgeLabels.placement	CENTER
+edge	L_EGS_Func_0	root	EGS	Func
+label	edge	L_EGS_Func_0	0	webhook	56.046875	21
+option	edge-label	L_EGS_Func_0	0	edgeLabels.inline	true
+option	edge-label	L_EGS_Func_0	0	edgeLabels.placement	CENTER
+edge	L_EGS_DLQ_0	root	EGS	DLQ
+label	edge	L_EGS_DLQ_0	0	delivery failure	90.265625	21
+option	edge-label	L_EGS_DLQ_0	0	edgeLabels.inline	true
+option	edge-label	L_EGS_DLQ_0	0	edgeLabels.placement	CENTER
+edge	L_Func_Conv_0	root	Func	Conv
+label	edge	L_Func_Conv_0	0		0	0
+option	edge-label	L_Func_Conv_0	0	edgeLabels.inline	true
+option	edge-label	L_Func_Conv_0	0	edgeLabels.placement	CENTER
+edge	L_Conv_Fabric_0	root	Conv	Fabric
+label	edge	L_Conv_Fabric_0	0		0	0
+option	edge-label	L_Conv_Fabric_0	0	edgeLabels.inline	true
+option	edge-label	L_Conv_Fabric_0	0	edgeLabels.placement	CENTER
+edge	L_Fabric_Lakehouse_0	root	Fabric	Lakehouse
+label	edge	L_Fabric_Lakehouse_0	0		0	0
+option	edge-label	L_Fabric_Lakehouse_0	0	edgeLabels.inline	true
+option	edge-label	L_Fabric_Lakehouse_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1999.546875	256.362606048584
+place	Edge	root	12	95.25108909606932	152	66
+place	Raw	root	324.921875	75.17674446105957	144	106.14868927001953
+place	EGT	root	508.921875	95.25108909606932	152	66
+place	EGS	root	940.921875	105.75108909606932	152	45
+place	Func	root	1263.1875	32.21391677856445	152	66
+place	DLQ	root	1263.1875	138.21391677856445	144	106.14868927001953
+place	Conv	root	1455.1875	12	146.171875	106.4278335571289
+place	Fabric	root	1641.359375	42.71391677856445	152	45
+place	Lakehouse	root	1833.359375	21.713916778564453	154.1875	87
+route	L_Edge_Raw_0	root	root
+section	L_Edge_Raw_0	L_Edge_Raw_0_s0	164,128.25108909606934	324.921875,128.25108909606934		Edge	Raw
+place-label	edge	L_Edge_Raw_0	0	204	117.25108909606932	80.921875	21
+route	L_Raw_EGT_0	root	root
+section	L_Raw_EGT_0	L_Raw_EGT_0_s0	468.921875,128.25108909606934	508.921875,128.25108909606934		Raw	EGT
+place-label	edge	L_Raw_EGT_0	0	0	0	0	0
+route	L_EGT_EGS_0	root	root
+section	L_EGT_EGS_0	L_EGT_EGS_0_s0	660.921875,128.25108909606934	940.921875,128.25108909606934		EGT	EGS
+place-label	edge	L_EGT_EGS_0	0	700.921875	106.75108909606932	200	42
+route	L_EGS_Func_0	root	root
+section	L_EGS_Func_0	L_EGS_Func_0_s0	1092.921875,124.08442242940265	1263.1875,65.21391677856445	1112.921875,124.08442242940265 1112.921875,65.21391677856445	EGS	Func
+place-label	edge	L_EGS_Func_0	0	1150.03125	54.21391677856445	56.046875	21
+route	L_EGS_DLQ_0	root	root
+section	L_EGS_DLQ_0	L_EGS_DLQ_0_s0	1092.921875,132.417755762736	1263.1875,191.28826141357422	1112.921875,132.417755762736 1112.921875,191.28826141357422	EGS	DLQ
+place-label	edge	L_EGS_DLQ_0	0	1132.921875	180.28826141357422	90.265625	21
+route	L_Func_Conv_0	root	root
+section	L_Func_Conv_0	L_Func_Conv_0_s0	1415.1875,65.21391677856445	1455.1875,65.21391677856445		Func	Conv
+place-label	edge	L_Func_Conv_0	0	0	0	0	0
+route	L_Conv_Fabric_0	root	root
+section	L_Conv_Fabric_0	L_Conv_Fabric_0_s0	1601.359375,65.21391677856445	1641.359375,65.21391677856445		Conv	Fabric
+place-label	edge	L_Conv_Fabric_0	0	0	0	0	0
+route	L_Fabric_Lakehouse_0	root	root
+section	L_Fabric_Lakehouse_0	L_Fabric_Lakehouse_0_s0	1793.359375,65.21391677856445	1833.359375,65.21391677856445		Fabric	Lakehouse
+place-label	edge	L_Fabric_Lakehouse_0	0	0	0	0	0

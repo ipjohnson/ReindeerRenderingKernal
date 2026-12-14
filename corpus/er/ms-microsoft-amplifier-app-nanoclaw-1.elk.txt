@@ -1,0 +1,87 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 18bd5af682e3b788
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-agent_groups-0	root	186.984375	238.5
+node	entity-messaging_group_agents-1	root	451.953125	238.5
+node	entity-messaging_groups-2	root	456.609375	278.25
+node	entity-sessions-3	root	214.21875	238.5
+node	entity-agent_destinations-4	root	157.546875	81
+node	entity-pending_approvals-5	root	158.328125	81
+node	entity-users-6	root	327.265625	159
+node	entity-user_roles-7	root	337.125	159
+node	entity-agent_group_members-8	root	224.4375	119.25
+node	entity-user_dms-9	root	257.109375	159
+edge	id_entity-agent_groups-0_entity-messaging_group_agents-1_0	root	entity-agent_groups-0	entity-messaging_group_agents-1
+label	edge	id_entity-agent_groups-0_entity-messaging_group_agents-1_0	0	wired	33.46875	21
+option	edge-label	id_entity-agent_groups-0_entity-messaging_group_agents-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-agent_groups-0_entity-messaging_group_agents-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-messaging_groups-2_entity-messaging_group_agents-1_1	root	entity-messaging_groups-2	entity-messaging_group_agents-1
+label	edge	id_entity-messaging_groups-2_entity-messaging_group_agents-1_1	0	wired	33.46875	21
+option	edge-label	id_entity-messaging_groups-2_entity-messaging_group_agents-1_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-messaging_groups-2_entity-messaging_group_agents-1_1	0	edgeLabels.placement	CENTER
+edge	id_entity-agent_groups-0_entity-sessions-3_2	root	entity-agent_groups-0	entity-sessions-3
+label	edge	id_entity-agent_groups-0_entity-sessions-3_2	0	runs	27.234375	21
+option	edge-label	id_entity-agent_groups-0_entity-sessions-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-agent_groups-0_entity-sessions-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-messaging_groups-2_entity-sessions-3_3	root	entity-messaging_groups-2	entity-sessions-3
+label	edge	id_entity-messaging_groups-2_entity-sessions-3_3	0	context	45.140625	21
+option	edge-label	id_entity-messaging_groups-2_entity-sessions-3_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-messaging_groups-2_entity-sessions-3_3	0	edgeLabels.placement	CENTER
+edge	id_entity-agent_groups-0_entity-agent_destinations-4_4	root	entity-agent_groups-0	entity-agent_destinations-4
+label	edge	id_entity-agent_groups-0_entity-agent_destinations-4_4	0	owns	32.6875	21
+option	edge-label	id_entity-agent_groups-0_entity-agent_destinations-4_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-agent_groups-0_entity-agent_destinations-4_4	0	edgeLabels.placement	CENTER
+edge	id_entity-agent_groups-0_entity-pending_approvals-5_5	root	entity-agent_groups-0	entity-pending_approvals-5
+label	edge	id_entity-agent_groups-0_entity-pending_approvals-5_5	0	requests	53.703125	21
+option	edge-label	id_entity-agent_groups-0_entity-pending_approvals-5_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-agent_groups-0_entity-pending_approvals-5_5	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2013.53125	661.75
+place	entity-agent_groups-0	root	1437.421875	51.75	186.984375	238.5
+place	entity-messaging_group_agents-1	root	351.859375	411.25	451.953125	238.5
+place	entity-messaging_groups-2	root	379.265625	12	456.609375	278.25
+place	entity-sessions-3	root	1132.35	411.25	214.21875	238.5
+place	entity-agent_destinations-4	root	1477.0078125	411.25	157.546875	81
+place	entity-pending_approvals-5	root	1674.5546875	411.25	158.328125	81
+place	entity-users-6	root	12	71.625	327.265625	159
+place	entity-user_roles-7	root	1664.40625	71.625	337.125	159
+place	entity-agent_group_members-8	root	1172.984375	91.5	224.4375	119.25
+place	entity-user_dms-9	root	875.875	71.625	257.109375	159
+route	id_entity-agent_groups-0_entity-messaging_group_agents-1_0	root	root
+section	id_entity-agent_groups-0_entity-messaging_group_agents-1_0	id_entity-agent_groups-0_entity-messaging_group_agents-1_0_s0	1480.81875,290.25	649.828125,411.25	1480.81875,310.25 649.828125,310.25	entity-agent_groups-0	entity-messaging_group_agents-1
+place-label	edge	id_entity-agent_groups-0_entity-messaging_group_agents-1_0	0	632.828125	350.25	33.46875	21
+route	id_entity-messaging_groups-2_entity-messaging_group_agents-1_1	root	root
+section	id_entity-messaging_groups-2_entity-messaging_group_agents-1_1	id_entity-messaging_groups-2_entity-messaging_group_agents-1_1_s0	534.8020833333333,290.25	505.84375,411.25	534.8020833333333,391.25 505.84375,391.25	entity-messaging_groups-2	entity-messaging_group_agents-1
+place-label	edge	id_entity-messaging_groups-2_entity-messaging_group_agents-1_1	0	517.8020833333333	350.25	33.46875	21
+route	id_entity-agent_groups-0_entity-sessions-3_2	root	root
+section	id_entity-agent_groups-0_entity-sessions-3_2	id_entity-agent_groups-0_entity-sessions-3_2_s0	1514.215625,290.25	1271.8291666666667,411.25	1514.215625,330.25 1434.1575520833335,330.25 1434.1575520833335,391.25 1271.8291666666667,391.25	entity-agent_groups-0	entity-sessions-3
+place-label	edge	id_entity-agent_groups-0_entity-sessions-3_2	0	1420.1575520833335	350.25	27.234375	21
+route	id_entity-messaging_groups-2_entity-sessions-3_3	root	root
+section	id_entity-messaging_groups-2_entity-sessions-3_3	id_entity-messaging_groups-2_entity-sessions-3_3_s0	680.3385416666666,290.25	1207.0895833333334,411.25	680.3385416666666,330.25 813.9244791666667,330.25 813.9244791666667,391.25 1207.0895833333334,391.25	entity-messaging_groups-2	entity-sessions-3
+place-label	edge	id_entity-messaging_groups-2_entity-sessions-3_3	0	790.9244791666667	350.25	45.140625	21
+route	id_entity-agent_groups-0_entity-agent_destinations-4_4	root	root
+section	id_entity-agent_groups-0_entity-agent_destinations-4_4	id_entity-agent_groups-0_entity-agent_destinations-4_4_s0	1547.6125,290.25	1555.78125,411.25	1547.6125,310.25 1555.78125,310.25	entity-agent_groups-0	entity-agent_destinations-4
+place-label	edge	id_entity-agent_groups-0_entity-agent_destinations-4_4	0	1539.28125	350.25	32.6875	21
+route	id_entity-agent_groups-0_entity-pending_approvals-5_5	root	root
+section	id_entity-agent_groups-0_entity-pending_approvals-5_5	id_entity-agent_groups-0_entity-pending_approvals-5_5_s0	1581.009375,290.25	1753.71875,411.25	1581.009375,310.25 1753.71875,310.25	entity-agent_groups-0	entity-pending_approvals-5
+place-label	edge	id_entity-agent_groups-0_entity-pending_approvals-5_5	0	1726.71875	350.25	53.703125	21

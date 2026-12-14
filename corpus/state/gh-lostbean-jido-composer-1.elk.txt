@@ -1,0 +1,86 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source db6659613b7db3d8
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	extract	root	136	37
+node	transform	root	136	37
+node	load	root	136	37
+node	done	root	136	37
+node	failed	root	136	37
+edge	edge0	root	root_start	extract
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	extract	transform
+label	edge	edge1	0	ok	14.796875	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	transform	load
+label	edge	edge2	0	ok	14.796875	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	load	done
+label	edge	edge3	0	ok	14.796875	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	extract	failed
+label	edge	edge4	0	error	29.5625	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	transform	failed
+label	edge	edge5	0	error	29.5625	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	load	failed
+label	edge	edge6	0	error	29.5625	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	340.8151041666667	549
+place	root_start	root	196.6484375	12	14	14
+place	extract	root	138.6484375	66	136	37
+place	transform	root	94.64843749999999	204	136	37
+place	load	root	33.14843749999999	342	136	37
+place	done	root	12	500	136	37
+place	failed	root	192.81510416666669	500	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	206.6484375,26	206.6484375,66		root_start	extract
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	187.31510416666669,103	162.6484375,204	187.31510416666669,123 162.6484375,123	extract	transform
+place-label	edge	edge1	0	155.1484375	143	14.796875	21
+route	edge2	root	root
+section	edge2	edge2_s0	143.31510416666666,241	101.14843749999999,342	143.31510416666666,261 101.14843749999999,261	transform	load
+place-label	edge	edge2	0	93.64843749999999	281	14.796875	21
+route	edge3	root	root
+section	edge3	edge3_s0	81.81510416666666,379	80,500	81.81510416666666,399 80,399	load	done
+place-label	edge	edge3	0	72.5	419	14.796875	21
+route	edge4	root	root
+section	edge4	edge4_s0	225.98177083333331,103	289.8151041666667,500	225.98177083333331,123 293.3151041666667,123 293.3151041666667,153.5 293.3151041666667,222.5 293.3151041666667,360.5 293.3151041666667,429.5 293.3151041666667,460 289.8151041666667,460	extract	failed
+place-label	edge	edge4	0	278.3151041666667	281	29.5625	21
+route	edge5	root	root
+section	edge5	edge5_s0	181.98177083333331,241	260.8151041666667,500	181.98177083333331,261 240.98177083333331,261 240.98177083333331,291.5 240.98177083333331,429.5 240.98177083333331,460 260.8151041666667,460	transform	failed
+place-label	edge	edge5	0	225.98177083333331	350	29.5625	21
+route	edge6	root	root
+section	edge6	edge6_s0	120.48177083333333,379	231.81510416666669,500	120.48177083333333,399 122.296875,399 122.296875,480 231.81510416666669,480	load	failed
+place-label	edge	edge6	0	107.296875	419	29.5625	21

@@ -1,0 +1,255 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0256da594677df25
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	OPS	root
+option	node	OPS		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	OPS		nodeSize.minimum	(130.984375, 0)
+option	node	OPS		spacing.baseValue	24
+option	node	OPS		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	OPS		elk.spacing.edgeEdge	20
+option	node	OPS		spacing.nodeNode	50
+option	node	OPS		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	OPS		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	OPS		elk.layered.mergeEdges	false
+option	node	OPS		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	OPS		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	OPS		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	OPS		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	OPS		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	OPS		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	OPS	0	Operate and decide	122.984375	19
+node	REP	OPS	152	66
+option	node	REP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SUP	OPS	152	66
+node	DEC	OPS	152	66
+node	USE	root
+option	node	USE		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	USE		nodeSize.minimum	(61.703125, 0)
+option	node	USE		spacing.baseValue	24
+option	node	USE		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	USE		elk.spacing.edgeEdge	20
+option	node	USE		spacing.nodeNode	50
+option	node	USE		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	USE		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	USE		elk.layered.mergeEdges	false
+option	node	USE		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	USE		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	USE		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	USE		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	USE		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	USE		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	USE	0	Pilot use	53.703125	19
+node	CW	USE	152	45
+option	node	CW		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	APR	USE	152	45
+node	SLASH	USE	152	45
+node	COST	root
+option	node	COST		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	COST		nodeSize.minimum	(130.96875, 0)
+option	node	COST		spacing.baseValue	24
+option	node	COST		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	COST		elk.spacing.edgeEdge	20
+option	node	COST		spacing.nodeNode	50
+option	node	COST		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	COST		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	COST		elk.layered.mergeEdges	false
+option	node	COST		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	COST		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	COST		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	COST		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	COST		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	COST		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	COST	0	Usage-based billing	122.96875	19
+node	DISC	COST	152	45
+option	node	DISC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SP	COST	152	87
+option	node	SP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	BM	COST	152	87
+node	GOV	root
+option	node	GOV		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	GOV		nodeSize.minimum	(163.640625, 0)
+option	node	GOV		spacing.baseValue	24
+option	node	GOV		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	GOV		elk.spacing.edgeEdge	20
+option	node	GOV		spacing.nodeNode	50
+option	node	GOV		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	GOV		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	GOV		elk.layered.mergeEdges	false
+option	node	GOV		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	GOV		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	GOV		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	GOV		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	GOV		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	GOV		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	GOV	0	Governance and security	155.640625	19
+node	REG	GOV	152	66
+option	node	REG		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	POL	GOV	152	87
+option	node	POL		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SEC	GOV	152	87
+option	node	SEC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ID	root
+option	node	ID		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	ID		nodeSize.minimum	(127.859375, 0)
+option	node	ID		spacing.baseValue	24
+option	node	ID		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	ID		elk.spacing.edgeEdge	20
+option	node	ID		spacing.nodeNode	50
+option	node	ID		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	ID		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	ID		elk.layered.mergeEdges	false
+option	node	ID		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	ID		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	ID		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	ID		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	ID		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	ID		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	ID	0	Identity and access	119.859375	19
+node	LIC	ID	152	45
+option	node	LIC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	GRP	ID	152	45
+option	node	GRP		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_LIC_CW_0	root	LIC	CW
+label	edge	L_LIC_CW_0	0		0	0
+option	edge-label	L_LIC_CW_0	0	edgeLabels.inline	true
+option	edge-label	L_LIC_CW_0	0	edgeLabels.placement	CENTER
+edge	L_GRP_SP_0	root	GRP	SP
+label	edge	L_GRP_SP_0	0		0	0
+option	edge-label	L_GRP_SP_0	0	edgeLabels.inline	true
+option	edge-label	L_GRP_SP_0	0	edgeLabels.placement	CENTER
+edge	L_GRP_CW_0	root	GRP	CW
+label	edge	L_GRP_CW_0	0		0	0
+option	edge-label	L_GRP_CW_0	0	edgeLabels.inline	true
+option	edge-label	L_GRP_CW_0	0	edgeLabels.placement	CENTER
+edge	L_REG_CW_0	root	REG	CW
+label	edge	L_REG_CW_0	0		0	0
+option	edge-label	L_REG_CW_0	0	edgeLabels.inline	true
+option	edge-label	L_REG_CW_0	0	edgeLabels.placement	CENTER
+edge	L_POL_CW_0	root	POL	CW
+label	edge	L_POL_CW_0	0		0	0
+option	edge-label	L_POL_CW_0	0	edgeLabels.inline	true
+option	edge-label	L_POL_CW_0	0	edgeLabels.placement	CENTER
+edge	L_SEC_CW_0	root	SEC	CW
+label	edge	L_SEC_CW_0	0		0	0
+option	edge-label	L_SEC_CW_0	0	edgeLabels.inline	true
+option	edge-label	L_SEC_CW_0	0	edgeLabels.placement	CENTER
+edge	L_DISC_CW_0	root	DISC	CW
+label	edge	L_DISC_CW_0	0		0	0
+option	edge-label	L_DISC_CW_0	0	edgeLabels.inline	true
+option	edge-label	L_DISC_CW_0	0	edgeLabels.placement	CENTER
+edge	L_SP_BM_0	root	SP	BM
+label	edge	L_SP_BM_0	0		0	0
+option	edge-label	L_SP_BM_0	0	edgeLabels.inline	true
+option	edge-label	L_SP_BM_0	0	edgeLabels.placement	CENTER
+edge	L_SP_CW_0	root	SP	CW
+label	edge	L_SP_CW_0	0		0	0
+option	edge-label	L_SP_CW_0	0	edgeLabels.inline	true
+option	edge-label	L_SP_CW_0	0	edgeLabels.placement	CENTER
+edge	L_CW_APR_0	root	CW	APR
+label	edge	L_CW_APR_0	0		0	0
+option	edge-label	L_CW_APR_0	0	edgeLabels.inline	true
+option	edge-label	L_CW_APR_0	0	edgeLabels.placement	CENTER
+edge	L_CW_SLASH_0	root	CW	SLASH
+label	edge	L_CW_SLASH_0	0		0	0
+option	edge-label	L_CW_SLASH_0	0	edgeLabels.inline	true
+option	edge-label	L_CW_SLASH_0	0	edgeLabels.placement	CENTER
+edge	L_CW_REP_0	root	CW	REP
+label	edge	L_CW_REP_0	0		0	0
+option	edge-label	L_CW_REP_0	0	edgeLabels.inline	true
+option	edge-label	L_CW_REP_0	0	edgeLabels.placement	CENTER
+edge	L_REP_DEC_0	root	REP	DEC
+label	edge	L_REP_DEC_0	0		0	0
+option	edge-label	L_REP_DEC_0	0	edgeLabels.inline	true
+option	edge-label	L_REP_DEC_0	0	edgeLabels.placement	CENTER
+edge	L_SUP_DEC_0	root	SUP	DEC
+label	edge	L_SUP_DEC_0	0		0	0
+option	edge-label	L_SUP_DEC_0	0	edgeLabels.inline	true
+option	edge-label	L_SUP_DEC_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1087	1165.859375
+place	OPS	root	159	889.859375	402	264
+place-label	node	OPS	0	139.5078125	5	122.984375	19
+place	REP	OPS	226	48	152	66
+place	SUP	OPS	24	48	152	66
+place	DEC	OPS	125	174	152	66
+place	USE	root	425	607.859375	427	222
+place-label	node	USE	0	186.6484375	5	53.703125	19
+place	CW	USE	49	48	152	45
+place	APR	USE	49	153	152	45
+place	SLASH	USE	251	153	152	45
+place	COST	root	33	201.859375	377	306
+place-label	node	COST	0	127.015625	5	122.96875	19
+place	DISC	COST	24	237	152	45
+place	SP	COST	156.5	48	152	87
+place	BM	COST	201	195	152	87
+place	GOV	root	450	342.21875	604	165.640625
+place-label	node	GOV	0	224.1796875	5	155.640625	19
+place	REG	GOV	226	69	152	66
+place	POL	GOV	428	48	152	87
+place	SEC	GOV	24	48	152	87
+place	ID	root	119.66666666666663	12	402	129.859375
+place-label	node	ID	0	141.0703125	5	119.859375	19
+place	LIC	ID	24	48	152	45
+place	GRP	ID	226	48	152	45
+route	L_LIC_CW_0	root	root
+section	L_LIC_CW_0	L_LIC_CW_0_s0	219.66666666666663,105	501.1,655.859375	219.66666666666674,151.859375 219.66666666666674,171.859375 12.000000000000114,171.859375 12.000000000000114,354.859375 12.000000000000114,577.859375 501.1000000000001,577.859375 501.09999999999997,597.859375	LIC	CW
+place-label	edge	L_LIC_CW_0	0	0	0	0	0
+route	L_GRP_SP_0	root	root
+section	L_GRP_SP_0	L_GRP_SP_0_s0	399.9333333333333,105	265.5,249.859375	399.9333333333334,151.859375 399.9333333333334,171.859375 265.5000000000001,171.859375 265.5,191.859375	GRP	SP
+place-label	edge	L_GRP_SP_0	0	0	0	0	0
+route	L_GRP_CW_0	root	root
+section	L_GRP_CW_0	L_GRP_CW_0_s0	443.3999999999999,105	598.9,655.859375	443.40000000000003,151.859375 443.40000000000003,171.859375 1074,171.859375 1074,354.859375 1074,577.859375 598.9000000000001,577.859375 598.9,597.859375	GRP	CW
+place-label	edge	L_GRP_CW_0	0	0	0	0	0
+route	L_REG_CW_0	root	root
+section	L_REG_CW_0	L_REG_CW_0_s0	752,477.21875	566.3,655.859375	752,517.859375 752,537.859375 566.3,537.859375 566.3,597.859375	REG	CW
+place-label	edge	L_REG_CW_0	0	0	0	0	0
+route	L_POL_CW_0	root	root
+section	L_POL_CW_0	L_POL_CW_0_s0	954,477.21875	582.5999999999999,655.859375	954,517.859375 954,557.859375 582.5999999999999,557.859375 582.5999999999999,597.859375	POL	CW
+place-label	edge	L_POL_CW_0	0	0	0	0	0
+route	L_SEC_CW_0	root	root
+section	L_SEC_CW_0	L_SEC_CW_0_s0	550,477.21875	550,655.859375	550,517.859375 550,597.859375	SEC	CW
+place-label	edge	L_SEC_CW_0	0	0	0	0	0
+route	L_DISC_CW_0	root	root
+section	L_DISC_CW_0	L_DISC_CW_0_s0	133,483.859375	517.3999999999999,655.859375	133,517.859375 133,557.859375 517.4,557.859375 517.3999999999999,597.859375	DISC	CW
+place-label	edge	L_DISC_CW_0	0	0	0	0	0
+route	L_SP_BM_0	root	COST
+section	L_SP_BM_0	L_SP_BM_0_s0	254.2333333333333,135	277,195	254.2333333333333,165 277,165	SP	BM
+place-label	edge	L_SP_BM_0	0	0	0	0	0
+route	L_SP_CW_0	root	root
+section	L_SP_CW_0	L_SP_CW_0_s0	243.76666666666665,336.859375	533.6999999999998,655.859375	243.76666666666665,366.859375 221,366.859375 221,517.859375 221,537.859375 533.7,537.859375 533.6999999999998,597.859375	SP	CW
+place-label	edge	L_SP_CW_0	0	0	0	0	0
+route	L_CW_APR_0	root	USE
+section	L_CW_APR_0	L_CW_APR_0_s0	125,93	125,153		CW	APR
+place-label	edge	L_CW_APR_0	0	0	0	0	0
+route	L_CW_SLASH_0	root	USE
+section	L_CW_SLASH_0	L_CW_SLASH_0_s0	157.59999999999997,93	327,153	157.59999999999997,123 327,123	CW	SLASH
+place-label	edge	L_CW_SLASH_0	0	0	0	0	0
+route	L_CW_REP_0	root	root
+section	L_CW_REP_0	L_CW_REP_0_s0	517.4,700.859375	461,937.859375	517.4,730.859375 461,730.859375 461,839.859375 461,879.859375	CW	REP
+place-label	edge	L_CW_REP_0	0	0	0	0	0
+route	L_REP_DEC_0	root	OPS
+section	L_REP_DEC_0	L_REP_DEC_0_s0	302,114	222.7333333333333,174	302,144 222.7333333333333,144	REP	DEC
+place-label	edge	L_REP_DEC_0	0	0	0	0	0
+route	L_SUP_DEC_0	root	OPS
+section	L_SUP_DEC_0	L_SUP_DEC_0_s0	99.99999999999999,114	179.26666666666665,174	99.99999999999999,144 179.26666666666665,144	SUP	DEC
+place-label	edge	L_SUP_DEC_0	0	0	0	0	0

@@ -1,0 +1,108 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 36a5adec49858015
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	H	root	152	66
+node	A	root	152	66
+node	R	root	152	87
+node	G	root	152	108
+node	FS	root	152	66
+node	E	root	152	87
+node	Z	root	152	87
+node	F1	root	152	87
+node	F2	root	152	66
+node	P	root	152	87
+edge	L_H_A_0	root	H	A
+label	edge	L_H_A_0	0		0	0
+option	edge-label	L_H_A_0	0	edgeLabels.inline	true
+option	edge-label	L_H_A_0	0	edgeLabels.placement	CENTER
+edge	L_H_R_0	root	H	R
+label	edge	L_H_R_0	0		0	0
+option	edge-label	L_H_R_0	0	edgeLabels.inline	true
+option	edge-label	L_H_R_0	0	edgeLabels.placement	CENTER
+edge	L_R_G_0	root	R	G
+label	edge	L_R_G_0	0		0	0
+option	edge-label	L_R_G_0	0	edgeLabels.inline	true
+option	edge-label	L_R_G_0	0	edgeLabels.placement	CENTER
+edge	L_G_FS_0	root	G	FS
+label	edge	L_G_FS_0	0		0	0
+option	edge-label	L_G_FS_0	0	edgeLabels.inline	true
+option	edge-label	L_G_FS_0	0	edgeLabels.placement	CENTER
+edge	L_G_E_0	root	G	E
+label	edge	L_G_E_0	0		0	0
+option	edge-label	L_G_E_0	0	edgeLabels.inline	true
+option	edge-label	L_G_E_0	0	edgeLabels.placement	CENTER
+edge	L_FS_Z_0	root	FS	Z
+label	edge	L_FS_Z_0	0		0	0
+option	edge-label	L_FS_Z_0	0	edgeLabels.inline	true
+option	edge-label	L_FS_Z_0	0	edgeLabels.placement	CENTER
+edge	L_FS_F1_0	root	FS	F1
+label	edge	L_FS_F1_0	0		0	0
+option	edge-label	L_FS_F1_0	0	edgeLabels.inline	true
+option	edge-label	L_FS_F1_0	0	edgeLabels.placement	CENTER
+edge	L_FS_F2_0	root	FS	F2
+label	edge	L_FS_F2_0	0		0	0
+option	edge-label	L_FS_F2_0	0	edgeLabels.inline	true
+option	edge-label	L_FS_F2_0	0	edgeLabels.placement	CENTER
+edge	L_FS_P_0	root	FS	P
+label	edge	L_FS_P_0	0		0	0
+option	edge-label	L_FS_P_0	0	edgeLabels.inline	true
+option	edge-label	L_FS_P_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	752	639
+place	H	root	300	12	152	66
+place	A	root	204	118	152	66
+place	R	root	396	118	152	87
+place	G	root	396	245	152	108
+place	FS	root	300	409.8	152	66
+place	E	root	492	393	152	87
+place	Z	root	12	540	152	87
+place	F1	root	204	540	152	87
+place	F2	root	396	540	152	66
+place	P	root	588	540	152	87
+route	L_H_A_0	root	root
+section	L_H_A_0	L_H_A_0_s0	354,78	280,118	354,98 280,98	H	A
+place-label	edge	L_H_A_0	0	0	0	0	0
+route	L_H_R_0	root	root
+section	L_H_R_0	L_H_R_0_s0	398,78	472,118	398,98 472,98	H	R
+place-label	edge	L_H_R_0	0	0	0	0	0
+route	L_R_G_0	root	root
+section	L_R_G_0	L_R_G_0_s0	472,205	472,245		R	G
+place-label	edge	L_R_G_0	0	0	0	0	0
+route	L_G_FS_0	root	root
+section	L_G_FS_0	L_G_FS_0_s0	450,353	376,409.8	450,373 376,373	G	FS
+place-label	edge	L_G_FS_0	0	0	0	0	0
+route	L_G_E_0	root	root
+section	L_G_E_0	L_G_E_0_s0	494,353	568,393	494,373 568,373	G	E
+place-label	edge	L_G_E_0	0	0	0	0	0
+route	L_FS_Z_0	root	root
+section	L_FS_Z_0	L_FS_Z_0_s0	336.4,475.8	88,540	336.4,500 88,500	FS	Z
+place-label	edge	L_FS_Z_0	0	0	0	0	0
+route	L_FS_F1_0	root	root
+section	L_FS_F1_0	L_FS_F1_0_s0	362.8,475.8	280,540	362.8,520 280,520	FS	F1
+place-label	edge	L_FS_F1_0	0	0	0	0	0
+route	L_FS_F2_0	root	root
+section	L_FS_F2_0	L_FS_F2_0_s0	389.2,475.8	472,540	389.2,520 472,520	FS	F2
+place-label	edge	L_FS_F2_0	0	0	0	0	0
+route	L_FS_P_0	root	root
+section	L_FS_P_0	L_FS_P_0_s0	415.6,475.8	664,540	415.6,500 664,500	FS	P
+place-label	edge	L_FS_P_0	0	0	0	0	0

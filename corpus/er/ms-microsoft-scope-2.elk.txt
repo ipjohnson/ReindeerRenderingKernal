@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5a32d1873b8e81cd
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-SKILL-0	root	311.546875	238.5
+node	entity-SKILL_REVISION-1	root	413.65625	357.75
+node	entity-RUN-2	root	100	81
+edge	id_entity-SKILL-0_entity-SKILL_REVISION-1_0	root	entity-SKILL-0	entity-SKILL_REVISION-1
+label	edge	id_entity-SKILL-0_entity-SKILL_REVISION-1_0	0	has	22.578125	21
+option	edge-label	id_entity-SKILL-0_entity-SKILL_REVISION-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-SKILL-0_entity-SKILL_REVISION-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-RUN-2_entity-SKILL_REVISION-1_1	root	entity-RUN-2	entity-SKILL_REVISION-1
+label	edge	id_entity-RUN-2_entity-SKILL_REVISION-1_1	0	uses	29.578125	21
+option	edge-label	id_entity-RUN-2_entity-SKILL_REVISION-1_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-RUN-2_entity-SKILL_REVISION-1_1	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	509.48828125	721.25
+place	entity-SKILL-0	root	12	12	311.546875	238.5
+place	entity-SKILL_REVISION-1	root	83.83203125	351.5	413.65625	357.75
+place	entity-RUN-2	root	363.546875	169.5	100	81
+route	id_entity-SKILL-0_entity-SKILL_REVISION-1_0	root	root
+section	id_entity-SKILL-0_entity-SKILL_REVISION-1_0	id_entity-SKILL-0_entity-SKILL_REVISION-1_0_s0	167.7734375,250.5	225.05078125,351.5	167.7734375,331.5 225.05078125,331.5	entity-SKILL-0	entity-SKILL_REVISION-1
+place-label	edge	id_entity-SKILL-0_entity-SKILL_REVISION-1_0	0	156.2734375	290.5	22.578125	21
+route	id_entity-RUN-2_entity-SKILL_REVISION-1_1	root	root
+section	id_entity-RUN-2_entity-SKILL_REVISION-1_1	id_entity-RUN-2_entity-SKILL_REVISION-1_1_s0	413.546875,250.5	356.26953125,351.5	413.546875,331.5 356.26953125,331.5	entity-RUN-2	entity-SKILL_REVISION-1
+place-label	edge	id_entity-RUN-2_entity-SKILL_REVISION-1_1	0	398.546875	290.5	29.578125	21

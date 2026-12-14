@@ -1,0 +1,70 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 353f51833d81a949
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	def	root	136	37
+node	file_up	root	136	37
+node	schema_builder	root	136	37
+node	text_analyze	root	136	37
+node	llm_output	root	136	37
+edge	edge0	root	def	file_up
+label	edge	edge0	0	Enter OpenAI API key	136.1875	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	file_up	schema_builder
+label	edge	edge1	0	File uploaded	84.0625	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	schema_builder	text_analyze
+label	edge	edge2	0	Schema submitted	115.953125	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	text_analyze	llm_output
+label	edge	edge3	0	OCR and OpenAI calls	141.625	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	llm_output	def
+label	edge	edge4	0	Analyze more docs	119.0625	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	322.0625	613
+place	def	root	99	12	136	37
+place	file_up	root	15	150	136	37
+place	schema_builder	root	15	288	136	37
+place	text_analyze	root	15	426	136	37
+place	llm_output	root	99	564	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	147.66666666666669,49	83,150	147.66666666666669,69 83,69	def	file_up
+place-label	edge	edge0	0	14.5	89	136.1875	21
+route	edge1	root	root
+section	edge1	edge1_s0	83,187	83,288		file_up	schema_builder
+place-label	edge	edge1	0	40.5	227	84.0625	21
+route	edge2	root	root
+section	edge2	edge2_s0	83,325	83,426		schema_builder	text_analyze
+place-label	edge	edge2	0	25	365	115.953125	21
+route	edge3	root	root
+section	edge3	edge3_s0	83,463	147.66666666666669,564	83,544 147.66666666666669,544	text_analyze	llm_output
+place-label	edge	edge3	0	12	503	141.625	21
+route	edge4	root	root
+section	edge4	edge4_s0	186.33333333333334,564	186.33333333333334,49	186.33333333333334,544 251,544 251,513.5 251,444.5 251,375.5 251,237.5 251,168.5 251,99.5 251,69 186.33333333333334,69	llm_output	def
+place-label	edge	edge4	0	191	296	119.0625	21

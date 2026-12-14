@@ -1,0 +1,266 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0f46b0cad0417c1a
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Active	root
+option	node	Active		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Active		nodeSize.minimum	(51.578125, 0)
+option	node	Active		spacing.baseValue	24
+option	node	Active		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Active		elk.spacing.edgeEdge	20
+option	node	Active		spacing.nodeNode	50
+option	node	Active		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Active		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Active		elk.layered.mergeEdges	false
+option	node	Active		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Active		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Active		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Active		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Active		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Active		elk.algorithm	elk.layered
+option	node	Active		elk.direction	DOWN
+option	node	Active		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	Active	0	Active	43.578125	22
+node	divider-id-1	Active
+option	node	divider-id-1		spacing.baseValue	24
+option	node	divider-id-1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	divider-id-1		elk.spacing.edgeEdge	20
+option	node	divider-id-1		spacing.nodeNode	50
+option	node	divider-id-1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	divider-id-1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	divider-id-1		elk.layered.mergeEdges	false
+option	node	divider-id-1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	divider-id-1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	divider-id-1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	divider-id-1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	divider-id-1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	divider-id-1		elk.algorithm	elk.layered
+option	node	divider-id-1		elk.direction	DOWN
+option	node	divider-id-1		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	divider-id-1	0		0	0
+node	divider-id-1_start	divider-id-1	14	14
+node	NumLockOff	divider-id-1	136	40
+node	NumLockOn	divider-id-1	136	40
+node	divider-id-2	Active
+option	node	divider-id-2		spacing.baseValue	24
+option	node	divider-id-2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	divider-id-2		elk.spacing.edgeEdge	20
+option	node	divider-id-2		spacing.nodeNode	50
+option	node	divider-id-2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	divider-id-2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	divider-id-2		elk.layered.mergeEdges	false
+option	node	divider-id-2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	divider-id-2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	divider-id-2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	divider-id-2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	divider-id-2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	divider-id-2		elk.algorithm	elk.layered
+option	node	divider-id-2		elk.direction	DOWN
+option	node	divider-id-2		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	divider-id-2	0		0	0
+node	divider-id-2_start	divider-id-2	14	14
+node	CapsLockOff	divider-id-2	136	40
+node	CapsLockOn	divider-id-2	136	40
+node	id-bgsdwkd5zaf-2	Active
+option	node	id-bgsdwkd5zaf-2		spacing.baseValue	24
+option	node	id-bgsdwkd5zaf-2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	id-bgsdwkd5zaf-2		elk.spacing.edgeEdge	20
+option	node	id-bgsdwkd5zaf-2		spacing.nodeNode	50
+option	node	id-bgsdwkd5zaf-2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	id-bgsdwkd5zaf-2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	id-bgsdwkd5zaf-2		elk.layered.mergeEdges	false
+option	node	id-bgsdwkd5zaf-2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	id-bgsdwkd5zaf-2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	id-bgsdwkd5zaf-2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	id-bgsdwkd5zaf-2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	id-bgsdwkd5zaf-2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	id-bgsdwkd5zaf-2		elk.algorithm	elk.layered
+option	node	id-bgsdwkd5zaf-2		elk.direction	DOWN
+option	node	id-bgsdwkd5zaf-2		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	id-bgsdwkd5zaf-2	0		0	0
+node	id-bgsdwkd5zaf-2_start	id-bgsdwkd5zaf-2	14	14
+node	ScrollLockOff	id-bgsdwkd5zaf-2	136	40
+node	ScrollLockOn	id-bgsdwkd5zaf-2	136	40
+node	SomethingElse	root
+option	node	SomethingElse		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	SomethingElse		nodeSize.minimum	(115.625, 0)
+option	node	SomethingElse		spacing.baseValue	24
+option	node	SomethingElse		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	SomethingElse		elk.spacing.edgeEdge	20
+option	node	SomethingElse		spacing.nodeNode	50
+option	node	SomethingElse		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	SomethingElse		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	SomethingElse		elk.layered.mergeEdges	false
+option	node	SomethingElse		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	SomethingElse		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	SomethingElse		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	SomethingElse		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	SomethingElse		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	SomethingElse		elk.algorithm	elk.layered
+option	node	SomethingElse		elk.direction	DOWN
+option	node	SomethingElse		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	SomethingElse	0	SomethingElse	107.625	22
+node	A	SomethingElse	136	40
+node	B	SomethingElse	136	40
+node	SomethingElse----parent	root
+option	node	SomethingElse----parent		spacing.baseValue	24
+option	node	SomethingElse----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	SomethingElse----parent		elk.spacing.edgeEdge	20
+option	node	SomethingElse----parent		spacing.nodeNode	50
+option	node	SomethingElse----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	SomethingElse----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	SomethingElse----parent		elk.layered.mergeEdges	false
+option	node	SomethingElse----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	SomethingElse----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	SomethingElse----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	SomethingElse----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	SomethingElse----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	SomethingElse----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	SomethingElse----parent	0	This is the note to the right.	193	22
+node	SomethingElse----note-13	SomethingElse----parent	150	78
+option	node	SomethingElse----note-13		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	edge0	root	root_start	Active
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	divider-id-1_start	NumLockOff
+label	edge	edge1	0		0	0
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	NumLockOff	NumLockOn
+label	edge	edge2	0	EvNumLockPressed	144.953125	24
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	NumLockOn	NumLockOff
+label	edge	edge3	0	EvNumLockPressed	144.953125	24
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	divider-id-2_start	CapsLockOff
+label	edge	edge4	0		0	0
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	CapsLockOff	CapsLockOn
+label	edge	edge5	0	EvCapsLockPressed	148.515625	24
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	CapsLockOn	CapsLockOff
+label	edge	edge6	0	EvCapsLockPressed	148.515625	24
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	id-bgsdwkd5zaf-2_start	ScrollLockOff
+label	edge	edge7	0		0	0
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	ScrollLockOff	ScrollLockOn
+label	edge	edge8	0	EvCapsLockPressed	148.515625	24
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	ScrollLockOn	ScrollLockOff
+label	edge	edge9	0	EvCapsLockPressed	148.515625	24
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	A	B
+label	edge	edge10	0		0	0
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	B	A
+label	edge	edge11	0		0	0
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+edge	edge12	root	Active	SomethingElse
+label	edge	edge12	0		0	0
+option	edge-label	edge12	0	edgeLabels.inline	true
+option	edge-label	edge12	0	edgeLabels.placement	CENTER
+edge	SomethingElse-SomethingElse----note-13	root	SomethingElse	SomethingElse----note-13
+label	edge	SomethingElse-SomethingElse----note-13	0		0	0
+option	edge-label	SomethingElse-SomethingElse----note-13	0	edgeLabels.inline	true
+option	edge-label	SomethingElse-SomethingElse----note-13	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	818.9375	1219
+place	root_start	root	399.46875	12	14	14
+place	Active	root	12	66	794.9375	719
+place-label	node	Active	0	375.6796875	5	43.578125	22
+place	divider-id-1	Active	24	51	357.90625	310
+place-label	node	divider-id-1	0	0	0	0	0
+place	divider-id-1_start	divider-id-1	168.1765625	24	14	14
+place	NumLockOff	divider-id-1	110.9765625	62	136	40
+place	NumLockOn	divider-id-1	110.9765625	246	136	40
+place	divider-id-2	Active	405.90625	51	365.03125	310
+place-label	node	divider-id-2	0	0	0	0	0
+place	divider-id-2_start	divider-id-2	171.9578125	24	14	14
+place	CapsLockOff	divider-id-2	114.7578125	62	136	40
+place	CapsLockOn	divider-id-2	114.7578125	246	136	40
+place	id-bgsdwkd5zaf-2	Active	24	385	365.03125	310
+place-label	node	id-bgsdwkd5zaf-2	0	0	0	0	0
+place	id-bgsdwkd5zaf-2_start	id-bgsdwkd5zaf-2	171.9578125	24	14	14
+place	ScrollLockOff	id-bgsdwkd5zaf-2	114.7578125	62	136	40
+place	ScrollLockOn	id-bgsdwkd5zaf-2	114.7578125	246	136	40
+place	SomethingElse	root	317.46875	825	184	179
+place-label	node	SomethingElse	0	38.1875	5	107.625	22
+place	A	SomethingElse	24	51	136	40
+place	B	SomethingElse	24	115	136	40
+place	SomethingElse----parent	root	310.46875	1054	198	153
+place-label	node	SomethingElse----parent	0	2.5	5	193	22
+place	SomethingElse----note-13	SomethingElse----parent	24	51	150	78
+route	edge0	root	root
+section	edge0	edge0_s0	409.46875,26	409.46875,66		root_start	Active
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	divider-id-1
+section	edge1	edge1_s0	178.9765625,38	178.9765625,62		divider-id-1_start	NumLockOff
+place-label	edge	edge1	0	0	0	0	0
+route	edge2	root	divider-id-1
+section	edge2	edge2_s0	198.04322916666666,102	198.04322916666666,246	198.04322916666666,132 261.453125,132 261.453125,216 198.04322916666666,216	NumLockOff	NumLockOn
+place-label	edge	edge2	0	188.953125	162	144.953125	24
+route	edge3	root	divider-id-1
+section	edge3	edge3_s0	159.90989583333334,246	159.90989583333334,102	159.90989583333334,216 96.5,216 96.5,132 159.90989583333334,132	NumLockOn	NumLockOff
+place-label	edge	edge3	0	24	162	144.953125	24
+route	edge4	root	divider-id-2
+section	edge4	edge4_s0	182.7578125,38	182.7578125,62		divider-id-2_start	CapsLockOff
+place-label	edge	edge4	0	0	0	0	0
+route	edge5	root	divider-id-2
+section	edge5	edge5_s0	201.82447916666666,102	201.82447916666666,246	201.82447916666666,132 267.015625,132 267.015625,216 201.82447916666666,216	CapsLockOff	CapsLockOn
+place-label	edge	edge5	0	192.515625	162	148.515625	24
+route	edge6	root	divider-id-2
+section	edge6	edge6_s0	163.69114583333334,246	163.69114583333334,102	163.69114583333334,216 98.5,216 98.5,132 163.69114583333334,132	CapsLockOn	CapsLockOff
+place-label	edge	edge6	0	24	162	148.515625	24
+route	edge7	root	id-bgsdwkd5zaf-2
+section	edge7	edge7_s0	182.7578125,38	182.7578125,62		id-bgsdwkd5zaf-2_start	ScrollLockOff
+place-label	edge	edge7	0	0	0	0	0
+route	edge8	root	id-bgsdwkd5zaf-2
+section	edge8	edge8_s0	201.82447916666666,102	201.82447916666666,246	201.82447916666666,132 267.015625,132 267.015625,216 201.82447916666666,216	ScrollLockOff	ScrollLockOn
+place-label	edge	edge8	0	192.515625	162	148.515625	24
+route	edge9	root	id-bgsdwkd5zaf-2
+section	edge9	edge9_s0	163.69114583333334,246	163.69114583333334,102	163.69114583333334,216 98.5,216 98.5,132 163.69114583333334,132	ScrollLockOn	ScrollLockOff
+place-label	edge	edge9	0	24	162	148.515625	24
+route	edge10	root	SomethingElse
+section	edge10	edge10_s0	111.06666666666668,91	111.06666666666668,115		A	B
+place-label	edge	edge10	0	0	0	0	0
+route	edge11	root	SomethingElse
+section	edge11	edge11_s0	72.93333333333334,115	72.93333333333334,91		B	A
+place-label	edge	edge11	0	0	0	0	0
+route	edge12	root	root
+section	edge12	edge12_s0	409.46875,785	409.46875,825		Active	SomethingElse
+place-label	edge	edge12	0	0	0	0	0
+route	SomethingElse-SomethingElse----note-13	root	root
+section	SomethingElse-SomethingElse----note-13	SomethingElse-SomethingElse----note-13_s0	409.46875,1004	409.46875,1105	409.46875,1044	SomethingElse	SomethingElse----note-13
+place-label	edge	SomethingElse-SomethingElse----note-13	0	0	0	0	0

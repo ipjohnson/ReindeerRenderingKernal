@@ -1,0 +1,111 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source be2f15c83e0398f5
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	PC	root	152	45
+node	MEM	root	152	45
+node	FIFO	root	152	45
+node	AL	root	152	45
+node	BP	root	152	45
+node	IR	root	152	45
+node	ISS	root	152	45
+node	ALT	root	152	45
+edge	L_PC_MEM_0	root	PC	MEM
+label	edge	L_PC_MEM_0	0		0	0
+option	edge-label	L_PC_MEM_0	0	edgeLabels.inline	true
+option	edge-label	L_PC_MEM_0	0	edgeLabels.placement	CENTER
+edge	L_MEM_FIFO_0	root	MEM	FIFO
+label	edge	L_MEM_FIFO_0	0		0	0
+option	edge-label	L_MEM_FIFO_0	0	edgeLabels.inline	true
+option	edge-label	L_MEM_FIFO_0	0	edgeLabels.placement	CENTER
+edge	L_FIFO_AL_0	root	FIFO	AL
+label	edge	L_FIFO_AL_0	0		0	0
+option	edge-label	L_FIFO_AL_0	0	edgeLabels.inline	true
+option	edge-label	L_FIFO_AL_0	0	edgeLabels.placement	CENTER
+edge	L_AL_BP_0	root	AL	BP
+label	edge	L_AL_BP_0	0		0	0
+option	edge-label	L_AL_BP_0	0	edgeLabels.inline	true
+option	edge-label	L_AL_BP_0	0	edgeLabels.placement	CENTER
+edge	L_BP_IR_0	root	BP	IR
+label	edge	L_BP_IR_0	0		0	0
+option	edge-label	L_BP_IR_0	0	edgeLabels.inline	true
+option	edge-label	L_BP_IR_0	0	edgeLabels.placement	CENTER
+edge	L_IR_ISS_0	root	IR	ISS
+label	edge	L_IR_ISS_0	0		0	0
+option	edge-label	L_IR_ISS_0	0	edgeLabels.inline	true
+option	edge-label	L_IR_ISS_0	0	edgeLabels.placement	CENTER
+edge	L_BP_PC_0	root	BP	PC
+label	edge	L_BP_PC_0	0	predicted target	97.296875	21
+option	edge-label	L_BP_PC_0	0	edgeLabels.inline	true
+option	edge-label	L_BP_PC_0	0	edgeLabels.placement	CENTER
+edge	L_FIFO_ALT_0	root	FIFO	ALT
+label	edge	L_FIFO_ALT_0	0	save fall-through	103.515625	21
+option	edge-label	L_FIFO_ALT_0	0	edgeLabels.inline	true
+option	edge-label	L_FIFO_ALT_0	0	edgeLabels.placement	CENTER
+edge	L_ALT_FIFO_0	root	ALT	FIFO
+label	edge	L_ALT_FIFO_0	0	restore on mispredict	130.71875	21
+option	edge-label	L_ALT_FIFO_0	0	edgeLabels.inline	true
+option	edge-label	L_ALT_FIFO_0	0	edgeLabels.placement	CENTER
+edge	L_ISS_PC_0	root	ISS	PC
+label	edge	L_ISS_PC_0	0	redirect	46.6875	21
+option	edge-label	L_ISS_PC_0	0	edgeLabels.inline	true
+option	edge-label	L_ISS_PC_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1328	239.66666666666669
+place	PC	root	12	159	152	45
+place	MEM	root	204	43.00000000000003	152	45
+place	FIFO	root	396	43.00000000000003	152	45
+place	AL	root	588	116.50000000000001	152	45
+place	BP	root	780	137.75	152	45
+place	IR	root	972	137.75	152	45
+place	ISS	root	1164	159	152	45
+place	ALT	root	780	12	152	45
+route	L_PC_MEM_0	root	root
+section	L_PC_MEM_0	L_PC_MEM_0_s0	164,175.25	204,65.50000000000003	184,175.25 184,65.50000000000003	PC	MEM
+place-label	edge	L_PC_MEM_0	0	0	0	0	0
+route	L_MEM_FIFO_0	root	root
+section	L_MEM_FIFO_0	L_MEM_FIFO_0_s0	356,65.50000000000003	396,65.50000000000003		MEM	FIFO
+place-label	edge	L_MEM_FIFO_0	0	0	0	0	0
+route	L_FIFO_AL_0	root	root
+section	L_FIFO_AL_0	L_FIFO_AL_0_s0	548,71.75000000000003	588,139	568,71.75000000000003 568,139	FIFO	AL
+place-label	edge	L_FIFO_AL_0	0	0	0	0	0
+route	L_AL_BP_0	root	root
+section	L_AL_BP_0	L_AL_BP_0_s0	740,139	780,156.08333333333334	760,139 760,156.08333333333334	AL	BP
+place-label	edge	L_AL_BP_0	0	0	0	0	0
+route	L_BP_IR_0	root	root
+section	L_BP_IR_0	L_BP_IR_0_s0	932,160.25	972,160.25		BP	IR
+place-label	edge	L_BP_IR_0	0	0	0	0	0
+route	L_IR_ISS_0	root	root
+section	L_IR_ISS_0	L_IR_ISS_0_s0	1124,160.25	1164,177.33333333333334	1144,160.25 1144,177.33333333333334	IR	ISS
+place-label	edge	L_IR_ISS_0	0	0	0	0	0
+route	L_BP_PC_0	root	root
+section	L_BP_PC_0	L_BP_PC_0_s0	780,164.41666666666669	164,181.5	760,164.41666666666669 760,181.5 664,181.5 280,181.5	BP	PC
+place-label	edge	L_BP_PC_0	0	423.3515625	170.5	97.296875	21
+route	L_FIFO_ALT_0	root	root
+section	L_FIFO_ALT_0	L_FIFO_ALT_0_s0	548,59.25000000000003	780,30.333333333333336	568,59.25000000000003 568,23.500000000000025 760,23.500000000000025 760,30.333333333333336	FIFO	ALT
+place-label	edge	L_FIFO_ALT_0	0	612.2421875	12.500000000000025	103.515625	21
+route	L_ALT_FIFO_0	root	root
+section	L_ALT_FIFO_0	L_ALT_FIFO_0_s0	780,38.66666666666667	548,65.50000000000003	760,38.66666666666667 760,65.50000000000003	ALT	FIFO
+place-label	edge	L_ALT_FIFO_0	0	598.640625	54.50000000000003	130.71875	21
+route	L_ISS_PC_0	root	root
+section	L_ISS_PC_0	L_ISS_PC_0_s0	1164,185.66666666666669	164,187.75	1144,185.66666666666669 1144,216.66666666666669 1048,216.66666666666669 856,216.66666666666669 472,216.66666666666669 280,216.66666666666669 184,216.66666666666669 184,187.75	ISS	PC
+place-label	edge	L_ISS_PC_0	0	640.65625	205.66666666666669	46.6875	21

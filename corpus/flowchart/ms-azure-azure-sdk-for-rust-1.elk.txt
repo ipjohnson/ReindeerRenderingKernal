@@ -1,0 +1,77 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 21f2b1505b2995b1
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	A	root	152	129
+node	B	root	152	87
+node	C	root	209.421875	66
+node	D	root	164.28125	87
+node	E	root	152	87
+edge	L_A_D_0	root	A	D
+label	edge	L_A_D_0	0	cargo build compiles to	143.1875	21
+option	edge-label	L_A_D_0	0	edgeLabels.inline	true
+option	edge-label	L_A_D_0	0	edgeLabels.placement	CENTER
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0	cargo build runs	99.625	21
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_C_0	root	B	C
+label	edge	L_B_C_0	0		0	0
+option	edge-label	L_B_C_0	0	edgeLabels.inline	true
+option	edge-label	L_B_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_D_0	root	C	D
+label	edge	L_C_D_0	0	describes symbols in	129.9375	21
+option	edge-label	L_C_D_0	0	edgeLabels.inline	true
+option	edge-label	L_C_D_0	0	edgeLabels.placement	CENTER
+edge	L_E_D_0	root	E	D
+label	edge	L_E_D_0	0	declares + dlopen / links	150.59375	21
+option	edge-label	L_E_D_0	0	edgeLabels.inline	true
+option	edge-label	L_E_D_0	0	edgeLabels.placement	CENTER
+edge	L_C_E_0	root	C	E
+label	edge	L_C_E_0	0	copied / vendored by	129.984375	21
+option	edge-label	L_C_E_0	0	edgeLabels.inline	true
+option	edge-label	L_C_E_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1533.90625	227.16666666666663
+place	A	root	12	17.916666666666675	152	129
+place	B	root	343.625	80.91666666666667	152	87
+place	C	root	535.625	91.41666666666667	209.421875	66
+place	D	root	1357.625	42.75	164.28125	87
+place	E	root	955.03125	128.16666666666666	152	87
+route	L_A_D_0	root	root
+section	L_A_D_0	L_A_D_0_s0	164,64.25	1357.625,69.5	184,64.25 184,23 253.8125,23 419.625,23 850.0390625,23 1031.03125,23 1222.328125,23 1337.625,23 1337.625,69.5	A	D
+place-label	edge	L_A_D_0	0	568.7421875	12	143.1875	21
+route	L_A_B_0	root	root
+section	L_A_B_0	L_A_B_0_s0	164,100.58333333333333	343.625,124.41666666666667	184,100.58333333333333 184,124.41666666666667	A	B
+place-label	edge	L_A_B_0	0	204	113.41666666666667	99.625	21
+route	L_B_C_0	root	root
+section	L_B_C_0	L_B_C_0_s0	495.625,124.41666666666667	535.625,124.41666666666667		B	C
+place-label	edge	L_B_C_0	0	0	0	0	0
+route	L_C_D_0	root	root
+section	L_C_D_0	L_C_D_0_s0	745.046875,116.75	1357.625,86.25	765.046875,116.75 765.046875,77.16666666666666 850.0390625,77.16666666666666 1222.328125,77.16666666666666 1317.625,77.16666666666666 1317.625,86.25	C	D
+place-label	edge	L_C_D_0	0	966.0625	66.16666666666666	129.9375	21
+route	L_E_D_0	root	root
+section	L_E_D_0	L_E_D_0_s0	1107.03125,171.66666666666663	1357.625,103	1317.625,171.66666666666663 1317.625,103	E	D
+place-label	edge	L_E_D_0	0	1147.03125	160.66666666666666	150.59375	21
+route	L_C_E_0	root	root
+section	L_C_E_0	L_C_E_0_s0	745.046875,132.08333333333331	955.03125,171.66666666666663	765.046875,132.08333333333331 765.046875,171.66666666666663	C	E
+place-label	edge	L_C_E_0	0	785.046875	160.66666666666666	129.984375	21

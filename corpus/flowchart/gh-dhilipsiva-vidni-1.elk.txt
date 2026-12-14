@@ -1,0 +1,88 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 81b9eaeab5dcb0ce
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	draft	root	152	45
+node	watch	root	171	171
+node	change	root	152	45
+node	ratify	root	152	45
+node	record	root	152	45
+node	final	root	152	45
+node	approve	root	152	45
+edge	L_draft_watch_0	root	draft	watch
+label	edge	L_draft_watch_0	0		0	0
+option	edge-label	L_draft_watch_0	0	edgeLabels.inline	true
+option	edge-label	L_draft_watch_0	0	edgeLabels.placement	CENTER
+edge	L_watch_change_0	root	watch	change
+label	edge	L_watch_change_0	0	no	15.578125	21
+option	edge-label	L_watch_change_0	0	edgeLabels.inline	true
+option	edge-label	L_watch_change_0	0	edgeLabels.placement	CENTER
+edge	L_change_draft_0	root	change	draft
+label	edge	L_change_draft_0	0		0	0
+option	edge-label	L_change_draft_0	0	edgeLabels.inline	true
+option	edge-label	L_change_draft_0	0	edgeLabels.placement	CENTER
+edge	L_watch_ratify_0	root	watch	ratify
+label	edge	L_watch_ratify_0	0	yes	21.796875	21
+option	edge-label	L_watch_ratify_0	0	edgeLabels.inline	true
+option	edge-label	L_watch_ratify_0	0	edgeLabels.placement	CENTER
+edge	L_ratify_record_0	root	ratify	record
+label	edge	L_ratify_record_0	0		0	0
+option	edge-label	L_ratify_record_0	0	edgeLabels.inline	true
+option	edge-label	L_ratify_record_0	0	edgeLabels.placement	CENTER
+edge	L_record_final_0	root	record	final
+label	edge	L_record_final_0	0		0	0
+option	edge-label	L_record_final_0	0	edgeLabels.inline	true
+option	edge-label	L_record_final_0	0	edgeLabels.placement	CENTER
+edge	L_final_approve_0	root	final	approve
+label	edge	L_final_approve_0	0		0	0
+option	edge-label	L_final_approve_0	0	edgeLabels.inline	true
+option	edge-label	L_final_approve_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1216.796875	216
+place	draft	root	12	127.74999999999999	152	45
+place	watch	root	204	12	171	171
+place	change	root	476.796875	155.58333333333331	152	45
+place	ratify	root	476.796875	49.83333333333333	152	45
+place	record	root	668.796875	49.83333333333333	152	45
+place	final	root	860.796875	49.83333333333333	152	45
+place	approve	root	1052.796875	49.83333333333333	152	45
+route	L_draft_watch_0	root	root
+section	L_draft_watch_0	L_draft_watch_0_s0	164,146.08333333333331	204,97.5	184,146.08333333333331 184,97.5	draft	watch
+place-label	edge	L_draft_watch_0	0	0	0	0	0
+route	L_watch_change_0	root	root
+section	L_watch_change_0	L_watch_change_0_s0	375,122.66666666666666	476.796875,173.91666666666666	395,122.66666666666666 395,137.91666666666666 456.796875,137.91666666666666 456.796875,173.91666666666666	watch	change
+place-label	edge	L_watch_change_0	0	418.109375	126.91666666666666	15.578125	21
+route	L_change_draft_0	root	root
+section	L_change_draft_0	L_change_draft_0_s0	476.796875,182.24999999999997	164,154.41666666666666	456.796875,182.24999999999997 456.796875,203 425.8984375,203 289.5,203 184,203 184,154.41666666666666	change	draft
+place-label	edge	L_change_draft_0	0	0	0	0	0
+route	L_watch_ratify_0	root	root
+section	L_watch_ratify_0	L_watch_ratify_0_s0	375,72.33333333333333	476.796875,72.33333333333333		watch	ratify
+place-label	edge	L_watch_ratify_0	0	415	61.33333333333333	21.796875	21
+route	L_ratify_record_0	root	root
+section	L_ratify_record_0	L_ratify_record_0_s0	628.796875,72.33333333333333	668.796875,72.33333333333333		ratify	record
+place-label	edge	L_ratify_record_0	0	0	0	0	0
+route	L_record_final_0	root	root
+section	L_record_final_0	L_record_final_0_s0	820.796875,72.33333333333333	860.796875,72.33333333333333		record	final
+place-label	edge	L_record_final_0	0	0	0	0	0
+route	L_final_approve_0	root	root
+section	L_final_approve_0	L_final_approve_0_s0	1012.796875,72.33333333333333	1052.796875,72.33333333333333		final	approve
+place-label	edge	L_final_approve_0	0	0	0	0	0

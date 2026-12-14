@@ -1,0 +1,102 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c5af6c346a342eec
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-CUSTOMER-0	root	119.859375	81
+node	entity-BOOK-LOAN-1	root	123.25	81
+node	entity-LIBRARY-MEMBER-2	root	160	102
+node	entity-FINE-3	root	100	81
+node	entity-BOOK-4	root	100	81
+node	entity-LIBRARY-STAFF-5	root	146.328125	81
+node	entity-BOOK-CATEGORY-6	root	160	102
+edge	id_entity-CUSTOMER-0_entity-BOOK-LOAN-1_0	root	entity-CUSTOMER-0	entity-BOOK-LOAN-1
+label	edge	id_entity-CUSTOMER-0_entity-BOOK-LOAN-1_0	0	borrows	49.796875	21
+option	edge-label	id_entity-CUSTOMER-0_entity-BOOK-LOAN-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-CUSTOMER-0_entity-BOOK-LOAN-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-CUSTOMER-0_entity-LIBRARY-MEMBER-2_1	root	entity-CUSTOMER-0	entity-LIBRARY-MEMBER-2
+label	edge	id_entity-CUSTOMER-0_entity-LIBRARY-MEMBER-2_1	0	registers	53.6875	21
+option	edge-label	id_entity-CUSTOMER-0_entity-LIBRARY-MEMBER-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-CUSTOMER-0_entity-LIBRARY-MEMBER-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-CUSTOMER-0_entity-FINE-3_2	root	entity-CUSTOMER-0	entity-FINE-3
+label	edge	id_entity-CUSTOMER-0_entity-FINE-3_2	0	incurs	37.359375	21
+option	edge-label	id_entity-CUSTOMER-0_entity-FINE-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-CUSTOMER-0_entity-FINE-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-BOOK-LOAN-1_entity-BOOK-4_3	root	entity-BOOK-LOAN-1	entity-BOOK-4
+label	edge	id_entity-BOOK-LOAN-1_entity-BOOK-4_3	0	contains	52.15625	21
+option	edge-label	id_entity-BOOK-LOAN-1_entity-BOOK-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-BOOK-LOAN-1_entity-BOOK-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-BOOK-LOAN-1_entity-LIBRARY-MEMBER-2_4	root	entity-BOOK-LOAN-1	entity-LIBRARY-MEMBER-2
+label	edge	id_entity-BOOK-LOAN-1_entity-LIBRARY-MEMBER-2_4	0	issued-to	56.8125	21
+option	edge-label	id_entity-BOOK-LOAN-1_entity-LIBRARY-MEMBER-2_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-BOOK-LOAN-1_entity-LIBRARY-MEMBER-2_4	0	edgeLabels.placement	CENTER
+edge	id_entity-BOOK-4_entity-BOOK-LOAN-1_5	root	entity-BOOK-4	entity-BOOK-LOAN-1
+label	edge	id_entity-BOOK-4_entity-BOOK-LOAN-1_5	0	borrowed in	73.15625	21
+option	edge-label	id_entity-BOOK-4_entity-BOOK-LOAN-1_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-BOOK-4_entity-BOOK-LOAN-1_5	0	edgeLabels.placement	CENTER
+edge	id_entity-LIBRARY-MEMBER-2_entity-BOOK-LOAN-1_6	root	entity-LIBRARY-MEMBER-2	entity-BOOK-LOAN-1
+label	edge	id_entity-LIBRARY-MEMBER-2_entity-BOOK-LOAN-1_6	0	issued in	55.265625	21
+option	edge-label	id_entity-LIBRARY-MEMBER-2_entity-BOOK-LOAN-1_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-LIBRARY-MEMBER-2_entity-BOOK-LOAN-1_6	0	edgeLabels.placement	CENTER
+edge	id_entity-LIBRARY-MEMBER-2_entity-LIBRARY-STAFF-5_7	root	entity-LIBRARY-MEMBER-2	entity-LIBRARY-STAFF-5
+label	edge	id_entity-LIBRARY-MEMBER-2_entity-LIBRARY-STAFF-5_7	0	manages	57.59375	21
+option	edge-label	id_entity-LIBRARY-MEMBER-2_entity-LIBRARY-STAFF-5_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-LIBRARY-MEMBER-2_entity-LIBRARY-STAFF-5_7	0	edgeLabels.placement	CENTER
+edge	id_entity-BOOK-CATEGORY-6_entity-BOOK-4_8	root	entity-BOOK-CATEGORY-6	entity-BOOK-4
+label	edge	id_entity-BOOK-CATEGORY-6_entity-BOOK-4_8	0	belongs-to	65.390625	21
+option	edge-label	id_entity-BOOK-CATEGORY-6_entity-BOOK-4_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-BOOK-CATEGORY-6_entity-BOOK-4_8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	613.081640625	713
+place	entity-CUSTOMER-0	root	392.446875	12	119.859375	81
+place	entity-BOOK-LOAN-1	root	244.144140625	210.8	123.25	81
+place	entity-LIBRARY-MEMBER-2	root	390.8984375	417	160	102
+place	entity-FINE-3	root	407.394140625	194	100	81
+place	entity-BOOK-4	root	122.7734375	417	100	81
+place	entity-LIBRARY-STAFF-5	root	397.734375	620	146.328125	81
+place	entity-BOOK-CATEGORY-6	root	12	194	160	102
+route	id_entity-CUSTOMER-0_entity-BOOK-LOAN-1_0	root	root
+section	id_entity-CUSTOMER-0_entity-BOOK-LOAN-1_0	id_entity-CUSTOMER-0_entity-BOOK-LOAN-1_0_s0	427.41171875,93	305.769140625,210.8	427.41171875,113 305.769140625,113	entity-CUSTOMER-0	entity-BOOK-LOAN-1
+place-label	edge	id_entity-CUSTOMER-0_entity-BOOK-LOAN-1_0	0	280.769140625	133	49.796875	21
+route	id_entity-CUSTOMER-0_entity-LIBRARY-MEMBER-2_1	root	root
+section	id_entity-CUSTOMER-0_entity-LIBRARY-MEMBER-2_1	id_entity-CUSTOMER-0_entity-LIBRARY-MEMBER-2_1_s0	477.34140625,93	505.8984375,417	477.34140625,113 574.394140625,113 574.394140625,143.5 574.394140625,366.5 574.394140625,397 505.8984375,397	entity-CUSTOMER-0	entity-LIBRARY-MEMBER-2
+place-label	edge	id_entity-CUSTOMER-0_entity-LIBRARY-MEMBER-2_1	0	547.394140625	234.5	53.6875	21
+route	id_entity-CUSTOMER-0_entity-FINE-3_2	root	root
+section	id_entity-CUSTOMER-0_entity-FINE-3_2	id_entity-CUSTOMER-0_entity-FINE-3_2_s0	452.3765625,93	457.394140625,194	452.3765625,113 457.394140625,113	entity-CUSTOMER-0	entity-FINE-3
+place-label	edge	id_entity-CUSTOMER-0_entity-FINE-3_2	0	438.394140625	133	37.359375	21
+route	id_entity-BOOK-LOAN-1_entity-BOOK-4_3	root	root
+section	id_entity-BOOK-LOAN-1_entity-BOOK-4_3	id_entity-BOOK-LOAN-1_entity-BOOK-4_3_s0	274.794140625,291.8	172.7734375,417	274.794140625,316 170.890625,316 170.890625,397 172.7734375,397	entity-BOOK-LOAN-1	entity-BOOK-4
+place-label	edge	id_entity-BOOK-LOAN-1_entity-BOOK-4_3	0	144.390625	356	52.15625	21
+route	id_entity-BOOK-LOAN-1_entity-LIBRARY-MEMBER-2_4	root	root
+section	id_entity-BOOK-LOAN-1_entity-LIBRARY-MEMBER-2_4	id_entity-BOOK-LOAN-1_entity-LIBRARY-MEMBER-2_4_s0	316.094140625,291.8	435.8984375,417	316.094140625,336 343.0796875,336 343.0796875,397 435.8984375,397	entity-BOOK-LOAN-1	entity-LIBRARY-MEMBER-2
+place-label	edge	id_entity-BOOK-LOAN-1_entity-LIBRARY-MEMBER-2_4	0	314.5796875	356	56.8125	21
+route	id_entity-BOOK-4_entity-BOOK-LOAN-1_5	root	root
+section	id_entity-BOOK-4_entity-BOOK-LOAN-1_5	id_entity-BOOK-4_entity-BOOK-LOAN-1_5_s0	192.7734375,417	295.44414062500005,291.8	192.7734375,397 258.4234375,397 258.4234375,336 295.44414062500005,336	entity-BOOK-4	entity-BOOK-LOAN-1
+place-label	edge	id_entity-BOOK-4_entity-BOOK-LOAN-1_5	0	221.4234375	356	73.15625	21
+route	id_entity-LIBRARY-MEMBER-2_entity-BOOK-LOAN-1_6	root	root
+section	id_entity-LIBRARY-MEMBER-2_entity-BOOK-LOAN-1_6	id_entity-LIBRARY-MEMBER-2_entity-BOOK-LOAN-1_6_s0	470.8984375,417	336.744140625,291.8	470.8984375,397 486.75312499999995,397 486.75312499999995,316 336.744140625,316	entity-LIBRARY-MEMBER-2	entity-BOOK-LOAN-1
+place-label	edge	id_entity-LIBRARY-MEMBER-2_entity-BOOK-LOAN-1_6	0	458.75312499999995	356	55.265625	21
+route	id_entity-LIBRARY-MEMBER-2_entity-LIBRARY-STAFF-5_7	root	root
+section	id_entity-LIBRARY-MEMBER-2_entity-LIBRARY-STAFF-5_7	id_entity-LIBRARY-MEMBER-2_entity-LIBRARY-STAFF-5_7_s0	470.8984375,519	470.8984375,620		entity-LIBRARY-MEMBER-2	entity-LIBRARY-STAFF-5
+place-label	edge	id_entity-LIBRARY-MEMBER-2_entity-LIBRARY-STAFF-5_7	0	441.8984375	559	57.59375	21
+route	id_entity-BOOK-CATEGORY-6_entity-BOOK-4_8	root	root
+section	id_entity-BOOK-CATEGORY-6_entity-BOOK-4_8	id_entity-BOOK-CATEGORY-6_entity-BOOK-4_8_s0	92,296	152.7734375,417	92,397 152.7734375,397	entity-BOOK-CATEGORY-6	entity-BOOK-4
+place-label	edge	id_entity-BOOK-CATEGORY-6_entity-BOOK-4_8	0	59	356	65.390625	21

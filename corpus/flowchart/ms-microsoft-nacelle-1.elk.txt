@@ -1,0 +1,113 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8545221e17314236
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Head	root	152	45
+node	Cheap	root	152	87
+node	Admit	root	152	66
+node	Wait	root	152	87
+node	Work	root	152	66
+node	Reject	root	152	87
+node	Produce	root	152	87
+node	Release	root	152	66
+node	Deliver	root	152	87
+edge	L_Head_Cheap_0	root	Head	Cheap
+label	edge	L_Head_Cheap_0	0		0	0
+option	edge-label	L_Head_Cheap_0	0	edgeLabels.inline	true
+option	edge-label	L_Head_Cheap_0	0	edgeLabels.placement	CENTER
+edge	L_Cheap_Admit_0	root	Cheap	Admit
+label	edge	L_Cheap_Admit_0	0		0	0
+option	edge-label	L_Cheap_Admit_0	0	edgeLabels.inline	true
+option	edge-label	L_Cheap_Admit_0	0	edgeLabels.placement	CENTER
+edge	L_Admit_Wait_0	root	Admit	Wait
+label	edge	L_Admit_Wait_0	0	Pending	51.390625	21
+option	edge-label	L_Admit_Wait_0	0	edgeLabels.inline	true
+option	edge-label	L_Admit_Wait_0	0	edgeLabels.placement	CENTER
+edge	L_Wait_Work_0	root	Wait	Work
+label	edge	L_Wait_Work_0	0	Allow	33.46875	21
+option	edge-label	L_Wait_Work_0	0	edgeLabels.inline	true
+option	edge-label	L_Wait_Work_0	0	edgeLabels.placement	CENTER
+edge	L_Admit_Work_0	root	Admit	Work
+label	edge	L_Admit_Work_0	0	Ready allow	76.265625	21
+option	edge-label	L_Admit_Work_0	0	edgeLabels.inline	true
+option	edge-label	L_Admit_Work_0	0	edgeLabels.placement	CENTER
+edge	L_Admit_Reject_0	root	Admit	Reject
+label	edge	L_Admit_Reject_0	0	Reject	39.6875	21
+option	edge-label	L_Admit_Reject_0	0	edgeLabels.inline	true
+option	edge-label	L_Admit_Reject_0	0	edgeLabels.placement	CENTER
+edge	L_Wait_Reject_0	root	Wait	Reject
+label	edge	L_Wait_Reject_0	0	Deadline or reject	109.734375	21
+option	edge-label	L_Wait_Reject_0	0	edgeLabels.inline	true
+option	edge-label	L_Wait_Reject_0	0	edgeLabels.placement	CENTER
+edge	L_Work_Produce_0	root	Work	Produce
+label	edge	L_Work_Produce_0	0		0	0
+option	edge-label	L_Work_Produce_0	0	edgeLabels.inline	true
+option	edge-label	L_Work_Produce_0	0	edgeLabels.placement	CENTER
+edge	L_Produce_Release_0	root	Produce	Release
+label	edge	L_Produce_Release_0	0		0	0
+option	edge-label	L_Produce_Release_0	0	edgeLabels.inline	true
+option	edge-label	L_Produce_Release_0	0	edgeLabels.placement	CENTER
+edge	L_Release_Deliver_0	root	Release	Deliver
+label	edge	L_Release_Deliver_0	0		0	0
+option	edge-label	L_Release_Deliver_0	0	edgeLabels.inline	true
+option	edge-label	L_Release_Deliver_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1761.125	236.33333333333331
+place	Head	root	12	95.66666666666667	152	45
+place	Cheap	root	204	74.66666666666667	152	87
+place	Admit	root	396	85.16666666666667	152	66
+place	Wait	root	679.390625	74.66666666666667	152	87
+place	Work	root	1021.125	147.83333333333331	152	66
+place	Reject	root	1021.125	12	152	87
+place	Produce	root	1213.125	137.33333333333331	152	87
+place	Release	root	1405.125	147.83333333333331	152	66
+place	Deliver	root	1597.125	137.33333333333331	152	87
+route	L_Head_Cheap_0	root	root
+section	L_Head_Cheap_0	L_Head_Cheap_0_s0	164,118.16666666666667	204,118.16666666666667		Head	Cheap
+place-label	edge	L_Head_Cheap_0	0	0	0	0	0
+route	L_Cheap_Admit_0	root	root
+section	L_Cheap_Admit_0	L_Cheap_Admit_0_s0	356,118.16666666666667	396,118.16666666666667		Cheap	Admit
+place-label	edge	L_Cheap_Admit_0	0	0	0	0	0
+route	L_Admit_Wait_0	root	root
+section	L_Admit_Wait_0	L_Admit_Wait_0_s0	548,118.16666666666667	679.390625,118.16666666666667		Admit	Wait
+place-label	edge	L_Admit_Wait_0	0	588	107.16666666666667	51.390625	21
+route	L_Wait_Work_0	root	root
+section	L_Wait_Work_0	L_Wait_Work_0_s0	831.390625,129.33333333333331	1021.125,173.16666666666669	851.390625,129.33333333333331 851.390625,139.16666666666663 1001.125,139.16666666666663 1001.125,173.16666666666669	Wait	Work
+place-label	edge	L_Wait_Work_0	0	909.5234375	128.16666666666666	33.46875	21
+route	L_Admit_Work_0	root	root
+section	L_Admit_Work_0	L_Admit_Work_0_s0	548,129.66666666666669	1021.125,188.5	568,129.66666666666669 568,212.66666666666663 613.6953125,212.66666666666663 926.2578125,212.66666666666663 1001.125,212.66666666666663 1001.125,188.5	Admit	Work
+place-label	edge	L_Admit_Work_0	0	717.2578125	201.66666666666663	76.265625	21
+route	L_Admit_Reject_0	root	root
+section	L_Admit_Reject_0	L_Admit_Reject_0_s0	548,106.66666666666667	1021.125,44.33333333333333	568,106.66666666666667 568,23.666666666666664 613.6953125,23.666666666666664 926.2578125,23.666666666666664 1001.125,23.666666666666664 1001.125,44.33333333333333	Admit	Reject
+place-label	edge	L_Admit_Reject_0	0	735.546875	12.666666666666664	39.6875	21
+route	L_Wait_Reject_0	root	root
+section	L_Wait_Reject_0	L_Wait_Reject_0_s0	831.390625,107	1021.125,66.66666666666666	851.390625,107 851.390625,97.16666666666666 1001.125,97.16666666666666 1001.125,66.66666666666666	Wait	Reject
+place-label	edge	L_Wait_Reject_0	0	871.390625	86.16666666666666	109.734375	21
+route	L_Work_Produce_0	root	root
+section	L_Work_Produce_0	L_Work_Produce_0_s0	1173.125,180.83333333333331	1213.125,180.83333333333331		Work	Produce
+place-label	edge	L_Work_Produce_0	0	0	0	0	0
+route	L_Produce_Release_0	root	root
+section	L_Produce_Release_0	L_Produce_Release_0_s0	1365.125,180.83333333333331	1405.125,180.83333333333331		Produce	Release
+place-label	edge	L_Produce_Release_0	0	0	0	0	0
+route	L_Release_Deliver_0	root	root
+section	L_Release_Deliver_0	L_Release_Deliver_0_s0	1557.125,180.83333333333331	1597.125,180.83333333333331		Release	Deliver
+place-label	edge	L_Release_Deliver_0	0	0	0	0	0

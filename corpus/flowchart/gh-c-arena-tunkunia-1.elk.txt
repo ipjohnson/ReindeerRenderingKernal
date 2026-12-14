@@ -1,0 +1,88 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 1bc01067299a9787
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	business_modeling	root	152	66
+node	requirements	root	152	45
+node	analysis_design	root	152	66
+node	implementation	root	152	45
+node	testing	root	152	45
+node	deployment	root	152	45
+node	project_management	root	152	66
+edge	L_business_modeling_requirements_0	root	business_modeling	requirements
+label	edge	L_business_modeling_requirements_0	0		0	0
+option	edge-label	L_business_modeling_requirements_0	0	edgeLabels.inline	true
+option	edge-label	L_business_modeling_requirements_0	0	edgeLabels.placement	CENTER
+edge	L_requirements_analysis_design_0	root	requirements	analysis_design
+label	edge	L_requirements_analysis_design_0	0		0	0
+option	edge-label	L_requirements_analysis_design_0	0	edgeLabels.inline	true
+option	edge-label	L_requirements_analysis_design_0	0	edgeLabels.placement	CENTER
+edge	L_analysis_design_implementation_0	root	analysis_design	implementation
+label	edge	L_analysis_design_implementation_0	0		0	0
+option	edge-label	L_analysis_design_implementation_0	0	edgeLabels.inline	true
+option	edge-label	L_analysis_design_implementation_0	0	edgeLabels.placement	CENTER
+edge	L_implementation_testing_0	root	implementation	testing
+label	edge	L_implementation_testing_0	0		0	0
+option	edge-label	L_implementation_testing_0	0	edgeLabels.inline	true
+option	edge-label	L_implementation_testing_0	0	edgeLabels.placement	CENTER
+edge	L_testing_deployment_0	root	testing	deployment
+label	edge	L_testing_deployment_0	0		0	0
+option	edge-label	L_testing_deployment_0	0	edgeLabels.inline	true
+option	edge-label	L_testing_deployment_0	0	edgeLabels.placement	CENTER
+edge	L_analysis_design_business_modeling_0	root	analysis_design	business_modeling
+label	edge	L_analysis_design_business_modeling_0	0		0	0
+option	edge-label	L_analysis_design_business_modeling_0	0	edgeLabels.inline	true
+option	edge-label	L_analysis_design_business_modeling_0	0	edgeLabels.placement	CENTER
+edge	L_implementation_requirements_0	root	implementation	requirements
+label	edge	L_implementation_requirements_0	0		0	0
+option	edge-label	L_implementation_requirements_0	0	edgeLabels.inline	true
+option	edge-label	L_implementation_requirements_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1136	216.58333333333331
+place	business_modeling	root	12	32.58333333333333	152	66
+place	requirements	root	204	71.33333333333331	152	45
+place	analysis_design	root	396	12	152	66
+place	implementation	root	588	48.999999999999986	152	45
+place	testing	root	780	48.999999999999986	152	45
+place	deployment	root	972	48.999999999999986	152	45
+place	project_management	root	12	138.58333333333331	152	66
+route	L_business_modeling_requirements_0	root	root
+section	L_business_modeling_requirements_0	L_business_modeling_requirements_0_s0	164,73.25	204,93.83333333333331	184,73.25 184,93.83333333333331	business_modeling	requirements
+place-label	edge	L_business_modeling_requirements_0	0	0	0	0	0
+route	L_requirements_analysis_design_0	root	root
+section	L_requirements_analysis_design_0	L_requirements_analysis_design_0_s0	356,89.66666666666666	396,52.666666666666664	376,89.66666666666666 376,52.666666666666664	requirements	analysis_design
+place-label	edge	L_requirements_analysis_design_0	0	0	0	0	0
+route	L_analysis_design_implementation_0	root	root
+section	L_analysis_design_implementation_0	L_analysis_design_implementation_0_s0	548,45	588,67.33333333333333	568,45 568,67.33333333333333	analysis_design	implementation
+place-label	edge	L_analysis_design_implementation_0	0	0	0	0	0
+route	L_implementation_testing_0	root	root
+section	L_implementation_testing_0	L_implementation_testing_0_s0	740,71.49999999999999	780,71.49999999999999		implementation	testing
+place-label	edge	L_implementation_testing_0	0	0	0	0	0
+route	L_testing_deployment_0	root	root
+section	L_testing_deployment_0	L_testing_deployment_0_s0	932,71.49999999999999	972,71.49999999999999		testing	deployment
+place-label	edge	L_testing_deployment_0	0	0	0	0	0
+route	L_analysis_design_business_modeling_0	root	root
+section	L_analysis_design_business_modeling_0	L_analysis_design_business_modeling_0_s0	396,37.33333333333333	164,57.91666666666666	280,37.33333333333333 184,37.33333333333333 184,57.91666666666666	analysis_design	business_modeling
+place-label	edge	L_analysis_design_business_modeling_0	0	0	0	0	0
+route	L_implementation_requirements_0	root	root
+section	L_implementation_requirements_0	L_implementation_requirements_0_s0	588,75.66666666666666	356,97.99999999999999	568,75.66666666666666 568,98 472,98	implementation	requirements
+place-label	edge	L_implementation_requirements_0	0	0	0	0	0

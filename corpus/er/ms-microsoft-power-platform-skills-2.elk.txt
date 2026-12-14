@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4dd078f8d98eccf1
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-contact-0	root	183.96875	119.25
+node	entity-cr123_inspection-1	root	281.28125	238.5
+node	entity-cr123_jobsite-2	root	227.546875	159
+edge	id_entity-contact-0_entity-cr123_inspection-1_0	root	entity-contact-0	entity-cr123_inspection-1
+label	edge	id_entity-contact-0_entity-cr123_inspection-1_0	0	has	22.578125	21
+option	edge-label	id_entity-contact-0_entity-cr123_inspection-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-contact-0_entity-cr123_inspection-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-cr123_jobsite-2_entity-cr123_inspection-1_1	root	entity-cr123_jobsite-2	entity-cr123_inspection-1
+label	edge	id_entity-cr123_jobsite-2_entity-cr123_inspection-1_1	0	located at	60.71875	21
+option	edge-label	id_entity-cr123_jobsite-2_entity-cr123_inspection-1_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-cr123_jobsite-2_entity-cr123_inspection-1_1	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	475.515625	522.5
+place	entity-contact-0	root	12	51.75	183.96875	119.25
+place	entity-cr123_inspection-1	root	86.22265625	272	281.28125	238.5
+place	entity-cr123_jobsite-2	root	235.96875	12	227.546875	159
+route	id_entity-contact-0_entity-cr123_inspection-1_0	root	root
+section	id_entity-contact-0_entity-cr123_inspection-1_0	id_entity-contact-0_entity-cr123_inspection-1_0_s0	103.984375,171	183.31640625,272	103.984375,252 183.31640625,252	entity-contact-0	entity-cr123_inspection-1
+place-label	edge	id_entity-contact-0_entity-cr123_inspection-1_0	0	92.484375	211	22.578125	21
+route	id_entity-cr123_jobsite-2_entity-cr123_inspection-1_1	root	root
+section	id_entity-cr123_jobsite-2_entity-cr123_inspection-1_1	id_entity-cr123_jobsite-2_entity-cr123_inspection-1_1_s0	349.7421875,171	270.41015625,272	349.7421875,252 270.41015625,252	entity-cr123_jobsite-2	entity-cr123_inspection-1
+place-label	edge	id_entity-cr123_jobsite-2_entity-cr123_inspection-1_1	0	319.2421875	211	60.71875	21

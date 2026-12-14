@@ -1,0 +1,186 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ac1ce523f93e4b3d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	vcs_layer	root
+option	node	vcs_layer		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	vcs_layer		nodeSize.minimum	(103.71875, 0)
+option	node	vcs_layer		spacing.baseValue	24
+option	node	vcs_layer		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	vcs_layer		elk.spacing.edgeEdge	20
+option	node	vcs_layer		spacing.nodeNode	50
+option	node	vcs_layer		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	vcs_layer		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	vcs_layer		elk.layered.mergeEdges	false
+option	node	vcs_layer		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	vcs_layer		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	vcs_layer		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	vcs_layer		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	vcs_layer		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	vcs_layer		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	vcs_layer	0	Version Control	95.71875	19
+node	github	vcs_layer	115.6174545288086	115.6174545288086
+option	node	github		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	pull_request	vcs_layer	114.12107849121094	114.12107849121094
+node	external_tools	root
+option	node	external_tools		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	external_tools		nodeSize.minimum	(116.9375, 0)
+option	node	external_tools		spacing.baseValue	24
+option	node	external_tools		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	external_tools		elk.spacing.edgeEdge	20
+option	node	external_tools		spacing.nodeNode	50
+option	node	external_tools		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	external_tools		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	external_tools		elk.layered.mergeEdges	false
+option	node	external_tools		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	external_tools		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	external_tools		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	external_tools		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	external_tools		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	external_tools		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	external_tools	0	External Systems	108.9375	19
+node	jira	external_tools	116.3587646484375	116.3587646484375
+option	node	jira		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ai_engine	root
+option	node	ai_engine		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	ai_engine		nodeSize.minimum	(109.15625, 0)
+option	node	ai_engine		spacing.baseValue	24
+option	node	ai_engine		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	ai_engine		elk.spacing.edgeEdge	20
+option	node	ai_engine		spacing.nodeNode	50
+option	node	ai_engine		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	ai_engine		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	ai_engine		elk.layered.mergeEdges	false
+option	node	ai_engine		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	ai_engine		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	ai_engine		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	ai_engine		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	ai_engine		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	ai_engine		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	ai_engine	0	AI Orchestration	101.15625	19
+node	copilot	ai_engine	123.1702651977539	123.1702651977539
+option	node	copilot		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	gherkin_gen	ai_engine	114.10597229003906	114.10597229003906
+node	python_impl	ai_engine	108.8619155883789	108.8619155883789
+option	node	python_impl		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	user_layer	root
+option	node	user_layer		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	user_layer		nodeSize.minimum	(95.9375, 0)
+option	node	user_layer		spacing.baseValue	24
+option	node	user_layer		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	user_layer		elk.spacing.edgeEdge	20
+option	node	user_layer		spacing.nodeNode	50
+option	node	user_layer		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	user_layer		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	user_layer		elk.layered.mergeEdges	false
+option	node	user_layer		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	user_layer		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	user_layer		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	user_layer		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	user_layer		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	user_layer		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	user_layer	0	User Interface	87.9375	19
+node	user_trigger	user_layer	110.99649810791016	110.99649810791016
+option	node	user_trigger		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	human_review	user_layer	129.2323455810547	129.2323455810547
+option	node	human_review		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_user_trigger_copilot_0	root	user_trigger	copilot
+label	edge	L_user_trigger_copilot_0	0		0	0
+option	edge-label	L_user_trigger_copilot_0	0	edgeLabels.inline	true
+option	edge-label	L_user_trigger_copilot_0	0	edgeLabels.placement	CENTER
+edge	L_copilot_jira_0	root	copilot	jira
+label	edge	L_copilot_jira_0	0		0	0
+option	edge-label	L_copilot_jira_0	0	edgeLabels.inline	true
+option	edge-label	L_copilot_jira_0	0	edgeLabels.placement	CENTER
+edge	L_jira_copilot_0	root	copilot	jira
+label	edge	L_jira_copilot_0	0		0	0
+option	edge-label	L_jira_copilot_0	0	edgeLabels.inline	true
+option	edge-label	L_jira_copilot_0	0	edgeLabels.placement	CENTER
+edge	L_copilot_gherkin_gen_0	root	copilot	gherkin_gen
+label	edge	L_copilot_gherkin_gen_0	0		0	0
+option	edge-label	L_copilot_gherkin_gen_0	0	edgeLabels.inline	true
+option	edge-label	L_copilot_gherkin_gen_0	0	edgeLabels.placement	CENTER
+edge	L_gherkin_gen_python_impl_0	root	gherkin_gen	python_impl
+label	edge	L_gherkin_gen_python_impl_0	0		0	0
+option	edge-label	L_gherkin_gen_python_impl_0	0	edgeLabels.inline	true
+option	edge-label	L_gherkin_gen_python_impl_0	0	edgeLabels.placement	CENTER
+edge	L_python_impl_human_review_0	root	human_review	python_impl
+label	edge	L_python_impl_human_review_0	0		0	0
+option	edge-label	L_python_impl_human_review_0	0	edgeLabels.inline	true
+option	edge-label	L_python_impl_human_review_0	0	edgeLabels.placement	CENTER
+edge	L_human_review_github_0	root	human_review	github
+label	edge	L_human_review_github_0	0		0	0
+option	edge-label	L_human_review_github_0	0	edgeLabels.inline	true
+option	edge-label	L_human_review_github_0	0	edgeLabels.placement	CENTER
+edge	L_github_pull_request_0	root	github	pull_request
+label	edge	L_github_pull_request_0	0		0	0
+option	edge-label	L_github_pull_request_0	0	edgeLabels.inline	true
+option	edge-label	L_github_pull_request_0	0	edgeLabels.placement	CENTER
+edge	L_human_review_python_impl_0	root	human_review	python_impl
+label	edge	L_human_review_python_impl_0	0		0	0
+option	edge-label	L_human_review_python_impl_0	0	edgeLabels.inline	true
+option	edge-label	L_human_review_python_impl_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1043.729263305664	562.4443563461303
+place	vcs_layer	root	269.2323455810547	362.82690181732175	301.73853302001953	187.6174545288086
+place-label	node	vcs_layer	0	103.00989151000977	5	95.71875	19
+place	github	vcs_layer	24	48	115.6174545288086	115.6174545288086
+place	pull_request	vcs_layer	163.6174545288086	48.74818801879883	114.12107849121094	114.12107849121094
+place	external_tools	root	867.3704986572266	12	164.3587646484375	188.3587646484375
+place-label	node	external_tools	0	27.71063232421875	5	108.9375	19
+place	jira	external_tools	24	48	116.3587646484375	116.3587646484375
+place	ai_engine	root	269.2323455810547	36.28997173309327	538.1381530761719	286.5369300842285
+place-label	node	ai_engine	0	218.49095153808594	5	101.15625	19
+place	copilot	ai_engine	24	48	123.1702651977539	123.1702651977539
+place	gherkin_gen	ai_engine	219.1702651977539	102.29256629943848	114.10597229003906	114.10597229003906
+place	python_impl	ai_engine	405.27623748779297	153.6750144958496	108.8619155883789	108.8619155883789
+place	user_layer	root	12	31.625202941894557	177.2323455810547	362.22884368896484
+place-label	node	user_layer	0	44.647422790527344	5	87.9375	19
+place	user_trigger	user_layer	42.23584747314453	48	110.99649810791016	110.99649810791016
+place	human_review	user_layer	24	208.99649810791016	129.2323455810547	129.2323455810547
+route	L_user_trigger_copilot_0	root	root
+section	L_user_trigger_copilot_0	L_user_trigger_copilot_0_s0	165.2323455810547,135.12345199584962	293.2323455810547,145.8751043319702	199.2323455810547,135.12345199584962 219.2323455810547,135.12345199584962 219.2323455810547,145.8751043319702 259.2323455810547,145.8751043319702	user_trigger	copilot
+place-label	edge	L_user_trigger_copilot_0	0	0	0	0	0
+route	L_copilot_jira_0	root	root
+section	L_copilot_jira_0	L_copilot_jira_0_s0	416.4026107788086,120.48253803253172	891.3704986572266,102.3862548828125	446.4026107788086,120.48253803253172 446.4026107788086,102.38625488281247 817.3704986572266,102.38625488281247 857.3704986572266,102.3862548828125	copilot	jira
+place-label	edge	L_copilot_jira_0	0	0	0	0	0
+route	L_jira_copilot_0	root	root
+section	L_jira_copilot_0	L_jira_copilot_0_s0	416.4026107788086,145.8751043319702	891.3704986572266,133.972509765625	458.4026107788086,145.8751043319702 458.4026107788086,125.58253803253172 817.3704986572266,125.58253803253172 837.3704986572266,125.58253803253172 837.3704986572266,133.97250976562498 857.3704986572266,133.972509765625	copilot	jira
+place-label	edge	L_jira_copilot_0	0	0	0	0	0
+route	L_copilot_gherkin_gen_0	root	ai_engine
+section	L_copilot_gherkin_gen_0	L_copilot_gherkin_gen_0_s0	147.1702651977539,134.97769889831545	219.1702651977539,159.345552444458	177.1702651977539,134.97769889831545 177.1702651977539,159.345552444458	copilot	gherkin_gen
+place-label	edge	L_copilot_gherkin_gen_0	0	0	0	0	0
+route	L_gherkin_gen_python_impl_0	root	ai_engine
+section	L_gherkin_gen_python_impl_0	L_gherkin_gen_python_impl_0_s0	333.27623748779297,159.345552444458	405.27623748779297,186.29049339294434	363.27623748779297,159.345552444458 363.27623748779297,186.29049339294434	gherkin_gen	python_impl
+place-label	edge	L_gherkin_gen_python_impl_0	0	0	0	0	0
+route	L_python_impl_human_review_0	root	root
+section	L_python_impl_human_review_0	L_python_impl_human_review_0_s0	165.2323455810547,278.3297874450684	674.5085830688477,244.3959440231323	199.2323455810547,278.3297874450684 219.2323455810547,278.3297874450684 219.2323455810547,264.6885103225708 259.2323455810547,264.6885103225708 632.5085830688477,264.6885103225708 632.5085830688477,244.3959440231323	human_review	python_impl
+place-label	edge	L_python_impl_human_review_0	0	0	0	0	0
+route	L_human_review_github_0	root	root
+section	L_human_review_github_0	L_human_review_github_0_s0	165.2323455810547,332.14596023559574	293.2323455810547,468.63562908172605	199.2323455810547,332.14596023559574 219.2323455810547,332.14596023559574 219.2323455810547,468.63562908172605 259.2323455810547,468.63562908172605	human_review	github
+place-label	edge	L_human_review_github_0	0	0	0	0	0
+route	L_github_pull_request_0	root	vcs_layer
+section	L_github_pull_request_0	L_github_pull_request_0_s0	139.6174545288086,105.8087272644043	163.6174545288086,105.8087272644043		github	pull_request
+place-label	edge	L_github_pull_request_0	0	0	0	0	0
+route	L_human_review_python_impl_0	root	root
+section	L_human_review_python_impl_0	L_human_review_python_impl_0_s0	165.2323455810547,305.23787384033204	674.5085830688477,266.21142292022705	199.2323455810547,305.23787384033204 239.2323455810547,305.23787384033204 239.2323455810547,286.09624977111815 259.2323455810547,286.09624977111815 644.5085830688477,286.09624977111815 644.5085830688477,266.21142292022705	human_review	python_impl
+place-label	edge	L_human_review_python_impl_0	0	0	0	0	0

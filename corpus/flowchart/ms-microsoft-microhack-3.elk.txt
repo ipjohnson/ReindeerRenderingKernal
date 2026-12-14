@@ -1,0 +1,77 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 192f411ef5db4941
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	TX	root	152	45
+node	AGENT	root	152	66
+node	MCP	root	152	66
+node	COSMOS	root	144	85.14869689941406
+node	RESULT	root	152	66
+edge	L_TX_AGENT_0	root	TX	AGENT
+label	edge	L_TX_AGENT_0	0		0	0
+option	edge-label	L_TX_AGENT_0	0	edgeLabels.inline	true
+option	edge-label	L_TX_AGENT_0	0	edgeLabels.placement	CENTER
+edge	L_AGENT_MCP_0	root	AGENT	MCP
+label	edge	L_AGENT_MCP_0	0	Calls evidence tools	124.515625	21
+option	edge-label	L_AGENT_MCP_0	0	edgeLabels.inline	true
+option	edge-label	L_AGENT_MCP_0	0	edgeLabels.placement	CENTER
+edge	L_MCP_COSMOS_0	root	MCP	COSMOS
+label	edge	L_MCP_COSMOS_0	0	Reads evidence	100.40625	21
+option	edge-label	L_MCP_COSMOS_0	0	edgeLabels.inline	true
+option	edge-label	L_MCP_COSMOS_0	0	edgeLabels.placement	CENTER
+edge	L_COSMOS_MCP_0	root	COSMOS	MCP
+label	edge	L_COSMOS_MCP_0	0	Returns financial records	154.859375	21
+option	edge-label	L_COSMOS_MCP_0	0	edgeLabels.inline	true
+option	edge-label	L_COSMOS_MCP_0	0	edgeLabels.placement	CENTER
+edge	L_MCP_AGENT_0	root	MCP	AGENT
+label	edge	L_MCP_AGENT_0	0	Returns tool results	120.609375	21
+option	edge-label	L_MCP_AGENT_0	0	edgeLabels.inline	true
+option	edge-label	L_MCP_AGENT_0	0	edgeLabels.placement	CENTER
+edge	L_AGENT_RESULT_0	root	AGENT	RESULT
+label	edge	L_AGENT_RESULT_0	0		0	0
+option	edge-label	L_AGENT_RESULT_0	0	edgeLabels.inline	true
+option	edge-label	L_AGENT_RESULT_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1130.859375	204.57434844970703
+place	TX	root	12	53.07434844970703	152	45
+place	AGENT	root	204	42.57434844970703	152	66
+place	MCP	root	588	21.57434844970703	152	66
+place	COSMOS	root	974.859375	12	144	85.14869689941406
+place	RESULT	root	396	126.57434844970703	152	66
+route	L_TX_AGENT_0	root	root
+section	L_TX_AGENT_0	L_TX_AGENT_0_s0	164,75.57434844970703	204,75.57434844970703		TX	AGENT
+place-label	edge	L_TX_AGENT_0	0	0	0	0	0
+route	L_AGENT_MCP_0	root	root
+section	L_AGENT_MCP_0	L_AGENT_MCP_0_s0	356,64.07434844970703	588,46.90768178304036	376,64.07434844970703 376,33.57434844970703 568,33.57434844970703 568,46.90768178304036	AGENT	MCP
+place-label	edge	L_AGENT_MCP_0	0	409.7421875	22.57434844970703	124.515625	21
+route	L_MCP_COSMOS_0	root	root
+section	L_MCP_COSMOS_0	L_MCP_COSMOS_0_s0	740,46.90768178304036	974.859375,43.71623229980469	760,46.90768178304036 760,33.57434844970703 954.859375,33.57434844970703 954.859375,43.71623229980469	MCP	COSMOS
+place-label	edge	L_MCP_COSMOS_0	0	807.2265625	22.57434844970703	100.40625	21
+route	L_COSMOS_MCP_0	root	root
+section	L_COSMOS_MCP_0	L_COSMOS_MCP_0_s0	974.859375,65.43246459960938	740,62.241015116373696	954.859375,65.43246459960938 954.859375,75.57434844970703 760,75.57434844970703 760,62.241015116373696	COSMOS	MCP
+place-label	edge	L_COSMOS_MCP_0	0	780	64.57434844970703	154.859375	21
+route	L_MCP_AGENT_0	root	root
+section	L_MCP_AGENT_0	L_MCP_AGENT_0_s0	588,62.241015116373696	356,75.57434844970703	568,62.241015116373696 568,75.57434844970703	MCP	AGENT
+place-label	edge	L_MCP_AGENT_0	0	411.6953125	64.57434844970703	120.609375	21
+route	L_AGENT_RESULT_0	root	root
+section	L_AGENT_RESULT_0	L_AGENT_RESULT_0_s0	356,87.07434844970703	396,159.57434844970703	376,87.07434844970703 376,159.57434844970703	AGENT	RESULT
+place-label	edge	L_AGENT_RESULT_0	0	0	0	0	0

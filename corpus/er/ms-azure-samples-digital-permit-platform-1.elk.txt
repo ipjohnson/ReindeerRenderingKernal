@@ -1,0 +1,196 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 85e7616997bc25a8
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-LicenceModule-0	root	134.171875	81
+node	entity-ModuleVersion-1	root	132.625	81
+node	entity-Application-2	root	108.5	81
+node	entity-User-3	root	100	81
+node	entity-ExternalIdentity-4	root	136.5	81
+node	entity-Team-5	root	100	81
+node	entity-Document-6	root	103.8125	81
+node	entity-Payment-7	root	95.25	81
+node	entity-WorkflowEvent-8	root	133.109375	81
+node	entity-CaseReview-9	root	118.59375	81
+node	entity-CaseNote-10	root	102.265625	81
+node	entity-Consultation-11	root	117.828125	81
+node	entity-InspectionTask-12	root	132.609375	81
+node	entity-HearingTask-13	root	117.828125	81
+node	entity-Message-14	root	96.8125	81
+node	entity-LicensingPolicy-15	root	136.5	81
+node	entity-PolicySection-16	root	124.046875	81
+node	entity-LicenceAnalysis-17	root	140.390625	81
+node	entity-ApplicationPolicyInsight-18	root	187.09375	81
+edge	id_entity-LicenceModule-0_entity-ModuleVersion-1_0	root	entity-LicenceModule-0	entity-ModuleVersion-1
+label	edge	id_entity-LicenceModule-0_entity-ModuleVersion-1_0	0	versions	52.140625	21
+option	edge-label	id_entity-LicenceModule-0_entity-ModuleVersion-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-LicenceModule-0_entity-ModuleVersion-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-LicenceModule-0_entity-Application-2_1	root	entity-LicenceModule-0	entity-Application-2
+label	edge	id_entity-LicenceModule-0_entity-Application-2_1	0	categorises	71.59375	21
+option	edge-label	id_entity-LicenceModule-0_entity-Application-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-LicenceModule-0_entity-Application-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-ModuleVersion-1_entity-Application-2_2	root	entity-ModuleVersion-1	entity-Application-2
+label	edge	id_entity-ModuleVersion-1_entity-Application-2_2	0	governs	49.8125	21
+option	edge-label	id_entity-ModuleVersion-1_entity-Application-2_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-ModuleVersion-1_entity-Application-2_2	0	edgeLabels.placement	CENTER
+edge	id_entity-User-3_entity-Application-2_3	root	entity-User-3	entity-Application-2
+label	edge	id_entity-User-3_entity-Application-2_3	0	submits	48.234375	21
+option	edge-label	id_entity-User-3_entity-Application-2_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-User-3_entity-Application-2_3	0	edgeLabels.placement	CENTER
+edge	id_entity-User-3_entity-ExternalIdentity-4_4	root	entity-User-3	entity-ExternalIdentity-4
+label	edge	id_entity-User-3_entity-ExternalIdentity-4_4	0	authenticates_with	115.96875	21
+option	edge-label	id_entity-User-3_entity-ExternalIdentity-4_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-User-3_entity-ExternalIdentity-4_4	0	edgeLabels.placement	CENTER
+edge	id_entity-Team-5_entity-User-3_5	root	entity-Team-5	entity-User-3
+label	edge	id_entity-Team-5_entity-User-3_5	0	contains	52.15625	21
+option	edge-label	id_entity-Team-5_entity-User-3_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-Team-5_entity-User-3_5	0	edgeLabels.placement	CENTER
+edge	id_entity-Team-5_entity-ModuleVersion-1_6	root	entity-Team-5	entity-ModuleVersion-1
+label	edge	id_entity-Team-5_entity-ModuleVersion-1_6	0	owns	32.6875	21
+option	edge-label	id_entity-Team-5_entity-ModuleVersion-1_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-Team-5_entity-ModuleVersion-1_6	0	edgeLabels.placement	CENTER
+edge	id_entity-Application-2_entity-Document-6_7	root	entity-Application-2	entity-Document-6
+label	edge	id_entity-Application-2_entity-Document-6_7	0	contains	52.15625	21
+option	edge-label	id_entity-Application-2_entity-Document-6_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-Application-2_entity-Document-6_7	0	edgeLabels.placement	CENTER
+edge	id_entity-Application-2_entity-Payment-7_8	root	entity-Application-2	entity-Payment-7
+label	edge	id_entity-Application-2_entity-Payment-7_8	0	records	46.6875	21
+option	edge-label	id_entity-Application-2_entity-Payment-7_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-Application-2_entity-Payment-7_8	0	edgeLabels.placement	CENTER
+edge	id_entity-Application-2_entity-WorkflowEvent-8_9	root	entity-Application-2	entity-WorkflowEvent-8
+label	edge	id_entity-Application-2_entity-WorkflowEvent-8_9	0	transitions	63.8125	21
+option	edge-label	id_entity-Application-2_entity-WorkflowEvent-8_9	0	edgeLabels.inline	true
+option	edge-label	id_entity-Application-2_entity-WorkflowEvent-8_9	0	edgeLabels.placement	CENTER
+edge	id_entity-Application-2_entity-CaseReview-9_10	root	entity-Application-2	entity-CaseReview-9
+label	edge	id_entity-Application-2_entity-CaseReview-9_10	0	reviews	47.46875	21
+option	edge-label	id_entity-Application-2_entity-CaseReview-9_10	0	edgeLabels.inline	true
+option	edge-label	id_entity-Application-2_entity-CaseReview-9_10	0	edgeLabels.placement	CENTER
+edge	id_entity-Application-2_entity-CaseNote-10_11	root	entity-Application-2	entity-CaseNote-10
+label	edge	id_entity-Application-2_entity-CaseNote-10_11	0	notes	34.25	21
+option	edge-label	id_entity-Application-2_entity-CaseNote-10_11	0	edgeLabels.inline	true
+option	edge-label	id_entity-Application-2_entity-CaseNote-10_11	0	edgeLabels.placement	CENTER
+edge	id_entity-Application-2_entity-Consultation-11_12	root	entity-Application-2	entity-Consultation-11
+label	edge	id_entity-Application-2_entity-Consultation-11_12	0	consults	51.359375	21
+option	edge-label	id_entity-Application-2_entity-Consultation-11_12	0	edgeLabels.inline	true
+option	edge-label	id_entity-Application-2_entity-Consultation-11_12	0	edgeLabels.placement	CENTER
+edge	id_entity-Application-2_entity-InspectionTask-12_13	root	entity-Application-2	entity-InspectionTask-12
+label	edge	id_entity-Application-2_entity-InspectionTask-12_13	0	inspects	51.359375	21
+option	edge-label	id_entity-Application-2_entity-InspectionTask-12_13	0	edgeLabels.inline	true
+option	edge-label	id_entity-Application-2_entity-InspectionTask-12_13	0	edgeLabels.placement	CENTER
+edge	id_entity-Application-2_entity-HearingTask-13_14	root	entity-Application-2	entity-HearingTask-13
+label	edge	id_entity-Application-2_entity-HearingTask-13_14	0	hears	35.03125	21
+option	edge-label	id_entity-Application-2_entity-HearingTask-13_14	0	edgeLabels.inline	true
+option	edge-label	id_entity-Application-2_entity-HearingTask-13_14	0	edgeLabels.placement	CENTER
+edge	id_entity-Application-2_entity-Message-14_15	root	entity-Application-2	entity-Message-14
+label	edge	id_entity-Application-2_entity-Message-14_15	0	communicates	90.265625	21
+option	edge-label	id_entity-Application-2_entity-Message-14_15	0	edgeLabels.inline	true
+option	edge-label	id_entity-Application-2_entity-Message-14_15	0	edgeLabels.placement	CENTER
+edge	id_entity-LicensingPolicy-15_entity-PolicySection-16_16	root	entity-LicensingPolicy-15	entity-PolicySection-16
+label	edge	id_entity-LicensingPolicy-15_entity-PolicySection-16_16	0	contains	52.15625	21
+option	edge-label	id_entity-LicensingPolicy-15_entity-PolicySection-16_16	0	edgeLabels.inline	true
+option	edge-label	id_entity-LicensingPolicy-15_entity-PolicySection-16_16	0	edgeLabels.placement	CENTER
+edge	id_entity-LicenceAnalysis-17_entity-User-3_17	root	entity-LicenceAnalysis-17	entity-User-3
+label	edge	id_entity-LicenceAnalysis-17_entity-User-3_17	0	requested_by	84.84375	21
+option	edge-label	id_entity-LicenceAnalysis-17_entity-User-3_17	0	edgeLabels.inline	true
+option	edge-label	id_entity-LicenceAnalysis-17_entity-User-3_17	0	edgeLabels.placement	CENTER
+edge	id_entity-ApplicationPolicyInsight-18_entity-Application-2_18	root	entity-ApplicationPolicyInsight-18	entity-Application-2
+label	edge	id_entity-ApplicationPolicyInsight-18_entity-Application-2_18	0	assesses	58.359375	21
+option	edge-label	id_entity-ApplicationPolicyInsight-18_entity-Application-2_18	0	edgeLabels.inline	true
+option	edge-label	id_entity-ApplicationPolicyInsight-18_entity-Application-2_18	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1362.109375	731
+place	entity-LicenceModule-0	root	798.6651041666667	12	134.171875	81
+place	entity-ModuleVersion-1	root	736.4932291666667	194	132.625	81
+place	entity-Application-2	root	649.3828125	396	108.5	81
+place	entity-User-3	root	363.2473958333333	194	100	81
+place	entity-ExternalIdentity-4	root	331.6640625	396	136.5	81
+place	entity-Team-5	root	565.97421875	12	100	81
+place	entity-Document-6	root	810.1875	638	103.8125	81
+place	entity-Payment-7	root	1254.859375	638	95.25	81
+place	entity-WorkflowEvent-8	root	637.078125	638	133.109375	81
+place	entity-CaseReview-9	root	954	638	118.59375	81
+place	entity-CaseNote-10	root	1112.59375	638	102.265625	81
+place	entity-Consultation-11	root	12	638	117.828125	81
+place	entity-InspectionTask-12	root	169.828125	638	132.609375	81
+place	entity-HearingTask-13	root	342.4375	638	117.828125	81
+place	entity-Message-14	root	500.265625	638	96.8125	81
+place	entity-LicensingPolicy-15	root	153.21875	12	136.5	81
+place	entity-PolicySection-16	root	159.4453125	194	124.046875	81
+place	entity-LicenceAnalysis-17	root	329.71875	12	140.390625	81
+place	entity-ApplicationPolicyInsight-18	root	509.39947916666665	194	187.09375	81
+route	id_entity-LicenceModule-0_entity-ModuleVersion-1_0	root	root
+section	id_entity-LicenceModule-0_entity-ModuleVersion-1_0	id_entity-LicenceModule-0_entity-ModuleVersion-1_0_s0	846.7223958333333,93	821.5765625,194	846.7223958333333,174 821.5765625,174	entity-LicenceModule-0	entity-ModuleVersion-1
+place-label	edge	id_entity-LicenceModule-0_entity-ModuleVersion-1_0	0	820.2223958333333	133	52.140625	21
+route	id_entity-LicenceModule-0_entity-Application-2_1	root	root
+section	id_entity-LicenceModule-0_entity-Application-2_1	id_entity-LicenceModule-0_entity-Application-2_1_s0	884.7796875,93	730.1828125,396	884.7796875,113 945.1182291666667,113 945.1182291666667,143.5 945.1182291666667,325.5 945.1182291666667,376 730.1828125,376	entity-LicenceModule-0	entity-Application-2
+place-label	edge	id_entity-LicenceModule-0_entity-Application-2_1	0	909.1182291666667	224	71.59375	21
+route	id_entity-ModuleVersion-1_entity-Application-2_2	root	root
+section	id_entity-ModuleVersion-1_entity-Application-2_2	id_entity-ModuleVersion-1_entity-Application-2_2_s0	802.8057291666667,275	712.4828125,396	802.8057291666667,356 712.4828125,356	entity-ModuleVersion-1	entity-Application-2
+place-label	edge	id_entity-ModuleVersion-1_entity-Application-2_2	0	777.8057291666667	315	49.8125	21
+route	id_entity-User-3_entity-Application-2_3	root	root
+section	id_entity-User-3_entity-Application-2_3	id_entity-User-3_entity-Application-2_3_s0	426.58072916666663,275	677.0828125,396	426.58072916666663,295 519.1234375,295 519.1234375,376 677.0828125,376	entity-User-3	entity-Application-2
+place-label	edge	id_entity-User-3_entity-Application-2_3	0	494.6234375	315	48.234375	21
+route	id_entity-User-3_entity-ExternalIdentity-4_4	root	root
+section	id_entity-User-3_entity-ExternalIdentity-4_4	id_entity-User-3_entity-ExternalIdentity-4_4_s0	399.9140625,275	399.9140625,396		entity-User-3	entity-ExternalIdentity-4
+place-label	edge	id_entity-User-3_entity-ExternalIdentity-4_4	0	341.9140625	315	115.96875	21
+route	id_entity-Team-5_entity-User-3_5	root	root
+section	id_entity-Team-5_entity-User-3_5	id_entity-Team-5_entity-User-3_5_s0	602.6408854166666,93	426.58072916666663,194	602.6408854166666,113 546.7760416666666,113 546.7760416666666,174 426.58072916666663,174	entity-Team-5	entity-User-3
+place-label	edge	id_entity-Team-5_entity-User-3_5	0	520.2760416666666	133	52.15625	21
+route	id_entity-Team-5_entity-ModuleVersion-1_6	root	root
+section	id_entity-Team-5_entity-ModuleVersion-1_6	id_entity-Team-5_entity-ModuleVersion-1_6_s0	629.3075520833333,93	784.0348958333333,194	629.3075520833333,113 784.0348958333333,113	entity-Team-5	entity-ModuleVersion-1
+place-label	edge	id_entity-Team-5_entity-ModuleVersion-1_6	0	767.5348958333333	133	32.6875	21
+route	id_entity-Application-2_entity-Document-6_7	root	root
+section	id_entity-Application-2_entity-Document-6_7	id_entity-Application-2_entity-Document-6_7_s0	712.4828125,477	862.09375,638	712.4828125,557 862.09375,557	entity-Application-2	entity-Document-6
+place-label	edge	id_entity-Application-2_entity-Document-6_7	0	835.59375	577	52.15625	21
+route	id_entity-Application-2_entity-Payment-7_8	root	root
+section	id_entity-Application-2_entity-Payment-7_8	id_entity-Application-2_entity-Payment-7_8_s0	739.0328125,477	1302.484375,638	739.0328125,497 1302.484375,497	entity-Application-2	entity-Payment-7
+place-label	edge	id_entity-Application-2_entity-Payment-7_8	0	1278.984375	577	46.6875	21
+route	id_entity-Application-2_entity-WorkflowEvent-8_9	root	root
+section	id_entity-Application-2_entity-WorkflowEvent-8_9	id_entity-Application-2_entity-WorkflowEvent-8_9_s0	703.6328125,477	703.6328125,638		entity-Application-2	entity-WorkflowEvent-8
+place-label	edge	id_entity-Application-2_entity-WorkflowEvent-8_9	0	671.6328125	577	63.8125	21
+route	id_entity-Application-2_entity-CaseReview-9_10	root	root
+section	id_entity-Application-2_entity-CaseReview-9_10	id_entity-Application-2_entity-CaseReview-9_10_s0	721.3328125,477	1013.296875,638	721.3328125,537 1013.296875,537	entity-Application-2	entity-CaseReview-9
+place-label	edge	id_entity-Application-2_entity-CaseReview-9_10	0	989.296875	577	47.46875	21
+route	id_entity-Application-2_entity-CaseNote-10_11	root	root
+section	id_entity-Application-2_entity-CaseNote-10_11	id_entity-Application-2_entity-CaseNote-10_11_s0	730.1828125,477	1163.7265625,638	730.1828125,517 1163.7265625,517	entity-Application-2	entity-CaseNote-10
+place-label	edge	id_entity-Application-2_entity-CaseNote-10_11	0	1146.2265625	577	34.25	21
+route	id_entity-Application-2_entity-Consultation-11_12	root	root
+section	id_entity-Application-2_entity-Consultation-11_12	id_entity-Application-2_entity-Consultation-11_12_s0	668.2328125,477	70.9140625,638	668.2328125,497 70.9140625,497	entity-Application-2	entity-Consultation-11
+place-label	edge	id_entity-Application-2_entity-Consultation-11_12	0	44.9140625	577	51.359375	21
+route	id_entity-Application-2_entity-InspectionTask-12_13	root	root
+section	id_entity-Application-2_entity-InspectionTask-12_13	id_entity-Application-2_entity-InspectionTask-12_13_s0	677.0828125,477	236.1328125,638	677.0828125,517 236.1328125,517	entity-Application-2	entity-InspectionTask-12
+place-label	edge	id_entity-Application-2_entity-InspectionTask-12_13	0	210.1328125	577	51.359375	21
+route	id_entity-Application-2_entity-HearingTask-13_14	root	root
+section	id_entity-Application-2_entity-HearingTask-13_14	id_entity-Application-2_entity-HearingTask-13_14_s0	685.9328125,477	401.3515625,638	685.9328125,537 401.3515625,537	entity-Application-2	entity-HearingTask-13
+place-label	edge	id_entity-Application-2_entity-HearingTask-13_14	0	383.3515625	577	35.03125	21
+route	id_entity-Application-2_entity-Message-14_15	root	root
+section	id_entity-Application-2_entity-Message-14_15	id_entity-Application-2_entity-Message-14_15_s0	694.7828125,477	548.671875,638	694.7828125,557 548.671875,557	entity-Application-2	entity-Message-14
+place-label	edge	id_entity-Application-2_entity-Message-14_15	0	503.171875	577	90.265625	21
+route	id_entity-LicensingPolicy-15_entity-PolicySection-16_16	root	root
+section	id_entity-LicensingPolicy-15_entity-PolicySection-16_16	id_entity-LicensingPolicy-15_entity-PolicySection-16_16_s0	221.46875,93	221.46875,194		entity-LicensingPolicy-15	entity-PolicySection-16
+place-label	edge	id_entity-LicensingPolicy-15_entity-PolicySection-16_16	0	194.96875	133	52.15625	21
+route	id_entity-LicenceAnalysis-17_entity-User-3_17	root	root
+section	id_entity-LicenceAnalysis-17_entity-User-3_17	id_entity-LicenceAnalysis-17_entity-User-3_17_s0	399.9140625,93	399.9140625,194		entity-LicenceAnalysis-17	entity-User-3
+place-label	edge	id_entity-LicenceAnalysis-17_entity-User-3_17	0	357.4140625	133	84.84375	21
+route	id_entity-ApplicationPolicyInsight-18_entity-Application-2_18	root	root
+section	id_entity-ApplicationPolicyInsight-18_entity-Application-2_18	id_entity-ApplicationPolicyInsight-18_entity-Application-2_18_s0	602.9463541666667,275	694.7828125,396	602.9463541666667,356 694.7828125,356	entity-ApplicationPolicyInsight-18	entity-Application-2
+place-label	edge	id_entity-ApplicationPolicyInsight-18_entity-Application-2_18	0	573.4463541666667	315	58.359375	21

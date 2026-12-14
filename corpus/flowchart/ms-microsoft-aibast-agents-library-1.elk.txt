@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 30ec0235ac82d117
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	n_HR_01	root	152	192
+node	n_HR_02	root	152	171
+node	n_HR_03	root	152	192
+node	n_HR_04	root	152	192
+node	n_HR_05	root	152	192
+node	n_HR_06	root	152	213
+edge	L_n_HR_01_n_HR_02_0	root	n_HR_01	n_HR_02
+label	edge	L_n_HR_01_n_HR_02_0	0		0	0
+option	edge-label	L_n_HR_01_n_HR_02_0	0	edgeLabels.inline	true
+option	edge-label	L_n_HR_01_n_HR_02_0	0	edgeLabels.placement	CENTER
+edge	L_n_HR_02_n_HR_03_0	root	n_HR_02	n_HR_03
+label	edge	L_n_HR_02_n_HR_03_0	0		0	0
+option	edge-label	L_n_HR_02_n_HR_03_0	0	edgeLabels.inline	true
+option	edge-label	L_n_HR_02_n_HR_03_0	0	edgeLabels.placement	CENTER
+edge	L_n_HR_03_n_HR_04_0	root	n_HR_03	n_HR_04
+label	edge	L_n_HR_03_n_HR_04_0	0		0	0
+option	edge-label	L_n_HR_03_n_HR_04_0	0	edgeLabels.inline	true
+option	edge-label	L_n_HR_03_n_HR_04_0	0	edgeLabels.placement	CENTER
+edge	L_n_HR_04_n_HR_05_0	root	n_HR_04	n_HR_05
+label	edge	L_n_HR_04_n_HR_05_0	0		0	0
+option	edge-label	L_n_HR_04_n_HR_05_0	0	edgeLabels.inline	true
+option	edge-label	L_n_HR_04_n_HR_05_0	0	edgeLabels.placement	CENTER
+edge	L_n_HR_05_n_HR_06_0	root	n_HR_05	n_HR_06
+label	edge	L_n_HR_05_n_HR_06_0	0		0	0
+option	edge-label	L_n_HR_05_n_HR_06_0	0	edgeLabels.inline	true
+option	edge-label	L_n_HR_05_n_HR_06_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	176	1376
+place	n_HR_01	root	12	12	152	192
+place	n_HR_02	root	12	244	152	171
+place	n_HR_03	root	12	455	152	192
+place	n_HR_04	root	12	687	152	192
+place	n_HR_05	root	12	919	152	192
+place	n_HR_06	root	12	1151	152	213
+route	L_n_HR_01_n_HR_02_0	root	root
+section	L_n_HR_01_n_HR_02_0	L_n_HR_01_n_HR_02_0_s0	88,204	88,244		n_HR_01	n_HR_02
+place-label	edge	L_n_HR_01_n_HR_02_0	0	0	0	0	0
+route	L_n_HR_02_n_HR_03_0	root	root
+section	L_n_HR_02_n_HR_03_0	L_n_HR_02_n_HR_03_0_s0	88,415	88,455		n_HR_02	n_HR_03
+place-label	edge	L_n_HR_02_n_HR_03_0	0	0	0	0	0
+route	L_n_HR_03_n_HR_04_0	root	root
+section	L_n_HR_03_n_HR_04_0	L_n_HR_03_n_HR_04_0_s0	88,647	88,687		n_HR_03	n_HR_04
+place-label	edge	L_n_HR_03_n_HR_04_0	0	0	0	0	0
+route	L_n_HR_04_n_HR_05_0	root	root
+section	L_n_HR_04_n_HR_05_0	L_n_HR_04_n_HR_05_0_s0	88,879	88,919		n_HR_04	n_HR_05
+place-label	edge	L_n_HR_04_n_HR_05_0	0	0	0	0	0
+route	L_n_HR_05_n_HR_06_0	root	root
+section	L_n_HR_05_n_HR_06_0	L_n_HR_05_n_HR_06_0_s0	88,1111	88,1151		n_HR_05	n_HR_06
+place-label	edge	L_n_HR_05_n_HR_06_0	0	0	0	0	0

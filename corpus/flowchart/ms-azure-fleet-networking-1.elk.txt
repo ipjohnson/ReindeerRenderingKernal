@@ -1,0 +1,292 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 39dff9a7cbc152cd
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Members	root
+option	node	Members		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Members		nodeSize.minimum	(146.484375, 0)
+option	node	Members		spacing.baseValue	24
+option	node	Members		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Members		elk.spacing.edgeEdge	20
+option	node	Members		spacing.nodeNode	50
+option	node	Members		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Members		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Members		elk.layered.mergeEdges	false
+option	node	Members		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Members		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Members		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Members		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Members		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Members		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Members	0	Fleet member clusters	138.484375	19
+node	SVCEXP	Members	152	45
+option	node	SVCEXP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SVC	Members	152	87
+node	PLS	Members	152	87
+option	node	PLS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ILB	Members	152	87
+node	POD	Members	152	66
+node	AzureEdge	root
+option	node	AzureEdge		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AzureEdge		nodeSize.minimum	(120.875, 0)
+option	node	AzureEdge		spacing.baseValue	24
+option	node	AzureEdge		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AzureEdge		elk.spacing.edgeEdge	20
+option	node	AzureEdge		spacing.nodeNode	50
+option	node	AzureEdge		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AzureEdge		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AzureEdge		elk.layered.mergeEdges	false
+option	node	AzureEdge		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AzureEdge		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AzureEdge		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AzureEdge		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AzureEdge		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AzureEdge		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AzureEdge	0	Azure global edge	112.875	19
+node	PROFILE	AzureEdge	152	87
+option	node	PROFILE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ENDPOINT	AzureEdge	152	45
+node	DOMAIN	AzureEdge	152	87
+node	WAF	AzureEdge	152	66
+node	OG	AzureEdge	152	87
+node	ORIGIN	AzureEdge	152	87
+node	MPE	AzureEdge	152	66
+option	node	MPE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Hub	root
+option	node	Hub		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Hub		nodeSize.minimum	(204.109375, 0)
+option	node	Hub		spacing.baseValue	24
+option	node	Hub		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Hub		elk.spacing.edgeEdge	20
+option	node	Hub		spacing.nodeNode	50
+option	node	Hub		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Hub		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Hub		elk.layered.mergeEdges	false
+option	node	Hub		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Hub		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Hub		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Hub		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Hub		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Hub		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Hub	0	Fleet hub cluster - control plane	196.109375	19
+node	GC	Hub	152	66
+node	GW	Hub	152	45
+node	HR	Hub	152	45
+node	RG	Hub	152	45
+node	SI	Hub	152	45
+node	ISE	Hub	165.84375	87
+option	node	ISE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MODEL	Hub	152	108
+node	CTRL	Hub	152	150
+option	node	CTRL		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CLIENT	root	152	45
+option	node	CLIENT		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_GC_GW_0	root	GC	GW
+label	edge	L_GC_GW_0	0		0	0
+option	edge-label	L_GC_GW_0	0	edgeLabels.inline	true
+option	edge-label	L_GC_GW_0	0	edgeLabels.placement	CENTER
+edge	L_GW_HR_0	root	GW	HR
+label	edge	L_GW_HR_0	0		0	0
+option	edge-label	L_GW_HR_0	0	edgeLabels.inline	true
+option	edge-label	L_GW_HR_0	0	edgeLabels.placement	CENTER
+edge	L_RG_HR_0	root	RG	HR
+label	edge	L_RG_HR_0	0	authorizes	64.59375	21
+option	edge-label	L_RG_HR_0	0	edgeLabels.inline	true
+option	edge-label	L_RG_HR_0	0	edgeLabels.placement	CENTER
+edge	L_HR_SI_0	root	HR	SI
+label	edge	L_HR_SI_0	0		0	0
+option	edge-label	L_HR_SI_0	0	edgeLabels.inline	true
+option	edge-label	L_HR_SI_0	0	edgeLabels.placement	CENTER
+edge	L_ISE_SI_0	root	ISE	SI
+label	edge	L_ISE_SI_0	0		0	0
+option	edge-label	L_ISE_SI_0	0	edgeLabels.inline	true
+option	edge-label	L_ISE_SI_0	0	edgeLabels.placement	CENTER
+edge	L_GW_MODEL_0	root	GW	MODEL
+label	edge	L_GW_MODEL_0	0		0	0
+option	edge-label	L_GW_MODEL_0	0	edgeLabels.inline	true
+option	edge-label	L_GW_MODEL_0	0	edgeLabels.placement	CENTER
+edge	L_HR_MODEL_0	root	HR	MODEL
+label	edge	L_HR_MODEL_0	0		0	0
+option	edge-label	L_HR_MODEL_0	0	edgeLabels.inline	true
+option	edge-label	L_HR_MODEL_0	0	edgeLabels.placement	CENTER
+edge	L_SI_MODEL_0	root	SI	MODEL
+label	edge	L_SI_MODEL_0	0		0	0
+option	edge-label	L_SI_MODEL_0	0	edgeLabels.inline	true
+option	edge-label	L_SI_MODEL_0	0	edgeLabels.placement	CENTER
+edge	L_MODEL_CTRL_0	root	MODEL	CTRL
+label	edge	L_MODEL_CTRL_0	0		0	0
+option	edge-label	L_MODEL_CTRL_0	0	edgeLabels.inline	true
+option	edge-label	L_MODEL_CTRL_0	0	edgeLabels.placement	CENTER
+edge	L_PROFILE_ENDPOINT_0	root	PROFILE	ENDPOINT
+label	edge	L_PROFILE_ENDPOINT_0	0		0	0
+option	edge-label	L_PROFILE_ENDPOINT_0	0	edgeLabels.inline	true
+option	edge-label	L_PROFILE_ENDPOINT_0	0	edgeLabels.placement	CENTER
+edge	L_ENDPOINT_DOMAIN_0	root	ENDPOINT	DOMAIN
+label	edge	L_ENDPOINT_DOMAIN_0	0		0	0
+option	edge-label	L_ENDPOINT_DOMAIN_0	0	edgeLabels.inline	true
+option	edge-label	L_ENDPOINT_DOMAIN_0	0	edgeLabels.placement	CENTER
+edge	L_WAF_DOMAIN_0	root	WAF	DOMAIN
+label	edge	L_WAF_DOMAIN_0	0		0	0
+option	edge-label	L_WAF_DOMAIN_0	0	edgeLabels.inline	true
+option	edge-label	L_WAF_DOMAIN_0	0	edgeLabels.placement	CENTER
+edge	L_DOMAIN_OG_0	root	DOMAIN	OG
+label	edge	L_DOMAIN_OG_0	0		0	0
+option	edge-label	L_DOMAIN_OG_0	0	edgeLabels.inline	true
+option	edge-label	L_DOMAIN_OG_0	0	edgeLabels.placement	CENTER
+edge	L_OG_ORIGIN_0	root	OG	ORIGIN
+label	edge	L_OG_ORIGIN_0	0		0	0
+option	edge-label	L_OG_ORIGIN_0	0	edgeLabels.inline	true
+option	edge-label	L_OG_ORIGIN_0	0	edgeLabels.placement	CENTER
+edge	L_ORIGIN_MPE_0	root	ORIGIN	MPE
+label	edge	L_ORIGIN_MPE_0	0		0	0
+option	edge-label	L_ORIGIN_MPE_0	0	edgeLabels.inline	true
+option	edge-label	L_ORIGIN_MPE_0	0	edgeLabels.placement	CENTER
+edge	L_SVCEXP_ISE_0	root	SVCEXP	ISE
+label	edge	L_SVCEXP_ISE_0	0		0	0
+option	edge-label	L_SVCEXP_ISE_0	0	edgeLabels.inline	true
+option	edge-label	L_SVCEXP_ISE_0	0	edgeLabels.placement	CENTER
+edge	L_SVCEXP_SVC_0	root	SVCEXP	SVC
+label	edge	L_SVCEXP_SVC_0	0		0	0
+option	edge-label	L_SVCEXP_SVC_0	0	edgeLabels.inline	true
+option	edge-label	L_SVCEXP_SVC_0	0	edgeLabels.placement	CENTER
+edge	L_SVC_PLS_0	root	SVC	PLS
+label	edge	L_SVC_PLS_0	0		0	0
+option	edge-label	L_SVC_PLS_0	0	edgeLabels.inline	true
+option	edge-label	L_SVC_PLS_0	0	edgeLabels.placement	CENTER
+edge	L_PLS_ILB_0	root	PLS	ILB
+label	edge	L_PLS_ILB_0	0		0	0
+option	edge-label	L_PLS_ILB_0	0	edgeLabels.inline	true
+option	edge-label	L_PLS_ILB_0	0	edgeLabels.placement	CENTER
+edge	L_ILB_POD_0	root	ILB	POD
+label	edge	L_ILB_POD_0	0		0	0
+option	edge-label	L_ILB_POD_0	0	edgeLabels.inline	true
+option	edge-label	L_ILB_POD_0	0	edgeLabels.placement	CENTER
+edge	L_CTRL_PROFILE_0	root	PROFILE	CTRL
+label	edge	L_CTRL_PROFILE_0	0	ARM desired state	115.171875	21
+option	edge-label	L_CTRL_PROFILE_0	0	edgeLabels.inline	true
+option	edge-label	L_CTRL_PROFILE_0	0	edgeLabels.placement	CENTER
+edge	L_MPE_PLS_0	root	MPE	PLS
+label	edge	L_MPE_PLS_0	0		0	0
+option	edge-label	L_MPE_PLS_0	0	edgeLabels.inline	true
+option	edge-label	L_MPE_PLS_0	0	edgeLabels.placement	CENTER
+edge	L_CLIENT_PROFILE_0	root	CLIENT	PROFILE
+label	edge	L_CLIENT_PROFILE_0	0		0	0
+option	edge-label	L_CLIENT_PROFILE_0	0	edgeLabels.inline	true
+option	edge-label	L_CLIENT_PROFILE_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	3711.84375	427.2
+place	Members	root	1426	18.47499999999995	976	211.25
+place-label	node	Members	0	418.7578125	5	138.484375	19
+place	SVCEXP	Members	24	125.00000000000001	152	45
+place	SVC	Members	236	76.25000000000003	152	87
+place	PLS	Members	448	48.000000000000014	152	87
+place	ILB	Members	624	48.000000000000014	152	87
+place	POD	Members	800	58.500000000000014	152	66
+place	AzureEdge	root	214	12	1152	276.29999999999995
+place-label	node	AzureEdge	0	519.5625	5	112.875	19
+place	PROFILE	AzureEdge	24	165.29999999999998	152	87
+place	ENDPOINT	AzureEdge	236	164	152	45
+place	DOMAIN	AzureEdge	448	90.25	152	87
+place	WAF	AzureEdge	236	48	152	66
+place	OG	AzureEdge	624	90.25	152	87
+place	ORIGIN	AzureEdge	800	90.25	152	87
+place	MPE	AzureEdge	976	100.75	152	66
+place	Hub	root	2462	25.09999999999998	1237.84375	390.1
+place-label	node	Hub	0	520.8671875	5	196.109375	19
+place	GC	Hub	24	276.1	152	66
+place	GW	Hub	200	286.6	152	45
+place	HR	Hub	418.921875	185	152	45
+place	RG	Hub	24	181.1	152	45
+place	SI	Hub	637.84375	72.9	152	45
+place	ISE	Hub	412	48	165.84375	87
+place	MODEL	Hub	849.84375	157.39999999999998	152	108
+place	CTRL	Hub	1061.84375	207.75	152	150
+place	CLIENT	root	12	198.29999999999995	152	45
+route	L_GC_GW_0	root	Hub
+section	L_GC_GW_0	L_GC_GW_0_s0	176,309.1	200,309.1		GC	GW
+place-label	edge	L_GC_GW_0	0	0	0	0	0
+route	L_GW_HR_0	root	Hub
+section	L_GW_HR_0	L_GW_HR_0_s0	352,305.2	418.921875,211.4	382,305.2 382,211.4	GW	HR
+place-label	edge	L_GW_HR_0	0	0	0	0	0
+route	L_RG_HR_0	root	Hub
+section	L_RG_HR_0	L_RG_HR_0_s0	176,203.6	418.921875,203.6		RG	HR
+place-label	edge	L_RG_HR_0	0	243.703125	192.6	64.59375	21
+route	L_HR_SI_0	root	Hub
+section	L_HR_SI_0	L_HR_SI_0_s0	570.921875,203.6	637.84375,99.30000000000001	607.84375,203.6 607.84375,99.30000000000001	HR	SI
+place-label	edge	L_HR_SI_0	0	0	0	0	0
+route	L_ISE_SI_0	root	Hub
+section	L_ISE_SI_0	L_ISE_SI_0_s0	577.84375,91.5	637.84375,91.5		ISE	SI
+place-label	edge	L_ISE_SI_0	0	0	0	0	0
+route	L_GW_MODEL_0	root	Hub
+section	L_GW_MODEL_0	L_GW_MODEL_0_s0	352,313	849.84375,232.99999999999997	819.84375,313 819.84375,232.99999999999997	GW	MODEL
+place-label	edge	L_GW_MODEL_0	0	0	0	0	0
+route	L_HR_MODEL_0	root	Hub
+section	L_HR_MODEL_0	L_HR_MODEL_0_s0	570.921875,211.4	849.84375,211.39999999999998		HR	MODEL
+place-label	edge	L_HR_MODEL_0	0	0	0	0	0
+route	L_SI_MODEL_0	root	Hub
+section	L_SI_MODEL_0	L_SI_MODEL_0_s0	789.84375,95.4	849.84375,189.79999999999998	819.84375,95.4 819.84375,189.79999999999998	SI	MODEL
+place-label	edge	L_SI_MODEL_0	0	0	0	0	0
+route	L_MODEL_CTRL_0	root	Hub
+section	L_MODEL_CTRL_0	L_MODEL_CTRL_0_s0	1001.84375,211.39999999999998	1061.84375,261.35	1031.84375,211.39999999999998 1031.84375,261.35	MODEL	CTRL
+place-label	edge	L_MODEL_CTRL_0	0	0	0	0	0
+route	L_PROFILE_ENDPOINT_0	root	AzureEdge
+section	L_PROFILE_ENDPOINT_0	L_PROFILE_ENDPOINT_0_s0	176,197.9	236,186.5	206,197.9 206,186.5	PROFILE	ENDPOINT
+place-label	edge	L_PROFILE_ENDPOINT_0	0	0	0	0	0
+route	L_ENDPOINT_DOMAIN_0	root	AzureEdge
+section	L_ENDPOINT_DOMAIN_0	L_ENDPOINT_DOMAIN_0_s0	388,186.5	448,144.65	418,186.5 418,144.65	ENDPOINT	DOMAIN
+place-label	edge	L_ENDPOINT_DOMAIN_0	0	0	0	0	0
+route	L_WAF_DOMAIN_0	root	AzureEdge
+section	L_WAF_DOMAIN_0	L_WAF_DOMAIN_0_s0	388,81	448,122.85000000000001	418,81 418,122.85000000000001	WAF	DOMAIN
+place-label	edge	L_WAF_DOMAIN_0	0	0	0	0	0
+route	L_DOMAIN_OG_0	root	AzureEdge
+section	L_DOMAIN_OG_0	L_DOMAIN_OG_0_s0	600,133.75	624,133.75		DOMAIN	OG
+place-label	edge	L_DOMAIN_OG_0	0	0	0	0	0
+route	L_OG_ORIGIN_0	root	AzureEdge
+section	L_OG_ORIGIN_0	L_OG_ORIGIN_0_s0	776,133.75	800,133.75		OG	ORIGIN
+place-label	edge	L_OG_ORIGIN_0	0	0	0	0	0
+route	L_ORIGIN_MPE_0	root	AzureEdge
+section	L_ORIGIN_MPE_0	L_ORIGIN_MPE_0_s0	952,133.75	976,133.75		ORIGIN	MPE
+place-label	edge	L_ORIGIN_MPE_0	0	0	0	0	0
+route	L_SVCEXP_ISE_0	root	root
+section	L_SVCEXP_ISE_0	L_SVCEXP_ISE_0_s0	1602,169.87499999999997	2874,116.60000000000001	1632,169.87499999999997 1632,193.725 2412,193.72500000000002 2432,193.72500000000002 2432,116.60000000000002 2452,116.60000000000001	SVCEXP	ISE
+place-label	edge	L_SVCEXP_ISE_0	0	0	0	0	0
+route	L_SVCEXP_SVC_0	root	Members
+section	L_SVCEXP_SVC_0	L_SVCEXP_SVC_0_s0	176,143.60000000000002	236,119.75000000000003	206,143.60000000000002 206,119.75000000000003	SVCEXP	SVC
+place-label	edge	L_SVCEXP_SVC_0	0	0	0	0	0
+route	L_SVC_PLS_0	root	Members
+section	L_SVC_PLS_0	L_SVC_PLS_0_s0	388,119.75000000000003	448,102.40000000000003	418,119.75000000000003 418,102.40000000000003	SVC	PLS
+place-label	edge	L_SVC_PLS_0	0	0	0	0	0
+route	L_PLS_ILB_0	root	Members
+section	L_PLS_ILB_0	L_PLS_ILB_0_s0	600,91.50000000000001	624,91.50000000000001		PLS	ILB
+place-label	edge	L_PLS_ILB_0	0	0	0	0	0
+route	L_ILB_POD_0	root	Members
+section	L_ILB_POD_0	L_ILB_POD_0_s0	776,91.50000000000001	800,91.50000000000001		ILB	POD
+place-label	edge	L_ILB_POD_0	0	0	0	0	0
+route	L_CTRL_PROFILE_0	root	root
+section	L_CTRL_PROFILE_0	L_CTRL_PROFILE_0_s0	390,231.7	3523.84375,329.25	420,231.7 420,238.04999999999998 1376,238.04999999999998 1396,238.04999999999998 1396,302.07500000000005 2432,302.07500000000005 2432,379.20000000000005 2452,379.19999999999993 3493.84375,379.19999999999993 3493.84375,329.25	PROFILE	CTRL
+place-label	edge	L_CTRL_PROFILE_0	0	1856.4140625	291.07499999999993	115.171875	21
+route	L_MPE_PLS_0	root	root
+section	L_MPE_PLS_0	L_MPE_PLS_0_s0	1342,145.75	1874,99.07499999999999	1376,145.75 1396,145.75 1396,81.72499999999998 1416,81.725 1844,81.725 1844,99.07499999999999	MPE	PLS
+place-label	edge	L_MPE_PLS_0	0	0	0	0	0
+route	L_CLIENT_PROFILE_0	root	root
+section	L_CLIENT_PROFILE_0	L_CLIENT_PROFILE_0_s0	164,220.79999999999995	238,220.79999999999995	204,220.79999999999995	CLIENT	PROFILE
+place-label	edge	L_CLIENT_PROFILE_0	0	0	0	0	0

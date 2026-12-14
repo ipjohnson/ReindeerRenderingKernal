@@ -1,0 +1,131 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0ea1f853ca3d0c05
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	External	root
+option	node	External		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	External		nodeSize.minimum	(169.84375, 0)
+option	node	External		spacing.baseValue	24
+option	node	External		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	External		elk.spacing.edgeEdge	20
+option	node	External		spacing.nodeNode	50
+option	node	External		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	External		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	External		elk.layered.mergeEdges	false
+option	node	External		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	External		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	External		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	External		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	External		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	External		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	External	0	External (C / Python / OS)	161.84375	19
+node	E1	External	152	66
+option	node	E1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Unsafe	root
+option	node	Unsafe		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Unsafe		nodeSize.minimum	(201.765625, 0)
+option	node	Unsafe		spacing.baseValue	24
+option	node	Unsafe		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Unsafe		elk.spacing.edgeEdge	20
+option	node	Unsafe		spacing.nodeNode	50
+option	node	Unsafe		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Unsafe		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Unsafe		elk.layered.mergeEdges	false
+option	node	Unsafe		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Unsafe		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Unsafe		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Unsafe		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Unsafe		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Unsafe		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Unsafe	0	unsafe block (minimal, audited)	193.765625	19
+node	U1	Unsafe	152	66
+option	node	U1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	U2	Unsafe	152	66
+option	node	U2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Safe	root
+option	node	Safe		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Safe		nodeSize.minimum	(160.53125, 0)
+option	node	Safe		spacing.baseValue	24
+option	node	Safe		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Safe		elk.spacing.edgeEdge	20
+option	node	Safe		spacing.nodeNode	50
+option	node	Safe		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Safe		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Safe		elk.layered.mergeEdges	false
+option	node	Safe		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Safe		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Safe		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Safe		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Safe		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Safe		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Safe	0	Safe Rust (99% of code)	152.53125	19
+node	S1	Safe	152	66
+node	S2	Safe	152	87
+option	node	S2		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_S1_S2_0	root	S1	S2
+label	edge	L_S1_S2_0	0		0	0
+option	edge-label	L_S1_S2_0	0	edgeLabels.inline	true
+option	edge-label	L_S1_S2_0	0	edgeLabels.placement	CENTER
+edge	L_S2_U1_0	root	S2	U1
+label	edge	L_S2_U1_0	0		0	0
+option	edge-label	L_S2_U1_0	0	edgeLabels.inline	true
+option	edge-label	L_S2_U1_0	0	edgeLabels.placement	CENTER
+edge	L_S2_U2_0	root	S2	U2
+label	edge	L_S2_U2_0	0		0	0
+option	edge-label	L_S2_U2_0	0	edgeLabels.inline	true
+option	edge-label	L_S2_U2_0	0	edgeLabels.placement	CENTER
+edge	L_U1_E1_0	root	U1	E1
+label	edge	L_U1_E1_0	0		0	0
+option	edge-label	L_U1_E1_0	0	edgeLabels.inline	true
+option	edge-label	L_U1_E1_0	0	edgeLabels.placement	CENTER
+edge	L_U2_E1_0	root	U2	E1
+label	edge	L_U2_E1_0	0		0	0
+option	edge-label	L_U2_E1_0	0	edgeLabels.inline	true
+option	edge-label	L_U2_E1_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	426	768.609375
+place	External	root	113.00000000000003	584.765625	200	171.84375
+place-label	node	External	0	19.078125	5	161.84375	19
+place	E1	External	24	48	152	66
+place	Unsafe	root	12	321	402	203.765625
+place-label	node	Unsafe	0	104.1171875	5	193.765625	19
+place	U1	Unsafe	24	48	152	66
+place	U2	Unsafe	226	48	152	66
+place	Safe	root	113.00000000000003	12	200	249
+place-label	node	Safe	0	23.734375	5	152.53125	19
+place	S1	Safe	24	48	152	66
+place	S2	Safe	24	138	152	87
+route	L_S1_S2_0	root	Safe
+section	L_S1_S2_0	L_S1_S2_0_s0	99.99999999999999,114	99.99999999999999,138		S1	S2
+place-label	edge	L_S1_S2_0	0	0	0	0	0
+route	L_S2_U1_0	root	root
+section	L_S2_U1_0	L_S2_U1_0_s0	191.26666666666668,237	111.99999999999999,369	191.26666666666668,271 191.26666666666668,291 111.99999999999999,291 111.99999999999999,311	S2	U1
+place-label	edge	L_S2_U1_0	0	0	0	0	0
+route	L_S2_U2_0	root	root
+section	L_S2_U2_0	L_S2_U2_0_s0	234.73333333333335,237	314,369	234.73333333333335,271 234.73333333333335,291 314,291 314,311	S2	U2
+place-label	edge	L_S2_U2_0	0	0	0	0	0
+route	L_U1_E1_0	root	root
+section	L_U1_E1_0	L_U1_E1_0_s0	111.99999999999999,435	191.26666666666668,632.765625	111.99999999999999,534.765625 111.99999999999999,554.765625 191.26666666666668,554.765625 191.26666666666668,574.765625	U1	E1
+place-label	edge	L_U1_E1_0	0	0	0	0	0
+route	L_U2_E1_0	root	root
+section	L_U2_E1_0	L_U2_E1_0_s0	314,435	234.73333333333335,632.765625	314,534.765625 314,554.765625 234.73333333333335,554.765625 234.73333333333335,574.765625	U2	E1
+place-label	edge	L_U2_E1_0	0	0	0	0	0

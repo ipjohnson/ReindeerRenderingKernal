@@ -1,0 +1,113 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d1f27c3b15405d73
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	U	root	152	45
+node	C	root	152	45
+node	AS	root	152	66
+node	AGW	root	152	66
+node	APIM	root	152	45
+node	DIR	root	152	45
+node	B	root	152	66
+node	KV	root	152	45
+node	EH	root	152	45
+edge	L_U_C_0	root	U	C
+label	edge	L_U_C_0	0		0	0
+option	edge-label	L_U_C_0	0	edgeLabels.inline	true
+option	edge-label	L_U_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_AS_0	root	C	AS
+label	edge	L_C_AS_0	0	OAuth sign-in	84.828125	21
+option	edge-label	L_C_AS_0	0	edgeLabels.inline	true
+option	edge-label	L_C_AS_0	0	edgeLabels.placement	CENTER
+edge	L_AS_C_0	root	AS	C
+label	edge	L_AS_C_0	0	access token: aud, scp, tenant_id	200	42
+option	edge-label	L_AS_C_0	0	edgeLabels.inline	true
+option	edge-label	L_AS_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_AGW_0	root	C	AGW
+label	edge	L_C_AGW_0	0	Bearer token	80.171875	21
+option	edge-label	L_C_AGW_0	0	edgeLabels.inline	true
+option	edge-label	L_C_AGW_0	0	edgeLabels.placement	CENTER
+edge	L_AGW_APIM_0	root	AGW	APIM
+label	edge	L_AGW_APIM_0	0		0	0
+option	edge-label	L_AGW_APIM_0	0	edgeLabels.inline	true
+option	edge-label	L_AGW_APIM_0	0	edgeLabels.placement	CENTER
+edge	L_APIM_APIM_0	root	APIM	APIM
+label	edge	L_APIM_APIM_0	0	validate token, derive tenant	175.125	21
+option	edge-label	L_APIM_APIM_0	0	edgeLabels.inline	true
+option	edge-label	L_APIM_APIM_0	0	edgeLabels.placement	CENTER
+edge	L_APIM_DIR_0	root	APIM	DIR
+label	edge	L_APIM_DIR_0	0	managed identity	106.640625	21
+option	edge-label	L_APIM_DIR_0	0	edgeLabels.inline	true
+option	edge-label	L_APIM_DIR_0	0	edgeLabels.placement	CENTER
+edge	L_APIM_B_0	root	APIM	B
+label	edge	L_APIM_B_0	0	managed identity, gateway tenant header	200	42
+option	edge-label	L_APIM_B_0	0	edgeLabels.inline	true
+option	edge-label	L_APIM_B_0	0	edgeLabels.placement	CENTER
+edge	L_APIM_KV_0	root	APIM	KV
+label	edge	L_APIM_KV_0	0	managed identity	106.640625	21
+option	edge-label	L_APIM_KV_0	0	edgeLabels.inline	true
+option	edge-label	L_APIM_KV_0	0	edgeLabels.placement	CENTER
+edge	L_APIM_EH_0	root	APIM	EH
+label	edge	L_APIM_EH_0	0	audit event	68.5	21
+option	edge-label	L_APIM_EH_0	0	edgeLabels.inline	true
+option	edge-label	L_APIM_EH_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1467.125	345
+place	U	root	12	69.83333333333337	152	45
+place	C	root	204	69.83333333333337	152	45
+place	AS	root	636	33.08333333333337	152	66
+place	AGW	root	636	144.75000000000003	152	66
+place	APIM	root	839.5625	155.25000000000003	152	45
+place	DIR	root	1303.125	12	152	45
+place	B	root	1303.125	97.00000000000003	152	66
+place	KV	root	1303.125	203.00000000000003	152	45
+place	EH	root	1303.125	288	152	45
+route	L_U_C_0	root	root
+section	L_U_C_0	L_U_C_0_s0	164,92.33333333333337	204,92.33333333333337		U	C
+place-label	edge	L_U_C_0	0	0	0	0	0
+route	L_C_AS_0	root	root
+section	L_C_AS_0	L_C_AS_0_s0	356,86.08333333333337	636,58.416666666666714	376,86.08333333333337 376,39.83333333333337 616,39.83333333333337 616,58.416666666666714	C	AS
+place-label	edge	L_C_AS_0	0	453.5859375	28.83333333333337	84.828125	21
+route	L_AS_C_0	root	root
+section	L_AS_C_0	L_AS_C_0_s0	636,73.75000000000003	356,92.33333333333337	616,73.75000000000003 616,92.33333333333337	AS	C
+place-label	edge	L_AS_C_0	0	396	70.83333333333337	200	42
+route	L_C_AGW_0	root	root
+section	L_C_AGW_0	L_C_AGW_0_s0	356,98.58333333333337	636,177.75000000000003	376,98.58333333333337 376,177.75000000000003	C	AGW
+place-label	edge	L_C_AGW_0	0	455.9140625	166.75000000000003	80.171875	21
+route	L_AGW_APIM_0	root	root
+section	L_AGW_APIM_0	L_AGW_APIM_0_s0	788,177.75000000000003	839.5625,177.75000000000003		AGW	APIM
+place-label	edge	L_AGW_APIM_0	0	0	0	0	0
+route	L_APIM_APIM_0	root	root
+section	L_APIM_APIM_0	L_APIM_APIM_0_s0	894.2291666666666,155.25000000000003	936.8958333333334,155.25000000000003	894.2291666666666,135.25000000000003 936.8958333333334,135.25000000000003	APIM	APIM
+place-label	edge	L_APIM_APIM_0	0	828	110.25000000000003	175.125	21
+route	L_APIM_DIR_0	root	root
+section	L_APIM_DIR_0	L_APIM_DIR_0_s0	991.5625,170.25000000000003	1303.125,34.5	1023.125,170.25000000000003 1023.125,34.50000000000003	APIM	DIR
+place-label	edge	L_APIM_DIR_0	0	1109.8046875	23.50000000000003	106.640625	21
+route	L_APIM_B_0	root	root
+section	L_APIM_B_0	L_APIM_B_0_s0	991.5625,175.25000000000003	1303.125,130.00000000000003	1043.125,175.25000000000003 1043.125,130.00000000000003	APIM	B
+place-label	edge	L_APIM_B_0	0	1063.125	108.50000000000003	200	42
+route	L_APIM_KV_0	root	root
+section	L_APIM_KV_0	L_APIM_KV_0_s0	991.5625,180.25000000000003	1303.125,225.50000000000003	1043.125,180.25000000000003 1043.125,225.50000000000003	APIM	KV
+place-label	edge	L_APIM_KV_0	0	1109.8046875	214.50000000000003	106.640625	21
+route	L_APIM_EH_0	root	root
+section	L_APIM_EH_0	L_APIM_EH_0_s0	991.5625,185.25000000000003	1303.125,310.5	1023.125,185.25000000000003 1023.125,310.5	APIM	EH
+place-label	edge	L_APIM_EH_0	0	1128.875	299.5	68.5	21

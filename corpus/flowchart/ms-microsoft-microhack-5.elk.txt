@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source aa4f996c98ff452d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	TX	root	152	66
+node	AGENT	root	152	66
+node	IQ	root	152	66
+node	GLOBAL	root	152	66
+node	INTERNAL	root	152	45
+node	ORIGIN	root	152	66
+node	DEST	root	152	66
+edge	L_TX_AGENT_0	root	TX	AGENT
+label	edge	L_TX_AGENT_0	0		0	0
+option	edge-label	L_TX_AGENT_0	0	edgeLabels.inline	true
+option	edge-label	L_TX_AGENT_0	0	edgeLabels.placement	CENTER
+edge	L_AGENT_IQ_0	root	AGENT	IQ
+label	edge	L_AGENT_IQ_0	0		0	0
+option	edge-label	L_AGENT_IQ_0	0	edgeLabels.inline	true
+option	edge-label	L_AGENT_IQ_0	0	edgeLabels.placement	CENTER
+edge	L_IQ_GLOBAL_0	root	IQ	GLOBAL
+label	edge	L_IQ_GLOBAL_0	0		0	0
+option	edge-label	L_IQ_GLOBAL_0	0	edgeLabels.inline	true
+option	edge-label	L_IQ_GLOBAL_0	0	edgeLabels.placement	CENTER
+edge	L_IQ_INTERNAL_0	root	IQ	INTERNAL
+label	edge	L_IQ_INTERNAL_0	0		0	0
+option	edge-label	L_IQ_INTERNAL_0	0	edgeLabels.inline	true
+option	edge-label	L_IQ_INTERNAL_0	0	edgeLabels.placement	CENTER
+edge	L_IQ_ORIGIN_0	root	IQ	ORIGIN
+label	edge	L_IQ_ORIGIN_0	0		0	0
+option	edge-label	L_IQ_ORIGIN_0	0	edgeLabels.inline	true
+option	edge-label	L_IQ_ORIGIN_0	0	edgeLabels.placement	CENTER
+edge	L_IQ_DEST_0	root	IQ	DEST
+label	edge	L_IQ_DEST_0	0		0	0
+option	edge-label	L_IQ_DEST_0	0	edgeLabels.inline	true
+option	edge-label	L_IQ_DEST_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	772	387
+place	TX	root	12	155.25	152	66
+place	AGENT	root	204	155.25	152	66
+place	IQ	root	396	155.25	152	66
+place	GLOBAL	root	608	12	152	66
+place	INTERNAL	root	608	118	152	45
+place	ORIGIN	root	608	203	152	66
+place	DEST	root	608	309	152	66
+route	L_TX_AGENT_0	root	root
+section	L_TX_AGENT_0	L_TX_AGENT_0_s0	164,188.25	204,188.25		TX	AGENT
+place-label	edge	L_TX_AGENT_0	0	0	0	0	0
+route	L_AGENT_IQ_0	root	root
+section	L_AGENT_IQ_0	L_AGENT_IQ_0_s0	356,188.25	396,188.25		AGENT	IQ
+place-label	edge	L_AGENT_IQ_0	0	0	0	0	0
+route	L_IQ_GLOBAL_0	root	root
+section	L_IQ_GLOBAL_0	L_IQ_GLOBAL_0_s0	548,174.45	608,45	568,174.45 568,45	IQ	GLOBAL
+place-label	edge	L_IQ_GLOBAL_0	0	0	0	0	0
+route	L_IQ_INTERNAL_0	root	root
+section	L_IQ_INTERNAL_0	L_IQ_INTERNAL_0_s0	548,183.65	608,140.5	588,183.65 588,140.5	IQ	INTERNAL
+place-label	edge	L_IQ_INTERNAL_0	0	0	0	0	0
+route	L_IQ_ORIGIN_0	root	root
+section	L_IQ_ORIGIN_0	L_IQ_ORIGIN_0_s0	548,192.85	608,236	588,192.85 588,236	IQ	ORIGIN
+place-label	edge	L_IQ_ORIGIN_0	0	0	0	0	0
+route	L_IQ_DEST_0	root	root
+section	L_IQ_DEST_0	L_IQ_DEST_0_s0	548,202.05	608,342	568,202.05 568,342	IQ	DEST
+place-label	edge	L_IQ_DEST_0	0	0	0	0	0

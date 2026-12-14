@@ -1,0 +1,124 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 7859e3b3faf7eaa0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	userMessage	root	152	66
+node	orchestrator	root	152	66
+node	knowledgeAgent	root	152	66
+node	productAgent	root	152	66
+node	analyticsAgent	root	152	66
+node	retrieval	root	152	66
+node	customerRetrieval	root	152	87
+node	analyticsTool	root	152	66
+node	policy	root	152	45
+node	response	root	152	66
+node	remoteAgent	root	152	66
+edge	L_userMessage_orchestrator_0	root	userMessage	orchestrator
+label	edge	L_userMessage_orchestrator_0	0		0	0
+option	edge-label	L_userMessage_orchestrator_0	0	edgeLabels.inline	true
+option	edge-label	L_userMessage_orchestrator_0	0	edgeLabels.placement	CENTER
+edge	L_orchestrator_knowledgeAgent_0	root	orchestrator	knowledgeAgent
+label	edge	L_orchestrator_knowledgeAgent_0	0		0	0
+option	edge-label	L_orchestrator_knowledgeAgent_0	0	edgeLabels.inline	true
+option	edge-label	L_orchestrator_knowledgeAgent_0	0	edgeLabels.placement	CENTER
+edge	L_orchestrator_productAgent_0	root	orchestrator	productAgent
+label	edge	L_orchestrator_productAgent_0	0		0	0
+option	edge-label	L_orchestrator_productAgent_0	0	edgeLabels.inline	true
+option	edge-label	L_orchestrator_productAgent_0	0	edgeLabels.placement	CENTER
+edge	L_orchestrator_analyticsAgent_0	root	orchestrator	analyticsAgent
+label	edge	L_orchestrator_analyticsAgent_0	0		0	0
+option	edge-label	L_orchestrator_analyticsAgent_0	0	edgeLabels.inline	true
+option	edge-label	L_orchestrator_analyticsAgent_0	0	edgeLabels.placement	CENTER
+edge	L_knowledgeAgent_retrieval_0	root	knowledgeAgent	retrieval
+label	edge	L_knowledgeAgent_retrieval_0	0		0	0
+option	edge-label	L_knowledgeAgent_retrieval_0	0	edgeLabels.inline	true
+option	edge-label	L_knowledgeAgent_retrieval_0	0	edgeLabels.placement	CENTER
+edge	L_productAgent_customerRetrieval_0	root	productAgent	customerRetrieval
+label	edge	L_productAgent_customerRetrieval_0	0		0	0
+option	edge-label	L_productAgent_customerRetrieval_0	0	edgeLabels.inline	true
+option	edge-label	L_productAgent_customerRetrieval_0	0	edgeLabels.placement	CENTER
+edge	L_analyticsAgent_analyticsTool_0	root	analyticsAgent	analyticsTool
+label	edge	L_analyticsAgent_analyticsTool_0	0		0	0
+option	edge-label	L_analyticsAgent_analyticsTool_0	0	edgeLabels.inline	true
+option	edge-label	L_analyticsAgent_analyticsTool_0	0	edgeLabels.placement	CENTER
+edge	L_orchestrator_policy_0	root	orchestrator	policy
+label	edge	L_orchestrator_policy_0	0		0	0
+option	edge-label	L_orchestrator_policy_0	0	edgeLabels.inline	true
+option	edge-label	L_orchestrator_policy_0	0	edgeLabels.placement	CENTER
+edge	L_policy_orchestrator_0	root	policy	orchestrator
+label	edge	L_policy_orchestrator_0	0		0	0
+option	edge-label	L_policy_orchestrator_0	0	edgeLabels.inline	true
+option	edge-label	L_policy_orchestrator_0	0	edgeLabels.placement	CENTER
+edge	L_orchestrator_response_0	root	orchestrator	response
+label	edge	L_orchestrator_response_0	0		0	0
+option	edge-label	L_orchestrator_response_0	0	edgeLabels.inline	true
+option	edge-label	L_orchestrator_response_0	0	edgeLabels.placement	CENTER
+edge	L_remoteAgent_orchestrator_0	root	remoteAgent	orchestrator
+label	edge	L_remoteAgent_orchestrator_0	0	versioned authenticated contract only when justified	200	42
+option	edge-label	L_remoteAgent_orchestrator_0	0	edgeLabels.inline	true
+option	edge-label	L_remoteAgent_orchestrator_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1032	514
+place	userMessage	root	252	338.79761904761904	152	66
+place	orchestrator	root	444	291.54761904761904	152	66
+place	knowledgeAgent	root	676	12	152	66
+place	productAgent	root	676	128.5	152	66
+place	analyticsAgent	root	676	245	152	66
+place	retrieval	root	868	12	152	66
+place	customerRetrieval	root	868	118	152	87
+place	analyticsTool	root	868	245	152	66
+place	policy	root	676	351	152	45
+place	response	root	676	436	152	66
+place	remoteAgent	root	12	244.29761904761904	152	66
+route	L_userMessage_orchestrator_0	root	root
+section	L_userMessage_orchestrator_0	L_userMessage_orchestrator_0_s0	404,371.79761904761904	444,332.2142857142857	424,371.79761904761904 424,332.2142857142857	userMessage	orchestrator
+place-label	edge	L_userMessage_orchestrator_0	0	0	0	0	0
+route	L_orchestrator_knowledgeAgent_0	root	root
+section	L_orchestrator_knowledgeAgent_0	L_orchestrator_knowledgeAgent_0_s0	596,308.1190476190476	676,45	616,308.1190476190476 616,45	orchestrator	knowledgeAgent
+place-label	edge	L_orchestrator_knowledgeAgent_0	0	0	0	0	0
+route	L_orchestrator_productAgent_0	root	root
+section	L_orchestrator_productAgent_0	L_orchestrator_productAgent_0_s0	596,314.69047619047615	676,161.5	636,314.69047619047615 636,161.5	orchestrator	productAgent
+place-label	edge	L_orchestrator_productAgent_0	0	0	0	0	0
+route	L_orchestrator_analyticsAgent_0	root	root
+section	L_orchestrator_analyticsAgent_0	L_orchestrator_analyticsAgent_0_s0	596,321.26190476190476	676,278	656,321.26190476190476 656,278	orchestrator	analyticsAgent
+place-label	edge	L_orchestrator_analyticsAgent_0	0	0	0	0	0
+route	L_knowledgeAgent_retrieval_0	root	root
+section	L_knowledgeAgent_retrieval_0	L_knowledgeAgent_retrieval_0_s0	828,45	868,45		knowledgeAgent	retrieval
+place-label	edge	L_knowledgeAgent_retrieval_0	0	0	0	0	0
+route	L_productAgent_customerRetrieval_0	root	root
+section	L_productAgent_customerRetrieval_0	L_productAgent_customerRetrieval_0_s0	828,161.5	868,161.5		productAgent	customerRetrieval
+place-label	edge	L_productAgent_customerRetrieval_0	0	0	0	0	0
+route	L_analyticsAgent_analyticsTool_0	root	root
+section	L_analyticsAgent_analyticsTool_0	L_analyticsAgent_analyticsTool_0_s0	828,278	868,278		analyticsAgent	analyticsTool
+place-label	edge	L_analyticsAgent_analyticsTool_0	0	0	0	0	0
+route	L_orchestrator_policy_0	root	root
+section	L_orchestrator_policy_0	L_orchestrator_policy_0_s0	596,327.8333333333333	676,369.3333333333333	656,327.8333333333333 656,369.3333333333333	orchestrator	policy
+place-label	edge	L_orchestrator_policy_0	0	0	0	0	0
+route	L_policy_orchestrator_0	root	root
+section	L_policy_orchestrator_0	L_policy_orchestrator_0_s0	676,377.6666666666667	596,334.40476190476187	636,377.6666666666667 636,334.40476190476187	policy	orchestrator
+place-label	edge	L_policy_orchestrator_0	0	0	0	0	0
+route	L_orchestrator_response_0	root	root
+section	L_orchestrator_response_0	L_orchestrator_response_0_s0	596,340.9761904761905	676,469	616,340.9761904761905 616,469	orchestrator	response
+place-label	edge	L_orchestrator_response_0	0	0	0	0	0
+route	L_remoteAgent_orchestrator_0	root	root
+section	L_remoteAgent_orchestrator_0	L_remoteAgent_orchestrator_0_s0	164,277.29761904761904	444,316.88095238095235	424,277.29761904761904 424,316.88095238095235	remoteAgent	orchestrator
+place-label	edge	L_remoteAgent_orchestrator_0	0	204	255.79761904761904	200	42

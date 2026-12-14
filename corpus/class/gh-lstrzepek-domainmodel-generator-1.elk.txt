@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e84c4ead2703e9d9
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Sale	root	190.546875	114
+node	Customer	root	253.1796875	219
+node	Address	root	138.015625	135
+node	CustomerType	root	140.5859375	156
+node	ContactDetails	root	122.03125	81
+edge	id_Sale_Customer_1	root	Sale	Customer
+label	edge	id_Sale_Customer_1	0		0	0
+option	edge-label	id_Sale_Customer_1	0	edgeLabels.inline	true
+option	edge-label	id_Sale_Customer_1	0	edgeLabels.placement	CENTER
+edge	id_Customer_ContactDetails_2	root	Customer	ContactDetails
+label	edge	id_Customer_ContactDetails_2	0		0	0
+option	edge-label	id_Customer_ContactDetails_2	0	edgeLabels.inline	true
+option	edge-label	id_Customer_ContactDetails_2	0	edgeLabels.placement	CENTER
+edge	id_Customer_Address_3	root	Customer	Address
+label	edge	id_Customer_Address_3	0		0	0
+option	edge-label	id_Customer_Address_3	0	edgeLabels.inline	true
+option	edge-label	id_Customer_Address_3	0	edgeLabels.placement	CENTER
+edge	id_Customer_CustomerType_4	root	Customer	CustomerType
+label	edge	id_Customer_CustomerType_4	0		0	0
+option	edge-label	id_Customer_CustomerType_4	0	edgeLabels.inline	true
+option	edge-label	id_Customer_CustomerType_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	504.6328125	593
+place	Sale	root	147.765625	12	190.546875	114
+place	Customer	root	116.44921875	166	253.1796875	219
+place	Address	root	174.03125	425	138.015625	135
+place	CustomerType	root	352.046875	425	140.5859375	156
+place	ContactDetails	root	12	425	122.03125	81
+route	id_Sale_Customer_1	root	root
+section	id_Sale_Customer_1	id_Sale_Customer_1_s0	243.0390625,126	243.0390625,166		Sale	Customer
+place-label	edge	id_Sale_Customer_1	0	0	0	0	0
+route	id_Customer_ContactDetails_2	root	root
+section	id_Customer_ContactDetails_2	id_Customer_ContactDetails_2_s0	184.744140625,385	73.015625,425	184.744140625,405 73.015625,405	Customer	ContactDetails
+place-label	edge	id_Customer_ContactDetails_2	0	0	0	0	0
+route	id_Customer_Address_3	root	root
+section	id_Customer_Address_3	id_Customer_Address_3_s0	243.0390625,385	243.0390625,425		Customer	Address
+place-label	edge	id_Customer_Address_3	0	0	0	0	0
+route	id_Customer_CustomerType_4	root	root
+section	id_Customer_CustomerType_4	id_Customer_CustomerType_4_s0	301.333984375,385	422.33984375,425	301.333984375,405 422.33984375,405	Customer	CustomerType
+place-label	edge	id_Customer_CustomerType_4	0	0	0	0	0

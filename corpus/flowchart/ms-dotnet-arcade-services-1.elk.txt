@@ -1,0 +1,176 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 282717b46b5fc15e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Legend	root
+option	node	Legend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Legend		nodeSize.minimum	(54.71875, 0)
+option	node	Legend		spacing.baseValue	24
+option	node	Legend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Legend		elk.spacing.edgeEdge	20
+option	node	Legend		spacing.nodeNode	50
+option	node	Legend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Legend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Legend		elk.layered.mergeEdges	false
+option	node	Legend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Legend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Legend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Legend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Legend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Legend	0	Legend	46.71875	19
+node	MaestroAction	Legend	150	51
+node	ExternalImpulse	Legend	150	51
+node	EndOfFlow	Legend	104.3790512084961	104.3790512084961
+node	SubscriptionTrigger	root	150	72
+node	Exist	root	192	192
+node	State	root	192	192
+node	PolicyState	root	213	213
+node	Create	root	150	51
+node	CleanUp	root	102.03750610351562	102.03750610351562
+node	TagPeople	root	150	51
+node	UpdatePR	root	150	72
+node	MergePR	root	150	51
+node	UpdateLastBuild	root	153.84759521484375	153.84759521484375
+node	Timer	root	150	51
+edge	L_Exist_State_0	root	Exist	State
+label	edge	L_Exist_State_0	0	Yes	22.84375	21
+option	edge-label	L_Exist_State_0	0	edgeLabels.inline	true
+option	edge-label	L_Exist_State_0	0	edgeLabels.placement	CENTER
+edge	L_Exist_Create_0	root	Exist	Create
+label	edge	L_Exist_Create_0	0	No	17.90625	21
+option	edge-label	L_Exist_Create_0	0	edgeLabels.inline	true
+option	edge-label	L_Exist_Create_0	0	edgeLabels.placement	CENTER
+edge	L_SubscriptionTrigger_Exist_0	root	SubscriptionTrigger	Exist
+label	edge	L_SubscriptionTrigger_Exist_0	0		0	0
+option	edge-label	L_SubscriptionTrigger_Exist_0	0	edgeLabels.inline	true
+option	edge-label	L_SubscriptionTrigger_Exist_0	0	edgeLabels.placement	CENTER
+edge	L_State_PolicyState_0	root	State	PolicyState
+label	edge	L_State_PolicyState_0	0	🟢 Open	56.140625	21
+option	edge-label	L_State_PolicyState_0	0	edgeLabels.inline	true
+option	edge-label	L_State_PolicyState_0	0	edgeLabels.placement	CENTER
+edge	L_State_UpdateLastBuild_0	root	State	UpdateLastBuild
+label	edge	L_State_UpdateLastBuild_0	0	🟣 Merged	69.359375	21
+option	edge-label	L_State_UpdateLastBuild_0	0	edgeLabels.inline	true
+option	edge-label	L_State_UpdateLastBuild_0	0	edgeLabels.placement	CENTER
+edge	L_State_CleanUp_0	root	State	CleanUp
+label	edge	L_State_CleanUp_0	0	🔴 Closed	65.46875	21
+option	edge-label	L_State_CleanUp_0	0	edgeLabels.inline	true
+option	edge-label	L_State_CleanUp_0	0	edgeLabels.placement	CENTER
+edge	L_PolicyState_MergePR_0	root	PolicyState	MergePR
+label	edge	L_PolicyState_MergePR_0	0	✅ Everything green	127.734375	21
+option	edge-label	L_PolicyState_MergePR_0	0	edgeLabels.inline	true
+option	edge-label	L_PolicyState_MergePR_0	0	edgeLabels.placement	CENTER
+edge	L_MergePR_UpdateLastBuild_0	root	MergePR	UpdateLastBuild
+label	edge	L_MergePR_UpdateLastBuild_0	0		0	0
+option	edge-label	L_MergePR_UpdateLastBuild_0	0	edgeLabels.inline	true
+option	edge-label	L_MergePR_UpdateLastBuild_0	0	edgeLabels.placement	CENTER
+edge	L_PolicyState_TagPeople_0	root	PolicyState	TagPeople
+label	edge	L_PolicyState_TagPeople_0	0	❌ Failed checks	107.484375	21
+option	edge-label	L_PolicyState_TagPeople_0	0	edgeLabels.inline	true
+option	edge-label	L_PolicyState_TagPeople_0	0	edgeLabels.placement	CENTER
+edge	L_TagPeople_UpdatePR_0	root	TagPeople	UpdatePR
+label	edge	L_TagPeople_UpdatePR_0	0		0	0
+option	edge-label	L_TagPeople_UpdatePR_0	0	edgeLabels.inline	true
+option	edge-label	L_TagPeople_UpdatePR_0	0	edgeLabels.placement	CENTER
+edge	L_PolicyState_Timer_0	root	PolicyState	Timer
+label	edge	L_PolicyState_Timer_0	0	⏳ Pending policies	123.859375	21
+option	edge-label	L_PolicyState_Timer_0	0	edgeLabels.inline	true
+option	edge-label	L_PolicyState_Timer_0	0	edgeLabels.placement	CENTER
+edge	L_PolicyState_UpdatePR_0	root	PolicyState	UpdatePR
+label	edge	L_PolicyState_UpdatePR_0	0	❌ Conflict	68.578125	21
+option	edge-label	L_PolicyState_UpdatePR_0	0	edgeLabels.inline	true
+option	edge-label	L_PolicyState_UpdatePR_0	0	edgeLabels.placement	CENTER
+edge	L_Timer_State_0	root	Timer	State
+label	edge	L_Timer_State_0	0	Check PR	63.03125	21
+option	edge-label	L_Timer_State_0	0	edgeLabels.inline	true
+option	edge-label	L_Timer_State_0	0	edgeLabels.placement	CENTER
+edge	L_Create_Timer_0	root	Create	Timer
+label	edge	L_Create_Timer_0	0	Set timer	56.015625	21
+option	edge-label	L_Create_Timer_0	0	edgeLabels.inline	true
+option	edge-label	L_Create_Timer_0	0	edgeLabels.placement	CENTER
+edge	L_UpdatePR_Timer_0	root	UpdatePR	Timer
+label	edge	L_UpdatePR_Timer_0	0	Set timer	56.015625	21
+option	edge-label	L_UpdatePR_Timer_0	0	edgeLabels.inline	true
+option	edge-label	L_UpdatePR_Timer_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	931.8134292602539	1617.2266464233398
+place	Legend	root	12	12	552.3790512084961	176.3790512084961
+place-label	node	Legend	0	252.83015060424805	5	46.71875	19
+place	MaestroAction	Legend	178.3790512084961	74.68952560424805	150	51
+place	ExternalImpulse	Legend	378.3790512084961	74.68952560424805	150	51
+place	EndOfFlow	Legend	24	48	104.3790512084961	104.3790512084961
+place	SubscriptionTrigger	root	604.3790512084961	116.3790512084961	150	72
+place	Exist	root	583.3790512084961	228.3790512084961	192	192
+place	State	root	477.8790512084961	521.3790512084961	192	192
+place	PolicyState	root	368.6196746826172	834.3790512084961	213	213
+place	Create	root	769.8134292602539	591.8790512084961	150	51
+place	CleanUp	root	621.6196746826172	834.3790512084961	102.03750610351562	102.03750610351562
+place	TagPeople	root	346.1274871826172	1168.379051208496	150	51
+place	UpdatePR	root	400.1196746826172	1286.6615829467773	150	72
+place	MergePR	root	156.1274871826172	1168.379051208496	150	51
+place	UpdateLastBuild	root	106.20368957519543	1259.379051208496	153.84759521484375	153.84759521484375
+place	Timer	root	596.9623845418295	1554.2266464233398	150	51
+route	L_Exist_State_0	root	root
+section	L_Exist_State_0	L_Exist_State_0_s0	650.7123845418295,420.3790512084961	573.8790512084961,521.3790512084961	650.7123845418295,440.3790512084961 573.8790512084961,440.3790512084961	Exist	State
+place-label	edge	L_Exist_State_0	0	562.3790512084961	460.3790512084961	22.84375	21
+route	L_Exist_Create_0	root	root
+section	L_Exist_Create_0	L_Exist_Create_0_s0	708.0457178751628,420.3790512084961	844.8134292602539,591.8790512084961	708.0457178751628,440.3790512084961 844.8134292602539,440.3790512084961	Exist	Create
+place-label	edge	L_Exist_Create_0	0	835.8134292602539	460.3790512084961	17.90625	21
+route	L_SubscriptionTrigger_Exist_0	root	root
+section	L_SubscriptionTrigger_Exist_0	L_SubscriptionTrigger_Exist_0_s0	679.3790512084961,188.3790512084961	679.3790512084961,228.3790512084961		SubscriptionTrigger	Exist
+place-label	edge	L_SubscriptionTrigger_Exist_0	0	0	0	0	0
+route	L_State_PolicyState_0	root	root
+section	L_State_PolicyState_0	L_State_PolicyState_0_s0	556.679051208496,713.3790512084961	475.1196746826172,834.3790512084961	556.679051208496,753.3790512084961 475.1196746826172,753.3790512084961	State	PolicyState
+place-label	edge	L_State_PolicyState_0	0	446.6196746826172	773.3790512084961	56.140625	21
+route	L_State_UpdateLastBuild_0	root	root
+section	L_State_UpdateLastBuild_0	L_State_UpdateLastBuild_0_s0	522.2790512084961,713.3790512084961	160.81955464681,1259.379051208496	522.2790512084961,733.3790512084961 135.1274871826172,733.3790512084961 135.1274871826172,783.8790512084961 135.1274871826172,1117.879051208496 135.1274871826172,1193.879051208496 135.1274871826172,1239.379051208496 160.81955464681,1239.379051208496	State	UpdateLastBuild
+place-label	edge	L_State_UpdateLastBuild_0	0	100.12748718261719	930.3790512084961	69.359375	21
+route	L_State_CleanUp_0	root	root
+section	L_State_CleanUp_0	L_State_CleanUp_0_s0	591.079051208496,713.3790512084961	672.638427734375,834.3790512084961	591.079051208496,753.3790512084961 672.638427734375,753.3790512084961	State	CleanUp
+place-label	edge	L_State_CleanUp_0	0	639.638427734375	773.3790512084961	65.46875	21
+route	L_PolicyState_MergePR_0	root	root
+section	L_PolicyState_MergePR_0	L_PolicyState_MergePR_0_s0	417.2196746826172,1047.379051208496	231.1274871826172,1168.379051208496	417.2196746826172,1067.379051208496 231.1274871826172,1067.379051208496	PolicyState	MergePR
+place-label	edge	L_PolicyState_MergePR_0	0	167.1274871826172	1107.379051208496	127.734375	21
+route	L_MergePR_UpdateLastBuild_0	root	root
+section	L_MergePR_UpdateLastBuild_0	L_MergePR_UpdateLastBuild_0_s0	231.1274871826172,1219.379051208496	205.43541971842455,1259.379051208496	231.1274871826172,1239.379051208496 205.43541971842455,1239.379051208496	MergePR	UpdateLastBuild
+place-label	edge	L_MergePR_UpdateLastBuild_0	0	0	0	0	0
+route	L_PolicyState_TagPeople_0	root	root
+section	L_PolicyState_TagPeople_0	L_PolicyState_TagPeople_0_s0	455.8196746826172,1047.379051208496	421.1274871826172,1168.379051208496	455.8196746826172,1087.379051208496 421.1274871826172,1087.379051208496	PolicyState	TagPeople
+place-label	edge	L_PolicyState_TagPeople_0	0	367.1274871826172	1107.379051208496	107.484375	21
+route	L_TagPeople_UpdatePR_0	root	root
+section	L_TagPeople_UpdatePR_0	L_TagPeople_UpdatePR_0_s0	421.1274871826172,1219.379051208496	453.4530080159505,1286.6615829467773	421.1274871826172,1239.379051208496 453.4530080159505,1239.379051208496	TagPeople	UpdatePR
+place-label	edge	L_TagPeople_UpdatePR_0	0	0	0	0	0
+route	L_PolicyState_Timer_0	root	root
+section	L_PolicyState_Timer_0	L_PolicyState_Timer_0_s0	533.0196746826172,1047.379051208496	658.9623845418295,1554.2266464233398	533.0196746826172,1067.379051208496 675.9259262084961,1067.379051208496 675.9259262084961,1117.879051208496 675.9259262084961,1336.302848815918 675.9259262084961,1463.7266464233398 675.9259262084961,1494.2266464233398 658.9623845418295,1494.2266464233398	PolicyState	Timer
+place-label	edge	L_PolicyState_Timer_0	0	613.9259262084961	1183.379051208496	123.859375	21
+route	L_PolicyState_UpdatePR_0	root	root
+section	L_PolicyState_UpdatePR_0	L_PolicyState_UpdatePR_0_s0	494.4196746826172,1047.379051208496	496.7863413492838,1286.6615829467773	494.4196746826172,1087.379051208496 529.1118621826172,1087.379051208496 529.1118621826172,1193.879051208496 529.1118621826172,1239.379051208496 496.7863413492838,1239.379051208496	PolicyState	UpdatePR
+place-label	edge	L_PolicyState_UpdatePR_0	0	494.6118621826172	1107.379051208496	68.578125	21
+route	L_Timer_State_0	root	root
+section	L_Timer_State_0	L_Timer_State_0_s0	684.9623845418295,1554.2266464233398	625.479051208496,713.3790512084961	684.9623845418295,1514.2266464233398 765.2821792602539,1514.2266464233398 765.2821792602539,1463.7266464233398 765.2821792602539,1336.302848815918 765.2821792602539,1193.879051208496 765.2821792602539,940.8790512084961 765.2821792602539,783.8790512084961 765.2821792602539,733.3790512084961 625.479051208496,733.3790512084961	Timer	State
+place-label	edge	L_Timer_State_0	0	733.2821792602539	1107.379051208496	63.03125	21
+route	L_Create_Timer_0	root	root
+section	L_Create_Timer_0	L_Create_Timer_0_s0	844.8134292602539,642.8790512084961	710.9623845418295,1554.2266464233398	844.8134292602539,783.8790512084961 844.8134292602539,940.8790512084961 844.8134292602539,1193.879051208496 844.8134292602539,1336.302848815918 844.8134292602539,1463.7266464233398 844.8134292602539,1534.2266464233398 710.9623845418295,1534.2266464233398	Create	Timer
+place-label	edge	L_Create_Timer_0	0	816.3134292602539	1107.379051208496	56.015625	21
+route	L_UpdatePR_Timer_0	root	root
+section	L_UpdatePR_Timer_0	L_UpdatePR_Timer_0_s0	475.1196746826172,1358.6615829467773	632.9623845418295,1554.2266464233398	475.1196746826172,1494.2266464233398 632.9623845418295,1494.2266464233398	UpdatePR	Timer
+place-label	edge	L_UpdatePR_Timer_0	0	446.6196746826172	1453.2266464233398	56.015625	21

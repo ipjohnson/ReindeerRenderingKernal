@@ -1,0 +1,116 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 66874f213ee01be8
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	q_init	root	136	37
+option	node	q_init		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	q_set_auction	root	136	37
+node	q_check_receiver	root	136	37
+node	q_final	root	136	37
+node	q_set_receiver	root	136	37
+node	root_end	root	14.013293266296387	14
+node	q_init----parent	root
+option	node	q_init----parent		spacing.baseValue	24
+option	node	q_init----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	q_init----parent		elk.spacing.edgeEdge	20
+option	node	q_init----parent		spacing.nodeNode	50
+option	node	q_init----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	q_init----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	q_init----parent		elk.layered.mergeEdges	false
+option	node	q_init----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	q_init----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	q_init----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	q_init----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	q_init----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	q_init----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	q_init----parent	0	INV-001: admin must be non-zero (enforced by PausableWithAccessControl)\n        INV-002: auction must pass _setAuction validation before constructor completes	495.71875	40
+node	q_init----note-7	q_init----parent	211.296875	156
+option	node	q_init----note-7		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	edge0	root	root_start	q_init
+label	edge	edge0	0	PausableWithAccessControl(adminRoleTransferDelay, admin)	342.359375	42
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	q_init	q_set_auction
+label	edge	edge1	0	_setAuction(auction)	127.640625	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	q_set_auction	q_check_receiver
+label	edge	edge2	0	receiver != address(0)	136.5625	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	q_set_auction	q_final
+label	edge	edge3	0	receiver == address(0)	140.84375	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	q_check_receiver	q_set_receiver
+label	edge	edge4	0	_setReceiver(receiver)	140.828125	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	q_set_receiver	q_final
+label	edge	edge5	0		0	0
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	q_final	root_end
+label	edge	edge6	0		0	0
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	q_init-q_init----note-7	root	q_init	q_init----note-7
+label	edge	q_init-q_init----note-7	0		0	0
+option	edge-label	q_init-q_init----note-7	0	edgeLabels.inline	true
+option	edge-label	q_init-q_init----note-7	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	783.109375	980
+place	root_start	root	337.49999999999994	12	14	14
+place	q_init	root	279.49999999999994	148	136	37
+place	q_set_auction	root	103.74999999999999	524	136	37
+place	q_check_receiver	root	14.5	662	136	37
+place	q_final	root	103.74999999999999	877	136	37
+place	q_set_receiver	root	14.5	800	136	37
+place	root_end	root	161.75	954	14.013293266296387	14
+place	q_init----parent	root	393.60156249999994	235	259.296875	249
+place-label	node	q_init----parent	0	-118.2109375	5	495.71875	40
+place	q_init----note-7	q_init----parent	24	69	211.296875	156
+route	edge0	root	root
+section	edge0	edge0_s0	347.49999999999994,26	347.49999999999994,148		root_start	q_init
+place-label	edge	edge0	0	175.99999999999994	66	342.359375	42
+route	edge1	root	root
+section	edge1	edge1_s0	328.16666666666663,185	171.75,524	328.16666666666663,205 171.75,205	q_init	q_set_auction
+place-label	edge	edge1	0	107.74999999999999	344	127.640625	21
+route	edge2	root	root
+section	edge2	edge2_s0	152.41666666666666,561	82.5,662	152.41666666666666,581 82.5,581	q_set_auction	q_check_receiver
+place-label	edge	edge2	0	14	601	136.5625	21
+route	edge3	root	root
+section	edge3	edge3_s0	191.08333333333331,561	191.08333333333331,877	191.08333333333331,581 261,581 261,611.5 261,749.5 261,818.5 261,857 191.08333333333331,857	q_set_auction	q_final
+place-label	edge	edge3	0	190.5	670	140.84375	21
+route	edge4	root	root
+section	edge4	edge4_s0	82.5,699	82.5,800		q_check_receiver	q_set_receiver
+place-label	edge	edge4	0	12	739	140.828125	21
+route	edge5	root	root
+section	edge5	edge5_s0	82.5,837	152.41666666666666,877	82.5,857 152.41666666666666,857	q_set_receiver	q_final
+place-label	edge	edge5	0	0	0	0	0
+route	edge6	root	root
+section	edge6	edge6_s0	171.75,914	171.75,954		q_final	root_end
+place-label	edge	edge6	0	0	0	0	0
+route	q_init-q_init----note-7	root	root
+section	q_init-q_init----note-7	q_init-q_init----note-7_s0	366.8333333333333,185	523.25,304	366.8333333333333,205 523.25,205 523.25,225	q_init	q_init----note-7
+place-label	edge	q_init-q_init----note-7	0	0	0	0	0

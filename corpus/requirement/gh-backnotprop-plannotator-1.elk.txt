@@ -1,0 +1,68 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 18e725ce205aeec5
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	r1	root	132.859375	124
+node	r2	root	201.34375	124
+node	e1	root	104.0625	103
+node	e2	root	104.0625	103
+edge	e1-r1-0	root	e1	r1
+label	edge	e1-r1-0	0	&lt;&lt;satisfies&gt;&gt;	83.28125	21
+option	edge-label	e1-r1-0	0	edgeLabels.inline	true
+option	edge-label	e1-r1-0	0	edgeLabels.placement	CENTER
+edge	r2-r1-1	root	r2	r1
+label	edge	r2-r1-1	0	&lt;&lt;traces&gt;&gt;	70.828125	21
+option	edge-label	r2-r1-1	0	edgeLabels.inline	true
+option	edge-label	r2-r1-1	0	edgeLabels.placement	CENTER
+edge	e1-r2-2	root	e1	r2
+label	edge	e1-r2-2	0	&lt;&lt;verifies&gt;&gt;	77.0625	21
+option	edge-label	e1-r2-2	0	edgeLabels.inline	true
+option	edge-label	e1-r2-2	0	edgeLabels.placement	CENTER
+edge	e2-r1-3	root	e2	r1
+label	edge	e2-r1-3	0	&lt;&lt;satisfies&gt;&gt;	83.28125	21
+option	edge-label	e2-r1-3	0	edgeLabels.inline	true
+option	edge-label	e2-r1-3	0	edgeLabels.placement	CENTER
+edge	e1-r1-4	root	e1	r1
+label	edge	e1-r1-4	0	&lt;&lt;verifies&gt;&gt;	77.0625	21
+option	edge-label	e1-r1-4	0	edgeLabels.inline	true
+option	edge-label	e1-r1-4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	589.75	597
+place	r1	root	177.21875	461	132.859375	124
+place	r2	root	232.34375	216	201.34375	124
+place	e1	root	102.25	12	104.0625	103
+place	e2	root	473.6875	237	104.0625	103
+route	e1-r1-0	root	root
+section	e1-r1-0	e1-r1-0_s0	133.265625,115	209.790625,461	133.265625,135 54,135 54,165.5 54,390.5 54,441 209.790625,441	e1	r1
+place-label	edge	e1-r1-0	0	12	267.5	83.28125	21
+route	r2-r1-1	root	root
+section	r2-r1-1	r2-r1-1_s0	333.015625,340	254.934375,461	333.015625,421 254.934375,421	r2	r1
+place-label	edge	r2-r1-1	0	297.515625	380	70.828125	21
+route	e1-r2-2	root	root
+section	e1-r2-2	e1-r2-2_s0	175.296875,115	333.015625,216	175.296875,135 333.015625,135	e1	r2
+place-label	edge	e1-r2-2	0	294.015625	155	77.0625	21
+route	e2-r1-3	root	root
+section	e2-r1-3	e2-r1-3_s0	525.71875,340	277.50625,461	525.71875,441 277.50625,441	e2	r1
+place-label	edge	e2-r1-3	0	483.71875	380	83.28125	21
+route	e1-r1-4	root	root
+section	e1-r1-4	e1-r1-4_s0	154.28125,115	232.3625,461	154.28125,165.5 154.28125,390.5 154.28125,421 232.3625,421	e1	r1
+place-label	edge	e1-r1-4	0	115.28125	267.5	77.0625	21

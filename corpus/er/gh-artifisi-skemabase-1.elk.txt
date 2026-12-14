@@ -1,0 +1,86 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 3b1db5c387b97835
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-User-0	root	171.40625	159
+node	entity-Profile-1	root	146.5	119.25
+node	entity-Group-2	root	180.75	119.25
+node	entity-Post-3	root	176.078125	119.25
+node	entity-Comment-4	root	207.1875	119.25
+node	entity-Like-5	root	162.84375	79.5
+edge	id_entity-User-0_entity-Profile-1_0	root	entity-User-0	entity-Profile-1
+label	edge	id_entity-User-0_entity-Profile-1_0	0	has one	49.828125	21
+option	edge-label	id_entity-User-0_entity-Profile-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-User-0_entity-Profile-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-User-0_entity-Group-2_1	root	entity-User-0	entity-Group-2
+label	edge	id_entity-User-0_entity-Group-2_1	0	has and belongs to many	156.453125	21
+option	edge-label	id_entity-User-0_entity-Group-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-User-0_entity-Group-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-Post-3_entity-User-0_2	root	entity-Post-3	entity-User-0
+label	edge	id_entity-Post-3_entity-User-0_2	0	belongs to	64.609375	21
+option	edge-label	id_entity-Post-3_entity-User-0_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-Post-3_entity-User-0_2	0	edgeLabels.placement	CENTER
+edge	id_entity-Comment-4_entity-User-0_3	root	entity-Comment-4	entity-User-0
+label	edge	id_entity-Comment-4_entity-User-0_3	0	belongs to	64.609375	21
+option	edge-label	id_entity-Comment-4_entity-User-0_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-Comment-4_entity-User-0_3	0	edgeLabels.placement	CENTER
+edge	id_entity-Comment-4_entity-Post-3_4	root	entity-Comment-4	entity-Post-3
+label	edge	id_entity-Comment-4_entity-Post-3_4	0	belongs to	64.609375	21
+option	edge-label	id_entity-Comment-4_entity-Post-3_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-Comment-4_entity-Post-3_4	0	edgeLabels.placement	CENTER
+edge	id_entity-Like-5_entity-User-0_5	root	entity-Like-5	entity-User-0
+label	edge	id_entity-Like-5_entity-User-0_5	0	belongs to	64.609375	21
+option	edge-label	id_entity-Like-5_entity-User-0_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-Like-5_entity-User-0_5	0	edgeLabels.placement	CENTER
+edge	id_entity-Like-5_entity-Post-3_6	root	entity-Like-5	entity-Post-3
+label	edge	id_entity-Like-5_entity-Post-3_6	0	belongs to	64.609375	21
+option	edge-label	id_entity-Like-5_entity-Post-3_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-Like-5_entity-Post-3_6	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	436.4401041666667	843.75
+place	entity-User-0	root	146.08854166666669	452.5	171.40625	159
+place	entity-Profile-1	root	46.85286458333336	712.5	146.5	119.25
+place	entity-Group-2	root	233.35286458333337	712.5	180.75	119.25
+place	entity-Post-3	root	143.75260416666669	232.25	176.078125	119.25
+place	entity-Comment-4	root	12	12	207.1875	119.25
+place	entity-Like-5	root	259.1875	51.75	162.84375	79.5
+route	id_entity-User-0_entity-Profile-1_0	root	root
+section	id_entity-User-0_entity-Profile-1_0	id_entity-User-0_entity-Profile-1_0_s0	206.55729166666669,611.5	120.10286458333336,712.5	206.55729166666669,631.5 120.10286458333336,631.5	entity-User-0	entity-Profile-1
+place-label	edge	id_entity-User-0_entity-Profile-1_0	0	95.10286458333336	651.5	49.828125	21
+route	id_entity-User-0_entity-Group-2_1	root	root
+section	id_entity-User-0_entity-Group-2_1	id_entity-User-0_entity-Group-2_1_s0	257.0260416666667,611.5	323.72786458333337,712.5	257.0260416666667,631.5 323.72786458333337,631.5	entity-User-0	entity-Group-2
+place-label	edge	id_entity-User-0_entity-Group-2_1	0	245.22786458333337	651.5	156.453125	21
+route	id_entity-Post-3_entity-User-0_2	root	root
+section	id_entity-Post-3_entity-User-0_2	id_entity-Post-3_entity-User-0_2_s0	231.79166666666669,351.5	231.79166666666669,452.5		entity-Post-3	entity-User-0
+place-label	edge	id_entity-Post-3_entity-User-0_2	0	199.29166666666669	391.5	64.609375	21
+route	id_entity-Comment-4_entity-User-0_3	root	root
+section	id_entity-Comment-4_entity-User-0_3	id_entity-Comment-4_entity-User-0_3_s0	84.39583333333334,131.25	193.94010416666669,452.5	84.39583333333334,151.25 71.64322916666669,151.25 71.64322916666669,181.75 71.64322916666669,402 71.64322916666669,432.5 193.94010416666669,432.5	entity-Comment-4	entity-User-0
+place-label	edge	id_entity-Comment-4_entity-User-0_3	0	39.143229166666686	281.375	64.609375	21
+route	id_entity-Comment-4_entity-Post-3_4	root	root
+section	id_entity-Comment-4_entity-Post-3_4	id_entity-Comment-4_entity-Post-3_4_s0	146.79166666666669,131.25	205.77864583333334,232.25	146.79166666666669,151.25 189.48697916666669,151.25 189.48697916666669,212.25 205.77864583333334,212.25	entity-Comment-4	entity-Post-3
+place-label	edge	id_entity-Comment-4_entity-Post-3_4	0	156.98697916666669	171.25	64.609375	21
+route	id_entity-Like-5_entity-User-0_5	root	root
+section	id_entity-Like-5_entity-User-0_5	id_entity-Like-5_entity-User-0_5_s0	364.41666666666663,131.25	269.6432291666667,452.5	364.41666666666663,151.25 392.3307291666667,151.25 392.3307291666667,181.75 392.3307291666667,402 392.3307291666667,432.5 269.6432291666667,432.5	entity-Like-5	entity-User-0
+place-label	edge	id_entity-Like-5_entity-User-0_5	0	359.8307291666667	281.375	64.609375	21
+route	id_entity-Like-5_entity-Post-3_6	root	root
+section	id_entity-Like-5_entity-Post-3_6	id_entity-Like-5_entity-Post-3_6_s0	316.8020833333333,131.25	257.8046875,232.25	316.8020833333333,151.25 280.92708333333337,151.25 280.92708333333337,212.25 257.8046875,212.25	entity-Like-5	entity-Post-3
+place-label	edge	id_entity-Like-5_entity-Post-3_6	0	248.42708333333334	171.25	64.609375	21

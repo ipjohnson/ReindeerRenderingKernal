@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d9e3b9bb27ff60bd
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	CDG_Root	root	152	66
+node	Gate_1	root	192	192
+node	Stmt_1	root	171	66
+node	Stmt_2	root	152	66
+edge	L_CDG_Root_Gate_1_0	root	CDG_Root	Gate_1
+label	edge	L_CDG_Root_Gate_1_0	0		0	0
+option	edge-label	L_CDG_Root_Gate_1_0	0	edgeLabels.inline	true
+option	edge-label	L_CDG_Root_Gate_1_0	0	edgeLabels.placement	CENTER
+edge	L_Gate_1_Stmt_1_0	root	Gate_1	Stmt_1
+label	edge	L_Gate_1_Stmt_1_0	0	true_guard	67.71875	21
+option	edge-label	L_Gate_1_Stmt_1_0	0	edgeLabels.inline	true
+option	edge-label	L_Gate_1_Stmt_1_0	0	edgeLabels.placement	CENTER
+edge	L_CDG_Root_Stmt_2_0	root	CDG_Root	Stmt_2
+label	edge	L_CDG_Root_Stmt_2_0	0		0	0
+option	edge-label	L_CDG_Root_Stmt_2_0	0	edgeLabels.inline	true
+option	edge-label	L_CDG_Root_Stmt_2_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	408	489
+place	CDG_Root	root	138	12	152	66
+place	Gate_1	root	12	118	192	192
+place	Stmt_1	root	22.5	411	171	66
+place	Stmt_2	root	244	118	152	66
+route	L_CDG_Root_Gate_1_0	root	root
+section	L_CDG_Root_Gate_1_0	L_CDG_Root_Gate_1_0_s0	192,78	108,118	192,98 108,98	CDG_Root	Gate_1
+place-label	edge	L_CDG_Root_Gate_1_0	0	0	0	0	0
+route	L_Gate_1_Stmt_1_0	root	root
+section	L_Gate_1_Stmt_1_0	L_Gate_1_Stmt_1_0_s0	108,310	108,411		Gate_1	Stmt_1
+place-label	edge	L_Gate_1_Stmt_1_0	0	74	350	67.71875	21
+route	L_CDG_Root_Stmt_2_0	root	root
+section	L_CDG_Root_Stmt_2_0	L_CDG_Root_Stmt_2_0_s0	236,78	320,118	236,98 320,98	CDG_Root	Stmt_2
+place-label	edge	L_CDG_Root_Stmt_2_0	0	0	0	0	0

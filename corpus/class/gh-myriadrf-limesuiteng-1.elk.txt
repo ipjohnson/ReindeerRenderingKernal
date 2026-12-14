@@ -1,0 +1,104 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 358808ac456bf328
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	RFStream	root	94.0625	66
+node	TRXLooper	root	99.453125	45
+node	StreamComposite	root	143.8125	45
+node	RFStream_X8	root	115.046875	45
+node	IDMA	root	94.0625	66
+node	LMS7002M	root	96.359375	66
+node	FPGA	root	94.0625	66
+node	ISerialPort	root	94.0625	66
+edge	id_RFStream_TRXLooper_1	root	RFStream	TRXLooper
+label	edge	id_RFStream_TRXLooper_1	0		0	0
+option	edge-label	id_RFStream_TRXLooper_1	0	edgeLabels.inline	true
+option	edge-label	id_RFStream_TRXLooper_1	0	edgeLabels.placement	CENTER
+edge	id_RFStream_StreamComposite_2	root	RFStream	StreamComposite
+label	edge	id_RFStream_StreamComposite_2	0		0	0
+option	edge-label	id_RFStream_StreamComposite_2	0	edgeLabels.inline	true
+option	edge-label	id_RFStream_StreamComposite_2	0	edgeLabels.placement	CENTER
+edge	id_RFStream_RFStream_X8_3	root	RFStream	RFStream_X8
+label	edge	id_RFStream_RFStream_X8_3	0		0	0
+option	edge-label	id_RFStream_RFStream_X8_3	0	edgeLabels.inline	true
+option	edge-label	id_RFStream_RFStream_X8_3	0	edgeLabels.placement	CENTER
+edge	id_StreamComposite_RFStream_4	root	StreamComposite	RFStream
+label	edge	id_StreamComposite_RFStream_4	0		0	0
+option	edge-label	id_StreamComposite_RFStream_4	0	edgeLabels.inline	true
+option	edge-label	id_StreamComposite_RFStream_4	0	edgeLabels.placement	CENTER
+edge	id_TRXLooper_IDMA_5	root	TRXLooper	IDMA
+label	edge	id_TRXLooper_IDMA_5	0		0	0
+option	edge-label	id_TRXLooper_IDMA_5	0	edgeLabels.inline	true
+option	edge-label	id_TRXLooper_IDMA_5	0	edgeLabels.placement	CENTER
+edge	id_TRXLooper_LMS7002M_6	root	TRXLooper	LMS7002M
+label	edge	id_TRXLooper_LMS7002M_6	0		0	0
+option	edge-label	id_TRXLooper_LMS7002M_6	0	edgeLabels.inline	true
+option	edge-label	id_TRXLooper_LMS7002M_6	0	edgeLabels.placement	CENTER
+edge	id_TRXLooper_FPGA_7	root	TRXLooper	FPGA
+label	edge	id_TRXLooper_FPGA_7	0		0	0
+option	edge-label	id_TRXLooper_FPGA_7	0	edgeLabels.inline	true
+option	edge-label	id_TRXLooper_FPGA_7	0	edgeLabels.placement	CENTER
+edge	id_LMS7002M_ISerialPort_8	root	LMS7002M	ISerialPort
+label	edge	id_LMS7002M_ISerialPort_8	0		0	0
+option	edge-label	id_LMS7002M_ISerialPort_8	0	edgeLabels.inline	true
+option	edge-label	id_LMS7002M_ISerialPort_8	0	edgeLabels.placement	CENTER
+edge	id_FPGA_ISerialPort_9	root	FPGA	ISerialPort
+label	edge	id_FPGA_ISerialPort_9	0		0	0
+option	edge-label	id_FPGA_ISerialPort_9	0	edgeLabels.inline	true
+option	edge-label	id_FPGA_ISerialPort_9	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	632.296875	328.75
+place	RFStream	root	12	202.56666666666666	94.0625	66
+place	TRXLooper	root	219.33203125	101.75	99.453125	45
+place	StreamComposite	root	186.0625	186.75	143.8125	45
+place	RFStream_X8	root	186.0625	271.75	115.046875	45
+place	IDMA	root	389.875	12	94.0625	66
+place	LMS7002M	root	389.875	118	96.359375	66
+place	FPGA	root	391.0234375	224	94.0625	66
+place	ISerialPort	root	526.234375	152.41666666666669	94.0625	66
+route	id_RFStream_TRXLooper_1	root	root
+section	id_RFStream_TRXLooper_1	id_RFStream_TRXLooper_1_s0	106.0625,221.76666666666665	219.33203125,124.25	126.0625,221.76666666666665 126.0625,124.25	RFStream	TRXLooper
+place-label	edge	id_RFStream_TRXLooper_1	0	0	0	0	0
+route	id_RFStream_StreamComposite_2	root	root
+section	id_RFStream_StreamComposite_2	id_RFStream_StreamComposite_2_s0	106.0625,230.96666666666667	186.0625,205.08333333333334	146.0625,230.96666666666667 146.0625,205.08333333333334	RFStream	StreamComposite
+place-label	edge	id_RFStream_StreamComposite_2	0	0	0	0	0
+route	id_RFStream_RFStream_X8_3	root	root
+section	id_RFStream_RFStream_X8_3	id_RFStream_RFStream_X8_3_s0	106.0625,249.36666666666667	186.0625,294.25	126.0625,249.36666666666667 126.0625,294.25	RFStream	RFStream_X8
+place-label	edge	id_RFStream_RFStream_X8_3	0	0	0	0	0
+route	id_StreamComposite_RFStream_4	root	root
+section	id_StreamComposite_RFStream_4	id_StreamComposite_RFStream_4_s0	186.0625,213.41666666666669	106.0625,240.16666666666666	166.0625,213.41666666666669 166.0625,240.16666666666666	StreamComposite	RFStream
+place-label	edge	id_StreamComposite_RFStream_4	0	0	0	0	0
+route	id_TRXLooper_IDMA_5	root	root
+section	id_TRXLooper_IDMA_5	id_TRXLooper_IDMA_5_s0	318.78515625,118	389.875,45	349.875,118 349.875,45	TRXLooper	IDMA
+place-label	edge	id_TRXLooper_IDMA_5	0	0	0	0	0
+route	id_TRXLooper_LMS7002M_6	root	root
+section	id_TRXLooper_LMS7002M_6	id_TRXLooper_LMS7002M_6_s0	318.78515625,124.25	389.875,151	369.875,124.25 369.875,151	TRXLooper	LMS7002M
+place-label	edge	id_TRXLooper_LMS7002M_6	0	0	0	0	0
+route	id_TRXLooper_FPGA_7	root	root
+section	id_TRXLooper_FPGA_7	id_TRXLooper_FPGA_7_s0	318.78515625,130.5	391.0234375,257	349.875,130.5 349.875,257	TRXLooper	FPGA
+place-label	edge	id_TRXLooper_FPGA_7	0	0	0	0	0
+route	id_LMS7002M_ISerialPort_8	root	root
+section	id_LMS7002M_ISerialPort_8	id_LMS7002M_ISerialPort_8_s0	486.234375,151	526.234375,177.75	506.234375,151 506.234375,177.75	LMS7002M	ISerialPort
+place-label	edge	id_LMS7002M_ISerialPort_8	0	0	0	0	0
+route	id_FPGA_ISerialPort_9	root	root
+section	id_FPGA_ISerialPort_9	id_FPGA_ISerialPort_9_s0	485.0859375,257	526.234375,193.08333333333334	506.234375,257 506.234375,193.08333333333334	FPGA	ISerialPort
+place-label	edge	id_FPGA_ISerialPort_9	0	0	0	0	0

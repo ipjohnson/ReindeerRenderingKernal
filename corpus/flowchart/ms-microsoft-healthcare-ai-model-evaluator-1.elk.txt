@@ -1,0 +1,129 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source bd072e8390b4549a
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Storage	root
+option	node	Storage		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Storage		nodeSize.minimum	(151.203125, 0)
+option	node	Storage		spacing.baseValue	24
+option	node	Storage		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Storage		elk.spacing.edgeEdge	20
+option	node	Storage		spacing.nodeNode	50
+option	node	Storage		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Storage		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Storage		elk.layered.mergeEdges	false
+option	node	Storage		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Storage		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Storage		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Storage		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Storage		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Storage		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Storage	0	Azure Storage Account	143.203125	19
+node	MetricJobs	Storage	152	45
+option	node	MetricJobs		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	EvalJobs	Storage	152	45
+option	node	EvalJobs		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MetricResults	Storage	152	45
+option	node	MetricResults		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	EvalResults	Storage	152	45
+option	node	EvalResults		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AzureFunctionApps	root
+option	node	AzureFunctionApps		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AzureFunctionApps		nodeSize.minimum	(137.1875, 0)
+option	node	AzureFunctionApps		spacing.baseValue	24
+option	node	AzureFunctionApps		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AzureFunctionApps		elk.spacing.edgeEdge	20
+option	node	AzureFunctionApps		spacing.nodeNode	50
+option	node	AzureFunctionApps		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AzureFunctionApps		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AzureFunctionApps		elk.layered.mergeEdges	false
+option	node	AzureFunctionApps		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AzureFunctionApps		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AzureFunctionApps		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AzureFunctionApps		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AzureFunctionApps		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AzureFunctionApps		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AzureFunctionApps	0	Azure Function Apps	129.1875	19
+node	MainApp	AzureFunctionApps	152	66
+option	node	MainApp		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	EvalApp	AzureFunctionApps	152	87
+option	node	EvalApp		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MainOutput	root	152	45
+option	node	MainOutput		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	EvalOutput	root	152	66
+option	node	EvalOutput		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_MainApp_MetricJobs_0	root	MainApp	MetricJobs
+label	edge	L_MainApp_MetricJobs_0	0	Reads/Writes	83.78125	21
+option	edge-label	L_MainApp_MetricJobs_0	0	edgeLabels.inline	true
+option	edge-label	L_MainApp_MetricJobs_0	0	edgeLabels.placement	CENTER
+edge	L_MainApp_MetricResults_0	root	MainApp	MetricResults
+label	edge	L_MainApp_MetricResults_0	0	Writes	39.421875	21
+option	edge-label	L_MainApp_MetricResults_0	0	edgeLabels.inline	true
+option	edge-label	L_MainApp_MetricResults_0	0	edgeLabels.placement	CENTER
+edge	L_EvalApp_EvalJobs_0	root	EvalApp	EvalJobs
+label	edge	L_EvalApp_EvalJobs_0	0	Reads/Writes	83.78125	21
+option	edge-label	L_EvalApp_EvalJobs_0	0	edgeLabels.inline	true
+option	edge-label	L_EvalApp_EvalJobs_0	0	edgeLabels.placement	CENTER
+edge	L_EvalApp_EvalResults_0	root	EvalApp	EvalResults
+label	edge	L_EvalApp_EvalResults_0	0	Writes	39.421875	21
+option	edge-label	L_EvalApp_EvalResults_0	0	edgeLabels.inline	true
+option	edge-label	L_EvalApp_EvalResults_0	0	edgeLabels.placement	CENTER
+edge	L_MetricResults_MainOutput_0	root	MetricResults	MainOutput
+label	edge	L_MetricResults_MainOutput_0	0	Output	42.03125	21
+option	edge-label	L_MetricResults_MainOutput_0	0	edgeLabels.inline	true
+option	edge-label	L_MetricResults_MainOutput_0	0	edgeLabels.placement	CENTER
+edge	L_EvalResults_EvalOutput_0	root	EvalResults	EvalOutput
+label	edge	L_EvalResults_EvalOutput_0	0	Output	42.03125	21
+option	edge-label	L_EvalResults_EvalOutput_0	0	edgeLabels.inline	true
+option	edge-label	L_EvalResults_EvalOutput_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	891.8125	426
+place	Storage	root	395.78125	12	200	402
+place-label	node	Storage	0	28.3984375	5	143.203125	19
+place	MetricJobs	Storage	24	48	152	45
+place	EvalJobs	Storage	24	238	152	45
+place	MetricResults	Storage	24	143	152	45
+place	EvalResults	Storage	24	333	152	45
+place	AzureFunctionApps	root	12	82.49999999999999	200	275
+place-label	node	AzureFunctionApps	0	35.40625	5	129.1875	19
+place	MainApp	AzureFunctionApps	24	48	152	66
+place	EvalApp	AzureFunctionApps	24	164	152	87
+place	MainOutput	root	727.8125	155	152	45
+place	EvalOutput	root	727.8125	334.5	152	66
+route	L_MainApp_MetricJobs_0	root	root
+section	L_MainApp_MetricJobs_0	L_MainApp_MetricJobs_0_s0	188,156.1	419.78125,82.50000000000001	222,156.1 242,156.1 242,109.00000000000001 365.78125,109.00000000000001 365.78125,82.50000000000001 385.78125,82.50000000000001	MainApp	MetricJobs
+place-label	edge	L_MainApp_MetricJobs_0	0	262	98.00000000000001	83.78125	21
+route	L_MainApp_MetricResults_0	root	root
+section	L_MainApp_MetricResults_0	L_MainApp_MetricResults_0_s0	188,170.9	419.78125,177.5	222,170.9 242,170.9 242,177.5 385.78125,177.5	MainApp	MetricResults
+place-label	edge	L_MainApp_MetricResults_0	0	284.1796875	166.5	39.421875	21
+route	L_EvalApp_EvalJobs_0	root	root
+section	L_EvalApp_EvalJobs_0	L_EvalApp_EvalJobs_0_s0	188,279.1	419.78125,272.5	222,279.1 242,279.1 242,272.5 385.78125,272.5	EvalApp	EvalJobs
+place-label	edge	L_EvalApp_EvalJobs_0	0	262	261.5	83.78125	21
+route	L_EvalApp_EvalResults_0	root	root
+section	L_EvalApp_EvalResults_0	L_EvalApp_EvalResults_0_s0	188,300.9	419.78125,367.5	222,300.9 242,300.9 242,341 365.78125,341 365.78125,367.5 385.78125,367.5	EvalApp	EvalResults
+place-label	edge	L_EvalApp_EvalResults_0	0	284.1796875	330	39.421875	21
+route	L_MetricResults_MainOutput_0	root	root
+section	L_MetricResults_MainOutput_0	L_MetricResults_MainOutput_0_s0	571.78125,177.5	727.8125,177.5	605.78125,177.5	MetricResults	MainOutput
+place-label	edge	L_MetricResults_MainOutput_0	0	645.78125	166.5	42.03125	21
+route	L_EvalResults_EvalOutput_0	root	root
+section	L_EvalResults_EvalOutput_0	L_EvalResults_EvalOutput_0_s0	571.78125,367.5	727.8125,367.5	605.78125,367.5	EvalResults	EvalOutput
+place-label	edge	L_EvalResults_EvalOutput_0	0	645.78125	356.5	42.03125	21

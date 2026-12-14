@@ -1,0 +1,90 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 943cbf5914ca88e1
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	deps	root	152	45
+node	br_run	root	152	45
+node	br_test	root	152	45
+node	si_run	root	152	45
+node	si_test	root	152	45
+node	go_run	root	152	45
+node	go_test	root	152	45
+node	dataset	root	167.734375	54
+edge	L_deps_br_run_0	root	deps	br_run
+label	edge	L_deps_br_run_0	0		0	0
+option	edge-label	L_deps_br_run_0	0	edgeLabels.inline	true
+option	edge-label	L_deps_br_run_0	0	edgeLabels.placement	CENTER
+edge	L_br_run_br_test_0	root	br_run	br_test
+label	edge	L_br_run_br_test_0	0		0	0
+option	edge-label	L_br_run_br_test_0	0	edgeLabels.inline	true
+option	edge-label	L_br_run_br_test_0	0	edgeLabels.placement	CENTER
+edge	L_br_test_si_run_0	root	br_test	si_run
+label	edge	L_br_test_si_run_0	0		0	0
+option	edge-label	L_br_test_si_run_0	0	edgeLabels.inline	true
+option	edge-label	L_br_test_si_run_0	0	edgeLabels.placement	CENTER
+edge	L_si_run_si_test_0	root	si_run	si_test
+label	edge	L_si_run_si_test_0	0		0	0
+option	edge-label	L_si_run_si_test_0	0	edgeLabels.inline	true
+option	edge-label	L_si_run_si_test_0	0	edgeLabels.placement	CENTER
+edge	L_si_test_go_run_0	root	si_test	go_run
+label	edge	L_si_test_go_run_0	0		0	0
+option	edge-label	L_si_test_go_run_0	0	edgeLabels.inline	true
+option	edge-label	L_si_test_go_run_0	0	edgeLabels.placement	CENTER
+edge	L_go_run_go_test_0	root	go_run	go_test
+label	edge	L_go_run_go_test_0	0		0	0
+option	edge-label	L_go_run_go_test_0	0	edgeLabels.inline	true
+option	edge-label	L_go_run_go_test_0	0	edgeLabels.placement	CENTER
+edge	L_go_test_dataset_0	root	go_test	dataset
+label	edge	L_go_test_dataset_0	0		0	0
+option	edge-label	L_go_test_dataset_0	0	edgeLabels.inline	true
+option	edge-label	L_go_test_dataset_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1535.734375	78
+place	deps	root	12	16.5	152	45
+place	br_run	root	204	16.5	152	45
+place	br_test	root	396	16.5	152	45
+place	si_run	root	588	16.5	152	45
+place	si_test	root	780	16.5	152	45
+place	go_run	root	972	16.5	152	45
+place	go_test	root	1164	16.5	152	45
+place	dataset	root	1356	12	167.734375	54
+route	L_deps_br_run_0	root	root
+section	L_deps_br_run_0	L_deps_br_run_0_s0	164,39	204,39		deps	br_run
+place-label	edge	L_deps_br_run_0	0	0	0	0	0
+route	L_br_run_br_test_0	root	root
+section	L_br_run_br_test_0	L_br_run_br_test_0_s0	356,39	396,39		br_run	br_test
+place-label	edge	L_br_run_br_test_0	0	0	0	0	0
+route	L_br_test_si_run_0	root	root
+section	L_br_test_si_run_0	L_br_test_si_run_0_s0	548,39	588,39		br_test	si_run
+place-label	edge	L_br_test_si_run_0	0	0	0	0	0
+route	L_si_run_si_test_0	root	root
+section	L_si_run_si_test_0	L_si_run_si_test_0_s0	740,39	780,39		si_run	si_test
+place-label	edge	L_si_run_si_test_0	0	0	0	0	0
+route	L_si_test_go_run_0	root	root
+section	L_si_test_go_run_0	L_si_test_go_run_0_s0	932,39	972,39		si_test	go_run
+place-label	edge	L_si_test_go_run_0	0	0	0	0	0
+route	L_go_run_go_test_0	root	root
+section	L_go_run_go_test_0	L_go_run_go_test_0_s0	1124,39	1164,39		go_run	go_test
+place-label	edge	L_go_run_go_test_0	0	0	0	0	0
+route	L_go_test_dataset_0	root	root
+section	L_go_test_dataset_0	L_go_test_dataset_0_s0	1316,39	1356,39		go_test	dataset
+place-label	edge	L_go_test_dataset_0	0	0	0	0	0

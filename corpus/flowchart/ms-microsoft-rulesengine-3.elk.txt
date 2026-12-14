@@ -1,0 +1,172 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source fe1a92fdc478bdae
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	result	root	152	45
+node	which	root	171	171
+node	onsuccess	root	186.078125	45
+node	onfailure	root	175.953125	45
+node	has	root	171	171
+node	none	root	152	45
+node	factory	root	152	129
+node	which2	root	171	171
+node	out	root	152	108
+node	eval	root	152	87
+node	custom	root	152	66
+node	chain	root	216.9375	66
+node	result2	root	152	87
+node	store	root	152	87
+edge	L_result_which_0	root	result	which
+label	edge	L_result_which_0	0		0	0
+option	edge-label	L_result_which_0	0	edgeLabels.inline	true
+option	edge-label	L_result_which_0	0	edgeLabels.placement	CENTER
+edge	L_which_onsuccess_0	root	which	onsuccess
+label	edge	L_which_onsuccess_0	0	true	24.125	21
+option	edge-label	L_which_onsuccess_0	0	edgeLabels.inline	true
+option	edge-label	L_which_onsuccess_0	0	edgeLabels.placement	CENTER
+edge	L_which_onfailure_0	root	which	onfailure
+label	edge	L_which_onfailure_0	0	false	29.578125	21
+option	edge-label	L_which_onfailure_0	0	edgeLabels.inline	true
+option	edge-label	L_which_onfailure_0	0	edgeLabels.placement	CENTER
+edge	L_onsuccess_has_0	root	onsuccess	has
+label	edge	L_onsuccess_has_0	0		0	0
+option	edge-label	L_onsuccess_has_0	0	edgeLabels.inline	true
+option	edge-label	L_onsuccess_has_0	0	edgeLabels.placement	CENTER
+edge	L_onfailure_has_0	root	onfailure	has
+label	edge	L_onfailure_has_0	0		0	0
+option	edge-label	L_onfailure_has_0	0	edgeLabels.inline	true
+option	edge-label	L_onfailure_has_0	0	edgeLabels.placement	CENTER
+edge	L_has_none_0	root	has	none
+label	edge	L_has_none_0	0	no	15.578125	21
+option	edge-label	L_has_none_0	0	edgeLabels.inline	true
+option	edge-label	L_has_none_0	0	edgeLabels.placement	CENTER
+edge	L_has_factory_0	root	has	factory
+label	edge	L_has_factory_0	0	yes	21.796875	21
+option	edge-label	L_has_factory_0	0	edgeLabels.inline	true
+option	edge-label	L_has_factory_0	0	edgeLabels.placement	CENTER
+edge	L_factory_which2_0	root	factory	which2
+label	edge	L_factory_which2_0	0		0	0
+option	edge-label	L_factory_which2_0	0	edgeLabels.inline	true
+option	edge-label	L_factory_which2_0	0	edgeLabels.placement	CENTER
+edge	L_which2_out_0	root	which2	out
+label	edge	L_which2_out_0	0	OutputExpression	111.296875	21
+option	edge-label	L_which2_out_0	0	edgeLabels.inline	true
+option	edge-label	L_which2_out_0	0	edgeLabels.placement	CENTER
+edge	L_which2_eval_0	root	which2	eval
+label	edge	L_which2_eval_0	0	EvaluateRule	83.28125	21
+option	edge-label	L_which2_eval_0	0	edgeLabels.inline	true
+option	edge-label	L_which2_eval_0	0	edgeLabels.placement	CENTER
+edge	L_which2_custom_0	root	which2	custom
+label	edge	L_which2_custom_0	0	custom	45.125	21
+option	edge-label	L_which2_custom_0	0	edgeLabels.inline	true
+option	edge-label	L_which2_custom_0	0	edgeLabels.placement	CENTER
+edge	L_eval_chain_0	root	eval	chain
+label	edge	L_eval_chain_0	0		0	0
+option	edge-label	L_eval_chain_0	0	edgeLabels.inline	true
+option	edge-label	L_eval_chain_0	0	edgeLabels.placement	CENTER
+edge	L_chain_result2_0	root	chain	result2
+label	edge	L_chain_result2_0	0		0	0
+option	edge-label	L_chain_result2_0	0	edgeLabels.inline	true
+option	edge-label	L_chain_result2_0	0	edgeLabels.placement	CENTER
+edge	L_out_store_0	root	out	store
+label	edge	L_out_store_0	0		0	0
+option	edge-label	L_out_store_0	0	edgeLabels.inline	true
+option	edge-label	L_out_store_0	0	edgeLabels.placement	CENTER
+edge	L_custom_store_0	root	custom	store
+label	edge	L_custom_store_0	0		0	0
+option	edge-label	L_custom_store_0	0	edgeLabels.inline	true
+option	edge-label	L_custom_store_0	0	edgeLabels.placement	CENTER
+edge	L_result2_store_0	root	result2	store
+label	edge	L_result2_store_0	0		0	0
+option	edge-label	L_result2_store_0	0	edgeLabels.inline	true
+option	edge-label	L_result2_store_0	0	edgeLabels.placement	CENTER
+edge	L_none_store_0	root	none	store
+label	edge	L_none_store_0	0		0	0
+option	edge-label	L_none_store_0	0	edgeLabels.inline	true
+option	edge-label	L_none_store_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	689.46875	1688
+place	result	root	172.734375	12	152	45
+place	which	root	163.234375	97	171	171
+place	onsuccess	root	45.1875	369	186.078125	45
+place	onfailure	root	271.265625	369	175.953125	45
+place	has	root	163.234375	454	171	171
+place	none	root	12	958	152	45
+place	factory	root	333.46875	726	152	129
+place	which2	root	323.96875	895	171	171
+place	out	root	109	1294	152	108
+place	eval	root	333.46875	1167	152	87
+place	custom	root	525.46875	1452.5	152	66
+place	chain	root	301	1315	216.9375	66
+place	result2	root	333.46875	1442	152	87
+place	store	root	254.609375	1589	152	87
+route	L_result_which_0	root	root
+section	L_result_which_0	L_result_which_0_s0	248.734375,57	248.734375,97		result	which
+place-label	edge	L_result_which_0	0	0	0	0	0
+route	L_which_onsuccess_0	root	root
+section	L_which_onsuccess_0	L_which_onsuccess_0_s0	223.56770833333331,268	138.2265625,369	223.56770833333331,288 138.2265625,288	which	onsuccess
+place-label	edge	L_which_onsuccess_0	0	125.7265625	308	24.125	21
+route	L_which_onfailure_0	root	root
+section	L_which_onfailure_0	L_which_onfailure_0_s0	273.90104166666663,268	359.2421875,369	273.90104166666663,288 359.2421875,288	which	onfailure
+place-label	edge	L_which_onfailure_0	0	344.2421875	308	29.578125	21
+route	L_onsuccess_has_0	root	root
+section	L_onsuccess_has_0	L_onsuccess_has_0_s0	138.2265625,414	223.56770833333331,454	138.2265625,434 223.56770833333331,434	onsuccess	has
+place-label	edge	L_onsuccess_has_0	0	0	0	0	0
+route	L_onfailure_has_0	root	root
+section	L_onfailure_has_0	L_onfailure_has_0_s0	359.2421875,414	273.90104166666663,454	359.2421875,434 273.90104166666663,434	onfailure	has
+place-label	edge	L_onfailure_has_0	0	0	0	0	0
+route	L_has_none_0	root	root
+section	L_has_none_0	L_has_none_0_s0	223.56770833333331,625	88,958	223.56770833333331,645 88,645 88,790.5	has	none
+place-label	edge	L_has_none_0	0	80	665	15.578125	21
+route	L_has_factory_0	root	root
+section	L_has_factory_0	L_has_factory_0_s0	273.90104166666663,625	409.46875,726	273.90104166666663,645 409.46875,645	has	factory
+place-label	edge	L_has_factory_0	0	398.46875	665	21.796875	21
+route	L_factory_which2_0	root	root
+section	L_factory_which2_0	L_factory_which2_0_s0	409.46875,855	409.46875,895		factory	which2
+place-label	edge	L_factory_which2_0	0	0	0	0	0
+route	L_which2_out_0	root	root
+section	L_which2_out_0	L_which2_out_0_s0	371.71875,1066	185,1294	371.71875,1086 185,1086 185,1210.5	which2	out
+place-label	edge	L_which2_out_0	0	129	1106	111.296875	21
+route	L_which2_eval_0	root	root
+section	L_which2_eval_0	L_which2_eval_0_s0	409.46875,1066	409.46875,1167		which2	eval
+place-label	edge	L_which2_eval_0	0	367.46875	1106	83.28125	21
+route	L_which2_custom_0	root	root
+section	L_which2_custom_0	L_which2_custom_0_s0	447.21875,1066	601.46875,1452.5	447.21875,1086 601.46875,1086 601.46875,1116.5 601.46875,1348	which2	custom
+place-label	edge	L_which2_custom_0	0	578.46875	1200	45.125	21
+route	L_eval_chain_0	root	root
+section	L_eval_chain_0	L_eval_chain_0_s0	409.46875,1254	409.46875,1315		eval	chain
+place-label	edge	L_eval_chain_0	0	0	0	0	0
+route	L_chain_result2_0	root	root
+section	L_chain_result2_0	L_chain_result2_0_s0	409.46875,1381	409.46875,1442		chain	result2
+place-label	edge	L_chain_result2_0	0	0	0	0	0
+route	L_out_store_0	root	root
+section	L_out_store_0	L_out_store_0_s0	185,1402	317.409375,1589	185,1485.5 185,1549 317.409375,1549	out	store
+place-label	edge	L_out_store_0	0	0	0	0	0
+route	L_custom_store_0	root	root
+section	L_custom_store_0	L_custom_store_0_s0	601.46875,1518.5	370.209375,1589	601.46875,1569 370.209375,1569	custom	store
+place-label	edge	L_custom_store_0	0	0	0	0	0
+route	L_result2_store_0	root	root
+section	L_result2_store_0	L_result2_store_0_s0	409.46875,1529	343.809375,1589	409.46875,1549 343.809375,1549	result2	store
+place-label	edge	L_result2_store_0	0	0	0	0	0
+route	L_none_store_0	root	root
+section	L_none_store_0	L_none_store_0_s0	88,1003	291.009375,1589	88,1116.5 88,1210.5 88,1348 88,1485.5 88,1569 291.009375,1569	none	store
+place-label	edge	L_none_store_0	0	0	0	0	0

@@ -1,0 +1,152 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e2861106c5fbdacd
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	subGraph2	root
+option	node	subGraph2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph2		nodeSize.minimum	(161.28125, 0)
+option	node	subGraph2		spacing.baseValue	24
+option	node	subGraph2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph2		elk.spacing.edgeEdge	20
+option	node	subGraph2		spacing.nodeNode	50
+option	node	subGraph2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph2		elk.layered.mergeEdges	false
+option	node	subGraph2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph2		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph2	0	Power Platform Services	153.28125	19
+node	SDK	subGraph2	152	45
+option	node	SDK		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Agent	subGraph2	152	66
+node	DV	subGraph2	152	45
+option	node	DV		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	subGraph1	root
+option	node	subGraph1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph1		nodeSize.minimum	(154.3125, 0)
+option	node	subGraph1		spacing.baseValue	24
+option	node	subGraph1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph1		elk.spacing.edgeEdge	20
+option	node	subGraph1		spacing.nodeNode	50
+option	node	subGraph1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph1		elk.layered.mergeEdges	false
+option	node	subGraph1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph1		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph1	0	Authentication Services	146.3125	19
+node	AAD	subGraph1	152	66
+option	node	AAD		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	App	subGraph1	152	66
+node	subGraph0	root
+option	node	subGraph0		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph0		nodeSize.minimum	(141.828125, 0)
+option	node	subGraph0		spacing.baseValue	24
+option	node	subGraph0		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph0		elk.spacing.edgeEdge	20
+option	node	subGraph0		spacing.nodeNode	50
+option	node	subGraph0		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph0		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph0		elk.layered.mergeEdges	false
+option	node	subGraph0		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph0		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph0		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph0		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph0		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph0		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph0	0	Browser Environment	133.828125	19
+node	PCF	subGraph0	152	66
+option	node	PCF		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MSAL	subGraph0	152	66
+option	node	MSAL		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Cache	subGraph0	152	66
+edge	L_PCF_MSAL_0	root	PCF	MSAL
+label	edge	L_PCF_MSAL_0	0		0	0
+option	edge-label	L_PCF_MSAL_0	0	edgeLabels.inline	true
+option	edge-label	L_PCF_MSAL_0	0	edgeLabels.placement	CENTER
+edge	L_MSAL_Cache_0	root	MSAL	Cache
+label	edge	L_MSAL_Cache_0	0		0	0
+option	edge-label	L_MSAL_Cache_0	0	edgeLabels.inline	true
+option	edge-label	L_MSAL_Cache_0	0	edgeLabels.placement	CENTER
+edge	L_MSAL_AAD_0	root	MSAL	AAD
+label	edge	L_MSAL_AAD_0	0		0	0
+option	edge-label	L_MSAL_AAD_0	0	edgeLabels.inline	true
+option	edge-label	L_MSAL_AAD_0	0	edgeLabels.placement	CENTER
+edge	L_AAD_App_0	root	AAD	App
+label	edge	L_AAD_App_0	0		0	0
+option	edge-label	L_AAD_App_0	0	edgeLabels.inline	true
+option	edge-label	L_AAD_App_0	0	edgeLabels.placement	CENTER
+edge	L_PCF_SDK_0	root	PCF	SDK
+label	edge	L_PCF_SDK_0	0		0	0
+option	edge-label	L_PCF_SDK_0	0	edgeLabels.inline	true
+option	edge-label	L_PCF_SDK_0	0	edgeLabels.placement	CENTER
+edge	L_SDK_Agent_0	root	SDK	Agent
+label	edge	L_SDK_Agent_0	0		0	0
+option	edge-label	L_SDK_Agent_0	0	edgeLabels.inline	true
+option	edge-label	L_SDK_Agent_0	0	edgeLabels.placement	CENTER
+edge	L_PCF_DV_0	root	PCF	DV
+label	edge	L_PCF_DV_0	0		0	0
+option	edge-label	L_PCF_DV_0	0	edgeLabels.inline	true
+option	edge-label	L_PCF_DV_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	666	734
+place	subGraph2	root	252	494	402	207
+place-label	node	subGraph2	0	124.359375	5	153.28125	19
+place	SDK	subGraph2	24	48	152	45
+place	Agent	subGraph2	24	117	152	66
+place	DV	subGraph2	226	48	152	45
+place	subGraph1	root	12	494	200	228
+place-label	node	subGraph1	0	26.84375	5	146.3125	19
+place	AAD	subGraph1	24	48	152	66
+place	App	subGraph1	24	138	152	66
+place	subGraph0	root	207.5999999999999	12	305	402
+place-label	node	subGraph0	0	85.5859375	5	133.828125	19
+place	PCF	subGraph0	129.00000000000003	48	152	66
+place	MSAL	subGraph0	68.00000000000003	186	152	66
+place	Cache	subGraph0	24	312	152	66
+route	L_PCF_MSAL_0	root	subGraph0
+section	L_PCF_MSAL_0	L_PCF_MSAL_0_s0	172.40000000000003,114	144,186	172.40000000000003,144 144,144	PCF	MSAL
+place-label	edge	L_PCF_MSAL_0	0	0	0	0	0
+route	L_MSAL_Cache_0	root	subGraph0
+section	L_MSAL_Cache_0	L_MSAL_Cache_0_s0	122.26666666666668,252	99.99999999999999,312	122.26666666666668,282 99.99999999999999,282	MSAL	Cache
+place-label	edge	L_MSAL_Cache_0	0	0	0	0	0
+route	L_MSAL_AAD_0	root	root
+section	L_MSAL_AAD_0	L_MSAL_AAD_0_s0	373.3333333333332,264	111.99999999999994,542	373.3333333333332,294 395.5999999999999,294 395.5999999999999,424 395.5999999999999,444 111.99999999999994,444 111.99999999999994,484	MSAL	AAD
+place-label	edge	L_MSAL_AAD_0	0	0	0	0	0
+route	L_AAD_App_0	root	subGraph1
+section	L_AAD_App_0	L_AAD_App_0_s0	99.99999999999999,114	99.99999999999999,138		AAD	App
+place-label	edge	L_AAD_App_0	0	0	0	0	0
+route	L_PCF_SDK_0	root	root
+section	L_PCF_SDK_0	L_PCF_SDK_0_s0	412.5999999999999,126	351.99999999999994,542	412.5999999999999,168 439.5999999999999,168 439.5999999999999,424 439.5999999999999,464 352,464 351.99999999999994,484	PCF	SDK
+place-label	edge	L_PCF_SDK_0	0	0	0	0	0
+route	L_SDK_Agent_0	root	subGraph2
+section	L_SDK_Agent_0	L_SDK_Agent_0_s0	99.99999999999999,93	99.99999999999999,117		SDK	Agent
+place-label	edge	L_SDK_Agent_0	0	0	0	0	0
+route	L_PCF_DV_0	root	root
+section	L_PCF_DV_0	L_PCF_DV_0_s0	445.19999999999993,126	554,542	445.19999999999993,156 466.3999999999999,156 466.4,424 466.4,444 554,444 554,484	PCF	DV
+place-label	edge	L_PCF_DV_0	0	0	0	0	0

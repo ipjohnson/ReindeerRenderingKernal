@@ -1,0 +1,79 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e448cbcc9d20e7b0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	DEV	root	152	45
+node	PP	root	152	129
+node	DEC	root	171	171
+node	BLOCK	root	152	87
+node	REPO	root	152	45
+node	CI	root	152	66
+edge	L_DEV_PP_0	root	DEV	PP
+label	edge	L_DEV_PP_0	0		0	0
+option	edge-label	L_DEV_PP_0	0	edgeLabels.inline	true
+option	edge-label	L_DEV_PP_0	0	edgeLabels.placement	CENTER
+edge	L_PP_DEC_0	root	PP	DEC
+label	edge	L_PP_DEC_0	0		0	0
+option	edge-label	L_PP_DEC_0	0	edgeLabels.inline	true
+option	edge-label	L_PP_DEC_0	0	edgeLabels.placement	CENTER
+edge	L_DEC_BLOCK_0	root	DEC	BLOCK
+label	edge	L_DEC_BLOCK_0	0	YES	28.015625	21
+option	edge-label	L_DEC_BLOCK_0	0	edgeLabels.inline	true
+option	edge-label	L_DEC_BLOCK_0	0	edgeLabels.placement	CENTER
+edge	L_BLOCK_DEV_0	root	BLOCK	DEV
+label	edge	L_BLOCK_DEV_0	0	수정 후 재시도	80.453125	21
+option	edge-label	L_BLOCK_DEV_0	0	edgeLabels.inline	true
+option	edge-label	L_BLOCK_DEV_0	0	edgeLabels.placement	CENTER
+edge	L_DEC_REPO_0	root	DEC	REPO
+label	edge	L_DEC_REPO_0	0	NO	21	21
+option	edge-label	L_DEC_REPO_0	0	edgeLabels.inline	true
+option	edge-label	L_DEC_REPO_0	0	edgeLabels.placement	CENTER
+edge	L_REPO_CI_0	root	REPO	CI
+label	edge	L_REPO_CI_0	0		0	0
+option	edge-label	L_REPO_CI_0	0	edgeLabels.inline	true
+option	edge-label	L_REPO_CI_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	368	743
+place	DEV	root	131.58333333333334	12	152	45
+place	PP	root	48.583333333333336	97	152	129
+place	DEC	root	39.083333333333336	266	171	171
+place	BLOCK	root	204	538	152	87
+place	REPO	root	12	559	152	45
+place	CI	root	12	665	152	66
+route	L_DEV_PP_0	root	root
+section	L_DEV_PP_0	L_DEV_PP_0_s0	185.58333333333334,57	124.58333333333334,97	185.58333333333334,77 124.58333333333334,77	DEV	PP
+place-label	edge	L_DEV_PP_0	0	0	0	0	0
+route	L_PP_DEC_0	root	root
+section	L_PP_DEC_0	L_PP_DEC_0_s0	124.58333333333334,226	124.58333333333334,266		PP	DEC
+place-label	edge	L_PP_DEC_0	0	0	0	0	0
+route	L_DEC_BLOCK_0	root	root
+section	L_DEC_BLOCK_0	L_DEC_BLOCK_0_s0	149.75,437	258,538	149.75,457 209.58333333333331,457 209.58333333333331,518 258,518	DEC	BLOCK
+place-label	edge	L_DEC_BLOCK_0	0	195.08333333333331	477	28.015625	21
+route	L_BLOCK_DEV_0	root	root
+section	L_BLOCK_DEV_0	L_BLOCK_DEV_0_s0	302,538	229.58333333333334,57	302,487.5 302,161.5 302,77 229.58333333333334,77	BLOCK	DEV
+place-label	edge	L_BLOCK_DEV_0	0	261.5	341	80.453125	21
+route	L_DEC_REPO_0	root	root
+section	L_DEC_REPO_0	L_DEC_REPO_0_s0	99.41666666666666,437	88,559	99.41666666666666,457 88,457	DEC	REPO
+place-label	edge	L_DEC_REPO_0	0	77.5	477	21	21
+route	L_REPO_CI_0	root	root
+section	L_REPO_CI_0	L_REPO_CI_0_s0	88,604	88,665		REPO	CI
+place-label	edge	L_REPO_CI_0	0	0	0	0	0

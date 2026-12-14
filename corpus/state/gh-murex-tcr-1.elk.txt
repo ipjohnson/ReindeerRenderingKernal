@@ -1,0 +1,86 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2bc264614c9d62e1
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Build	root	136	37
+node	Test	root	136	37
+node	Commit	root	136	58
+node	Revert	root	136	58
+node	root_start	root	14	14
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	Build
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Build	Test
+label	edge	edge1	0	pass	29.578125	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Build	root_end
+label	edge	edge2	0	fail	17.90625	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Test	Commit
+label	edge	edge3	0	pass	29.578125	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Test	Revert
+label	edge	edge4	0	fail	17.90625	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Commit	root_end
+label	edge	edge5	0		0	0
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Revert	root_end
+label	edge	edge6	0		0	0
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	779.1695432662964	219.83333333333337
+place	Build	root	66	106.25	136	37
+place	Test	root	311.578125	71.5	136	37
+place	Commit	root	557.15625	12	136	58
+place	Revert	root	557.15625	110	136	58
+place	root_start	root	12	114.75	14	14
+place	root_end	root	753.15625	132	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	26,124.75	66,124.75		root_start	Build
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	202,121.91666666666667	311.578125,90	222,121.91666666666667 222,90	Build	Test
+place-label	edge	edge1	0	242	79	29.578125	21
+route	edge2	root	root
+section	edge2	edge2_s0	202,127.58333333333333	753.15625,137.5	222,127.58333333333333 222,196.83333333333337 256.7890625,196.83333333333337 502.3671875,196.83333333333337 625.15625,196.83333333333337 713.15625,196.83333333333337 713.15625,137.5	Build	root_end
+place-label	edge	edge2	0	370.625	185.83333333333337	17.90625	21
+route	edge3	root	root
+section	edge3	edge3_s0	447.578125,87.16666666666666	557.15625,41	467.578125,87.16666666666666 467.578125,41	Test	Commit
+place-label	edge	edge3	0	487.578125	30	29.578125	21
+route	edge4	root	root
+section	edge4	edge4_s0	447.578125,92.83333333333333	557.15625,139	467.578125,92.83333333333333 467.578125,139	Test	Revert
+place-label	edge	edge4	0	493.4140625	128	17.90625	21
+route	edge5	root	root
+section	edge5	edge5_s0	693.15625,41	753.15625,140.5	733.15625,41 733.15625,140.5	Commit	root_end
+place-label	edge	edge5	0	0	0	0	0
+route	edge6	root	root
+section	edge6	edge6_s0	693.15625,139	753.15625,139		Revert	root_end
+place-label	edge	edge6	0	0	0	0	0

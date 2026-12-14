@@ -1,0 +1,47 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4da07481c61f02e4
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	subgraph1	root
+node	mermaid	root	166	166
+node	v10	root	152	40
+node	fine	root	152	40
+edge	L_mermaid_v10_0	root	mermaid	v10
+label	edge	L_mermaid_v10_0	0		0	0
+option	edge-label	L_mermaid_v10_0	0	edgeLabels.inline	true
+option	edge-label	L_mermaid_v10_0	0	edgeLabels.placement	CENTER
+edge	L_v10_fine_0	root	v10	fine
+label	edge	L_v10_fine_0	0	1	11.796875	19.999998092651367
+option	edge-label	L_v10_fine_0	0	edgeLabels.inline	true
+option	edge-label	L_v10_fine_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	230	409.99999809265137
+place	subgraph1	root	12	95	0	0
+place	mermaid	root	52	12	166	166
+place	v10	root	59	218	152	40
+place	fine	root	59	357.99999809265137	152	40
+route	L_mermaid_v10_0	root	root
+section	L_mermaid_v10_0	L_mermaid_v10_0_s0	135,178	135,218		mermaid	v10
+place-label	edge	L_mermaid_v10_0	0	0	0	0	0
+route	L_v10_fine_0	root	root
+section	L_v10_fine_0	L_v10_fine_0_s0	135,258	135,357.99999809265137		v10	fine
+place-label	edge	L_v10_fine_0	0	129	298	11.796875	19.999998092651367

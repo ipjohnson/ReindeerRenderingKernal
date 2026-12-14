@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source de161c72bdfa1fef
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	legend	root
+option	node	legend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	legend		nodeSize.minimum	(54.71875, 0)
+option	node	legend		spacing.baseValue	24
+option	node	legend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	legend		elk.spacing.edgeEdge	20
+option	node	legend		spacing.nodeNode	50
+option	node	legend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	legend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	legend		elk.layered.mergeEdges	false
+option	node	legend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	legend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	legend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	legend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	legend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	legend		elk.algorithm	elk.layered
+option	node	legend		elk.direction	DOWN
+option	node	legend		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	legend	0	Legend	46.71875	19
+node	lg0	legend	136	58
+node	lg1	legend	136	58
+node	s0	root	136	37
+node	s1	root	136	37
+node	s2	root	136	37
+node	s3	root	136	37
+node	s4	root	136	37
+node	root_start	root	14	14
+edge	edge0	root	root_start	s0
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	s0	s1
+label	edge	edge1	0	Go	18.6875	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	s0	s2
+label	edge	edge2	0	Go	18.6875	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	s1	s3
+label	edge	edge3	0	Stop	28.8125	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	s2	s4
+label	edge	edge4	0	Stop	28.8125	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	414	589
+place	legend	root	12	12	184	212
+place-label	node	legend	0	68.640625	5	46.71875	19
+place	lg0	legend	24	48	136	58
+place	lg1	legend	24	130	136	58
+place	s0	root	178	264	136	37
+place	s1	root	90.00000000000001	402	136	37
+place	s2	root	266	402	136	37
+place	s3	root	90.00000000000001	540	136	37
+place	s4	root	266	540	136	37
+place	root_start	root	236	210	14	14
+route	edge0	root	root
+section	edge0	edge0_s0	246,224	246,264		root_start	s0
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	226.66666666666669,301	158,402	226.66666666666669,321 158,321	s0	s1
+place-label	edge	edge1	0	148.5	341	18.6875	21
+route	edge2	root	root
+section	edge2	edge2_s0	265.33333333333337,301	334,402	265.33333333333337,321 334,321	s0	s2
+place-label	edge	edge2	0	324.5	341	18.6875	21
+route	edge3	root	root
+section	edge3	edge3_s0	158,439	158,540		s1	s3
+place-label	edge	edge3	0	143.5	479	28.8125	21
+route	edge4	root	root
+section	edge4	edge4_s0	334,439	334,540		s2	s4
+place-label	edge	edge4	0	319.5	479	28.8125	21

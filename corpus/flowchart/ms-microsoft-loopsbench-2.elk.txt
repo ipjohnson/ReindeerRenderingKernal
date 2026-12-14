@@ -1,0 +1,84 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source b91705c57685b1b2
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Agent	root	152	45
+node	AgentController	root	152	45
+node	EventStream	root	152	45
+node	Runtime	root	152	45
+node	Frontend	root	152	45
+edge	L_Agent_AgentController_0	root	Agent	AgentController
+label	edge	L_Agent_AgentController_0	0	Actions	45.921875	21
+option	edge-label	L_Agent_AgentController_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_AgentController_0	0	edgeLabels.placement	CENTER
+edge	L_AgentController_Agent_0	root	AgentController	Agent
+label	edge	L_AgentController_Agent_0	0	State	32.703125	21
+option	edge-label	L_AgentController_Agent_0	0	edgeLabels.inline	true
+option	edge-label	L_AgentController_Agent_0	0	edgeLabels.placement	CENTER
+edge	L_AgentController_EventStream_0	root	AgentController	EventStream
+label	edge	L_AgentController_EventStream_0	0	Actions	45.921875	21
+option	edge-label	L_AgentController_EventStream_0	0	edgeLabels.inline	true
+option	edge-label	L_AgentController_EventStream_0	0	edgeLabels.placement	CENTER
+edge	L_EventStream_AgentController_0	root	EventStream	AgentController
+label	edge	L_EventStream_AgentController_0	0	Observations	82.484375	21
+option	edge-label	L_EventStream_AgentController_0	0	edgeLabels.inline	true
+option	edge-label	L_EventStream_AgentController_0	0	edgeLabels.placement	CENTER
+edge	L_Runtime_EventStream_0	root	Runtime	EventStream
+label	edge	L_Runtime_EventStream_0	0	Observations	82.484375	21
+option	edge-label	L_Runtime_EventStream_0	0	edgeLabels.inline	true
+option	edge-label	L_Runtime_EventStream_0	0	edgeLabels.placement	CENTER
+edge	L_EventStream_Runtime_0	root	EventStream	Runtime
+label	edge	L_EventStream_Runtime_0	0	Actions	45.921875	21
+option	edge-label	L_EventStream_Runtime_0	0	edgeLabels.inline	true
+option	edge-label	L_EventStream_Runtime_0	0	edgeLabels.placement	CENTER
+edge	L_Frontend_EventStream_0	root	Frontend	EventStream
+label	edge	L_Frontend_EventStream_0	0	Actions	45.921875	21
+option	edge-label	L_Frontend_EventStream_0	0	edgeLabels.inline	true
+option	edge-label	L_Frontend_EventStream_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1066.328125	173
+place	Agent	root	902.328125	21.499999999999986	152	45
+place	AgentController	root	624.40625	21.499999999999986	152	45
+place	EventStream	root	289.921875	64	152	45
+place	Runtime	root	624.40625	106.5	152	45
+place	Frontend	root	12	64	152	45
+route	L_Agent_AgentController_0	root	root
+section	L_Agent_AgentController_0	L_Agent_AgentController_0_s0	902.328125,39.83333333333333	776.40625,39.83333333333333	882.328125,39.83333333333333 882.328125,23 796.40625,23 796.40625,39.83333333333333	Agent	AgentController
+place-label	edge	L_Agent_AgentController_0	0	816.40625	12	45.921875	21
+route	L_AgentController_Agent_0	root	root
+section	L_AgentController_Agent_0	L_AgentController_Agent_0_s0	776.40625,48.16666666666666	902.328125,48.16666666666666	796.40625,48.16666666666666 796.40625,65 882.328125,65 882.328125,48.16666666666666	AgentController	Agent
+place-label	edge	L_AgentController_Agent_0	0	823.015625	54	32.703125	21
+route	L_AgentController_EventStream_0	root	root
+section	L_AgentController_EventStream_0	L_AgentController_EventStream_0_s0	624.40625,39.83333333333333	441.921875,79	604.40625,39.83333333333333 604.40625,23 461.921875,23 461.921875,79	AgentController	EventStream
+place-label	edge	L_AgentController_EventStream_0	0	520.203125	12	45.921875	21
+route	L_EventStream_AgentController_0	root	root
+section	L_EventStream_AgentController_0	L_EventStream_AgentController_0_s0	441.921875,84	624.40625,48.16666666666666	481.921875,84 481.921875,65 604.40625,65 604.40625,48.16666666666666	EventStream	AgentController
+place-label	edge	L_EventStream_AgentController_0	0	501.921875	54	82.484375	21
+route	L_Runtime_EventStream_0	root	root
+section	L_Runtime_EventStream_0	L_Runtime_EventStream_0_s0	624.40625,124.83333333333333	441.921875,89	604.40625,124.83333333333333 604.40625,108 481.921875,108 481.921875,89	Runtime	EventStream
+place-label	edge	L_Runtime_EventStream_0	0	501.921875	97	82.484375	21
+route	L_EventStream_Runtime_0	root	root
+section	L_EventStream_Runtime_0	L_EventStream_Runtime_0_s0	441.921875,94	624.40625,133.16666666666666	461.921875,94 461.921875,150 604.40625,150 604.40625,133.16666666666666	EventStream	Runtime
+place-label	edge	L_EventStream_Runtime_0	0	520.203125	139	45.921875	21
+route	L_Frontend_EventStream_0	root	root
+section	L_Frontend_EventStream_0	L_Frontend_EventStream_0_s0	164,86.5	289.921875,86.5		Frontend	EventStream
+place-label	edge	L_Frontend_EventStream_0	0	204	75.5	45.921875	21

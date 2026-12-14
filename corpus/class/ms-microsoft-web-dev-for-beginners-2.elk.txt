@@ -1,0 +1,117 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 7cb3a6564ce445b5
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	GameObject	root	198.6796875	177
+node	MovableObject	root	207.28125	141
+node	TemporaryObject	root	193.1328125	135
+node	InteractiveObject	root	189.8828125	141
+node	Hero	root	55.90625	81
+node	Enemy	root	69.921875	81
+node	Bullet	root	62.890625	81
+node	PowerUp	root	84.6875	81
+node	Explosion	root	90.90625	81
+node	Collectible	root	94.796875	81
+node	Obstacle	root	83.140625	81
+edge	id_GameObject_MovableObject_1	root	GameObject	MovableObject
+label	edge	id_GameObject_MovableObject_1	0		0	0
+option	edge-label	id_GameObject_MovableObject_1	0	edgeLabels.inline	true
+option	edge-label	id_GameObject_MovableObject_1	0	edgeLabels.placement	CENTER
+edge	id_GameObject_TemporaryObject_2	root	GameObject	TemporaryObject
+label	edge	id_GameObject_TemporaryObject_2	0		0	0
+option	edge-label	id_GameObject_TemporaryObject_2	0	edgeLabels.inline	true
+option	edge-label	id_GameObject_TemporaryObject_2	0	edgeLabels.placement	CENTER
+edge	id_GameObject_InteractiveObject_3	root	GameObject	InteractiveObject
+label	edge	id_GameObject_InteractiveObject_3	0		0	0
+option	edge-label	id_GameObject_InteractiveObject_3	0	edgeLabels.inline	true
+option	edge-label	id_GameObject_InteractiveObject_3	0	edgeLabels.placement	CENTER
+edge	id_MovableObject_Hero_4	root	MovableObject	Hero
+label	edge	id_MovableObject_Hero_4	0		0	0
+option	edge-label	id_MovableObject_Hero_4	0	edgeLabels.inline	true
+option	edge-label	id_MovableObject_Hero_4	0	edgeLabels.placement	CENTER
+edge	id_MovableObject_Enemy_5	root	MovableObject	Enemy
+label	edge	id_MovableObject_Enemy_5	0		0	0
+option	edge-label	id_MovableObject_Enemy_5	0	edgeLabels.inline	true
+option	edge-label	id_MovableObject_Enemy_5	0	edgeLabels.placement	CENTER
+edge	id_MovableObject_Bullet_6	root	MovableObject	Bullet
+label	edge	id_MovableObject_Bullet_6	0		0	0
+option	edge-label	id_MovableObject_Bullet_6	0	edgeLabels.inline	true
+option	edge-label	id_MovableObject_Bullet_6	0	edgeLabels.placement	CENTER
+edge	id_TemporaryObject_PowerUp_7	root	TemporaryObject	PowerUp
+label	edge	id_TemporaryObject_PowerUp_7	0		0	0
+option	edge-label	id_TemporaryObject_PowerUp_7	0	edgeLabels.inline	true
+option	edge-label	id_TemporaryObject_PowerUp_7	0	edgeLabels.placement	CENTER
+edge	id_TemporaryObject_Explosion_8	root	TemporaryObject	Explosion
+label	edge	id_TemporaryObject_Explosion_8	0		0	0
+option	edge-label	id_TemporaryObject_Explosion_8	0	edgeLabels.inline	true
+option	edge-label	id_TemporaryObject_Explosion_8	0	edgeLabels.placement	CENTER
+edge	id_InteractiveObject_Collectible_9	root	InteractiveObject	Collectible
+label	edge	id_InteractiveObject_Collectible_9	0		0	0
+option	edge-label	id_InteractiveObject_Collectible_9	0	edgeLabels.inline	true
+option	edge-label	id_InteractiveObject_Collectible_9	0	edgeLabels.placement	CENTER
+edge	id_InteractiveObject_Obstacle_10	root	InteractiveObject	Obstacle
+label	edge	id_InteractiveObject_Obstacle_10	0		0	0
+option	edge-label	id_InteractiveObject_Obstacle_10	0	edgeLabels.inline	true
+option	edge-label	id_InteractiveObject_Obstacle_10	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	809.5703125000001	503
+place	GameObject	root	327.62109375	12	198.6796875	177
+place	MovableObject	root	39.2265625	229	207.28125	141
+place	TemporaryObject	root	344.828125	233	193.1328125	135
+place	InteractiveObject	root	607.6875000000001	229	189.8828125	141
+place	Hero	root	12	410	55.90625	81
+place	Enemy	root	107.90625000000003	410	69.921875	81
+place	Bullet	root	217.82812500000003	410	62.890625	81
+place	PowerUp	root	320.71875	410	84.6875	81
+place	Explosion	root	445.40625	410	90.90625	81
+place	Collectible	root	576.3125	410	94.796875	81
+place	Obstacle	root	711.109375	410	83.140625	81
+route	id_GameObject_MovableObject_1	root	root
+section	id_GameObject_MovableObject_1	id_GameObject_MovableObject_1_s0	382.291015625,189	142.8671875,229	382.291015625,209 142.8671875,209	GameObject	MovableObject
+place-label	edge	id_GameObject_MovableObject_1	0	0	0	0	0
+route	id_GameObject_TemporaryObject_2	root	root
+section	id_GameObject_TemporaryObject_2	id_GameObject_TemporaryObject_2_s0	426.9609375,189	441.39453125,233	426.9609375,209 441.39453125,209	GameObject	TemporaryObject
+place-label	edge	id_GameObject_TemporaryObject_2	0	0	0	0	0
+route	id_GameObject_InteractiveObject_3	root	root
+section	id_GameObject_InteractiveObject_3	id_GameObject_InteractiveObject_3_s0	471.630859375,189	702.6289062500001,229	471.630859375,209 702.6289062500001,209	GameObject	InteractiveObject
+place-label	edge	id_GameObject_InteractiveObject_3	0	0	0	0	0
+route	id_MovableObject_Hero_4	root	root
+section	id_MovableObject_Hero_4	id_MovableObject_Hero_4_s0	96.046875,370	39.953125,410	96.046875,390 39.953125,390	MovableObject	Hero
+place-label	edge	id_MovableObject_Hero_4	0	0	0	0	0
+route	id_MovableObject_Enemy_5	root	root
+section	id_MovableObject_Enemy_5	id_MovableObject_Enemy_5_s0	142.8671875,370	142.86718750000003,410		MovableObject	Enemy
+place-label	edge	id_MovableObject_Enemy_5	0	0	0	0	0
+route	id_MovableObject_Bullet_6	root	root
+section	id_MovableObject_Bullet_6	id_MovableObject_Bullet_6_s0	189.6875,370	249.27343750000003,410	189.6875,390 249.27343750000003,390	MovableObject	Bullet
+place-label	edge	id_MovableObject_Bullet_6	0	0	0	0	0
+route	id_TemporaryObject_PowerUp_7	root	root
+section	id_TemporaryObject_PowerUp_7	id_TemporaryObject_PowerUp_7_s0	412.5390625,368	363.0625,410	412.5390625,390 363.0625,390	TemporaryObject	PowerUp
+place-label	edge	id_TemporaryObject_PowerUp_7	0	0	0	0	0
+route	id_TemporaryObject_Explosion_8	root	root
+section	id_TemporaryObject_Explosion_8	id_TemporaryObject_Explosion_8_s0	470.25,368	490.859375,410	470.25,390 490.859375,390	TemporaryObject	Explosion
+place-label	edge	id_TemporaryObject_Explosion_8	0	0	0	0	0
+route	id_InteractiveObject_Collectible_9	root	root
+section	id_InteractiveObject_Collectible_9	id_InteractiveObject_Collectible_9_s0	674.3151041666667,370	623.7109375,410	674.3151041666667,390 623.7109375,390	InteractiveObject	Collectible
+place-label	edge	id_InteractiveObject_Collectible_9	0	0	0	0	0
+route	id_InteractiveObject_Obstacle_10	root	root
+section	id_InteractiveObject_Obstacle_10	id_InteractiveObject_Obstacle_10_s0	730.9427083333334,370	752.6796875,410	730.9427083333334,390 752.6796875,390	InteractiveObject	Obstacle
+place-label	edge	id_InteractiveObject_Obstacle_10	0	0	0	0	0

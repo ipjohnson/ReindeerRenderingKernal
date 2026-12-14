@@ -1,0 +1,131 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6876074e37fcbda8
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Planned	root	136	37
+node	Sending	root	136	37
+node	Submitted	root	136	37
+node	OutcomeUnknown	root	136	37
+node	Polling	root	136	37
+node	Reconciling	root	136	37
+node	Completed	root	136	37
+node	Failed	root	136	37
+node	Abandoned	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	Planned
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Planned	Sending
+label	edge	edge1	0		0	0
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Sending	Submitted
+label	edge	edge2	0	OperationSetId received	150.984375	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Sending	OutcomeUnknown
+label	edge	edge3	0	HTTP result uncertain	135.90625	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Submitted	Polling
+label	edge	edge4	0		0	0
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	OutcomeUnknown	Reconciling
+label	edge	edge5	0		0	0
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Reconciling	Polling
+label	edge	edge6	0	Exact description matched	164.203125	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Reconciling	OutcomeUnknown
+label	edge	edge7	0	Still ambiguous	94.9375	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Polling	Completed
+label	edge	edge8	0		0	0
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Polling	Failed
+label	edge	edge9	0		0	0
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	Polling	Abandoned
+label	edge	edge10	0		0	0
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	Completed	root_end
+label	edge	edge11	0		0	0
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	512	753
+place	root_start	root	246	12	14	14
+place	Planned	root	188	66	136	37
+place	Sending	root	188	143	136	37
+place	Submitted	root	106.25781250000003	358	136	37
+place	OutcomeUnknown	root	269.7421875	281	136	37
+place	Polling	root	188	573	136	37
+place	Reconciling	root	269.7421875	435	136	37
+place	Completed	root	12	650	136	37
+place	Failed	root	188	650	136	37
+place	Abandoned	root	364	650	136	37
+place	root_end	root	70	727	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	256,26	256,66		root_start	Planned
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	256,103	256,143		Planned	Sending
+place-label	edge	edge1	0	0	0	0	0
+route	edge2	root	root
+section	edge2	edge2_s0	236.66666666666669,180	174.25781250000003,358	236.66666666666669,200 174.25781250000003,200 174.25781250000003,299.5	Sending	Submitted
+place-label	edge	edge2	0	98.75781250000003	220	150.984375	21
+route	edge3	root	root
+section	edge3	edge3_s0	275.33333333333337,180	337.7421875,281	275.33333333333337,200 337.7421875,200	Sending	OutcomeUnknown
+place-label	edge	edge3	0	269.7421875	220	135.90625	21
+route	edge4	root	root
+section	edge4	edge4_s0	174.25781250000003,395	236.66666666666669,573	174.25781250000003,453.5 174.25781250000003,522.5 174.25781250000003,553 236.66666666666669,553	Submitted	Polling
+place-label	edge	edge4	0	0	0	0	0
+route	edge5	root	root
+section	edge5	edge5_s0	318.4088541666667,318	318.4088541666667,435	318.4088541666667,338 301.47395833333337,338 301.47395833333337,376.5 301.47395833333337,415 318.4088541666667,415	OutcomeUnknown	Reconciling
+place-label	edge	edge5	0	0	0	0	0
+route	edge6	root	root
+section	edge6	edge6_s0	337.7421875,472	275.33333333333337,573	337.7421875,553 275.33333333333337,553	Reconciling	Polling
+place-label	edge	edge6	0	255.2421875	512	164.203125	21
+route	edge7	root	root
+section	edge7	edge7_s0	357.07552083333337,435	357.07552083333337,318	357.07552083333337,415 369.97395833333337,415 369.97395833333337,338 357.07552083333337,338	Reconciling	OutcomeUnknown
+place-label	edge	edge7	0	322.47395833333337	366	94.9375	21
+route	edge8	root	root
+section	edge8	edge8_s0	227,610	80,650	227,630 80,630	Polling	Completed
+place-label	edge	edge8	0	0	0	0	0
+route	edge9	root	root
+section	edge9	edge9_s0	256,610	256,650		Polling	Failed
+place-label	edge	edge9	0	0	0	0	0
+route	edge10	root	root
+section	edge10	edge10_s0	285,610	432,650	285,630 432,630	Polling	Abandoned
+place-label	edge	edge10	0	0	0	0	0
+route	edge11	root	root
+section	edge11	edge11_s0	80,687	80,727		Completed	root_end
+place-label	edge	edge11	0	0	0	0	0

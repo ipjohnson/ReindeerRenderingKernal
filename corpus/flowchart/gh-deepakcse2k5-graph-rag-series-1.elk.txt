@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source beee07b380170025
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Q	root	152	87
+node	O	root	152	108
+node	P1	root	152	129
+node	P2	root	152	108
+node	I1	root	152	108
+node	I2	root	152	87
+edge	L_Q_O_0	root	Q	O
+label	edge	L_Q_O_0	0		0	0
+option	edge-label	L_Q_O_0	0	edgeLabels.inline	true
+option	edge-label	L_Q_O_0	0	edgeLabels.placement	CENTER
+edge	L_O_P1_0	root	O	P1
+label	edge	L_O_P1_0	0	shares: Edge Scheduler	149.4375	21
+option	edge-label	L_O_P1_0	0	edgeLabels.inline	true
+option	edge-label	L_O_P1_0	0	edgeLabels.placement	CENTER
+edge	L_O_P2_0	root	O	P2
+label	edge	L_O_P2_0	0	shares: Edge Scheduler	149.4375	21
+option	edge-label	L_O_P2_0	0	edgeLabels.inline	true
+option	edge-label	L_O_P2_0	0	edgeLabels.placement	CENTER
+edge	L_P1_I1_0	root	P1	I1
+label	edge	L_P1_I1_0	0	shares: INC-2041	109.71875	21
+option	edge-label	L_P1_I1_0	0	edgeLabels.inline	true
+option	edge-label	L_P1_I1_0	0	edgeLabels.placement	CENTER
+edge	L_P2_I2_0	root	P2	I2
+label	edge	L_P2_I2_0	0	shares: INC-2070	109.71875	21
+option	edge-label	L_P2_I2_0	0	edgeLabels.inline	true
+option	edge-label	L_P2_I2_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1091.15625	301
+place	Q	root	12	112.24999999999999	152	87
+place	O	root	204	101.74999999999999	152	108
+place	P1	root	585.4375	12	152	129
+place	P2	root	585.4375	181	152	108
+place	I1	root	927.15625	22.5	152	108
+place	I2	root	927.15625	191.5	152	87
+route	L_Q_O_0	root	root
+section	L_Q_O_0	L_Q_O_0_s0	164,155.75	204,155.75		Q	O
+place-label	edge	L_Q_O_0	0	0	0	0	0
+route	L_O_P1_0	root	root
+section	L_O_P1_0	L_O_P1_0_s0	356,141.08333333333331	585.4375,76.5	376,141.08333333333331 376,76.5	O	P1
+place-label	edge	L_O_P1_0	0	396	65.5	149.4375	21
+route	L_O_P2_0	root	root
+section	L_O_P2_0	L_O_P2_0_s0	356,170.41666666666666	585.4375,235	376,170.41666666666666 376,235	O	P2
+place-label	edge	L_O_P2_0	0	396	224	149.4375	21
+route	L_P1_I1_0	root	root
+section	L_P1_I1_0	L_P1_I1_0_s0	737.4375,76.5	927.15625,76.5		P1	I1
+place-label	edge	L_P1_I1_0	0	777.4375	65.5	109.71875	21
+route	L_P2_I2_0	root	root
+section	L_P2_I2_0	L_P2_I2_0_s0	737.4375,235	927.15625,235		P2	I2
+place-label	edge	L_P2_I2_0	0	777.4375	224	109.71875	21

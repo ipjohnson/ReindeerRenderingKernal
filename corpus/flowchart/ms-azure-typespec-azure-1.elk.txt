@@ -1,0 +1,179 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 1c02c7bf29b89763
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	subGraph2	root
+option	node	subGraph2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph2		nodeSize.minimum	(190.59375, 0)
+option	node	subGraph2		spacing.baseValue	24
+option	node	subGraph2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph2		elk.spacing.edgeEdge	20
+option	node	subGraph2		spacing.nodeNode	50
+option	node	subGraph2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph2		elk.layered.mergeEdges	false
+option	node	subGraph2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph2		elk.algorithm	elk.layered
+option	node	subGraph2		elk.direction	DOWN
+option	node	subGraph2		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph2	0	Agentic Workflow (per config)	182.59375	19
+node	PRECOMPUTE	subGraph2	152	192
+option	node	PRECOMPUTE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AGENT	subGraph2	152	129
+option	node	AGENT		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	VALIDATE	subGraph2	152	66
+option	node	VALIDATE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	subGraph1	root
+option	node	subGraph1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph1		nodeSize.minimum	(203.3125, 0)
+option	node	subGraph1		spacing.baseValue	24
+option	node	subGraph1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph1		elk.spacing.edgeEdge	20
+option	node	subGraph1		spacing.nodeNode	50
+option	node	subGraph1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph1		elk.layered.mergeEdges	false
+option	node	subGraph1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph1		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph1	0	Scheduler (traditional workflow)	195.3125	19
+node	DISCOVER	subGraph1	152	87
+node	DISPATCH	subGraph1	152	45
+option	node	DISPATCH		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Config	root
+option	node	Config		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Config		nodeSize.minimum	(48.46875, 0)
+option	node	Config		spacing.baseValue	24
+option	node	Config		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Config		elk.spacing.edgeEdge	20
+option	node	Config		spacing.nodeNode	50
+option	node	Config		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Config		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Config		elk.layered.mergeEdges	false
+option	node	Config		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Config		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Config		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Config		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Config		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Config		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Config	0	Config	40.46875	19
+node	YAML	Config	152	66
+node	PROMPT	Config	152	45
+option	node	PROMPT		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	KB	root	144	85.14869689941406
+option	node	KB		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	PR	root	152	66
+option	node	PR		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_Config_PRECOMPUTE_0	root	Config	PRECOMPUTE
+label	edge	L_Config_PRECOMPUTE_0	0		0	0
+option	edge-label	L_Config_PRECOMPUTE_0	0	edgeLabels.inline	true
+option	edge-label	L_Config_PRECOMPUTE_0	0	edgeLabels.placement	CENTER
+edge	L_DISCOVER_DISPATCH_0	root	DISCOVER	DISPATCH
+label	edge	L_DISCOVER_DISPATCH_0	0		0	0
+option	edge-label	L_DISCOVER_DISPATCH_0	0	edgeLabels.inline	true
+option	edge-label	L_DISCOVER_DISPATCH_0	0	edgeLabels.placement	CENTER
+edge	L_DISPATCH_PRECOMPUTE_0	root	DISPATCH	PRECOMPUTE
+label	edge	L_DISPATCH_PRECOMPUTE_0	0		0	0
+option	edge-label	L_DISPATCH_PRECOMPUTE_0	0	edgeLabels.inline	true
+option	edge-label	L_DISPATCH_PRECOMPUTE_0	0	edgeLabels.placement	CENTER
+edge	L_PRECOMPUTE_AGENT_0	root	PRECOMPUTE	AGENT
+label	edge	L_PRECOMPUTE_AGENT_0	0	context.json\n    (code diffs only)	98.578125	42
+option	edge-label	L_PRECOMPUTE_AGENT_0	0	edgeLabels.inline	true
+option	edge-label	L_PRECOMPUTE_AGENT_0	0	edgeLabels.placement	CENTER
+edge	L_PROMPT_AGENT_0	root	PROMPT	AGENT
+label	edge	L_PROMPT_AGENT_0	0		0	0
+option	edge-label	L_PROMPT_AGENT_0	0	edgeLabels.inline	true
+option	edge-label	L_PROMPT_AGENT_0	0	edgeLabels.placement	CENTER
+edge	L_AGENT_VALIDATE_0	root	AGENT	VALIDATE
+label	edge	L_AGENT_VALIDATE_0	0		0	0
+option	edge-label	L_AGENT_VALIDATE_0	0	edgeLabels.inline	true
+option	edge-label	L_AGENT_VALIDATE_0	0	edgeLabels.placement	CENTER
+edge	L_KB_PRECOMPUTE_0	root	PRECOMPUTE	KB
+label	edge	L_KB_PRECOMPUTE_0	0		0	0
+option	edge-label	L_KB_PRECOMPUTE_0	0	edgeLabels.inline	true
+option	edge-label	L_KB_PRECOMPUTE_0	0	edgeLabels.placement	CENTER
+edge	L_AGENT_KB_0	root	AGENT	KB
+label	edge	L_AGENT_KB_0	0		0	0
+option	edge-label	L_AGENT_KB_0	0	edgeLabels.inline	true
+option	edge-label	L_AGENT_KB_0	0	edgeLabels.placement	CENTER
+edge	L_VALIDATE_PR_0	root	VALIDATE	PR
+label	edge	L_VALIDATE_PR_0	0		0	0
+option	edge-label	L_VALIDATE_PR_0	0	edgeLabels.inline	true
+option	edge-label	L_VALIDATE_PR_0	0	edgeLabels.placement	CENTER
+edge	L_PR_PRECOMPUTE_0	root	PRECOMPUTE	PR
+label	edge	L_PR_PRECOMPUTE_0	0	human review\n    + merge	87.15625	42
+option	edge-label	L_PR_PRECOMPUTE_0	0	edgeLabels.inline	true
+option	edge-label	L_PR_PRECOMPUTE_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1628.578125	473.8
+place	subGraph2	root	448	145.5	782.578125	316.3
+place-label	node	subGraph2	0	299.9921875	5	182.59375	19
+place	PRECOMPUTE	subGraph2	24	48	152	192
+place	AGENT	subGraph2	394.578125	163.3	152	129
+place	VALIDATE	subGraph2	606.578125	217.79999999999998	152	66
+place	subGraph1	root	12	12	376	159
+place-label	node	subGraph1	0	90.34375	5	195.3125	19
+place	DISCOVER	subGraph1	24	48	152	87
+place	DISPATCH	subGraph1	200	69	152	45
+place	Config	root	188	211	200	233
+place-label	node	Config	0	79.765625	5	40.46875	19
+place	YAML	Config	24	48	152	66
+place	PROMPT	Config	24	164	152	45
+place	KB	root	1280.578125	294.00941925048824	144	85.14869689941406
+place	PR	root	1464.578125	322.4	152	66
+route	L_Config_PRECOMPUTE_0	root	root
+section	L_Config_PRECOMPUTE_0	L_Config_PRECOMPUTE_0_s0	388,385.5	472,317.9	418,385.5 418,317.9 438,317.9	Config	PRECOMPUTE
+place-label	edge	L_Config_PRECOMPUTE_0	0	0	0	0	0
+route	L_DISCOVER_DISPATCH_0	root	subGraph1
+section	L_DISCOVER_DISPATCH_0	L_DISCOVER_DISPATCH_0_s0	176,91.5	200,91.5		DISCOVER	DISPATCH
+place-label	edge	L_DISCOVER_DISPATCH_0	0	0	0	0	0
+route	L_DISPATCH_PRECOMPUTE_0	root	root
+section	L_DISPATCH_PRECOMPUTE_0	L_DISPATCH_PRECOMPUTE_0_s0	364,103.5	472,261.1	398,103.5 418,103.5 418,261.1 438,261.1	DISPATCH	PRECOMPUTE
+place-label	edge	L_DISPATCH_PRECOMPUTE_0	0	0	0	0	0
+route	L_PRECOMPUTE_AGENT_0	root	subGraph2
+section	L_PRECOMPUTE_AGENT_0	L_PRECOMPUTE_AGENT_0_s0	176,186.59999999999997	394.578125,209.9	206,186.59999999999997 206,209.89999999999998	PRECOMPUTE	AGENT
+place-label	edge	L_PRECOMPUTE_AGENT_0	0	236	188.39999999999998	98.578125	42
+route	L_PROMPT_AGENT_0	root	root
+section	L_PROMPT_AGENT_0	L_PROMPT_AGENT_0_s0	364,397.5	842.578125,391.2	398,397.5 438,397.5 812.578125,397.5 812.578125,391.2	PROMPT	AGENT
+place-label	edge	L_PROMPT_AGENT_0	0	0	0	0	0
+route	L_AGENT_VALIDATE_0	root	subGraph2
+section	L_AGENT_VALIDATE_0	L_AGENT_VALIDATE_0_s0	546.578125,245.7	606.578125,250.79999999999998	576.578125,245.7 576.578125,250.79999999999998	AGENT	VALIDATE
+place-label	edge	L_AGENT_VALIDATE_0	0	0	0	0	0
+route	L_KB_PRECOMPUTE_0	root	root
+section	L_KB_PRECOMPUTE_0	L_KB_PRECOMPUTE_0_s0	624,289.5	1280.578125,325.7256515502929	1240.578125,289.5 1260.578125,289.5 1260.578125,325.7256515502929	PRECOMPUTE	KB
+place-label	edge	L_KB_PRECOMPUTE_0	0	0	0	0	0
+route	L_AGENT_KB_0	root	root
+section	L_AGENT_KB_0	L_AGENT_KB_0_s0	994.578125,355.4	1280.578125,347.4418838500976	1024.578125,355.4 1024.578125,350.29999999999995 1240.578125,350.29999999999995 1260.578125,350.29999999999995 1260.578125,347.4418838500976	AGENT	KB
+place-label	edge	L_AGENT_KB_0	0	0	0	0	0
+route	L_VALIDATE_PR_0	root	root
+section	L_VALIDATE_PR_0	L_VALIDATE_PR_0_s0	1206.578125,396.29999999999995	1464.578125,363.06666666666666	1240.578125,396.29999999999995 1260.578125,396.29999999999995 1260.578125,399.1581161499023 1352.578125,399.1581161499023 1444.578125,399.1581161499023 1444.578125,363.06666666666666	VALIDATE	PR
+place-label	edge	L_VALIDATE_PR_0	0	0	0	0	0
+route	L_PR_PRECOMPUTE_0	root	root
+section	L_PR_PRECOMPUTE_0	L_PR_PRECOMPUTE_0_s0	624,246.9	1464.578125,347.73333333333335	1240.578125,246.89999999999998 1260.578125,246.89999999999998 1260.578125,232.50941925048826 1444.578125,232.50941925048826 1444.578125,347.73333333333335	PRECOMPUTE	PR
+place-label	edge	L_PR_PRECOMPUTE_0	0	1309	211.0094192504883	87.15625	42

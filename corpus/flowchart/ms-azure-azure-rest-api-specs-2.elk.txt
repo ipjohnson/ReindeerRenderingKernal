@@ -1,0 +1,158 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d1f589a5c8cd04f4
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	M	root
+option	node	M		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	M		nodeSize.minimum	(212.671875, 0)
+option	node	M		spacing.baseValue	24
+option	node	M		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	M		elk.spacing.edgeEdge	20
+option	node	M		spacing.nodeNode	50
+option	node	M		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	M		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	M		elk.layered.mergeEdges	false
+option	node	M		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	M		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	M		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	M		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	M		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	M		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	M	0	SDK Breaking Change Mitigation	204.671875	19
+node	MG	M	152	171
+option	node	MG		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MC	M	152	150
+node	MP	M	152	234
+option	node	MP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	A	root
+option	node	A		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	A		nodeSize.minimum	(204.109375, 0)
+option	node	A		spacing.baseValue	24
+option	node	A		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	A		elk.spacing.edgeEdge	20
+option	node	A		spacing.nodeNode	50
+option	node	A		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	A		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	A		elk.layered.mergeEdges	false
+option	node	A		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	A		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	A		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	A		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	A		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	A		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	A	0	SDK Breaking Change Analysis	196.109375	19
+node	AG	A	152	171
+option	node	AG		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AC	A	152	192
+node	AP	A	152	234
+option	node	AP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	L	root	187.02012634277344	87
+option	node	L		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AD	root	176.46609497070312	66
+option	node	AD		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MD	root	187.02012634277344	87
+option	node	MD		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_AG_AC_0	root	AG	AC
+label	edge	L_AG_AC_0	0	eligible	43.59375	21
+option	edge-label	L_AG_AC_0	0	edgeLabels.inline	true
+option	edge-label	L_AG_AC_0	0	edgeLabels.placement	CENTER
+edge	L_AC_AP_0	root	AC	AP
+label	edge	L_AC_AP_0	0	job succeeds or fails	126.84375	21
+option	edge-label	L_AC_AP_0	0	edgeLabels.inline	true
+option	edge-label	L_AC_AP_0	0	edgeLabels.placement	CENTER
+edge	L_L_AG_0	root	L	AG
+label	edge	L_L_AG_0	0		0	0
+option	edge-label	L_L_AG_0	0	edgeLabels.inline	true
+option	edge-label	L_L_AG_0	0	edgeLabels.placement	CENTER
+edge	L_AG_AD_0	root	AG	AD
+label	edge	L_AG_AD_0	0	not eligible	66.9375	21
+option	edge-label	L_AG_AD_0	0	edgeLabels.inline	true
+option	edge-label	L_AG_AD_0	0	edgeLabels.placement	CENTER
+edge	L_AP_AD_0	root	AP	AD
+label	edge	L_AP_AD_0	0		0	0
+option	edge-label	L_AP_AD_0	0	edgeLabels.inline	true
+option	edge-label	L_AP_AD_0	0	edgeLabels.placement	CENTER
+edge	L_MG_MC_0	root	MG	MC
+label	edge	L_MG_MC_0	0	eligible	43.59375	21
+option	edge-label	L_MG_MC_0	0	edgeLabels.inline	true
+option	edge-label	L_MG_MC_0	0	edgeLabels.placement	CENTER
+edge	L_MC_MP_0	root	MC	MP
+label	edge	L_MC_MP_0	0	job succeeds	81.71875	21
+option	edge-label	L_MC_MP_0	0	edgeLabels.inline	true
+option	edge-label	L_MC_MP_0	0	edgeLabels.placement	CENTER
+edge	L_AD_MG_0	root	AD	MG
+label	edge	L_AD_MG_0	0	successful run	89.484375	21
+option	edge-label	L_AD_MG_0	0	edgeLabels.inline	true
+option	edge-label	L_AD_MG_0	0	edgeLabels.placement	CENTER
+edge	L_MG_MD_0	root	MG	MD
+label	edge	L_MG_MD_0	0	not eligible	66.9375	21
+option	edge-label	L_MG_MD_0	0	edgeLabels.inline	true
+option	edge-label	L_MG_MD_0	0	edgeLabels.placement	CENTER
+edge	L_MP_MD_0	root	MP	MD
+label	edge	L_MP_MD_0	0		0	0
+option	edge-label	L_MP_MD_0	0	edgeLabels.inline	true
+option	edge-label	L_MP_MD_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	268.5	2291
+place	M	root	12	1280	244.5	801
+place-label	node	M	0	19.9140625	5	204.671875	19
+place	MG	M	24	48	152	171
+place	MC	M	68.49999999999999	324	152	150
+place	MP	M	68.49999999999999	543	152	234
+place	A	root	12.000000000000007	149	244.5	843
+place-label	node	A	0	24.1953125	5	196.109375	19
+place	AG	A	24	48	152	171
+place	AC	A	68.49999999999999	324	152	192
+place	AP	A	68.49999999999999	585	152	234
+place	L	root	18.489936828613274	12	187.02012634277344	87
+place	AD	root	23.766952514648423	1103	176.46609497070312	66
+place	MD	root	18.489936828613246	2192	187.02012634277344	87
+route	L_AG_AC_0	root	A
+section	L_AG_AC_0	L_AG_AC_0_s0	121.7333333333333,219	144.49999999999997,324	121.7333333333333,249 144.49999999999997,249	AG	AC
+place-label	edge	L_AG_AC_0	0	122.49999999999997	279	43.59375	21
+route	L_AC_AP_0	root	A
+section	L_AC_AP_0	L_AC_AP_0_s0	144.49999999999997,516	144.49999999999997,585		AC	AP
+place-label	edge	L_AC_AP_0	0	80.99999999999997	540	126.84375	21
+route	L_L_AG_0	root	root
+section	L_L_AG_0	L_L_AG_0_s0	111.99999999999999,99	111.99999999999999,197	111.99999999999999,139	L	AG
+place-label	edge	L_L_AG_0	0	0	0	0	0
+route	L_AG_AD_0	root	root
+section	L_AG_AD_0	L_AG_AD_0_s0	90.26666666666665,368	85.9223175048828,1103	90.26666666666665,398 67.5,398 67.49999999999999,1002 67.49999999999999,1022 81.79784647623698,1022 81.79784647623698,1083 85.9223175048828,1083	AG	AD
+place-label	edge	L_AG_AD_0	0	48.297846476236984	1042	66.9375	21
+route	L_AP_AD_0	root	root
+section	L_AP_AD_0	L_AP_AD_0_s0	156.49999999999997,968	138.07768249511716,1103	156.49999999999997,1002 156.49999999999997,1022 142.202153523763,1022 142.202153523763,1052.5 142.202153523763,1083 138.07768249511716,1083	AP	AD
+place-label	edge	L_AP_AD_0	0	0	0	0	0
+route	L_MG_MC_0	root	M
+section	L_MG_MC_0	L_MG_MC_0_s0	121.7333333333333,219	144.49999999999997,324	121.7333333333333,249 144.49999999999997,249	MG	MC
+place-label	edge	L_MG_MC_0	0	122.49999999999997	279	43.59375	21
+route	L_MC_MP_0	root	M
+section	L_MC_MP_0	L_MC_MP_0_s0	144.49999999999997,474	144.49999999999997,543		MC	MP
+place-label	edge	L_MC_MP_0	0	103.49999999999997	498	81.71875	21
+route	L_AD_MG_0	root	root
+section	L_AD_MG_0	L_AD_MG_0_s0	111.99999999999999,1169	111.99999999999999,1328	111.99999999999999,1270	AD	MG
+place-label	edge	L_AD_MG_0	0	66.99999999999999	1209	89.484375	21
+route	L_MG_MD_0	root	root
+section	L_MG_MD_0	L_MG_MD_0_s0	90.26666666666665,1499	84.1633122762044,2192	90.26666666666665,1529 67.49999999999999,1529 67.49999999999999,2091 67.49999999999999,2172 84.1633122762044,2172	MG	MD
+place-label	edge	L_MG_MD_0	0	33.99999999999999	2131	66.9375	21
+route	L_MP_MD_0	root	root
+section	L_MP_MD_0	L_MP_MD_0_s0	156.49999999999997,2057	139.83668772379554,2192	156.49999999999994,2091 156.49999999999994,2141.5 156.49999999999994,2172 139.83668772379554,2172	MP	MD
+place-label	edge	L_MP_MD_0	0	0	0	0	0

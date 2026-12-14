@@ -1,0 +1,108 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ca47d8de4b038c48
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	ingested	root	152	45
+node	normalized	root	152	45
+node	fingerprinted	root	152	45
+node	deduped	root	152	45
+node	correlated	root	152	45
+node	enriched	root	152	45
+node	scored	root	152	45
+node	decided	root	152	45
+node	routed	root	152	45
+node	ticketed	root	152	45
+edge	L_ingested_normalized_0	root	ingested	normalized
+label	edge	L_ingested_normalized_0	0		0	0
+option	edge-label	L_ingested_normalized_0	0	edgeLabels.inline	true
+option	edge-label	L_ingested_normalized_0	0	edgeLabels.placement	CENTER
+edge	L_normalized_fingerprinted_0	root	normalized	fingerprinted
+label	edge	L_normalized_fingerprinted_0	0		0	0
+option	edge-label	L_normalized_fingerprinted_0	0	edgeLabels.inline	true
+option	edge-label	L_normalized_fingerprinted_0	0	edgeLabels.placement	CENTER
+edge	L_fingerprinted_deduped_0	root	fingerprinted	deduped
+label	edge	L_fingerprinted_deduped_0	0		0	0
+option	edge-label	L_fingerprinted_deduped_0	0	edgeLabels.inline	true
+option	edge-label	L_fingerprinted_deduped_0	0	edgeLabels.placement	CENTER
+edge	L_deduped_correlated_0	root	deduped	correlated
+label	edge	L_deduped_correlated_0	0		0	0
+option	edge-label	L_deduped_correlated_0	0	edgeLabels.inline	true
+option	edge-label	L_deduped_correlated_0	0	edgeLabels.placement	CENTER
+edge	L_correlated_enriched_0	root	correlated	enriched
+label	edge	L_correlated_enriched_0	0		0	0
+option	edge-label	L_correlated_enriched_0	0	edgeLabels.inline	true
+option	edge-label	L_correlated_enriched_0	0	edgeLabels.placement	CENTER
+edge	L_enriched_scored_0	root	enriched	scored
+label	edge	L_enriched_scored_0	0		0	0
+option	edge-label	L_enriched_scored_0	0	edgeLabels.inline	true
+option	edge-label	L_enriched_scored_0	0	edgeLabels.placement	CENTER
+edge	L_scored_decided_0	root	scored	decided
+label	edge	L_scored_decided_0	0		0	0
+option	edge-label	L_scored_decided_0	0	edgeLabels.inline	true
+option	edge-label	L_scored_decided_0	0	edgeLabels.placement	CENTER
+edge	L_decided_routed_0	root	decided	routed
+label	edge	L_decided_routed_0	0		0	0
+option	edge-label	L_decided_routed_0	0	edgeLabels.inline	true
+option	edge-label	L_decided_routed_0	0	edgeLabels.placement	CENTER
+edge	L_routed_ticketed_0	root	routed	ticketed
+label	edge	L_routed_ticketed_0	0		0	0
+option	edge-label	L_routed_ticketed_0	0	edgeLabels.inline	true
+option	edge-label	L_routed_ticketed_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	176	834
+place	ingested	root	12	12	152	45
+place	normalized	root	12	97	152	45
+place	fingerprinted	root	12	182	152	45
+place	deduped	root	12	267	152	45
+place	correlated	root	12	352	152	45
+place	enriched	root	12	437	152	45
+place	scored	root	12	522	152	45
+place	decided	root	12	607	152	45
+place	routed	root	12	692	152	45
+place	ticketed	root	12	777	152	45
+route	L_ingested_normalized_0	root	root
+section	L_ingested_normalized_0	L_ingested_normalized_0_s0	88,57	88,97		ingested	normalized
+place-label	edge	L_ingested_normalized_0	0	0	0	0	0
+route	L_normalized_fingerprinted_0	root	root
+section	L_normalized_fingerprinted_0	L_normalized_fingerprinted_0_s0	88,142	88,182		normalized	fingerprinted
+place-label	edge	L_normalized_fingerprinted_0	0	0	0	0	0
+route	L_fingerprinted_deduped_0	root	root
+section	L_fingerprinted_deduped_0	L_fingerprinted_deduped_0_s0	88,227	88,267		fingerprinted	deduped
+place-label	edge	L_fingerprinted_deduped_0	0	0	0	0	0
+route	L_deduped_correlated_0	root	root
+section	L_deduped_correlated_0	L_deduped_correlated_0_s0	88,312	88,352		deduped	correlated
+place-label	edge	L_deduped_correlated_0	0	0	0	0	0
+route	L_correlated_enriched_0	root	root
+section	L_correlated_enriched_0	L_correlated_enriched_0_s0	88,397	88,437		correlated	enriched
+place-label	edge	L_correlated_enriched_0	0	0	0	0	0
+route	L_enriched_scored_0	root	root
+section	L_enriched_scored_0	L_enriched_scored_0_s0	88,482	88,522		enriched	scored
+place-label	edge	L_enriched_scored_0	0	0	0	0	0
+route	L_scored_decided_0	root	root
+section	L_scored_decided_0	L_scored_decided_0_s0	88,567	88,607		scored	decided
+place-label	edge	L_scored_decided_0	0	0	0	0	0
+route	L_decided_routed_0	root	root
+section	L_decided_routed_0	L_decided_routed_0_s0	88,652	88,692		decided	routed
+place-label	edge	L_decided_routed_0	0	0	0	0	0
+route	L_routed_ticketed_0	root	root
+section	L_routed_ticketed_0	L_routed_ticketed_0_s0	88,737	88,777		routed	ticketed
+place-label	edge	L_routed_ticketed_0	0	0	0	0	0

@@ -1,0 +1,130 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 06108f518a8e48e9
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	YourTenant	root
+option	node	YourTenant		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	YourTenant		nodeSize.minimum	(149.390625, 0)
+option	node	YourTenant		spacing.baseValue	24
+option	node	YourTenant		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	YourTenant		elk.spacing.edgeEdge	20
+option	node	YourTenant		spacing.nodeNode	50
+option	node	YourTenant		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	YourTenant		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	YourTenant		elk.layered.mergeEdges	false
+option	node	YourTenant		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	YourTenant		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	YourTenant		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	YourTenant		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	YourTenant		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	YourTenant		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	YourTenant	0	Your Workforce Tenant	141.390625	19
+node	CTA	YourTenant	152	66
+option	node	CTA		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Invite	YourTenant	152	45
+option	node	Invite		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Guest	YourTenant	152	45
+node	CA	YourTenant	152	45
+node	App	YourTenant	152	45
+node	Partner	root
+option	node	Partner		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Partner		nodeSize.minimum	(137.1875, 0)
+option	node	Partner		spacing.baseValue	24
+option	node	Partner		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Partner		elk.spacing.edgeEdge	20
+option	node	Partner		spacing.nodeNode	50
+option	node	Partner		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Partner		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Partner		elk.layered.mergeEdges	false
+option	node	Partner		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Partner		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Partner		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Partner		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Partner		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Partner		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Partner	0	Partner Organization	129.1875	19
+node	ExtUser	Partner	152	45
+option	node	ExtUser		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	PartnerIdP	Partner	152	66
+option	node	PartnerIdP		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_ExtUser_Invite_0	root	ExtUser	Invite
+label	edge	L_ExtUser_Invite_0	0	1. Receives invitation	132.296875	21
+option	edge-label	L_ExtUser_Invite_0	0	edgeLabels.inline	true
+option	edge-label	L_ExtUser_Invite_0	0	edgeLabels.placement	CENTER
+edge	L_Invite_Guest_0	root	Invite	Guest
+label	edge	L_Invite_Guest_0	0	2. Creates guest	102.734375	21
+option	edge-label	L_Invite_Guest_0	0	edgeLabels.inline	true
+option	edge-label	L_Invite_Guest_0	0	edgeLabels.placement	CENTER
+edge	L_ExtUser_PartnerIdP_0	root	ExtUser	PartnerIdP
+label	edge	L_ExtUser_PartnerIdP_0	0	3. Authenticates	99.640625	21
+option	edge-label	L_ExtUser_PartnerIdP_0	0	edgeLabels.inline	true
+option	edge-label	L_ExtUser_PartnerIdP_0	0	edgeLabels.placement	CENTER
+edge	L_PartnerIdP_CTA_0	root	PartnerIdP	CTA
+label	edge	L_PartnerIdP_CTA_0	0	4. Token	52.671875	21
+option	edge-label	L_PartnerIdP_CTA_0	0	edgeLabels.inline	true
+option	edge-label	L_PartnerIdP_CTA_0	0	edgeLabels.placement	CENTER
+edge	L_CTA_CA_0	root	CTA	CA
+label	edge	L_CTA_CA_0	0	5. Trust evaluation	114.40625	21
+option	edge-label	L_CTA_CA_0	0	edgeLabels.inline	true
+option	edge-label	L_CTA_CA_0	0	edgeLabels.placement	CENTER
+edge	L_CA_App_0	root	CA	App
+label	edge	L_CA_App_0	0	6. Grant/deny	84.828125	21
+option	edge-label	L_CA_App_0	0	edgeLabels.inline	true
+option	edge-label	L_CA_App_0	0	edgeLabels.placement	CENTER
+edge	L_Guest_App_0	root	Guest	App
+label	edge	L_Guest_App_0	0	Access	45.125	21
+option	edge-label	L_Guest_App_0	0	edgeLabels.inline	true
+option	edge-label	L_Guest_App_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1627.171875	257
+place	YourTenant	root	779.9375	12	835.234375	233
+place-label	node	YourTenant	0	346.921875	5	141.390625	19
+place	CTA	YourTenant	24	143	152	66
+place	Invite	YourTenant	24	48	152	45
+place	Guest	YourTenant	338.40625	48	152	45
+place	CA	YourTenant	338.40625	153.5	152	45
+place	App	YourTenant	659.234375	100.75	152	45
+place	Partner	root	12	52.25	535.640625	163
+place-label	node	Partner	0	203.2265625	5	129.1875	19
+place	ExtUser	Partner	24	60.5	152	45
+place	PartnerIdP	Partner	359.640625	73	152	66
+route	L_ExtUser_Invite_0	root	root
+section	L_ExtUser_Invite_0	L_ExtUser_Invite_0_s0	188,131.35	803.9375,82.5	218,131.35 218,112.25 557.640625,112.25 577.640625,112.25 577.640625,82.5 769.9375,82.5	ExtUser	Invite
+place-label	edge	L_ExtUser_Invite_0	0	597.640625	71.5	132.296875	21
+route	L_Invite_Guest_0	root	YourTenant
+section	L_Invite_Guest_0	L_Invite_Guest_0_s0	176,70.5	338.40625,70.5		Invite	Guest
+place-label	edge	L_Invite_Guest_0	0	205.8359375	59.5	102.734375	21
+route	L_ExtUser_PartnerIdP_0	root	Partner
+section	L_ExtUser_PartnerIdP_0	L_ExtUser_PartnerIdP_0_s0	176,86.9	359.640625,106	206,86.9 206,106	ExtUser	PartnerIdP
+place-label	edge	L_ExtUser_PartnerIdP_0	0	236	95	99.640625	21
+route	L_PartnerIdP_CTA_0	root	root
+section	L_PartnerIdP_CTA_0	L_PartnerIdP_CTA_0_s0	523.640625,158.25	803.9375,188	557.640625,158.25 577.640625,158.25 577.640625,188 769.9375,188	PartnerIdP	CTA
+place-label	edge	L_PartnerIdP_CTA_0	0	637.453125	177	52.671875	21
+route	L_CTA_CA_0	root	YourTenant
+section	L_CTA_CA_0	L_CTA_CA_0_s0	176,176	338.40625,176		CTA	CA
+place-label	edge	L_CTA_CA_0	0	200	165	114.40625	21
+route	L_CA_App_0	root	YourTenant
+section	L_CA_App_0	L_CA_App_0_s0	490.40625,176	659.234375,127.15	629.234375,176 629.234375,127.15	CA	App
+place-label	edge	L_CA_App_0	0	514.40625	165	84.828125	21
+route	L_Guest_App_0	root	YourTenant
+section	L_Guest_App_0	L_Guest_App_0_s0	490.40625,70.5	659.234375,119.35	629.234375,70.5 629.234375,119.35	Guest	App
+place-label	edge	L_Guest_App_0	0	534.2578125	59.5	45.125	21

@@ -1,0 +1,191 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4440612d5bdf23cd
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Sub2	root
+option	node	Sub2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Sub2		nodeSize.minimum	(194.765625, 0)
+option	node	Sub2		spacing.baseValue	24
+option	node	Sub2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Sub2		elk.spacing.edgeEdge	20
+option	node	Sub2		spacing.nodeNode	50
+option	node	Sub2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Sub2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Sub2		elk.layered.mergeEdges	false
+option	node	Sub2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Sub2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Sub2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Sub2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Sub2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Sub2		elk.algorithm	elk.layered
+option	node	Sub2		elk.direction	DOWN
+option	node	Sub2		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Sub2	0	Subscription 2 (Same Region)	186.765625	19
+node	ASG2_Web	Sub2	152	87
+option	node	ASG2_Web		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ASG2_ML	Sub2	152	87
+option	node	ASG2_ML		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ASG2_DB	Sub2	152	87
+node	NSG2	Sub2	152	87
+node	K8s2	Sub2	152	66
+option	node	K8s2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Sub1	root
+option	node	Sub1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Sub1		nodeSize.minimum	(194.765625, 0)
+option	node	Sub1		spacing.baseValue	24
+option	node	Sub1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Sub1		elk.spacing.edgeEdge	20
+option	node	Sub1		spacing.nodeNode	50
+option	node	Sub1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Sub1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Sub1		elk.layered.mergeEdges	false
+option	node	Sub1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Sub1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Sub1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Sub1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Sub1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Sub1		elk.algorithm	elk.layered
+option	node	Sub1		elk.direction	DOWN
+option	node	Sub1		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Sub1	0	Subscription 1 (Same Region)	186.765625	19
+node	ASG1_Web	Sub1	152	87
+node	ASG1_ML	Sub1	152	87
+option	node	ASG1_ML		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ASG1_DB	Sub1	152	87
+option	node	ASG1_DB		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	NSG1	Sub1	152	87
+node	K8s1	Sub1	152	87
+option	node	K8s1		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_NSG1_ASG1_Web_0	root	NSG1	ASG1_Web
+label	edge	L_NSG1_ASG1_Web_0	0		0	0
+option	edge-label	L_NSG1_ASG1_Web_0	0	edgeLabels.inline	true
+option	edge-label	L_NSG1_ASG1_Web_0	0	edgeLabels.placement	CENTER
+edge	L_NSG1_ASG1_ML_0	root	NSG1	ASG1_ML
+label	edge	L_NSG1_ASG1_ML_0	0		0	0
+option	edge-label	L_NSG1_ASG1_ML_0	0	edgeLabels.inline	true
+option	edge-label	L_NSG1_ASG1_ML_0	0	edgeLabels.placement	CENTER
+edge	L_NSG1_ASG1_DB_0	root	NSG1	ASG1_DB
+label	edge	L_NSG1_ASG1_DB_0	0		0	0
+option	edge-label	L_NSG1_ASG1_DB_0	0	edgeLabels.inline	true
+option	edge-label	L_NSG1_ASG1_DB_0	0	edgeLabels.placement	CENTER
+edge	L_K8s1_ASG1_Web_0	root	K8s1	ASG1_Web
+label	edge	L_K8s1_ASG1_Web_0	0	Pod IPs	49.03125	21
+option	edge-label	L_K8s1_ASG1_Web_0	0	edgeLabels.inline	true
+option	edge-label	L_K8s1_ASG1_Web_0	0	edgeLabels.placement	CENTER
+edge	L_K8s1_ASG1_ML_0	root	K8s1	ASG1_ML
+label	edge	L_K8s1_ASG1_ML_0	0	Pod IPs	49.03125	21
+option	edge-label	L_K8s1_ASG1_ML_0	0	edgeLabels.inline	true
+option	edge-label	L_K8s1_ASG1_ML_0	0	edgeLabels.placement	CENTER
+edge	L_NSG2_ASG2_Web_0	root	NSG2	ASG2_Web
+label	edge	L_NSG2_ASG2_Web_0	0		0	0
+option	edge-label	L_NSG2_ASG2_Web_0	0	edgeLabels.inline	true
+option	edge-label	L_NSG2_ASG2_Web_0	0	edgeLabels.placement	CENTER
+edge	L_NSG2_ASG2_ML_0	root	NSG2	ASG2_ML
+label	edge	L_NSG2_ASG2_ML_0	0		0	0
+option	edge-label	L_NSG2_ASG2_ML_0	0	edgeLabels.inline	true
+option	edge-label	L_NSG2_ASG2_ML_0	0	edgeLabels.placement	CENTER
+edge	L_NSG2_ASG2_DB_0	root	NSG2	ASG2_DB
+label	edge	L_NSG2_ASG2_DB_0	0		0	0
+option	edge-label	L_NSG2_ASG2_DB_0	0	edgeLabels.inline	true
+option	edge-label	L_NSG2_ASG2_DB_0	0	edgeLabels.placement	CENTER
+edge	L_K8s2_ASG2_ML_0	root	K8s2	ASG2_ML
+label	edge	L_K8s2_ASG2_ML_0	0	Pod IPs	49.03125	21
+option	edge-label	L_K8s2_ASG2_ML_0	0	edgeLabels.inline	true
+option	edge-label	L_K8s2_ASG2_ML_0	0	edgeLabels.placement	CENTER
+edge	L_K8s2_ASG2_DB_0	root	K8s2	ASG2_DB
+label	edge	L_K8s2_ASG2_DB_0	0	Pod IPs	49.03125	21
+option	edge-label	L_K8s2_ASG2_DB_0	0	edgeLabels.inline	true
+option	edge-label	L_K8s2_ASG2_DB_0	0	edgeLabels.placement	CENTER
+edge	L_K8s1_ASG2_Web_0	root	K8s1	ASG2_Web
+label	edge	L_K8s1_ASG2_Web_0	0	Cross-sub Pod IPs	116.71875	21
+option	edge-label	L_K8s1_ASG2_Web_0	0	edgeLabels.inline	true
+option	edge-label	L_K8s1_ASG2_Web_0	0	edgeLabels.placement	CENTER
+edge	L_K8s1_ASG2_ML_0	root	K8s1	ASG2_ML
+label	edge	L_K8s1_ASG2_ML_0	0	Cross-sub Pod IPs	116.71875	21
+option	edge-label	L_K8s1_ASG2_ML_0	0	edgeLabels.inline	true
+option	edge-label	L_K8s1_ASG2_ML_0	0	edgeLabels.placement	CENTER
+edge	L_K8s2_ASG1_ML_0	root	ASG1_ML	K8s2
+label	edge	L_K8s2_ASG1_ML_0	0	Cross-sub Pod IPs	116.71875	21
+option	edge-label	L_K8s2_ASG1_ML_0	0	edgeLabels.inline	true
+option	edge-label	L_K8s2_ASG1_ML_0	0	edgeLabels.placement	CENTER
+edge	L_K8s2_ASG1_DB_0	root	ASG1_DB	K8s2
+label	edge	L_K8s2_ASG1_DB_0	0	Cross-sub Pod IPs	116.71875	21
+option	edge-label	L_K8s2_ASG1_DB_0	0	edgeLabels.inline	true
+option	edge-label	L_K8s2_ASG1_DB_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	740.296875	1054
+place	Sub2	root	12	598	604	444
+place-label	node	Sub2	0	208.6171875	5	186.765625	19
+place	ASG2_Web	Sub2	24	333	152	87
+place	ASG2_ML	Sub2	428	333	152	87
+place	ASG2_DB	Sub2	226	333	152	87
+place	NSG2	Sub2	150.49999999999997	174	152	87
+place	K8s2	Sub2	377	48	152	66
+place	Sub1	root	87.49999999999997	12	603	465
+place-label	node	Sub1	0	208.1171875	5	186.765625	19
+place	ASG1_Web	Sub1	24	354	152	87
+place	ASG1_ML	Sub1	403	354	152	87
+place	ASG1_DB	Sub1	201	354	152	87
+place	NSG1	Sub1	201	207	152	87
+place	K8s1	Sub1	268.3666666666667	48	152	87
+route	L_NSG1_ASG1_Web_0	root	Sub1
+section	L_NSG1_ASG1_Web_0	L_NSG1_ASG1_Web_0_s0	244.39999999999998,294	121.7333333333333,354	244.39999999999998,324 121.7333333333333,324	NSG1	ASG1_Web
+place-label	edge	L_NSG1_ASG1_Web_0	0	0	0	0	0
+route	L_NSG1_ASG1_ML_0	root	Sub1
+section	L_NSG1_ASG1_ML_0	L_NSG1_ASG1_ML_0_s0	309.59999999999997,294	457.26666666666665,354	309.59999999999997,324 457.26666666666665,324	NSG1	ASG1_ML
+place-label	edge	L_NSG1_ASG1_ML_0	0	0	0	0	0
+route	L_NSG1_ASG1_DB_0	root	Sub1
+section	L_NSG1_ASG1_DB_0	L_NSG1_ASG1_DB_0_s0	277,294	277,354		NSG1	ASG1_DB
+place-label	edge	L_NSG1_ASG1_DB_0	0	0	0	0	0
+route	L_K8s1_ASG1_Web_0	root	Sub1
+section	L_K8s1_ASG1_Web_0	L_K8s1_ASG1_Web_0_s0	305.24666666666667,135	78.26666666666665,354	305.24666666666667,165 78.26666666666665,165	K8s1	ASG1_Web
+place-label	edge	L_K8s1_ASG1_Web_0	0	53.26666666666665	240	49.03125	21
+route	L_K8s1_ASG1_ML_0	root	Sub1
+section	L_K8s1_ASG1_ML_0	L_K8s1_ASG1_ML_0_s0	357.40666666666664,135	500.7333333333333,354	357.40666666666664,177 500.7333333333333,177	K8s1	ASG1_ML
+place-label	edge	L_K8s1_ASG1_ML_0	0	475.7333333333333	240	49.03125	21
+route	L_NSG2_ASG2_Web_0	root	Sub2
+section	L_NSG2_ASG2_Web_0	L_NSG2_ASG2_Web_0_s0	193.89999999999998,261	121.7333333333333,333	193.89999999999998,291 121.7333333333333,291	NSG2	ASG2_Web
+place-label	edge	L_NSG2_ASG2_Web_0	0	0	0	0	0
+route	L_NSG2_ASG2_ML_0	root	Sub2
+section	L_NSG2_ASG2_ML_0	L_NSG2_ASG2_ML_0_s0	259.09999999999997,261	471.4,333	259.09999999999997,291 471.4,291	NSG2	ASG2_ML
+place-label	edge	L_NSG2_ASG2_ML_0	0	0	0	0	0
+route	L_NSG2_ASG2_DB_0	root	Sub2
+section	L_NSG2_ASG2_DB_0	L_NSG2_ASG2_DB_0_s0	226.49999999999994,261	280.26666666666665,333	226.49999999999994,303 280.26666666666665,303	NSG2	ASG2_DB
+place-label	edge	L_NSG2_ASG2_DB_0	0	0	0	0	0
+route	L_K8s2_ASG2_ML_0	root	Sub2
+section	L_K8s2_ASG2_ML_0	L_K8s2_ASG2_ML_0_s0	474.7333333333333,114	504,333	474.7333333333333,144 504,144	K8s2	ASG2_ML
+place-label	edge	L_K8s2_ASG2_ML_0	0	479	207	49.03125	21
+route	L_K8s2_ASG2_DB_0	root	Sub2
+section	L_K8s2_ASG2_DB_0	L_K8s2_ASG2_DB_0_s0	431.26666666666665,114	323.7333333333333,333	431.26666666666665,144 377.5,144 377.5,303 323.7333333333333,303	K8s2	ASG2_DB
+place-label	edge	L_K8s2_ASG2_DB_0	0	352.5	207	49.03125	21
+route	L_K8s1_ASG2_Web_0	root	root
+section	L_K8s1_ASG2_Web_0	L_K8s1_ASG2_Web_0_s0	418.8266666666666,147	90.26666666666665,931	418.8266666666666,189 275.5,189 275.5,487 275.5,507 176.33541666666662,507 176.33541666666662,568 90.26666666666665,568 90.26666666666665,588	K8s1	ASG2_Web
+place-label	edge	L_K8s1_ASG2_Web_0	0	117.83541666666662	527	116.71875	21
+route	L_K8s1_ASG2_ML_0	root	root
+section	L_K8s1_ASG2_ML_0	L_K8s1_ASG2_ML_0_s0	470.9866666666667,147	548.6,931	470.9866666666667,177 654.5,177 654.5,487 654.5,507 670.078125,507 670.078125,568 553,568 553,588 553,889 548.6,889	K8s1	ASG2_ML
+place-label	edge	L_K8s1_ASG2_ML_0	0	611.578125	527	116.71875	21
+route	L_K8s2_ASG1_ML_0	root	root
+section	L_K8s2_ASG1_ML_0	L_K8s2_ASG1_ML_0_s0	566.5,453	486.73333333333335,646	566.5,487 566.5,507 533.359375,507 533.359375,568 486.73333333333335,568 486.73333333333335,588	ASG1_ML	K8s2
+place-label	edge	L_K8s2_ASG1_ML_0	0	474.8593749999999	527	116.71875	21
+route	L_K8s2_ASG1_DB_0	root	root
+section	L_K8s2_ASG1_DB_0	L_K8s2_ASG1_DB_0_s0	364.5,453	443.26666666666665,646	364.49999999999994,487 364.49999999999994,507 394.25,507 394.25,568 443.26666666666665,568 443.26666666666665,588	ASG1_DB	K8s2
+place-label	edge	L_K8s2_ASG1_DB_0	0	335.7499999999999	527	116.71875	21

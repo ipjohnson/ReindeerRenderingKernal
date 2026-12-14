@@ -1,0 +1,84 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c6dcce82dd6cf258
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	subGraph0	root
+option	node	subGraph0		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph0		nodeSize.minimum	(155.859375, 0)
+option	node	subGraph0		spacing.baseValue	24
+option	node	subGraph0		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph0		elk.spacing.edgeEdge	20
+option	node	subGraph0		spacing.nodeNode	50
+option	node	subGraph0		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph0		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph0		elk.layered.mergeEdges	false
+option	node	subGraph0		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph0		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph0		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph0		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph0		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph0		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph0	0	Computer Being Traced	147.859375	19
+node	App	subGraph0	152	45
+node	TELEMETRY_LIBRARY	subGraph0	183.21875	45
+node	OS	subGraph0	152	45
+node	Network_Egress_Application	subGraph0	210.984375	45
+option	node	Network_Egress_Application		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Database	root	152	45
+option	node	Database		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_App_TELEMETRY_LIBRARY_0	root	App	TELEMETRY_LIBRARY
+label	edge	L_App_TELEMETRY_LIBRARY_0	0	FUNCTION_CALL	115.140625	21
+option	edge-label	L_App_TELEMETRY_LIBRARY_0	0	edgeLabels.inline	true
+option	edge-label	L_App_TELEMETRY_LIBRARY_0	0	edgeLabels.placement	CENTER
+edge	L_TELEMETRY_LIBRARY_OS_0	root	TELEMETRY_LIBRARY	OS
+label	edge	L_TELEMETRY_LIBRARY_OS_0	0	ENCODED_DATA	113.0625	21
+option	edge-label	L_TELEMETRY_LIBRARY_OS_0	0	edgeLabels.inline	true
+option	edge-label	L_TELEMETRY_LIBRARY_OS_0	0	edgeLabels.placement	CENTER
+edge	L_OS_Network_Egress_Application_0	root	OS	Network_Egress_Application
+label	edge	L_OS_Network_Egress_Application_0	0		0	0
+option	edge-label	L_OS_Network_Egress_Application_0	0	edgeLabels.inline	true
+option	edge-label	L_OS_Network_Egress_Application_0	0	edgeLabels.placement	CENTER
+edge	L_Network_Egress_Application_Database_0	root	Network_Egress_Application	Database
+label	edge	L_Network_Egress_Application_Database_0	0	Network	51.359375	21
+option	edge-label	L_Network_Egress_Application_Database_0	0	edgeLabels.inline	true
+option	edge-label	L_Network_Egress_Application_Database_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	282.984375	594
+place	subGraph0	root	12	12	258.984375	414
+place-label	node	subGraph0	0	55.5625	5	147.859375	19
+place	App	subGraph0	53.4921875	48	152	45
+place	TELEMETRY_LIBRARY	subGraph0	37.8828125	162	183.21875	45
+place	OS	subGraph0	53.4921875	276	152	45
+place	Network_Egress_Application	subGraph0	24	345	210.984375	45
+place	Database	root	65.4921875	537	152	45
+route	L_App_TELEMETRY_LIBRARY_0	root	subGraph0
+section	L_App_TELEMETRY_LIBRARY_0	L_App_TELEMETRY_LIBRARY_0_s0	129.4921875,93	129.4921875,162		App	TELEMETRY_LIBRARY
+place-label	edge	L_App_TELEMETRY_LIBRARY_0	0	71.49218749999999	117	115.140625	21
+route	L_TELEMETRY_LIBRARY_OS_0	root	subGraph0
+section	L_TELEMETRY_LIBRARY_OS_0	L_TELEMETRY_LIBRARY_OS_0_s0	129.4921875,207	129.4921875,276		TELEMETRY_LIBRARY	OS
+place-label	edge	L_TELEMETRY_LIBRARY_OS_0	0	72.49218749999999	231	113.0625	21
+route	L_OS_Network_Egress_Application_0	root	subGraph0
+section	L_OS_Network_Egress_Application_0	L_OS_Network_Egress_Application_0_s0	129.4921875,321	129.4921875,345		OS	Network_Egress_Application
+place-label	edge	L_OS_Network_Egress_Application_0	0	0	0	0	0
+route	L_Network_Egress_Application_Database_0	root	root
+section	L_Network_Egress_Application_Database_0	L_Network_Egress_Application_Database_0_s0	141.4921875,402	141.4921875,537	141.4921875,436	Network_Egress_Application	Database
+place-label	edge	L_Network_Egress_Application_Database_0	0	115.4921875	476	51.359375	21

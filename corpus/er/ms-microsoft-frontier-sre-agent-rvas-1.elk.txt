@@ -1,0 +1,170 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5e29f1a66005c7b1
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-REGION-0	root	95.234375	81
+node	entity-CUSTOMER-1	root	119.859375	81
+node	entity-SALES_ORDER-2	root	143.484375	81
+node	entity-WAREHOUSE-3	root	131.28125	81
+node	entity-ORDER_STATUS-4	root	151.5	81
+node	entity-PRODUCT_CATEGORY-5	root	194.28125	81
+node	entity-PRODUCT-6	root	109.234375	81
+node	entity-SALES_ORDER_LINE-7	root	182.40625	81
+node	entity-PAYMENT-8	root	105.609375	81
+node	entity-INVENTORY_BALANCE-9	root	194.328125	81
+node	entity-STOCK_MOVEMENT-10	root	176.65625	81
+node	entity-SUPPORT_TICKET-11	root	165	81
+node	entity-TICKET_EVENT-12	root	144.25	81
+edge	id_entity-REGION-0_entity-CUSTOMER-1_0	root	entity-REGION-0	entity-CUSTOMER-1
+label	edge	id_entity-REGION-0_entity-CUSTOMER-1_0	0	serves	41.234375	21
+option	edge-label	id_entity-REGION-0_entity-CUSTOMER-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-REGION-0_entity-CUSTOMER-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-REGION-0_entity-SALES_ORDER-2_1	root	entity-REGION-0	entity-SALES_ORDER-2
+label	edge	id_entity-REGION-0_entity-SALES_ORDER-2_1	0	ships_to	52.15625	21
+option	edge-label	id_entity-REGION-0_entity-SALES_ORDER-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-REGION-0_entity-SALES_ORDER-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-REGION-0_entity-WAREHOUSE-3_2	root	entity-REGION-0	entity-WAREHOUSE-3
+label	edge	id_entity-REGION-0_entity-WAREHOUSE-3_2	0	hosts	33.46875	21
+option	edge-label	id_entity-REGION-0_entity-WAREHOUSE-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-REGION-0_entity-WAREHOUSE-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-ORDER_STATUS-4_entity-SALES_ORDER-2_3	root	entity-ORDER_STATUS-4	entity-SALES_ORDER-2
+label	edge	id_entity-ORDER_STATUS-4_entity-SALES_ORDER-2_3	0	classifies	56.796875	21
+option	edge-label	id_entity-ORDER_STATUS-4_entity-SALES_ORDER-2_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-ORDER_STATUS-4_entity-SALES_ORDER-2_3	0	edgeLabels.placement	CENTER
+edge	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT_CATEGORY-5_4	root	entity-PRODUCT_CATEGORY-5	entity-PRODUCT_CATEGORY-5
+label	edge	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT_CATEGORY-5_4	0	parent_of	59.171875	21
+option	edge-label	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT_CATEGORY-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT_CATEGORY-5_4	0	edgeLabels.placement	CENTER
+edge	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT-6_5	root	entity-PRODUCT_CATEGORY-5	entity-PRODUCT-6
+label	edge	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT-6_5	0	groups	42.8125	21
+option	edge-label	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT-6_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT-6_5	0	edgeLabels.placement	CENTER
+edge	id_entity-CUSTOMER-1_entity-SALES_ORDER-2_6	root	entity-CUSTOMER-1	entity-SALES_ORDER-2
+label	edge	id_entity-CUSTOMER-1_entity-SALES_ORDER-2_6	0	places	40.46875	21
+option	edge-label	id_entity-CUSTOMER-1_entity-SALES_ORDER-2_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-CUSTOMER-1_entity-SALES_ORDER-2_6	0	edgeLabels.placement	CENTER
+edge	id_entity-SALES_ORDER-2_entity-SALES_ORDER_LINE-7_7	root	entity-SALES_ORDER-2	entity-SALES_ORDER_LINE-7
+label	edge	id_entity-SALES_ORDER-2_entity-SALES_ORDER_LINE-7_7	0	contains	52.15625	21
+option	edge-label	id_entity-SALES_ORDER-2_entity-SALES_ORDER_LINE-7_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-SALES_ORDER-2_entity-SALES_ORDER_LINE-7_7	0	edgeLabels.placement	CENTER
+edge	id_entity-PRODUCT-6_entity-SALES_ORDER_LINE-7_8	root	entity-PRODUCT-6	entity-SALES_ORDER_LINE-7
+label	edge	id_entity-PRODUCT-6_entity-SALES_ORDER_LINE-7_8	0	sold_as	48.265625	21
+option	edge-label	id_entity-PRODUCT-6_entity-SALES_ORDER_LINE-7_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-PRODUCT-6_entity-SALES_ORDER_LINE-7_8	0	edgeLabels.placement	CENTER
+edge	id_entity-SALES_ORDER-2_entity-PAYMENT-8_9	root	entity-SALES_ORDER-2	entity-PAYMENT-8
+label	edge	id_entity-SALES_ORDER-2_entity-PAYMENT-8_9	0	paid_by	49.046875	21
+option	edge-label	id_entity-SALES_ORDER-2_entity-PAYMENT-8_9	0	edgeLabels.inline	true
+option	edge-label	id_entity-SALES_ORDER-2_entity-PAYMENT-8_9	0	edgeLabels.placement	CENTER
+edge	id_entity-WAREHOUSE-3_entity-INVENTORY_BALANCE-9_10	root	entity-WAREHOUSE-3	entity-INVENTORY_BALANCE-9
+label	edge	id_entity-WAREHOUSE-3_entity-INVENTORY_BALANCE-9_10	0	holds	33.46875	21
+option	edge-label	id_entity-WAREHOUSE-3_entity-INVENTORY_BALANCE-9_10	0	edgeLabels.inline	true
+option	edge-label	id_entity-WAREHOUSE-3_entity-INVENTORY_BALANCE-9_10	0	edgeLabels.placement	CENTER
+edge	id_entity-PRODUCT-6_entity-INVENTORY_BALANCE-9_11	root	entity-PRODUCT-6	entity-INVENTORY_BALANCE-9
+label	edge	id_entity-PRODUCT-6_entity-INVENTORY_BALANCE-9_11	0	stocked_as	70.828125	21
+option	edge-label	id_entity-PRODUCT-6_entity-INVENTORY_BALANCE-9_11	0	edgeLabels.inline	true
+option	edge-label	id_entity-PRODUCT-6_entity-INVENTORY_BALANCE-9_11	0	edgeLabels.placement	CENTER
+edge	id_entity-WAREHOUSE-3_entity-STOCK_MOVEMENT-10_12	root	entity-WAREHOUSE-3	entity-STOCK_MOVEMENT-10
+label	edge	id_entity-WAREHOUSE-3_entity-STOCK_MOVEMENT-10_12	0	records	46.6875	21
+option	edge-label	id_entity-WAREHOUSE-3_entity-STOCK_MOVEMENT-10_12	0	edgeLabels.inline	true
+option	edge-label	id_entity-WAREHOUSE-3_entity-STOCK_MOVEMENT-10_12	0	edgeLabels.placement	CENTER
+edge	id_entity-PRODUCT-6_entity-STOCK_MOVEMENT-10_13	root	entity-PRODUCT-6	entity-STOCK_MOVEMENT-10
+label	edge	id_entity-PRODUCT-6_entity-STOCK_MOVEMENT-10_13	0	moves	41.234375	21
+option	edge-label	id_entity-PRODUCT-6_entity-STOCK_MOVEMENT-10_13	0	edgeLabels.inline	true
+option	edge-label	id_entity-PRODUCT-6_entity-STOCK_MOVEMENT-10_13	0	edgeLabels.placement	CENTER
+edge	id_entity-CUSTOMER-1_entity-SUPPORT_TICKET-11_14	root	entity-CUSTOMER-1	entity-SUPPORT_TICKET-11
+label	edge	id_entity-CUSTOMER-1_entity-SUPPORT_TICKET-11_14	0	opens	38.15625	21
+option	edge-label	id_entity-CUSTOMER-1_entity-SUPPORT_TICKET-11_14	0	edgeLabels.inline	true
+option	edge-label	id_entity-CUSTOMER-1_entity-SUPPORT_TICKET-11_14	0	edgeLabels.placement	CENTER
+edge	id_entity-SALES_ORDER-2_entity-SUPPORT_TICKET-11_15	root	entity-SALES_ORDER-2	entity-SUPPORT_TICKET-11
+label	edge	id_entity-SALES_ORDER-2_entity-SUPPORT_TICKET-11_15	0	concerns	56.8125	21
+option	edge-label	id_entity-SALES_ORDER-2_entity-SUPPORT_TICKET-11_15	0	edgeLabels.inline	true
+option	edge-label	id_entity-SALES_ORDER-2_entity-SUPPORT_TICKET-11_15	0	edgeLabels.placement	CENTER
+edge	id_entity-SUPPORT_TICKET-11_entity-TICKET_EVENT-12_16	root	entity-SUPPORT_TICKET-11	entity-TICKET_EVENT-12
+label	edge	id_entity-SUPPORT_TICKET-11_entity-TICKET_EVENT-12_16	0	records	46.6875	21
+option	edge-label	id_entity-SUPPORT_TICKET-11_entity-TICKET_EVENT-12_16	0	edgeLabels.inline	true
+option	edge-label	id_entity-SUPPORT_TICKET-11_entity-TICKET_EVENT-12_16	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	946.5026041666666	893
+place	entity-REGION-0	root	188.22916666666663	12	95.234375	81
+place	entity-CUSTOMER-1	root	27.046874999999993	194	119.859375	81
+place	entity-SALES_ORDER-2	root	183.869140625	436	143.484375	81
+place	entity-WAREHOUSE-3	root	534.0514322916666	194	131.28125	81
+place	entity-ORDER_STATUS-4	root	293.068359375	194	151.5	81
+place	entity-PRODUCT_CATEGORY-5	root	710.6041666666666	12	194.28125	81
+place	entity-PRODUCT-6	root	753.1276041666666	194	109.234375	81
+place	entity-SALES_ORDER_LINE-7	root	562.0970052083334	618	182.40625	81
+place	entity-PAYMENT-8	root	217	618	105.609375	81
+place	entity-INVENTORY_BALANCE-9	root	651.9088541666666	436	194.328125	81
+place	entity-STOCK_MOVEMENT-10	root	435.25260416666663	436	176.65625	81
+place	entity-SUPPORT_TICKET-11	root	12	618	165	81
+place	entity-TICKET_EVENT-12	root	22.375	800	144.25	81
+route	id_entity-REGION-0_entity-CUSTOMER-1_0	root	root
+section	id_entity-REGION-0_entity-CUSTOMER-1_0	id_entity-REGION-0_entity-CUSTOMER-1_0_s0	217.03776041666663,93	86.9765625,194	217.03776041666663,113 86.9765625,113	entity-REGION-0	entity-CUSTOMER-1
+place-label	edge	id_entity-REGION-0_entity-CUSTOMER-1_0	0	65.9765625	133	41.234375	21
+route	id_entity-REGION-0_entity-SALES_ORDER-2_1	root	root
+section	id_entity-REGION-0_entity-SALES_ORDER-2_1	id_entity-REGION-0_entity-SALES_ORDER-2_1_s0	235.84635416666663,93	255.611328125,436	235.84635416666663,113 227.412109375,113 227.412109375,143.5 227.412109375,365.5 227.412109375,396 255.611328125,396	entity-REGION-0	entity-SALES_ORDER-2
+place-label	edge	id_entity-REGION-0_entity-SALES_ORDER-2_1	0	200.912109375	224	52.15625	21
+route	id_entity-REGION-0_entity-WAREHOUSE-3_2	root	root
+section	id_entity-REGION-0_entity-WAREHOUSE-3_2	id_entity-REGION-0_entity-WAREHOUSE-3_2_s0	254.65494791666663,93	599.6920572916666,194	254.65494791666663,113 599.6920572916666,113	entity-REGION-0	entity-WAREHOUSE-3
+place-label	edge	id_entity-REGION-0_entity-WAREHOUSE-3_2	0	582.6920572916666	133	33.46875	21
+route	id_entity-ORDER_STATUS-4_entity-SALES_ORDER-2_3	root	root
+section	id_entity-ORDER_STATUS-4_entity-SALES_ORDER-2_3	id_entity-ORDER_STATUS-4_entity-SALES_ORDER-2_3_s0	368.818359375,275	286.482421875,436	368.818359375,396 286.482421875,396	entity-ORDER_STATUS-4	entity-SALES_ORDER-2
+place-label	edge	id_entity-ORDER_STATUS-4_entity-SALES_ORDER-2_3	0	340.318359375	355	56.796875	21
+route	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT_CATEGORY-5_4	root	root
+section	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT_CATEGORY-5_4	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT_CATEGORY-5_4_s0	710.6041666666666,43	710.6041666666666,62	690.6041666666666,43 690.6041666666666,62	entity-PRODUCT_CATEGORY-5	entity-PRODUCT_CATEGORY-5
+place-label	edge	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT_CATEGORY-5_4	0	627.4322916666666	42	59.171875	21
+route	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT-6_5	root	root
+section	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT-6_5	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT-6_5_s0	807.7447916666666,93	807.7447916666666,194		entity-PRODUCT_CATEGORY-5	entity-PRODUCT-6
+place-label	edge	id_entity-PRODUCT_CATEGORY-5_entity-PRODUCT-6_5	0	786.2447916666666	133	42.8125	21
+route	id_entity-CUSTOMER-1_entity-SALES_ORDER-2_6	root	root
+section	id_entity-CUSTOMER-1_entity-SALES_ORDER-2_6	id_entity-CUSTOMER-1_entity-SALES_ORDER-2_6_s0	103.61979166666666,275	224.740234375,436	103.61979166666666,295 121.73242187499997,295 121.73242187499997,416 224.740234375,416	entity-CUSTOMER-1	entity-SALES_ORDER-2
+place-label	edge	id_entity-CUSTOMER-1_entity-SALES_ORDER-2_6	0	101.23242187499997	355	40.46875	21
+route	id_entity-SALES_ORDER-2_entity-SALES_ORDER_LINE-7_7	root	root
+section	id_entity-SALES_ORDER-2_entity-SALES_ORDER_LINE-7_7	id_entity-SALES_ORDER-2_entity-SALES_ORDER_LINE-7_7_s0	286.482421875,517	626.232421875,618	286.482421875,537 426.74479166666663,537 426.74479166666663,598 626.232421875,598	entity-SALES_ORDER-2	entity-SALES_ORDER_LINE-7
+place-label	edge	id_entity-SALES_ORDER-2_entity-SALES_ORDER_LINE-7_7	0	400.24479166666663	557	52.15625	21
+route	id_entity-PRODUCT-6_entity-SALES_ORDER_LINE-7_8	root	root
+section	id_entity-PRODUCT-6_entity-SALES_ORDER_LINE-7_8	id_entity-PRODUCT-6_entity-SALES_ORDER_LINE-7_8_s0	830.0533854166666,275	680.3678385416667,618	830.0533854166666,295 910.7369791666666,295 910.7369791666666,365.5 910.7369791666666,567.5 910.7369791666666,598 680.3678385416667,598	entity-PRODUCT-6	entity-SALES_ORDER_LINE-7
+place-label	edge	id_entity-PRODUCT-6_entity-SALES_ORDER_LINE-7_8	0	886.2369791666666	466	48.265625	21
+route	id_entity-SALES_ORDER-2_entity-PAYMENT-8_9	root	root
+section	id_entity-SALES_ORDER-2_entity-PAYMENT-8_9	id_entity-SALES_ORDER-2_entity-PAYMENT-8_9_s0	255.611328125,517	269.8046875,618	255.611328125,537 269.8046875,537	entity-SALES_ORDER-2	entity-PAYMENT-8
+place-label	edge	id_entity-SALES_ORDER-2_entity-PAYMENT-8_9	0	244.8046875	557	49.046875	21
+route	id_entity-WAREHOUSE-3_entity-INVENTORY_BALANCE-9_10	root	root
+section	id_entity-WAREHOUSE-3_entity-INVENTORY_BALANCE-9_10	id_entity-WAREHOUSE-3_entity-INVENTORY_BALANCE-9_10_s0	618.2389322916666,275	720.0182291666666,436	618.2389322916666,335 683.587890625,335 683.587890625,396 720.0182291666666,396	entity-WAREHOUSE-3	entity-INVENTORY_BALANCE-9
+place-label	edge	id_entity-WAREHOUSE-3_entity-INVENTORY_BALANCE-9_10	0	666.587890625	355	33.46875	21
+route	id_entity-PRODUCT-6_entity-INVENTORY_BALANCE-9_11	root	root
+section	id_entity-PRODUCT-6_entity-INVENTORY_BALANCE-9_11	id_entity-PRODUCT-6_entity-INVENTORY_BALANCE-9_11_s0	807.7447916666666,275	778.1276041666666,436	807.7447916666666,335 785.0572916666666,335 785.0572916666666,396 778.1276041666666,396	entity-PRODUCT-6	entity-INVENTORY_BALANCE-9
+place-label	edge	id_entity-PRODUCT-6_entity-INVENTORY_BALANCE-9_11	0	749.5572916666666	355	70.828125	21
+route	id_entity-WAREHOUSE-3_entity-STOCK_MOVEMENT-10_12	root	root
+section	id_entity-WAREHOUSE-3_entity-STOCK_MOVEMENT-10_12	id_entity-WAREHOUSE-3_entity-STOCK_MOVEMENT-10_12_s0	581.1451822916666,275	497.47135416666663,436	581.1451822916666,295 491.48697916666663,295 491.48697916666663,396 497.47135416666663,396	entity-WAREHOUSE-3	entity-STOCK_MOVEMENT-10
+place-label	edge	id_entity-WAREHOUSE-3_entity-STOCK_MOVEMENT-10_12	0	467.98697916666663	355	46.6875	21
+route	id_entity-PRODUCT-6_entity-STOCK_MOVEMENT-10_13	root	root
+section	id_entity-PRODUCT-6_entity-STOCK_MOVEMENT-10_13	id_entity-PRODUCT-6_entity-STOCK_MOVEMENT-10_13_s0	785.4361979166666,275	549.6901041666666,436	785.4361979166666,315 588.4225260416666,315 588.4225260416666,396 549.6901041666666,396	entity-PRODUCT-6	entity-STOCK_MOVEMENT-10
+place-label	edge	id_entity-PRODUCT-6_entity-STOCK_MOVEMENT-10_13	0	567.4225260416666	355	41.234375	21
+route	id_entity-CUSTOMER-1_entity-SUPPORT_TICKET-11_14	root	root
+section	id_entity-CUSTOMER-1_entity-SUPPORT_TICKET-11_14	id_entity-CUSTOMER-1_entity-SUPPORT_TICKET-11_14_s0	70.33333333333333,275	70.33333333333333,618	70.33333333333333,295 55.91861979166661,295 55.91861979166661,365.5 55.91861979166661,567.5 55.91861979166661,598 70.33333333333333,598	entity-CUSTOMER-1	entity-SUPPORT_TICKET-11
+place-label	edge	id_entity-CUSTOMER-1_entity-SUPPORT_TICKET-11_14	0	36.41861979166661	466	38.15625	21
+route	id_entity-SALES_ORDER-2_entity-SUPPORT_TICKET-11_15	root	root
+section	id_entity-SALES_ORDER-2_entity-SUPPORT_TICKET-11_15	id_entity-SALES_ORDER-2_entity-SUPPORT_TICKET-11_15_s0	224.740234375,517	118.66666666666666,618	224.740234375,537 136.0104166666666,537 136.0104166666666,598 118.66666666666666,598	entity-SALES_ORDER-2	entity-SUPPORT_TICKET-11
+place-label	edge	id_entity-SALES_ORDER-2_entity-SUPPORT_TICKET-11_15	0	107.5104166666666	557	56.8125	21
+route	id_entity-SUPPORT_TICKET-11_entity-TICKET_EVENT-12_16	root	root
+section	id_entity-SUPPORT_TICKET-11_entity-TICKET_EVENT-12_16	id_entity-SUPPORT_TICKET-11_entity-TICKET_EVENT-12_16_s0	94.5,699	94.5,800		entity-SUPPORT_TICKET-11	entity-TICKET_EVENT-12
+place-label	edge	id_entity-SUPPORT_TICKET-11_entity-TICKET_EVENT-12_16	0	71	739	46.6875	21

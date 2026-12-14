@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f77470fd22dee6d9
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-USERS-0	root	202.65625	119.25
+node	entity-BOOKMARKS-1	root	182.4375	198.75
+node	entity-TAGS-2	root	151.296875	119.25
+node	entity-BOOKMARK_TAGS-3	root	195.625	119.25
+node	entity-SNAPSHOTS-4	root	195.625	159
+node	entity-SYNC_LOG-5	root	198	198.75
+edge	id_entity-USERS-0_entity-BOOKMARKS-1_0	root	entity-USERS-0	entity-BOOKMARKS-1
+label	edge	id_entity-USERS-0_entity-BOOKMARKS-1_0	0	owns	32.6875	21
+option	edge-label	id_entity-USERS-0_entity-BOOKMARKS-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-USERS-0_entity-BOOKMARKS-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-TAGS-2_entity-BOOKMARK_TAGS-3_1	root	entity-TAGS-2	entity-BOOKMARK_TAGS-3
+label	edge	id_entity-TAGS-2_entity-BOOKMARK_TAGS-3_1	0	applies	44.375	21
+option	edge-label	id_entity-TAGS-2_entity-BOOKMARK_TAGS-3_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-TAGS-2_entity-BOOKMARK_TAGS-3_1	0	edgeLabels.placement	CENTER
+edge	id_entity-BOOKMARKS-1_entity-BOOKMARK_TAGS-3_2	root	entity-BOOKMARKS-1	entity-BOOKMARK_TAGS-3
+label	edge	id_entity-BOOKMARKS-1_entity-BOOKMARK_TAGS-3_2	0	has	22.578125	21
+option	edge-label	id_entity-BOOKMARKS-1_entity-BOOKMARK_TAGS-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-BOOKMARKS-1_entity-BOOKMARK_TAGS-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-BOOKMARKS-1_entity-SNAPSHOTS-4_3	root	entity-BOOKMARKS-1	entity-SNAPSHOTS-4
+label	edge	id_entity-BOOKMARKS-1_entity-SNAPSHOTS-4_3	0	has	22.578125	21
+option	edge-label	id_entity-BOOKMARKS-1_entity-SNAPSHOTS-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-BOOKMARKS-1_entity-SNAPSHOTS-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-BOOKMARKS-1_entity-SYNC_LOG-5_4	root	entity-BOOKMARKS-1	entity-SYNC_LOG-5
+label	edge	id_entity-BOOKMARKS-1_entity-SYNC_LOG-5_4	0	produces	57.59375	21
+option	edge-label	id_entity-BOOKMARKS-1_entity-SYNC_LOG-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-BOOKMARKS-1_entity-SYNC_LOG-5_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	700.3567708333333	742.75
+place	entity-USERS-0	root	246.484375	12	202.65625	119.25
+place	entity-BOOKMARKS-1	root	256.59375	232.25	182.4375	198.75
+place	entity-TAGS-2	root	537.0598958333333	311.75	151.296875	119.25
+place	entity-BOOKMARK_TAGS-3	root	485.625	532	195.625	119.25
+place	entity-SNAPSHOTS-4	root	250	532	195.625	159
+place	entity-SYNC_LOG-5	root	12	532	198	198.75
+route	id_entity-USERS-0_entity-BOOKMARKS-1_0	root	root
+section	id_entity-USERS-0_entity-BOOKMARKS-1_0	id_entity-USERS-0_entity-BOOKMARKS-1_0_s0	347.8125,131.25	347.8125,232.25		entity-USERS-0	entity-BOOKMARKS-1
+place-label	edge	id_entity-USERS-0_entity-BOOKMARKS-1_0	0	331.3125	171.25	32.6875	21
+route	id_entity-TAGS-2_entity-BOOKMARK_TAGS-3_1	root	root
+section	id_entity-TAGS-2_entity-BOOKMARK_TAGS-3_1	id_entity-TAGS-2_entity-BOOKMARK_TAGS-3_1_s0	612.7083333333333,431	612.7083333333333,532		entity-TAGS-2	entity-BOOKMARK_TAGS-3
+place-label	edge	id_entity-TAGS-2_entity-BOOKMARK_TAGS-3_1	0	590.2083333333333	471	44.375	21
+route	id_entity-BOOKMARKS-1_entity-BOOKMARK_TAGS-3_2	root	root
+section	id_entity-BOOKMARKS-1_entity-BOOKMARK_TAGS-3_2	id_entity-BOOKMARKS-1_entity-BOOKMARK_TAGS-3_2_s0	388.421875,431	554.1666666666666,532	388.421875,451 554.1666666666666,451	entity-BOOKMARKS-1	entity-BOOKMARK_TAGS-3
+place-label	edge	id_entity-BOOKMARKS-1_entity-BOOKMARK_TAGS-3_2	0	542.6666666666666	471	22.578125	21
+route	id_entity-BOOKMARKS-1_entity-SNAPSHOTS-4_3	root	root
+section	id_entity-BOOKMARKS-1_entity-SNAPSHOTS-4_3	id_entity-BOOKMARKS-1_entity-SNAPSHOTS-4_3_s0	347.8125,431	347.8125,532		entity-BOOKMARKS-1	entity-SNAPSHOTS-4
+place-label	edge	id_entity-BOOKMARKS-1_entity-SNAPSHOTS-4_3	0	336.3125	471	22.578125	21
+route	id_entity-BOOKMARKS-1_entity-SYNC_LOG-5_4	root	root
+section	id_entity-BOOKMARKS-1_entity-SYNC_LOG-5_4	id_entity-BOOKMARKS-1_entity-SYNC_LOG-5_4_s0	307.203125,431	111,532	307.203125,451 111,451	entity-BOOKMARKS-1	entity-SYNC_LOG-5
+place-label	edge	id_entity-BOOKMARKS-1_entity-SYNC_LOG-5_4	0	82	471	57.59375	21

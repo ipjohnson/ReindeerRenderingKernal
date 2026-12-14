@@ -1,0 +1,58 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d47f1ce0c7ca28fa
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-local_aichat_threads-0	root	219.75	318
+node	entity-local_aichat_messages-1	root	332.4375	238.5
+node	entity-local_aichat_feedback-2	root	265.78125	238.5
+node	entity-local_aichat_token_usage-3	root	257.125	318
+node	entity-local_aichat_embeddings-4	root	352.9375	477
+node	entity-local_aichat_course_settings-5	root	229.78125	278.25
+edge	id_entity-local_aichat_threads-0_entity-local_aichat_messages-1_0	root	entity-local_aichat_threads-0	entity-local_aichat_messages-1
+label	edge	id_entity-local_aichat_threads-0_entity-local_aichat_messages-1_0	0	has many	60.703125	21
+option	edge-label	id_entity-local_aichat_threads-0_entity-local_aichat_messages-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-local_aichat_threads-0_entity-local_aichat_messages-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-local_aichat_messages-1_entity-local_aichat_feedback-2_1	root	entity-local_aichat_messages-1	entity-local_aichat_feedback-2
+label	edge	id_entity-local_aichat_messages-1_entity-local_aichat_feedback-2_1	0	has optional	75.515625	21
+option	edge-label	id_entity-local_aichat_messages-1_entity-local_aichat_feedback-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-local_aichat_messages-1_entity-local_aichat_feedback-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-local_aichat_messages-1_entity-local_aichat_token_usage-3_2	root	entity-local_aichat_messages-1	entity-local_aichat_token_usage-3
+label	edge	id_entity-local_aichat_messages-1_entity-local_aichat_token_usage-3_2	0	tracks usage	79.375	21
+option	edge-label	id_entity-local_aichat_messages-1_entity-local_aichat_token_usage-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-local_aichat_messages-1_entity-local_aichat_token_usage-3_2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1080.2109375	1259.5
+place	entity-local_aichat_threads-0	root	185.74218750000003	171	219.75	318
+place	entity-local_aichat_messages-1	root	129.39843750000003	590	332.4375	238.5
+place	entity-local_aichat_feedback-2	root	12	929.5	265.78125	238.5
+place	entity-local_aichat_token_usage-3	root	317.78125	929.5	257.125	318
+place	entity-local_aichat_embeddings-4	root	445.49218750000006	12	352.9375	477
+place	entity-local_aichat_course_settings-5	root	838.4296875	111.375	229.78125	278.25
+route	id_entity-local_aichat_threads-0_entity-local_aichat_messages-1_0	root	root
+section	id_entity-local_aichat_threads-0_entity-local_aichat_messages-1_0	id_entity-local_aichat_threads-0_entity-local_aichat_messages-1_0_s0	295.6171875,489	295.6171875,590		entity-local_aichat_threads-0	entity-local_aichat_messages-1
+place-label	edge	id_entity-local_aichat_threads-0_entity-local_aichat_messages-1_0	0	265.1171875	529	60.703125	21
+route	id_entity-local_aichat_messages-1_entity-local_aichat_feedback-2_1	root	root
+section	id_entity-local_aichat_messages-1_entity-local_aichat_feedback-2_1	id_entity-local_aichat_messages-1_entity-local_aichat_feedback-2_1_s0	243.54427083333334,828.5	144.890625,929.5	243.54427083333334,848.5 144.890625,848.5	entity-local_aichat_messages-1	entity-local_aichat_feedback-2
+place-label	edge	id_entity-local_aichat_messages-1_entity-local_aichat_feedback-2_1	0	106.890625	868.5	75.515625	21
+route	id_entity-local_aichat_messages-1_entity-local_aichat_token_usage-3_2	root	root
+section	id_entity-local_aichat_messages-1_entity-local_aichat_token_usage-3_2	id_entity-local_aichat_messages-1_entity-local_aichat_token_usage-3_2_s0	347.6901041666667,828.5	446.34375,929.5	347.6901041666667,848.5 446.34375,848.5	entity-local_aichat_messages-1	entity-local_aichat_token_usage-3
+place-label	edge	id_entity-local_aichat_messages-1_entity-local_aichat_token_usage-3_2	0	406.34375	868.5	79.375	21

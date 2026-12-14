@@ -1,0 +1,166 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2e6ac866c9167a22
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Backend	root
+option	node	Backend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Backend		nodeSize.minimum	(78.8125, 0)
+option	node	Backend		spacing.baseValue	24
+option	node	Backend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Backend		elk.spacing.edgeEdge	20
+option	node	Backend		spacing.nodeNode	50
+option	node	Backend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Backend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Backend		elk.layered.mergeEdges	false
+option	node	Backend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Backend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Backend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Backend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Backend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Backend		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Backend	0	AI Services	70.8125	19
+node	AOAI	Backend	152	45
+option	node	AOAI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Models	Backend	152	45
+option	node	Models		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Gateway	root
+option	node	Gateway		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Gateway		nodeSize.minimum	(161.3125, 0)
+option	node	Gateway		spacing.baseValue	24
+option	node	Gateway		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Gateway		elk.spacing.edgeEdge	20
+option	node	Gateway		spacing.nodeNode	50
+option	node	Gateway		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Gateway		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Gateway		elk.layered.mergeEdges	false
+option	node	Gateway		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Gateway		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Gateway		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Gateway		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Gateway		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Gateway		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Gateway	0	Citadel Governance Hub	153.3125	19
+node	APIM	Gateway	152	66
+option	node	APIM		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Policy	Gateway	152	45
+option	node	Policy		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Connection	root
+option	node	Connection		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Connection		nodeSize.minimum	(116.953125, 0)
+option	node	Connection		spacing.baseValue	24
+option	node	Connection		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Connection		elk.spacing.edgeEdge	20
+option	node	Connection		spacing.nodeNode	50
+option	node	Connection		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Connection		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Connection		elk.layered.mergeEdges	false
+option	node	Connection		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Connection		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Connection		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Connection		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Connection		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Connection		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Connection	0	APIM Connection	108.953125	19
+node	Conn	Connection	152	45
+option	node	Conn		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Creds	Connection	152	45
+node	Foundry	root
+option	node	Foundry		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Foundry		nodeSize.minimum	(116.171875, 0)
+option	node	Foundry		spacing.baseValue	24
+option	node	Foundry		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Foundry		elk.spacing.edgeEdge	20
+option	node	Foundry		spacing.nodeNode	50
+option	node	Foundry		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Foundry		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Foundry		elk.layered.mergeEdges	false
+option	node	Foundry		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Foundry		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Foundry		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Foundry		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Foundry		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Foundry		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Foundry	0	Azure AI Foundry	108.171875	19
+node	Project	Foundry	152	45
+option	node	Project		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Agent	Foundry	152	45
+option	node	Agent		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_Project_Conn_0	root	Project	Conn
+label	edge	L_Project_Conn_0	0		0	0
+option	edge-label	L_Project_Conn_0	0	edgeLabels.inline	true
+option	edge-label	L_Project_Conn_0	0	edgeLabels.placement	CENTER
+edge	L_Agent_Conn_0	root	Agent	Conn
+label	edge	L_Agent_Conn_0	0		0	0
+option	edge-label	L_Agent_Conn_0	0	edgeLabels.inline	true
+option	edge-label	L_Agent_Conn_0	0	edgeLabels.placement	CENTER
+edge	L_Conn_APIM_0	root	Conn	APIM
+label	edge	L_Conn_APIM_0	0		0	0
+option	edge-label	L_Conn_APIM_0	0	edgeLabels.inline	true
+option	edge-label	L_Conn_APIM_0	0	edgeLabels.placement	CENTER
+edge	L_APIM_Policy_0	root	APIM	Policy
+label	edge	L_APIM_Policy_0	0		0	0
+option	edge-label	L_APIM_Policy_0	0	edgeLabels.inline	true
+option	edge-label	L_APIM_Policy_0	0	edgeLabels.placement	CENTER
+edge	L_Policy_AOAI_0	root	Policy	AOAI
+label	edge	L_Policy_AOAI_0	0		0	0
+option	edge-label	L_Policy_AOAI_0	0	edgeLabels.inline	true
+option	edge-label	L_Policy_AOAI_0	0	edgeLabels.placement	CENTER
+edge	L_Policy_Models_0	root	Policy	Models
+label	edge	L_Policy_Models_0	0		0	0
+option	edge-label	L_Policy_Models_0	0	edgeLabels.inline	true
+option	edge-label	L_Policy_Models_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1300	246.5
+place	Backend	root	1088	20.25	200	212
+place-label	node	Backend	0	64.59375	5	70.8125	19
+place	AOAI	Backend	24	48	152	45
+place	Models	Backend	24	143	152	45
+place	Gateway	root	592	96.5	436	138
+place-label	node	Gateway	0	141.34375	5	153.3125	19
+place	APIM	Gateway	24	48	152	66
+place	Policy	Gateway	200	58.5	152	45
+place	Connection	root	272	12	260	212
+place-label	node	Connection	0	75.5234375	5	108.953125	19
+place	Conn	Connection	84	143	152	45
+place	Creds	Connection	84	48	152	45
+place	Foundry	root	12	20.25	200	212
+place-label	node	Foundry	0	45.9140625	5	108.171875	19
+place	Project	Foundry	24	48	152	45
+place	Agent	Foundry	24	143	152	45
+route	L_Project_Conn_0	root	root
+section	L_Project_Conn_0	L_Project_Conn_0_s0	188,90.75	356,173.6	222,90.75 242,90.75 242,171.5 262,171.5 326,171.5 326,173.6	Project	Conn
+place-label	edge	L_Project_Conn_0	0	0	0	0	0
+route	L_Agent_Conn_0	root	root
+section	L_Agent_Conn_0	L_Agent_Conn_0_s0	188,185.75	356,181.4	222,185.75 242,185.75 242,183.5 262,183.5 326,183.5 326,181.4	Agent	Conn
+place-label	edge	L_Agent_Conn_0	0	0	0	0	0
+route	L_Conn_APIM_0	root	root
+section	L_Conn_APIM_0	L_Conn_APIM_0_s0	508,177.5	616,177.5	542,177.5 582,177.5	Conn	APIM
+place-label	edge	L_Conn_APIM_0	0	0	0	0	0
+route	L_APIM_Policy_0	root	Gateway
+section	L_APIM_Policy_0	L_APIM_Policy_0_s0	176,81	200,81		APIM	Policy
+place-label	edge	L_APIM_Policy_0	0	0	0	0	0
+route	L_Policy_AOAI_0	root	root
+section	L_Policy_AOAI_0	L_Policy_AOAI_0_s0	944,173.6	1112,90.75	974,173.6 974,171.5 1038,171.5 1058,171.5 1058,90.75 1078,90.75	Policy	AOAI
+place-label	edge	L_Policy_AOAI_0	0	0	0	0	0
+route	L_Policy_Models_0	root	root
+section	L_Policy_Models_0	L_Policy_Models_0_s0	944,181.4	1112,185.75	974,181.4 974,183.5 1038,183.5 1058,183.5 1058,185.75 1078,185.75	Policy	Models
+place-label	edge	L_Policy_Models_0	0	0	0	0	0

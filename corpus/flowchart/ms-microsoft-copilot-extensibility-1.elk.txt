@@ -1,0 +1,329 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source b53995cf688c7ecb
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	page	root
+option	node	page		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	page		nodeSize.minimum	(141.078125, 0)
+option	node	page		spacing.baseValue	24
+option	node	page		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	page		elk.spacing.edgeEdge	20
+option	node	page		spacing.nodeNode	50
+option	node	page		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	page		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	page		elk.layered.mergeEdges	false
+option	node	page		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	page		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	page		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	page		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	page		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	page		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	page	0	src/pages/index.astro	133.078125	19
+node	IDX	page	152	87
+option	node	IDX		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	data	root
+option	node	data		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	data		nodeSize.minimum	(108.359375, 0)
+option	node	data		spacing.baseValue	24
+option	node	data		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	data		elk.spacing.edgeEdge	20
+option	node	data		spacing.nodeNode	50
+option	node	data		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	data		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	data		elk.layered.mergeEdges	false
+option	node	data		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	data		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	data		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	data		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	data		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	data		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	data	0	src/data (JSON)	100.359375	19
+node	NAV	data	152	45
+node	HERO	data	152	45
+node	QL	data	152	45
+node	FC	data	152	66
+node	VID	data	152	45
+node	TECH	data	152	45
+node	LP	data	152	45
+node	CE	data	152	66
+node	ECO	data	152	45
+node	TEAM	data	152	45
+node	SITE	data	152	45
+option	node	SITE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	TYPES	root	164	54
+node	LAYOUT	root	152	45
+option	node	LAYOUT		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	H	root	152	45
+option	node	H		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	HE	root	152	45
+option	node	HE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Q	root	152	45
+option	node	Q		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	F	root	152	45
+option	node	F		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	V	root	152	45
+option	node	V		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	T	root	152	45
+option	node	T		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	L	root	152	45
+option	node	L		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	C	root	152	45
+option	node	C		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	E	root	152	45
+option	node	E		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	TM	root	152	45
+option	node	TM		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	FO	root	152	45
+option	node	FO		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	EG1	root	152	66
+node	EG2	root	152	66
+node	HTML	root	144	127.148681640625
+edge	L_TYPES_data_0	root	TYPES	data
+label	edge	L_TYPES_data_0	0	validates	55.265625	21
+option	edge-label	L_TYPES_data_0	0	edgeLabels.inline	true
+option	edge-label	L_TYPES_data_0	0	edgeLabels.placement	CENTER
+edge	L_data_IDX_0	root	data	IDX
+label	edge	L_data_IDX_0	0		0	0
+option	edge-label	L_data_IDX_0	0	edgeLabels.inline	true
+option	edge-label	L_data_IDX_0	0	edgeLabels.placement	CENTER
+edge	L_SITE_LAYOUT_0	root	SITE	LAYOUT
+label	edge	L_SITE_LAYOUT_0	0		0	0
+option	edge-label	L_SITE_LAYOUT_0	0	edgeLabels.inline	true
+option	edge-label	L_SITE_LAYOUT_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_H_0	root	IDX	H
+label	edge	L_IDX_H_0	0	navigation.header + searchIndex	200	42
+option	edge-label	L_IDX_H_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_H_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_HE_0	root	IDX	HE
+label	edge	L_IDX_HE_0	0	hero	28.03125	21
+option	edge-label	L_IDX_HE_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_HE_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_Q_0	root	IDX	Q
+label	edge	L_IDX_Q_0	0	quickLinks	65.375	21
+option	edge-label	L_IDX_Q_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_Q_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_F_0	root	IDX	F
+label	edge	L_IDX_F_0	0	featured	51.375	21
+option	edge-label	L_IDX_F_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_F_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_V_0	root	IDX	V
+label	edge	L_IDX_V_0	0	videos	40.46875	21
+option	edge-label	L_IDX_V_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_V_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_T_0	root	IDX	T
+label	edge	L_IDX_T_0	0	technologies	78.625	21
+option	edge-label	L_IDX_T_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_T_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_L_0	root	IDX	L
+label	edge	L_IDX_L_0	0	learningPaths	85.625	21
+option	edge-label	L_IDX_L_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_L_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_C_0	root	IDX	C
+label	edge	L_IDX_C_0	0	events	41.25	21
+option	edge-label	L_IDX_C_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_C_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_E_0	root	IDX	E
+label	edge	L_IDX_E_0	0	ecosystem	66.921875	21
+option	edge-label	L_IDX_E_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_E_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_TM_0	root	IDX	TM
+label	edge	L_IDX_TM_0	0	team	31.125	21
+option	edge-label	L_IDX_TM_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_TM_0	0	edgeLabels.placement	CENTER
+edge	L_IDX_FO_0	root	IDX	FO
+label	edge	L_IDX_FO_0	0	navigation.footer	103.53125	21
+option	edge-label	L_IDX_FO_0	0	edgeLabels.inline	true
+option	edge-label	L_IDX_FO_0	0	edgeLabels.placement	CENTER
+edge	L_C_EG1_0	root	C	EG1
+label	edge	L_C_EG1_0	0		0	0
+option	edge-label	L_C_EG1_0	0	edgeLabels.inline	true
+option	edge-label	L_C_EG1_0	0	edgeLabels.placement	CENTER
+edge	L_C_EG2_0	root	C	EG2
+label	edge	L_C_EG2_0	0		0	0
+option	edge-label	L_C_EG2_0	0	edgeLabels.inline	true
+option	edge-label	L_C_EG2_0	0	edgeLabels.placement	CENTER
+edge	L_LAYOUT_HTML_0	root	LAYOUT	HTML
+label	edge	L_LAYOUT_HTML_0	0		0	0
+option	edge-label	L_LAYOUT_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_LAYOUT_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_H_HTML_0	root	H	HTML
+label	edge	L_H_HTML_0	0		0	0
+option	edge-label	L_H_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_H_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_HE_HTML_0	root	HE	HTML
+label	edge	L_HE_HTML_0	0		0	0
+option	edge-label	L_HE_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_HE_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_Q_HTML_0	root	Q	HTML
+label	edge	L_Q_HTML_0	0		0	0
+option	edge-label	L_Q_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_Q_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_F_HTML_0	root	F	HTML
+label	edge	L_F_HTML_0	0		0	0
+option	edge-label	L_F_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_F_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_V_HTML_0	root	V	HTML
+label	edge	L_V_HTML_0	0		0	0
+option	edge-label	L_V_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_V_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_T_HTML_0	root	T	HTML
+label	edge	L_T_HTML_0	0		0	0
+option	edge-label	L_T_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_T_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_L_HTML_0	root	L	HTML
+label	edge	L_L_HTML_0	0		0	0
+option	edge-label	L_L_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_L_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_C_HTML_0	root	C	HTML
+label	edge	L_C_HTML_0	0		0	0
+option	edge-label	L_C_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_C_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_E_HTML_0	root	E	HTML
+label	edge	L_E_HTML_0	0		0	0
+option	edge-label	L_E_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_E_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_TM_HTML_0	root	TM	HTML
+label	edge	L_TM_HTML_0	0		0	0
+option	edge-label	L_TM_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_TM_HTML_0	0	edgeLabels.placement	CENTER
+edge	L_FO_HTML_0	root	FO	HTML
+label	edge	L_FO_HTML_0	0		0	0
+option	edge-label	L_FO_HTML_0	0	edgeLabels.inline	true
+option	edge-label	L_FO_HTML_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	3311	1140.148681640625
+place	page	root	2007.5	365	200	219
+place-label	node	page	0	33.4609375	5	133.078125	19
+place	IDX	page	24	48	152	87
+place	data	root	12	167	2220	138
+place-label	node	data	0	1059.8203125	5	100.359375	19
+place	NAV	data	1438	58.5	152	45
+place	HERO	data	428	58.5	152	45
+place	QL	data	1640	58.5	152	45
+place	FC	data	1034	48	152	66
+place	VID	data	2044	58.5	152	45
+place	TECH	data	832	58.5	152	45
+place	LP	data	24	58.5	152	45
+place	CE	data	630	48	152	66
+place	ECO	data	226	58.5	152	45
+place	TEAM	data	1236	58.5	152	45
+place	SITE	data	1842	69	152	45
+place	TYPES	root	907	12	164	54
+place	LAYOUT	root	933	452	152	45
+place	H	root	1054	816	152	45
+place	HE	root	1246	816	152	45
+place	Q	root	1438	816	152	45
+place	F	root	1630	816	152	45
+place	V	root	1822	816	152	45
+place	T	root	2014	816	152	45
+place	L	root	2206	816	152	45
+place	C	root	2974	816	152	45
+place	E	root	2398	816	152	45
+place	TM	root	2590	816	152	45
+place	FO	root	2782	816	152	45
+place	EG1	root	2955	1001	152	66
+place	EG2	root	3147	1001	152	66
+place	HTML	root	1847.269230769231	1001	144	127.148681640625
+route	L_TYPES_data_0	root	root
+section	L_TYPES_data_0	L_TYPES_data_0_s0	989,66	989,167		TYPES	data
+place-label	edge	L_TYPES_data_0	0	961	106	55.265625	21
+route	L_data_IDX_0	root	root
+section	L_data_IDX_0	L_data_IDX_0_s0	1942,305	2107.5,413	1942,335 2107.5,335 2107.5,355	data	IDX
+place-label	edge	L_data_IDX_0	0	0	0	0	0
+route	L_SITE_LAYOUT_0	root	root
+section	L_SITE_LAYOUT_0	L_SITE_LAYOUT_0_s0	1930,281	1009,452	1930,315 1930,335 1009,335	SITE	LAYOUT
+place-label	edge	L_SITE_LAYOUT_0	0	0	0	0	0
+route	L_IDX_H_0	root	root
+section	L_IDX_H_0	L_IDX_H_0_s0	2053.1666666666665,500	1130,816	2053.1666666666665,530 2047.5,530 2047.5,594 2047.5,614 1130,614	IDX	H
+place-label	edge	L_IDX_H_0	0	1030	734	200	42
+route	L_IDX_HE_0	root	root
+section	L_IDX_HE_0	L_IDX_HE_0_s0	2064.0333333333333,500	1322,816	2064.0333333333333,530 2059.5,530 2059.5,594 2059.5,634 1322,634	IDX	HE
+place-label	edge	L_IDX_HE_0	0	1307.5	744.5	28.03125	21
+route	L_IDX_Q_0	root	root
+section	L_IDX_Q_0	L_IDX_Q_0_s0	2074.9,500	1514,816	2074.9,530 2071.5,530 2071.5,594 2071.5,654 1514,654	IDX	Q
+place-label	edge	L_IDX_Q_0	0	1481	744.5	65.375	21
+route	L_IDX_F_0	root	root
+section	L_IDX_F_0	L_IDX_F_0_s0	2085.766666666667,500	1706,816	2085.766666666667,530 2083.5,530 2083.5,594 2083.5,674 1706,674	IDX	F
+place-label	edge	L_IDX_F_0	0	1680	744.5	51.375	21
+route	L_IDX_V_0	root	root
+section	L_IDX_V_0	L_IDX_V_0_s0	2096.633333333333,500	1898,816	2096.633333333333,530 2095.5,530 2095.5,594 2095.5,694 1898,694	IDX	V
+place-label	edge	L_IDX_V_0	0	1877.5	744.5	40.46875	21
+route	L_IDX_T_0	root	root
+section	L_IDX_T_0	L_IDX_T_0_s0	2107.5,500	2090,816	2107.5,594 2107.5,714 2090,714	IDX	T
+place-label	edge	L_IDX_T_0	0	2050.5	744.5	78.625	21
+route	L_IDX_L_0	root	root
+section	L_IDX_L_0	L_IDX_L_0_s0	2118.366666666667,500	2282,816	2118.366666666667,530 2119.5,530 2119.5,594 2119.5,694 2282,694	IDX	L
+place-label	edge	L_IDX_L_0	0	2239	744.5	85.625	21
+route	L_IDX_C_0	root	root
+section	L_IDX_C_0	L_IDX_C_0_s0	2161.8333333333335,500	3050,816	2161.8333333333335,530 2167.5,530 2167.5,594 2167.5,614 3050,614	IDX	C
+place-label	edge	L_IDX_C_0	0	3029	744.5	41.25	21
+route	L_IDX_E_0	root	root
+section	L_IDX_E_0	L_IDX_E_0_s0	2129.233333333333,500	2474,816	2129.233333333333,530 2131.5,530 2131.5,594 2131.5,674 2474,674	IDX	E
+place-label	edge	L_IDX_E_0	0	2440.5	744.5	66.921875	21
+route	L_IDX_TM_0	root	root
+section	L_IDX_TM_0	L_IDX_TM_0_s0	2140.1,500	2666,816	2140.1,530 2143.5,530 2143.5,594 2143.5,654 2666,654	IDX	TM
+place-label	edge	L_IDX_TM_0	0	2650	744.5	31.125	21
+route	L_IDX_FO_0	root	root
+section	L_IDX_FO_0	L_IDX_FO_0_s0	2150.9666666666667,500	2858,816	2150.9666666666667,530 2155.5,530 2155.5,594 2155.5,634 2858,634	IDX	FO
+place-label	edge	L_IDX_FO_0	0	2806	744.5	103.53125	21
+route	L_C_EG1_0	root	root
+section	L_C_EG1_0	L_C_EG1_0_s0	3050,861	3031,1001	3050,881 3031,881	C	EG1
+place-label	edge	L_C_EG1_0	0	0	0	0	0
+route	L_C_EG2_0	root	root
+section	L_C_EG2_0	L_C_EG2_0_s0	3083,861	3223,1001	3083,881 3223,881	C	EG2
+place-label	edge	L_C_EG2_0	0	0	0	0	0
+route	L_LAYOUT_HTML_0	root	root
+section	L_LAYOUT_HTML_0	L_LAYOUT_HTML_0_s0	1009,497	1866.8076923076924,1001	1009,755 1009,838.5 1009,981 1866.8076923076924,981	LAYOUT	HTML
+place-label	edge	L_LAYOUT_HTML_0	0	0	0	0	0
+route	L_H_HTML_0	root	root
+section	L_H_HTML_0	L_H_HTML_0_s0	1130,861	1876.346153846154,1001	1130,961 1876.346153846154,961	H	HTML
+place-label	edge	L_H_HTML_0	0	0	0	0	0
+route	L_HE_HTML_0	root	root
+section	L_HE_HTML_0	L_HE_HTML_0_s0	1322,861	1885.8846153846155,1001	1322,941 1885.8846153846155,941	HE	HTML
+place-label	edge	L_HE_HTML_0	0	0	0	0	0
+route	L_Q_HTML_0	root	root
+section	L_Q_HTML_0	L_Q_HTML_0_s0	1514,861	1895.4230769230771,1001	1514,921 1895.4230769230771,921	Q	HTML
+place-label	edge	L_Q_HTML_0	0	0	0	0	0
+route	L_F_HTML_0	root	root
+section	L_F_HTML_0	L_F_HTML_0_s0	1706,861	1904.9615384615386,1001	1706,901 1904.9615384615386,901	F	HTML
+place-label	edge	L_F_HTML_0	0	0	0	0	0
+route	L_V_HTML_0	root	root
+section	L_V_HTML_0	L_V_HTML_0_s0	1898,861	1914.5000000000002,1001	1898,881 1914.5000000000002,881	V	HTML
+place-label	edge	L_V_HTML_0	0	0	0	0	0
+route	L_T_HTML_0	root	root
+section	L_T_HTML_0	L_T_HTML_0_s0	2090,861	1924.0384615384617,1001	2090,881 1924.0384615384617,881	T	HTML
+place-label	edge	L_T_HTML_0	0	0	0	0	0
+route	L_L_HTML_0	root	root
+section	L_L_HTML_0	L_L_HTML_0_s0	2282,861	1933.5769230769233,1001	2282,901 1933.5769230769233,901	L	HTML
+place-label	edge	L_L_HTML_0	0	0	0	0	0
+route	L_C_HTML_0	root	root
+section	L_C_HTML_0	L_C_HTML_0_s0	3017,861	1971.7307692307693,1001	3017,981 1971.7307692307693,981	C	HTML
+place-label	edge	L_C_HTML_0	0	0	0	0	0
+route	L_E_HTML_0	root	root
+section	L_E_HTML_0	L_E_HTML_0_s0	2474,861	1943.1153846153848,1001	2474,921 1943.1153846153848,921	E	HTML
+place-label	edge	L_E_HTML_0	0	0	0	0	0
+route	L_TM_HTML_0	root	root
+section	L_TM_HTML_0	L_TM_HTML_0_s0	2666,861	1952.6538461538464,1001	2666,941 1952.6538461538464,941	TM	HTML
+place-label	edge	L_TM_HTML_0	0	0	0	0	0
+route	L_FO_HTML_0	root	root
+section	L_FO_HTML_0	L_FO_HTML_0_s0	2858,861	1962.1923076923078,1001	2858,961 1962.1923076923078,961	FO	HTML
+place-label	edge	L_FO_HTML_0	0	0	0	0	0

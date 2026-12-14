@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source af5cac0d71dcda39
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	S1	root	159.21875	108
+node	S2	root	164.671875	87
+node	C	root	213	213
+node	S3	root	189.609375	108
+node	R	root	159.21875	87
+edge	L_S1_S2_0	root	S1	S2
+label	edge	L_S1_S2_0	0		0	0
+option	edge-label	L_S1_S2_0	0	edgeLabels.inline	true
+option	edge-label	L_S1_S2_0	0	edgeLabels.placement	CENTER
+edge	L_S2_C_0	root	S2	C
+label	edge	L_S2_C_0	0		0	0
+option	edge-label	L_S2_C_0	0	edgeLabels.inline	true
+option	edge-label	L_S2_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_S3_0	root	C	S3
+label	edge	L_C_S3_0	0	Yes	22.84375	21
+option	edge-label	L_C_S3_0	0	edgeLabels.inline	true
+option	edge-label	L_C_S3_0	0	edgeLabels.placement	CENTER
+edge	L_C_R_0	root	C	R
+label	edge	L_C_R_0	0	No	17.90625	21
+option	edge-label	L_C_R_0	0	edgeLabels.inline	true
+option	edge-label	L_C_R_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	933.34375	259
+place	S1	root	12	80.74999999999999	159.21875	108
+place	S2	root	211.21875	91.24999999999999	164.671875	87
+place	C	root	415.890625	28.249999999999986	213	213
+place	S3	root	731.734375	12	189.609375	108
+place	R	root	731.734375	160	159.21875	87
+route	L_S1_S2_0	root	root
+section	L_S1_S2_0	L_S1_S2_0_s0	171.21875,134.75	211.21875,134.75		S1	S2
+place-label	edge	L_S1_S2_0	0	0	0	0	0
+route	L_S2_C_0	root	root
+section	L_S2_C_0	L_S2_C_0_s0	375.890625,134.75	415.890625,134.75		S2	C
+place-label	edge	L_S2_C_0	0	0	0	0	0
+route	L_C_S3_0	root	root
+section	L_C_S3_0	L_C_S3_0_s0	628.890625,102.58333333333333	731.734375,66	648.890625,102.58333333333333 648.890625,66	C	S3
+place-label	edge	L_C_S3_0	0	668.890625	55	22.84375	21
+route	L_C_R_0	root	root
+section	L_C_R_0	L_C_R_0_s0	628.890625,166.91666666666669	731.734375,203.5	648.890625,166.91666666666669 648.890625,203.5	C	R
+place-label	edge	L_C_R_0	0	671.359375	192.5	17.90625	21

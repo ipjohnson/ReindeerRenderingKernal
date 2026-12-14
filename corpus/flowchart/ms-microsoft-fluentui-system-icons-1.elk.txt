@@ -1,0 +1,233 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 050cf4522527944e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Git	root
+option	node	Git		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Git		nodeSize.minimum	(98.265625, 0)
+option	node	Git		spacing.baseValue	24
+option	node	Git		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Git		elk.spacing.edgeEdge	20
+option	node	Git		spacing.nodeNode	50
+option	node	Git		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Git		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Git		elk.layered.mergeEdges	false
+option	node	Git		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Git		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Git		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Git		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Git		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Git		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Git	0	Git Operations	90.265625	19
+node	GitCommit	Git	152	87
+option	node	GitCommit		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	GitTag	Git	152	66
+node	GitPush	Git	152	66
+option	node	GitPush		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	NPM	root
+option	node	NPM		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	NPM		nodeSize.minimum	(173.765625, 0)
+option	node	NPM		spacing.baseValue	24
+option	node	NPM		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	NPM		elk.spacing.edgeEdge	20
+option	node	NPM		spacing.nodeNode	50
+option	node	NPM		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	NPM		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	NPM		elk.layered.mergeEdges	false
+option	node	NPM		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	NPM		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	NPM		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	NPM		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	NPM		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	NPM		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	NPM	0	NPM Package Preparation	165.765625	19
+node	BuildNpm	NPM	152	129
+option	node	BuildNpm		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	NxRelease	NPM	152	108
+option	node	NxRelease		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Start	root	176.46609497070312	66
+node	VerCalc	root	161.1875	150
+node	GenIOS	root	152	87
+node	GenFonts	root	218	87
+node	VerReplace	root	152	108
+option	node	VerReplace		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	DryRun	root	192	192
+option	node	DryRun		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Summary	root	152	66
+node	End	root	176.46609497070312	66
+node	PublishNpm	root	152	150
+node	GenAndroid	root	152	87
+node	BuildAndroid	root	152	87
+node	UpdateSheet	root	173.65625	66
+option	node	UpdateSheet		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	TriggerPods	root	240	154
+option	node	TriggerPods		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_Start_VerCalc_0	root	Start	VerCalc
+label	edge	L_Start_VerCalc_0	0		0	0
+option	edge-label	L_Start_VerCalc_0	0	edgeLabels.inline	true
+option	edge-label	L_Start_VerCalc_0	0	edgeLabels.placement	CENTER
+edge	L_VerCalc_GenIOS_0	root	VerCalc	GenIOS
+label	edge	L_VerCalc_GenIOS_0	0		0	0
+option	edge-label	L_VerCalc_GenIOS_0	0	edgeLabels.inline	true
+option	edge-label	L_VerCalc_GenIOS_0	0	edgeLabels.placement	CENTER
+edge	L_GenIOS_GenFonts_0	root	GenIOS	GenFonts
+label	edge	L_GenIOS_GenFonts_0	0		0	0
+option	edge-label	L_GenIOS_GenFonts_0	0	edgeLabels.inline	true
+option	edge-label	L_GenIOS_GenFonts_0	0	edgeLabels.placement	CENTER
+edge	L_GenFonts_VerReplace_0	root	GenFonts	VerReplace
+label	edge	L_GenFonts_VerReplace_0	0		0	0
+option	edge-label	L_GenFonts_VerReplace_0	0	edgeLabels.inline	true
+option	edge-label	L_GenFonts_VerReplace_0	0	edgeLabels.placement	CENTER
+edge	L_VerReplace_BuildNpm_0	root	VerReplace	BuildNpm
+label	edge	L_VerReplace_BuildNpm_0	0		0	0
+option	edge-label	L_VerReplace_BuildNpm_0	0	edgeLabels.inline	true
+option	edge-label	L_VerReplace_BuildNpm_0	0	edgeLabels.placement	CENTER
+edge	L_BuildNpm_NxRelease_0	root	BuildNpm	NxRelease
+label	edge	L_BuildNpm_NxRelease_0	0		0	0
+option	edge-label	L_BuildNpm_NxRelease_0	0	edgeLabels.inline	true
+option	edge-label	L_BuildNpm_NxRelease_0	0	edgeLabels.placement	CENTER
+edge	L_NxRelease_DryRun_0	root	NxRelease	DryRun
+label	edge	L_NxRelease_DryRun_0	0		0	0
+option	edge-label	L_NxRelease_DryRun_0	0	edgeLabels.inline	true
+option	edge-label	L_NxRelease_DryRun_0	0	edgeLabels.placement	CENTER
+edge	L_DryRun_Summary_0	root	DryRun	Summary
+label	edge	L_DryRun_Summary_0	0	Yes	22.84375	21
+option	edge-label	L_DryRun_Summary_0	0	edgeLabels.inline	true
+option	edge-label	L_DryRun_Summary_0	0	edgeLabels.placement	CENTER
+edge	L_Summary_End_0	root	Summary	End
+label	edge	L_Summary_End_0	0		0	0
+option	edge-label	L_Summary_End_0	0	edgeLabels.inline	true
+option	edge-label	L_Summary_End_0	0	edgeLabels.placement	CENTER
+edge	L_DryRun_PublishNpm_0	root	DryRun	PublishNpm
+label	edge	L_DryRun_PublishNpm_0	0	No	17.90625	21
+option	edge-label	L_DryRun_PublishNpm_0	0	edgeLabels.inline	true
+option	edge-label	L_DryRun_PublishNpm_0	0	edgeLabels.placement	CENTER
+edge	L_PublishNpm_GenAndroid_0	root	PublishNpm	GenAndroid
+label	edge	L_PublishNpm_GenAndroid_0	0		0	0
+option	edge-label	L_PublishNpm_GenAndroid_0	0	edgeLabels.inline	true
+option	edge-label	L_PublishNpm_GenAndroid_0	0	edgeLabels.placement	CENTER
+edge	L_GenAndroid_BuildAndroid_0	root	GenAndroid	BuildAndroid
+label	edge	L_GenAndroid_BuildAndroid_0	0		0	0
+option	edge-label	L_GenAndroid_BuildAndroid_0	0	edgeLabels.inline	true
+option	edge-label	L_GenAndroid_BuildAndroid_0	0	edgeLabels.placement	CENTER
+edge	L_BuildAndroid_UpdateSheet_0	root	BuildAndroid	UpdateSheet
+label	edge	L_BuildAndroid_UpdateSheet_0	0		0	0
+option	edge-label	L_BuildAndroid_UpdateSheet_0	0	edgeLabels.inline	true
+option	edge-label	L_BuildAndroid_UpdateSheet_0	0	edgeLabels.placement	CENTER
+edge	L_UpdateSheet_GitCommit_0	root	UpdateSheet	GitCommit
+label	edge	L_UpdateSheet_GitCommit_0	0		0	0
+option	edge-label	L_UpdateSheet_GitCommit_0	0	edgeLabels.inline	true
+option	edge-label	L_UpdateSheet_GitCommit_0	0	edgeLabels.placement	CENTER
+edge	L_GitCommit_GitTag_0	root	GitCommit	GitTag
+label	edge	L_GitCommit_GitTag_0	0		0	0
+option	edge-label	L_GitCommit_GitTag_0	0	edgeLabels.inline	true
+option	edge-label	L_GitCommit_GitTag_0	0	edgeLabels.placement	CENTER
+edge	L_GitTag_GitPush_0	root	GitTag	GitPush
+label	edge	L_GitTag_GitPush_0	0		0	0
+option	edge-label	L_GitTag_GitPush_0	0	edgeLabels.inline	true
+option	edge-label	L_GitTag_GitPush_0	0	edgeLabels.placement	CENTER
+edge	L_GitPush_TriggerPods_0	root	GitPush	TriggerPods
+label	edge	L_GitPush_TriggerPods_0	0		0	0
+option	edge-label	L_GitPush_TriggerPods_0	0	edgeLabels.inline	true
+option	edge-label	L_GitPush_TriggerPods_0	0	edgeLabels.placement	CENTER
+edge	L_TriggerPods_End_0	root	TriggerPods	End
+label	edge	L_TriggerPods_End_0	0		0	0
+option	edge-label	L_TriggerPods_End_0	0	edgeLabels.inline	true
+option	edge-label	L_TriggerPods_End_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	412	2617
+place	Git	root	180	1956	200	339
+place-label	node	Git	0	54.8671875	5	90.265625	19
+place	GitCommit	Git	24	48	152	87
+place	GitTag	Git	24	159	152	66
+place	GitPush	Git	24	249	152	66
+place	NPM	root	83.99999999999999	720	200	333
+place-label	node	NPM	0	17.1171875	5	165.765625	19
+place	BuildNpm	NPM	24	48	152	129
+place	NxRelease	NPM	24	201	152	108
+place	Start	root	95.76695251464841	12	176.46609497070312	66
+place	VerCalc	root	103.40624999999997	118	161.1875	150
+place	GenIOS	root	107.99999999999997	308	152	87
+place	GenFonts	root	74.99999999999997	435	218	87
+place	VerReplace	root	107.99999999999997	562	152	108
+place	DryRun	root	87.99999999999997	1103	192	192
+place	Summary	root	12	1596.5	152	66
+place	End	root	95.76695251464842	2539	176.46609497070312	66
+place	PublishNpm	root	204	1396	152	150
+place	GenAndroid	root	204	1586	152	87
+place	BuildAndroid	root	204	1713	152	87
+place	UpdateSheet	root	193.171875	1840	173.65625	66
+place	TriggerPods	root	160	2345	240	154
+route	L_Start_VerCalc_0	root	root
+section	L_Start_VerCalc_0	L_Start_VerCalc_0_s0	183.99999999999997,78	183.99999999999997,118		Start	VerCalc
+place-label	edge	L_Start_VerCalc_0	0	0	0	0	0
+route	L_VerCalc_GenIOS_0	root	root
+section	L_VerCalc_GenIOS_0	L_VerCalc_GenIOS_0_s0	183.99999999999997,268	183.99999999999997,308		VerCalc	GenIOS
+place-label	edge	L_VerCalc_GenIOS_0	0	0	0	0	0
+route	L_GenIOS_GenFonts_0	root	root
+section	L_GenIOS_GenFonts_0	L_GenIOS_GenFonts_0_s0	183.99999999999997,395	183.99999999999997,435		GenIOS	GenFonts
+place-label	edge	L_GenIOS_GenFonts_0	0	0	0	0	0
+route	L_GenFonts_VerReplace_0	root	root
+section	L_GenFonts_VerReplace_0	L_GenFonts_VerReplace_0_s0	183.99999999999997,522	183.99999999999997,562		GenFonts	VerReplace
+place-label	edge	L_GenFonts_VerReplace_0	0	0	0	0	0
+route	L_VerReplace_BuildNpm_0	root	root
+section	L_VerReplace_BuildNpm_0	L_VerReplace_BuildNpm_0_s0	183.99999999999997,670	183.99999999999997,768	183.99999999999997,710	VerReplace	BuildNpm
+place-label	edge	L_VerReplace_BuildNpm_0	0	0	0	0	0
+route	L_BuildNpm_NxRelease_0	root	NPM
+section	L_BuildNpm_NxRelease_0	L_BuildNpm_NxRelease_0_s0	99.99999999999999,177	99.99999999999999,201		BuildNpm	NxRelease
+place-label	edge	L_BuildNpm_NxRelease_0	0	0	0	0	0
+route	L_NxRelease_DryRun_0	root	root
+section	L_NxRelease_DryRun_0	L_NxRelease_DryRun_0_s0	183.99999999999997,1029	183.99999999999994,1103	183.99999999999994,1063	NxRelease	DryRun
+place-label	edge	L_NxRelease_DryRun_0	0	0	0	0	0
+route	L_DryRun_Summary_0	root	root
+section	L_DryRun_Summary_0	L_DryRun_Summary_0_s0	155.33333333333331,1295	88,1596.5	155.33333333333331,1315 87.99999999999999,1315 87.99999999999999,1471	DryRun	Summary
+place-label	edge	L_DryRun_Summary_0	0	76.49999999999999	1335	22.84375	21
+route	L_Summary_End_0	root	root
+section	L_Summary_End_0	L_Summary_End_0_s0	88,1662.5	157.9223175048828,2539	87.99999999999999,1756.5 87.99999999999999,1873 87.99999999999999,2125.5 87.99999999999999,2422 87.99999999999999,2519 157.9223175048828,2519	Summary	End
+place-label	edge	L_Summary_End_0	0	0	0	0	0
+route	L_DryRun_PublishNpm_0	root	root
+section	L_DryRun_PublishNpm_0	L_DryRun_PublishNpm_0_s0	212.66666666666666,1295	280,1396	212.66666666666666,1315 280,1315	DryRun	PublishNpm
+place-label	edge	L_DryRun_PublishNpm_0	0	271	1335	17.90625	21
+route	L_PublishNpm_GenAndroid_0	root	root
+section	L_PublishNpm_GenAndroid_0	L_PublishNpm_GenAndroid_0_s0	280,1546	280,1586		PublishNpm	GenAndroid
+place-label	edge	L_PublishNpm_GenAndroid_0	0	0	0	0	0
+route	L_GenAndroid_BuildAndroid_0	root	root
+section	L_GenAndroid_BuildAndroid_0	L_GenAndroid_BuildAndroid_0_s0	280,1673	280,1713		GenAndroid	BuildAndroid
+place-label	edge	L_GenAndroid_BuildAndroid_0	0	0	0	0	0
+route	L_BuildAndroid_UpdateSheet_0	root	root
+section	L_BuildAndroid_UpdateSheet_0	L_BuildAndroid_UpdateSheet_0_s0	280,1800	280,1840		BuildAndroid	UpdateSheet
+place-label	edge	L_BuildAndroid_UpdateSheet_0	0	0	0	0	0
+route	L_UpdateSheet_GitCommit_0	root	root
+section	L_UpdateSheet_GitCommit_0	L_UpdateSheet_GitCommit_0_s0	280,1906	280,2004	280,1946	UpdateSheet	GitCommit
+place-label	edge	L_UpdateSheet_GitCommit_0	0	0	0	0	0
+route	L_GitCommit_GitTag_0	root	Git
+section	L_GitCommit_GitTag_0	L_GitCommit_GitTag_0_s0	99.99999999999999,135	99.99999999999999,159		GitCommit	GitTag
+place-label	edge	L_GitCommit_GitTag_0	0	0	0	0	0
+route	L_GitTag_GitPush_0	root	Git
+section	L_GitTag_GitPush_0	L_GitTag_GitPush_0_s0	99.99999999999999,225	99.99999999999999,249		GitTag	GitPush
+place-label	edge	L_GitTag_GitPush_0	0	0	0	0	0
+route	L_GitPush_TriggerPods_0	root	root
+section	L_GitPush_TriggerPods_0	L_GitPush_TriggerPods_0_s0	280,2271	280,2345	280,2305	GitPush	TriggerPods
+place-label	edge	L_GitPush_TriggerPods_0	0	0	0	0	0
+route	L_TriggerPods_End_0	root	root
+section	L_TriggerPods_End_0	L_TriggerPods_End_0_s0	280,2499	210.0776824951172,2539	280,2519 210.0776824951172,2519	TriggerPods	End
+place-label	edge	L_TriggerPods_End_0	0	0	0	0	0

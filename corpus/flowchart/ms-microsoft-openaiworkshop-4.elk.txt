@@ -1,0 +1,271 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source d97dc05fdc133134
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	MCP	root
+option	node	MCP		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	MCP		nodeSize.minimum	(198.640625, 0)
+option	node	MCP		spacing.baseValue	24
+option	node	MCP		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	MCP		elk.spacing.edgeEdge	20
+option	node	MCP		spacing.nodeNode	50
+option	node	MCP		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	MCP		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	MCP		elk.layered.mergeEdges	false
+option	node	MCP		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	MCP		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	MCP		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	MCP		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	MCP		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	MCP		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	MCP	0	Model Context Protocol Server	190.640625	19
+node	MCPAPI	MCP	152	66
+option	node	MCPAPI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SQLITE	MCP	144	106.14868927001953
+node	COSMOS_MCP	MCP	144	127.148681640625
+node	StatePersistence	root
+option	node	StatePersistence		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	StatePersistence		nodeSize.minimum	(171.421875, 0)
+option	node	StatePersistence		spacing.baseValue	24
+option	node	StatePersistence		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	StatePersistence		elk.spacing.edgeEdge	20
+option	node	StatePersistence		spacing.nodeNode	50
+option	node	StatePersistence		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	StatePersistence		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	StatePersistence		elk.layered.mergeEdges	false
+option	node	StatePersistence		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	StatePersistence		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	StatePersistence		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	StatePersistence		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	StatePersistence		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	StatePersistence		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	StatePersistence	0	Session State Persistence	163.421875	19
+node	SS	StatePersistence	152	66
+option	node	SS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MEM	StatePersistence	152	66
+node	COSMOS_STATE	StatePersistence	152	66
+node	AgentServiceLayer	root
+option	node	AgentServiceLayer		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AgentServiceLayer		nodeSize.minimum	(134.078125, 0)
+option	node	AgentServiceLayer		spacing.baseValue	24
+option	node	AgentServiceLayer		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AgentServiceLayer		elk.spacing.edgeEdge	20
+option	node	AgentServiceLayer		spacing.nodeNode	50
+option	node	AgentServiceLayer		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AgentServiceLayer		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AgentServiceLayer		elk.layered.mergeEdges	false
+option	node	AgentServiceLayer		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AgentServiceLayer		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AgentServiceLayer		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AgentServiceLayer		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AgentServiceLayer		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AgentServiceLayer		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AgentServiceLayer	0	Agent Service Layer	126.078125	19
+node	SINGLE	AgentServiceLayer	152	45
+option	node	SINGLE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	MAGENTIC	AgentServiceLayer	152	66
+option	node	MAGENTIC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	HANDOFF	AgentServiceLayer	152	66
+option	node	HANDOFF		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Backend	root
+option	node	Backend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Backend		nodeSize.minimum	(101.40625, 0)
+option	node	Backend		spacing.baseValue	24
+option	node	Backend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Backend		elk.spacing.edgeEdge	20
+option	node	Backend		spacing.nodeNode	50
+option	node	Backend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Backend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Backend		elk.layered.mergeEdges	false
+option	node	Backend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Backend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Backend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Backend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Backend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Backend		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Backend	0	Backend Layer	93.40625	19
+node	BE	Backend	152	87
+option	node	BE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Frontend	root
+option	node	Frontend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Frontend		nodeSize.minimum	(102.953125, 0)
+option	node	Frontend		spacing.baseValue	24
+option	node	Frontend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Frontend		elk.spacing.edgeEdge	20
+option	node	Frontend		spacing.nodeNode	50
+option	node	Frontend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Frontend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Frontend		elk.layered.mergeEdges	false
+option	node	Frontend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Frontend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Frontend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Frontend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Frontend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Frontend		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Frontend	0	Frontend Layer	94.953125	19
+node	REACT	Frontend	152	66
+option	node	REACT		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	STREAMLIT	Frontend	152	66
+option	node	STREAMLIT		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_REACT_BE_0	root	REACT	BE
+label	edge	L_REACT_BE_0	0		0	0
+option	edge-label	L_REACT_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_REACT_BE_0	0	edgeLabels.placement	CENTER
+edge	L_STREAMLIT_BE_0	root	STREAMLIT	BE
+label	edge	L_STREAMLIT_BE_0	0		0	0
+option	edge-label	L_STREAMLIT_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_STREAMLIT_BE_0	0	edgeLabels.placement	CENTER
+edge	L_BE_SINGLE_0	root	BE	SINGLE
+label	edge	L_BE_SINGLE_0	0		0	0
+option	edge-label	L_BE_SINGLE_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_SINGLE_0	0	edgeLabels.placement	CENTER
+edge	L_BE_MAGENTIC_0	root	BE	MAGENTIC
+label	edge	L_BE_MAGENTIC_0	0		0	0
+option	edge-label	L_BE_MAGENTIC_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_MAGENTIC_0	0	edgeLabels.placement	CENTER
+edge	L_BE_HANDOFF_0	root	BE	HANDOFF
+label	edge	L_BE_HANDOFF_0	0		0	0
+option	edge-label	L_BE_HANDOFF_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_HANDOFF_0	0	edgeLabels.placement	CENTER
+edge	L_SINGLE_MCPAPI_0	root	SINGLE	MCPAPI
+label	edge	L_SINGLE_MCPAPI_0	0		0	0
+option	edge-label	L_SINGLE_MCPAPI_0	0	edgeLabels.inline	true
+option	edge-label	L_SINGLE_MCPAPI_0	0	edgeLabels.placement	CENTER
+edge	L_MAGENTIC_MCPAPI_0	root	MAGENTIC	MCPAPI
+label	edge	L_MAGENTIC_MCPAPI_0	0		0	0
+option	edge-label	L_MAGENTIC_MCPAPI_0	0	edgeLabels.inline	true
+option	edge-label	L_MAGENTIC_MCPAPI_0	0	edgeLabels.placement	CENTER
+edge	L_HANDOFF_MCPAPI_0	root	HANDOFF	MCPAPI
+label	edge	L_HANDOFF_MCPAPI_0	0		0	0
+option	edge-label	L_HANDOFF_MCPAPI_0	0	edgeLabels.inline	true
+option	edge-label	L_HANDOFF_MCPAPI_0	0	edgeLabels.placement	CENTER
+edge	L_MCPAPI_SQLITE_0	root	MCPAPI	SQLITE
+label	edge	L_MCPAPI_SQLITE_0	0		0	0
+option	edge-label	L_MCPAPI_SQLITE_0	0	edgeLabels.inline	true
+option	edge-label	L_MCPAPI_SQLITE_0	0	edgeLabels.placement	CENTER
+edge	L_MCPAPI_COSMOS_MCP_0	root	MCPAPI	COSMOS_MCP
+label	edge	L_MCPAPI_COSMOS_MCP_0	0		0	0
+option	edge-label	L_MCPAPI_COSMOS_MCP_0	0	edgeLabels.inline	true
+option	edge-label	L_MCPAPI_COSMOS_MCP_0	0	edgeLabels.placement	CENTER
+edge	L_COSMOS_MCP_COSMOS_MCP_0	root	COSMOS_MCP	COSMOS_MCP
+label	edge	L_COSMOS_MCP_COSMOS_MCP_0	0	Vector Search	87.9375	21
+option	edge-label	L_COSMOS_MCP_COSMOS_MCP_0	0	edgeLabels.inline	true
+option	edge-label	L_COSMOS_MCP_COSMOS_MCP_0	0	edgeLabels.placement	CENTER
+edge	L_BE_SS_0	root	BE	SS
+label	edge	L_BE_SS_0	0		0	0
+option	edge-label	L_BE_SS_0	0	edgeLabels.inline	true
+option	edge-label	L_BE_SS_0	0	edgeLabels.placement	CENTER
+edge	L_SINGLE_SS_0	root	SINGLE	SS
+label	edge	L_SINGLE_SS_0	0		0	0
+option	edge-label	L_SINGLE_SS_0	0	edgeLabels.inline	true
+option	edge-label	L_SINGLE_SS_0	0	edgeLabels.placement	CENTER
+edge	L_MAGENTIC_SS_0	root	MAGENTIC	SS
+label	edge	L_MAGENTIC_SS_0	0		0	0
+option	edge-label	L_MAGENTIC_SS_0	0	edgeLabels.inline	true
+option	edge-label	L_MAGENTIC_SS_0	0	edgeLabels.placement	CENTER
+edge	L_HANDOFF_SS_0	root	HANDOFF	SS
+label	edge	L_HANDOFF_SS_0	0		0	0
+option	edge-label	L_HANDOFF_SS_0	0	edgeLabels.inline	true
+option	edge-label	L_HANDOFF_SS_0	0	edgeLabels.placement	CENTER
+edge	L_SS_MEM_0	root	SS	MEM
+label	edge	L_SS_MEM_0	0		0	0
+option	edge-label	L_SS_MEM_0	0	edgeLabels.inline	true
+option	edge-label	L_SS_MEM_0	0	edgeLabels.placement	CENTER
+edge	L_SS_COSMOS_STATE_0	root	SS	COSMOS_STATE
+label	edge	L_SS_COSMOS_STATE_0	0		0	0
+option	edge-label	L_SS_COSMOS_STATE_0	0	edgeLabels.inline	true
+option	edge-label	L_SS_COSMOS_STATE_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	954.3375	1044.148681640625
+place	MCP	root	12	707	488.3375	325.148681640625
+place-label	node	MCP	0	148.8484375	5	190.640625	19
+place	MCPAPI	MCP	168.16875000000002	48	152	66
+place	SQLITE	MCP	24	174	144	106.14868927001953
+place	COSMOS_MCP	MCP	320.3375	174	144	127.148681640625
+place	StatePersistence	root	540.3375	707	402	264
+place-label	node	StatePersistence	0	119.2890625	5	163.421875	19
+place	SS	StatePersistence	125	48	152	66
+place	MEM	StatePersistence	24	174	152	66
+place	COSMOS_STATE	StatePersistence	226	174	152	66
+place	AgentServiceLayer	root	44.595416666666665	449	604	138
+place-label	node	AgentServiceLayer	0	238.9609375	5	126.078125	19
+place	SINGLE	AgentServiceLayer	24	62	152	45
+place	MAGENTIC	AgentServiceLayer	226	48	152	66
+place	HANDOFF	AgentServiceLayer	428	48	152	66
+place	Backend	root	300.2110416666667	210	200	159
+place-label	node	Backend	0	53.296875	5	93.40625	19
+place	BE	Backend	24	48	152	87
+place	Frontend	root	192.69104166666668	12	402	138
+place-label	node	Frontend	0	153.5234375	5	94.953125	19
+place	REACT	Frontend	24	48	152	66
+place	STREAMLIT	Frontend	226	48	152	66
+route	L_REACT_BE_0	root	root
+section	L_REACT_BE_0	L_REACT_BE_0_s0	292.69104166666665,126	378.47770833333334,258	292.69104166666665,160 292.69104166666665,180 378.47770833333334,180 378.47770833333334,200	REACT	BE
+place-label	edge	L_REACT_BE_0	0	0	0	0	0
+route	L_STREAMLIT_BE_0	root	root
+section	L_STREAMLIT_BE_0	L_STREAMLIT_BE_0_s0	494.6910416666667,126	421.94437500000004,258	494.6910416666667,160 494.6910416666667,180 421.944375,180 421.94437500000004,200	STREAMLIT	BE
+place-label	edge	L_STREAMLIT_BE_0	0	0	0	0	0
+route	L_BE_SINGLE_0	root	root
+section	L_BE_SINGLE_0	L_BE_SINGLE_0_s0	361.0910416666667,345	144.59541666666667,511	361.0910416666667,379 361.0910416666667,399 144.59541666666667,399 144.59541666666667,439	BE	SINGLE
+place-label	edge	L_BE_SINGLE_0	0	0	0	0	0
+route	L_BE_MAGENTIC_0	root	root
+section	L_BE_MAGENTIC_0	L_BE_MAGENTIC_0_s0	387.17104166666667,345	346.59541666666667,497	387.17104166666667,379 387.17104166666667,419 346.59541666666667,419 346.59541666666667,439	BE	MAGENTIC
+place-label	edge	L_BE_MAGENTIC_0	0	0	0	0	0
+route	L_BE_HANDOFF_0	root	root
+section	L_BE_HANDOFF_0	L_BE_HANDOFF_0_s0	413.25104166666665,345	548.5954166666667,497	413.25104166666665,379 413.25104166666665,419 548.5954166666667,419 548.5954166666667,439	BE	HANDOFF
+place-label	edge	L_BE_HANDOFF_0	0	0	0	0	0
+route	L_SINGLE_MCPAPI_0	root	root
+section	L_SINGLE_MCPAPI_0	L_SINGLE_MCPAPI_0_s0	122.86208333333332,556	223.56875000000002,755	122.86208333333332,597 122.86208333333332,677 223.56875000000002,677 223.56875000000002,697	SINGLE	MCPAPI
+place-label	edge	L_SINGLE_MCPAPI_0	0	0	0	0	0
+route	L_MAGENTIC_MCPAPI_0	root	root
+section	L_MAGENTIC_MCPAPI_0	L_MAGENTIC_MCPAPI_0_s0	324.8620833333333,563	256.16875,755	324.8620833333333,597 324.8620833333333,617 256.16875000000005,617 256.16875000000005,697	MAGENTIC	MCPAPI
+place-label	edge	L_MAGENTIC_MCPAPI_0	0	0	0	0	0
+route	L_HANDOFF_MCPAPI_0	root	root
+section	L_HANDOFF_MCPAPI_0	L_HANDOFF_MCPAPI_0_s0	526.8620833333333,563	288.76875,755	526.8620833333333,597 526.8620833333333,677 288.76875,677 288.76875,697	HANDOFF	MCPAPI
+place-label	edge	L_HANDOFF_MCPAPI_0	0	0	0	0	0
+route	L_MCPAPI_SQLITE_0	root	MCP
+section	L_MCPAPI_SQLITE_0	L_MCPAPI_SQLITE_0_s0	222.43541666666667,114	96,174	222.43541666666667,144 96,144	MCPAPI	SQLITE
+place-label	edge	L_MCPAPI_SQLITE_0	0	0	0	0	0
+route	L_MCPAPI_COSMOS_MCP_0	root	MCP
+section	L_MCPAPI_COSMOS_MCP_0	L_MCPAPI_COSMOS_MCP_0_s0	265.90208333333334,114	392.3375,174	265.90208333333334,144 392.3375,144	MCPAPI	COSMOS_MCP
+place-label	edge	L_MCPAPI_COSMOS_MCP_0	0	0	0	0	0
+route	L_COSMOS_MCP_COSMOS_MCP_0	root	MCP
+section	L_COSMOS_MCP_COSMOS_MCP_0	L_COSMOS_MCP_COSMOS_MCP_0_s0	320.3375,220.38289388020831	320.3375,254.76578776041666	308.3375,220.38289388020831 308.3375,254.76578776041666	COSMOS_MCP	COSMOS_MCP
+place-label	edge	L_COSMOS_MCP_COSMOS_MCP_0	0	218	227.0743408203125	87.9375	21
+route	L_BE_SS_0	root	root
+section	L_BE_SS_0	L_BE_SS_0_s0	439.3310416666667,345	780.4575,755	439.3310416666667,379 439.3310416666667,399 774.8797916666667,399 774.8797916666667,518 774.8797916666667,617 780.4575,617 780.4575,697	BE	SS
+place-label	edge	L_BE_SS_0	0	0	0	0	0
+route	L_SINGLE_SS_0	root	root
+section	L_SINGLE_SS_0	L_SINGLE_SS_0_s0	166.32874999999996,556	702.2174999999999,755	166.32874999999996,597 166.32874999999996,657 702.2175,657 702.2174999999999,697	SINGLE	SS
+place-label	edge	L_SINGLE_SS_0	0	0	0	0	0
+route	L_MAGENTIC_SS_0	root	root
+section	L_MAGENTIC_SS_0	L_MAGENTIC_SS_0_s0	368.32874999999996,563	728.2974999999999,755	368.32874999999996,597 368.32874999999996,637 728.2975,637 728.2974999999999,697	MAGENTIC	SS
+place-label	edge	L_MAGENTIC_SS_0	0	0	0	0	0
+route	L_HANDOFF_SS_0	root	root
+section	L_HANDOFF_SS_0	L_HANDOFF_SS_0_s0	570.3287499999999,563	754.3774999999999,755	570.32875,597 570.32875,617 754.3774999999999,617 754.3774999999999,697	HANDOFF	SS
+place-label	edge	L_HANDOFF_SS_0	0	0	0	0	0
+route	L_SS_MEM_0	root	StatePersistence
+section	L_SS_MEM_0	L_SS_MEM_0_s0	179.26666666666665,114	99.99999999999999,174	179.26666666666665,144 99.99999999999999,144	SS	MEM
+place-label	edge	L_SS_MEM_0	0	0	0	0	0
+route	L_SS_COSMOS_STATE_0	root	StatePersistence
+section	L_SS_COSMOS_STATE_0	L_SS_COSMOS_STATE_0_s0	222.73333333333332,114	302,174	222.73333333333332,144 302,144	SS	COSMOS_STATE
+place-label	edge	L_SS_COSMOS_STATE_0	0	0	0	0	0

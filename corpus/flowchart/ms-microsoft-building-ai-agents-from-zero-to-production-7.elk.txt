@@ -1,0 +1,128 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0d6d9d2f2c56737c
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	A2A	root
+option	node	A2A		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	A2A		nodeSize.minimum	(206.453125, 0)
+option	node	A2A		spacing.baseValue	24
+option	node	A2A		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	A2A		elk.spacing.edgeEdge	20
+option	node	A2A		spacing.nodeNode	50
+option	node	A2A		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	A2A		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	A2A		elk.layered.mergeEdges	false
+option	node	A2A		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	A2A		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	A2A		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	A2A		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	A2A		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	A2A	0	Agente-para-Agente (esta lição)	198.453125	19
+node	O	A2A	152	66
+node	S1	A2A	152	108
+node	S2	A2A	152	87
+node	S3	A2A	152	66
+node	AC	A2A	144	85.14869689941406
+node	INPROC	root
+option	node	INPROC		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	INPROC		nodeSize.minimum	(235.21875, 0)
+option	node	INPROC		spacing.baseValue	24
+option	node	INPROC		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	INPROC		elk.spacing.edgeEdge	20
+option	node	INPROC		spacing.nodeNode	50
+option	node	INPROC		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	INPROC		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	INPROC		elk.layered.mergeEdges	false
+option	node	INPROC		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	INPROC		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	INPROC		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	INPROC		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	INPROC		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	INPROC	0	Orquestração em processo (Lição 2)	227.21875	19
+node	T	INPROC	152	45
+node	E	INPROC	152	66
+node	L	INPROC	152	45
+node	C	INPROC	152	45
+edge	L_T_E_0	root	T	E
+label	edge	L_T_E_0	0		0	0
+option	edge-label	L_T_E_0	0	edgeLabels.inline	true
+option	edge-label	L_T_E_0	0	edgeLabels.placement	CENTER
+edge	L_T_L_0	root	T	L
+label	edge	L_T_L_0	0		0	0
+option	edge-label	L_T_L_0	0	edgeLabels.inline	true
+option	edge-label	L_T_L_0	0	edgeLabels.placement	CENTER
+edge	L_L_C_0	root	L	C
+label	edge	L_L_C_0	0		0	0
+option	edge-label	L_L_C_0	0	edgeLabels.inline	true
+option	edge-label	L_L_C_0	0	edgeLabels.placement	CENTER
+edge	L_O_S1_0	root	O	S1
+label	edge	L_O_S1_0	0	Protocolo A2A	88.734375	21
+option	edge-label	L_O_S1_0	0	edgeLabels.inline	true
+option	edge-label	L_O_S1_0	0	edgeLabels.placement	CENTER
+edge	L_O_S2_0	root	O	S2
+label	edge	L_O_S2_0	0	Protocolo A2A	88.734375	21
+option	edge-label	L_O_S2_0	0	edgeLabels.inline	true
+option	edge-label	L_O_S2_0	0	edgeLabels.placement	CENTER
+edge	L_O_S3_0	root	O	S3
+label	edge	L_O_S3_0	0	Protocolo A2A	88.734375	21
+option	edge-label	L_O_S3_0	0	edgeLabels.inline	true
+option	edge-label	L_O_S3_0	0	edgeLabels.placement	CENTER
+edge	L_S1_AC_0	root	S1	AC
+label	edge	L_S1_AC_0	0	publishes	59.15625	21
+option	edge-label	L_S1_AC_0	0	edgeLabels.inline	true
+option	edge-label	L_S1_AC_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	799.890625	730
+place	A2A	root	12	12	775.890625	433
+place-label	node	A2A	0	288.71875	5	198.453125	19
+place	O	A2A	24	185	152	66
+place	S1	A2A	348.734375	301	152	108
+place	S2	A2A	348.734375	48	152	87
+place	S3	A2A	348.734375	185	152	66
+place	AC	A2A	607.890625	312.42565155029297	144	85.14869689941406
+place	INPROC	root	105.9453125	485	588	233
+place-label	node	INPROC	0	180.390625	5	227.21875	19
+place	T	INPROC	24	111.25	152	45
+place	E	INPROC	236	48	152	66
+place	L	INPROC	236	164	152	45
+place	C	INPROC	412	164	152	45
+route	L_T_E_0	root	INPROC
+section	L_T_E_0	L_T_E_0_s0	176,129.85	236,81	206,129.85 206,81	T	E
+place-label	edge	L_T_E_0	0	0	0	0	0
+route	L_T_L_0	root	INPROC
+section	L_T_L_0	L_T_L_0_s0	176,137.65	236,186.5	206,137.65 206,186.5	T	L
+place-label	edge	L_T_L_0	0	0	0	0	0
+route	L_L_C_0	root	INPROC
+section	L_L_C_0	L_L_C_0_s0	388,186.5	412,186.5		L	C
+place-label	edge	L_L_C_0	0	0	0	0	0
+route	L_O_S1_0	root	A2A
+section	L_O_S1_0	L_O_S1_0_s0	176,229.1	348.734375,355	206,229.1 206,355	O	S1
+place-label	edge	L_O_S1_0	0	236	344	88.734375	21
+route	L_O_S2_0	root	A2A
+section	L_O_S2_0	L_O_S2_0_s0	176,206.9	348.734375,91.5	206,206.9 206,91.5	O	S2
+place-label	edge	L_O_S2_0	0	236	80.5	88.734375	21
+route	L_O_S3_0	root	A2A
+section	L_O_S3_0	L_O_S3_0_s0	176,218	348.734375,218		O	S3
+place-label	edge	L_O_S3_0	0	236	207	88.734375	21
+route	L_S1_AC_0	root	A2A
+section	L_S1_AC_0	L_S1_AC_0_s0	500.734375,355	607.890625,355		S1	AC
+place-label	edge	L_S1_AC_0	0	524.734375	344	59.15625	21

@@ -1,0 +1,225 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5e1a65c0620b0233
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Reporter	root
+option	node	Reporter		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Reporter		nodeSize.minimum	(125.734375, 0)
+option	node	Reporter		spacing.baseValue	24
+option	node	Reporter		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Reporter		elk.spacing.edgeEdge	20
+option	node	Reporter		spacing.nodeNode	50
+option	node	Reporter		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Reporter		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Reporter		elk.layered.mergeEdges	false
+option	node	Reporter		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Reporter		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Reporter		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Reporter		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Reporter		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Reporter		elk.algorithm	elk.layered
+option	node	Reporter		elk.direction	RIGHT
+option	node	Reporter		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	Reporter	0	Start-WARAReport	117.734375	19
+node	R1	Reporter	152	45
+node	R2	Reporter	152	45
+node	R3	Reporter	152	45
+node	R4	Reporter	152	45
+node	ROut	Reporter	152	66
+node	Analyzer	root
+option	node	Analyzer		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Analyzer		nodeSize.minimum	(138.1875, 0)
+option	node	Analyzer		spacing.baseValue	24
+option	node	Analyzer		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Analyzer		elk.spacing.edgeEdge	20
+option	node	Analyzer		spacing.nodeNode	50
+option	node	Analyzer		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Analyzer		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Analyzer		elk.layered.mergeEdges	false
+option	node	Analyzer		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Analyzer		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Analyzer		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Analyzer		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Analyzer		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Analyzer		elk.algorithm	elk.layered
+option	node	Analyzer		elk.direction	RIGHT
+option	node	Analyzer		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	Analyzer	0	Start-WARAAnalyzer	130.1875	19
+node	A1	Analyzer	152	45
+node	A2	Analyzer	152	66
+node	A3	Analyzer	152	45
+node	A4	Analyzer	152	45
+node	AOut	Analyzer	152	45
+node	Collector	root
+option	node	Collector		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Collector		nodeSize.minimum	(138.953125, 0)
+option	node	Collector		spacing.baseValue	24
+option	node	Collector		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Collector		elk.spacing.edgeEdge	20
+option	node	Collector		spacing.nodeNode	50
+option	node	Collector		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Collector		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Collector		elk.layered.mergeEdges	false
+option	node	Collector		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Collector		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Collector		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Collector		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Collector		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Collector		elk.algorithm	elk.layered
+option	node	Collector		elk.direction	RIGHT
+option	node	Collector		elk.hierarchyHandling	SEPARATE_CHILDREN
+label	node	Collector	0	Start-WARACollector	130.953125	19
+node	C1	Collector	152	45
+node	C2	Collector	152	45
+node	C3	Collector	152	45
+node	C4	Collector	152	66
+node	C5	Collector	152	66
+node	COut	Collector	152	45
+edge	L_C1_C2_0	root	C1	C2
+label	edge	L_C1_C2_0	0		0	0
+option	edge-label	L_C1_C2_0	0	edgeLabels.inline	true
+option	edge-label	L_C1_C2_0	0	edgeLabels.placement	CENTER
+edge	L_C2_C3_0	root	C2	C3
+label	edge	L_C2_C3_0	0		0	0
+option	edge-label	L_C2_C3_0	0	edgeLabels.inline	true
+option	edge-label	L_C2_C3_0	0	edgeLabels.placement	CENTER
+edge	L_C3_C4_0	root	C3	C4
+label	edge	L_C3_C4_0	0		0	0
+option	edge-label	L_C3_C4_0	0	edgeLabels.inline	true
+option	edge-label	L_C3_C4_0	0	edgeLabels.placement	CENTER
+edge	L_C4_C5_0	root	C4	C5
+label	edge	L_C4_C5_0	0		0	0
+option	edge-label	L_C4_C5_0	0	edgeLabels.inline	true
+option	edge-label	L_C4_C5_0	0	edgeLabels.placement	CENTER
+edge	L_C5_COut_0	root	C5	COut
+label	edge	L_C5_COut_0	0		0	0
+option	edge-label	L_C5_COut_0	0	edgeLabels.inline	true
+option	edge-label	L_C5_COut_0	0	edgeLabels.placement	CENTER
+edge	L_A1_A2_0	root	A1	A2
+label	edge	L_A1_A2_0	0		0	0
+option	edge-label	L_A1_A2_0	0	edgeLabels.inline	true
+option	edge-label	L_A1_A2_0	0	edgeLabels.placement	CENTER
+edge	L_A2_A3_0	root	A2	A3
+label	edge	L_A2_A3_0	0		0	0
+option	edge-label	L_A2_A3_0	0	edgeLabels.inline	true
+option	edge-label	L_A2_A3_0	0	edgeLabels.placement	CENTER
+edge	L_A3_A4_0	root	A3	A4
+label	edge	L_A3_A4_0	0		0	0
+option	edge-label	L_A3_A4_0	0	edgeLabels.inline	true
+option	edge-label	L_A3_A4_0	0	edgeLabels.placement	CENTER
+edge	L_A4_AOut_0	root	A4	AOut
+label	edge	L_A4_AOut_0	0		0	0
+option	edge-label	L_A4_AOut_0	0	edgeLabels.inline	true
+option	edge-label	L_A4_AOut_0	0	edgeLabels.placement	CENTER
+edge	L_R1_R2_0	root	R1	R2
+label	edge	L_R1_R2_0	0		0	0
+option	edge-label	L_R1_R2_0	0	edgeLabels.inline	true
+option	edge-label	L_R1_R2_0	0	edgeLabels.placement	CENTER
+edge	L_R2_R3_0	root	R2	R3
+label	edge	L_R2_R3_0	0		0	0
+option	edge-label	L_R2_R3_0	0	edgeLabels.inline	true
+option	edge-label	L_R2_R3_0	0	edgeLabels.placement	CENTER
+edge	L_R3_R4_0	root	R3	R4
+label	edge	L_R3_R4_0	0		0	0
+option	edge-label	L_R3_R4_0	0	edgeLabels.inline	true
+option	edge-label	L_R3_R4_0	0	edgeLabels.placement	CENTER
+edge	L_R4_ROut_0	root	R4	ROut
+label	edge	L_R4_ROut_0	0		0	0
+option	edge-label	L_R4_ROut_0	0	edgeLabels.inline	true
+option	edge-label	L_R4_ROut_0	0	edgeLabels.placement	CENTER
+edge	L_Collector_Analyzer_0	root	Collector	Analyzer
+label	edge	L_Collector_Analyzer_0	0		0	0
+option	edge-label	L_Collector_Analyzer_0	0	edgeLabels.inline	true
+option	edge-label	L_Collector_Analyzer_0	0	edgeLabels.placement	CENTER
+edge	L_Analyzer_Reporter_0	root	Analyzer	Reporter
+label	edge	L_Analyzer_Reporter_0	0		0	0
+option	edge-label	L_Analyzer_Reporter_0	0	edgeLabels.inline	true
+option	edge-label	L_Analyzer_Reporter_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1104	518
+place	Reporter	root	100	368	904	138
+place-label	node	Reporter	0	393.1328125	5	117.734375	19
+place	R1	Reporter	24	58.5	152	45
+place	R2	Reporter	200	58.5	152	45
+place	R3	Reporter	376	58.5	152	45
+place	R4	Reporter	552	58.5	152	45
+place	ROut	Reporter	728	48	152	66
+place	Analyzer	root	100	190	904	138
+place-label	node	Analyzer	0	386.90625	5	130.1875	19
+place	A1	Analyzer	24	58.5	152	45
+place	A2	Analyzer	200	48	152	66
+place	A3	Analyzer	376	58.5	152	45
+place	A4	Analyzer	552	58.5	152	45
+place	AOut	Analyzer	728	58.5	152	45
+place	Collector	root	12	12	1080	138
+place-label	node	Collector	0	474.5234375	5	130.953125	19
+place	C1	Collector	24	58.5	152	45
+place	C2	Collector	200	58.5	152	45
+place	C3	Collector	376	58.5	152	45
+place	C4	Collector	552	48	152	66
+place	C5	Collector	728	48	152	66
+place	COut	Collector	904	58.5	152	45
+route	L_C1_C2_0	root	Collector
+section	L_C1_C2_0	L_C1_C2_0_s0	176,81	200,81		C1	C2
+place-label	edge	L_C1_C2_0	0	0	0	0	0
+route	L_C2_C3_0	root	Collector
+section	L_C2_C3_0	L_C2_C3_0_s0	352,81	376,81		C2	C3
+place-label	edge	L_C2_C3_0	0	0	0	0	0
+route	L_C3_C4_0	root	Collector
+section	L_C3_C4_0	L_C3_C4_0_s0	528,81	552,81		C3	C4
+place-label	edge	L_C3_C4_0	0	0	0	0	0
+route	L_C4_C5_0	root	Collector
+section	L_C4_C5_0	L_C4_C5_0_s0	704,81	728,81		C4	C5
+place-label	edge	L_C4_C5_0	0	0	0	0	0
+route	L_C5_COut_0	root	Collector
+section	L_C5_COut_0	L_C5_COut_0_s0	880,81	904,81		C5	COut
+place-label	edge	L_C5_COut_0	0	0	0	0	0
+route	L_A1_A2_0	root	Analyzer
+section	L_A1_A2_0	L_A1_A2_0_s0	176,81	200,81		A1	A2
+place-label	edge	L_A1_A2_0	0	0	0	0	0
+route	L_A2_A3_0	root	Analyzer
+section	L_A2_A3_0	L_A2_A3_0_s0	352,81	376,81		A2	A3
+place-label	edge	L_A2_A3_0	0	0	0	0	0
+route	L_A3_A4_0	root	Analyzer
+section	L_A3_A4_0	L_A3_A4_0_s0	528,81	552,81		A3	A4
+place-label	edge	L_A3_A4_0	0	0	0	0	0
+route	L_A4_AOut_0	root	Analyzer
+section	L_A4_AOut_0	L_A4_AOut_0_s0	704,81	728,81		A4	AOut
+place-label	edge	L_A4_AOut_0	0	0	0	0	0
+route	L_R1_R2_0	root	Reporter
+section	L_R1_R2_0	L_R1_R2_0_s0	176,81	200,81		R1	R2
+place-label	edge	L_R1_R2_0	0	0	0	0	0
+route	L_R2_R3_0	root	Reporter
+section	L_R2_R3_0	L_R2_R3_0_s0	352,81	376,81		R2	R3
+place-label	edge	L_R2_R3_0	0	0	0	0	0
+route	L_R3_R4_0	root	Reporter
+section	L_R3_R4_0	L_R3_R4_0_s0	528,81	552,81		R3	R4
+place-label	edge	L_R3_R4_0	0	0	0	0	0
+route	L_R4_ROut_0	root	Reporter
+section	L_R4_ROut_0	L_R4_ROut_0_s0	704,81	728,81		R4	ROut
+place-label	edge	L_R4_ROut_0	0	0	0	0	0
+route	L_Collector_Analyzer_0	root	root
+section	L_Collector_Analyzer_0	L_Collector_Analyzer_0_s0	552,150	552,190		Collector	Analyzer
+place-label	edge	L_Collector_Analyzer_0	0	0	0	0	0
+route	L_Analyzer_Reporter_0	root	root
+section	L_Analyzer_Reporter_0	L_Analyzer_Reporter_0_s0	552,328	552,368		Analyzer	Reporter
+place-label	edge	L_Analyzer_Reporter_0	0	0	0	0	0

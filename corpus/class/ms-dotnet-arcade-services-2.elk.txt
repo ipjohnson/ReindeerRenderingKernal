@@ -1,0 +1,99 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6befb546b0655a20
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	IGitRepo	root	209.625	198
+node	ILocalLibGit2Client	root	224.7734375	219
+node	ILocalGitClient	root	243.8359375	219
+node	LocalLibGit2Client	root	182.375	135
+node	LocalGitClient	root	214.640625	135
+node	IRemoteGitRepo	root	248.5	198
+node	IGitRepoCloner	root	229.4296875	156
+node	AzureDevOpsClient	root	206.8671875	135
+node	GitHubClient	root	184.2890625	135
+edge	id_IGitRepo_ILocalLibGit2Client_1	root	IGitRepo	ILocalLibGit2Client
+label	edge	id_IGitRepo_ILocalLibGit2Client_1	0		0	0
+option	edge-label	id_IGitRepo_ILocalLibGit2Client_1	0	edgeLabels.inline	true
+option	edge-label	id_IGitRepo_ILocalLibGit2Client_1	0	edgeLabels.placement	CENTER
+edge	id_ILocalGitClient_LocalLibGit2Client_2	root	ILocalGitClient	LocalLibGit2Client
+label	edge	id_ILocalGitClient_LocalLibGit2Client_2	0		0	0
+option	edge-label	id_ILocalGitClient_LocalLibGit2Client_2	0	edgeLabels.inline	true
+option	edge-label	id_ILocalGitClient_LocalLibGit2Client_2	0	edgeLabels.placement	CENTER
+edge	id_ILocalLibGit2Client_LocalLibGit2Client_3	root	ILocalLibGit2Client	LocalLibGit2Client
+label	edge	id_ILocalLibGit2Client_LocalLibGit2Client_3	0		0	0
+option	edge-label	id_ILocalLibGit2Client_LocalLibGit2Client_3	0	edgeLabels.inline	true
+option	edge-label	id_ILocalLibGit2Client_LocalLibGit2Client_3	0	edgeLabels.placement	CENTER
+edge	id_ILocalGitClient_LocalGitClient_4	root	ILocalGitClient	LocalGitClient
+label	edge	id_ILocalGitClient_LocalGitClient_4	0		0	0
+option	edge-label	id_ILocalGitClient_LocalGitClient_4	0	edgeLabels.inline	true
+option	edge-label	id_ILocalGitClient_LocalGitClient_4	0	edgeLabels.placement	CENTER
+edge	id_IGitRepo_IRemoteGitRepo_5	root	IGitRepo	IRemoteGitRepo
+label	edge	id_IGitRepo_IRemoteGitRepo_5	0		0	0
+option	edge-label	id_IGitRepo_IRemoteGitRepo_5	0	edgeLabels.inline	true
+option	edge-label	id_IGitRepo_IRemoteGitRepo_5	0	edgeLabels.placement	CENTER
+edge	id_IGitRepoCloner_IRemoteGitRepo_6	root	IGitRepoCloner	IRemoteGitRepo
+label	edge	id_IGitRepoCloner_IRemoteGitRepo_6	0		0	0
+option	edge-label	id_IGitRepoCloner_IRemoteGitRepo_6	0	edgeLabels.inline	true
+option	edge-label	id_IGitRepoCloner_IRemoteGitRepo_6	0	edgeLabels.placement	CENTER
+edge	id_IRemoteGitRepo_AzureDevOpsClient_7	root	IRemoteGitRepo	AzureDevOpsClient
+label	edge	id_IRemoteGitRepo_AzureDevOpsClient_7	0		0	0
+option	edge-label	id_IRemoteGitRepo_AzureDevOpsClient_7	0	edgeLabels.inline	true
+option	edge-label	id_IRemoteGitRepo_AzureDevOpsClient_7	0	edgeLabels.placement	CENTER
+edge	id_IRemoteGitRepo_GitHubClient_8	root	IRemoteGitRepo	GitHubClient
+label	edge	id_IRemoteGitRepo_GitHubClient_8	0		0	0
+option	edge-label	id_IRemoteGitRepo_GitHubClient_8	0	edgeLabels.inline	true
+option	edge-label	id_IRemoteGitRepo_GitHubClient_8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1026.4739583333333	656
+place	IGitRepo	root	51.17838541666664	12	209.625	198
+place	ILocalLibGit2Client	root	12	250	224.7734375	219
+place	ILocalGitClient	root	276.7734375	250	243.8359375	219
+place	LocalLibGit2Client	root	60.26171875	509	182.375	135
+place	LocalGitClient	root	328.6770833333333	509	214.640625	135
+place	IRemoteGitRepo	root	680.2903645833333	260.5	248.5	198
+place	IGitRepoCloner	root	727.9088541666665	54	229.4296875	156
+place	AzureDevOpsClient	root	583.3177083333333	509	206.8671875	135
+place	GitHubClient	root	830.1848958333333	509	184.2890625	135
+route	id_IGitRepo_ILocalLibGit2Client_1	root	root
+section	id_IGitRepo_ILocalLibGit2Client_1	id_IGitRepo_ILocalLibGit2Client_1_s0	124.38671874999999,210	124.38671875,250		IGitRepo	ILocalLibGit2Client
+place-label	edge	id_IGitRepo_ILocalLibGit2Client_1	0	0	0	0	0
+route	id_ILocalGitClient_LocalLibGit2Client_2	root	root
+section	id_ILocalGitClient_LocalLibGit2Client_2	id_ILocalGitClient_LocalLibGit2Client_2_s0	361.38541666666663,469	178.51171875,509	361.38541666666663,489 178.51171875,489	ILocalGitClient	LocalLibGit2Client
+place-label	edge	id_ILocalGitClient_LocalLibGit2Client_2	0	0	0	0	0
+route	id_ILocalLibGit2Client_LocalLibGit2Client_3	root	root
+section	id_ILocalLibGit2Client_LocalLibGit2Client_3	id_ILocalLibGit2Client_LocalLibGit2Client_3_s0	124.38671875,469	124.38671875,509		ILocalLibGit2Client	LocalLibGit2Client
+place-label	edge	id_ILocalLibGit2Client_LocalLibGit2Client_3	0	0	0	0	0
+route	id_ILocalGitClient_LocalGitClient_4	root	root
+section	id_ILocalGitClient_LocalGitClient_4	id_ILocalGitClient_LocalGitClient_4_s0	435.9973958333333,469	435.9973958333333,509		ILocalGitClient	LocalGitClient
+place-label	edge	id_ILocalGitClient_LocalGitClient_4	0	0	0	0	0
+route	id_IGitRepo_IRemoteGitRepo_5	root	root
+section	id_IGitRepo_IRemoteGitRepo_5	id_IGitRepo_IRemoteGitRepo_5_s0	187.59505208333331,210	766.4570312499999,260.5	187.59505208333331,230 766.4570312499999,230	IGitRepo	IRemoteGitRepo
+place-label	edge	id_IGitRepo_IRemoteGitRepo_5	0	0	0	0	0
+route	id_IGitRepoCloner_IRemoteGitRepo_6	root	root
+section	id_IGitRepoCloner_IRemoteGitRepo_6	id_IGitRepoCloner_IRemoteGitRepo_6_s0	842.6236979166665,210	842.6236979166665,260.5		IGitRepoCloner	IRemoteGitRepo
+place-label	edge	id_IGitRepoCloner_IRemoteGitRepo_6	0	0	0	0	0
+route	id_IRemoteGitRepo_AzureDevOpsClient_7	root	root
+section	id_IRemoteGitRepo_AzureDevOpsClient_7	id_IRemoteGitRepo_AzureDevOpsClient_7_s0	766.4570312499999,458.5	686.7513020833333,509	766.4570312499999,489 686.7513020833333,489	IRemoteGitRepo	AzureDevOpsClient
+place-label	edge	id_IRemoteGitRepo_AzureDevOpsClient_7	0	0	0	0	0
+route	id_IRemoteGitRepo_GitHubClient_8	root	root
+section	id_IRemoteGitRepo_GitHubClient_8	id_IRemoteGitRepo_GitHubClient_8_s0	842.6236979166665,458.5	922.3294270833333,509	842.6236979166665,489 922.3294270833333,489	IRemoteGitRepo	GitHubClient
+place-label	edge	id_IRemoteGitRepo_GitHubClient_8	0	0	0	0	0

@@ -1,0 +1,143 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 9a63a9403706c723
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Replay	root
+option	node	Replay		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Replay		nodeSize.minimum	(148.828125, 0)
+option	node	Replay		spacing.baseValue	24
+option	node	Replay		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Replay		elk.spacing.edgeEdge	20
+option	node	Replay		spacing.nodeNode	50
+option	node	Replay		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Replay		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Replay		elk.layered.mergeEdges	false
+option	node	Replay		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Replay		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Replay		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Replay		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Replay		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Replay		elk.algorithm	elk.layered
+option	node	Replay		elk.direction	RIGHT
+option	node	Replay		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Replay	0	Replay (AofProcessor)	140.828125	19
+node	F	Replay	152	45
+option	node	F		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	G	Replay	277.171875	66
+node	H	Replay	165.859375	87
+node	I	Replay	152	66
+node	Write	root
+option	node	Write		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Write		nodeSize.minimum	(119.78125, 0)
+option	node	Write		spacing.baseValue	24
+option	node	Write		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Write		elk.spacing.edgeEdge	20
+option	node	Write		spacing.nodeNode	50
+option	node	Write		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Write		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Write		elk.layered.mergeEdges	false
+option	node	Write		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Write		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Write		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Write		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Write		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Write		elk.algorithm	elk.layered
+option	node	Write		elk.direction	RIGHT
+option	node	Write		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Write	0	Write (GarnetLog)	111.78125	19
+node	A	Write	188.453125	66
+node	B	Write	186.859375	66
+node	C	Write	175.1875	45
+node	D	Write	152	129
+node	E	Write	144	85.14869689941406
+option	node	E		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_C_0	root	B	C
+label	edge	L_B_C_0	0	drains as it fills	91.8125	21
+option	edge-label	L_B_C_0	0	edgeLabels.inline	true
+option	edge-label	L_B_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_D_0	root	C	D
+label	edge	L_C_D_0	0		0	0
+option	edge-label	L_C_D_0	0	edgeLabels.inline	true
+option	edge-label	L_C_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_E_0	root	D	E
+label	edge	L_D_E_0	0	page-tail packing	105.859375	21
+option	edge-label	L_D_E_0	0	edgeLabels.inline	true
+option	edge-label	L_D_E_0	0	edgeLabels.placement	CENTER
+edge	L_F_G_0	root	F	G
+label	edge	L_F_G_0	0		0	0
+option	edge-label	L_F_G_0	0	edgeLabels.inline	true
+option	edge-label	L_F_G_0	0	edgeLabels.placement	CENTER
+edge	L_G_H_0	root	G	H
+label	edge	L_G_H_0	0	record complete	100.390625	21
+option	edge-label	L_G_H_0	0	edgeLabels.inline	true
+option	edge-label	L_G_H_0	0	edgeLabels.placement	CENTER
+edge	L_H_I_0	root	H	I
+label	edge	L_H_I_0	0		0	0
+option	edge-label	L_H_I_0	0	edgeLabels.inline	true
+option	edge-label	L_H_I_0	0	edgeLabels.placement	CENTER
+edge	L_E_F_0	root	E	F
+label	edge	L_E_F_0	0		0	0
+option	edge-label	L_E_F_0	0	edgeLabels.inline	true
+option	edge-label	L_E_F_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	349.171875	1186.148696899414
+place	Replay	root	12	721.1486968994141	325.171875	453
+place-label	node	Replay	0	92.171875	5	140.828125	19
+place	F	Replay	86.58593750000001	48	152	45
+place	G	Replay	24	117	277.171875	66
+place	H	Replay	79.65625000000001	252	165.859375	87
+place	I	Replay	86.58593750000001	363	152	66
+place	Write	root	56.359375000000014	12	236.453125	649.1486968994141
+place-label	node	Write	0	62.3359375	5	111.78125	19
+place	A	Write	24	48	188.453125	66
+place	B	Write	24.796875	138	186.859375	66
+place	C	Write	30.6328125	273	175.1875	45
+place	D	Write	42.2265625	342	152	129
+place	E	Write	46.226562499999986	540	144	85.14869689941406
+route	L_A_B_0	root	Write
+section	L_A_B_0	L_A_B_0_s0	118.22656249999999,114	118.22656249999999,138		A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_B_C_0	root	Write
+section	L_B_C_0	L_B_C_0_s0	118.22656249999999,204	118.22656249999999,273		B	C
+place-label	edge	L_B_C_0	0	72.22656249999999	228	91.8125	21
+route	L_C_D_0	root	Write
+section	L_C_D_0	L_C_D_0_s0	118.22656249999999,318	118.22656249999999,342		C	D
+place-label	edge	L_C_D_0	0	0	0	0	0
+route	L_D_E_0	root	Write
+section	L_D_E_0	L_D_E_0_s0	118.22656249999999,471	118.22656249999999,540		D	E
+place-label	edge	L_D_E_0	0	65.22656249999999	495	105.859375	21
+route	L_F_G_0	root	Replay
+section	L_F_G_0	L_F_G_0_s0	162.5859375,93	162.5859375,117		F	G
+place-label	edge	L_F_G_0	0	0	0	0	0
+route	L_G_H_0	root	Replay
+section	L_G_H_0	L_G_H_0_s0	162.5859375,183	162.5859375,252		G	H
+place-label	edge	L_G_H_0	0	112.0859375	207	100.390625	21
+route	L_H_I_0	root	Replay
+section	L_H_I_0	L_H_I_0_s0	162.5859375,339	162.5859375,363		H	I
+place-label	edge	L_H_I_0	0	0	0	0	0
+route	L_E_F_0	root	root
+section	L_E_F_0	L_E_F_0_s0	174.5859375,637.1486968994141	174.5859375,769.1486968994141	174.5859375,671.1486968994141 174.5859375,711.1486968994141	E	F
+place-label	edge	L_E_F_0	0	0	0	0	0

@@ -1,0 +1,159 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a0efc1710fdadf28
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Workspace	root
+option	node	Workspace		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Workspace		nodeSize.minimum	(77.78125, 0)
+option	node	Workspace		spacing.baseValue	24
+option	node	Workspace		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Workspace		elk.spacing.edgeEdge	20
+option	node	Workspace		spacing.nodeNode	50
+option	node	Workspace		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Workspace		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Workspace		elk.layered.mergeEdges	false
+option	node	Workspace		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Workspace		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Workspace		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Workspace		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Workspace		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Workspace		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Workspace	0	Workspace	69.78125	19
+node	E1	Workspace	150	72
+option	node	E1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	E2	Workspace	150	72
+node	B1	Workspace	150	51
+option	node	B1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	B2	Workspace	150	51
+node	A	Workspace	150	51
+node	OnWorkspaceUpdateAsync	Workspace	203.71875	45
+node	Slice	root
+option	node	Slice		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Slice		nodeSize.minimum	(38.359375, 0)
+option	node	Slice		spacing.baseValue	24
+option	node	Slice		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Slice		elk.spacing.edgeEdge	20
+option	node	Slice		spacing.nodeNode	50
+option	node	Slice		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Slice		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Slice		elk.layered.mergeEdges	false
+option	node	Slice		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Slice		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Slice		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Slice		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Slice		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Slice		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Slice	0	Slice	30.359375	19
+node	ActiveConfiguredProjectSource	Slice	226.546875	45
+option	node	ActiveConfiguredProjectSource		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ProjectRuleSource	Slice	152	45
+option	node	ProjectRuleSource		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	SourceItemsRuleSource	Slice	183.75	45
+option	node	SourceItemsRuleSource		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	ProjectBuildRuleSource	Slice	179.859375	45
+option	node	ProjectBuildRuleSource		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_ProjectRuleSource_E1_0	root	ProjectRuleSource	E1
+label	edge	L_ProjectRuleSource_E1_0	0		0	0
+option	edge-label	L_ProjectRuleSource_E1_0	0	edgeLabels.inline	true
+option	edge-label	L_ProjectRuleSource_E1_0	0	edgeLabels.placement	CENTER
+edge	L_SourceItemsRuleSource_E1_0	root	SourceItemsRuleSource	E1
+label	edge	L_SourceItemsRuleSource_E1_0	0		0	0
+option	edge-label	L_SourceItemsRuleSource_E1_0	0	edgeLabels.inline	true
+option	edge-label	L_SourceItemsRuleSource_E1_0	0	edgeLabels.placement	CENTER
+edge	L_ActiveConfiguredProjectSource_E1_0	root	ActiveConfiguredProjectSource	E1
+label	edge	L_ActiveConfiguredProjectSource_E1_0	0		0	0
+option	edge-label	L_ActiveConfiguredProjectSource_E1_0	0	edgeLabels.inline	true
+option	edge-label	L_ActiveConfiguredProjectSource_E1_0	0	edgeLabels.placement	CENTER
+edge	L_ActiveConfiguredProjectSource_B1_0	root	ActiveConfiguredProjectSource	B1
+label	edge	L_ActiveConfiguredProjectSource_B1_0	0		0	0
+option	edge-label	L_ActiveConfiguredProjectSource_B1_0	0	edgeLabels.inline	true
+option	edge-label	L_ActiveConfiguredProjectSource_B1_0	0	edgeLabels.placement	CENTER
+edge	L_ProjectBuildRuleSource_B1_0	root	ProjectBuildRuleSource	B1
+label	edge	L_ProjectBuildRuleSource_B1_0	0		0	0
+option	edge-label	L_ProjectBuildRuleSource_B1_0	0	edgeLabels.inline	true
+option	edge-label	L_ProjectBuildRuleSource_B1_0	0	edgeLabels.placement	CENTER
+edge	L_E1_E2_0	root	E1	E2
+label	edge	L_E1_E2_0	0		0	0
+option	edge-label	L_E1_E2_0	0	edgeLabels.inline	true
+option	edge-label	L_E1_E2_0	0	edgeLabels.placement	CENTER
+edge	L_B1_B2_0	root	B1	B2
+label	edge	L_B1_B2_0	0		0	0
+option	edge-label	L_B1_B2_0	0	edgeLabels.inline	true
+option	edge-label	L_B1_B2_0	0	edgeLabels.placement	CENTER
+edge	L_E2_A_0	root	E2	A
+label	edge	L_E2_A_0	0		0	0
+option	edge-label	L_E2_A_0	0	edgeLabels.inline	true
+option	edge-label	L_E2_A_0	0	edgeLabels.placement	CENTER
+edge	L_B2_A_0	root	B2	A
+label	edge	L_B2_A_0	0		0	0
+option	edge-label	L_B2_A_0	0	edgeLabels.inline	true
+option	edge-label	L_B2_A_0	0	edgeLabels.placement	CENTER
+edge	L_A_OnWorkspaceUpdateAsync_0	root	A	OnWorkspaceUpdateAsync
+label	edge	L_A_OnWorkspaceUpdateAsync_0	0		0	0
+option	edge-label	L_A_OnWorkspaceUpdateAsync_0	0	edgeLabels.inline	true
+option	edge-label	L_A_OnWorkspaceUpdateAsync_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1308.265625	426
+place	Workspace	root	426.546875	92.00000000000001	869.71875	245
+place-label	node	Workspace	0	399.96875	5	69.78125	19
+place	E1	Workspace	84	149	150	72
+place	E2	Workspace	258	149	150	72
+place	B1	Workspace	84	48	150	51
+place	B2	Workspace	258	48	150	51
+place	A	Workspace	468	103.75	150	51
+place	OnWorkspaceUpdateAsync	Workspace	642	106.75	203.71875	45
+place	Slice	root	12	12	334.546875	402
+place-label	node	Slice	0	152.09375	5	30.359375	19
+place	ActiveConfiguredProjectSource	Slice	24	143	226.546875	45
+place	ProjectRuleSource	Slice	98.546875	333	152	45
+place	SourceItemsRuleSource	Slice	66.796875	238	183.75	45
+place	ProjectBuildRuleSource	Slice	70.6875	48	179.859375	45
+route	L_ProjectRuleSource_E1_0	root	root
+section	L_ProjectRuleSource_E1_0	L_ProjectRuleSource_E1_0_s0	262.546875,367.5	510.546875,289.6	356.546875,367.5 376.546875,367.5 376.546875,289.6 416.546875,289.6	ProjectRuleSource	E1
+place-label	edge	L_ProjectRuleSource_E1_0	0	0	0	0	0
+route	L_SourceItemsRuleSource_E1_0	root	root
+section	L_SourceItemsRuleSource_E1_0	L_SourceItemsRuleSource_E1_0_s0	262.546875,272.5	510.546875,277	356.546875,272.5 376.546875,272.5 376.546875,277 416.546875,277	SourceItemsRuleSource	E1
+place-label	edge	L_SourceItemsRuleSource_E1_0	0	0	0	0	0
+route	L_ActiveConfiguredProjectSource_E1_0	root	root
+section	L_ActiveConfiguredProjectSource_E1_0	L_ActiveConfiguredProjectSource_E1_0_s0	262.546875,181.4	510.546875,264.4	292.546875,181.4 292.546875,183.5 356.546875,183.5 396.546875,183.5 396.546875,264.40000000000003 416.546875,264.4	ActiveConfiguredProjectSource	E1
+place-label	edge	L_ActiveConfiguredProjectSource_E1_0	0	0	0	0	0
+route	L_ActiveConfiguredProjectSource_B1_0	root	root
+section	L_ActiveConfiguredProjectSource_B1_0	L_ActiveConfiguredProjectSource_B1_0_s0	262.546875,173.6	510.546875,170.4	292.546875,173.6 292.546875,171.5 356.546875,171.5 416.546875,171.5 480.546875,171.5 480.546875,170.4	ActiveConfiguredProjectSource	B1
+place-label	edge	L_ActiveConfiguredProjectSource_B1_0	0	0	0	0	0
+route	L_ProjectBuildRuleSource_B1_0	root	root
+section	L_ProjectBuildRuleSource_B1_0	L_ProjectBuildRuleSource_B1_0_s0	262.546875,82.5	510.546875,160.6	356.546875,82.5 376.546875,82.5 376.546875,159.5 416.546875,159.5 480.546875,159.5 480.546875,160.6	ProjectBuildRuleSource	B1
+place-label	edge	L_ProjectBuildRuleSource_B1_0	0	0	0	0	0
+route	L_E1_E2_0	root	Workspace
+section	L_E1_E2_0	L_E1_E2_0_s0	234,185	258,185		E1	E2
+place-label	edge	L_E1_E2_0	0	0	0	0	0
+route	L_B1_B2_0	root	Workspace
+section	L_B1_B2_0	L_B1_B2_0_s0	234,73.5	258,73.5		B1	B2
+place-label	edge	L_B1_B2_0	0	0	0	0	0
+route	L_E2_A_0	root	Workspace
+section	L_E2_A_0	L_E2_A_0_s0	408,185	468,134.15	438,185 438,134.15	E2	A
+place-label	edge	L_E2_A_0	0	0	0	0	0
+route	L_B2_A_0	root	Workspace
+section	L_B2_A_0	L_B2_A_0_s0	408,73.5	468,124.35	438,73.5 438,124.35	B2	A
+place-label	edge	L_B2_A_0	0	0	0	0	0
+route	L_A_OnWorkspaceUpdateAsync_0	root	Workspace
+section	L_A_OnWorkspaceUpdateAsync_0	L_A_OnWorkspaceUpdateAsync_0_s0	618,129.25	642,129.25		A	OnWorkspaceUpdateAsync
+place-label	edge	L_A_OnWorkspaceUpdateAsync_0	0	0	0	0	0

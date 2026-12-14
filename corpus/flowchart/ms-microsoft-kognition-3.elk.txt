@@ -1,0 +1,164 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8af536a8f9c57780
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Intent	root	152	87
+node	Execution	root	152	66
+node	MemoryPlane	root	152	66
+node	KnowledgePlane	root	152	66
+node	Evaluation	root	152	87
+node	Capabilities	root	152	87
+node	Identity	root	152	66
+node	Governance	root	152	87
+node	Autonomy	root	152	87
+node	Kubernetes	root	152	87
+edge	L_Intent_Execution_0	root	Intent	Execution
+label	edge	L_Intent_Execution_0	0	starts work	67.6875	21
+option	edge-label	L_Intent_Execution_0	0	edgeLabels.inline	true
+option	edge-label	L_Intent_Execution_0	0	edgeLabels.placement	CENTER
+edge	L_Intent_MemoryPlane_0	root	Intent	MemoryPlane
+label	edge	L_Intent_MemoryPlane_0	0	declares run memory	131.5	21
+option	edge-label	L_Intent_MemoryPlane_0	0	edgeLabels.inline	true
+option	edge-label	L_Intent_MemoryPlane_0	0	edgeLabels.placement	CENTER
+edge	L_Execution_MemoryPlane_0	root	Execution	MemoryPlane
+label	edge	L_Execution_MemoryPlane_0	0	uses	29.578125	21
+option	edge-label	L_Execution_MemoryPlane_0	0	edgeLabels.inline	true
+option	edge-label	L_Execution_MemoryPlane_0	0	edgeLabels.placement	CENTER
+edge	L_Execution_KnowledgePlane_0	root	Execution	KnowledgePlane
+label	edge	L_Execution_KnowledgePlane_0	0	searches	56.8125	21
+option	edge-label	L_Execution_KnowledgePlane_0	0	edgeLabels.inline	true
+option	edge-label	L_Execution_KnowledgePlane_0	0	edgeLabels.placement	CENTER
+edge	L_Evaluation_Execution_0	root	Evaluation	Execution
+label	edge	L_Evaluation_Execution_0	0	creates test jobs	101.9375	21
+option	edge-label	L_Evaluation_Execution_0	0	edgeLabels.inline	true
+option	edge-label	L_Evaluation_Execution_0	0	edgeLabels.placement	CENTER
+edge	L_Evaluation_Capabilities_0	root	Evaluation	Capabilities
+label	edge	L_Evaluation_Capabilities_0	0	grades with	71.59375	21
+option	edge-label	L_Evaluation_Capabilities_0	0	edgeLabels.inline	true
+option	edge-label	L_Evaluation_Capabilities_0	0	edgeLabels.placement	CENTER
+edge	L_Execution_Capabilities_0	root	Execution	Capabilities
+label	edge	L_Execution_Capabilities_0	0	invokes	47.46875	21
+option	edge-label	L_Execution_Capabilities_0	0	edgeLabels.inline	true
+option	edge-label	L_Execution_Capabilities_0	0	edgeLabels.placement	CENTER
+edge	L_Governance_Intent_0	root	Governance	Intent
+label	edge	L_Governance_Intent_0	0	constrains	63.8125	21
+option	edge-label	L_Governance_Intent_0	0	edgeLabels.inline	true
+option	edge-label	L_Governance_Intent_0	0	edgeLabels.placement	CENTER
+edge	L_Governance_Execution_0	root	Governance	Execution
+label	edge	L_Governance_Execution_0	0	constrains	63.8125	21
+option	edge-label	L_Governance_Execution_0	0	edgeLabels.inline	true
+option	edge-label	L_Governance_Execution_0	0	edgeLabels.placement	CENTER
+edge	L_Identity_Execution_0	root	Identity	Execution
+label	edge	L_Identity_Execution_0	0	authorizes and isolates	143.203125	21
+option	edge-label	L_Identity_Execution_0	0	edgeLabels.inline	true
+option	edge-label	L_Identity_Execution_0	0	edgeLabels.placement	CENTER
+edge	L_Identity_MemoryPlane_0	root	Identity	MemoryPlane
+label	edge	L_Identity_MemoryPlane_0	0	controls cross namespace refs	189.859375	21
+option	edge-label	L_Identity_MemoryPlane_0	0	edgeLabels.inline	true
+option	edge-label	L_Identity_MemoryPlane_0	0	edgeLabels.placement	CENTER
+edge	L_Identity_KnowledgePlane_0	root	Identity	KnowledgePlane
+label	edge	L_Identity_KnowledgePlane_0	0	controls cross namespace refs	189.859375	21
+option	edge-label	L_Identity_KnowledgePlane_0	0	edgeLabels.inline	true
+option	edge-label	L_Identity_KnowledgePlane_0	0	edgeLabels.placement	CENTER
+edge	L_Identity_Capabilities_0	root	Identity	Capabilities
+label	edge	L_Identity_Capabilities_0	0	controls cross namespace refs	189.859375	21
+option	edge-label	L_Identity_Capabilities_0	0	edgeLabels.inline	true
+option	edge-label	L_Identity_Capabilities_0	0	edgeLabels.placement	CENTER
+edge	L_Autonomy_Execution_0	root	Autonomy	Execution
+label	edge	L_Autonomy_Execution_0	0	gates actions	82.5	21
+option	edge-label	L_Autonomy_Execution_0	0	edgeLabels.inline	true
+option	edge-label	L_Autonomy_Execution_0	0	edgeLabels.placement	CENTER
+edge	L_Autonomy_Capabilities_0	root	Autonomy	Capabilities
+label	edge	L_Autonomy_Capabilities_0	0	restricts tools	82.46875	21
+option	edge-label	L_Autonomy_Capabilities_0	0	edgeLabels.inline	true
+option	edge-label	L_Autonomy_Capabilities_0	0	edgeLabels.placement	CENTER
+edge	L_Execution_Kubernetes_0	root	Execution	Kubernetes
+label	edge	L_Execution_Kubernetes_0	0	materializes	74.703125	21
+option	edge-label	L_Execution_Kubernetes_0	0	edgeLabels.inline	true
+option	edge-label	L_Execution_Kubernetes_0	0	edgeLabels.placement	CENTER
+edge	L_KnowledgePlane_Kubernetes_0	root	KnowledgePlane	Kubernetes
+label	edge	L_KnowledgePlane_Kubernetes_0	0	launches ingestion	115.984375	21
+option	edge-label	L_KnowledgePlane_Kubernetes_0	0	edgeLabels.inline	true
+option	edge-label	L_KnowledgePlane_Kubernetes_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1641.671875	640.2
+place	Intent	root	307.8125	12	152	87
+place	Execution	root	779.8420138888889	231.30000000000007	152	66
+place	MemoryPlane	root	1129.6875	117.20000000000005	152	66
+place	KnowledgePlane	root	1129.6875	320.0666666666667	152	66
+place	Evaluation	root	307.8125	414.20000000000005	152	87
+place	Capabilities	root	1129.6875	446.23333333333335	152	87
+place	Identity	root	307.8125	219	152	66
+place	Governance	root	12	23.166666666666686	152	87
+place	Autonomy	root	307.8125	541.2	152	87
+place	Kubernetes	root	1477.671875	267.5666666666667	152	87
+route	L_Intent_Execution_0	root	root
+section	L_Intent_Execution_0	L_Intent_Execution_0_s0	459.8125,66.66666666666663	779.8420138888889,248.96666666666675	479.8125,66.66666666666663 479.8125,71.5 743.015625,71.5 743.015625,248.96666666666675	Intent	Execution
+place-label	edge	L_Intent_Execution_0	0	557.5703125	60.5	67.6875	21
+route	L_Intent_MemoryPlane_0	root	root
+section	L_Intent_MemoryPlane_0	L_Intent_MemoryPlane_0_s0	459.8125,44.333333333333314	1129.6875,138.70000000000005	479.8125,44.333333333333314 479.8125,39.5 591.4140625,39.5 1041.28125,39.5 1109.6875,39.5 1109.6875,138.70000000000005	Intent	MemoryPlane
+place-label	edge	L_Intent_MemoryPlane_0	0	792.1953125	28.5	131.5	21
+route	L_Execution_MemoryPlane_0	root	root
+section	L_Execution_MemoryPlane_0	L_Execution_MemoryPlane_0_s0	931.8420138888889,250.50000000000006	1129.6875,161.70000000000005	972.875,250.50000000000006 972.875,205.81666666666672 1089.6875,205.81666666666672 1089.6875,161.70000000000005	Execution	MemoryPlane
+place-label	edge	L_Execution_MemoryPlane_0	0	1026.4921875	194.81666666666672	29.578125	21
+route	L_Execution_KnowledgePlane_0	root	root
+section	L_Execution_KnowledgePlane_0	L_Execution_KnowledgePlane_0_s0	931.8420138888889,268.9000000000001	1129.6875,345.40000000000003	992.875,268.9000000000001 992.875,312.50000000000006 1089.6875,312.50000000000006 1089.6875,345.40000000000003	Execution	KnowledgePlane
+place-label	edge	L_Execution_KnowledgePlane_0	0	1012.875	301.50000000000006	56.8125	21
+route	L_Evaluation_Execution_0	root	root
+section	L_Evaluation_Execution_0	L_Evaluation_Execution_0_s0	459.8125,446.53333333333336	779.8420138888889,271.9666666666667	479.8125,446.53333333333336 479.8125,442.20000000000005 703.015625,442.20000000000005 703.015625,271.9666666666667	Evaluation	Execution
+place-label	edge	L_Evaluation_Execution_0	0	540.4453125	431.20000000000005	101.9375	21
+route	L_Evaluation_Capabilities_0	root	root
+section	L_Evaluation_Capabilities_0	L_Evaluation_Capabilities_0_s0	459.8125,468.8666666666667	1129.6875,496.43333333333334	479.8125,468.8666666666667 479.8125,473.20000000000005 591.4140625,473.20000000000005 743.015625,473.20000000000005 743.015625,515.7 1041.28125,515.7 1089.6875,515.7 1089.6875,496.43333333333334	Evaluation	Capabilities
+place-label	edge	L_Evaluation_Capabilities_0	0	822.1484375	504.70000000000005	71.59375	21
+route	L_Execution_Capabilities_0	root	root
+section	L_Execution_Capabilities_0	L_Execution_Capabilities_0_s0	931.8420138888889,278.1000000000001	1129.6875,469.6333333333334	972.875,278.1000000000001 972.875,388.73333333333335 1109.6875,388.73333333333335 1109.6875,469.6333333333334	Execution	Capabilities
+place-label	edge	L_Execution_Capabilities_0	0	1017.546875	377.73333333333335	47.46875	21
+route	L_Governance_Intent_0	root	root
+section	L_Governance_Intent_0	L_Governance_Intent_0_s0	164,55.5	307.8125,55.5		Governance	Intent
+place-label	edge	L_Governance_Intent_0	0	204	44.5	63.8125	21
+route	L_Governance_Execution_0	root	root
+section	L_Governance_Execution_0	L_Governance_Execution_0_s0	164,77.83333333333337	779.8420138888889,256.6333333333334	184,77.83333333333337 184,150 235.90625,150 591.4140625,150 703.015625,150 703.015625,256.6333333333334	Governance	Execution
+place-label	edge	L_Governance_Execution_0	0	351.90625	139	63.8125	21
+route	L_Identity_Execution_0	root	root
+section	L_Identity_Execution_0	L_Identity_Execution_0_s0	459.8125,247.39999999999998	779.8420138888889,264.30000000000007	499.8125,247.39999999999998 499.8125,244.90000000000003 683.015625,244.90000000000003 683.015625,264.30000000000007	Identity	Execution
+place-label	edge	L_Identity_Execution_0	0	519.8125	233.90000000000003	143.203125	21
+route	L_Identity_MemoryPlane_0	root	root
+section	L_Identity_MemoryPlane_0	L_Identity_MemoryPlane_0_s0	459.8125,238.2	1129.6875,150.20000000000005	479.8125,238.2 479.8125,191.3 591.4140625,191.3 723.015625,191.3 723.015625,130.9666666666667 1041.28125,130.9666666666667 1089.6875,130.9666666666667 1089.6875,150.20000000000005	Identity	MemoryPlane
+place-label	edge	L_Identity_MemoryPlane_0	0	763.015625	119.9666666666667	189.859375	21
+route	L_Identity_KnowledgePlane_0	root	root
+section	L_Identity_KnowledgePlane_0	L_Identity_KnowledgePlane_0_s0	459.8125,256.6	1129.6875,360.73333333333335	499.8125,256.6 499.8125,342.7666666666667 591.4140625,342.7666666666667 743.015625,342.7666666666667 743.015625,419.73333333333335 1041.28125,419.73333333333335 1089.6875,419.73333333333335 1089.6875,360.73333333333335	Identity	KnowledgePlane
+place-label	edge	L_Identity_KnowledgePlane_0	0	763.015625	408.73333333333335	189.859375	21
+route	L_Identity_Capabilities_0	root	root
+section	L_Identity_Capabilities_0	L_Identity_Capabilities_0_s0	459.8125,265.8	1129.6875,483.03333333333336	479.8125,265.8 479.8125,384.7666666666667 591.4140625,384.7666666666667 683.015625,384.7666666666667 683.015625,463.20000000000005 1041.28125,463.20000000000005 1089.6875,463.20000000000005 1089.6875,483.03333333333336	Identity	Capabilities
+place-label	edge	L_Identity_Capabilities_0	0	763.015625	452.20000000000005	189.859375	21
+route	L_Autonomy_Execution_0	root	root
+section	L_Autonomy_Execution_0	L_Autonomy_Execution_0_s0	459.8125,573.5333333333333	779.8420138888889,279.6333333333334	479.8125,573.5333333333333 479.8125,569.2 723.015625,569.2 723.015625,279.6333333333334	Autonomy	Execution
+place-label	edge	L_Autonomy_Execution_0	0	550.1640625	558.2	82.5	21
+route	L_Autonomy_Capabilities_0	root	root
+section	L_Autonomy_Capabilities_0	L_Autonomy_Capabilities_0_s0	459.8125,595.8666666666667	1129.6875,509.83333333333337	479.8125,595.8666666666667 479.8125,600.2 591.4140625,600.2 1041.28125,600.2 1109.6875,600.2 1109.6875,509.83333333333337	Autonomy	Capabilities
+place-label	edge	L_Autonomy_Capabilities_0	0	816.7109375	589.2	82.46875	21
+route	L_Execution_Kubernetes_0	root	root
+section	L_Execution_Kubernetes_0	L_Execution_Kubernetes_0_s0	931.8420138888889,259.70000000000005	1477.671875,299.90000000000003	992.875,259.70000000000005 992.875,243.56666666666666 1041.28125,243.56666666666666 1379.6796875,243.56666666666666 1457.671875,243.56666666666666 1457.671875,299.90000000000003	Execution	Kubernetes
+place-label	edge	L_Execution_Kubernetes_0	0	1168.3359375	232.56666666666666	74.703125	21
+route	L_KnowledgePlane_Kubernetes_0	root	root
+section	L_KnowledgePlane_Kubernetes_0	L_KnowledgePlane_Kubernetes_0_s0	1281.6875,353.0666666666667	1477.671875,322.23333333333335	1457.671875,353.0666666666667 1457.671875,322.23333333333335	KnowledgePlane	Kubernetes
+place-label	edge	L_KnowledgePlane_Kubernetes_0	0	1321.6875	342.0666666666667	115.984375	21

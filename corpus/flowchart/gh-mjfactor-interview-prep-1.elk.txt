@@ -1,0 +1,189 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2c91ef73cc7c86b9
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	ExternalServices	root
+option	node	ExternalServices		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	ExternalServices		nodeSize.minimum	(113.046875, 0)
+option	node	ExternalServices		spacing.baseValue	24
+option	node	ExternalServices		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	ExternalServices		elk.spacing.edgeEdge	20
+option	node	ExternalServices		spacing.nodeNode	50
+option	node	ExternalServices		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	ExternalServices		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	ExternalServices		elk.layered.mergeEdges	false
+option	node	ExternalServices		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	ExternalServices		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	ExternalServices		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	ExternalServices		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	ExternalServices		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	ExternalServices		elk.algorithm	elk.layered
+option	node	ExternalServices		elk.direction	RIGHT
+option	node	ExternalServices		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	ExternalServices	0	ExternalServices	105.046875	19
+node	Firebase	ExternalServices	152	108
+option	node	Firebase		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	GoogleAI	ExternalServices	152	87
+option	node	GoogleAI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Backend	root
+option	node	Backend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Backend		nodeSize.minimum	(62.484375, 0)
+option	node	Backend		spacing.baseValue	24
+option	node	Backend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Backend		elk.spacing.edgeEdge	20
+option	node	Backend		spacing.nodeNode	50
+option	node	Backend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Backend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Backend		elk.layered.mergeEdges	false
+option	node	Backend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Backend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Backend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Backend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Backend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Backend		elk.algorithm	elk.layered
+option	node	Backend		elk.direction	RIGHT
+option	node	Backend		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Backend	0	Backend	54.484375	19
+node	API	Backend	152	87
+option	node	API		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AIGen	Backend	152	108
+option	node	AIGen		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Frontend	root
+option	node	Frontend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Frontend		nodeSize.minimum	(64.046875, 0)
+option	node	Frontend		spacing.baseValue	24
+option	node	Frontend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Frontend		elk.spacing.edgeEdge	20
+option	node	Frontend		spacing.nodeNode	50
+option	node	Frontend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Frontend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Frontend		elk.layered.mergeEdges	false
+option	node	Frontend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Frontend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Frontend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Frontend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Frontend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Frontend		elk.algorithm	elk.layered
+option	node	Frontend		elk.direction	RIGHT
+option	node	Frontend		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Frontend	0	Frontend	56.046875	19
+node	SignIn	Frontend	152	45
+option	node	SignIn		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	InterviewPage	Frontend	152	45
+option	node	InterviewPage		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	QSettings	Frontend	152	66
+option	node	QSettings		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	QResults	Frontend	152	66
+option	node	QResults		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_SignIn_Firebase_0	root	SignIn	Firebase
+label	edge	L_SignIn_Firebase_0	0	Authentication	88.734375	21
+option	edge-label	L_SignIn_Firebase_0	0	edgeLabels.inline	true
+option	edge-label	L_SignIn_Firebase_0	0	edgeLabels.placement	CENTER
+edge	L_Firebase_InterviewPage_0	root	InterviewPage	Firebase
+label	edge	L_Firebase_InterviewPage_0	0	Auth Success	85.609375	21
+option	edge-label	L_Firebase_InterviewPage_0	0	edgeLabels.inline	true
+option	edge-label	L_Firebase_InterviewPage_0	0	edgeLabels.placement	CENTER
+edge	L_InterviewPage_QSettings_0	root	InterviewPage	QSettings
+label	edge	L_InterviewPage_QSettings_0	0	Contains	55.265625	21
+option	edge-label	L_InterviewPage_QSettings_0	0	edgeLabels.inline	true
+option	edge-label	L_InterviewPage_QSettings_0	0	edgeLabels.placement	CENTER
+edge	L_QSettings_API_0	root	QSettings	API
+label	edge	L_QSettings_API_0	0	Form Submission	108.921875	21
+option	edge-label	L_QSettings_API_0	0	edgeLabels.inline	true
+option	edge-label	L_QSettings_API_0	0	edgeLabels.placement	CENTER
+edge	L_API_AIGen_0	root	API	AIGen
+label	edge	L_API_AIGen_0	0	Prompt	45.125	21
+option	edge-label	L_API_AIGen_0	0	edgeLabels.inline	true
+option	edge-label	L_API_AIGen_0	0	edgeLabels.placement	CENTER
+edge	L_AIGen_GoogleAI_0	root	GoogleAI	AIGen
+label	edge	L_AIGen_GoogleAI_0	0	Schema Request	107.40625	21
+option	edge-label	L_AIGen_GoogleAI_0	0	edgeLabels.inline	true
+option	edge-label	L_AIGen_GoogleAI_0	0	edgeLabels.placement	CENTER
+edge	L_GoogleAI_AIGen_0	root	GoogleAI	AIGen
+label	edge	L_GoogleAI_AIGen_0	0	Returns Questions	115.953125	21
+option	edge-label	L_GoogleAI_AIGen_0	0	edgeLabels.inline	true
+option	edge-label	L_GoogleAI_AIGen_0	0	edgeLabels.placement	CENTER
+edge	L_AIGen_API_0	root	AIGen	API
+label	edge	L_AIGen_API_0	0	Returns Object	93.375	21
+option	edge-label	L_AIGen_API_0	0	edgeLabels.inline	true
+option	edge-label	L_AIGen_API_0	0	edgeLabels.placement	CENTER
+edge	L_API_Firebase_0	root	Firebase	API
+label	edge	L_API_Firebase_0	0	Store Questions	100.390625	21
+option	edge-label	L_API_Firebase_0	0	edgeLabels.inline	true
+option	edge-label	L_API_Firebase_0	0	edgeLabels.placement	CENTER
+edge	L_API_QResults_0	root	QResults	API
+label	edge	L_API_QResults_0	0	Return Questions	108.953125	21
+option	edge-label	L_API_QResults_0	0	edgeLabels.inline	true
+option	edge-label	L_API_QResults_0	0	edgeLabels.placement	CENTER
+edge	L_InterviewPage_QResults_0	root	InterviewPage	QResults
+label	edge	L_InterviewPage_QResults_0	0	Displays	52.90625	21
+option	edge-label	L_InterviewPage_QResults_0	0	edgeLabels.inline	true
+option	edge-label	L_InterviewPage_QResults_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	891.7197916666667	1174
+place	ExternalServices	root	61.05625000000009	421	402	180
+place-label	node	ExternalServices	0	148.4765625	5	105.046875	19
+place	Firebase	ExternalServices	226	48	152	108
+place	GoogleAI	ExternalServices	24	69	152	87
+place	Backend	root	219.7069791666667	742	277.11333333333334	420
+place-label	node	Backend	0	111.31447916666667	5	54.484375	19
+place	API	Backend	86.17583333333334	48	152	87
+place	AIGen	Backend	24	288	152	108
+place	Frontend	root	250.71979166666668	12	629	288
+place-label	node	Frontend	0	286.4765625	5	56.046875	19
+place	SignIn	Frontend	49	219	152	45
+place	InterviewPage	Frontend	251	48	152	45
+place	QSettings	Frontend	251	198	152	66
+place	QResults	Frontend	453	198	152	66
+route	L_SignIn_Firebase_0	root	root
+section	L_SignIn_Firebase_0	L_SignIn_Firebase_0_s0	375.71979166666665,276	384.7895833333334,469	375.71979166666665,310 375.71979166666665,330 399.3911458333333,330 399.3911458333333,391 384.7895833333334,391 384.7895833333334,411	SignIn	Firebase
+place-label	edge	L_SignIn_Firebase_0	0	354.8911458333333	350	88.734375	21
+route	L_Firebase_InterviewPage_0	root	root
+section	L_Firebase_InterviewPage_0	L_Firebase_InterviewPage_0_s0	545.1197916666666,105	341.32291666666674,469	545.1197916666666,135 286.71979166666665,135 286.71979166666665,310 286.71979166666665,330 292.2817708333333,330 292.2817708333333,391 341.32291666666674,391 341.32291666666674,411	InterviewPage	Firebase
+place-label	edge	L_Firebase_InterviewPage_0	0	249.28177083333333	350	85.609375	21
+route	L_InterviewPage_QSettings_0	root	Frontend
+section	L_InterviewPage_QSettings_0	L_InterviewPage_QSettings_0_s0	327,93	327,198		InterviewPage	QSettings
+place-label	edge	L_InterviewPage_QSettings_0	0	299	153	55.265625	21
+route	L_QSettings_API_0	root	root
+section	L_QSettings_API_0	L_QSettings_API_0_s0	577.7197916666667,276	381.8828125,790	577.7197916666667,310 577.7197916666667,330 572.1729166666667,330 572.1729166666667,360.5 572.1729166666667,661.5 572.1729166666667,692 381.88281250000006,692 381.8828125,732	QSettings	API
+place-label	edge	L_QSettings_API_0	0	517.6729166666667	500.5	108.921875	21
+route	L_API_AIGen_0	root	Backend
+section	L_API_AIGen_0	L_API_AIGen_0_s0	140.4425,135	113.03999999999999,288	140.4425,165 117.61333333333332,165 117.61333333333332,246 113.03999999999999,246	API	AIGen
+place-label	edge	L_API_AIGen_0	0	94.61333333333332	195	45.125	21
+route	L_AIGen_GoogleAI_0	root	root
+section	L_AIGen_GoogleAI_0	L_AIGen_GoogleAI_0_s0	139.32291666666674,577	280.58697916666677,1030	139.32291666666674,611 139.32291666666674,631 66,631 66,712 262.1469791666667,712 262.14697916666677,732 262.14697916666677,1000 280.58697916666677,1000	GoogleAI	AIGen
+place-label	edge	L_AIGen_GoogleAI_0	0	12	651	107.40625	21
+route	L_GoogleAI_AIGen_0	root	root
+section	L_GoogleAI_AIGen_0	L_GoogleAI_AIGen_0_s0	182.78958333333338,577	306.66697916666675,1030	182.78958333333338,611 182.78958333333338,631 197.40625,631 197.40625,692 285.6869791666667,692 285.6869791666668,732 285.6869791666668,988 306.66697916666675,988	GoogleAI	AIGen
+place-label	edge	L_GoogleAI_AIGen_0	0	139.40625	651	115.953125	21
+route	L_AIGen_API_0	root	Backend
+section	L_AIGen_API_0	L_AIGen_API_0_s0	139.12,288	183.90916666666664,135	139.12,246 206.73833333333334,246 206.73833333333334,165 183.90916666666664,165	AIGen	API
+place-label	edge	L_AIGen_API_0	0	159.73833333333334	195	93.375	21
+route	L_API_Firebase_0	root	root
+section	L_API_Firebase_0	L_API_Firebase_0_s0	363.0562500000001,577	349.2828125000001,790	363.0562500000001,611 363.0562500000001,631 349.28281250000003,631 349.2828125000001,732	Firebase	API
+place-label	edge	L_API_Firebase_0	0	298.7828125	651	100.390625	21
+route	L_API_QResults_0	root	root
+section	L_API_QResults_0	L_API_QResults_0_s0	779.7197916666667,276	414.48281249999997,790	779.7197916666667,310 779.7197916666667,330 737.6338541666667,330 737.6338541666667,360.5 737.6338541666667,661.5 737.6338541666667,712 414.4828125,712 414.48281249999997,732	QResults	API
+place-label	edge	L_API_QResults_0	0	683.1338541666667	500.5	108.953125	21
+route	L_InterviewPage_QResults_0	root	Frontend
+section	L_InterviewPage_QResults_0	L_InterviewPage_QResults_0_s0	359.59999999999997,93	529,198	359.59999999999997,123 529,123	InterviewPage	QResults
+place-label	edge	L_InterviewPage_QResults_0	0	502.5	153	52.90625	21

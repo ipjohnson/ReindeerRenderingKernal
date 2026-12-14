@@ -1,0 +1,108 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source cc3d033dd319795d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	SRC	root	152	66
+node	A	root	152	45
+node	B	root	152	45
+node	SLICE	root	152	66
+node	BUNDLE	root	152	66
+node	LLM	root	152	45
+node	QA	root	152	45
+node	DOCS	root	152	66
+node	WORD	root	152	45
+node	PORTAL	root	152	66
+edge	L_SRC_A_0	root	SRC	A
+label	edge	L_SRC_A_0	0		0	0
+option	edge-label	L_SRC_A_0	0	edgeLabels.inline	true
+option	edge-label	L_SRC_A_0	0	edgeLabels.placement	CENTER
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_SLICE_0	root	B	SLICE
+label	edge	L_B_SLICE_0	0		0	0
+option	edge-label	L_B_SLICE_0	0	edgeLabels.inline	true
+option	edge-label	L_B_SLICE_0	0	edgeLabels.placement	CENTER
+edge	L_SLICE_BUNDLE_0	root	SLICE	BUNDLE
+label	edge	L_SLICE_BUNDLE_0	0		0	0
+option	edge-label	L_SLICE_BUNDLE_0	0	edgeLabels.inline	true
+option	edge-label	L_SLICE_BUNDLE_0	0	edgeLabels.placement	CENTER
+edge	L_BUNDLE_LLM_0	root	BUNDLE	LLM
+label	edge	L_BUNDLE_LLM_0	0		0	0
+option	edge-label	L_BUNDLE_LLM_0	0	edgeLabels.inline	true
+option	edge-label	L_BUNDLE_LLM_0	0	edgeLabels.placement	CENTER
+edge	L_LLM_QA_0	root	LLM	QA
+label	edge	L_LLM_QA_0	0		0	0
+option	edge-label	L_LLM_QA_0	0	edgeLabels.inline	true
+option	edge-label	L_LLM_QA_0	0	edgeLabels.placement	CENTER
+edge	L_QA_DOCS_0	root	QA	DOCS
+label	edge	L_QA_DOCS_0	0		0	0
+option	edge-label	L_QA_DOCS_0	0	edgeLabels.inline	true
+option	edge-label	L_QA_DOCS_0	0	edgeLabels.placement	CENTER
+edge	L_DOCS_WORD_0	root	DOCS	WORD
+label	edge	L_DOCS_WORD_0	0		0	0
+option	edge-label	L_DOCS_WORD_0	0	edgeLabels.inline	true
+option	edge-label	L_DOCS_WORD_0	0	edgeLabels.placement	CENTER
+edge	L_DOCS_PORTAL_0	root	DOCS	PORTAL
+label	edge	L_DOCS_PORTAL_0	0		0	0
+option	edge-label	L_DOCS_PORTAL_0	0	edgeLabels.inline	true
+option	edge-label	L_DOCS_PORTAL_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1712	175
+place	SRC	root	12	49.250000000000014	152	66
+place	A	root	204	59.750000000000014	152	45
+place	B	root	396	59.750000000000014	152	45
+place	SLICE	root	588	49.250000000000014	152	66
+place	BUNDLE	root	780	49.250000000000014	152	66
+place	LLM	root	972	59.750000000000014	152	45
+place	QA	root	1164	59.750000000000014	152	45
+place	DOCS	root	1356	49.250000000000014	152	66
+place	WORD	root	1548	12	152	45
+place	PORTAL	root	1548	97.00000000000001	152	66
+route	L_SRC_A_0	root	root
+section	L_SRC_A_0	L_SRC_A_0_s0	164,82.25000000000001	204,82.25000000000001		SRC	A
+place-label	edge	L_SRC_A_0	0	0	0	0	0
+route	L_A_B_0	root	root
+section	L_A_B_0	L_A_B_0_s0	356,82.25000000000001	396,82.25000000000001		A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_B_SLICE_0	root	root
+section	L_B_SLICE_0	L_B_SLICE_0_s0	548,82.25000000000001	588,82.25000000000001		B	SLICE
+place-label	edge	L_B_SLICE_0	0	0	0	0	0
+route	L_SLICE_BUNDLE_0	root	root
+section	L_SLICE_BUNDLE_0	L_SLICE_BUNDLE_0_s0	740,82.25000000000001	780,82.25000000000001		SLICE	BUNDLE
+place-label	edge	L_SLICE_BUNDLE_0	0	0	0	0	0
+route	L_BUNDLE_LLM_0	root	root
+section	L_BUNDLE_LLM_0	L_BUNDLE_LLM_0_s0	932,82.25000000000001	972,82.25000000000001		BUNDLE	LLM
+place-label	edge	L_BUNDLE_LLM_0	0	0	0	0	0
+route	L_LLM_QA_0	root	root
+section	L_LLM_QA_0	L_LLM_QA_0_s0	1124,82.25000000000001	1164,82.25000000000001		LLM	QA
+place-label	edge	L_LLM_QA_0	0	0	0	0	0
+route	L_QA_DOCS_0	root	root
+section	L_QA_DOCS_0	L_QA_DOCS_0_s0	1316,82.25000000000001	1356,82.25000000000001		QA	DOCS
+place-label	edge	L_QA_DOCS_0	0	0	0	0	0
+route	L_DOCS_WORD_0	root	root
+section	L_DOCS_WORD_0	L_DOCS_WORD_0_s0	1508,74.58333333333334	1548,34.5	1528,74.58333333333334 1528,34.5	DOCS	WORD
+place-label	edge	L_DOCS_WORD_0	0	0	0	0	0
+route	L_DOCS_PORTAL_0	root	root
+section	L_DOCS_PORTAL_0	L_DOCS_PORTAL_0_s0	1508,89.91666666666669	1548,130	1528,89.91666666666669 1528,130	DOCS	PORTAL
+place-label	edge	L_DOCS_PORTAL_0	0	0	0	0	0

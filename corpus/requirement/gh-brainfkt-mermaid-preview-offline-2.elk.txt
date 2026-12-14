@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source cb38263d232f2212
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	checkout	root	346.046875	166
+node	checkout_api	root	401.84375	166
+node	order_latency	root	461.21875	166
+node	accessible_checkout	root	430.59375	166
+node	order_service	root	130.5	124
+node	api_contract	root	156.171875	124
+node	acceptance_suite	root	166.03125	124
+node	load_suite	root	167.84375	124
+edge	checkout-checkout_api-0	root	checkout	checkout_api
+label	edge	checkout-checkout_api-0	0	&lt;&lt;contains&gt;&gt;	84.859375	21
+option	edge-label	checkout-checkout_api-0	0	edgeLabels.inline	true
+option	edge-label	checkout-checkout_api-0	0	edgeLabels.placement	CENTER
+edge	accessible_checkout-checkout-1	root	accessible_checkout	checkout
+label	edge	accessible_checkout-checkout-1	0	&lt;&lt;refines&gt;&gt;	74.734375	21
+option	edge-label	accessible_checkout-checkout-1	0	edgeLabels.inline	true
+option	edge-label	accessible_checkout-checkout-1	0	edgeLabels.placement	CENTER
+edge	order_service-checkout-2	root	order_service	checkout
+label	edge	order_service-checkout-2	0	&lt;&lt;satisfies&gt;&gt;	83.28125	21
+option	edge-label	order_service-checkout-2	0	edgeLabels.inline	true
+option	edge-label	order_service-checkout-2	0	edgeLabels.placement	CENTER
+edge	api_contract-checkout_api-3	root	api_contract	checkout_api
+label	edge	api_contract-checkout_api-3	0	&lt;&lt;satisfies&gt;&gt;	83.28125	21
+option	edge-label	api_contract-checkout_api-3	0	edgeLabels.inline	true
+option	edge-label	api_contract-checkout_api-3	0	edgeLabels.placement	CENTER
+edge	acceptance_suite-checkout-4	root	acceptance_suite	checkout
+label	edge	acceptance_suite-checkout-4	0	&lt;&lt;verifies&gt;&gt;	77.0625	21
+option	edge-label	acceptance_suite-checkout-4	0	edgeLabels.inline	true
+option	edge-label	acceptance_suite-checkout-4	0	edgeLabels.placement	CENTER
+edge	acceptance_suite-accessible_checkout-5	root	acceptance_suite	accessible_checkout
+label	edge	acceptance_suite-accessible_checkout-5	0	&lt;&lt;verifies&gt;&gt;	77.0625	21
+option	edge-label	acceptance_suite-accessible_checkout-5	0	edgeLabels.inline	true
+option	edge-label	acceptance_suite-accessible_checkout-5	0	edgeLabels.placement	CENTER
+edge	load_suite-order_latency-6	root	load_suite	order_latency
+label	edge	load_suite-order_latency-6	0	&lt;&lt;verifies&gt;&gt;	77.0625	21
+option	edge-label	load_suite-order_latency-6	0	edgeLabels.inline	true
+option	edge-label	load_suite-order_latency-6	0	edgeLabels.placement	CENTER
+edge	order_latency-checkout-7	root	order_latency	checkout
+label	edge	order_latency-checkout-7	0	&lt;&lt;traces&gt;&gt;	70.828125	21
+option	edge-label	order_latency-checkout-7	0	edgeLabels.inline	true
+option	edge-label	order_latency-checkout-7	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1243.375	969
+place	checkout	root	331.60937499999994	524	346.046875	166
+place	checkout_api	root	449.26562499999994	791	401.84375	166
+place	order_latency	root	770.1562499999999	237	461.21875	166
+place	accessible_checkout	root	129.0624999999999	237	430.59375	166
+place	order_service	root	599.6562499999999	279	130.5	124
+place	api_contract	root	717.65625	566	156.171875	124
+place	acceptance_suite	root	72.94661458333326	12	166.03125	124
+place	load_suite	root	916.8437499999999	12	167.84375	124
+route	checkout-checkout_api-0	root	root
+section	checkout-checkout_api-0	checkout-checkout_api-0_s0	504.63281249999994,690	586.546875,791	504.63281249999994,771 586.546875,771	checkout	checkout_api
+place-label	edge	checkout-checkout_api-0	0	462.13281249999994	730	84.859375	21
+route	accessible_checkout-checkout-1	root	root
+section	accessible_checkout-checkout-1	accessible_checkout-checkout-1_s0	344.3593749999999,403	472.02812499999993,524	344.3593749999999,484 472.02812499999993,484	accessible_checkout	checkout
+place-label	edge	accessible_checkout-checkout-1	0	306.8593749999999	443	74.734375	21
+route	order_service-checkout-2	root	root
+section	order_service-checkout-2	order_service-checkout-2_s0	664.9062499999999,403	537.2375,524	664.9062499999999,484 537.2375,484	order_service	checkout
+place-label	edge	order_service-checkout-2	0	622.9062499999999	443	83.28125	21
+route	api_contract-checkout_api-3	root	root
+section	api_contract-checkout_api-3	api_contract-checkout_api-3_s0	795.7421875,690	713.828125,791	795.7421875,771 713.828125,771	api_contract	checkout_api
+place-label	edge	api_contract-checkout_api-3	0	753.7421875	730	83.28125	21
+route	acceptance_suite-checkout-4	root	root
+section	acceptance_suite-checkout-4	acceptance_suite-checkout-4_s0	131.62369791666663,136	406.8187499999999,524	131.62369791666663,156 51,156 51,186.5 51,453.5 51,504 406.8187499999999,504	acceptance_suite	checkout
+place-label	edge	acceptance_suite-checkout-4	0	12	309.5	77.0625	21
+route	acceptance_suite-accessible_checkout-5	root	root
+section	acceptance_suite-accessible_checkout-5	acceptance_suite-accessible_checkout-5_s0	180.3007812499999,136	344.3593749999999,237	180.3007812499999,156 344.3593749999999,156	acceptance_suite	accessible_checkout
+place-label	edge	acceptance_suite-accessible_checkout-5	0	305.3593749999999	176	77.0625	21
+route	load_suite-order_latency-6	root	root
+section	load_suite-order_latency-6	load_suite-order_latency-6_s0	1000.7656249999999,136	1000.7656249999999,237		load_suite	order_latency
+place-label	edge	load_suite-order_latency-6	0	961.7656249999999	176	77.0625	21
+route	order_latency-checkout-7	root	root
+section	order_latency-checkout-7	order_latency-checkout-7_s0	1000.7656249999999,403	602.4468749999999,524	1000.7656249999999,504 602.4468749999999,504	order_latency	checkout
+place-label	edge	order_latency-checkout-7	0	965.2656249999999	443	70.828125	21

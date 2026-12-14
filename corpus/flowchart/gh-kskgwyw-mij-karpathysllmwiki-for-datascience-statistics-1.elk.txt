@@ -1,0 +1,70 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a92c953e9a2cd668
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	R	root	144	148.14869689941406
+node	S	root	152	87
+node	A	root	135.1964569091797	135.1964569091797
+node	W	root	152	150
+node	J	root	113.67352294921875	113.67352294921875
+edge	L_R_A_0	root	R	A
+label	edge	L_R_A_0	0	1 · ingest	57.59375	21
+option	edge-label	L_R_A_0	0	edgeLabels.inline	true
+option	edge-label	L_R_A_0	0	edgeLabels.placement	CENTER
+edge	L_S_A_0	root	S	A
+label	edge	L_S_A_0	0	steuert	42.8125	21
+option	edge-label	L_S_A_0	0	edgeLabels.inline	true
+option	edge-label	L_S_A_0	0	edgeLabels.placement	CENTER
+edge	L_A_W_0	root	A	W
+label	edge	L_A_W_0	0	2 · kompiliert\nund pflegt	80.140625	42
+option	edge-label	L_A_W_0	0	edgeLabels.inline	true
+option	edge-label	L_A_W_0	0	edgeLabels.placement	CENTER
+edge	L_W_J_0	root	W	J
+label	edge	L_W_J_0	0	3 · lernen	59.15625	21
+option	edge-label	L_W_J_0	0	edgeLabels.inline	true
+option	edge-label	L_W_J_0	0	edgeLabels.placement	CENTER
+edge	L_J_A_0	root	J	A
+label	edge	L_J_A_0	0	4 · Frage, quiz, lint	115.9375	21
+option	edge-label	L_J_A_0	0	edgeLabels.inline	true
+option	edge-label	L_J_A_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1013.7606048583984	299.14869689941406
+place	R	root	20	12	144	148.14869689941406
+place	S	root	12	200.14869689941406	152	87
+place	A	root	301.59375	97.2632942199707	135.1964569091797	135.1964569091797
+place	W	root	596.9308319091797	26.861522674560547	152	150
+place	J	root	888.0870819091797	108.02476119995116	113.67352294921875	113.67352294921875
+route	L_R_A_0	root	root
+section	L_R_A_0	L_R_A_0_s0	164,86.07434844970703	301.59375,145.66211318969727	281.59375,86.07434844970703 281.59375,145.66211318969727	R	A
+place-label	edge	L_R_A_0	0	204	75.07434844970703	57.59375	21
+route	L_S_A_0	root	root
+section	L_S_A_0	L_S_A_0_s0	164,243.64869689941406	301.59375,184.06093215942383	281.59375,243.64869689941406 281.59375,184.06093215942383	S	A
+place-label	edge	L_S_A_0	0	211.390625	232.64869689941406	42.8125	21
+route	L_A_W_0	root	root
+section	L_A_W_0	L_A_W_0_s0	436.7902069091797,145.66211318969727	596.9308319091797,101.86152267456055	456.7902069091797,145.66211318969727 456.7902069091797,101.86152267456055	A	W
+place-label	edge	L_A_W_0	0	476.7902069091797	80.36152267456055	80.140625	42
+route	L_W_J_0	root	root
+section	L_W_J_0	L_W_J_0_s0	748.9308319091797,101.86152267456055	888.0870819091797,149.24926884969074	868.0870819091797,101.86152267456055 868.0870819091797,149.24926884969074	W	J
+place-label	edge	L_W_J_0	0	788.9308319091797	90.86152267456055	59.15625	21
+route	L_J_A_0	root	root
+section	L_J_A_0	L_J_A_0_s0	888.0870819091797,180.47377649943033	436.7902069091797,184.06093215942383	868.0870819091797,180.47377649943033 868.0870819091797,227.86152267456055 818.5089569091797,227.86152267456055 516.8605194091797,227.86152267456055 456.7902069091797,227.86152267456055 456.7902069091797,184.06093215942383	J	A
+place-label	edge	L_J_A_0	0	614.9620819091797	216.86152267456055	115.9375	21

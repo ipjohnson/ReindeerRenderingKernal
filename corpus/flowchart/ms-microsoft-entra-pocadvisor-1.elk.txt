@@ -1,0 +1,126 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source bb8aef06765605ac
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Target	root
+option	node	Target		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Target		nodeSize.minimum	(134.859375, 0)
+option	node	Target		spacing.baseValue	24
+option	node	Target		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Target		elk.spacing.edgeEdge	20
+option	node	Target		spacing.nodeNode	50
+option	node	Target		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Target		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Target		elk.layered.mergeEdges	false
+option	node	Target		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Target		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Target		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Target		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Target		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Target		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Target	0	{target-environment}	126.859375	19
+node	Resource1	Target	152	45
+option	node	Resource1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Entra	root
+option	node	Entra		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Entra		nodeSize.minimum	(102.140625, 0)
+option	node	Entra		spacing.baseValue	24
+option	node	Entra		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Entra		elk.spacing.edgeEdge	20
+option	node	Entra		spacing.nodeNode	50
+option	node	Entra		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Entra		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Entra		elk.layered.mergeEdges	false
+option	node	Entra		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Entra		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Entra		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Entra		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Entra		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Entra		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Entra	0	Microsoft Entra	94.140625	19
+node	Component1	Entra	152	45
+option	node	Component1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Component2	Entra	152	45
+option	node	Component2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CA	Entra	152	45
+node	Users	root
+option	node	Users		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Users		nodeSize.minimum	(111.46875, 0)
+option	node	Users		spacing.baseValue	24
+option	node	Users		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Users		elk.spacing.edgeEdge	20
+option	node	Users		spacing.nodeNode	50
+option	node	Users		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Users		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Users		elk.layered.mergeEdges	false
+option	node	Users		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Users		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Users		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Users		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Users		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Users		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Users	0	Users & Devices	103.46875	19
+node	PilotUsers	Users	152	45
+node	Devices	Users	152	45
+option	node	Devices		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_Devices_Component1_0	root	Devices	Component1
+label	edge	L_Devices_Component1_0	0		0	0
+option	edge-label	L_Devices_Component1_0	0	edgeLabels.inline	true
+option	edge-label	L_Devices_Component1_0	0	edgeLabels.placement	CENTER
+edge	L_Component1_Component2_0	root	Component1	Component2
+label	edge	L_Component1_Component2_0	0		0	0
+option	edge-label	L_Component1_Component2_0	0	edgeLabels.inline	true
+option	edge-label	L_Component1_Component2_0	0	edgeLabels.placement	CENTER
+edge	L_Component2_Resource1_0	root	Component2	Resource1
+label	edge	L_Component2_Resource1_0	0		0	0
+option	edge-label	L_Component2_Resource1_0	0	edgeLabels.inline	true
+option	edge-label	L_Component2_Resource1_0	0	edgeLabels.placement	CENTER
+edge	L_CA_Component1_0	root	CA	Component1
+label	edge	L_CA_Component1_0	0	Enforces policy	94.9375	21
+option	edge-label	L_CA_Component1_0	0	edgeLabels.inline	true
+option	edge-label	L_CA_Component1_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	426	733.859375
+place	Target	root	170	585	200	136.859375
+place-label	node	Target	0	36.5703125	5	126.859375	19
+place	Resource1	Target	24	48	152	45
+place	Entra	root	126	189	244.00000000000003	336
+place-label	node	Entra	0	74.92968750000001	5	94.140625	19
+place	Component1	Entra	68.00000000000001	198	152	45
+place	Component2	Entra	68.00000000000001	267	152	45
+place	CA	Entra	24	48	152	45
+place	Users	root	12	12	402	117
+place-label	node	Users	0	149.265625	5	103.46875	19
+place	PilotUsers	Users	24	48	152	45
+place	Devices	Users	226	48	152	45
+route	L_Devices_Component1_0	root	root
+section	L_Devices_Component1_0	L_Devices_Component1_0_s0	314,105	291.73333333333335,387	314,139 314,179 314,357 291.73333333333335,357	Devices	Component1
+place-label	edge	L_Devices_Component1_0	0	0	0	0	0
+route	L_Component1_Component2_0	root	Entra
+section	L_Component1_Component2_0	L_Component1_Component2_0_s0	144,243	144,267		Component1	Component2
+place-label	edge	L_Component1_Component2_0	0	0	0	0	0
+route	L_Component2_Resource1_0	root	root
+section	L_Component2_Resource1_0	L_Component2_Resource1_0_s0	270,501	270,633	270,535 270,575	Component2	Resource1
+place-label	edge	L_Component2_Resource1_0	0	0	0	0	0
+route	L_CA_Component1_0	root	Entra
+section	L_CA_Component1_0	L_CA_Component1_0_s0	99.99999999999999,93	122.26666666666668,198	99.99999999999999,168 122.26666666666668,168	CA	Component1
+place-label	edge	L_CA_Component1_0	0	52.499999999999986	117	94.9375	21

@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source b96f126a9452a67f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-REPOSITORY-0	root	215.875	238.5
+node	entity-FILE_NODE-1	root	167.625	278.25
+node	entity-CREDENTIAL-2	root	190.1875	198.75
+node	entity-SYNC_LOG-3	root	208.875	278.25
+edge	id_entity-REPOSITORY-0_entity-FILE_NODE-1_0	root	entity-REPOSITORY-0	entity-FILE_NODE-1
+label	edge	id_entity-REPOSITORY-0_entity-FILE_NODE-1_0	0	contains	52.15625	21
+option	edge-label	id_entity-REPOSITORY-0_entity-FILE_NODE-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-REPOSITORY-0_entity-FILE_NODE-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-REPOSITORY-0_entity-SYNC_LOG-3_1	root	entity-REPOSITORY-0	entity-SYNC_LOG-3
+label	edge	id_entity-REPOSITORY-0_entity-SYNC_LOG-3_1	0	has	22.578125	21
+option	edge-label	id_entity-REPOSITORY-0_entity-SYNC_LOG-3_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-REPOSITORY-0_entity-SYNC_LOG-3_1	0	edgeLabels.placement	CENTER
+edge	id_entity-REPOSITORY-0_entity-CREDENTIAL-2_2	root	entity-REPOSITORY-0	entity-CREDENTIAL-2
+label	edge	id_entity-REPOSITORY-0_entity-CREDENTIAL-2_2	0	uses	29.578125	21
+option	edge-label	id_entity-REPOSITORY-0_entity-CREDENTIAL-2_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-REPOSITORY-0_entity-CREDENTIAL-2_2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	670.6875	641.75
+place	entity-REPOSITORY-0	root	216.125	12	215.875	238.5
+place	entity-FILE_NODE-1	root	12	351.5	167.625	278.25
+place	entity-CREDENTIAL-2	root	468.5	351.5	190.1875	198.75
+place	entity-SYNC_LOG-3	root	219.625	351.5	208.875	278.25
+route	id_entity-REPOSITORY-0_entity-FILE_NODE-1_0	root	root
+section	id_entity-REPOSITORY-0_entity-FILE_NODE-1_0	id_entity-REPOSITORY-0_entity-FILE_NODE-1_0_s0	275.09375,250.5	95.8125,351.5	275.09375,270.5 95.8125,270.5	entity-REPOSITORY-0	entity-FILE_NODE-1
+place-label	edge	id_entity-REPOSITORY-0_entity-FILE_NODE-1_0	0	69.3125	290.5	52.15625	21
+route	id_entity-REPOSITORY-0_entity-SYNC_LOG-3_1	root	root
+section	id_entity-REPOSITORY-0_entity-SYNC_LOG-3_1	id_entity-REPOSITORY-0_entity-SYNC_LOG-3_1_s0	324.0625,250.5	324.0625,351.5		entity-REPOSITORY-0	entity-SYNC_LOG-3
+place-label	edge	id_entity-REPOSITORY-0_entity-SYNC_LOG-3_1	0	312.5625	290.5	22.578125	21
+route	id_entity-REPOSITORY-0_entity-CREDENTIAL-2_2	root	root
+section	id_entity-REPOSITORY-0_entity-CREDENTIAL-2_2	id_entity-REPOSITORY-0_entity-CREDENTIAL-2_2_s0	373.03125,250.5	563.59375,351.5	373.03125,270.5 563.59375,270.5	entity-REPOSITORY-0	entity-CREDENTIAL-2
+place-label	edge	id_entity-REPOSITORY-0_entity-CREDENTIAL-2_2	0	548.59375	290.5	29.578125	21

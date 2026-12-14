@@ -1,0 +1,95 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 9af3de0ea6da08db
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	API	root	152	66
+node	W	root	152	45
+node	Q	root	144	85.14869689941406
+node	B	root	230.453125	45
+node	R	root	152	45
+node	C	root	152	87
+node	F	root	152	66
+edge	L_API_W_0	root	API	W
+label	edge	L_API_W_0	0	watch event	74.71875	21
+option	edge-label	L_API_W_0	0	edgeLabels.inline	true
+option	edge-label	L_API_W_0	0	edgeLabels.placement	CENTER
+edge	L_W_Q_0	root	W	Q
+label	edge	L_W_Q_0	0	generation check / enqueue	172.8125	21
+option	edge-label	L_W_Q_0	0	edgeLabels.inline	true
+option	edge-label	L_W_Q_0	0	edgeLabels.placement	CENTER
+edge	L_Q_B_0	root	Q	B
+label	edge	L_Q_B_0	0	dequeue after delay	123.765625	21
+option	edge-label	L_Q_B_0	0	edgeLabels.inline	true
+option	edge-label	L_Q_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_R_0	root	B	R
+label	edge	L_B_R_0	0	acquire semaphore / UID lock	184.421875	21
+option	edge-label	L_B_R_0	0	edgeLabels.inline	true
+option	edge-label	L_B_R_0	0	edgeLabels.placement	CENTER
+edge	L_R_C_0	root	R	C
+label	edge	L_R_C_0	0	reconcile	56.03125	21
+option	edge-label	L_R_C_0	0	edgeLabels.inline	true
+option	edge-label	L_R_C_0	0	edgeLabels.placement	CENTER
+edge	L_R_F_0	root	R	F
+label	edge	L_R_F_0	0	finalize	43.59375	21
+option	edge-label	L_R_F_0	0	edgeLabels.inline	true
+option	edge-label	L_R_F_0	0	edgeLabels.placement	CENTER
+edge	L_C_Q_0	root	C	Q
+label	edge	L_C_Q_0	0	requeueAfter	80.953125	21
+option	edge-label	L_C_Q_0	0	edgeLabels.inline	true
+option	edge-label	L_C_Q_0	0	edgeLabels.placement	CENTER
+edge	L_F_Q_0	root	F	Q
+label	edge	L_F_Q_0	0	requeueAfter	80.953125	21
+option	edge-label	L_F_Q_0	0	edgeLabels.inline	true
+option	edge-label	L_F_Q_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	410.328125	902.1486968994141
+place	API	root	129.453125	12	152	66
+place	W	root	129.453125	179	152	45
+place	Q	root	133.453125	325	144	85.14869689941406
+place	B	root	90.2265625	511.14869689941406	230.453125	45
+place	R	root	129.453125	657.1486968994141	152	45
+place	C	root	29.3046875	803.1486968994141	152	87
+place	F	root	229.5234375	803.1486968994141	152	66
+route	L_API_W_0	root	root
+section	L_API_W_0	L_API_W_0_s0	205.453125,78	205.453125,179		API	W
+place-label	edge	L_API_W_0	0	167.953125	118	74.71875	21
+route	L_W_Q_0	root	root
+section	L_W_Q_0	L_W_Q_0_s0	205.453125,224	205.453125,325		W	Q
+place-label	edge	L_W_Q_0	0	118.953125	264	172.8125	21
+route	L_Q_B_0	root	root
+section	L_Q_B_0	L_Q_B_0_s0	205.453125,410.14869689941406	205.453125,511.14869689941406		Q	B
+place-label	edge	L_Q_B_0	0	143.453125	450.14869689941406	123.765625	21
+route	L_B_R_0	root	root
+section	L_B_R_0	L_B_R_0_s0	205.453125,556.1486968994141	205.453125,657.1486968994141		B	R
+place-label	edge	L_B_R_0	0	112.953125	596.1486968994141	184.421875	21
+route	L_R_C_0	root	root
+section	L_R_C_0	L_R_C_0_s0	183.453125,702.1486968994141	127.3046875,803.1486968994141	183.453125,722.1486968994141 170.6875,722.1486968994141 170.6875,783.1486968994141 127.3046875,783.1486968994141	R	C
+place-label	edge	L_R_C_0	0	142.1875	742.1486968994141	56.03125	21
+route	L_R_F_0	root	root
+section	L_R_F_0	L_R_F_0_s0	227.453125,702.1486968994141	283.5234375,803.1486968994141	227.453125,722.1486968994141 240.21875,722.1486968994141 240.21875,783.1486968994141 283.5234375,783.1486968994141	R	F
+place-label	edge	L_R_F_0	0	218.21875	742.1486968994141	43.59375	21
+route	L_C_Q_0	root	root
+section	L_C_Q_0	L_C_Q_0_s0	83.3046875,803.1486968994141	174.453125,410.14869689941406	83.3046875,783.1486968994141 52.5,783.1486968994141 52.5,752.6486968994141 52.5,679.6486968994141 52.5,533.6486968994141 52.5,460.64869689941406 52.5,430.14869689941406 174.453125,430.14869689941406	C	Q
+place-label	edge	L_C_Q_0	0	12	596.1486968994141	80.953125	21
+route	L_F_Q_0	root	root
+section	L_F_Q_0	L_F_Q_0_s0	327.5234375,803.1486968994141	236.453125,410.14869689941406	327.5234375,783.1486968994141 357.875,783.1486968994141 357.875,752.6486968994141 357.875,679.6486968994141 357.875,533.6486968994141 357.875,460.64869689941406 357.875,430.14869689941406 236.453125,430.14869689941406	F	Q
+place-label	edge	L_F_Q_0	0	317.375	596.1486968994141	80.953125	21

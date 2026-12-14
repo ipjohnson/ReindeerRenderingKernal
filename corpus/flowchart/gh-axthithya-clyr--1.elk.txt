@@ -1,0 +1,131 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 227a285aa1db4f7f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	User	root	152	45
+node	App	root	152	66
+node	CLI	root	152	66
+node	Core	root	152	66
+node	Rules	root	152	45
+node	Persistence	root	152	66
+node	Win	root	152	45
+node	DB	root	144	85.14869689941406
+node	Packs	root	144	106.14868927001953
+node	OS	root	152	87
+node	Helper	root	152	66
+edge	L_User_App_0	root	User	App
+label	edge	L_User_App_0	0		0	0
+option	edge-label	L_User_App_0	0	edgeLabels.inline	true
+option	edge-label	L_User_App_0	0	edgeLabels.placement	CENTER
+edge	L_User_CLI_0	root	User	CLI
+label	edge	L_User_CLI_0	0		0	0
+option	edge-label	L_User_CLI_0	0	edgeLabels.inline	true
+option	edge-label	L_User_CLI_0	0	edgeLabels.placement	CENTER
+edge	L_App_Core_0	root	App	Core
+label	edge	L_App_Core_0	0		0	0
+option	edge-label	L_App_Core_0	0	edgeLabels.inline	true
+option	edge-label	L_App_Core_0	0	edgeLabels.placement	CENTER
+edge	L_CLI_Core_0	root	CLI	Core
+label	edge	L_CLI_Core_0	0		0	0
+option	edge-label	L_CLI_Core_0	0	edgeLabels.inline	true
+option	edge-label	L_CLI_Core_0	0	edgeLabels.placement	CENTER
+edge	L_Core_Rules_0	root	Core	Rules
+label	edge	L_Core_Rules_0	0		0	0
+option	edge-label	L_Core_Rules_0	0	edgeLabels.inline	true
+option	edge-label	L_Core_Rules_0	0	edgeLabels.placement	CENTER
+edge	L_Core_Persistence_0	root	Core	Persistence
+label	edge	L_Core_Persistence_0	0		0	0
+option	edge-label	L_Core_Persistence_0	0	edgeLabels.inline	true
+option	edge-label	L_Core_Persistence_0	0	edgeLabels.placement	CENTER
+edge	L_Core_Win_0	root	Core	Win
+label	edge	L_Core_Win_0	0		0	0
+option	edge-label	L_Core_Win_0	0	edgeLabels.inline	true
+option	edge-label	L_Core_Win_0	0	edgeLabels.placement	CENTER
+edge	L_Persistence_DB_0	root	Persistence	DB
+label	edge	L_Persistence_DB_0	0		0	0
+option	edge-label	L_Persistence_DB_0	0	edgeLabels.inline	true
+option	edge-label	L_Persistence_DB_0	0	edgeLabels.placement	CENTER
+edge	L_Rules_Packs_0	root	Rules	Packs
+label	edge	L_Rules_Packs_0	0		0	0
+option	edge-label	L_Rules_Packs_0	0	edgeLabels.inline	true
+option	edge-label	L_Rules_Packs_0	0	edgeLabels.placement	CENTER
+edge	L_Win_OS_0	root	Win	OS
+label	edge	L_Win_OS_0	0		0	0
+option	edge-label	L_Win_OS_0	0	edgeLabels.inline	true
+option	edge-label	L_Win_OS_0	0	edgeLabels.placement	CENTER
+edge	L_Core_Helper_0	root	Core	Helper
+label	edge	L_Core_Helper_0	0	confirmed typed plan, Phase 6+	197.296875	21
+option	edge-label	L_Core_Helper_0	0	edgeLabels.inline	true
+option	edge-label	L_Core_Helper_0	0	edgeLabels.placement	CENTER
+edge	L_Helper_OS_0	root	Helper	OS
+label	edge	L_Helper_OS_0	0	allowlisted action only	135.40625	21
+option	edge-label	L_Helper_OS_0	0	edgeLabels.inline	true
+option	edge-label	L_Helper_OS_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	670.296875	765.1486892700195
+place	User	root	252	12	152	45
+place	App	root	156	97	152	66
+place	CLI	root	348	97	152	66
+place	Core	root	252	203	152	66
+place	Rules	root	12	339.5	152	45
+place	Persistence	root	204	329	152	66
+place	Win	root	300	581.1486892700195	152	45
+place	DB	root	208	435	144	85.14869689941406
+place	Packs	root	16	435	144	106.14868927001953
+place	OS	root	392	666.1486892700195	152	87
+place	Helper	root	484	455.07434463500977	152	66
+route	L_User_App_0	root	root
+section	L_User_App_0	L_User_App_0_s0	306,57	232,97	306,77 232,77	User	App
+place-label	edge	L_User_App_0	0	0	0	0	0
+route	L_User_CLI_0	root	root
+section	L_User_CLI_0	L_User_CLI_0_s0	350,57	424,97	350,77 424,77	User	CLI
+place-label	edge	L_User_CLI_0	0	0	0	0	0
+route	L_App_Core_0	root	root
+section	L_App_Core_0	L_App_Core_0_s0	232,163	306,203	232,183 306,183	App	Core
+place-label	edge	L_App_Core_0	0	0	0	0	0
+route	L_CLI_Core_0	root	root
+section	L_CLI_Core_0	L_CLI_Core_0_s0	424,163	350,203	424,183 350,183	CLI	Core
+place-label	edge	L_CLI_Core_0	0	0	0	0	0
+route	L_Core_Rules_0	root	root
+section	L_Core_Rules_0	L_Core_Rules_0_s0	288.4,269	88,339.5	288.4,289 88,289	Core	Rules
+place-label	edge	L_Core_Rules_0	0	0	0	0	0
+route	L_Core_Persistence_0	root	root
+section	L_Core_Persistence_0	L_Core_Persistence_0_s0	314.8,269	280,329	314.8,309 280,309	Core	Persistence
+place-label	edge	L_Core_Persistence_0	0	0	0	0	0
+route	L_Core_Win_0	root	root
+section	L_Core_Win_0	L_Core_Win_0_s0	341.2,269	376,581.1486892700195	341.2,309 376,309 376,362 376,488.07434463500977	Core	Win
+place-label	edge	L_Core_Win_0	0	0	0	0	0
+route	L_Persistence_DB_0	root	root
+section	L_Persistence_DB_0	L_Persistence_DB_0_s0	280,395	280,435		Persistence	DB
+place-label	edge	L_Persistence_DB_0	0	0	0	0	0
+route	L_Rules_Packs_0	root	root
+section	L_Rules_Packs_0	L_Rules_Packs_0_s0	88,384.5	88,435		Rules	Packs
+place-label	edge	L_Rules_Packs_0	0	0	0	0	0
+route	L_Win_OS_0	root	root
+section	L_Win_OS_0	L_Win_OS_0_s0	376,626.1486892700195	446,666.1486892700195	376,646.1486892700195 446,646.1486892700195	Win	OS
+place-label	edge	L_Win_OS_0	0	0	0	0	0
+route	L_Core_Helper_0	root	root
+section	L_Core_Helper_0	L_Core_Helper_0_s0	367.6,269	560,455.07434463500977	367.6,289 560,289	Core	Helper
+place-label	edge	L_Core_Helper_0	0	461	351.5	197.296875	21
+route	L_Helper_OS_0	root	root
+section	L_Helper_OS_0	L_Helper_OS_0_s0	560,521.0743446350098	490,666.1486892700195	560,646.1486892700195 490,646.1486892700195	Helper	OS
+place-label	edge	L_Helper_OS_0	0	492	593.1486892700195	135.40625	21

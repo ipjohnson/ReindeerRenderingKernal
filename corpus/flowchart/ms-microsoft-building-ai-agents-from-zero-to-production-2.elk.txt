@@ -1,0 +1,100 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4790a588e0ebfaec
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	User	root	176.46609497070312	66
+node	Triage	root	152	66
+node	Employee	root	152	108
+node	Learning	root	152	87
+node	Coding	root	152	87
+node	Evals	root	144	106.14868927001953
+edge	L_User_Triage_0	root	User	Triage
+label	edge	L_User_Triage_0	0		0	0
+option	edge-label	L_User_Triage_0	0	edgeLabels.inline	true
+option	edge-label	L_User_Triage_0	0	edgeLabels.placement	CENTER
+edge	L_Triage_Employee_0	root	Triage	Employee
+label	edge	L_Triage_Employee_0	0	вопросы по организации / людям	200	42
+option	edge-label	L_Triage_Employee_0	0	edgeLabels.inline	true
+option	edge-label	L_Triage_Employee_0	0	edgeLabels.placement	CENTER
+edge	L_Triage_Learning_0	root	Triage	Learning
+label	edge	L_Triage_Learning_0	0	обучение / развитие	131.703125	21
+option	edge-label	L_Triage_Learning_0	0	edgeLabels.inline	true
+option	edge-label	L_Triage_Learning_0	0	edgeLabels.placement	CENTER
+edge	L_Triage_Learning_2	root	Triage	Learning
+label	edge	L_Triage_Learning_2	0	помощь с кодированием	159.734375	21
+option	edge-label	L_Triage_Learning_2	0	edgeLabels.inline	true
+option	edge-label	L_Triage_Learning_2	0	edgeLabels.placement	CENTER
+edge	L_Learning_Coding_0	root	Learning	Coding
+label	edge	L_Learning_Coding_0	0	передача с контекстом	148.9375	21
+option	edge-label	L_Learning_Coding_0	0	edgeLabels.inline	true
+option	edge-label	L_Learning_Coding_0	0	edgeLabels.placement	CENTER
+edge	L_Employee_Evals_0	root	Employee	Evals
+label	edge	L_Employee_Evals_0	0	captured responses	122.96875	21
+option	edge-label	L_Employee_Evals_0	0	edgeLabels.inline	true
+option	edge-label	L_Employee_Evals_0	0	edgeLabels.placement	CENTER
+edge	L_Learning_Evals_0	root	Learning	Evals
+label	edge	L_Learning_Evals_0	0	captured responses	122.96875	21
+option	edge-label	L_Learning_Evals_0	0	edgeLabels.inline	true
+option	edge-label	L_Learning_Evals_0	0	edgeLabels.placement	CENTER
+edge	L_Coding_Evals_0	root	Coding	Evals
+label	edge	L_Coding_Evals_0	0	captured responses	122.96875	21
+option	edge-label	L_Coding_Evals_0	0	edgeLabels.inline	true
+option	edge-label	L_Coding_Evals_0	0	edgeLabels.placement	CENTER
+edge	L_Triage_Evals_0	root	Triage	Evals
+label	edge	L_Triage_Evals_0	0	captured responses	122.96875	21
+option	edge-label	L_Triage_Evals_0	0	edgeLabels.inline	true
+option	edge-label	L_Triage_Evals_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	638.5390625	861.1486892700195
+place	User	root	294.25132751464844	12	176.46609497070312	66
+place	Triage	root	306.484375	118	152	66
+place	Employee	root	36	326	152	108
+place	Learning	root	306.484375	336.5	152	87
+place	Coding	root	217.734375	535	152	87
+place	Evals	root	310.484375	743	144	106.14868927001953
+route	L_User_Triage_0	root	root
+section	L_User_Triage_0	L_User_Triage_0_s0	382.484375,78	382.484375,118		User	Triage
+place-label	edge	L_User_Triage_0	0	0	0	0	0
+route	L_Triage_Employee_0	root	root
+section	L_Triage_Employee_0	L_Triage_Employee_0_s0	342.884375,184	112,326	342.884375,204 112,204	Triage	Employee
+place-label	edge	L_Triage_Employee_0	0	12	244	200	42
+route	L_Triage_Learning_0	root	root
+section	L_Triage_Learning_0	L_Triage_Learning_0_s0	369.284375,184	360.484375,336.5	369.284375,224 299.6328125,224 299.6328125,306 360.484375,306	Triage	Learning
+place-label	edge	L_Triage_Learning_0	0	233.6328125	254.5	131.703125	21
+route	L_Triage_Learning_2	root	root
+section	L_Triage_Learning_2	L_Triage_Learning_2_s0	395.684375,184	404.484375,336.5	395.684375,224 465.3359375,224 465.3359375,306 404.484375,306	Triage	Learning
+place-label	edge	L_Triage_Learning_2	0	385.3359375	254.5	159.734375	21
+route	L_Learning_Coding_0	root	root
+section	L_Learning_Coding_0	L_Learning_Coding_0_s0	360.484375,423.5	293.734375,535	360.484375,454 293.734375,454	Learning	Coding
+place-label	edge	L_Learning_Coding_0	0	219.234375	474	148.9375	21
+route	L_Employee_Evals_0	root	root
+section	L_Employee_Evals_0	L_Employee_Evals_0_s0	112,434	345.284375,743	112,484.5 112,672.5 112,723 345.284375,723	Employee	Evals
+place-label	edge	L_Employee_Evals_0	0	50.5	568	122.96875	21
+route	L_Learning_Evals_0	root	root
+section	L_Learning_Evals_0	L_Learning_Evals_0_s0	404.484375,423.5	394.884375,743	404.484375,454 471.234375,454 471.234375,484.5 471.234375,672.5 471.234375,703 394.884375,703	Learning	Evals
+place-label	edge	L_Learning_Evals_0	0	409.734375	568	122.96875	21
+route	L_Coding_Evals_0	root	root
+section	L_Coding_Evals_0	L_Coding_Evals_0_s0	293.734375,622	370.084375,743	293.734375,703 370.084375,703	Coding	Evals
+place-label	edge	L_Coding_Evals_0	0	232.234375	662	122.96875	21
+route	L_Triage_Evals_0	root	root
+section	L_Triage_Evals_0	L_Triage_Evals_0_s0	422.084375,184	419.684375,743	422.084375,204 565.0703125,204 565.0703125,265 565.0703125,380 565.0703125,578.5 565.0703125,672.5 565.0703125,723 419.684375,723	Triage	Evals
+place-label	edge	L_Triage_Evals_0	0	503.5703125	474	122.96875	21

@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 1c4536c6a299efde
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Start	root	171.2268829345703	45
+node	WaitAny	root	159.34375	66
+node	S0	root	152	87
+node	S1	root	152	66
+node	S2	root	157.296875	66
+node	Done	root	171.2268829345703	45
+node	Open	root	152	66
+node	Release	root	163.53125	66
+edge	L_Start_WaitAny_0	root	Start	WaitAny
+label	edge	L_Start_WaitAny_0	0		0	0
+option	edge-label	L_Start_WaitAny_0	0	edgeLabels.inline	true
+option	edge-label	L_Start_WaitAny_0	0	edgeLabels.placement	CENTER
+edge	L_WaitAny_S0_0	root	WaitAny	S0
+label	edge	L_WaitAny_S0_0	0	idle available	80.953125	21
+option	edge-label	L_WaitAny_S0_0	0	edgeLabels.inline	true
+option	edge-label	L_WaitAny_S0_0	0	edgeLabels.placement	CENTER
+edge	L_WaitAny_S1_0	root	WaitAny	S1
+label	edge	L_WaitAny_S1_0	0	error state	63.8125	21
+option	edge-label	L_WaitAny_S1_0	0	edgeLabels.inline	true
+option	edge-label	L_WaitAny_S1_0	0	edgeLabels.placement	CENTER
+edge	L_WaitAny_S2_0	root	WaitAny	S2
+label	edge	L_WaitAny_S2_0	0	permit to open one conn	151	21
+option	edge-label	L_WaitAny_S2_0	0	edgeLabels.inline	true
+option	edge-label	L_WaitAny_S2_0	0	edgeLabels.placement	CENTER
+edge	L_S0_Done_0	root	S0	Done
+label	edge	L_S0_Done_0	0	got connection	91.078125	21
+option	edge-label	L_S0_Done_0	0	edgeLabels.inline	true
+option	edge-label	L_S0_Done_0	0	edgeLabels.placement	CENTER
+edge	L_S2_Open_0	root	S2	Open
+label	edge	L_S2_Open_0	0		0	0
+option	edge-label	L_S2_Open_0	0	edgeLabels.inline	true
+option	edge-label	L_S2_Open_0	0	edgeLabels.placement	CENTER
+edge	L_Open_Release_0	root	Open	Release
+label	edge	L_Open_Release_0	0		0	0
+option	edge-label	L_Open_Release_0	0	edgeLabels.inline	true
+option	edge-label	L_Open_Release_0	0	edgeLabels.placement	CENTER
+edge	L_Release_Done_0	root	Release	Done
+label	edge	L_Release_Done_0	0	got connection	91.078125	21
+option	edge-label	L_Release_Done_0	0	edgeLabels.inline	true
+option	edge-label	L_Release_Done_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	568.4140625	721
+place	Start	root	194.38655853271484	12	171.2268829345703	45
+place	WaitAny	root	200.328125	97	159.34375	66
+place	S0	root	12	264	152	87
+place	S1	root	204	264	152	66
+place	S2	root	396	274.5	157.296875	66
+place	Done	root	195.71077728271482	664	171.2268829345703	45
+place	Open	root	398.6484375	391	152	66
+place	Release	root	392.8828125	497	163.53125	66
+route	L_Start_WaitAny_0	root	root
+section	L_Start_WaitAny_0	L_Start_WaitAny_0_s0	280,57	280,97		Start	WaitAny
+place-label	edge	L_Start_WaitAny_0	0	0	0	0	0
+route	L_WaitAny_S0_0	root	root
+section	L_WaitAny_S0_0	L_WaitAny_S0_0_s0	245.1640625,163	88,264	245.1640625,183 88,183	WaitAny	S0
+place-label	edge	L_WaitAny_S0_0	0	47.5	203	80.953125	21
+route	L_WaitAny_S1_0	root	root
+section	L_WaitAny_S1_0	L_WaitAny_S1_0_s0	280,163	280,264		WaitAny	S1
+place-label	edge	L_WaitAny_S1_0	0	248	203	63.8125	21
+route	L_WaitAny_S2_0	root	root
+section	L_WaitAny_S2_0	L_WaitAny_S2_0_s0	314.8359375,163	474.6484375,274.5	314.8359375,183 474.6484375,183	WaitAny	S2
+place-label	edge	L_WaitAny_S2_0	0	399.1484375	203	151	21
+route	L_S0_Done_0	root	root
+section	L_S0_Done_0	L_S0_Done_0_s0	88,351	256.1197382609049,664	88,424 88,613.5 88,644 256.1197382609049,644	S0	Done
+place-label	edge	L_S0_Done_0	0	42	519.5	91.078125	21
+route	L_S2_Open_0	root	root
+section	L_S2_Open_0	L_S2_Open_0_s0	474.6484375,340.5	474.6484375,391		S2	Open
+place-label	edge	L_S2_Open_0	0	0	0	0	0
+route	L_Open_Release_0	root	root
+section	L_Open_Release_0	L_Open_Release_0_s0	474.6484375,457	474.6484375,497		Open	Release
+place-label	edge	L_Open_Release_0	0	0	0	0	0
+route	L_Release_Done_0	root	root
+section	L_Release_Done_0	L_Release_Done_0_s0	474.6484375,563	306.52869923909503,664	474.6484375,644 306.52869923909503,644	Release	Done
+place-label	edge	L_Release_Done_0	0	428.6484375	603	91.078125	21

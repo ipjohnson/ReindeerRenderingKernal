@@ -1,0 +1,100 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source bfb6bfbb991a31bc
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Allocated	root	136	37
+node	Active	root	136	37
+node	Expired	root	136	37
+node	Deleted	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	Allocated
+label	edge	edge0	0	first call for derived identifier	174.296875	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Allocated	Active
+label	edge	edge1	0	execute or upload	111.3125	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Active	Active
+label	edge	edge2	0	call inside cooldown	124.53125	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Active	Expired
+label	edge	edge3	0	cooldown elapses without activity	200	42
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Active	Expired
+label	edge	edge4	0	maximum lifetime reached	163.390625	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Active	Deleted
+label	edge	edge5	0	conversation ends (broker deletes)	200	42
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Expired	root_end
+label	edge	edge6	0	files and variables gone	147.109375	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Deleted	root_end
+label	edge	edge7	0		0	0
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Expired	Allocated
+label	edge	edge8	0	next call, state loss surfaced to model	200	42
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	776.890625	669
+place	root_start	root	434.140625	12	14	14
+place	Allocated	root	376.140625	127	136	37
+place	Active	root	215.4453125	268.75	136	37
+place	Expired	root	246	469	136	37
+place	Deleted	root	476.890625	546	136	37
+place	root_end	root	407.6886658668518	643	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	444.140625,26	444.140625,127		root_start	Allocated
+place-label	edge	edge0	0	356.640625	66	174.296875	21
+route	edge1	root	root
+section	edge1	edge1_s0	424.8072916666667,164	283.4453125,268.75	424.8072916666667,184 283.4453125,184	Allocated	Active
+place-label	edge	edge1	0	227.4453125	204	111.3125	21
+route	edge2	root	root
+section	edge2	edge2_s0	215.4453125,285.0833333333333	215.4453125,289.4166666666667	195.4453125,285.0833333333333 195.4453125,289.4166666666667	Active	Active
+place-label	edge	edge2	0	66.9140625	276.75	124.53125	21
+route	edge3	root	root
+section	edge3	edge3_s0	254.4453125,305.75	285,469	254.4453125,327 112,327 112,429 285,429	Active	Expired
+place-label	edge	edge3	0	12	367	200	42
+route	edge4	root	root
+section	edge4	edge4_s0	283.4453125,305.75	314,469	283.4453125,347 314,347	Active	Expired
+place-label	edge	edge4	0	232	377.5	163.390625	21
+route	edge5	root	root
+section	edge5	edge5_s0	312.4453125,305.75	544.890625,546	312.4453125,327 515.390625,327 515.390625,449 544.890625,449 544.890625,487.5	Active	Deleted
+place-label	edge	edge5	0	415.390625	367	200	42
+route	edge6	root	root
+section	edge6	edge6_s0	314,506	415.69309695561725,643	314,623 415.69309695561725,623	Expired	root_end
+place-label	edge	edge6	0	240	554	147.109375	21
+route	edge7	root	root
+section	edge7	edge7_s0	544.890625,583	413.69752804438275,643	544.890625,603 413.69752804438275,603	Deleted	root_end
+place-label	edge	edge7	0	0	0	0	0
+route	edge8	root	root
+section	edge8	edge8_s0	343,469	463.47395833333337,164	343,429 664.890625,429 664.890625,388 664.890625,214.5 664.890625,184 463.47395833333337,184	Expired	Allocated
+place-label	edge	edge8	0	564.890625	265	200	42

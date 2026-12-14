@@ -1,0 +1,125 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c32454acd1c20263
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	__START__	root	66.39057159423828	66.39057159423828
+node	__END__	root	65.78749084472656	65.78749084472656
+node	Supervisor	root	150	51
+node	User	root	150	51
+node	AccountInfo	root	150	72
+node	BillPayment	root	150	72
+node	TransactionHistory	root	150	72
+node	RepeatTransaction	root	150	72
+edge	L___START___Supervisor_0	root	__START__	Supervisor
+label	edge	L___START___Supervisor_0	0		0	0
+option	edge-label	L___START___Supervisor_0	0	edgeLabels.inline	true
+option	edge-label	L___START___Supervisor_0	0	edgeLabels.placement	CENTER
+edge	L_Supervisor_User_0	root	Supervisor	User
+label	edge	L_Supervisor_User_0	0	Ask to	38.90625	21
+option	edge-label	L_Supervisor_User_0	0	edgeLabels.inline	true
+option	edge-label	L_Supervisor_User_0	0	edgeLabels.placement	CENTER
+edge	L_Supervisor_RepeatTransaction_0	root	Supervisor	RepeatTransaction
+label	edge	L_Supervisor_RepeatTransaction_0	0		0	0
+option	edge-label	L_Supervisor_RepeatTransaction_0	0	edgeLabels.inline	true
+option	edge-label	L_Supervisor_RepeatTransaction_0	0	edgeLabels.placement	CENTER
+edge	L_Supervisor_TransactionHistory_0	root	Supervisor	TransactionHistory
+label	edge	L_Supervisor_TransactionHistory_0	0		0	0
+option	edge-label	L_Supervisor_TransactionHistory_0	0	edgeLabels.inline	true
+option	edge-label	L_Supervisor_TransactionHistory_0	0	edgeLabels.placement	CENTER
+edge	L_Supervisor___END___0	root	Supervisor	__END__
+label	edge	L_Supervisor___END___0	0		0	0
+option	edge-label	L_Supervisor___END___0	0	edgeLabels.inline	true
+option	edge-label	L_Supervisor___END___0	0	edgeLabels.placement	CENTER
+edge	L_Supervisor_BillPayment_0	root	Supervisor	BillPayment
+label	edge	L_Supervisor_BillPayment_0	0		0	0
+option	edge-label	L_Supervisor_BillPayment_0	0	edgeLabels.inline	true
+option	edge-label	L_Supervisor_BillPayment_0	0	edgeLabels.placement	CENTER
+edge	L_Supervisor_AccountInfo_0	root	Supervisor	AccountInfo
+label	edge	L_Supervisor_AccountInfo_0	0		0	0
+option	edge-label	L_Supervisor_AccountInfo_0	0	edgeLabels.inline	true
+option	edge-label	L_Supervisor_AccountInfo_0	0	edgeLabels.placement	CENTER
+edge	L_User_Supervisor_0	root	User	Supervisor
+label	edge	L_User_Supervisor_0	0		0	0
+option	edge-label	L_User_Supervisor_0	0	edgeLabels.inline	true
+option	edge-label	L_User_Supervisor_0	0	edgeLabels.placement	CENTER
+edge	L_AccountInfo_Supervisor_0	root	AccountInfo	Supervisor
+label	edge	L_AccountInfo_Supervisor_0	0		0	0
+option	edge-label	L_AccountInfo_Supervisor_0	0	edgeLabels.inline	true
+option	edge-label	L_AccountInfo_Supervisor_0	0	edgeLabels.placement	CENTER
+edge	L_BillPayment_Supervisor_0	root	BillPayment	Supervisor
+label	edge	L_BillPayment_Supervisor_0	0		0	0
+option	edge-label	L_BillPayment_Supervisor_0	0	edgeLabels.inline	true
+option	edge-label	L_BillPayment_Supervisor_0	0	edgeLabels.placement	CENTER
+edge	L_TransactionHistory_Supervisor_0	root	TransactionHistory	Supervisor
+label	edge	L_TransactionHistory_Supervisor_0	0		0	0
+option	edge-label	L_TransactionHistory_Supervisor_0	0	edgeLabels.inline	true
+option	edge-label	L_TransactionHistory_Supervisor_0	0	edgeLabels.placement	CENTER
+edge	L_RepeatTransaction_Supervisor_0	root	RepeatTransaction	Supervisor
+label	edge	L_RepeatTransaction_Supervisor_0	0		0	0
+option	edge-label	L_RepeatTransaction_Supervisor_0	0	edgeLabels.inline	true
+option	edge-label	L_RepeatTransaction_Supervisor_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	965.4906158447266	484.3905715942383
+place	__START__	root	383.1380475362141	12	66.39057159423828	66.39057159423828
+place	__END__	root	507.703125	309.3905715942383	65.78749084472656	65.78749084472656
+place	Supervisor	root	341.33333333333326	118.39057159423828	150	51
+place	User	root	12	421.3905715942383	150	51
+place	AccountInfo	root	803.4906158447266	309.3905715942383	150	72
+place	BillPayment	root	613.4906158447266	309.3905715942383	150	72
+place	TransactionHistory	root	317.703125	309.3905715942383	150	72
+place	RepeatTransaction	root	127.703125	309.3905715942383	150	72
+route	L___START___Supervisor_0	root	root
+section	L___START___Supervisor_0	L___START___Supervisor_0_s0	416.33333333333326,78.39057159423828	416.33333333333326,118.39057159423828		__START__	Supervisor
+place-label	edge	L___START___Supervisor_0	0	0	0	0	0
+route	L_Supervisor_User_0	root	root
+section	L_Supervisor_User_0	L_Supervisor_User_0_s0	362.1666666666666,169.39057159423828	65.33333333333333,421.3905715942383	362.1666666666666,189.39057159423828 67.29687499999996,189.39057159423828 67.29687499999996,401.3905715942383 65.33333333333333,401.3905715942383	Supervisor	User
+place-label	edge	L_Supervisor_User_0	0	47.79687499999996	334.8905715942383	38.90625	21
+route	L_Supervisor_RepeatTransaction_0	root	root
+section	L_Supervisor_RepeatTransaction_0	L_Supervisor_RepeatTransaction_0_s0	383.83333333333326,169.39057159423828	181.03645833333331,309.3905715942383	383.83333333333326,229.39057159423828 181.03645833333331,229.39057159423828	Supervisor	RepeatTransaction
+place-label	edge	L_Supervisor_RepeatTransaction_0	0	0	0	0	0
+route	L_Supervisor_TransactionHistory_0	root	root
+section	L_Supervisor_TransactionHistory_0	L_Supervisor_TransactionHistory_0_s0	405.49999999999994,169.39057159423828	371.0364583333333,309.3905715942383	405.49999999999994,269.3905715942383 371.0364583333333,269.3905715942383	Supervisor	TransactionHistory
+place-label	edge	L_Supervisor_TransactionHistory_0	0	0	0	0	0
+route	L_Supervisor___END___0	root	root
+section	L_Supervisor___END___0	L_Supervisor___END___0_s0	427.1666666666666,169.39057159423828	540.5968704223633,309.3905715942383	427.1666666666666,269.3905715942383 540.5968704223633,269.3905715942383	Supervisor	__END__
+place-label	edge	L_Supervisor___END___0	0	0	0	0	0
+route	L_Supervisor_BillPayment_0	root	root
+section	L_Supervisor_BillPayment_0	L_Supervisor_BillPayment_0_s0	437.9999999999999,169.39057159423828	666.8239491780599,309.3905715942383	437.9999999999999,249.39057159423828 666.8239491780599,249.39057159423828	Supervisor	BillPayment
+place-label	edge	L_Supervisor_BillPayment_0	0	0	0	0	0
+route	L_Supervisor_AccountInfo_0	root	root
+section	L_Supervisor_AccountInfo_0	L_Supervisor_AccountInfo_0_s0	459.6666666666666,169.39057159423828	856.8239491780599,309.3905715942383	459.6666666666666,209.39057159423828 856.8239491780599,209.39057159423828	Supervisor	AccountInfo
+place-label	edge	L_Supervisor_AccountInfo_0	0	0	0	0	0
+route	L_User_Supervisor_0	root	root
+section	L_User_Supervisor_0	L_User_Supervisor_0_s0	108.66666666666666,421.3905715942383	372.99999999999994,169.39057159423828	108.66666666666666,401.3905715942383 106.703125,401.3905715942383 106.703125,345.3905715942383 106.703125,209.39057159423828 372.99999999999994,209.39057159423828	User	Supervisor
+place-label	edge	L_User_Supervisor_0	0	0	0	0	0
+route	L_AccountInfo_Supervisor_0	root	root
+section	L_AccountInfo_Supervisor_0	L_AccountInfo_Supervisor_0_s0	900.1572825113932,309.3905715942383	470.4999999999999,169.39057159423828	900.1572825113932,189.39057159423828 470.4999999999999,189.39057159423828	AccountInfo	Supervisor
+place-label	edge	L_AccountInfo_Supervisor_0	0	0	0	0	0
+route	L_BillPayment_Supervisor_0	root	root
+section	L_BillPayment_Supervisor_0	L_BillPayment_Supervisor_0_s0	710.1572825113932,309.3905715942383	448.83333333333326,169.39057159423828	710.1572825113932,229.39057159423828 448.83333333333326,229.39057159423828	BillPayment	Supervisor
+place-label	edge	L_BillPayment_Supervisor_0	0	0	0	0	0
+route	L_TransactionHistory_Supervisor_0	root	root
+section	L_TransactionHistory_Supervisor_0	L_TransactionHistory_Supervisor_0_s0	414.36979166666663,309.3905715942383	416.33333333333326,169.39057159423828	414.36979166666663,289.3905715942383 416.33333333333326,289.3905715942383	TransactionHistory	Supervisor
+place-label	edge	L_TransactionHistory_Supervisor_0	0	0	0	0	0
+route	L_RepeatTransaction_Supervisor_0	root	root
+section	L_RepeatTransaction_Supervisor_0	L_RepeatTransaction_Supervisor_0_s0	224.36979166666666,309.3905715942383	394.66666666666663,169.39057159423828	224.36979166666666,249.39057159423828 394.66666666666663,249.39057159423828	RepeatTransaction	Supervisor
+place-label	edge	L_RepeatTransaction_Supervisor_0	0	0	0	0	0

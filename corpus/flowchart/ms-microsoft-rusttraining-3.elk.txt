@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 1476e956602ba772
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	R	root	152	45
+node	IMM	root	152.609375	66
+node	MUT	root	152.609375	66
+node	CONFLICT	root	152	87
+node	SAFE	root	152	66
+node	SAFE2	root	152	45
+node	ERR	root	152	45
+edge	L_R_IMM_0	root	R	IMM
+label	edge	L_R_IMM_0	0		0	0
+option	edge-label	L_R_IMM_0	0	edgeLabels.inline	true
+option	edge-label	L_R_IMM_0	0	edgeLabels.placement	CENTER
+edge	L_R_MUT_0	root	R	MUT
+label	edge	L_R_MUT_0	0		0	0
+option	edge-label	L_R_MUT_0	0	edgeLabels.inline	true
+option	edge-label	L_R_MUT_0	0	edgeLabels.placement	CENTER
+edge	L_R_CONFLICT_0	root	R	CONFLICT
+label	edge	L_R_CONFLICT_0	0		0	0
+option	edge-label	L_R_CONFLICT_0	0	edgeLabels.inline	true
+option	edge-label	L_R_CONFLICT_0	0	edgeLabels.placement	CENTER
+edge	L_IMM_SAFE_0	root	IMM	SAFE
+label	edge	L_IMM_SAFE_0	0		0	0
+option	edge-label	L_IMM_SAFE_0	0	edgeLabels.inline	true
+option	edge-label	L_IMM_SAFE_0	0	edgeLabels.placement	CENTER
+edge	L_MUT_SAFE2_0	root	MUT	SAFE2
+label	edge	L_MUT_SAFE2_0	0		0	0
+option	edge-label	L_MUT_SAFE2_0	0	edgeLabels.inline	true
+option	edge-label	L_MUT_SAFE2_0	0	edgeLabels.placement	CENTER
+edge	L_CONFLICT_ERR_0	root	CONFLICT	ERR
+label	edge	L_CONFLICT_ERR_0	0		0	0
+option	edge-label	L_CONFLICT_ERR_0	0	edgeLabels.inline	true
+option	edge-label	L_CONFLICT_ERR_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	561.21875	302
+place	R	root	204.9140625	12	152	45
+place	IMM	root	12	107.5	152.609375	66
+place	MUT	root	204.609375	107.5	152.609375	66
+place	CONFLICT	root	397.21875	97	152	87
+place	SAFE	root	12.3046875	224	152	66
+place	SAFE2	root	204.9140625	224	152	45
+place	ERR	root	397.21875	224	152	45
+route	L_R_IMM_0	root	root
+section	L_R_IMM_0	L_R_IMM_0_s0	247.9140625,57	88.3046875,107.5	247.9140625,77 88.3046875,77	R	IMM
+place-label	edge	L_R_IMM_0	0	0	0	0	0
+route	L_R_MUT_0	root	root
+section	L_R_MUT_0	L_R_MUT_0_s0	280.9140625,57	280.9140625,107.5		R	MUT
+place-label	edge	L_R_MUT_0	0	0	0	0	0
+route	L_R_CONFLICT_0	root	root
+section	L_R_CONFLICT_0	L_R_CONFLICT_0_s0	313.9140625,57	473.21875,97	313.9140625,77 473.21875,77	R	CONFLICT
+place-label	edge	L_R_CONFLICT_0	0	0	0	0	0
+route	L_IMM_SAFE_0	root	root
+section	L_IMM_SAFE_0	L_IMM_SAFE_0_s0	88.3046875,173.5	88.3046875,224		IMM	SAFE
+place-label	edge	L_IMM_SAFE_0	0	0	0	0	0
+route	L_MUT_SAFE2_0	root	root
+section	L_MUT_SAFE2_0	L_MUT_SAFE2_0_s0	280.9140625,173.5	280.9140625,224		MUT	SAFE2
+place-label	edge	L_MUT_SAFE2_0	0	0	0	0	0
+route	L_CONFLICT_ERR_0	root	root
+section	L_CONFLICT_ERR_0	L_CONFLICT_ERR_0_s0	473.21875,184	473.21875,224		CONFLICT	ERR
+place-label	edge	L_CONFLICT_ERR_0	0	0	0	0	0

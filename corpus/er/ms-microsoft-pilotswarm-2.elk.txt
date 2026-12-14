@@ -1,0 +1,131 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 63f5e8e0361efdb6
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-PROVIDERS-0	root	122.46875	81
+node	entity-PROVIDER_INSTANCES-1	root	200	81
+node	entity-MODELS-2	root	99.125	81
+node	entity-MODEL_CAPABILITIES-3	root	190.6875	81
+node	entity-MODEL_PRICES-4	root	149.703125	81
+node	entity-TOKEN_POOLS-5	root	144.015625	81
+node	entity-POOL_GRANTS-6	root	145.03125	81
+node	entity-QUOTA_RULES-7	root	143.21875	81
+node	entity-QUOTA_COUNTERS-8	root	175.09375	81
+node	entity-SESSIONS-9	root	111.59375	81
+node	entity-TURN_METRICS-10	root	149.671875	81
+edge	id_entity-PROVIDERS-0_entity-PROVIDER_INSTANCES-1_0	root	entity-PROVIDERS-0	entity-PROVIDER_INSTANCES-1
+label	edge	id_entity-PROVIDERS-0_entity-PROVIDER_INSTANCES-1_0	0	has	22.578125	21
+option	edge-label	id_entity-PROVIDERS-0_entity-PROVIDER_INSTANCES-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-PROVIDERS-0_entity-PROVIDER_INSTANCES-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-PROVIDERS-0_entity-MODELS-2_1	root	entity-PROVIDERS-0	entity-MODELS-2
+label	edge	id_entity-PROVIDERS-0_entity-MODELS-2_1	0	offers	34.765625	21
+option	edge-label	id_entity-PROVIDERS-0_entity-MODELS-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-PROVIDERS-0_entity-MODELS-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-MODELS-2_entity-MODEL_CAPABILITIES-3_2	root	entity-MODELS-2	entity-MODEL_CAPABILITIES-3
+label	edge	id_entity-MODELS-2_entity-MODEL_CAPABILITIES-3_2	0	over time	57.578125	21
+option	edge-label	id_entity-MODELS-2_entity-MODEL_CAPABILITIES-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-MODELS-2_entity-MODEL_CAPABILITIES-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-MODELS-2_entity-MODEL_PRICES-4_3	root	entity-MODELS-2	entity-MODEL_PRICES-4
+label	edge	id_entity-MODELS-2_entity-MODEL_PRICES-4_3	0	analytics only	84.046875	21
+option	edge-label	id_entity-MODELS-2_entity-MODEL_PRICES-4_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-MODELS-2_entity-MODEL_PRICES-4_3	0	edgeLabels.placement	CENTER
+edge	id_entity-PROVIDER_INSTANCES-1_entity-TOKEN_POOLS-5_4	root	entity-PROVIDER_INSTANCES-1	entity-TOKEN_POOLS-5
+label	edge	id_entity-PROVIDER_INSTANCES-1_entity-TOKEN_POOLS-5_4	0	root pool	54.484375	21
+option	edge-label	id_entity-PROVIDER_INSTANCES-1_entity-TOKEN_POOLS-5_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-PROVIDER_INSTANCES-1_entity-TOKEN_POOLS-5_4	0	edgeLabels.placement	CENTER
+edge	id_entity-TOKEN_POOLS-5_entity-TOKEN_POOLS-5_5	root	entity-TOKEN_POOLS-5	entity-TOKEN_POOLS-5
+label	edge	id_entity-TOKEN_POOLS-5_entity-TOKEN_POOLS-5_5	0	parent of	55.265625	21
+option	edge-label	id_entity-TOKEN_POOLS-5_entity-TOKEN_POOLS-5_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-TOKEN_POOLS-5_entity-TOKEN_POOLS-5_5	0	edgeLabels.placement	CENTER
+edge	id_entity-TOKEN_POOLS-5_entity-POOL_GRANTS-6_6	root	entity-TOKEN_POOLS-5	entity-POOL_GRANTS-6
+label	edge	id_entity-TOKEN_POOLS-5_entity-POOL_GRANTS-6_6	0	shared with	71.59375	21
+option	edge-label	id_entity-TOKEN_POOLS-5_entity-POOL_GRANTS-6_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-TOKEN_POOLS-5_entity-POOL_GRANTS-6_6	0	edgeLabels.placement	CENTER
+edge	id_entity-TOKEN_POOLS-5_entity-QUOTA_RULES-7_7	root	entity-TOKEN_POOLS-5	entity-QUOTA_RULES-7
+label	edge	id_entity-TOKEN_POOLS-5_entity-QUOTA_RULES-7_7	0	limited by	59.140625	21
+option	edge-label	id_entity-TOKEN_POOLS-5_entity-QUOTA_RULES-7_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-TOKEN_POOLS-5_entity-QUOTA_RULES-7_7	0	edgeLabels.placement	CENTER
+edge	id_entity-QUOTA_RULES-7_entity-QUOTA_COUNTERS-8_8	root	entity-QUOTA_RULES-7	entity-QUOTA_COUNTERS-8
+label	edge	id_entity-QUOTA_RULES-7_entity-QUOTA_COUNTERS-8_8	0	spends into	71.609375	21
+option	edge-label	id_entity-QUOTA_RULES-7_entity-QUOTA_COUNTERS-8_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-QUOTA_RULES-7_entity-QUOTA_COUNTERS-8_8	0	edgeLabels.placement	CENTER
+edge	id_entity-MODELS-2_entity-QUOTA_RULES-7_9	root	entity-MODELS-2	entity-QUOTA_RULES-7
+label	edge	id_entity-MODELS-2_entity-QUOTA_RULES-7_9	0	scoped to	60.71875	21
+option	edge-label	id_entity-MODELS-2_entity-QUOTA_RULES-7_9	0	edgeLabels.inline	true
+option	edge-label	id_entity-MODELS-2_entity-QUOTA_RULES-7_9	0	edgeLabels.placement	CENTER
+edge	id_entity-SESSIONS-9_entity-TOKEN_POOLS-5_10	root	entity-SESSIONS-9	entity-TOKEN_POOLS-5
+label	edge	id_entity-SESSIONS-9_entity-TOKEN_POOLS-5_10	0	draws from	69.234375	21
+option	edge-label	id_entity-SESSIONS-9_entity-TOKEN_POOLS-5_10	0	edgeLabels.inline	true
+option	edge-label	id_entity-SESSIONS-9_entity-TOKEN_POOLS-5_10	0	edgeLabels.placement	CENTER
+edge	id_entity-SESSIONS-9_entity-TURN_METRICS-10_11	root	entity-SESSIONS-9	entity-TURN_METRICS-10
+label	edge	id_entity-SESSIONS-9_entity-TURN_METRICS-10_11	0	records	46.6875	21
+option	edge-label	id_entity-SESSIONS-9_entity-TURN_METRICS-10_11	0	edgeLabels.inline	true
+option	edge-label	id_entity-SESSIONS-9_entity-TURN_METRICS-10_11	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	983.4388020833333	833
+place	entity-PROVIDERS-0	root	366.4010416666667	12	122.46875	81
+place	entity-PROVIDER_INSTANCES-1	root	543.390625	194	200	81
+place	entity-MODELS-2	root	182.640625	194	99.125	81
+place	entity-MODEL_CAPABILITIES-3	root	302.421875	376	190.6875	81
+place	entity-MODEL_PRICES-4	root	12	376	149.703125	81
+place	entity-TOKEN_POOLS-5	root	612.375	376	144.015625	81
+place	entity-POOL_GRANTS-6	root	654.4375	558	145.03125	81
+place	entity-QUOTA_RULES-7	root	315.2239583333333	558	143.21875	81
+place	entity-QUOTA_COUNTERS-8	root	299.2864583333333	740	175.09375	81
+place	entity-SESSIONS-9	root	801.9388020833333	194	111.59375	81
+place	entity-TURN_METRICS-10	root	821.7669270833333	376	149.671875	81
+route	id_entity-PROVIDERS-0_entity-PROVIDER_INSTANCES-1_0	root	root
+section	id_entity-PROVIDERS-0_entity-PROVIDER_INSTANCES-1_0	id_entity-PROVIDERS-0_entity-PROVIDER_INSTANCES-1_0_s0	444.7135416666667,93	643.390625,194	444.7135416666667,113 643.390625,113	entity-PROVIDERS-0	entity-PROVIDER_INSTANCES-1
+place-label	edge	id_entity-PROVIDERS-0_entity-PROVIDER_INSTANCES-1_0	0	631.890625	133	22.578125	21
+route	id_entity-PROVIDERS-0_entity-MODELS-2_1	root	root
+section	id_entity-PROVIDERS-0_entity-MODELS-2_1	id_entity-PROVIDERS-0_entity-MODELS-2_1_s0	410.5572916666667,93	232.203125,194	410.5572916666667,113 232.203125,113	entity-PROVIDERS-0	entity-MODELS-2
+place-label	edge	id_entity-PROVIDERS-0_entity-MODELS-2_1	0	214.703125	133	34.765625	21
+route	id_entity-MODELS-2_entity-MODEL_CAPABILITIES-3_2	root	root
+section	id_entity-MODELS-2_entity-MODEL_CAPABILITIES-3_2	id_entity-MODELS-2_entity-MODEL_CAPABILITIES-3_2_s0	251.984375,275	397.765625,376	251.984375,295 397.765625,295	entity-MODELS-2	entity-MODEL_CAPABILITIES-3
+place-label	edge	id_entity-MODELS-2_entity-MODEL_CAPABILITIES-3_2	0	368.765625	315	57.578125	21
+route	id_entity-MODELS-2_entity-MODEL_PRICES-4_3	root	root
+section	id_entity-MODELS-2_entity-MODEL_PRICES-4_3	id_entity-MODELS-2_entity-MODEL_PRICES-4_3_s0	212.421875,275	86.8515625,376	212.421875,295 86.8515625,295	entity-MODELS-2	entity-MODEL_PRICES-4
+place-label	edge	id_entity-MODELS-2_entity-MODEL_PRICES-4_3	0	44.3515625	315	84.046875	21
+route	id_entity-PROVIDER_INSTANCES-1_entity-TOKEN_POOLS-5_4	root	root
+section	id_entity-PROVIDER_INSTANCES-1_entity-TOKEN_POOLS-5_4	id_entity-PROVIDER_INSTANCES-1_entity-TOKEN_POOLS-5_4_s0	643.390625,275	663.7135416666667,376	643.390625,356 663.7135416666667,356	entity-PROVIDER_INSTANCES-1	entity-TOKEN_POOLS-5
+place-label	edge	id_entity-PROVIDER_INSTANCES-1_entity-TOKEN_POOLS-5_4	0	615.890625	315	54.484375	21
+route	id_entity-TOKEN_POOLS-5_entity-TOKEN_POOLS-5_5	root	root
+section	id_entity-TOKEN_POOLS-5_entity-TOKEN_POOLS-5_5	id_entity-TOKEN_POOLS-5_entity-TOKEN_POOLS-5_5_s0	612.375,407	612.375,426	592.375,407 592.375,426	entity-TOKEN_POOLS-5	entity-TOKEN_POOLS-5
+place-label	edge	id_entity-TOKEN_POOLS-5_entity-TOKEN_POOLS-5_5	0	533.109375	406	55.265625	21
+route	id_entity-TOKEN_POOLS-5_entity-POOL_GRANTS-6_6	root	root
+section	id_entity-TOKEN_POOLS-5_entity-POOL_GRANTS-6_6	id_entity-TOKEN_POOLS-5_entity-POOL_GRANTS-6_6_s0	705.0520833333334,457	726.953125,558	705.0520833333334,477 726.953125,477	entity-TOKEN_POOLS-5	entity-POOL_GRANTS-6
+place-label	edge	id_entity-TOKEN_POOLS-5_entity-POOL_GRANTS-6_6	0	690.953125	497	71.59375	21
+route	id_entity-TOKEN_POOLS-5_entity-QUOTA_RULES-7_7	root	root
+section	id_entity-TOKEN_POOLS-5_entity-QUOTA_RULES-7_7	id_entity-TOKEN_POOLS-5_entity-QUOTA_RULES-7_7_s0	663.7135416666667,457	407.36979166666663,558	663.7135416666667,477 602.5885416666667,477 602.5885416666667,538 407.36979166666663,538	entity-TOKEN_POOLS-5	entity-QUOTA_RULES-7
+place-label	edge	id_entity-TOKEN_POOLS-5_entity-QUOTA_RULES-7_7	0	572.5885416666667	497	59.140625	21
+route	id_entity-QUOTA_RULES-7_entity-QUOTA_COUNTERS-8_8	root	root
+section	id_entity-QUOTA_RULES-7_entity-QUOTA_COUNTERS-8_8	id_entity-QUOTA_RULES-7_entity-QUOTA_COUNTERS-8_8_s0	386.8333333333333,639	386.8333333333333,740		entity-QUOTA_RULES-7	entity-QUOTA_COUNTERS-8
+place-label	edge	id_entity-QUOTA_RULES-7_entity-QUOTA_COUNTERS-8_8	0	350.8333333333333	679	71.609375	21
+route	id_entity-MODELS-2_entity-QUOTA_RULES-7_9	root	root
+section	id_entity-MODELS-2_entity-QUOTA_RULES-7_9	id_entity-MODELS-2_entity-QUOTA_RULES-7_9_s0	232.203125,275	366.296875,558	232.203125,325.5 232.203125,507.5 232.203125,538 366.296875,538	entity-MODELS-2	entity-QUOTA_RULES-7
+place-label	edge	id_entity-MODELS-2_entity-QUOTA_RULES-7_9	0	201.703125	406	60.71875	21
+route	id_entity-SESSIONS-9_entity-TOKEN_POOLS-5_10	root	root
+section	id_entity-SESSIONS-9_entity-TOKEN_POOLS-5_10	id_entity-SESSIONS-9_entity-TOKEN_POOLS-5_10_s0	842.4700520833333,275	705.0520833333334,376	842.4700520833333,295 774.6484375,295 774.6484375,356 705.0520833333334,356	entity-SESSIONS-9	entity-TOKEN_POOLS-5
+place-label	edge	id_entity-SESSIONS-9_entity-TOKEN_POOLS-5_10	0	739.6484375	315	69.234375	21
+route	id_entity-SESSIONS-9_entity-TURN_METRICS-10_11	root	root
+section	id_entity-SESSIONS-9_entity-TURN_METRICS-10_11	id_entity-SESSIONS-9_entity-TURN_METRICS-10_11_s0	873.0013020833333,275	896.6028645833333,376	873.0013020833333,295 896.6028645833333,295	entity-SESSIONS-9	entity-TURN_METRICS-10
+place-label	edge	id_entity-SESSIONS-9_entity-TURN_METRICS-10_11	0	873.1028645833333	315	46.6875	21

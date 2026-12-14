@@ -1,0 +1,74 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source fac4431ec3708c39
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-LlmProvider-0	root	114.703125	81
+node	entity-LlmModel-1	root	100.703125	81
+node	entity-Agent-2	root	100	81
+node	entity-Session-3	root	100	81
+node	entity-McpServer-4	root	107.6875	81
+node	entity-Tool-5	root	100	81
+node	entity-Capability-6	root	101.484375	81
+edge	id_entity-LlmProvider-0_entity-LlmModel-1_0	root	entity-LlmProvider-0	entity-LlmModel-1
+label	edge	id_entity-LlmProvider-0_entity-LlmModel-1_0	0	contains	52.15625	21
+option	edge-label	id_entity-LlmProvider-0_entity-LlmModel-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-LlmProvider-0_entity-LlmModel-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-Agent-2_entity-LlmModel-1_1	root	entity-Agent-2	entity-LlmModel-1
+label	edge	id_entity-Agent-2_entity-LlmModel-1_1	0	default model	84.0625	21
+option	edge-label	id_entity-Agent-2_entity-LlmModel-1_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-Agent-2_entity-LlmModel-1_1	0	edgeLabels.placement	CENTER
+edge	id_entity-Session-3_entity-LlmModel-1_2	root	entity-Session-3	entity-LlmModel-1
+label	edge	id_entity-Session-3_entity-LlmModel-1_2	0	override model	92.609375	21
+option	edge-label	id_entity-Session-3_entity-LlmModel-1_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-Session-3_entity-LlmModel-1_2	0	edgeLabels.placement	CENTER
+edge	id_entity-McpServer-4_entity-Tool-5_3	root	entity-McpServer-4	entity-Tool-5
+label	edge	id_entity-McpServer-4_entity-Tool-5_3	0	exposes	52.15625	21
+option	edge-label	id_entity-McpServer-4_entity-Tool-5_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-McpServer-4_entity-Tool-5_3	0	edgeLabels.placement	CENTER
+edge	id_entity-McpServer-4_entity-Capability-6_4	root	entity-McpServer-4	entity-Capability-6
+label	edge	id_entity-McpServer-4_entity-Capability-6_4	0	virtual capability	99.609375	21
+option	edge-label	id_entity-McpServer-4_entity-Capability-6_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-McpServer-4_entity-Capability-6_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	671.1067708333334	287
+place	entity-LlmProvider-0	root	12.000000000000057	12	114.703125	81
+place	entity-LlmModel-1	root	166.35156250000006	194	100.703125	81
+place	entity-Agent-2	root	166.70312500000006	12	100	81
+place	entity-Session-3	root	306.70312500000006	12	100	81
+place	entity-McpServer-4	root	484.14973958333337	12	107.6875	81
+place	entity-Tool-5	root	417.62239583333337	194	100	81
+place	entity-Capability-6	root	557.6223958333335	194	101.484375	81
+route	id_entity-LlmProvider-0_entity-LlmModel-1_0	root	root
+section	id_entity-LlmProvider-0_entity-LlmModel-1_0	id_entity-LlmProvider-0_entity-LlmModel-1_0_s0	69.35156250000006,93	196.52734375000006,194	69.35156250000006,174 196.52734375000006,174	entity-LlmProvider-0	entity-LlmModel-1
+place-label	edge	id_entity-LlmProvider-0_entity-LlmModel-1_0	0	42.85156250000006	133	52.15625	21
+route	id_entity-Agent-2_entity-LlmModel-1_1	root	root
+section	id_entity-Agent-2_entity-LlmModel-1_1	id_entity-Agent-2_entity-LlmModel-1_1_s0	216.70312500000006,93	216.70312500000006,194		entity-Agent-2	entity-LlmModel-1
+place-label	edge	id_entity-Agent-2_entity-LlmModel-1_1	0	174.20312500000006	133	84.0625	21
+route	id_entity-Session-3_entity-LlmModel-1_2	root	root
+section	id_entity-Session-3_entity-LlmModel-1_2	id_entity-Session-3_entity-LlmModel-1_2_s0	356.70312500000006,93	236.87890625000006,194	356.70312500000006,174 236.87890625000006,174	entity-Session-3	entity-LlmModel-1
+place-label	edge	id_entity-Session-3_entity-LlmModel-1_2	0	310.20312500000006	133	92.609375	21
+route	id_entity-McpServer-4_entity-Tool-5_3	root	root
+section	id_entity-McpServer-4_entity-Tool-5_3	id_entity-McpServer-4_entity-Tool-5_3_s0	523.3789062500001,93	467.62239583333337,194	523.3789062500001,113 467.62239583333337,113	entity-McpServer-4	entity-Tool-5
+place-label	edge	id_entity-McpServer-4_entity-Tool-5_3	0	441.12239583333337	133	52.15625	21
+route	id_entity-McpServer-4_entity-Capability-6_4	root	root
+section	id_entity-McpServer-4_entity-Capability-6_4	id_entity-McpServer-4_entity-Capability-6_4_s0	552.6080729166667,93	608.3645833333335,194	552.6080729166667,113 608.3645833333335,113	entity-McpServer-4	entity-Capability-6
+place-label	edge	id_entity-McpServer-4_entity-Capability-6_4	0	558.3645833333335	133	99.609375	21

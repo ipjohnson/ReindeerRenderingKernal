@@ -1,0 +1,270 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 9e9fc58ed517bc58
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	subGraph3	root
+option	node	subGraph3		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph3		nodeSize.minimum	(81.15625, 0)
+option	node	subGraph3		spacing.baseValue	24
+option	node	subGraph3		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph3		elk.spacing.edgeEdge	20
+option	node	subGraph3		spacing.nodeNode	50
+option	node	subGraph3		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph3		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph3		elk.layered.mergeEdges	false
+option	node	subGraph3		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph3		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph3		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph3		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph3		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph3		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph3	0	Team triage	73.15625	19
+node	team-triage	subGraph3	216	112
+option	node	team-triage		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	remove_area	subGraph3	171.2268829345703	45
+option	node	remove_area		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	triage	subGraph3	176.46609497070312	66
+node	subGraph2	root
+option	node	subGraph2		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph2		nodeSize.minimum	(76.484375, 0)
+option	node	subGraph2		spacing.baseValue	24
+option	node	subGraph2		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph2		elk.spacing.edgeEdge	20
+option	node	subGraph2		spacing.nodeNode	50
+option	node	subGraph2		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph2		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph2		elk.layered.mergeEdges	false
+option	node	subGraph2		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph2		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph2		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph2		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph2		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph2		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph2	0	Area triage	68.484375	19
+node	auto-triage	subGraph2	252	72
+option	node	auto-triage		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	add-needs-area	subGraph2	152	66
+option	node	add-needs-area		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	auto-area-label	subGraph2	152	45
+node	add-area-label	subGraph2	176.46609497070312	66
+node	remove-needs-area	subGraph2	152	66
+option	node	remove-needs-area		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	subGraph1	root
+option	node	subGraph1		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	subGraph1		nodeSize.minimum	(95.171875, 0)
+option	node	subGraph1		spacing.baseValue	24
+option	node	subGraph1		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	subGraph1		elk.spacing.edgeEdge	20
+option	node	subGraph1		spacing.nodeNode	50
+option	node	subGraph1		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	subGraph1		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	subGraph1		elk.layered.mergeEdges	false
+option	node	subGraph1		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	subGraph1		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	subGraph1		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	subGraph1		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	subGraph1		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	subGraph1		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	subGraph1	0	Issue creation	87.171875	19
+node	select_template	subGraph1	176.46609497070312	66
+node	bug_template	subGraph1	171.2268829345703	45
+node	feature_template	subGraph1	171.2268829345703	45
+node	plain	subGraph1	171.2268829345703	45
+node	add_bug_label	subGraph1	152	45
+node	start	subGraph1	204	91
+option	node	start		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	add_feature_label	subGraph1	152	66
+node	Legend	root
+option	node	Legend		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Legend		nodeSize.minimum	(54.71875, 0)
+option	node	Legend		spacing.baseValue	24
+option	node	Legend		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Legend		elk.spacing.edgeEdge	20
+option	node	Legend		spacing.nodeNode	50
+option	node	Legend		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Legend		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Legend		elk.layered.mergeEdges	false
+option	node	Legend		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Legend		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Legend		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Legend		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Legend		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	Legend	0	Legend	46.71875	19
+node	a	Legend	171.2268829345703	45
+node	b	Legend	231	51
+node	c	Legend	152	45
+node	d	Legend	204	91
+edge	L_select_template_bug_template_0	root	select_template	bug_template
+label	edge	L_select_template_bug_template_0	0		0	0
+option	edge-label	L_select_template_bug_template_0	0	edgeLabels.inline	true
+option	edge-label	L_select_template_bug_template_0	0	edgeLabels.placement	CENTER
+edge	L_select_template_feature_template_0	root	select_template	feature_template
+label	edge	L_select_template_feature_template_0	0		0	0
+option	edge-label	L_select_template_feature_template_0	0	edgeLabels.inline	true
+option	edge-label	L_select_template_feature_template_0	0	edgeLabels.placement	CENTER
+edge	L_select_template_plain_0	root	select_template	plain
+label	edge	L_select_template_plain_0	0		0	0
+option	edge-label	L_select_template_plain_0	0	edgeLabels.inline	true
+option	edge-label	L_select_template_plain_0	0	edgeLabels.placement	CENTER
+edge	L_bug_template_add_bug_label_0	root	bug_template	add_bug_label
+label	edge	L_bug_template_add_bug_label_0	0		0	0
+option	edge-label	L_bug_template_add_bug_label_0	0	edgeLabels.inline	true
+option	edge-label	L_bug_template_add_bug_label_0	0	edgeLabels.placement	CENTER
+edge	L_add_bug_label_start_0	root	add_bug_label	start
+label	edge	L_add_bug_label_start_0	0		0	0
+option	edge-label	L_add_bug_label_start_0	0	edgeLabels.inline	true
+option	edge-label	L_add_bug_label_start_0	0	edgeLabels.placement	CENTER
+edge	L_feature_template_add_feature_label_0	root	feature_template	add_feature_label
+label	edge	L_feature_template_add_feature_label_0	0		0	0
+option	edge-label	L_feature_template_add_feature_label_0	0	edgeLabels.inline	true
+option	edge-label	L_feature_template_add_feature_label_0	0	edgeLabels.placement	CENTER
+edge	L_add_feature_label_start_0	root	add_feature_label	start
+label	edge	L_add_feature_label_start_0	0		0	0
+option	edge-label	L_add_feature_label_start_0	0	edgeLabels.inline	true
+option	edge-label	L_add_feature_label_start_0	0	edgeLabels.placement	CENTER
+edge	L_plain_start_0	root	plain	start
+label	edge	L_plain_start_0	0		0	0
+option	edge-label	L_plain_start_0	0	edgeLabels.inline	true
+option	edge-label	L_plain_start_0	0	edgeLabels.placement	CENTER
+edge	L_team-triage_remove_area_0	root	team-triage	remove_area
+label	edge	L_team-triage_remove_area_0	0	wrong area	70.046875	21
+option	edge-label	L_team-triage_remove_area_0	0	edgeLabels.inline	true
+option	edge-label	L_team-triage_remove_area_0	0	edgeLabels.placement	CENTER
+edge	L_team-triage_triage_0	root	team-triage	triage
+label	edge	L_team-triage_triage_0	0	correct area	74.703125	21
+option	edge-label	L_team-triage_triage_0	0	edgeLabels.inline	true
+option	edge-label	L_team-triage_triage_0	0	edgeLabels.placement	CENTER
+edge	L_start_auto-triage_0	root	start	auto-triage
+label	edge	L_start_auto-triage_0	0		0	0
+option	edge-label	L_start_auto-triage_0	0	edgeLabels.inline	true
+option	edge-label	L_start_auto-triage_0	0	edgeLabels.placement	CENTER
+edge	L_auto-triage_add-needs-area_0	root	auto-triage	add-needs-area
+label	edge	L_auto-triage_add-needs-area_0	0	no	15.578125	21
+option	edge-label	L_auto-triage_add-needs-area_0	0	edgeLabels.inline	true
+option	edge-label	L_auto-triage_add-needs-area_0	0	edgeLabels.placement	CENTER
+edge	L_auto-triage_auto-area-label_0	root	auto-triage	auto-area-label
+label	edge	L_auto-triage_auto-area-label_0	0	yes	21.796875	21
+option	edge-label	L_auto-triage_auto-area-label_0	0	edgeLabels.inline	true
+option	edge-label	L_auto-triage_auto-area-label_0	0	edgeLabels.placement	CENTER
+edge	L_auto-area-label_remove-needs-area_0	root	auto-area-label	remove-needs-area
+label	edge	L_auto-area-label_remove-needs-area_0	0		0	0
+option	edge-label	L_auto-area-label_remove-needs-area_0	0	edgeLabels.inline	true
+option	edge-label	L_auto-area-label_remove-needs-area_0	0	edgeLabels.placement	CENTER
+edge	L_add-needs-area_add-area-label_0	root	add-needs-area	add-area-label
+label	edge	L_add-needs-area_add-area-label_0	0		0	0
+option	edge-label	L_add-needs-area_add-area-label_0	0	edgeLabels.inline	true
+option	edge-label	L_add-needs-area_add-area-label_0	0	edgeLabels.placement	CENTER
+edge	L_add-area-label_remove-needs-area_0	root	add-area-label	remove-needs-area
+label	edge	L_add-area-label_remove-needs-area_0	0		0	0
+option	edge-label	L_add-area-label_remove-needs-area_0	0	edgeLabels.inline	true
+option	edge-label	L_add-area-label_remove-needs-area_0	0	edgeLabels.placement	CENTER
+edge	L_remove-needs-area_team-triage_0	root	remove-needs-area	team-triage
+label	edge	L_remove-needs-area_team-triage_0	0		0	0
+option	edge-label	L_remove-needs-area_team-triage_0	0	edgeLabels.inline	true
+option	edge-label	L_remove-needs-area_team-triage_0	0	edgeLabels.placement	CENTER
+edge	L_remove_area_add-needs-area_0	root	add-needs-area	remove_area
+label	edge	L_remove_area_add-needs-area_0	0		0	0
+option	edge-label	L_remove_area_add-needs-area_0	0	edgeLabels.inline	true
+option	edge-label	L_remove_area_add-needs-area_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1672.294090270996	1586
+place	subGraph3	root	99.78025105794273	1183	445.69297790527344	391
+place-label	node	subGraph3	0	186.26836395263672	5	73.15625	19
+place	team-triage	subGraph3	145.36777903238934	48	216	112
+place	remove_area	subGraph3	24	301	171.2268829345703	45
+place	triage	subGraph3	245.2268829345703	301	176.46609497070312	66
+place	subGraph2	root	115.24369252522786	556	464.84957122802734	567
+place-label	node	subGraph2	0	198.18259811401367	5	68.484375	19
+place	auto-triage	subGraph2	91.98319040934246	48	252	72
+place	add-needs-area	subGraph2	24	225	152	66
+place	auto-area-label	subGraph2	288.84957122802734	361.5	152	45
+place	add-area-label	subGraph2	62.38347625732422	351	176.46609497070312	66
+place	remove-needs-area	subGraph2	181.73304748535156	477	152	66
+place	subGraph1	root	12	12	652.0672073364258	484
+place-label	node	subGraph1	0	282.4476661682129	5	87.171875	19
+place	select_template	subGraph1	232.99383544921875	48	176.46609497070312	66
+place	bug_template	subGraph1	456.84032440185547	174	171.2268829345703	45
+place	feature_template	subGraph1	235.61344146728516	174	171.2268829345703	45
+place	plain	subGraph1	24	253.5	171.2268829345703	45
+place	add_bug_label	subGraph1	466.4537658691406	253.5	152	45
+place	start	subGraph1	219.2268829345703	369	204	91
+place	add_feature_label	subGraph1	245.2268829345703	243	152	66
+place	Legend	root	704.0672073364258	177.5	956.2268829345703	163
+place-label	node	Legend	0	454.75406646728516	5	46.71875	19
+place	a	Legend	226	71	171.2268829345703	45
+place	b	Legend	447.2268829345703	68	231	51
+place	c	Legend	24	71	152	45
+place	d	Legend	728.2268829345703	48	204	91
+route	L_select_template_bug_template_0	root	subGraph1
+section	L_select_template_bug_template_0	L_select_template_bug_template_0_s0	359.94340667724606,114	542.4537658691406,174	359.94340667724606,144 542.4537658691406,144	select_template	bug_template
+place-label	edge	L_select_template_bug_template_0	0	0	0	0	0
+route	L_select_template_feature_template_0	root	subGraph1
+section	L_select_template_feature_template_0	L_select_template_feature_template_0_s0	321.2268829345703,114	321.2268829345703,174		select_template	feature_template
+place-label	edge	L_select_template_feature_template_0	0	0	0	0	0
+route	L_select_template_plain_0	root	subGraph1
+section	L_select_template_plain_0	L_select_template_plain_0_s0	282.5103591918945,114	109.61344146728514,253.5	282.5103591918945,144 109.61344146728516,144	select_template	plain
+place-label	edge	L_select_template_plain_0	0	0	0	0	0
+route	L_bug_template_add_bug_label_0	root	subGraph1
+section	L_bug_template_add_bug_label_0	L_bug_template_add_bug_label_0_s0	542.4537658691406,219	542.4537658691406,253.5		bug_template	add_bug_label
+place-label	edge	L_bug_template_add_bug_label_0	0	0	0	0	0
+route	L_add_bug_label_start_0	root	subGraph1
+section	L_add_bug_label_start_0	L_add_bug_label_start_0_s0	542.4537658691406,298.5	366.8268829345703,369	542.4537658691406,339 366.8268829345703,339	add_bug_label	start
+place-label	edge	L_add_bug_label_start_0	0	0	0	0	0
+route	L_feature_template_add_feature_label_0	root	subGraph1
+section	L_feature_template_add_feature_label_0	L_feature_template_add_feature_label_0_s0	321.2268829345703,219	321.2268829345703,243		feature_template	add_feature_label
+place-label	edge	L_feature_template_add_feature_label_0	0	0	0	0	0
+route	L_add_feature_label_start_0	root	subGraph1
+section	L_add_feature_label_start_0	L_add_feature_label_start_0_s0	321.2268829345703,309	321.2268829345703,369		add_feature_label	start
+place-label	edge	L_add_feature_label_start_0	0	0	0	0	0
+route	L_plain_start_0	root	subGraph1
+section	L_plain_start_0	L_plain_start_0_s0	109.61344146728514,298.5	275.6268829345703,369	109.61344146728514,339 275.6268829345703,339	plain	start
+place-label	edge	L_plain_start_0	0	0	0	0	0
+route	L_team-triage_remove_area_0	root	subGraph3
+section	L_team-triage_remove_area_0	L_team-triage_remove_area_0_s0	220.96777903238933,160	134.55125528971354,301	220.96777903238933,190 153.91344146728514,190 153.91344146728514,271 134.55125528971354,271	team-triage	remove_area
+place-label	edge	L_team-triage_remove_area_0	0	118.41344146728514	220	70.046875	21
+route	L_team-triage_triage_0	root	subGraph3
+section	L_team-triage_triage_0	L_team-triage_triage_0_s0	285.7677790323893,160	333.4599304199219,301	285.7677790323893,190 333.4599304199219,190	team-triage	triage
+place-label	edge	L_team-triage_triage_0	0	295.9599304199219	220	74.703125	21
+route	L_start_auto-triage_0	root	root
+section	L_start_auto-triage_0	L_start_auto-triage_0_s0	333.2268829345703,472	333.2268829345703,604	333.2268829345703,506 333.2268829345703,546	start	auto-triage
+place-label	edge	L_start_auto-triage_0	0	0	0	0	0
+route	L_auto-triage_add-needs-area_0	root	subGraph2
+section	L_auto-triage_add-needs-area_0	L_auto-triage_add-needs-area_0_s0	179.58319040934245,120	99.99999999999999,225	179.58319040934245,150 100,150	auto-triage	add-needs-area
+place-label	edge	L_auto-triage_add-needs-area_0	0	92	180	15.578125	21
+route	L_auto-triage_auto-area-label_0	root	subGraph2
+section	L_auto-triage_auto-area-label_0	L_auto-triage_auto-area-label_0_s0	256.38319040934243,120	364.84957122802734,361.5	256.38319040934243,150 364.84957122802734,150	auto-triage	auto-area-label
+place-label	edge	L_auto-triage_auto-area-label_0	0	353.84957122802734	180	21.796875	21
+route	L_auto-area-label_remove-needs-area_0	root	subGraph2
+section	L_auto-area-label_remove-needs-area_0	L_auto-area-label_remove-needs-area_0_s0	364.84957122802734,406.5	279.4663808186849,477	364.84957122802734,447 279.4663808186849,447	auto-area-label	remove-needs-area
+place-label	edge	L_auto-area-label_remove-needs-area_0	0	0	0	0	0
+route	L_add-needs-area_add-area-label_0	root	subGraph2
+section	L_add-needs-area_add-area-label_0	L_add-needs-area_add-area-label_0_s0	121.7333333333333,291	150.61652374267578,351	121.7333333333333,321 150.61652374267578,321	add-needs-area	add-area-label
+place-label	edge	L_add-needs-area_add-area-label_0	0	0	0	0	0
+route	L_add-area-label_remove-needs-area_0	root	subGraph2
+section	L_add-area-label_remove-needs-area_0	L_add-area-label_remove-needs-area_0_s0	150.61652374267578,417	235.9997141520182,477	150.61652374267578,447 235.9997141520182,447	add-area-label	remove-needs-area
+place-label	edge	L_add-area-label_remove-needs-area_0	0	0	0	0	0
+route	L_remove-needs-area_team-triage_0	root	root
+section	L_remove-needs-area_team-triage_0	L_remove-needs-area_team-triage_0_s0	372.9767400105794,1099	353.14803009033204,1231	372.9767400105794,1133 372.9767400105794,1153 353.14803009033204,1153 353.14803009033204,1173	remove-needs-area	team-triage
+place-label	edge	L_remove-needs-area_team-triage_0	0	0	0	0	0
+route	L_remove_area_add-needs-area_0	root	root
+section	L_remove_area_add-needs-area_0	L_remove_area_add-needs-area_0_s0	193.5103591918945,847	184.4558787027995,1484	193.5103591918945,877 164.62716878255208,877 164.62716878255208,1133 164.62716878255208,1153 184.4558787027995,1153 184.4558787027995,1173	add-needs-area	remove_area
+place-label	edge	L_remove_area_add-needs-area_0	0	0	0	0	0

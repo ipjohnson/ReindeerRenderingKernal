@@ -1,0 +1,114 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 899e86871a23b42e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Company	root
+option	node	Company		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Company		nodeSize.minimum	(75.921875, 0)
+option	node	Company		spacing.baseValue	24
+option	node	Company		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Company		elk.spacing.edgeEdge	20
+option	node	Company		spacing.nodeNode	50
+option	node	Company		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Company		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Company		elk.layered.mergeEdges	false
+option	node	Company		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Company		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Company		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Company		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Company		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Company		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Company	0	Company	59.921875	19
+node	Company.Product	Company
+option	node	Company.Product		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Company.Product		nodeSize.minimum	(64.25, 0)
+option	node	Company.Product		spacing.baseValue	24
+option	node	Company.Product		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Company.Product		elk.spacing.edgeEdge	20
+option	node	Company.Product		spacing.nodeNode	50
+option	node	Company.Product		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Company.Product		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Company.Product		elk.layered.mergeEdges	false
+option	node	Company.Product		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Company.Product		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Company.Product		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Company.Product		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Company.Product		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Company.Product		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Company.Product	0	Product	48.25	19
+node	Company.Product.Module	Company.Product
+option	node	Company.Product.Module		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Company.Product.Module		nodeSize.minimum	(61.921875, 0)
+option	node	Company.Product.Module		spacing.baseValue	24
+option	node	Company.Product.Module		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Company.Product.Module		elk.spacing.edgeEdge	20
+option	node	Company.Product.Module		spacing.nodeNode	50
+option	node	Company.Product.Module		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Company.Product.Module		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Company.Product.Module		elk.layered.mergeEdges	false
+option	node	Company.Product.Module		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Company.Product.Module		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Company.Product.Module		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Company.Product.Module		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Company.Product.Module		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Company.Product.Module		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Company.Product.Module	0	Module	45.921875	19
+node	Service	Company.Product.Module	73.828125	81
+option	node	Service		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Repository	Company.Product.Module	97.125	81
+node	Facade	Company.Product	72.25	81
+option	node	Facade		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Client	root	62.890625	81
+option	node	Client		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	id_Client_Facade_1	root	Client	Facade
+label	edge	id_Client_Facade_1	0		0	0
+option	edge-label	id_Client_Facade_1	0	edgeLabels.inline	true
+option	edge-label	id_Client_Facade_1	0	edgeLabels.placement	CENTER
+edge	id_Facade_Service_2	root	Facade	Service
+label	edge	id_Facade_Service_2	0		0	0
+option	edge-label	id_Facade_Service_2	0	edgeLabels.inline	true
+option	edge-label	id_Facade_Service_2	0	edgeLabels.placement	CENTER
+edge	id_Service_Repository_3	root	Service	Repository
+label	edge	id_Service_Repository_3	0		0	0
+option	edge-label	id_Service_Repository_3	0	edgeLabels.inline	true
+option	edge-label	id_Service_Repository_3	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	265.125	682
+place	Company	root	12	143	241.125	527
+place-label	node	Company	0	90.6015625	5	59.921875	19
+place	Company.Product	Company	24	58	193.125	445
+place-label	node	Company.Product	0	72.4375	5	48.25	19
+place	Company.Product.Module	Company.Product	24	163	145.125	258
+place-label	node	Company.Product.Module	0	49.6015625	5	45.921875	19
+place	Service	Company.Product.Module	35.6484375	48	73.828125	81
+place	Repository	Company.Product.Module	24	153	97.125	81
+place	Facade	Company.Product	60.4375	48	72.25	81
+place	Client	root	101.1171875	12	62.890625	81
+route	id_Client_Facade_1	root	root
+section	id_Client_Facade_1	id_Client_Facade_1_s0	132.5625,93	132.5625,249	132.5625,133 132.5625,191	Client	Facade
+place-label	edge	id_Client_Facade_1	0	0	0	0	0
+route	id_Facade_Service_2	root	Company.Product
+section	id_Facade_Service_2	id_Facade_Service_2_s0	96.5625,129	96.5625,211	96.5625,153	Facade	Service
+place-label	edge	id_Facade_Service_2	0	0	0	0	0
+route	id_Service_Repository_3	root	Company.Product.Module
+section	id_Service_Repository_3	id_Service_Repository_3_s0	72.5625,129	72.5625,153		Service	Repository
+place-label	edge	id_Service_Repository_3	0	0	0	0	0

@@ -1,0 +1,106 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 103abbf831b42329
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	project_modules	root
+option	node	project_modules		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	project_modules		nodeSize.minimum	(108.390625, 0)
+option	node	project_modules		spacing.baseValue	24
+option	node	project_modules		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	project_modules		elk.spacing.edgeEdge	20
+option	node	project_modules		spacing.nodeNode	50
+option	node	project_modules		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	project_modules		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	project_modules		elk.layered.mergeEdges	false
+option	node	project_modules		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	project_modules		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	project_modules		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	project_modules		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	project_modules		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	project_modules	0	Project Modules	100.390625	19
+node	writes	project_modules	152	45
+node	windows_constants	project_modules	152	45
+node	windows_flags	project_modules	152	45
+node	gui_common	project_modules	152	45
+node	lib_windows_windowing_oak	project_modules	176.46609497070312	66
+node	sys	project_modules	152	45
+node	std	project_modules	152	45
+edge	L_lib_windows_windowing_oak_sys_0	root	lib_windows_windowing_oak	sys
+label	edge	L_lib_windows_windowing_oak_sys_0	0		0	0
+option	edge-label	L_lib_windows_windowing_oak_sys_0	0	edgeLabels.inline	true
+option	edge-label	L_lib_windows_windowing_oak_sys_0	0	edgeLabels.placement	CENTER
+edge	L_lib_windows_windowing_oak_writes_0	root	lib_windows_windowing_oak	writes
+label	edge	L_lib_windows_windowing_oak_writes_0	0		0	0
+option	edge-label	L_lib_windows_windowing_oak_writes_0	0	edgeLabels.inline	true
+option	edge-label	L_lib_windows_windowing_oak_writes_0	0	edgeLabels.placement	CENTER
+edge	L_lib_windows_windowing_oak_windows_constants_0	root	lib_windows_windowing_oak	windows_constants
+label	edge	L_lib_windows_windowing_oak_windows_constants_0	0		0	0
+option	edge-label	L_lib_windows_windowing_oak_windows_constants_0	0	edgeLabels.inline	true
+option	edge-label	L_lib_windows_windowing_oak_windows_constants_0	0	edgeLabels.placement	CENTER
+edge	L_lib_windows_windowing_oak_windows_flags_0	root	lib_windows_windowing_oak	windows_flags
+label	edge	L_lib_windows_windowing_oak_windows_flags_0	0		0	0
+option	edge-label	L_lib_windows_windowing_oak_windows_flags_0	0	edgeLabels.inline	true
+option	edge-label	L_lib_windows_windowing_oak_windows_flags_0	0	edgeLabels.placement	CENTER
+edge	L_lib_windows_windowing_oak_std_0	root	lib_windows_windowing_oak	std
+label	edge	L_lib_windows_windowing_oak_std_0	0		0	0
+option	edge-label	L_lib_windows_windowing_oak_std_0	0	edgeLabels.inline	true
+option	edge-label	L_lib_windows_windowing_oak_std_0	0	edgeLabels.placement	CENTER
+edge	L_lib_windows_windowing_oak_gui_common_0	root	lib_windows_windowing_oak	gui_common
+label	edge	L_lib_windows_windowing_oak_gui_common_0	0		0	0
+option	edge-label	L_lib_windows_windowing_oak_gui_common_0	0	edgeLabels.inline	true
+option	edge-label	L_lib_windows_windowing_oak_gui_common_0	0	edgeLabels.placement	CENTER
+edge	L_sys_std_0	root	sys	std
+label	edge	L_sys_std_0	0		0	0
+option	edge-label	L_sys_std_0	0	edgeLabels.inline	true
+option	edge-label	L_sys_std_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	696.4660949707031	496
+place	project_modules	root	12	12	672.4660949707031	472
+place-label	node	project_modules	0	286.03773498535156	5	100.390625	19
+place	writes	project_modules	284.4660949707031	48	152	45
+place	windows_constants	project_modules	284.4660949707031	143	152	45
+place	windows_flags	project_modules	284.4660949707031	308	152	45
+place	gui_common	project_modules	284.4660949707031	403	152	45
+place	lib_windows_windowing_oak	project_modules	24	244.75	176.46609497070312	66
+place	sys	project_modules	284.4660949707031	238	152	45
+place	std	project_modules	496.4660949707031	255.25	152	45
+route	L_lib_windows_windowing_oak_sys_0	root	project_modules
+section	L_lib_windows_windowing_oak_sys_0	L_lib_windows_windowing_oak_sys_0_s0	200.46609497070312,274.5785714285714	284.4660949707031,260.5	254.46609497070312,274.5785714285714 254.46609497070312,260.5	lib_windows_windowing_oak	sys
+place-label	edge	L_lib_windows_windowing_oak_sys_0	0	0	0	0	0
+route	L_lib_windows_windowing_oak_writes_0	root	project_modules
+section	L_lib_windows_windowing_oak_writes_0	L_lib_windows_windowing_oak_writes_0_s0	200.46609497070312,261.8928571428571	284.4660949707031,70.5	230.46609497070312,261.8928571428571 230.46609497070312,70.5	lib_windows_windowing_oak	writes
+place-label	edge	L_lib_windows_windowing_oak_writes_0	0	0	0	0	0
+route	L_lib_windows_windowing_oak_windows_constants_0	root	project_modules
+section	L_lib_windows_windowing_oak_windows_constants_0	L_lib_windows_windowing_oak_windows_constants_0_s0	200.46609497070312,268.23571428571427	284.4660949707031,165.5	242.46609497070312,268.23571428571427 242.46609497070312,165.5	lib_windows_windowing_oak	windows_constants
+place-label	edge	L_lib_windows_windowing_oak_windows_constants_0	0	0	0	0	0
+route	L_lib_windows_windowing_oak_windows_flags_0	root	project_modules
+section	L_lib_windows_windowing_oak_windows_flags_0	L_lib_windows_windowing_oak_windows_flags_0_s0	200.46609497070312,287.26428571428573	284.4660949707031,330.5	242.46609497070312,287.26428571428573 242.46609497070312,330.5	lib_windows_windowing_oak	windows_flags
+place-label	edge	L_lib_windows_windowing_oak_windows_flags_0	0	0	0	0	0
+route	L_lib_windows_windowing_oak_std_0	root	project_modules
+section	L_lib_windows_windowing_oak_std_0	L_lib_windows_windowing_oak_std_0_s0	200.46609497070312,280.9214285714286	496.4660949707031,281.65	254.46609497070312,280.9214285714286 254.46609497070312,295 466.4660949707031,295 466.4660949707031,281.65	lib_windows_windowing_oak	std
+place-label	edge	L_lib_windows_windowing_oak_std_0	0	0	0	0	0
+route	L_lib_windows_windowing_oak_gui_common_0	root	project_modules
+section	L_lib_windows_windowing_oak_gui_common_0	L_lib_windows_windowing_oak_gui_common_0_s0	200.46609497070312,293.6071428571429	284.4660949707031,425.5	230.46609497070312,293.6071428571429 230.46609497070312,425.5	lib_windows_windowing_oak	gui_common
+place-label	edge	L_lib_windows_windowing_oak_gui_common_0	0	0	0	0	0
+route	L_sys_std_0	root	project_modules
+section	L_sys_std_0	L_sys_std_0_s0	436.4660949707031,260.5	496.4660949707031,273.85	466.4660949707031,260.5 466.4660949707031,273.85	sys	std
+place-label	edge	L_sys_std_0	0	0	0	0	0

@@ -1,0 +1,99 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a1e452c852e0ef43
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Audit	root	152	45
+node	Bail	root	152	45
+node	Barg	root	152	45
+node	Code	root	152	45
+node	Define	root	152	45
+node	Place	root	152	45
+node	Press	root	152	45
+node	Signal	root	152	45
+node	Risk	root	152	45
+edge	L_Place_Press_0	root	Place	Press
+label	edge	L_Place_Press_0	0		0	0
+option	edge-label	L_Place_Press_0	0	edgeLabels.inline	true
+option	edge-label	L_Place_Press_0	0	edgeLabels.placement	CENTER
+edge	L_Signal_Barg_0	root	Signal	Barg
+label	edge	L_Signal_Barg_0	0		0	0
+option	edge-label	L_Signal_Barg_0	0	edgeLabels.inline	true
+option	edge-label	L_Signal_Barg_0	0	edgeLabels.placement	CENTER
+edge	L_Risk_Signal_0	root	Risk	Signal
+label	edge	L_Risk_Signal_0	0		0	0
+option	edge-label	L_Risk_Signal_0	0	edgeLabels.inline	true
+option	edge-label	L_Risk_Signal_0	0	edgeLabels.placement	CENTER
+edge	L_Define_Barg_0	root	Define	Barg
+label	edge	L_Define_Barg_0	0		0	0
+option	edge-label	L_Define_Barg_0	0	edgeLabels.inline	true
+option	edge-label	L_Define_Barg_0	0	edgeLabels.placement	CENTER
+edge	L_Code_Define_0	root	Code	Define
+label	edge	L_Code_Define_0	0		0	0
+option	edge-label	L_Code_Define_0	0	edgeLabels.inline	true
+option	edge-label	L_Code_Define_0	0	edgeLabels.placement	CENTER
+edge	L_Audit_Define_0	root	Audit	Define
+label	edge	L_Audit_Define_0	0		0	0
+option	edge-label	L_Audit_Define_0	0	edgeLabels.inline	true
+option	edge-label	L_Audit_Define_0	0	edgeLabels.placement	CENTER
+edge	L_Bail_Barg_0	root	Bail	Barg
+label	edge	L_Bail_Barg_0	0		0	0
+option	edge-label	L_Bail_Barg_0	0	edgeLabels.inline	true
+option	edge-label	L_Bail_Barg_0	0	edgeLabels.placement	CENTER
+edge	L_Barg_Bail_0	root	Barg	Bail
+label	edge	L_Barg_Bail_0	0		0	0
+option	edge-label	L_Barg_Bail_0	0	edgeLabels.inline	true
+option	edge-label	L_Barg_Bail_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	752	324
+place	Audit	root	12	12	152	45
+place	Bail	root	588	141.58333333333331	152	45
+place	Barg	root	396	141.58333333333331	152	45
+place	Code	root	12	97	152	45
+place	Define	root	204	54.499999999999986	152	45
+place	Place	root	12	182	152	45
+place	Press	root	204	182	152	45
+place	Signal	root	204	267	152	45
+place	Risk	root	12	267	152	45
+route	L_Place_Press_0	root	root
+section	L_Place_Press_0	L_Place_Press_0_s0	164,204.5	204,204.5		Place	Press
+place-label	edge	L_Place_Press_0	0	0	0	0	0
+route	L_Signal_Barg_0	root	root
+section	L_Signal_Barg_0	L_Signal_Barg_0_s0	356,289.5	396,168.25	376,289.5 376,168.25	Signal	Barg
+place-label	edge	L_Signal_Barg_0	0	0	0	0	0
+route	L_Risk_Signal_0	root	root
+section	L_Risk_Signal_0	L_Risk_Signal_0_s0	164,289.5	204,289.5		Risk	Signal
+place-label	edge	L_Risk_Signal_0	0	0	0	0	0
+route	L_Define_Barg_0	root	root
+section	L_Define_Barg_0	L_Define_Barg_0_s0	356,76.99999999999999	396,159.91666666666666	376,76.99999999999999 376,159.91666666666666	Define	Barg
+place-label	edge	L_Define_Barg_0	0	0	0	0	0
+route	L_Code_Define_0	root	root
+section	L_Code_Define_0	L_Code_Define_0_s0	164,119.5	204,81.16666666666666	184,119.5 184,81.16666666666666	Code	Define
+place-label	edge	L_Code_Define_0	0	0	0	0	0
+route	L_Audit_Define_0	root	root
+section	L_Audit_Define_0	L_Audit_Define_0_s0	164,34.5	204,72.83333333333331	184,34.5 184,72.83333333333331	Audit	Define
+place-label	edge	L_Audit_Define_0	0	0	0	0	0
+route	L_Bail_Barg_0	root	root
+section	L_Bail_Barg_0	L_Bail_Barg_0_s0	588,159.91666666666666	548,159.91666666666666		Bail	Barg
+place-label	edge	L_Bail_Barg_0	0	0	0	0	0
+route	L_Barg_Bail_0	root	root
+section	L_Barg_Bail_0	L_Barg_Bail_0_s0	548,168.25	588,168.25		Barg	Bail
+place-label	edge	L_Barg_Bail_0	0	0	0	0	0

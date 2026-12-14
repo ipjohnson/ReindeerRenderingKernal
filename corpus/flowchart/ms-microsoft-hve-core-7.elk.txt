@@ -1,0 +1,302 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 43b418f86a269544
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	BIN	root
+option	node	BIN		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	BIN		nodeSize.minimum	(91.265625, 0)
+option	node	BIN		spacing.baseValue	24
+option	node	BIN		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	BIN		elk.spacing.edgeEdge	20
+option	node	BIN		spacing.nodeNode	50
+option	node	BIN		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	BIN		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	BIN		elk.layered.mergeEdges	false
+option	node	BIN		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	BIN		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	BIN		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	BIN		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	BIN		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	BIN		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	BIN	0	Host Binaries	83.265625	19
+node	FFMPEG	BIN	152	45
+option	node	FFMPEG		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	FFPROBE	BIN	152	45
+option	node	FFPROBE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	NODE	BIN	152	45
+option	node	NODE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	GIT	BIN	152	45
+option	node	GIT		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CHROMIUM	BIN	152	66
+option	node	CHROMIUM		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	REMOTE	root
+option	node	REMOTE		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	REMOTE		nodeSize.minimum	(114.59375, 0)
+option	node	REMOTE		spacing.baseValue	24
+option	node	REMOTE		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	REMOTE		elk.spacing.edgeEdge	20
+option	node	REMOTE		spacing.nodeNode	50
+option	node	REMOTE		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	REMOTE		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	REMOTE		elk.layered.mergeEdges	false
+option	node	REMOTE		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	REMOTE		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	REMOTE		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	REMOTE		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	REMOTE		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	REMOTE		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	REMOTE	0	Remote Services	106.59375	19
+node	GHAPI	REMOTE	152	45
+option	node	GHAPI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	PAGES	REMOTE	152	45
+option	node	PAGES		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	NPM	REMOTE	152	45
+option	node	NPM		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AZURE	REMOTE	152	66
+option	node	AZURE		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	INPUT	root
+option	node	INPUT		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	INPUT		nodeSize.minimum	(295.9375, 0)
+option	node	INPUT		spacing.baseValue	24
+option	node	INPUT		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	INPUT		elk.spacing.edgeEdge	20
+option	node	INPUT		spacing.nodeNode	50
+option	node	INPUT		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	INPUT		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	INPUT		elk.layered.mergeEdges	false
+option	node	INPUT		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	INPUT		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	INPUT		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	INPUT		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	INPUT		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	INPUT		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	INPUT	0	Authored Inputs (may be upstream-generated)	287.9375	19
+node	CONTENT	INPUT	152	87
+option	node	CONTENT		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	WS	INPUT	152	87
+option	node	WS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	TPL	INPUT	152	87
+option	node	TPL		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	HOST	root
+option	node	HOST		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	HOST		nodeSize.minimum	(290.96875, 0)
+option	node	HOST		spacing.baseValue	24
+option	node	HOST		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	HOST		elk.spacing.edgeEdge	20
+option	node	HOST		spacing.nodeNode	50
+option	node	HOST		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	HOST		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	HOST		elk.layered.mergeEdges	false
+option	node	HOST		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	HOST		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	HOST		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	HOST		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	HOST		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	HOST		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	HOST	0	Operator Workstation / CI Runner (trust zone)	282.96875	19
+node	LOOKUP	HOST	152	45
+option	node	LOOKUP		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	DECK	HOST	152	45
+option	node	DECK		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	RENDER	HOST	152	45
+option	node	RENDER		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CHECKS	HOST	152	45
+option	node	CHECKS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	BROWSERCHK	HOST	158.84375	45
+option	node	BROWSERCHK		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	OUT	HOST	152	108
+option	node	OUT		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_LOOKUP_GHAPI_0	root	LOOKUP	GHAPI
+label	edge	L_LOOKUP_GHAPI_0	0	HTTPS + Bearer GITHUB_TOKEN	200	42
+option	edge-label	L_LOOKUP_GHAPI_0	0	edgeLabels.inline	true
+option	edge-label	L_LOOKUP_GHAPI_0	0	edgeLabels.placement	CENTER
+edge	L_LOOKUP_PAGES_0	root	LOOKUP	PAGES
+label	edge	L_LOOKUP_PAGES_0	0	HTTPS, no credentials	140.84375	21
+option	edge-label	L_LOOKUP_PAGES_0	0	edgeLabels.inline	true
+option	edge-label	L_LOOKUP_PAGES_0	0	edgeLabels.placement	CENTER
+edge	L_LOOKUP_OUT_0	root	LOOKUP	OUT
+label	edge	L_LOOKUP_OUT_0	0	writes bundle files	111.28125	21
+option	edge-label	L_LOOKUP_OUT_0	0	edgeLabels.inline	true
+option	edge-label	L_LOOKUP_OUT_0	0	edgeLabels.placement	CENTER
+edge	L_CONTENT_DECK_0	root	CONTENT	DECK
+label	edge	L_CONTENT_DECK_0	0	yaml.safe_load, html escaped	185.21875	21
+option	edge-label	L_CONTENT_DECK_0	0	edgeLabels.inline	true
+option	edge-label	L_CONTENT_DECK_0	0	edgeLabels.placement	CENTER
+edge	L_CONTENT_CHECKS_0	root	CONTENT	CHECKS
+label	edge	L_CONTENT_CHECKS_0	0	yaml.safe_load, html escaped	185.21875	21
+option	edge-label	L_CONTENT_CHECKS_0	0	edgeLabels.inline	true
+option	edge-label	L_CONTENT_CHECKS_0	0	edgeLabels.placement	CENTER
+edge	L_WS_GIT_0	root	WS	GIT
+label	edge	L_WS_GIT_0	0	git -C, fixed args, no shell	157.96875	21
+option	edge-label	L_WS_GIT_0	0	edgeLabels.inline	true
+option	edge-label	L_WS_GIT_0	0	edgeLabels.placement	CENTER
+edge	L_GIT_DECK_0	root	DECK	GIT
+label	edge	L_GIT_DECK_0	0	origin URL + HEAD	120.484375	21
+option	edge-label	L_GIT_DECK_0	0	edgeLabels.inline	true
+option	edge-label	L_GIT_DECK_0	0	edgeLabels.placement	CENTER
+edge	L_DECK_OUT_0	root	DECK	OUT
+label	edge	L_DECK_OUT_0	0	writes deck source	115.9375	21
+option	edge-label	L_DECK_OUT_0	0	edgeLabels.inline	true
+option	edge-label	L_DECK_OUT_0	0	edgeLabels.placement	CENTER
+edge	L_RENDER_NODE_0	root	RENDER	NODE
+label	edge	L_RENDER_NODE_0	0	argv / quoted expansion	149.453125	21
+option	edge-label	L_RENDER_NODE_0	0	edgeLabels.inline	true
+option	edge-label	L_RENDER_NODE_0	0	edgeLabels.placement	CENTER
+edge	L_RENDER_CHECKS_0	root	RENDER	CHECKS
+label	edge	L_RENDER_CHECKS_0	0	argv	27.234375	21
+option	edge-label	L_RENDER_CHECKS_0	0	edgeLabels.inline	true
+option	edge-label	L_RENDER_CHECKS_0	0	edgeLabels.placement	CENTER
+edge	L_RENDER_BROWSERCHK_0	root	RENDER	BROWSERCHK
+label	edge	L_RENDER_BROWSERCHK_0	0	deck path	60.71875	21
+option	edge-label	L_RENDER_BROWSERCHK_0	0	edgeLabels.inline	true
+option	edge-label	L_RENDER_BROWSERCHK_0	0	edgeLabels.placement	CENTER
+edge	L_TPL_NODE_0	root	TPL	NODE
+label	edge	L_TPL_NODE_0	0	trusted renderer CLI; source programs not imported	200	42
+option	edge-label	L_TPL_NODE_0	0	edgeLabels.inline	true
+option	edge-label	L_TPL_NODE_0	0	edgeLabels.placement	CENTER
+edge	L_NODE_NPM_0	root	NODE	NPM
+label	edge	L_NODE_NPM_0	0	HTTPS (npm ci)	100.34375	21
+option	edge-label	L_NODE_NPM_0	0	edgeLabels.inline	true
+option	edge-label	L_NODE_NPM_0	0	edgeLabels.placement	CENTER
+edge	L_CHECKS_FFPROBE_0	root	CHECKS	FFPROBE
+label	edge	L_CHECKS_FFPROBE_0	0	fixed argv, no shell	115.703125	21
+option	edge-label	L_CHECKS_FFPROBE_0	0	edgeLabels.inline	true
+option	edge-label	L_CHECKS_FFPROBE_0	0	edgeLabels.placement	CENTER
+edge	L_CHECKS_GIT_0	root	CHECKS	GIT
+label	edge	L_CHECKS_GIT_0	0	git diff base...HEAD, 40-hex base	200	42
+option	edge-label	L_CHECKS_GIT_0	0	edgeLabels.inline	true
+option	edge-label	L_CHECKS_GIT_0	0	edgeLabels.placement	CENTER
+edge	L_CHECKS_OUT_0	root	CHECKS	OUT
+label	edge	L_CHECKS_OUT_0	0	writes VTT, transcript, results	179.703125	21
+option	edge-label	L_CHECKS_OUT_0	0	edgeLabels.inline	true
+option	edge-label	L_CHECKS_OUT_0	0	edgeLabels.placement	CENTER
+edge	L_BROWSERCHK_CHROMIUM_0	root	BROWSERCHK	CHROMIUM
+label	edge	L_BROWSERCHK_CHROMIUM_0	0	only HTML bytes; intercepted origin; sandbox and offline	200	42
+option	edge-label	L_BROWSERCHK_CHROMIUM_0	0	edgeLabels.inline	true
+option	edge-label	L_BROWSERCHK_CHROMIUM_0	0	edgeLabels.placement	CENTER
+edge	L_BROWSERCHK_OUT_0	root	BROWSERCHK	OUT
+label	edge	L_BROWSERCHK_OUT_0	0	staged frames and hash-bound result	200	42
+option	edge-label	L_BROWSERCHK_OUT_0	0	edgeLabels.inline	true
+option	edge-label	L_BROWSERCHK_OUT_0	0	edgeLabels.placement	CENTER
+edge	L_RENDER_FFMPEG_0	root	RENDER	FFMPEG
+label	edge	L_RENDER_FFMPEG_0	0	mp4 + vtt, argv	92.984375	21
+option	edge-label	L_RENDER_FFMPEG_0	0	edgeLabels.inline	true
+option	edge-label	L_RENDER_FFMPEG_0	0	edgeLabels.placement	CENTER
+edge	L_RENDER_AZURE_0	root	RENDER	AZURE
+label	edge	L_RENDER_AZURE_0	0	speaker notes via sibling skill	180.53125	21
+option	edge-label	L_RENDER_AZURE_0	0	edgeLabels.inline	true
+option	edge-label	L_RENDER_AZURE_0	0	edgeLabels.placement	CENTER
+edge	L_FFMPEG_OUT_0	root	OUT	FFMPEG
+label	edge	L_FFMPEG_OUT_0	0	writes captioned MP4	133.84375	21
+option	edge-label	L_FFMPEG_OUT_0	0	edgeLabels.inline	true
+option	edge-label	L_FFMPEG_OUT_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2295.531770833333	1710.9375
+place	BIN	root	902.2156249999999	1301.9375	1008	138
+place-label	node	BIN	0	462.3671875	5	83.265625	19
+place	FFMPEG	BIN	24	48	152	45
+place	FFPROBE	BIN	630	48	152	45
+place	NODE	BIN	428	55	152	45
+place	GIT	BIN	832	48	152	45
+place	CHROMIUM	BIN	226	48	152	66
+place	REMOTE	root	12	1560.9375	806	138
+place-label	node	REMOTE	0	349.703125	5	106.59375	19
+place	GHAPI	REMOTE	428	48	152	45
+place	PAGES	REMOTE	226	48	152	45
+place	NPM	REMOTE	630	48	152	45
+place	AZURE	REMOTE	24	48	152	66
+place	INPUT	root	1294.3989583333332	12	604	297.9375
+place-label	node	INPUT	0	158.03125	5	287.9375	19
+place	CONTENT	INPUT	24	48	152	87
+place	WS	INPUT	428	48	152	87
+place	TPL	INPUT	226	48	152	87
+place	HOST	root	193.3359375	430.9375	1340.6958333333332	609
+place-label	node	HOST	0	528.8635416666666	5	282.96875	19
+place	LOOKUP	HOST	49	222	152	45
+place	DECK	HOST	1164.6958333333332	222	152	45
+place	RENDER	HOST	605.1015625	48	152	45
+place	CHECKS	HOST	962.6958333333333	222	152	45
+place	BROWSERCHK	HOST	617.9463541666667	222	158.84375	45
+place	OUT	HOST	502.54791666666665	477	152	108
+route	L_LOOKUP_GHAPI_0	root	root
+section	L_LOOKUP_GHAPI_0	L_LOOKUP_GHAPI_0_s0	318.3359375,697.9375	516.0000000000001,1608.9375	318.3359375000001,1049.9375 318.3359375000001,1089.9375 510.1718750000001,1089.9375 510.1718750000001,1190.9375 510.1718750000001,1500.4375 510.1718750000001,1530.9375 516.0000000000001,1530.9375 516.0000000000001,1550.9375	LOOKUP	GHAPI
+place-label	edge	L_LOOKUP_GHAPI_0	0	410.1718750000001	1349.9375	200	42
+route	L_LOOKUP_PAGES_0	root	root
+section	L_LOOKUP_PAGES_0	L_LOOKUP_PAGES_0_s0	285.7359375,697.9375	314.0000000000001,1608.9375	285.7359375000002,1049.9375 285.7359375000002,1109.9375 314.0000000000001,1109.9375 314.0000000000001,1190.9375 314.0000000000001,1500.4375 314.0000000000001,1550.9375	LOOKUP	PAGES
+place-label	edge	L_LOOKUP_PAGES_0	0	243.5000000000001	1360.4375	140.84375	21
+route	L_LOOKUP_OUT_0	root	HOST
+section	L_LOOKUP_OUT_0	L_LOOKUP_OUT_0_s0	157.59999999999997,267	539.4279166666666,477	157.59999999999997,297 282,297 282,447 539.4279166666666,447	LOOKUP	OUT
+place-label	edge	L_LOOKUP_OUT_0	0	226	373.5	111.28125	21
+route	L_CONTENT_DECK_0	root	root
+section	L_CONTENT_DECK_0	L_CONTENT_DECK_0_s0	1416.1322916666666,147	1434.0317708333332,652.9375	1416.1322916666666,319.9375 1416.1322916666666,339.9375 1458.9838541666668,339.9375 1458.9838541666668,400.9375 1434.0317708333332,400.9375 1434.0317708333332,420.9375	CONTENT	DECK
+place-label	edge	L_CONTENT_DECK_0	0	1365.9838541666668	359.9375	185.21875	21
+route	L_CONTENT_CHECKS_0	root	root
+section	L_CONTENT_CHECKS_0	L_CONTENT_CHECKS_0_s0	1372.6656249999999,147	1253.7651041666666,652.9375	1372.665625,319.9375 1372.665625,339.9375 1253.7651041666668,339.9375 1253.7651041666666,420.9375	CONTENT	CHECKS
+place-label	edge	L_CONTENT_CHECKS_0	0	1160.7651041666668	359.9375	185.21875	21
+route	L_WS_GIT_0	root	root
+section	L_WS_GIT_0	L_WS_GIT_0_s0	1798.3989583333332,147	1842.8156249999997,1349.9375	1798.3989583333332,319.9375 1798.3989583333332,339.9375 2204.563020833333,339.9375 2204.563020833333,370.4375 2204.563020833333,1190.9375 2204.563020833333,1271.9375 1842.815625,1271.9375 1842.8156249999997,1291.9375	WS	GIT
+place-label	edge	L_WS_GIT_0	0	2125.563020833333	724.9375	157.96875	21
+route	L_GIT_DECK_0	root	root
+section	L_GIT_DECK_0	L_GIT_DECK_0_s0	1455.7651041666668,697.9375	1810.2156249999998,1349.9375	1455.7651041666668,1049.9375 1455.7651041666668,1069.9375 2124.578645833333,1069.9375 2124.578645833333,1251.9375 1810.2156249999998,1251.9375 1810.2156249999998,1291.9375	DECK	GIT
+place-label	edge	L_GIT_DECK_0	0	2064.078645833333	1180.4375	120.484375	21
+route	L_DECK_OUT_0	root	HOST
+section	L_DECK_OUT_0	L_DECK_OUT_0_s0	1218.9625,267	617.6679166666667,477	1218.9625,321 834.984375,321 834.984375,447 617.6679166666667,447	DECK	OUT
+place-label	edge	L_DECK_OUT_0	0	776.984375	373.5	115.9375	21
+route	L_RENDER_NODE_0	root	root
+section	L_RENDER_NODE_0	L_RENDER_NODE_0_s0	896.1708333333333,523.9375	1427.9489583333334,1356.9375	896.1708333333333,565.9375 1143.0317708333332,565.9375 1143.0317708333334,1049.9375 1143.0317708333334,1149.9375 1613.9223958333332,1149.9375 1613.9223958333332,1251.9375 1427.9489583333334,1251.9375 1427.9489583333334,1291.9375	RENDER	NODE
+place-label	edge	L_RENDER_NODE_0	0	1538.9223958333332	1180.4375	149.453125	21
+route	L_RENDER_CHECKS_0	root	HOST
+section	L_RENDER_CHECKS_0	L_RENDER_CHECKS_0_s0	724.5682291666666,93	1016.9625,222	724.5682291666666,123 1016.9625,123	RENDER	CHECKS
+place-label	edge	L_RENDER_CHECKS_0	0	1002.9625	177	27.234375	21
+route	L_RENDER_BROWSERCHK_0	root	HOST
+section	L_RENDER_BROWSERCHK_0	L_RENDER_BROWSERCHK_0_s0	681.1015625,93	697.3682291666667,222	681.1015625,147 697.3682291666667,147	RENDER	BROWSERCHK
+place-label	edge	L_RENDER_BROWSERCHK_0	0	666.8682291666667	177	60.71875	21
+route	L_TPL_NODE_0	root	root
+section	L_TPL_NODE_0	L_TPL_NODE_0_s0	1596.3989583333332,147	1384.4822916666665,1356.9375	1596.3989583333332,319.9375 1596.3989583333332,339.9375 1674.0317708333332,339.9375 1674.0317708333332,370.4375 1674.0317708333332,1129.9375 1517.9223958333332,1129.9375 1517.9223958333332,1190.9375 1517.9223958333332,1231.9375 1384.4822916666667,1231.9375 1384.4822916666665,1291.9375	TPL	NODE
+place-label	edge	L_TPL_NODE_0	0	1574.0317708333332	714.4375	200	42
+route	L_NODE_NPM_0	root	root
+section	L_NODE_NPM_0	L_NODE_NPM_0_s0	1406.2156249999998,1401.9375	718,1608.9375	1406.215625,1449.9375 1406.215625,1530.9375 718.0000000000001,1530.9375 718,1550.9375	NODE	NPM
+place-label	edge	L_NODE_NPM_0	0	1355.7156249999998	1489.9375	100.34375	21
+route	L_CHECKS_FFPROBE_0	root	root
+section	L_CHECKS_FFPROBE_0	L_CHECKS_FFPROBE_0_s0	1232.0317708333332,697.9375	1608.2156249999998,1349.9375	1232.0317708333332,1049.9375 1232.0317708333332,1109.9375 1766.3755208333332,1109.9375 1766.3755208333332,1271.9375 1608.2156249999998,1271.9375 1608.2156249999998,1291.9375	CHECKS	FFPROBE
+place-label	edge	L_CHECKS_FFPROBE_0	0	1708.3755208333332	1180.4375	115.703125	21
+route	L_CHECKS_GIT_0	root	root
+section	L_CHECKS_GIT_0	L_CHECKS_GIT_0_s0	1264.6317708333333,697.9375	1777.615625,1349.9375	1264.6317708333336,1049.9375 1264.6317708333336,1089.9375 1944.0786458333332,1089.9375 1944.0786458333332,1231.9375 1777.615625,1231.9375 1777.615625,1291.9375	CHECKS	GIT
+place-label	edge	L_CHECKS_GIT_0	0	1844.0786458333332	1169.9375	200	42
+route	L_CHECKS_OUT_0	root	HOST
+section	L_CHECKS_OUT_0	L_CHECKS_OUT_0_s0	1006.0958333333333,267	591.5879166666666,477	1006.0958333333333,309 667.28125,309 667.28125,435 591.5879166666666,435	CHECKS	OUT
+place-label	edge	L_CHECKS_OUT_0	0	577.28125	373.5	179.703125	21
+route	L_BROWSERCHK_CHROMIUM_0	root	root
+section	L_BROWSERCHK_CHROMIUM_0	L_BROWSERCHK_CHROMIUM_0_s0	913.578125,697.9375	1204.2156249999998,1349.9375	913.578125,763.9375 1098.2578125,763.9375 1098.2578125,1049.9375 1098.2578125,1069.9375 984.0619791666668,1069.9375 984.0619791666668,1231.9375 1204.215625,1231.9375 1204.2156249999998,1291.9375	BROWSERCHK	CHROMIUM
+place-label	edge	L_BROWSERCHK_CHROMIUM_0	0	884.0619791666669	1169.9375	200	42
+route	L_BROWSERCHK_OUT_0	root	HOST
+section	L_BROWSERCHK_OUT_0	L_BROWSERCHK_OUT_0_s0	674.4942708333333,267	565.5079166666667,477	674.4942708333333,297 457.28125,297 457.28125,435 565.5079166666667,435	BROWSERCHK	OUT
+place-label	edge	L_BROWSERCHK_OUT_0	0	357.28125	363	200	42
+route	L_RENDER_FFMPEG_0	root	root
+section	L_RENDER_FFMPEG_0	L_RENDER_FFMPEG_0_s0	852.7041666666667,523.9375	980.4822916666666,1349.9375	852.7041666666667,565.9375 406.3359375,565.9375 406.3359375000001,1049.9375 406.3359375000001,1069.9375 608.6244791666669,1069.9375 608.6244791666669,1271.9375 980.4822916666667,1271.9375 980.4822916666666,1291.9375	RENDER	FFMPEG
+place-label	edge	L_RENDER_FFMPEG_0	0	562.1244791666669	1180.4375	92.984375	21
+route	L_RENDER_AZURE_0	root	root
+section	L_RENDER_AZURE_0	L_RENDER_AZURE_0_s0	830.9708333333333,523.9375	112.00000000000011,1608.9375	830.9708333333333,553.9375 229.3359375,553.9375 229.3359375000001,1049.9375 229.3359375000001,1069.9375 128.3359375000001,1069.9375 128.3359375000001,1190.9375 128.3359375000001,1500.4375 128.3359375000001,1530.9375 112.00000000000011,1530.9375 112.00000000000011,1550.9375	RENDER	AZURE
+place-label	edge	L_RENDER_AZURE_0	0	37.835937500000114	1360.4375	180.53125	21
+route	L_FFMPEG_OUT_0	root	root
+section	L_FFMPEG_OUT_0	L_FFMPEG_OUT_0_s0	771.8838541666667,1015.9375	1023.9489583333333,1349.9375	771.8838541666668,1049.9375 771.8838541666668,1069.9375 742.1088541666668,1069.9375 742.1088541666668,1251.9375 1023.9489583333334,1251.9375 1023.9489583333333,1291.9375	OUT	FFMPEG
+place-label	edge	L_FFMPEG_OUT_0	0	675.1088541666667	1180.4375	133.84375	21

@@ -1,0 +1,65 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 184d40c6df4a6bde
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	MockManRepository	root	160.921875	81
+node	Mock	root	59.796875	81
+node	ManRepository	root	206.0625	225
+node	Man	root	52	81
+node	ManInteractor	root	238.3515625	240
+node	ManValidator	root	287.0234375	183
+edge	id_Mock_MockManRepository_1	root	Mock	MockManRepository
+label	edge	id_Mock_MockManRepository_1	0		0	0
+option	edge-label	id_Mock_MockManRepository_1	0	edgeLabels.inline	true
+option	edge-label	id_Mock_MockManRepository_1	0	edgeLabels.placement	CENTER
+edge	id_MockManRepository_ManRepository_2	root	MockManRepository	ManRepository
+label	edge	id_MockManRepository_ManRepository_2	0		0	0
+option	edge-label	id_MockManRepository_ManRepository_2	0	edgeLabels.inline	true
+option	edge-label	id_MockManRepository_ManRepository_2	0	edgeLabels.placement	CENTER
+edge	id_ManInteractor_ManRepository_3	root	ManInteractor	ManRepository
+label	edge	id_ManInteractor_ManRepository_3	0		0	0
+option	edge-label	id_ManInteractor_ManRepository_3	0	edgeLabels.inline	true
+option	edge-label	id_ManInteractor_ManRepository_3	0	edgeLabels.placement	CENTER
+edge	id_ManInteractor_ManValidator_4	root	ManInteractor	ManValidator
+label	edge	id_ManInteractor_ManValidator_4	0		0	0
+option	edge-label	id_ManInteractor_ManValidator_4	0	edgeLabels.inline	true
+option	edge-label	id_ManInteractor_ManValidator_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	565.5260416666666	650
+place	MockManRepository	root	12	212.5	160.921875	81
+place	Mock	root	62.5625	12	59.796875	81
+place	ManRepository	root	20.440104166666657	413	206.0625	225
+place	Man	root	162.359375	12	52	81
+place	ManInteractor	root	254.44661458333334	133	238.3515625	240
+place	ManValidator	root	266.50260416666663	413	287.0234375	183
+route	id_Mock_MockManRepository_1	root	root
+section	id_Mock_MockManRepository_1	id_Mock_MockManRepository_1_s0	92.4609375,93	92.4609375,212.5		Mock	MockManRepository
+place-label	edge	id_Mock_MockManRepository_1	0	0	0	0	0
+route	id_MockManRepository_ManRepository_2	root	root
+section	id_MockManRepository_ManRepository_2	id_MockManRepository_ManRepository_2_s0	92.4609375,293.5	92.4609375,413		MockManRepository	ManRepository
+place-label	edge	id_MockManRepository_ManRepository_2	0	0	0	0	0
+route	id_ManInteractor_ManRepository_3	root	root
+section	id_ManInteractor_ManRepository_3	id_ManInteractor_ManRepository_3_s0	337.23046875,373	154.48177083333334,413	337.23046875,393 154.48177083333334,393	ManInteractor	ManRepository
+place-label	edge	id_ManInteractor_ManRepository_3	0	0	0	0	0
+route	id_ManInteractor_ManValidator_4	root	root
+section	id_ManInteractor_ManValidator_4	id_ManInteractor_ManValidator_4_s0	410.01432291666663,373	410.01432291666663,413		ManInteractor	ManValidator
+place-label	edge	id_ManInteractor_ManValidator_4	0	0	0	0	0

@@ -1,0 +1,126 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source da5a20e8aba3647c
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	UI	root	152	45
+node	N	root	152	45
+node	PL	root	152	45
+node	AC	root	152	45
+node	TE	root	152	45
+node	CB	root	152	45
+node	RANK	root	152	66
+node	EV	root	161.5625	66
+node	GAP	root	152	45
+node	LED	root	152	45
+node	RPT	root	152	45
+node	DASH	root	152	45
+edge	L_UI_N_0	root	UI	N
+label	edge	L_UI_N_0	0		0	0
+option	edge-label	L_UI_N_0	0	edgeLabels.inline	true
+option	edge-label	L_UI_N_0	0	edgeLabels.placement	CENTER
+edge	L_PL_N_0	root	PL	N
+label	edge	L_PL_N_0	0		0	0
+option	edge-label	L_PL_N_0	0	edgeLabels.inline	true
+option	edge-label	L_PL_N_0	0	edgeLabels.placement	CENTER
+edge	L_AC_N_0	root	AC	N
+label	edge	L_AC_N_0	0		0	0
+option	edge-label	L_AC_N_0	0	edgeLabels.inline	true
+option	edge-label	L_AC_N_0	0	edgeLabels.placement	CENTER
+edge	L_TE_N_0	root	TE	N
+label	edge	L_TE_N_0	0		0	0
+option	edge-label	L_TE_N_0	0	edgeLabels.inline	true
+option	edge-label	L_TE_N_0	0	edgeLabels.placement	CENTER
+edge	L_CB_N_0	root	CB	N
+label	edge	L_CB_N_0	0		0	0
+option	edge-label	L_CB_N_0	0	edgeLabels.inline	true
+option	edge-label	L_CB_N_0	0	edgeLabels.placement	CENTER
+edge	L_N_RANK_0	root	N	RANK
+label	edge	L_N_RANK_0	0		0	0
+option	edge-label	L_N_RANK_0	0	edgeLabels.inline	true
+option	edge-label	L_N_RANK_0	0	edgeLabels.placement	CENTER
+edge	L_RANK_EV_0	root	RANK	EV
+label	edge	L_RANK_EV_0	0		0	0
+option	edge-label	L_RANK_EV_0	0	edgeLabels.inline	true
+option	edge-label	L_RANK_EV_0	0	edgeLabels.placement	CENTER
+edge	L_EV_GAP_0	root	EV	GAP
+label	edge	L_EV_GAP_0	0		0	0
+option	edge-label	L_EV_GAP_0	0	edgeLabels.inline	true
+option	edge-label	L_EV_GAP_0	0	edgeLabels.placement	CENTER
+edge	L_EV_LED_0	root	EV	LED
+label	edge	L_EV_LED_0	0		0	0
+option	edge-label	L_EV_LED_0	0	edgeLabels.inline	true
+option	edge-label	L_EV_LED_0	0	edgeLabels.placement	CENTER
+edge	L_GAP_RPT_0	root	GAP	RPT
+label	edge	L_GAP_RPT_0	0		0	0
+option	edge-label	L_GAP_RPT_0	0	edgeLabels.inline	true
+option	edge-label	L_GAP_RPT_0	0	edgeLabels.placement	CENTER
+edge	L_GAP_DASH_0	root	GAP	DASH
+label	edge	L_GAP_DASH_0	0		0	0
+option	edge-label	L_GAP_DASH_0	0	edgeLabels.inline	true
+option	edge-label	L_GAP_DASH_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1165.5625	409
+place	UI	root	12	12	152	45
+place	N	root	224	182	152	45
+place	PL	root	12	97	152	45
+place	AC	root	12	182	152	45
+place	TE	root	12	267	152	45
+place	CB	root	12	352	152	45
+place	RANK	root	416	171.5	152	66
+place	EV	root	608	171.5	161.5625	66
+place	GAP	root	809.5625	139.5	152	45
+place	LED	root	809.5625	224.5	152	45
+place	RPT	root	1001.5625	96.99999999999999	152	45
+place	DASH	root	1001.5625	182	152	45
+route	L_UI_N_0	root	root
+section	L_UI_N_0	L_UI_N_0_s0	164,34.5	224,196.16666666666666	204,34.5 204,196.16666666666666	UI	N
+place-label	edge	L_UI_N_0	0	0	0	0	0
+route	L_PL_N_0	root	root
+section	L_PL_N_0	L_PL_N_0_s0	164,119.5	224,200.33333333333334	184,119.5 184,200.33333333333334	PL	N
+place-label	edge	L_PL_N_0	0	0	0	0	0
+route	L_AC_N_0	root	root
+section	L_AC_N_0	L_AC_N_0_s0	164,204.5	224,204.5		AC	N
+place-label	edge	L_AC_N_0	0	0	0	0	0
+route	L_TE_N_0	root	root
+section	L_TE_N_0	L_TE_N_0_s0	164,289.5	224,208.66666666666666	184,289.5 184,208.66666666666666	TE	N
+place-label	edge	L_TE_N_0	0	0	0	0	0
+route	L_CB_N_0	root	root
+section	L_CB_N_0	L_CB_N_0_s0	164,374.5	224,212.83333333333331	204,374.5 204,212.83333333333331	CB	N
+place-label	edge	L_CB_N_0	0	0	0	0	0
+route	L_N_RANK_0	root	root
+section	L_N_RANK_0	L_N_RANK_0_s0	376,204.5	416,204.5		N	RANK
+place-label	edge	L_N_RANK_0	0	0	0	0	0
+route	L_RANK_EV_0	root	root
+section	L_RANK_EV_0	L_RANK_EV_0_s0	568,204.5	608,204.5		RANK	EV
+place-label	edge	L_RANK_EV_0	0	0	0	0	0
+route	L_EV_GAP_0	root	root
+section	L_EV_GAP_0	L_EV_GAP_0_s0	769.5625,196.83333333333334	809.5625,162	789.5625,196.83333333333334 789.5625,162	EV	GAP
+place-label	edge	L_EV_GAP_0	0	0	0	0	0
+route	L_EV_LED_0	root	root
+section	L_EV_LED_0	L_EV_LED_0_s0	769.5625,212.16666666666666	809.5625,247	789.5625,212.16666666666666 789.5625,247	EV	LED
+place-label	edge	L_EV_LED_0	0	0	0	0	0
+route	L_GAP_RPT_0	root	root
+section	L_GAP_RPT_0	L_GAP_RPT_0_s0	961.5625,157.83333333333331	1001.5625,119.49999999999999	981.5625,157.83333333333331 981.5625,119.49999999999999	GAP	RPT
+place-label	edge	L_GAP_RPT_0	0	0	0	0	0
+route	L_GAP_DASH_0	root	root
+section	L_GAP_DASH_0	L_GAP_DASH_0_s0	961.5625,166.16666666666666	1001.5625,204.5	981.5625,166.16666666666666 981.5625,204.5	GAP	DASH
+place-label	edge	L_GAP_DASH_0	0	0	0	0	0

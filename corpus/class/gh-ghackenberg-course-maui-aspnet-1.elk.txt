@@ -1,0 +1,70 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 54f083d420a5c153
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	User	root	187.6875	240
+node	Issue	root	187.6875	240
+node	Comment	root	194.671875	261
+edge	id_User_Issue_1	root	User	Issue
+label	edge	id_User_Issue_1	0	created by	65.375	21
+option	edge-label	id_User_Issue_1	0	edgeLabels.inline	true
+option	edge-label	id_User_Issue_1	0	edgeLabels.placement	CENTER
+label	edge	id_User_Issue_1	1	1	18.125	28.5
+option	edge-label	id_User_Issue_1	1	edgeLabels.placement	TAIL
+label	edge	id_User_Issue_1	2	*	4.28125	16.5
+option	edge-label	id_User_Issue_1	2	edgeLabels.placement	HEAD
+edge	id_User_Comment_2	root	User	Comment
+label	edge	id_User_Comment_2	0	created by	65.375	21
+option	edge-label	id_User_Comment_2	0	edgeLabels.inline	true
+option	edge-label	id_User_Comment_2	0	edgeLabels.placement	CENTER
+label	edge	id_User_Comment_2	1	1	18.125	28.5
+option	edge-label	id_User_Comment_2	1	edgeLabels.placement	TAIL
+label	edge	id_User_Comment_2	2	*	4.28125	16.5
+option	edge-label	id_User_Comment_2	2	edgeLabels.placement	HEAD
+edge	id_Issue_Comment_3	root	Issue	Comment
+label	edge	id_Issue_Comment_3	0	contained in	75.515625	21
+option	edge-label	id_Issue_Comment_3	0	edgeLabels.inline	true
+option	edge-label	id_Issue_Comment_3	0	edgeLabels.placement	CENTER
+label	edge	id_Issue_Comment_3	1	1	18.125	28.5
+option	edge-label	id_Issue_Comment_3	1	edgeLabels.placement	TAIL
+label	edge	id_Issue_Comment_3	2	*	4.28125	16.5
+option	edge-label	id_Issue_Comment_3	2	edgeLabels.placement	HEAD
+result
+place	root		0	0	955.75	360
+place	User	root	12	97.49999999999999	187.6875	240
+place	Issue	root	375.46875	12	187.6875	240
+place	Comment	root	749.078125	86.99999999999999	194.671875	261
+route	id_User_Issue_1	root	root
+section	id_User_Issue_1	id_User_Issue_1_s0	199.6875,180.83333333333334	375.46875,132	241.8125,180.83333333333334 241.8125,132	User	Issue
+place-label	edge	id_User_Issue_1	0	261.8125	121	65.375	21
+place-label	edge	id_User_Issue_1	1	203.6875	185.83333333333334	18.125	28.5
+place-label	edge	id_User_Issue_1	2	367.1875	137	4.28125	16.5
+route	id_User_Comment_2	root	root
+section	id_User_Comment_2	id_User_Comment_2_s0	199.6875,254.16666666666666	749.078125,257.66666666666663	241.8125,254.16666666666666 241.8125,303 294.5,303 663.0390625,303 720.796875,303 720.796875,257.66666666666663	User	Comment
+place-label	edge	id_User_Comment_2	0	443.546875	292	65.375	21
+place-label	edge	id_User_Comment_2	1	203.6875	259.16666666666663	18.125	28.5
+place-label	edge	id_User_Comment_2	2	740.796875	262.66666666666663	4.28125	16.5
+route	id_Issue_Comment_3	root	root
+section	id_Issue_Comment_3	id_Issue_Comment_3_s0	563.15625,132	749.078125,177.33333333333331	720.796875,132 720.796875,177.33333333333331	Issue	Comment
+place-label	edge	id_Issue_Comment_3	0	625.28125	121	75.515625	21
+place-label	edge	id_Issue_Comment_3	1	567.15625	137	18.125	28.5
+place-label	edge	id_Issue_Comment_3	2	740.796875	182.33333333333334	4.28125	16.5

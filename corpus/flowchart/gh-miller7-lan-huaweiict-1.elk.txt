@@ -1,0 +1,90 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 935ce514bc11bc06
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	ncontext	root	152	66
+node	nbudget	root	152	66
+node	nopen	root	152	66
+node	nret	root	152	66
+node	nverify	root	152	45
+node	nreceipt	root	152	66
+node	nfinal	root	152	66
+node	nstop	root	152	66
+edge	L_ncontext_nbudget_0	root	ncontext	nbudget
+label	edge	L_ncontext_nbudget_0	0	有效范围	57.125	21
+option	edge-label	L_ncontext_nbudget_0	0	edgeLabels.inline	true
+option	edge-label	L_ncontext_nbudget_0	0	edgeLabels.placement	CENTER
+edge	L_nbudget_nopen_0	root	nbudget	nopen
+label	edge	L_nbudget_nopen_0	0	活动场景	57.125	21
+option	edge-label	L_nbudget_nopen_0	0	edgeLabels.inline	true
+option	edge-label	L_nbudget_nopen_0	0	edgeLabels.placement	CENTER
+edge	L_nopen_nret_0	root	nopen	nret
+label	edge	L_nopen_nret_0	0	opened	46.71875	21
+option	edge-label	L_nopen_nret_0	0	edgeLabels.inline	true
+option	edge-label	L_nopen_nret_0	0	edgeLabels.placement	CENTER
+edge	L_nret_nverify_0	root	nret	nverify
+label	edge	L_nret_nverify_0	0	retrieved	54.46875	21
+option	edge-label	L_nret_nverify_0	0	edgeLabels.inline	true
+option	edge-label	L_nret_nverify_0	0	edgeLabels.placement	CENTER
+edge	L_nverify_nreceipt_0	root	nverify	nreceipt
+label	edge	L_nverify_nreceipt_0	0	预留Jev额度	78.90625	21
+option	edge-label	L_nverify_nreceipt_0	0	edgeLabels.inline	true
+option	edge-label	L_nverify_nreceipt_0	0	edgeLabels.placement	CENTER
+edge	L_nreceipt_nfinal_0	root	nreceipt	nfinal
+label	edge	L_nreceipt_nfinal_0	0	有效结果	57.125	21
+option	edge-label	L_nreceipt_nfinal_0	0	edgeLabels.inline	true
+option	edge-label	L_nreceipt_nfinal_0	0	edgeLabels.placement	CENTER
+edge	L_nreceipt_nstop_0	root	nreceipt	nstop
+label	edge	L_nreceipt_nstop_0	0	传输／鉴权／余额阻断	142.8125	21
+option	edge-label	L_nreceipt_nstop_0	0	edgeLabels.inline	true
+option	edge-label	L_nreceipt_nstop_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	368	1071
+place	ncontext	root	108	12	152	66
+place	nbudget	root	108	179	152	66
+place	nopen	root	108	346	152	66
+place	nret	root	108	513	152	66
+place	nverify	root	108	680	152	45
+place	nreceipt	root	108	826	152	66
+place	nfinal	root	12	993	152	66
+place	nstop	root	204	993	152	66
+route	L_ncontext_nbudget_0	root	root
+section	L_ncontext_nbudget_0	L_ncontext_nbudget_0_s0	184,78	184,179		ncontext	nbudget
+place-label	edge	L_ncontext_nbudget_0	0	155	118	57.125	21
+route	L_nbudget_nopen_0	root	root
+section	L_nbudget_nopen_0	L_nbudget_nopen_0_s0	184,245	184,346		nbudget	nopen
+place-label	edge	L_nbudget_nopen_0	0	155	285	57.125	21
+route	L_nopen_nret_0	root	root
+section	L_nopen_nret_0	L_nopen_nret_0_s0	184,412	184,513		nopen	nret
+place-label	edge	L_nopen_nret_0	0	160.5	452	46.71875	21
+route	L_nret_nverify_0	root	root
+section	L_nret_nverify_0	L_nret_nverify_0_s0	184,579	184,680		nret	nverify
+place-label	edge	L_nret_nverify_0	0	156.5	619	54.46875	21
+route	L_nverify_nreceipt_0	root	root
+section	L_nverify_nreceipt_0	L_nverify_nreceipt_0_s0	184,725	184,826		nverify	nreceipt
+place-label	edge	L_nverify_nreceipt_0	0	144.5	765	78.90625	21
+route	L_nreceipt_nfinal_0	root	root
+section	L_nreceipt_nfinal_0	L_nreceipt_nfinal_0_s0	162,892	88,993	162,912 88,912	nreceipt	nfinal
+place-label	edge	L_nreceipt_nfinal_0	0	59	932	57.125	21
+route	L_nreceipt_nstop_0	root	root
+section	L_nreceipt_nstop_0	L_nreceipt_nstop_0_s0	206,892	280,993	206,912 280,912	nreceipt	nstop
+place-label	edge	L_nreceipt_nstop_0	0	208.5	932	142.8125	21

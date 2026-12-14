@@ -1,0 +1,125 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6e0c174bfc9e7bb3
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Constructing	root	136	37
+node	Running	root	136	37
+node	Capturing	root	136	37
+node	Published	root	136	37
+node	root_end	root	14.013293266296387	14
+node	Stopping	root	136	37
+node	Failed	root	136	37
+edge	edge0	root	root_start	Constructing
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Constructing	Running
+label	edge	edge1	0	boot or restore succeeds	154.09375	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Running	Capturing
+label	edge	edge2	0	guest snapshot request	145.546875	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Capturing	Running
+label	edge	edge3	0	rejected before boundary	155.671875	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Capturing	Published
+label	edge	edge4	0	publication commits	122.9375	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Published	root_end
+label	edge	edge5	0	source generation terminates	181.328125	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Published	Constructing
+label	edge	edge6	0	clone or resume	100.390625	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Running	Stopping
+label	edge	edge7	0	guest exit or host stop	136.96875	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Constructing	Failed
+label	edge	edge8	0	validation, reconstruction, or device start fails	200	42
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Capturing	Failed
+label	edge	edge9	0	boundary becomes uncertain	180.5625	21
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	Stopping	root_end
+label	edge	edge10	0		0	0
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	Failed	root_end
+label	edge	edge11	0		0	0
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	743.2473958333334	701
+place	root_start	root	365.9375	12	14	14
+place	Constructing	root	307.9375	66	136	37
+place	Running	root	307.9375	204	136	37
+place	Capturing	root	222.66406249999997	363	136	37
+place	Published	root	65.24999999999997	501	136	37
+place	root_end	root	388.9594992001852	675	14.013293266296387	14
+place	Stopping	root	442.24739583333337	578	136	37
+place	Failed	root	327.96614583333337	501	136	37
+route	edge0	root	root
+section	edge0	edge0_s0	375.9375,26	375.9375,66		root_start	Constructing
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	375.9375,103	375.9375,204		Constructing	Running
+place-label	edge	edge1	0	298.4375	143	154.09375	21
+route	edge2	root	root
+section	edge2	edge2_s0	346.9375,241	271.3307291666667,363	346.9375,261 205.390625,261 205.390625,343 271.3307291666667,343	Running	Capturing
+place-label	edge	edge2	0	132.390625	291.5	145.546875	21
+route	edge3	root	root
+section	edge3	edge3_s0	309.99739583333337,363	375.9375,241	309.99739583333337,343 375.9375,343	Capturing	Running
+place-label	edge	edge3	0	297.9375	291.5	155.671875	21
+route	edge4	root	root
+section	edge4	edge4_s0	271.3307291666667,400	152.58333333333331,501	271.3307291666667,420 204.6953125,420 204.6953125,481 152.58333333333331,481	Capturing	Published
+place-label	edge	edge4	0	143.1953125	440	122.9375	21
+route	edge5	root	root
+section	edge5	edge5_s0	133.24999999999997,538	397.4628225167593,675	133.24999999999997,655 397.4628225167593,655	Published	root_end
+place-label	edge	edge5	0	42.24999999999998	586	181.328125	21
+route	edge6	root	root
+section	edge6	edge6_s0	113.91666666666666,501	346.9375,103	113.91666666666666,481 62.5,481 62.5,450.5 62.5,381.5 62.5,222.5 62.5,153.5 62.5,123 346.9375,123	Published	Constructing
+place-label	edge	edge6	0	12	291.5	100.390625	21
+route	edge7	root	root
+section	edge7	edge7_s0	404.9375,241	510.24739583333337,578	404.9375,261 510.24739583333337,261 510.24739583333337,302 510.24739583333337,450.5 510.24739583333337,519.5	Running	Stopping
+place-label	edge	edge7	0	441.74739583333337	371	136.96875	21
+route	edge8	root	root
+section	edge8	edge8_s0	404.9375,103	415.29947916666674,501	404.9375,123 631.2473958333334,123 631.2473958333334,153.5 631.2473958333334,222.5 631.2473958333334,381.5 631.2473958333334,450.5 631.2473958333334,481 415.29947916666674,481	Constructing	Failed
+place-label	edge	edge8	0	531.2473958333334	281	200	42
+route	edge9	root	root
+section	edge9	edge9_s0	309.99739583333337,400	376.63281250000006,501	309.99739583333337,420 376.6328125,420	Capturing	Failed
+place-label	edge	edge9	0	286.1328125	440	180.5625	21
+route	edge10	root	root
+section	edge10	edge10_s0	510.24739583333337,615	394.46946914990747,675	510.24739583333337,635 394.46946914990747,635	Stopping	root_end
+place-label	edge	edge10	0	0	0	0	0
+route	edge11	root	root
+section	edge11	edge11_s0	395.96614583333337,538	395.96614583333337,675	395.96614583333337,596.5	Failed	root_end
+place-label	edge	edge11	0	0	0	0	0

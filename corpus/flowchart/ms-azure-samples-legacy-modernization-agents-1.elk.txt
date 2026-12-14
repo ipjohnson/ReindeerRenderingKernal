@@ -1,0 +1,332 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 51694c721f95d6e9
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	PORTAL	root
+option	node	PORTAL		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	PORTAL		nodeSize.minimum	(180.5, 0)
+option	node	PORTAL		spacing.baseValue	24
+option	node	PORTAL		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	PORTAL		elk.spacing.edgeEdge	20
+option	node	PORTAL		spacing.nodeNode	50
+option	node	PORTAL		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	PORTAL		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	PORTAL		elk.layered.mergeEdges	false
+option	node	PORTAL		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	PORTAL		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	PORTAL		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	PORTAL		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	PORTAL		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	PORTAL	0	Web Portal (localhost:5028)	172.5	19
+node	MC	PORTAL	152	66
+node	PS	PORTAL	152	87
+node	CHAT	PORTAL	152	87
+node	PostLMF	root
+option	node	PostLMF		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	PostLMF		nodeSize.minimum	(116.953125, 0)
+option	node	PostLMF		spacing.baseValue	24
+option	node	PostLMF		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	PostLMF		elk.spacing.edgeEdge	20
+option	node	PostLMF		spacing.nodeNode	50
+option	node	PostLMF		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	PostLMF		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	PostLMF		elk.layered.mergeEdges	false
+option	node	PostLMF		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	PostLMF		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	PostLMF		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	PostLMF		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	PostLMF		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	PostLMF	0	Code Refinement	108.953125	19
+node	VSCode	PostLMF
+option	node	VSCode		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	VSCode		nodeSize.minimum	(60.15625, 0)
+option	node	VSCode		spacing.baseValue	24
+option	node	VSCode		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	VSCode		elk.spacing.edgeEdge	20
+option	node	VSCode		spacing.nodeNode	50
+option	node	VSCode		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	VSCode		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	VSCode		elk.layered.mergeEdges	false
+option	node	VSCode		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	VSCode		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	VSCode		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	VSCode		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	VSCode		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	VSCode	0	VSCode	52.15625	19
+node	I	VSCode	150	93
+node	LMF	root
+option	node	LMF		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	LMF		nodeSize.minimum	(218.875, 0)
+option	node	LMF		spacing.baseValue	24
+option	node	LMF		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	LMF		elk.spacing.edgeEdge	20
+option	node	LMF		spacing.nodeNode	50
+option	node	LMF		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	LMF		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	LMF		elk.layered.mergeEdges	false
+option	node	LMF		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	LMF		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	LMF		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	LMF		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	LMF		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	LMF		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	LMF	0	Legacy Modernization Framework	210.875	19
+node	A	LMF	152	45
+option	node	A		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	B	LMF	158.09375	45
+node	C	LMF	178.296875	45
+node	D	LMF	152	45
+node	E	LMF	202.953125	45
+node	F	LMF	152	45
+node	G	LMF	220.84375	45
+node	CONFIG	root
+option	node	CONFIG		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CONFIG		nodeSize.minimum	(91.28125, 0)
+option	node	CONFIG		spacing.baseValue	24
+option	node	CONFIG		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CONFIG		elk.spacing.edgeEdge	20
+option	node	CONFIG		spacing.nodeNode	50
+option	node	CONFIG		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CONFIG		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CONFIG		elk.layered.mergeEdges	false
+option	node	CONFIG		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CONFIG		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CONFIG		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CONFIG		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CONFIG		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	CONFIG		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	CONFIG	0	Configuration	83.28125	19
+node	PROVIDERS	CONFIG
+option	node	PROVIDERS		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	PROVIDERS		nodeSize.minimum	(84.25, 0)
+option	node	PROVIDERS		spacing.baseValue	24
+option	node	PROVIDERS		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	PROVIDERS		elk.spacing.edgeEdge	20
+option	node	PROVIDERS		spacing.nodeNode	50
+option	node	PROVIDERS		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	PROVIDERS		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	PROVIDERS		elk.layered.mergeEdges	false
+option	node	PROVIDERS		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	PROVIDERS		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	PROVIDERS		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	PROVIDERS		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	PROVIDERS		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	PROVIDERS		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	PROVIDERS	0	AI Providers	76.25	19
+node	AZURE	PROVIDERS	152	45
+node	COPILOT	PROVIDERS	152	66
+node	DOCTOR	CONFIG	152	66
+node	PORTAL_SETUP	CONFIG	152	66
+node	ENV	CONFIG	152	45
+node	COBOL	root	150	72
+option	node	COBOL		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	H	root	150	72
+node	K	root	150	93
+node	J	root	150	51
+edge	L_DOCTOR_ENV_0	root	DOCTOR	ENV
+label	edge	L_DOCTOR_ENV_0	0		0	0
+option	edge-label	L_DOCTOR_ENV_0	0	edgeLabels.inline	true
+option	edge-label	L_DOCTOR_ENV_0	0	edgeLabels.placement	CENTER
+edge	L_PORTAL_SETUP_ENV_0	root	PORTAL_SETUP	ENV
+label	edge	L_PORTAL_SETUP_ENV_0	0		0	0
+option	edge-label	L_PORTAL_SETUP_ENV_0	0	edgeLabels.inline	true
+option	edge-label	L_PORTAL_SETUP_ENV_0	0	edgeLabels.placement	CENTER
+edge	L_ENV_PROVIDERS_0	root	ENV	PROVIDERS
+label	edge	L_ENV_PROVIDERS_0	0		0	0
+option	edge-label	L_ENV_PROVIDERS_0	0	edgeLabels.inline	true
+option	edge-label	L_ENV_PROVIDERS_0	0	edgeLabels.placement	CENTER
+edge	L_COBOL_A_0	root	COBOL	A
+label	edge	L_COBOL_A_0	0		0	0
+option	edge-label	L_COBOL_A_0	0	edgeLabels.inline	true
+option	edge-label	L_COBOL_A_0	0	edgeLabels.placement	CENTER
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_A_C_0	root	A	C
+label	edge	L_A_C_0	0		0	0
+option	edge-label	L_A_C_0	0	edgeLabels.inline	true
+option	edge-label	L_A_C_0	0	edgeLabels.placement	CENTER
+edge	L_B_D_0	root	B	D
+label	edge	L_B_D_0	0		0	0
+option	edge-label	L_B_D_0	0	edgeLabels.inline	true
+option	edge-label	L_B_D_0	0	edgeLabels.placement	CENTER
+edge	L_B_E_0	root	B	E
+label	edge	L_B_E_0	0		0	0
+option	edge-label	L_B_E_0	0	edgeLabels.inline	true
+option	edge-label	L_B_E_0	0	edgeLabels.placement	CENTER
+edge	L_C_D_0	root	C	D
+label	edge	L_C_D_0	0		0	0
+option	edge-label	L_C_D_0	0	edgeLabels.inline	true
+option	edge-label	L_C_D_0	0	edgeLabels.placement	CENTER
+edge	L_C_E_0	root	C	E
+label	edge	L_C_E_0	0		0	0
+option	edge-label	L_C_E_0	0	edgeLabels.inline	true
+option	edge-label	L_C_E_0	0	edgeLabels.placement	CENTER
+edge	L_B_F_0	root	B	F
+label	edge	L_B_F_0	0		0	0
+option	edge-label	L_B_F_0	0	edgeLabels.inline	true
+option	edge-label	L_B_F_0	0	edgeLabels.placement	CENTER
+edge	L_B_G_0	root	B	G
+label	edge	L_B_G_0	0		0	0
+option	edge-label	L_B_G_0	0	edgeLabels.inline	true
+option	edge-label	L_B_G_0	0	edgeLabels.placement	CENTER
+edge	L_C_F_0	root	C	F
+label	edge	L_C_F_0	0		0	0
+option	edge-label	L_C_F_0	0	edgeLabels.inline	true
+option	edge-label	L_C_F_0	0	edgeLabels.placement	CENTER
+edge	L_C_G_0	root	C	G
+label	edge	L_C_G_0	0		0	0
+option	edge-label	L_C_G_0	0	edgeLabels.inline	true
+option	edge-label	L_C_G_0	0	edgeLabels.placement	CENTER
+edge	L_PROVIDERS_LMF_0	root	PROVIDERS	LMF
+label	edge	L_PROVIDERS_LMF_0	0		0	0
+option	edge-label	L_PROVIDERS_LMF_0	0	edgeLabels.inline	true
+option	edge-label	L_PROVIDERS_LMF_0	0	edgeLabels.placement	CENTER
+edge	L_LMF_H_0	root	LMF	H
+label	edge	L_LMF_H_0	0		0	0
+option	edge-label	L_LMF_H_0	0	edgeLabels.inline	true
+option	edge-label	L_LMF_H_0	0	edgeLabels.placement	CENTER
+edge	L_H_PostLMF_0	root	H	PostLMF
+label	edge	L_H_PostLMF_0	0		0	0
+option	edge-label	L_H_PostLMF_0	0	edgeLabels.inline	true
+option	edge-label	L_H_PostLMF_0	0	edgeLabels.placement	CENTER
+edge	L_I_I_0	root	I	I
+label	edge	L_I_I_0	0	Iterate and Refine	111.296875	21
+option	edge-label	L_I_I_0	0	edgeLabels.inline	true
+option	edge-label	L_I_I_0	0	edgeLabels.placement	CENTER
+edge	L_LMF_K_0	root	LMF	K
+label	edge	L_LMF_K_0	0		0	0
+option	edge-label	L_LMF_K_0	0	edgeLabels.inline	true
+option	edge-label	L_LMF_K_0	0	edgeLabels.placement	CENTER
+edge	L_PostLMF_J_0	root	PostLMF	J
+label	edge	L_PostLMF_J_0	0		0	0
+option	edge-label	L_PostLMF_J_0	0	edgeLabels.inline	true
+option	edge-label	L_PostLMF_J_0	0	edgeLabels.placement	CENTER
+edge	L_LMF_PORTAL_0	root	LMF	PORTAL
+label	edge	L_LMF_PORTAL_0	0		0	0
+option	edge-label	L_LMF_PORTAL_0	0	edgeLabels.inline	true
+option	edge-label	L_LMF_PORTAL_0	0	edgeLabels.placement	CENTER
+edge	L_K_PORTAL_0	root	K	PORTAL
+label	edge	L_K_PORTAL_0	0		0	0
+option	edge-label	L_K_PORTAL_0	0	edgeLabels.inline	true
+option	edge-label	L_K_PORTAL_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1039.696875	1365
+place	PORTAL	root	12	1025	604	182.5
+place-label	node	PORTAL	0	215.75	5	172.5	19
+place	MC	PORTAL	226	58.5	152	66
+place	PS	PORTAL	428	48	152	87
+place	CHAT	PORTAL	24	48	152	87
+place	PostLMF	root	656	1025	371.696875	237
+place-label	node	PostLMF	0	131.371875	5	108.953125	19
+place	VSCode	PostLMF	24	48	323.696875	165
+place-label	node	VSCode	0	135.7703125	5	52.15625	19
+place	I	VSCode	149.696875	48	150	93
+place	LMF	root	37.91145833333326	477	925.796875	375
+place-label	node	LMF	0	357.4609375	5	210.875	19
+place	A	LMF	396.85390625	48	152	45
+place	B	LMF	502.90468749999997	153	158.09375	45
+place	C	LMF	274.60781249999997	153	178.296875	45
+place	D	LMF	294.84375	306	152	45
+place	E	LMF	698.84375	306	202.953125	45
+place	F	LMF	496.84375	306	152	45
+place	G	LMF	24	306	220.84375	45
+place	CONFIG	root	490.30390625	12	450	405
+place-label	node	CONFIG	0	183.359375	5	83.28125	19
+place	PROVIDERS	CONFIG	24	243	402	138
+place-label	node	PROVIDERS	0	162.875	5	76.25	19
+place	AZURE	PROVIDERS	24	58.5	152	45
+place	COPILOT	PROVIDERS	226	48	152	66
+place	DOCTOR	CONFIG	250	48	152	66
+place	PORTAL_SETUP	CONFIG	48.000000000000014	48	152	66
+place	ENV	CONFIG	149	174	152	45
+place	COBOL	root	300.30390625	345	150	72
+place	H	root	766.8484375	902.5	150	72
+place	K	root	336.3333333333333	892	150	93
+place	J	root	766.8484375	1302	150	51
+route	L_DOCTOR_ENV_0	root	CONFIG
+section	L_DOCTOR_ENV_0	L_DOCTOR_ENV_0_s0	326,114	246.7333333333333,174	326,144 246.7333333333333,144	DOCTOR	ENV
+place-label	edge	L_DOCTOR_ENV_0	0	0	0	0	0
+route	L_PORTAL_SETUP_ENV_0	root	CONFIG
+section	L_PORTAL_SETUP_ENV_0	L_PORTAL_SETUP_ENV_0_s0	124,114	203.26666666666665,174	124,144 203.26666666666665,144	PORTAL_SETUP	ENV
+place-label	edge	L_PORTAL_SETUP_ENV_0	0	0	0	0	0
+route	L_ENV_PROVIDERS_0	root	CONFIG
+section	L_ENV_PROVIDERS_0	L_ENV_PROVIDERS_0_s0	225,219	225,243		ENV	PROVIDERS
+place-label	edge	L_ENV_PROVIDERS_0	0	0	0	0	0
+route	L_COBOL_A_0	root	root
+section	L_COBOL_A_0	L_COBOL_A_0_s0	375.30390625,417	510.7653645833333,525	375.30390625,447 510.7653645833333,447 510.7653645833333,467	COBOL	A
+place-label	edge	L_COBOL_A_0	0	0	0	0	0
+route	L_A_B_0	root	LMF
+section	L_A_B_0	L_A_B_0_s0	494.5872395833333,93	581.9515624999999,153	494.5872395833333,123 581.9515624999999,123	A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_A_C_0	root	LMF
+section	L_A_C_0	L_A_C_0_s0	451.1205729166667,93	363.75624999999997,153	451.1205729166667,123 363.75624999999997,123	A	C
+place-label	edge	L_A_C_0	0	0	0	0	0
+route	L_B_D_0	root	LMF
+section	L_B_D_0	L_B_D_0_s0	568.3021875,198	392.5770833333333,306	568.3021875,264 392.5770833333333,264	B	D
+place-label	edge	L_B_D_0	0	0	0	0	0
+route	L_B_E_0	root	LMF
+section	L_B_E_0	L_B_E_0_s0	622.8996874999999,198	830.5458333333333,306	622.8996874999999,228 830.5458333333333,228	B	E
+place-label	edge	L_B_E_0	0	0	0	0	0
+route	L_C_D_0	root	LMF
+section	L_C_D_0	L_C_D_0_s0	348.08656249999996,198	349.11041666666665,306	348.08656249999996,252 349.11041666666665,252	C	D
+place-label	edge	L_C_D_0	0	0	0	0	0
+route	L_C_E_0	root	LMF
+section	L_C_E_0	L_C_E_0_s0	410.76531249999994,198	770.0947916666667,306	410.76531249999994,252 770.0947916666667,252	C	E
+place-label	edge	L_C_E_0	0	0	0	0	0
+route	L_B_F_0	root	LMF
+section	L_B_F_0	L_B_F_0_s0	595.6009375,198	594.5770833333333,306	595.6009375,264 594.5770833333333,264	B	F
+place-label	edge	L_B_F_0	0	0	0	0	0
+route	L_B_G_0	root	LMF
+section	L_B_G_0	L_B_G_0_s0	541.0034375,198	167.62916666666666,306	541.0034375,240 167.62916666666666,240	B	G
+place-label	edge	L_B_G_0	0	0	0	0	0
+route	L_C_F_0	root	LMF
+section	L_C_F_0	L_C_F_0_s0	379.4259374999999,198	551.1104166666667,306	379.4259374999999,276 551.1104166666667,276	C	F
+place-label	edge	L_C_F_0	0	0	0	0	0
+route	L_C_G_0	root	LMF
+section	L_C_G_0	L_C_G_0_s0	316.7471875,198	101.21458333333332,306	316.7471875,228 101.21458333333332,228	C	G
+place-label	edge	L_C_G_0	0	0	0	0	0
+route	L_PROVIDERS_LMF_0	root	root
+section	L_PROVIDERS_LMF_0	L_PROVIDERS_LMF_0_s0	715.30390625,393	541.7653645833332,477	715.30390625,427 715.30390625,447 541.7653645833332,447	PROVIDERS	LMF
+place-label	edge	L_PROVIDERS_LMF_0	0	0	0	0	0
+route	L_LMF_H_0	root	root
+section	L_LMF_H_0	L_LMF_H_0_s0	399.33333333333326,852	841.8484375,902.5	399.33333333333326,872 841.8484375,872	LMF	H
+place-label	edge	L_LMF_H_0	0	0	0	0	0
+route	L_H_PostLMF_0	root	root
+section	L_H_PostLMF_0	L_H_PostLMF_0_s0	841.8484375,974.5	841.8484375,1025		H	PostLMF
+place-label	edge	L_H_PostLMF_0	0	0	0	0	0
+route	L_I_I_0	root	VSCode
+section	L_I_I_0	L_I_I_0_s0	149.696875,83	149.696875,106	137.696875,83 137.696875,106	I	I
+place-label	edge	L_I_I_0	0	24	84	111.296875	21
+route	L_LMF_K_0	root	root
+section	L_LMF_K_0	L_LMF_K_0_s0	411.33333333333326,852	411.3333333333333,892		LMF	K
+place-label	edge	L_LMF_K_0	0	0	0	0	0
+route	L_PostLMF_J_0	root	root
+section	L_PostLMF_J_0	L_PostLMF_J_0_s0	841.8484375,1262	841.8484375,1302		PostLMF	J
+place-label	edge	L_PostLMF_J_0	0	0	0	0	0
+route	L_LMF_PORTAL_0	root	root
+section	L_LMF_PORTAL_0	L_LMF_PORTAL_0_s0	387.33333333333326,852	216.66666666666663,1025	387.33333333333326,872 216.66666666666663,872 216.66666666666663,938.5	LMF	PORTAL
+place-label	edge	L_LMF_PORTAL_0	0	0	0	0	0
+route	L_K_PORTAL_0	root	root
+section	L_K_PORTAL_0	L_K_PORTAL_0_s0	411.3333333333333,985	411.3333333333333,1025		K	PORTAL
+place-label	edge	L_K_PORTAL_0	0	0	0	0	0

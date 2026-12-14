@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f0c901efc0a54cfc
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	O	root	152	45
+node	CONF	root	152	45
+node	PAY	root	152	45
+node	DEL	root	152	45
+node	REV	root	152	66
+edge	L_O_CONF_0	root	O	CONF
+label	edge	L_O_CONF_0	0		0	0
+option	edge-label	L_O_CONF_0	0	edgeLabels.inline	true
+option	edge-label	L_O_CONF_0	0	edgeLabels.placement	CENTER
+edge	L_CONF_PAY_0	root	CONF	PAY
+label	edge	L_CONF_PAY_0	0		0	0
+option	edge-label	L_CONF_PAY_0	0	edgeLabels.inline	true
+option	edge-label	L_CONF_PAY_0	0	edgeLabels.placement	CENTER
+edge	L_PAY_DEL_0	root	PAY	DEL
+label	edge	L_PAY_DEL_0	0		0	0
+option	edge-label	L_PAY_DEL_0	0	edgeLabels.inline	true
+option	edge-label	L_PAY_DEL_0	0	edgeLabels.placement	CENTER
+edge	L_DEL_REV_0	root	DEL	REV
+label	edge	L_DEL_REV_0	0		0	0
+option	edge-label	L_DEL_REV_0	0	edgeLabels.inline	true
+option	edge-label	L_DEL_REV_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	944	90
+place	O	root	12	22.5	152	45
+place	CONF	root	204	22.5	152	45
+place	PAY	root	396	22.5	152	45
+place	DEL	root	588	22.5	152	45
+place	REV	root	780	12	152	66
+route	L_O_CONF_0	root	root
+section	L_O_CONF_0	L_O_CONF_0_s0	164,45	204,45		O	CONF
+place-label	edge	L_O_CONF_0	0	0	0	0	0
+route	L_CONF_PAY_0	root	root
+section	L_CONF_PAY_0	L_CONF_PAY_0_s0	356,45	396,45		CONF	PAY
+place-label	edge	L_CONF_PAY_0	0	0	0	0	0
+route	L_PAY_DEL_0	root	root
+section	L_PAY_DEL_0	L_PAY_DEL_0_s0	548,45	588,45		PAY	DEL
+place-label	edge	L_PAY_DEL_0	0	0	0	0	0
+route	L_DEL_REV_0	root	root
+section	L_DEL_REV_0	L_DEL_REV_0_s0	740,45	780,45		DEL	REV
+place-label	edge	L_DEL_REV_0	0	0	0	0	0

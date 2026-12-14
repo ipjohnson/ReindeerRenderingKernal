@@ -1,0 +1,109 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0409952c5eacecfa
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Cataloged	root	136	37
+node	Disabled	root	136	37
+node	Scoped	root	136	37
+node	Running	root	136	37
+node	Disposing	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	Cataloged
+label	edge	edge0	0	container build copies keys into DriverServiceCatalog	200	42
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Cataloged	Disabled
+label	edge	edge1	0	config.json off, or owns no repository	200	42
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Cataloged	Scoped
+label	edge	edge2	0	enabled	49.828125	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Scoped	Running
+label	edge	edge3	0	StartAsync(IServiceScopeContext)	215.53125	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Running	Running
+label	edge	edge4	0	wake or event in an owned repository	200	42
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Running	Disposing
+label	edge	edge5	0	POST /api/services/{name}/disable	200	42
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Disposing	Disabled
+label	edge	edge6	0	scope.Token cancelled, registrations disposed in reverse, own handlers awaited	200	63
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Disabled	Scoped
+label	edge	edge7	0	POST /api/services/{name}/enable builds a new instance	200	63
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	Running	Disposing
+label	edge	edge8	0	serve stops	71.59375	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Disposing	root_end
+label	edge	edge9	0	serve stopped	87.953125	21
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	550.59375	995
+place	root_start	root	277.8333333333333	12	14	14
+place	Cataloged	root	219.83333333333331	148	136	37
+place	Disabled	root	150.16666666666669	307	136	37
+place	Scoped	root	357	487	136	37
+place	Running	root	357	669.5	136	37
+place	Disposing	root	279	831	136	37
+place	root_end	root	337	969	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	287.8333333333333,26	287.8333333333333,148		root_start	Cataloged
+place-label	edge	edge0	0	187.83333333333331	66	200	42
+route	edge1	root	root
+section	edge1	edge1_s0	268.5,185	218.16666666666669,307	268.5,205 218.16666666666669,205	Cataloged	Disabled
+place-label	edge	edge1	0	118.16666666666669	225	200	42
+route	edge2	root	root
+section	edge2	edge2_s0	307.1666666666667,185	444.33333333333337,487	307.1666666666667,205 485.00000000000006,205 485.00000000000006,246 485.00000000000006,415.5 485.00000000000006,467 444.33333333333337,467	Cataloged	Scoped
+place-label	edge	edge2	0	460.00000000000006	315	49.828125	21
+route	edge3	root	root
+section	edge3	edge3_s0	425,524	425,669.5		Scoped	Running
+place-label	edge	edge3	0	317	585	215.53125	21
+route	edge4	root	root
+section	edge4	edge4_s0	357,685.8333333333334	357,690.1666666666666	337,685.8333333333334 337,690.1666666666666	Running	Running
+place-label	edge	edge4	0	133	667	200	42
+route	edge5	root	root
+section	edge5	edge5_s0	405.6666666666667,706.5	347,831	405.6666666666667,729 347,729	Running	Disposing
+place-label	edge	edge5	0	247.00000000000003	749	200	42
+route	edge6	root	root
+section	edge6	edge6_s0	318,831	198.83333333333334,344	318,811 112,811 112,770 112,688 112,505.5 112,415.5 112,364 198.83333333333334,364	Disposing	Disabled
+place-label	edge	edge6	0	12	564	200	63
+route	edge7	root	root
+section	edge7	edge7_s0	237.50000000000003,344	405.6666666666667,487	237.50000000000003,364 365,364 365,467 405.6666666666667,467	Disabled	Scoped
+place-label	edge	edge7	0	265	384	200	63
+route	edge8	root	root
+section	edge8	edge8_s0	444.33333333333337,706.5	376,831	444.33333333333337,729 503.00000000000006,729 503.00000000000006,811 376,811	Running	Disposing
+place-label	edge	edge8	0	467.00000000000006	759.5	71.59375	21
+route	edge9	root	root
+section	edge9	edge9_s0	347,868	347,969		Disposing	root_end
+place-label	edge	edge9	0	303	908	87.953125	21

@@ -1,0 +1,163 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 6a46fc0028adb762
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	outbound	root
+option	node	outbound		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	outbound		nodeSize.minimum	(214.265625, 0)
+option	node	outbound		spacing.baseValue	24
+option	node	outbound		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	outbound		elk.spacing.edgeEdge	20
+option	node	outbound		spacing.nodeNode	50
+option	node	outbound		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	outbound		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	outbound		elk.layered.mergeEdges	false
+option	node	outbound		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	outbound		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	outbound		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	outbound		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	outbound		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	outbound		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	outbound	0	Azure Queue Storage · outbound	206.265625	19
+node	approved	outbound	164	33
+option	node	approved		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	review	outbound	164	33
+option	node	review		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	flagged	outbound	164	33
+option	node	flagged		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	policies	root
+option	node	policies		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	policies		nodeSize.minimum	(250.03125, 0)
+option	node	policies		spacing.baseValue	24
+option	node	policies		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	policies		elk.spacing.edgeEdge	20
+option	node	policies		spacing.nodeNode	50
+option	node	policies		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	policies		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	policies		elk.layered.mergeEdges	false
+option	node	policies		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	policies		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	policies		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	policies		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	policies		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	policies		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	policies	0	Azure Blob Storage · policies container	242.03125	19
+node	pdocs	policies	144	127.148681640625
+option	node	pdocs		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	inbound	root
+option	node	inbound		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	inbound		nodeSize.minimum	(205.703125, 0)
+option	node	inbound		spacing.baseValue	24
+option	node	inbound		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	inbound		elk.spacing.edgeEdge	20
+option	node	inbound		spacing.nodeNode	50
+option	node	inbound		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	inbound		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	inbound		elk.layered.mergeEdges	false
+option	node	inbound		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	inbound		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	inbound		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	inbound		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	inbound		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	inbound		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	inbound	0	Azure Queue Storage · inbound	197.703125	19
+node	inq	inbound	164	33
+option	node	inq		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	msg	root	187.02012634277344	87
+option	node	msg		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	skill	root	240	154
+option	node	skill		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	gateway	root	252	175
+node	model	root	144	106.14868927001953
+edge	L_msg_inq_0	root	msg	inq
+label	edge	L_msg_inq_0	0		0	0
+option	edge-label	L_msg_inq_0	0	edgeLabels.inline	true
+option	edge-label	L_msg_inq_0	0	edgeLabels.placement	CENTER
+edge	L_inq_skill_0	root	inq	skill
+label	edge	L_inq_skill_0	0	queue trigger	82.515625	21
+option	edge-label	L_inq_skill_0	0	edgeLabels.inline	true
+option	edge-label	L_inq_skill_0	0	edgeLabels.placement	CENTER
+edge	L_pdocs_skill_0	root	pdocs	skill
+label	edge	L_pdocs_skill_0	0	Connector Namespace\nBlob MCP tools	143.1875	42
+option	edge-label	L_pdocs_skill_0	0	edgeLabels.inline	true
+option	edge-label	L_pdocs_skill_0	0	edgeLabels.placement	CENTER
+edge	L_skill_gateway_0	root	skill	gateway
+label	edge	L_skill_gateway_0	0	Responses API	95.734375	21
+option	edge-label	L_skill_gateway_0	0	edgeLabels.inline	true
+option	edge-label	L_skill_gateway_0	0	edgeLabels.placement	CENTER
+edge	L_gateway_model_0	root	gateway	model
+label	edge	L_gateway_model_0	0	managed identity	106.640625	21
+option	edge-label	L_gateway_model_0	0	edgeLabels.inline	true
+option	edge-label	L_gateway_model_0	0	edgeLabels.placement	CENTER
+edge	L_skill_approved_0	root	skill	approved
+label	edge	L_skill_approved_0	0	Queue MCP	77.046875	21
+option	edge-label	L_skill_approved_0	0	edgeLabels.inline	true
+option	edge-label	L_skill_approved_0	0	edgeLabels.placement	CENTER
+edge	L_skill_review_0	root	skill	review
+label	edge	L_skill_review_0	0	Queue MCP	77.046875	21
+option	edge-label	L_skill_review_0	0	edgeLabels.inline	true
+option	edge-label	L_skill_review_0	0	edgeLabels.placement	CENTER
+edge	L_skill_flagged_0	root	skill	flagged
+label	edge	L_skill_flagged_0	0	Queue MCP	77.046875	21
+option	edge-label	L_skill_flagged_0	0	edgeLabels.inline	true
+option	edge-label	L_skill_flagged_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1754.6138763427734	510
+place	outbound	root	1169.9732513427734	227	216.265625	271
+place-label	node	outbound	0	5	5	206.265625	19
+place	approved	outbound	24	48	164	33
+place	review	outbound	24	131	164	33
+place	flagged	outbound	24	214	164	33
+place	policies	root	239.02012634277344	87.38465169270836	252.03125	199.148681640625
+place-label	node	policies	0	5	5	242.03125	19
+place	pdocs	policies	24	48	144	127.148681640625
+place	inbound	root	264.03575134277344	326.53333333333336	212	105
+place-label	node	inbound	0	7.1484375	5	197.703125	19
+place	inq	inbound	24	48	164	33
+place	msg	root	12	347.53333333333336	187.02012634277344	87
+place	skill	root	724.2388763427734	256	240	154
+place	gateway	root	1159.9732513427734	12	252	175
+place	model	root	1598.6138763427734	46.425655364990234	144	106.14868927001953
+route	L_msg_inq_0	root	root
+section	L_msg_inq_0	L_msg_inq_0_s0	199.02012634277344,391.03333333333336	288.03575134277344,391.03333333333336	254.03575134277344,391.03333333333336	msg	inq
+place-label	edge	L_msg_inq_0	0	0	0	0	0
+route	L_inq_skill_0	root	root
+section	L_inq_skill_0	L_inq_skill_0_s0	452.03575134277344,391.03333333333336	724.2388763427734,355.3333333333333	486.03575134277344,391.03333333333336 704.2388763427734,391.03333333333336 704.2388763427734,355.3333333333333	inq	skill
+place-label	edge	L_inq_skill_0	0	571.3873138427734	380.03333333333336	82.515625	21
+route	L_pdocs_skill_0	root	root
+section	L_pdocs_skill_0	L_pdocs_skill_0_s0	407.02012634277344,198.95899251302086	724.2388763427734,310.66666666666663	501.05137634277344,198.95899251302086 704.2388763427734,198.95899251302086 704.2388763427734,310.66666666666663	pdocs	skill
+place-label	edge	L_pdocs_skill_0	0	541.0513763427734	177.45899251302086	143.1875	42
+route	L_skill_gateway_0	root	root
+section	L_skill_gateway_0	L_skill_gateway_0_s0	964.2388763427734,292.8	1159.9732513427734,99.5	984.2388763427734,292.8 984.2388763427734,99.5	skill	gateway
+place-label	edge	L_skill_gateway_0	0	1024.2388763427734	88.5	95.734375	21
+route	L_gateway_model_0	root	root
+section	L_gateway_model_0	L_gateway_model_0_s0	1411.9732513427734,99.5	1598.6138763427734,99.5		gateway	model
+place-label	edge	L_gateway_model_0	0	1451.9732513427734	88.5	106.640625	21
+route	L_skill_approved_0	root	root
+section	L_skill_approved_0	L_skill_approved_0_s0	964.2388763427734,319.59999999999997	1193.9732513427734,291.5	1004.2388763427734,319.59999999999997 1004.2388763427734,291.5 1159.9732513427734,291.5	skill	approved
+place-label	edge	L_skill_approved_0	0	1033.5826263427734	280.5	77.046875	21
+route	L_skill_review_0	root	root
+section	L_skill_review_0	L_skill_review_0_s0	964.2388763427734,346.4	1193.9732513427734,374.5	1004.2388763427734,346.4 1004.2388763427734,374.5 1159.9732513427734,374.5	skill	review
+place-label	edge	L_skill_review_0	0	1033.5826263427734	363.5	77.046875	21
+route	L_skill_flagged_0	root	root
+section	L_skill_flagged_0	L_skill_flagged_0_s0	964.2388763427734,373.2	1193.9732513427734,457.5	984.2388763427734,373.2 984.2388763427734,440.1038370768229 1139.9732513427734,440.1038370768229 1139.9732513427734,457.5 1159.9732513427734,457.5	skill	flagged
+place-label	edge	L_skill_flagged_0	0	1033.5826263427734	429.1038370768229	77.046875	21

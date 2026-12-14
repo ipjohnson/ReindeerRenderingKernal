@@ -1,0 +1,125 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 674ff423c73b03a6
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	CONS	root
+option	node	CONS		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	CONS		nodeSize.minimum	(163.59375, 0)
+option	node	CONS		spacing.baseValue	24
+option	node	CONS		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	CONS		elk.spacing.edgeEdge	20
+option	node	CONS		spacing.nodeNode	50
+option	node	CONS		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	CONS		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	CONS		elk.layered.mergeEdges	false
+option	node	CONS		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	CONS		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	CONS		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	CONS		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	CONS		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	CONS		elk.algorithm	elk.layered
+option	node	CONS		elk.direction	DOWN
+option	node	CONS		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	CONS	0	CONSUMER · any portal	155.59375	19
+node	C	CONS	213.328125	66
+option	node	C		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	D	CONS	152	45
+node	E	CONS	152	66
+node	F	CONS	152	45
+node	G	CONS	152	66
+node	PROD	root
+option	node	PROD		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	PROD		nodeSize.minimum	(204.84375, 0)
+option	node	PROD		spacing.baseValue	24
+option	node	PROD		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	PROD		elk.spacing.edgeEdge	20
+option	node	PROD		spacing.nodeNode	50
+option	node	PROD		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	PROD		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	PROD		elk.layered.mergeEdges	false
+option	node	PROD		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	PROD		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	PROD		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	PROD		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	PROD		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	PROD		elk.algorithm	elk.layered
+option	node	PROD		elk.direction	DOWN
+option	node	PROD		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	PROD	0	PRODUCER · the source portal	196.84375	19
+node	A	PROD	152	87
+node	B	PROD	152	45
+option	node	B		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_C_D_0	root	C	D
+label	edge	L_C_D_0	0		0	0
+option	edge-label	L_C_D_0	0	edgeLabels.inline	true
+option	edge-label	L_C_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_E_0	root	D	E
+label	edge	L_D_E_0	0		0	0
+option	edge-label	L_D_E_0	0	edgeLabels.inline	true
+option	edge-label	L_D_E_0	0	edgeLabels.placement	CENTER
+edge	L_E_F_0	root	E	F
+label	edge	L_E_F_0	0		0	0
+option	edge-label	L_E_F_0	0	edgeLabels.inline	true
+option	edge-label	L_E_F_0	0	edgeLabels.placement	CENTER
+edge	L_F_G_0	root	F	G
+label	edge	L_F_G_0	0		0	0
+option	edge-label	L_F_G_0	0	edgeLabels.inline	true
+option	edge-label	L_F_G_0	0	edgeLabels.placement	CENTER
+edge	L_B_C_0	root	B	C
+label	edge	L_B_C_0	0	feed/*.json — static JSON, served over HTTP	200	42
+option	edge-label	L_B_C_0	0	edgeLabels.inline	true
+option	edge-label	L_B_C_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1665.328125	183
+place	CONS	root	688	22.5	965.328125	138
+place-label	node	CONS	0	404.8671875	5	155.59375	19
+place	C	CONS	24	48	213.328125	66
+place	D	CONS	261.328125	58.5	152	45
+place	E	CONS	437.328125	48	152	66
+place	F	CONS	613.328125	58.5	152	45
+place	G	CONS	789.328125	48	152	66
+place	PROD	root	12	12	376	159
+place-label	node	PROD	0	89.578125	5	196.84375	19
+place	A	PROD	24	48	152	87
+place	B	PROD	200	69	152	45
+route	L_A_B_0	root	PROD
+section	L_A_B_0	L_A_B_0_s0	176,91.5	200,91.5		A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_C_D_0	root	CONS
+section	L_C_D_0	L_C_D_0_s0	237.328125,81	261.328125,81		C	D
+place-label	edge	L_C_D_0	0	0	0	0	0
+route	L_D_E_0	root	CONS
+section	L_D_E_0	L_D_E_0_s0	413.328125,81	437.328125,81		D	E
+place-label	edge	L_D_E_0	0	0	0	0	0
+route	L_E_F_0	root	CONS
+section	L_E_F_0	L_E_F_0_s0	589.328125,81	613.328125,81		E	F
+place-label	edge	L_E_F_0	0	0	0	0	0
+route	L_F_G_0	root	CONS
+section	L_F_G_0	L_F_G_0_s0	765.328125,81	789.328125,81		F	G
+place-label	edge	L_F_G_0	0	0	0	0	0
+route	L_B_C_0	root	root
+section	L_B_C_0	L_B_C_0_s0	364,103.5	712,103.5	398,103.5 678,103.5	B	C
+place-label	edge	L_B_C_0	0	438	82	200	42

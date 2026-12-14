@@ -1,0 +1,45 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source db4c5b940867636e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	CriteriaProvider	root	420.4296875	225
+node	FileSystemCriteriaProvider	root	343.40625	135
+node	RestApiCriteriaProvider	root	311.90625	240
+edge	id_CriteriaProvider_FileSystemCriteriaProvider_1	root	CriteriaProvider	FileSystemCriteriaProvider
+label	edge	id_CriteriaProvider_FileSystemCriteriaProvider_1	0		0	0
+option	edge-label	id_CriteriaProvider_FileSystemCriteriaProvider_1	0	edgeLabels.inline	true
+option	edge-label	id_CriteriaProvider_FileSystemCriteriaProvider_1	0	edgeLabels.placement	CENTER
+edge	id_CriteriaProvider_RestApiCriteriaProvider_2	root	CriteriaProvider	RestApiCriteriaProvider
+label	edge	id_CriteriaProvider_RestApiCriteriaProvider_2	0		0	0
+option	edge-label	id_CriteriaProvider_RestApiCriteriaProvider_2	0	edgeLabels.inline	true
+option	edge-label	id_CriteriaProvider_RestApiCriteriaProvider_2	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	719.3125	529
+place	CriteriaProvider	root	157.31640625	12	420.4296875	225
+place	FileSystemCriteriaProvider	root	12	277	343.40625	135
+place	RestApiCriteriaProvider	root	395.40625	277	311.90625	240
+route	id_CriteriaProvider_FileSystemCriteriaProvider_1	root	root
+section	id_CriteriaProvider_FileSystemCriteriaProvider_1	id_CriteriaProvider_FileSystemCriteriaProvider_1_s0	300.79296875,237	183.703125,277	300.79296875,257 183.703125,257	CriteriaProvider	FileSystemCriteriaProvider
+place-label	edge	id_CriteriaProvider_FileSystemCriteriaProvider_1	0	0	0	0	0
+route	id_CriteriaProvider_RestApiCriteriaProvider_2	root	root
+section	id_CriteriaProvider_RestApiCriteriaProvider_2	id_CriteriaProvider_RestApiCriteriaProvider_2_s0	434.26953125,237	551.359375,277	434.26953125,257 551.359375,257	CriteriaProvider	RestApiCriteriaProvider
+place-label	edge	id_CriteriaProvider_RestApiCriteriaProvider_2	0	0	0	0	0

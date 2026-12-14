@@ -1,0 +1,157 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 70741f892aac821a
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-PIPELINE-0	root	103.03125	81
+node	entity-STAGE-1	root	100	81
+node	entity-DEAL-2	root	100	81
+node	entity-USER-3	root	100	81
+node	entity-ORGANIZATION-4	root	145.53125	81
+node	entity-PERSON-5	root	99.125	81
+node	entity-ACTIVITY-6	root	103.015625	81
+node	entity-ACTIVITY_TYPE-7	root	147.359375	81
+node	entity-NOTE-8	root	100	81
+node	entity-LOST_REASON-9	root	143.484375	81
+edge	id_entity-PIPELINE-0_entity-STAGE-1_0	root	entity-PIPELINE-0	entity-STAGE-1
+label	edge	id_entity-PIPELINE-0_entity-STAGE-1_0	0	has ordered	74.71875	21
+option	edge-label	id_entity-PIPELINE-0_entity-STAGE-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-PIPELINE-0_entity-STAGE-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-STAGE-1_entity-DEAL-2_1	root	entity-STAGE-1	entity-DEAL-2
+label	edge	id_entity-STAGE-1_entity-DEAL-2_1	0	holds	33.46875	21
+option	edge-label	id_entity-STAGE-1_entity-DEAL-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-STAGE-1_entity-DEAL-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-USER-3_entity-DEAL-2_2	root	entity-USER-3	entity-DEAL-2
+label	edge	id_entity-USER-3_entity-DEAL-2_2	0	owns	32.6875	21
+option	edge-label	id_entity-USER-3_entity-DEAL-2_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-USER-3_entity-DEAL-2_2	0	edgeLabels.placement	CENTER
+edge	id_entity-USER-3_entity-DEAL-2_3	root	entity-USER-3	entity-DEAL-2
+label	edge	id_entity-USER-3_entity-DEAL-2_3	0	follows	42.796875	21
+option	edge-label	id_entity-USER-3_entity-DEAL-2_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-USER-3_entity-DEAL-2_3	0	edgeLabels.placement	CENTER
+edge	id_entity-ORGANIZATION-4_entity-DEAL-2_4	root	entity-ORGANIZATION-4	entity-DEAL-2
+label	edge	id_entity-ORGANIZATION-4_entity-DEAL-2_4	0	linked to	52.15625	21
+option	edge-label	id_entity-ORGANIZATION-4_entity-DEAL-2_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-ORGANIZATION-4_entity-DEAL-2_4	0	edgeLabels.placement	CENTER
+edge	id_entity-PERSON-5_entity-DEAL-2_5	root	entity-PERSON-5	entity-DEAL-2
+label	edge	id_entity-PERSON-5_entity-DEAL-2_5	0	contact of	60.703125	21
+option	edge-label	id_entity-PERSON-5_entity-DEAL-2_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-PERSON-5_entity-DEAL-2_5	0	edgeLabels.placement	CENTER
+edge	id_entity-ORGANIZATION-4_entity-PERSON-5_6	root	entity-ORGANIZATION-4	entity-PERSON-5
+label	edge	id_entity-ORGANIZATION-4_entity-PERSON-5_6	0	employs	52.140625	21
+option	edge-label	id_entity-ORGANIZATION-4_entity-PERSON-5_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-ORGANIZATION-4_entity-PERSON-5_6	0	edgeLabels.placement	CENTER
+edge	id_entity-DEAL-2_entity-ACTIVITY-6_7	root	entity-DEAL-2	entity-ACTIVITY-6
+label	edge	id_entity-DEAL-2_entity-ACTIVITY-6_7	0	has	22.578125	21
+option	edge-label	id_entity-DEAL-2_entity-ACTIVITY-6_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-DEAL-2_entity-ACTIVITY-6_7	0	edgeLabels.placement	CENTER
+edge	id_entity-ORGANIZATION-4_entity-ACTIVITY-6_8	root	entity-ORGANIZATION-4	entity-ACTIVITY-6
+label	edge	id_entity-ORGANIZATION-4_entity-ACTIVITY-6_8	0	has	22.578125	21
+option	edge-label	id_entity-ORGANIZATION-4_entity-ACTIVITY-6_8	0	edgeLabels.inline	true
+option	edge-label	id_entity-ORGANIZATION-4_entity-ACTIVITY-6_8	0	edgeLabels.placement	CENTER
+edge	id_entity-PERSON-5_entity-ACTIVITY-6_9	root	entity-PERSON-5	entity-ACTIVITY-6
+label	edge	id_entity-PERSON-5_entity-ACTIVITY-6_9	0	participates in	86.390625	21
+option	edge-label	id_entity-PERSON-5_entity-ACTIVITY-6_9	0	edgeLabels.inline	true
+option	edge-label	id_entity-PERSON-5_entity-ACTIVITY-6_9	0	edgeLabels.placement	CENTER
+edge	id_entity-USER-3_entity-ACTIVITY-6_10	root	entity-USER-3	entity-ACTIVITY-6
+label	edge	id_entity-USER-3_entity-ACTIVITY-6_10	0	owns	32.6875	21
+option	edge-label	id_entity-USER-3_entity-ACTIVITY-6_10	0	edgeLabels.inline	true
+option	edge-label	id_entity-USER-3_entity-ACTIVITY-6_10	0	edgeLabels.placement	CENTER
+edge	id_entity-ACTIVITY_TYPE-7_entity-ACTIVITY-6_11	root	entity-ACTIVITY_TYPE-7	entity-ACTIVITY-6
+label	edge	id_entity-ACTIVITY_TYPE-7_entity-ACTIVITY-6_11	0	classifies	56.796875	21
+option	edge-label	id_entity-ACTIVITY_TYPE-7_entity-ACTIVITY-6_11	0	edgeLabels.inline	true
+option	edge-label	id_entity-ACTIVITY_TYPE-7_entity-ACTIVITY-6_11	0	edgeLabels.placement	CENTER
+edge	id_entity-DEAL-2_entity-NOTE-8_12	root	entity-DEAL-2	entity-NOTE-8
+label	edge	id_entity-DEAL-2_entity-NOTE-8_12	0	has	22.578125	21
+option	edge-label	id_entity-DEAL-2_entity-NOTE-8_12	0	edgeLabels.inline	true
+option	edge-label	id_entity-DEAL-2_entity-NOTE-8_12	0	edgeLabels.placement	CENTER
+edge	id_entity-ORGANIZATION-4_entity-NOTE-8_13	root	entity-ORGANIZATION-4	entity-NOTE-8
+label	edge	id_entity-ORGANIZATION-4_entity-NOTE-8_13	0	has	22.578125	21
+option	edge-label	id_entity-ORGANIZATION-4_entity-NOTE-8_13	0	edgeLabels.inline	true
+option	edge-label	id_entity-ORGANIZATION-4_entity-NOTE-8_13	0	edgeLabels.placement	CENTER
+edge	id_entity-PERSON-5_entity-NOTE-8_14	root	entity-PERSON-5	entity-NOTE-8
+label	edge	id_entity-PERSON-5_entity-NOTE-8_14	0	has	22.578125	21
+option	edge-label	id_entity-PERSON-5_entity-NOTE-8_14	0	edgeLabels.inline	true
+option	edge-label	id_entity-PERSON-5_entity-NOTE-8_14	0	edgeLabels.placement	CENTER
+edge	id_entity-LOST_REASON-9_entity-DEAL-2_15	root	entity-LOST_REASON-9	entity-DEAL-2
+label	edge	id_entity-LOST_REASON-9_entity-DEAL-2_15	0	explains (by text)	105.828125	21
+option	edge-label	id_entity-LOST_REASON-9_entity-DEAL-2_15	0	edgeLabels.inline	true
+option	edge-label	id_entity-LOST_REASON-9_entity-DEAL-2_15	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	979.0184151785714	831
+place	entity-PIPELINE-0	root	12	12	103.03125	81
+place	entity-STAGE-1	root	13.515625	234	100	81
+place	entity-DEAL-2	root	432.8620535714286	496	100	81
+place	entity-USER-3	root	312.53069196428567	234	100	81
+place	entity-ORGANIZATION-4	root	739.0543526785714	12	145.53125	81
+place	entity-PERSON-5	root	773.0199776785714	234	99.125	81
+place	entity-ACTIVITY-6	root	433.6501116071429	738	103.015625	81
+place	entity-ACTIVITY_TYPE-7	root	245.50267857142865	496	147.359375	81
+place	entity-NOTE-8	root	797.6645089285714	738	100	81
+place	entity-LOST_REASON-9	root	566.1176339285714	234	143.484375	81
+route	id_entity-PIPELINE-0_entity-STAGE-1_0	root	root
+section	id_entity-PIPELINE-0_entity-STAGE-1_0	id_entity-PIPELINE-0_entity-STAGE-1_0_s0	63.515625,93	63.515625,234		entity-PIPELINE-0	entity-STAGE-1
+place-label	edge	id_entity-PIPELINE-0_entity-STAGE-1_0	0	26.015625	173	74.71875	21
+route	id_entity-STAGE-1_entity-DEAL-2_1	root	root
+section	id_entity-STAGE-1_entity-DEAL-2_1	id_entity-STAGE-1_entity-DEAL-2_1_s0	63.515625,315	454.29062500000003,496	63.515625,476 454.29062500000003,476	entity-STAGE-1	entity-DEAL-2
+place-label	edge	id_entity-STAGE-1_entity-DEAL-2_1	0	46.515625	375	33.46875	21
+route	id_entity-USER-3_entity-DEAL-2_2	root	root
+section	id_entity-USER-3_entity-DEAL-2_2	id_entity-USER-3_entity-DEAL-2_2_s0	362.53069196428567,315	477.14776785714287,496	362.53069196428567,355 457.2738839285714,355 457.2738839285714,416 477.14776785714287,416	entity-USER-3	entity-DEAL-2
+place-label	edge	id_entity-USER-3_entity-DEAL-2_2	0	440.7738839285714	375	32.6875	21
+route	id_entity-USER-3_entity-DEAL-2_3	root	root
+section	id_entity-USER-3_entity-DEAL-2_3	id_entity-USER-3_entity-DEAL-2_3_s0	382.53069196428567,315	488.5763392857143,496	382.53069196428567,335 514.9613839285714,335 514.9613839285714,416 488.5763392857143,416	entity-USER-3	entity-DEAL-2
+place-label	edge	id_entity-USER-3_entity-DEAL-2_3	0	493.4613839285714	375	42.796875	21
+route	id_entity-ORGANIZATION-4_entity-DEAL-2_4	root	root
+section	id_entity-ORGANIZATION-4_entity-DEAL-2_4	id_entity-ORGANIZATION-4_entity-DEAL-2_4_s0	774.1606026785714,93	465.7191964285714,496	774.1606026785714,113 185.07656250000002,113 185.07656250000002,183.5 185.07656250000002,385.5 185.07656250000002,436 465.7191964285714,436	entity-ORGANIZATION-4	entity-DEAL-2
+place-label	edge	id_entity-ORGANIZATION-4_entity-DEAL-2_4	0	158.57656250000002	264	52.15625	21
+route	id_entity-PERSON-5_entity-DEAL-2_5	root	root
+section	id_entity-PERSON-5_entity-DEAL-2_5	id_entity-PERSON-5_entity-DEAL-2_5_s0	802.8012276785714,315	511.4334821428572,496	802.8012276785714,335 741.1879464285714,335 741.1879464285714,456 511.4334821428572,456	entity-PERSON-5	entity-DEAL-2
+place-label	edge	id_entity-PERSON-5_entity-DEAL-2_5	0	710.6879464285714	375	60.703125	21
+route	id_entity-ORGANIZATION-4_entity-PERSON-5_6	root	root
+section	id_entity-ORGANIZATION-4_entity-PERSON-5_6	id_entity-ORGANIZATION-4_entity-PERSON-5_6_s0	799.2668526785715,93	822.5824776785714,234	799.2668526785715,153 822.5824776785714,153	entity-ORGANIZATION-4	entity-PERSON-5
+place-label	edge	id_entity-ORGANIZATION-4_entity-PERSON-5_6	0	796.0824776785714	173	52.140625	21
+route	id_entity-DEAL-2_entity-ACTIVITY-6_7	root	root
+section	id_entity-DEAL-2_entity-ACTIVITY-6_7	id_entity-DEAL-2_entity-ACTIVITY-6_7_s0	469.5287202380953,577	485.1579241071429,738	469.5287202380953,597 453.61726190476196,597 453.61726190476196,658 485.1579241071429,658	entity-DEAL-2	entity-ACTIVITY-6
+place-label	edge	id_entity-DEAL-2_entity-ACTIVITY-6_7	0	442.11726190476196	617	22.578125	21
+route	id_entity-ORGANIZATION-4_entity-ACTIVITY-6_8	root	root
+section	id_entity-ORGANIZATION-4_entity-ACTIVITY-6_8	id_entity-ORGANIZATION-4_entity-ACTIVITY-6_8_s0	824.3731026785714,93	512.8297991071429,738	824.3731026785714,133 910.8090401785714,133 910.8090401785714,183.5 910.8090401785714,274.5 910.8090401785714,536.5 910.8090401785714,627.5 910.8090401785714,698 512.8297991071429,698	entity-ORGANIZATION-4	entity-ACTIVITY-6
+place-label	edge	id_entity-ORGANIZATION-4_entity-ACTIVITY-6_8	0	899.3090401785714	375	22.578125	21
+route	id_entity-PERSON-5_entity-ACTIVITY-6_9	root	root
+section	id_entity-PERSON-5_entity-ACTIVITY-6_9	id_entity-PERSON-5_entity-ACTIVITY-6_9_s0	822.5824776785714,315	498.9938616071429,738	822.5824776785714,355 795.2777901785714,355 795.2777901785714,385.5 795.2777901785714,627.5 795.2777901785714,678 498.9938616071429,678	entity-PERSON-5	entity-ACTIVITY-6
+place-label	edge	id_entity-PERSON-5_entity-ACTIVITY-6_9	0	751.7777901785714	526	86.390625	21
+route	id_entity-USER-3_entity-ACTIVITY-6_10	root	root
+section	id_entity-USER-3_entity-ACTIVITY-6_10	id_entity-USER-3_entity-ACTIVITY-6_10_s0	342.53069196428567,315	457.4860491071429,738	342.53069196428567,335 262.2088169642857,335 262.2088169642857,385.5 262.2088169642857,456 189.31517857142865,456 189.31517857142865,627.5 189.31517857142865,698 457.4860491071429,698	entity-USER-3	entity-ACTIVITY-6
+place-label	edge	id_entity-USER-3_entity-ACTIVITY-6_10	0	172.81517857142865	526	32.6875	21
+route	id_entity-ACTIVITY_TYPE-7_entity-ACTIVITY-6_11	root	root
+section	id_entity-ACTIVITY_TYPE-7_entity-ACTIVITY-6_11	id_entity-ACTIVITY_TYPE-7_entity-ACTIVITY-6_11_s0	319.18236607142865,577	471.3219866071429,738	319.18236607142865,678 471.3219866071429,678	entity-ACTIVITY_TYPE-7	entity-ACTIVITY-6
+place-label	edge	id_entity-ACTIVITY_TYPE-7_entity-ACTIVITY-6_11	0	290.68236607142865	617	56.796875	21
+route	id_entity-DEAL-2_entity-NOTE-8_12	root	root
+section	id_entity-DEAL-2_entity-NOTE-8_12	id_entity-DEAL-2_entity-NOTE-8_12_s0	496.1953869047619,577	827.6645089285714,738	496.19538690476196,658 827.6645089285714,658	entity-DEAL-2	entity-NOTE-8
+place-label	edge	id_entity-DEAL-2_entity-NOTE-8_12	0	484.69538690476196	617	22.578125	21
+route	id_entity-ORGANIZATION-4_entity-NOTE-8_13	root	root
+section	id_entity-ORGANIZATION-4_entity-NOTE-8_13	id_entity-ORGANIZATION-4_entity-NOTE-8_13_s0	849.4793526785714,93	867.6645089285714,738	849.4793526785714,113 955.9402901785714,113 955.9402901785714,183.5 955.9402901785714,274.5 955.9402901785714,536.5 955.9402901785714,627.5 955.9402901785714,718 867.6645089285714,718	entity-ORGANIZATION-4	entity-NOTE-8
+place-label	edge	id_entity-ORGANIZATION-4_entity-NOTE-8_13	0	944.4402901785714	375	22.578125	21
+route	id_entity-PERSON-5_entity-NOTE-8_14	root	root
+section	id_entity-PERSON-5_entity-NOTE-8_14	id_entity-PERSON-5_entity-NOTE-8_14_s0	842.3637276785714,315	847.6645089285714,738	842.3637276785714,335 869.6684151785714,335 869.6684151785714,385.5 869.6684151785714,627.5 869.6684151785714,658 847.6645089285714,658	entity-PERSON-5	entity-NOTE-8
+place-label	edge	id_entity-PERSON-5_entity-NOTE-8_14	0	858.1684151785714	526	22.578125	21
+route	id_entity-LOST_REASON-9_entity-DEAL-2_15	root	root
+section	id_entity-LOST_REASON-9_entity-DEAL-2_15	id_entity-LOST_REASON-9_entity-DEAL-2_15_s0	637.8598214285714,315	500.00491071428576,496	637.8598214285714,436 500.00491071428576,436	entity-LOST_REASON-9	entity-DEAL-2
+place-label	edge	id_entity-LOST_REASON-9_entity-DEAL-2_15	0	584.8598214285714	375	105.828125	21

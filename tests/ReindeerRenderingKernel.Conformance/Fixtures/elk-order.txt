@@ -1,0 +1,5 @@
+# The cases, third-party ones included, whose order in some layer differs from ELK's when the layered engine lays out
+# the recorded input, as the "Same order" measure of ElkLayoutComparer reads it from the boxes.
+# ElkEngineTests.EveryOrderDifferenceIsListed fails when another case differs and when a listed case no longer does. A
+# line without a leading '#' and without a space is a case under the issue line above it. The engine, a port of ELK,
+# gives ELK's order on every recorded case, so no case is listed.

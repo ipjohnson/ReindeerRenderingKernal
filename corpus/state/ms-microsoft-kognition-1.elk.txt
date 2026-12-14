@@ -1,0 +1,179 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8b3495420f229c84
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Registered	root	136	37
+option	node	Registered		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Validating	root	136	37
+option	node	Validating		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Ready	root	136	37
+node	Degraded	root	136	37
+node	Terminated	root	136	37
+option	node	Terminated		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	root_end	root	14.013293266296387	14
+node	Registered----parent	root
+option	node	Registered----parent		spacing.baseValue	24
+option	node	Registered----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Registered----parent		elk.spacing.edgeEdge	20
+option	node	Registered----parent		spacing.nodeNode	50
+option	node	Registered----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Registered----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Registered----parent		elk.layered.mergeEdges	false
+option	node	Registered----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Registered----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Registered----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Registered----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Registered----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Registered----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Registered----parent	0	Tool resource created;\n        spec validated at admission	172	40
+node	Registered----note-8	Registered----parent	150	114
+option	node	Registered----note-8		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Validating----parent	root
+option	node	Validating----parent		spacing.baseValue	24
+option	node	Validating----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Validating----parent		elk.spacing.edgeEdge	20
+option	node	Validating----parent		spacing.nodeNode	50
+option	node	Validating----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Validating----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Validating----parent		elk.layered.mergeEdges	false
+option	node	Validating----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Validating----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Validating----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Validating----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Validating----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Validating----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Validating----parent	0	Schema compiled to MCP, digest verified,\n        endpoint reachability checked, signature verified	298.859375	40
+node	Validating----note-9	Validating----parent	150	177
+option	node	Validating----note-9		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Terminated----parent	root
+option	node	Terminated----parent		spacing.baseValue	24
+option	node	Terminated----parent		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Terminated----parent		elk.spacing.edgeEdge	20
+option	node	Terminated----parent		spacing.nodeNode	50
+option	node	Terminated----parent		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Terminated----parent		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Terminated----parent		elk.layered.mergeEdges	false
+option	node	Terminated----parent		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Terminated----parent		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Terminated----parent		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Terminated----parent		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Terminated----parent		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Terminated----parent		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Terminated----parent	0	Finalizers run: drain in-flight calls,\n        emit event, clean up sandbox resources	247.484375	40
+node	Terminated----note-10	Terminated----parent	150	135
+option	node	Terminated----note-10		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	edge0	root	root_start	Registered
+label	edge	edge0	0		0	0
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Registered	Validating
+label	edge	edge1	0	reconciler picks up	115.9375	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Validating	Ready
+label	edge	edge2	0	all conditions pass	114.40625	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Ready	Degraded
+label	edge	edge3	0	health probe fails	106.640625	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Degraded	Ready
+label	edge	edge4	0	health recovers (successThreshold met)	200	42
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Degraded	Terminated
+label	edge	edge5	0	stays degraded > terminationGracePeriod	200	42
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	Ready	Terminated
+label	edge	edge6	0	Tool deleted	75.515625	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	Terminated	root_end
+label	edge	edge7	0		0	0
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	Registered-Registered----note-8	root	Registered	Registered----note-8
+label	edge	Registered-Registered----note-8	0		0	0
+option	edge-label	Registered-Registered----note-8	0	edgeLabels.inline	true
+option	edge-label	Registered-Registered----note-8	0	edgeLabels.placement	CENTER
+edge	Validating-Validating----note-9	root	Validating	Validating----note-9
+label	edge	Validating-Validating----note-9	0		0	0
+option	edge-label	Validating-Validating----note-9	0	edgeLabels.inline	true
+option	edge-label	Validating-Validating----note-9	0	edgeLabels.placement	CENTER
+edge	Terminated-Terminated----note-10	root	Terminated	Terminated----note-10
+label	edge	Terminated-Terminated----note-10	0		0	0
+option	edge-label	Terminated-Terminated----note-10	0	edgeLabels.inline	true
+option	edge-label	Terminated-Terminated----note-10	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	612.7083333333333	1462
+place	root_start	root	450.27734374999994	12	14	14
+place	Registered	root	392.27734374999994	66	136	37
+place	Validating	root	236.7708333333333	400	136	37
+place	Ready	root	98.57031250000001	797	136	37
+place	Degraded	root	84.0703125	976	136	37
+place	Terminated	root	157.0703125	1135	136	37
+place	root_end	root	131.1925721168518	1222	14.013293266296387	14
+place	Registered----parent	root	402.7083333333333	153	198	207
+place-label	node	Registered----parent	0	13	5	172	40
+place	Registered----note-8	Registered----parent	24	69	150	114
+place	Validating----parent	root	313.90625	487	198	270
+place-label	node	Validating----parent	0	-50.4296875	5	298.859375	40
+place	Validating----note-9	Validating----parent	24	69	150	177
+place	Terminated----parent	root	209.9480528831482	1222	198	228
+place-label	node	Terminated----parent	0	-24.7421875	5	247.484375	40
+place	Terminated----note-10	Terminated----parent	24	69	150	135
+route	edge0	root	root
+section	edge0	edge0_s0	460.27734374999994,26	460.27734374999994,66		root_start	Registered
+place-label	edge	edge0	0	0	0	0	0
+route	edge1	root	root
+section	edge1	edge1_s0	440.94401041666663,103	304.77083333333326,400	440.94401041666663,123 304.77083333333326,123	Registered	Validating
+place-label	edge	edge1	0	246.7708333333333	241	115.9375	21
+route	edge2	root	root
+section	edge2	edge2_s0	285.43749999999994,437	166.5703125,797	285.43749999999994,457 166.5703125,457	Validating	Ready
+place-label	edge	edge2	0	109.07031250000001	606.5	114.40625	21
+route	edge3	root	root
+section	edge3	edge3_s0	137.5703125,834	132.73697916666666,976	137.5703125,854 65.5,854 65.5,956 132.73697916666666,956	Ready	Degraded
+place-label	edge	edge3	0	12	904.5	106.640625	21
+route	edge4	root	root
+section	edge4	edge4_s0	171.40364583333334,976	166.5703125,834	171.40364583333334,956 238.640625,956 238.640625,874 166.5703125,874	Degraded	Ready
+place-label	edge	edge4	0	138.640625	894	200	42
+route	edge5	root	root
+section	edge5	edge5_s0	152.0703125,1013	205.73697916666666,1135	152.0703125,1115 205.73697916666666,1115	Degraded	Terminated
+place-label	edge	edge5	0	52.0703125	1053	200	42
+route	edge6	root	root
+section	edge6	edge6_s0	195.5703125,834	244.40364583333331,1135	195.5703125,854 361.9739583333333,854 361.9739583333333,915 361.9739583333333,1074 361.9739583333333,1115 244.40364583333331,1115	Ready	Terminated
+place-label	edge	edge6	0	323.9739583333333	984	75.515625	21
+route	edge7	root	root
+section	edge7	edge7_s0	205.73697916666666,1172	141.1925721168518,1222	205.73697916666666,1192 141.1925721168518,1192	Terminated	root_end
+place-label	edge	edge7	0	0	0	0	0
+route	Registered-Registered----note-8	root	root
+section	Registered-Registered----note-8	Registered-Registered----note-8_s0	479.6106770833333,103	501.7083333333333,222	479.6106770833333,123 501.7083333333333,123 501.7083333333333,143	Registered	Registered----note-8
+place-label	edge	Registered-Registered----note-8	0	0	0	0	0
+route	Validating-Validating----note-9	root	root
+section	Validating-Validating----note-9	Validating-Validating----note-9_s0	324.10416666666663,437	412.90625,556	324.10416666666663,457 412.90625,457 412.90625,477	Validating	Validating----note-9
+place-label	edge	Validating-Validating----note-9	0	0	0	0	0
+route	Terminated-Terminated----note-10	root	root
+section	Terminated-Terminated----note-10	Terminated-Terminated----note-10_s0	244.40364583333331,1172	308.9480528831482,1291	244.40364583333331,1192 308.9480528831482,1192 308.9480528831482,1212	Terminated	Terminated----note-10
+place-label	edge	Terminated-Terminated----note-10	0	0	0	0	0

@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 0a5bbcf85e86e8d0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	rider_safety	root	367.84375	166
+node	brake_response	root	316.5	166
+node	stopping_distance	root	346.8125	166
+node	water_resistance	root	286.90625	166
+node	brake_controller	root	216.078125	124
+node	road_test_suite	root	160.0625	124
+edge	rider_safety-brake_response-0	root	rider_safety	brake_response
+label	edge	rider_safety-brake_response-0	0	&lt;&lt;contains&gt;&gt;	84.859375	21
+option	edge-label	rider_safety-brake_response-0	0	edgeLabels.inline	true
+option	edge-label	rider_safety-brake_response-0	0	edgeLabels.placement	CENTER
+edge	rider_safety-stopping_distance-1	root	rider_safety	stopping_distance
+label	edge	rider_safety-stopping_distance-1	0	&lt;&lt;contains&gt;&gt;	84.859375	21
+option	edge-label	rider_safety-stopping_distance-1	0	edgeLabels.inline	true
+option	edge-label	rider_safety-stopping_distance-1	0	edgeLabels.placement	CENTER
+edge	brake_response-water_resistance-2	root	brake_response	water_resistance
+label	edge	brake_response-water_resistance-2	0	&lt;&lt;derives&gt;&gt;	77.84375	21
+option	edge-label	brake_response-water_resistance-2	0	edgeLabels.inline	true
+option	edge-label	brake_response-water_resistance-2	0	edgeLabels.placement	CENTER
+edge	brake_controller-brake_response-3	root	brake_controller	brake_response
+label	edge	brake_controller-brake_response-3	0	&lt;&lt;satisfies&gt;&gt;	83.28125	21
+option	edge-label	brake_controller-brake_response-3	0	edgeLabels.inline	true
+option	edge-label	brake_controller-brake_response-3	0	edgeLabels.placement	CENTER
+edge	road_test_suite-stopping_distance-4	root	road_test_suite	stopping_distance
+label	edge	road_test_suite-stopping_distance-4	0	&lt;&lt;verifies&gt;&gt;	77.0625	21
+option	edge-label	road_test_suite-stopping_distance-4	0	edgeLabels.inline	true
+option	edge-label	road_test_suite-stopping_distance-4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	847.984375	724
+place	rider_safety	root	268.078125	12	367.84375	166
+place	brake_response	root	91.39192708333334	279	316.5	166
+place	stopping_distance	root	459.55729166666663	279	346.8125	166
+place	water_resistance	root	106.18880208333334	546	286.90625	166
+place	brake_controller	root	12	54	216.078125	124
+place	road_test_suite	root	675.921875	54	160.0625	124
+route	rider_safety-brake_response-0	root	root
+section	rider_safety-brake_response-0	rider_safety-brake_response-0_s0	394.02604166666663,178	299.05859374999994,279	394.02604166666663,198 386.63541666666663,198 386.63541666666663,259 299.05859374999994,259	rider_safety	brake_response
+place-label	edge	rider_safety-brake_response-0	0	344.13541666666663	218	84.859375	21
+route	rider_safety-stopping_distance-1	root	root
+section	rider_safety-stopping_distance-1	rider_safety-stopping_distance-1_s0	509.9739583333333,178	578.4947916666667,279	509.9739583333333,259 578.4947916666667,259	rider_safety	stopping_distance
+place-label	edge	rider_safety-stopping_distance-1	0	467.4739583333333	218	84.859375	21
+route	brake_response-water_resistance-2	root	root
+section	brake_response-water_resistance-2	brake_response-water_resistance-2_s0	249.64192708333334,445	249.64192708333334,546		brake_response	water_resistance
+place-label	edge	brake_response-water_resistance-2	0	210.64192708333334	485	77.84375	21
+route	brake_controller-brake_response-3	root	root
+section	brake_controller-brake_response-3	brake_controller-brake_response-3_s0	120.0390625,178	200.22526041666666,279	120.0390625,259 200.22526041666666,259	brake_controller	brake_response
+place-label	edge	brake_controller-brake_response-3	0	78.0390625	218	83.28125	21
+route	road_test_suite-stopping_distance-4	root	root
+section	road_test_suite-stopping_distance-4	road_test_suite-stopping_distance-4_s0	755.953125,178	687.4322916666667,279	755.953125,259 687.4322916666667,259	road_test_suite	stopping_distance
+place-label	edge	road_test_suite-stopping_distance-4	0	716.953125	218	77.0625	21

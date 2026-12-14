@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 46ee24dcf1ba6bdb
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Agent	root	63.671875	81
+node	KernelAgent	root	107.234375	81
+node	ChatHistoryKernelAgent	root	186.59375	81
+node	IChatHistoryHandler	root	159.359375	81
+node	ChatHistoryChannel	root	158.578125	81
+node	AgentChannel	root	118.890625	81
+node	ChatCompletionAgent	root	849.7734375	156
+edge	id_Agent_KernelAgent_1	root	Agent	KernelAgent
+label	edge	id_Agent_KernelAgent_1	0		0	0
+option	edge-label	id_Agent_KernelAgent_1	0	edgeLabels.inline	true
+option	edge-label	id_Agent_KernelAgent_1	0	edgeLabels.placement	CENTER
+edge	id_KernelAgent_ChatHistoryKernelAgent_2	root	KernelAgent	ChatHistoryKernelAgent
+label	edge	id_KernelAgent_ChatHistoryKernelAgent_2	0		0	0
+option	edge-label	id_KernelAgent_ChatHistoryKernelAgent_2	0	edgeLabels.inline	true
+option	edge-label	id_KernelAgent_ChatHistoryKernelAgent_2	0	edgeLabels.placement	CENTER
+edge	id_IChatHistoryHandler_ChatHistoryKernelAgent_3	root	IChatHistoryHandler	ChatHistoryKernelAgent
+label	edge	id_IChatHistoryHandler_ChatHistoryKernelAgent_3	0		0	0
+option	edge-label	id_IChatHistoryHandler_ChatHistoryKernelAgent_3	0	edgeLabels.inline	true
+option	edge-label	id_IChatHistoryHandler_ChatHistoryKernelAgent_3	0	edgeLabels.placement	CENTER
+edge	id_ChatHistoryKernelAgent_ChatHistoryChannel_4	root	ChatHistoryKernelAgent	ChatHistoryChannel
+label	edge	id_ChatHistoryKernelAgent_ChatHistoryChannel_4	0		0	0
+option	edge-label	id_ChatHistoryKernelAgent_ChatHistoryChannel_4	0	edgeLabels.inline	true
+option	edge-label	id_ChatHistoryKernelAgent_ChatHistoryChannel_4	0	edgeLabels.placement	CENTER
+edge	id_AgentChannel_ChatHistoryChannel_5	root	AgentChannel	ChatHistoryChannel
+label	edge	id_AgentChannel_ChatHistoryChannel_5	0		0	0
+option	edge-label	id_AgentChannel_ChatHistoryChannel_5	0	edgeLabels.inline	true
+option	edge-label	id_AgentChannel_ChatHistoryChannel_5	0	edgeLabels.placement	CENTER
+edge	id_ChatHistoryKernelAgent_ChatCompletionAgent_6	root	ChatHistoryKernelAgent	ChatCompletionAgent
+label	edge	id_ChatHistoryKernelAgent_ChatCompletionAgent_6	0		0	0
+option	edge-label	id_ChatHistoryKernelAgent_ChatCompletionAgent_6	0	edgeLabels.inline	true
+option	edge-label	id_ChatHistoryKernelAgent_ChatCompletionAgent_6	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1075.6041666666665	543
+place	Agent	root	346.16796875	12	63.671875	81
+place	KernelAgent	root	324.38671875	133	107.234375	81
+place	ChatHistoryKernelAgent	root	371.35546875	254	186.59375	81
+place	IChatHistoryHandler	root	471.62109375	133	159.359375	81
+place	ChatHistoryChannel	root	901.7734375	375	158.578125	81
+place	AgentChannel	root	944.7135416666665	254	118.890625	81
+place	ChatCompletionAgent	root	12	375	849.7734375	156
+route	id_Agent_KernelAgent_1	root	root
+section	id_Agent_KernelAgent_1	id_Agent_KernelAgent_1_s0	378.00390625,93	378.00390625,133		Agent	KernelAgent
+place-label	edge	id_Agent_KernelAgent_1	0	0	0	0	0
+route	id_KernelAgent_ChatHistoryKernelAgent_2	root	root
+section	id_KernelAgent_ChatHistoryKernelAgent_2	id_KernelAgent_ChatHistoryKernelAgent_2_s0	378.00390625,214	436.88671875,254	378.00390625,234 436.88671875,234	KernelAgent	ChatHistoryKernelAgent
+place-label	edge	id_KernelAgent_ChatHistoryKernelAgent_2	0	0	0	0	0
+route	id_IChatHistoryHandler_ChatHistoryKernelAgent_3	root	root
+section	id_IChatHistoryHandler_ChatHistoryKernelAgent_3	id_IChatHistoryHandler_ChatHistoryKernelAgent_3_s0	551.30078125,214	492.41796875,254	551.30078125,234 492.41796875,234	IChatHistoryHandler	ChatHistoryKernelAgent
+place-label	edge	id_IChatHistoryHandler_ChatHistoryKernelAgent_3	0	0	0	0	0
+route	id_ChatHistoryKernelAgent_ChatHistoryChannel_4	root	root
+section	id_ChatHistoryKernelAgent_ChatHistoryChannel_4	id_ChatHistoryKernelAgent_ChatHistoryChannel_4_s0	492.41796875,335	957.9661458333335,375	492.41796875,355 957.9661458333335,355	ChatHistoryKernelAgent	ChatHistoryChannel
+place-label	edge	id_ChatHistoryKernelAgent_ChatHistoryChannel_4	0	0	0	0	0
+route	id_AgentChannel_ChatHistoryChannel_5	root	root
+section	id_AgentChannel_ChatHistoryChannel_5	id_AgentChannel_ChatHistoryChannel_5_s0	1004.1588541666665,335	1004.1588541666667,375		AgentChannel	ChatHistoryChannel
+place-label	edge	id_AgentChannel_ChatHistoryChannel_5	0	0	0	0	0
+route	id_ChatHistoryKernelAgent_ChatCompletionAgent_6	root	root
+section	id_ChatHistoryKernelAgent_ChatCompletionAgent_6	id_ChatHistoryKernelAgent_ChatCompletionAgent_6_s0	436.88671875,335	436.88671875,375		ChatHistoryKernelAgent	ChatCompletionAgent
+place-label	edge	id_ChatHistoryKernelAgent_ChatCompletionAgent_6	0	0	0	0	0

@@ -1,0 +1,138 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 11915dec71253578
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	support	root
+option	node	support		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	support		nodeSize.minimum	(141.84375, 0)
+option	node	support		spacing.baseValue	24
+option	node	support		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	support		elk.spacing.edgeEdge	20
+option	node	support		spacing.nodeNode	50
+option	node	support		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	support		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	support		elk.layered.mergeEdges	false
+option	node	support		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	support		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	support		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	support		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	support		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	support		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	support	0	Used by every runner	133.84375	19
+node	fixture	support	158.859375	234
+node	scope	support	152	150
+node	helpers	support	160.40625	276
+node	run	root
+option	node	run		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	run		nodeSize.minimum	(362.859375, 0)
+option	node	run		spacing.baseValue	24
+option	node	run		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	run		elk.spacing.edgeEdge	20
+option	node	run		spacing.nodeNode	50
+option	node	run		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	run		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	run		elk.layered.mergeEdges	false
+option	node	run		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	run		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	run		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	run		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	run		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	run		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	run	0	3 · Run, one gtest test at a time (odbc_concurrent_test.h)	354.859375	19
+node	dispatch	run	152	66
+option	node	dispatch		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	runners	run	152	171
+option	node	runners		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	register	root
+option	node	register		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	register		nodeSize.minimum	(369.0625, 0)
+option	node	register		spacing.baseValue	24
+option	node	register		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	register		elk.spacing.edgeEdge	20
+option	node	register		spacing.nodeNode	50
+option	node	register		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	register		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	register		elk.layered.mergeEdges	false
+option	node	register		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	register		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	register		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	register		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	register		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	register		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	register	0	2 · Registration, at program start (odbc_concurrent_test.h)	361.0625	19
+node	cls	register	152	150
+option	node	cls		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	reg	register	158.03125	213
+option	node	reg		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	write	root	248.296875	87
+option	node	write		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_cls_reg_0	root	cls	reg
+label	edge	L_cls_reg_0	0		0	0
+option	edge-label	L_cls_reg_0	0	edgeLabels.inline	true
+option	edge-label	L_cls_reg_0	0	edgeLabels.placement	CENTER
+edge	L_dispatch_runners_0	root	dispatch	runners
+label	edge	L_dispatch_runners_0	0		0	0
+option	edge-label	L_dispatch_runners_0	0	edgeLabels.inline	true
+option	edge-label	L_dispatch_runners_0	0	edgeLabels.placement	CENTER
+edge	L_write_cls_0	root	write	cls
+label	edge	L_write_cls_0	0		0	0
+option	edge-label	L_write_cls_0	0	edgeLabels.inline	true
+option	edge-label	L_write_cls_0	0	edgeLabels.placement	CENTER
+edge	L_reg_dispatch_0	root	reg	dispatch
+label	edge	L_reg_dispatch_0	0		0	0
+option	edge-label	L_reg_dispatch_0	0	edgeLabels.inline	true
+option	edge-label	L_reg_dispatch_0	0	edgeLabels.placement	CENTER
+edge	L_runners_support_0	root	runners	support
+label	edge	L_runners_support_0	0		0	0
+option	edge-label	L_runners_support_0	0	edgeLabels.inline	true
+option	edge-label	L_runners_support_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	643.265625	1442.859375
+place	support	root	12	1082.859375	619.265625	348
+place-label	node	support	0	242.7109375	5	133.84375	19
+place	fixture	support	234.40625	69	158.859375	234
+place	scope	support	443.265625	111	152	150
+place	helpers	support	24	48	160.40625	276
+place	run	root	221.6328125	668	200	364.859375
+place-label	node	run	0	-77.4296875	5	354.859375	19
+place	dispatch	run	24	48	152	66
+place	runners	run	24	138	152	171
+place	register	root	218.6171875	149	206.03125	459
+place-label	node	register	0	-77.515625	5	361.0625	19
+place	cls	register	27.015625	48	152	150
+place	reg	register	24	222	158.03125	213
+place	write	root	197.484375	12	248.296875	87
+route	L_cls_reg_0	root	register
+section	L_cls_reg_0	L_cls_reg_0_s0	103.01562499999999,198	103.01562499999999,222		cls	reg
+place-label	edge	L_cls_reg_0	0	0	0	0	0
+route	L_dispatch_runners_0	root	run
+section	L_dispatch_runners_0	L_dispatch_runners_0_s0	99.99999999999999,114	99.99999999999999,138		dispatch	runners
+place-label	edge	L_dispatch_runners_0	0	0	0	0	0
+route	L_write_cls_0	root	root
+section	L_write_cls_0	L_write_cls_0_s0	321.6328125,99	321.6328125,197	321.6328125,139	write	cls
+place-label	edge	L_write_cls_0	0	0	0	0	0
+route	L_reg_dispatch_0	root	root
+section	L_reg_dispatch_0	L_reg_dispatch_0_s0	321.6328125,584	321.6328125,716	321.6328125,618 321.6328125,658	reg	dispatch
+place-label	edge	L_reg_dispatch_0	0	0	0	0	0
+route	L_runners_support_0	root	root
+section	L_runners_support_0	L_runners_support_0_s0	321.6328125,977	321.6328125,1082.859375	321.6328125,1042.859375	runners	support
+place-label	edge	L_runners_support_0	0	0	0	0	0

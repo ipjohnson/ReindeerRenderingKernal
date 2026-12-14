@@ -1,0 +1,91 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 99c4af24d04ae3e3
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Cliente	root	152	87
+node	Controller	root	236.671875	87
+node	Service	root	210.96875	87
+node	Repository	root	248.078125	87
+node	Database	root	144	127.148681640625
+edge	L_Cliente_Controller_0	root	Cliente	Controller
+label	edge	L_Cliente_Controller_0	0	HTTP/JSON	77.78125	21
+option	edge-label	L_Cliente_Controller_0	0	edgeLabels.inline	true
+option	edge-label	L_Cliente_Controller_0	0	edgeLabels.placement	CENTER
+edge	L_Controller_Service_0	root	Controller	Service
+label	edge	L_Controller_Service_0	0	chama	42.03125	21
+option	edge-label	L_Controller_Service_0	0	edgeLabels.inline	true
+option	edge-label	L_Controller_Service_0	0	edgeLabels.placement	CENTER
+edge	L_Service_Repository_0	root	Service	Repository
+label	edge	L_Service_Repository_0	0	acessa	44.359375	21
+option	edge-label	L_Service_Repository_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_Repository_0	0	edgeLabels.placement	CENTER
+edge	L_Repository_Database_0	root	Repository	Database
+label	edge	L_Repository_Database_0	0	SQL	28.015625	21
+option	edge-label	L_Repository_Database_0	0	edgeLabels.inline	true
+option	edge-label	L_Repository_Database_0	0	edgeLabels.placement	CENTER
+edge	L_Database_Repository_0	root	Database	Repository
+label	edge	L_Database_Repository_0	0	resultado	57.59375	21
+option	edge-label	L_Database_Repository_0	0	edgeLabels.inline	true
+option	edge-label	L_Database_Repository_0	0	edgeLabels.placement	CENTER
+edge	L_Repository_Service_0	root	Repository	Service
+label	edge	L_Repository_Service_0	0	entidade	53.71875	21
+option	edge-label	L_Repository_Service_0	0	edgeLabels.inline	true
+option	edge-label	L_Repository_Service_0	0	edgeLabels.placement	CENTER
+edge	L_Service_Controller_0	root	Service	Controller
+label	edge	L_Service_Controller_0	0	DTO	29.3125	21
+option	edge-label	L_Service_Controller_0	0	edgeLabels.inline	true
+option	edge-label	L_Service_Controller_0	0	edgeLabels.placement	CENTER
+edge	L_Controller_Cliente_0	root	Controller	Cliente
+label	edge	L_Controller_Cliente_0	0	JSON response	98.828125	21
+option	edge-label	L_Controller_Cliente_0	0	edgeLabels.inline	true
+option	edge-label	L_Controller_Cliente_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	272.078125	903.148681640625
+place	Cliente	root	60.039062499999986	12	152	87
+place	Controller	root	17.70312499999997	200	236.671875	87
+place	Service	root	30.554687499999986	388	210.96875	87
+place	Repository	root	12	576	248.078125	87
+place	Database	root	64.0390625	764	144	127.148681640625
+route	L_Cliente_Controller_0	root	root
+section	L_Cliente_Controller_0	L_Cliente_Controller_0_s0	114.03906249999999,99	99.92708333333331,200	114.03906249999999,119 81.89843749999999,119 81.89843749999999,180 99.92708333333331,180	Cliente	Controller
+place-label	edge	L_Cliente_Controller_0	0	42.898437499999986	139	77.78125	21
+route	L_Controller_Service_0	root	root
+section	L_Controller_Service_0	L_Controller_Service_0_s0	99.92708333333331,287	104.21093749999999,388	99.92708333333331,368 104.21093749999999,368	Controller	Service
+place-label	edge	L_Controller_Service_0	0	78.42708333333331	327	42.03125	21
+route	L_Service_Repository_0	root	root
+section	L_Service_Repository_0	L_Service_Repository_0_s0	104.21093749999999,475	98.02604166666666,576	104.21093749999999,495 98.02604166666666,495	Service	Repository
+place-label	edge	L_Service_Repository_0	0	75.52604166666666	515	44.359375	21
+route	L_Repository_Database_0	root	root
+section	L_Repository_Database_0	L_Repository_Database_0_s0	98.02604166666666,663	115.37239583333331,764	98.02604166666666,744 115.37239583333331,744	Repository	Database
+place-label	edge	L_Repository_Database_0	0	83.52604166666666	703	28.015625	21
+route	L_Database_Repository_0	root	root
+section	L_Database_Repository_0	L_Database_Repository_0_s0	156.70572916666666,764	174.05208333333331,663	156.70572916666666,744 174.05208333333331,744	Database	Repository
+place-label	edge	L_Database_Repository_0	0	145.05208333333331	703	57.59375	21
+route	L_Repository_Service_0	root	root
+section	L_Repository_Service_0	L_Repository_Service_0_s0	174.05208333333331,576	167.8671875,475	174.05208333333331,495 167.8671875,495	Repository	Service
+place-label	edge	L_Repository_Service_0	0	147.05208333333331	515	53.71875	21
+route	L_Service_Controller_0	root	root
+section	L_Service_Controller_0	L_Service_Controller_0_s0	167.8671875,388	172.15104166666666,287	167.8671875,368 172.15104166666666,368	Service	Controller
+place-label	edge	L_Service_Controller_0	0	157.15104166666666	327	29.3125	21
+route	L_Controller_Cliente_0	root	root
+section	L_Controller_Cliente_0	L_Controller_Cliente_0_s0	172.15104166666666,200	158.0390625,99	172.15104166666666,180 190.1796875,180 190.1796875,119 158.0390625,119	Controller	Cliente
+place-label	edge	L_Controller_Cliente_0	0	140.6796875	139	98.828125	21

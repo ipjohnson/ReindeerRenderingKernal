@@ -1,0 +1,54 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 5b5944338a9c61a8
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	n_CS_01	root	152	192
+node	n_CS_02	root	152	171
+node	n_CS_03	root	186.109375	171
+node	n_CS_04	root	152	171
+edge	L_n_CS_01_n_CS_02_0	root	n_CS_01	n_CS_02
+label	edge	L_n_CS_01_n_CS_02_0	0		0	0
+option	edge-label	L_n_CS_01_n_CS_02_0	0	edgeLabels.inline	true
+option	edge-label	L_n_CS_01_n_CS_02_0	0	edgeLabels.placement	CENTER
+edge	L_n_CS_02_n_CS_03_0	root	n_CS_02	n_CS_03
+label	edge	L_n_CS_02_n_CS_03_0	0		0	0
+option	edge-label	L_n_CS_02_n_CS_03_0	0	edgeLabels.inline	true
+option	edge-label	L_n_CS_02_n_CS_03_0	0	edgeLabels.placement	CENTER
+edge	L_n_CS_03_n_CS_04_0	root	n_CS_03	n_CS_04
+label	edge	L_n_CS_03_n_CS_04_0	0		0	0
+option	edge-label	L_n_CS_03_n_CS_04_0	0	edgeLabels.inline	true
+option	edge-label	L_n_CS_03_n_CS_04_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	210.109375	849
+place	n_CS_01	root	29.0546875	12	152	192
+place	n_CS_02	root	29.0546875	244	152	171
+place	n_CS_03	root	12	455	186.109375	171
+place	n_CS_04	root	29.0546875	666	152	171
+route	L_n_CS_01_n_CS_02_0	root	root
+section	L_n_CS_01_n_CS_02_0	L_n_CS_01_n_CS_02_0_s0	105.0546875,204	105.0546875,244		n_CS_01	n_CS_02
+place-label	edge	L_n_CS_01_n_CS_02_0	0	0	0	0	0
+route	L_n_CS_02_n_CS_03_0	root	root
+section	L_n_CS_02_n_CS_03_0	L_n_CS_02_n_CS_03_0_s0	105.0546875,415	105.0546875,455		n_CS_02	n_CS_03
+place-label	edge	L_n_CS_02_n_CS_03_0	0	0	0	0	0
+route	L_n_CS_03_n_CS_04_0	root	root
+section	L_n_CS_03_n_CS_04_0	L_n_CS_03_n_CS_04_0_s0	105.0546875,626	105.0546875,666		n_CS_03	n_CS_04
+place-label	edge	L_n_CS_03_n_CS_04_0	0	0	0	0	0

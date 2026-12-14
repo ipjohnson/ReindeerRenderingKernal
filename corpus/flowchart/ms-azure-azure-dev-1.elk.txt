@@ -1,0 +1,189 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 22cc6d2731889a89
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Ingestion	root
+option	node	Ingestion		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Ingestion		nodeSize.minimum	(95.15625, 0)
+option	node	Ingestion		spacing.baseValue	24
+option	node	Ingestion		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Ingestion		elk.spacing.edgeEdge	20
+option	node	Ingestion		spacing.nodeNode	50
+option	node	Ingestion		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Ingestion		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Ingestion		elk.layered.mergeEdges	false
+option	node	Ingestion		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Ingestion		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Ingestion		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Ingestion		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Ingestion		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Ingestion		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Ingestion	0	Azure Monitor	87.15625	19
+node	AppInsights	Ingestion	152	66
+option	node	AppInsights		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Export	root
+option	node	Export		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Export		nodeSize.minimum	(127.84375, 0)
+option	node	Export		spacing.baseValue	24
+option	node	Export		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Export		elk.spacing.edgeEdge	20
+option	node	Export		spacing.nodeNode	50
+option	node	Export		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Export		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Export		elk.layered.mergeEdges	false
+option	node	Export		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Export		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Export		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Export		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Export		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Export		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Export	0	CLI Export Pipeline	119.84375	19
+node	MW	Export	257.390625	66
+option	node	MW		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	OTel	Export	152	66
+node	Policy	Export	152	108
+node	AIExp	Export	152	87
+node	FileExp	Export	152	66
+node	OTLPExp	Export	152	87
+node	DiskQ	Export	161.5625	66
+node	Upload	Export	152	108
+option	node	Upload		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Instrumentation	root
+option	node	Instrumentation		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	Instrumentation		nodeSize.minimum	(104.5, 0)
+option	node	Instrumentation		spacing.baseValue	24
+option	node	Instrumentation		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	Instrumentation		elk.spacing.edgeEdge	20
+option	node	Instrumentation		spacing.nodeNode	50
+option	node	Instrumentation		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	Instrumentation		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	Instrumentation		elk.layered.mergeEdges	false
+option	node	Instrumentation		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	Instrumentation		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	Instrumentation		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	Instrumentation		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	Instrumentation		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	Instrumentation		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	Instrumentation	0	Instrumentation	96.5	19
+node	CLI	Instrumentation	152	87
+option	node	CLI		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	VSC	Instrumentation	160.578125	87
+option	node	VSC		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	EXT	Instrumentation	152	87
+option	node	EXT		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_CLI_MW_0	root	CLI	MW
+label	edge	L_CLI_MW_0	0		0	0
+option	edge-label	L_CLI_MW_0	0	edgeLabels.inline	true
+option	edge-label	L_CLI_MW_0	0	edgeLabels.placement	CENTER
+edge	L_MW_OTel_0	root	MW	OTel
+label	edge	L_MW_OTel_0	0		0	0
+option	edge-label	L_MW_OTel_0	0	edgeLabels.inline	true
+option	edge-label	L_MW_OTel_0	0	edgeLabels.placement	CENTER
+edge	L_OTel_Policy_0	root	OTel	Policy
+label	edge	L_OTel_Policy_0	0		0	0
+option	edge-label	L_OTel_Policy_0	0	edgeLabels.inline	true
+option	edge-label	L_OTel_Policy_0	0	edgeLabels.placement	CENTER
+edge	L_Policy_AIExp_0	root	Policy	AIExp
+label	edge	L_Policy_AIExp_0	0		0	0
+option	edge-label	L_Policy_AIExp_0	0	edgeLabels.inline	true
+option	edge-label	L_Policy_AIExp_0	0	edgeLabels.placement	CENTER
+edge	L_AIExp_DiskQ_0	root	AIExp	DiskQ
+label	edge	L_AIExp_DiskQ_0	0		0	0
+option	edge-label	L_AIExp_DiskQ_0	0	edgeLabels.inline	true
+option	edge-label	L_AIExp_DiskQ_0	0	edgeLabels.placement	CENTER
+edge	L_DiskQ_Upload_0	root	DiskQ	Upload
+label	edge	L_DiskQ_Upload_0	0		0	0
+option	edge-label	L_DiskQ_Upload_0	0	edgeLabels.inline	true
+option	edge-label	L_DiskQ_Upload_0	0	edgeLabels.placement	CENTER
+edge	L_Upload_AppInsights_0	root	Upload	AppInsights
+label	edge	L_Upload_AppInsights_0	0		0	0
+option	edge-label	L_Upload_AppInsights_0	0	edgeLabels.inline	true
+option	edge-label	L_Upload_AppInsights_0	0	edgeLabels.placement	CENTER
+edge	L_Policy_FileExp_0	root	Policy	FileExp
+label	edge	L_Policy_FileExp_0	0		0	0
+option	edge-label	L_Policy_FileExp_0	0	edgeLabels.inline	true
+option	edge-label	L_Policy_FileExp_0	0	edgeLabels.placement	CENTER
+edge	L_Policy_OTLPExp_0	root	Policy	OTLPExp
+label	edge	L_Policy_OTLPExp_0	0		0	0
+option	edge-label	L_Policy_OTLPExp_0	0	edgeLabels.inline	true
+option	edge-label	L_Policy_OTLPExp_0	0	edgeLabels.placement	CENTER
+edge	L_VSC_AppInsights_0	root	VSC	AppInsights
+label	edge	L_VSC_AppInsights_0	0	VS Code telemetry framework	186.734375	21
+option	edge-label	L_VSC_AppInsights_0	0	edgeLabels.inline	true
+option	edge-label	L_VSC_AppInsights_0	0	edgeLabels.placement	CENTER
+edge	L_EXT_MW_0	root	EXT	MW
+label	edge	L_EXT_MW_0	0	structured errors via host	154.84375	21
+option	edge-label	L_EXT_MW_0	0	edgeLabels.inline	true
+option	edge-label	L_EXT_MW_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	746.015625	1231
+place	Ingestion	root	273.25390625	1081	200	138
+place-label	node	Ingestion	0	56.421875	5	87.15625	19
+place	AppInsights	Ingestion	24	48	152	66
+place	Export	root	12	292	608.78125	729
+place-label	node	Export	0	244.46875	5	119.84375	19
+place	MW	Export	178.0859375	48	257.390625	66
+place	OTel	Export	230.78125	138	152	66
+place	Policy	Export	230.78125	228	152	108
+place	AIExp	Export	28.78125	396	152	87
+place	FileExp	Export	230.78125	396	152	66
+place	OTLPExp	Export	432.78125	396	152	87
+place	DiskQ	Export	24	507	161.5625	66
+place	Upload	Export	28.78125	597	152	108
+place	Instrumentation	root	98.13203125000001	12	612.578125	159
+place-label	node	Instrumentation	0	258.0390625	5	96.5	19
+place	CLI	Instrumentation	226	48	152	87
+place	VSC	Instrumentation	428	48	160.578125	87
+place	EXT	Instrumentation	24	48	152	87
+route	L_CLI_MW_0	root	root
+section	L_CLI_MW_0	L_CLI_MW_0_s0	400.13203125,147	358.0796875,340	400.13203125,181 400.13203125,201 367.453125,201 367.453125,231.5 367.453125,262 358.0796875,262 358.0796875,282	CLI	MW
+place-label	edge	L_CLI_MW_0	0	0	0	0	0
+route	L_MW_OTel_0	root	Export
+section	L_MW_OTel_0	L_MW_OTel_0_s0	306.78125,114	306.78125,138		MW	OTel
+place-label	edge	L_MW_OTel_0	0	0	0	0	0
+route	L_OTel_Policy_0	root	Export
+section	L_OTel_Policy_0	L_OTel_Policy_0_s0	306.78125,204	306.78125,228		OTel	Policy
+place-label	edge	L_OTel_Policy_0	0	0	0	0	0
+route	L_Policy_AIExp_0	root	Export
+section	L_Policy_AIExp_0	L_Policy_AIExp_0_s0	274.18125,336	104.78124999999999,396	274.18125,366 104.78124999999999,366	Policy	AIExp
+place-label	edge	L_Policy_AIExp_0	0	0	0	0	0
+route	L_AIExp_DiskQ_0	root	Export
+section	L_AIExp_DiskQ_0	L_AIExp_DiskQ_0_s0	104.78124999999999,483	104.78124999999999,507		AIExp	DiskQ
+place-label	edge	L_AIExp_DiskQ_0	0	0	0	0	0
+route	L_DiskQ_Upload_0	root	Export
+section	L_DiskQ_Upload_0	L_DiskQ_Upload_0_s0	104.78124999999999,573	104.78124999999999,597		DiskQ	Upload
+place-label	edge	L_DiskQ_Upload_0	0	0	0	0	0
+route	L_Upload_AppInsights_0	root	root
+section	L_Upload_AppInsights_0	L_Upload_AppInsights_0_s0	116.78124999999999,997	351.52057291666665,1129	116.78125,1031 116.78125,1051 351.52057291666665,1051 351.52057291666665,1071	Upload	AppInsights
+place-label	edge	L_Upload_AppInsights_0	0	0	0	0	0
+route	L_Policy_FileExp_0	root	Export
+section	L_Policy_FileExp_0	L_Policy_FileExp_0_s0	306.78125,336	306.78125,396		Policy	FileExp
+place-label	edge	L_Policy_FileExp_0	0	0	0	0	0
+route	L_Policy_OTLPExp_0	root	Export
+section	L_Policy_OTLPExp_0	L_Policy_OTLPExp_0_s0	339.38124999999997,336	508.78125,396	339.38124999999997,366 508.78125,366	Policy	OTLPExp
+place-label	edge	L_Policy_OTLPExp_0	0	0	0	0	0
+route	L_VSC_AppInsights_0	root	root
+section	L_VSC_AppInsights_0	L_VSC_AppInsights_0_s0	606.42109375,147	394.9872395833333,1129	606.42109375,181 606.42109375,201 640.78125,201 640.78125,656.5 640.78125,1051 394.9872395833333,1051 394.9872395833333,1071	VSC	AppInsights
+place-label	edge	L_VSC_AppInsights_0	0	547.28125	221	186.734375	21
+route	L_EXT_MW_0	root	root
+section	L_EXT_MW_0	L_EXT_MW_0_s0	198.13203125,147	279.4828125,340	198.13203125,181 198.13203125,201 270.109375,201 270.109375,262 279.4828125,262 279.4828125,282	EXT	MW
+place-label	edge	L_EXT_MW_0	0	192.609375	221	154.84375	21

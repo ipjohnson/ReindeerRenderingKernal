@@ -1,0 +1,66 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source e79dcb1cf43646f7
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	A	root	152	45
+node	B	root	152	45
+node	C	root	152	45
+edge	L_A_B_0	root	A	B
+label	edge	L_A_B_0	0		0	0
+option	edge-label	L_A_B_0	0	edgeLabels.inline	true
+option	edge-label	L_A_B_0	0	edgeLabels.placement	CENTER
+edge	L_B_A_0	root	B	A
+label	edge	L_B_A_0	0		0	0
+option	edge-label	L_B_A_0	0	edgeLabels.inline	true
+option	edge-label	L_B_A_0	0	edgeLabels.placement	CENTER
+edge	L_B_C_0	root	B	C
+label	edge	L_B_C_0	0		0	0
+option	edge-label	L_B_C_0	0	edgeLabels.inline	true
+option	edge-label	L_B_C_0	0	edgeLabels.placement	CENTER
+edge	L_C_B_0	root	C	B
+label	edge	L_C_B_0	0		0	0
+option	edge-label	L_C_B_0	0	edgeLabels.inline	true
+option	edge-label	L_C_B_0	0	edgeLabels.placement	CENTER
+edge	L_C_A_0	root	C	A
+label	edge	L_C_A_0	0		0	0
+option	edge-label	L_C_A_0	0	edgeLabels.inline	true
+option	edge-label	L_C_A_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	213	239
+place	A	root	49	12	152	45
+place	B	root	12	97	152	45
+place	C	root	49	182	152	45
+route	L_A_B_0	root	root
+section	L_A_B_0	L_A_B_0_s0	92,57	66,97	92,77 66,77	A	B
+place-label	edge	L_A_B_0	0	0	0	0	0
+route	L_B_A_0	root	root
+section	L_B_A_0	L_B_A_0_s0	110,97	125,57	110,77 125,77	B	A
+place-label	edge	L_B_A_0	0	0	0	0	0
+route	L_B_C_0	root	root
+section	L_B_C_0	L_B_C_0_s0	66,142	92,182	66,162 92,162	B	C
+place-label	edge	L_B_C_0	0	0	0	0	0
+route	L_C_B_0	root	root
+section	L_C_B_0	L_C_B_0_s0	125,182	110,142	125,162 110,162	C	B
+place-label	edge	L_C_B_0	0	0	0	0	0
+route	L_C_A_0	root	root
+section	L_C_A_0	L_C_A_0_s0	158,182	158,57	158,162 184,162 184,119.5 184,77 158,77	C	A
+place-label	edge	L_C_A_0	0	0	0	0	0

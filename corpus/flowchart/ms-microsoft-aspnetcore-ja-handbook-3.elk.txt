@@ -1,0 +1,93 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 1e3d5cacf364d2a0
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	providers	root
+option	node	providers		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	providers		nodeSize.minimum	(344.421875, 0)
+option	node	providers		spacing.baseValue	24
+option	node	providers		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	providers		elk.spacing.edgeEdge	20
+option	node	providers		spacing.nodeNode	50
+option	node	providers		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	providers		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	providers		elk.layered.mergeEdges	false
+option	node	providers		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	providers		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	providers		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	providers		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	providers		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	providers		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	providers	0	登録されたプロバイダ（下に行くほど優先度が高い）	336.421875	19
+node	P1	providers	152	45
+node	P2	providers	152	66
+node	P3	providers	152	108
+node	P4	providers	152	45
+node	P5	providers	152	66
+option	node	P5		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	Result	root	152	87
+option	node	Result		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_P1_P2_0	root	P1	P2
+label	edge	L_P1_P2_0	0		0	0
+option	edge-label	L_P1_P2_0	0	edgeLabels.inline	true
+option	edge-label	L_P1_P2_0	0	edgeLabels.placement	CENTER
+edge	L_P2_P3_0	root	P2	P3
+label	edge	L_P2_P3_0	0		0	0
+option	edge-label	L_P2_P3_0	0	edgeLabels.inline	true
+option	edge-label	L_P2_P3_0	0	edgeLabels.placement	CENTER
+edge	L_P3_P4_0	root	P3	P4
+label	edge	L_P3_P4_0	0		0	0
+option	edge-label	L_P3_P4_0	0	edgeLabels.inline	true
+option	edge-label	L_P3_P4_0	0	edgeLabels.placement	CENTER
+edge	L_P4_P5_0	root	P4	P5
+label	edge	L_P4_P5_0	0		0	0
+option	edge-label	L_P4_P5_0	0	edgeLabels.inline	true
+option	edge-label	L_P4_P5_0	0	edgeLabels.placement	CENTER
+edge	L_P5_Result_0	root	P5	Result
+label	edge	L_P5_Result_0	0		0	0
+option	edge-label	L_P5_Result_0	0	edgeLabels.inline	true
+option	edge-label	L_P5_Result_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	360.421875	659
+place	providers	root	80.2109375	12	200	498
+place-label	node	providers	0	-68.2109375	5	336.421875	19
+place	P1	providers	24	48	152	45
+place	P2	providers	24	117	152	66
+place	P3	providers	24	207	152	108
+place	P4	providers	24	339	152	45
+place	P5	providers	24	408	152	66
+place	Result	root	104.21093749999999	560	152	87
+route	L_P1_P2_0	root	providers
+section	L_P1_P2_0	L_P1_P2_0_s0	99.99999999999999,93	99.99999999999999,117		P1	P2
+place-label	edge	L_P1_P2_0	0	0	0	0	0
+route	L_P2_P3_0	root	providers
+section	L_P2_P3_0	L_P2_P3_0_s0	99.99999999999999,183	99.99999999999999,207		P2	P3
+place-label	edge	L_P2_P3_0	0	0	0	0	0
+route	L_P3_P4_0	root	providers
+section	L_P3_P4_0	L_P3_P4_0_s0	99.99999999999999,315	99.99999999999999,339		P3	P4
+place-label	edge	L_P3_P4_0	0	0	0	0	0
+route	L_P4_P5_0	root	providers
+section	L_P4_P5_0	L_P4_P5_0_s0	99.99999999999999,384	99.99999999999999,408		P4	P5
+place-label	edge	L_P4_P5_0	0	0	0	0	0
+route	L_P5_Result_0	root	root
+section	L_P5_Result_0	L_P5_Result_0_s0	180.2109375,486	180.2109375,560	180.2109375,520	P5	Result
+place-label	edge	L_P5_Result_0	0	0	0	0	0

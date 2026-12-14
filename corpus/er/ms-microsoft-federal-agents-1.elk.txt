@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source af6d7679d8e5a101
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	entity-OPERATIONS-0	root	161.265625	238.5
+node	entity-MISSIONS-1	root	162.046875	198.75
+node	entity-SORTIES-2	root	197.875	318
+node	entity-FLIGHT_POSITIONS-3	root	183.84375	278.25
+node	entity-PERSONNEL-4	root	168.28125	198.75
+node	entity-AIRCRAFT-5	root	155.046875	198.75
+node	entity-BASES-6	root	158.984375	198.75
+node	entity-UNITS-7	root	158.9375	198.75
+edge	id_entity-OPERATIONS-0_entity-MISSIONS-1_0	root	entity-OPERATIONS-0	entity-MISSIONS-1
+label	edge	id_entity-OPERATIONS-0_entity-MISSIONS-1_0	0	contains	52.15625	21
+option	edge-label	id_entity-OPERATIONS-0_entity-MISSIONS-1_0	0	edgeLabels.inline	true
+option	edge-label	id_entity-OPERATIONS-0_entity-MISSIONS-1_0	0	edgeLabels.placement	CENTER
+edge	id_entity-MISSIONS-1_entity-SORTIES-2_1	root	entity-MISSIONS-1	entity-SORTIES-2
+label	edge	id_entity-MISSIONS-1_entity-SORTIES-2_1	0	contains	52.15625	21
+option	edge-label	id_entity-MISSIONS-1_entity-SORTIES-2_1	0	edgeLabels.inline	true
+option	edge-label	id_entity-MISSIONS-1_entity-SORTIES-2_1	0	edgeLabels.placement	CENTER
+edge	id_entity-SORTIES-2_entity-FLIGHT_POSITIONS-3_2	root	entity-SORTIES-2	entity-FLIGHT_POSITIONS-3
+label	edge	id_entity-SORTIES-2_entity-FLIGHT_POSITIONS-3_2	0	has	22.578125	21
+option	edge-label	id_entity-SORTIES-2_entity-FLIGHT_POSITIONS-3_2	0	edgeLabels.inline	true
+option	edge-label	id_entity-SORTIES-2_entity-FLIGHT_POSITIONS-3_2	0	edgeLabels.placement	CENTER
+edge	id_entity-PERSONNEL-4_entity-FLIGHT_POSITIONS-3_3	root	entity-PERSONNEL-4	entity-FLIGHT_POSITIONS-3
+label	edge	id_entity-PERSONNEL-4_entity-FLIGHT_POSITIONS-3_3	0	assigned_to	75.515625	21
+option	edge-label	id_entity-PERSONNEL-4_entity-FLIGHT_POSITIONS-3_3	0	edgeLabels.inline	true
+option	edge-label	id_entity-PERSONNEL-4_entity-FLIGHT_POSITIONS-3_3	0	edgeLabels.placement	CENTER
+edge	id_entity-AIRCRAFT-5_entity-FLIGHT_POSITIONS-3_4	root	entity-AIRCRAFT-5	entity-FLIGHT_POSITIONS-3
+label	edge	id_entity-AIRCRAFT-5_entity-FLIGHT_POSITIONS-3_4	0	assigned_to	75.515625	21
+option	edge-label	id_entity-AIRCRAFT-5_entity-FLIGHT_POSITIONS-3_4	0	edgeLabels.inline	true
+option	edge-label	id_entity-AIRCRAFT-5_entity-FLIGHT_POSITIONS-3_4	0	edgeLabels.placement	CENTER
+edge	id_entity-BASES-6_entity-SORTIES-2_5	root	entity-BASES-6	entity-SORTIES-2
+label	edge	id_entity-BASES-6_entity-SORTIES-2_5	0	departure_base	98.078125	21
+option	edge-label	id_entity-BASES-6_entity-SORTIES-2_5	0	edgeLabels.inline	true
+option	edge-label	id_entity-BASES-6_entity-SORTIES-2_5	0	edgeLabels.placement	CENTER
+edge	id_entity-UNITS-7_entity-PERSONNEL-4_6	root	entity-UNITS-7	entity-PERSONNEL-4
+label	edge	id_entity-UNITS-7_entity-PERSONNEL-4_6	0	includes	51.375	21
+option	edge-label	id_entity-UNITS-7_entity-PERSONNEL-4_6	0	edgeLabels.inline	true
+option	edge-label	id_entity-UNITS-7_entity-PERSONNEL-4_6	0	edgeLabels.placement	CENTER
+edge	id_entity-UNITS-7_entity-AIRCRAFT-5_7	root	entity-UNITS-7	entity-AIRCRAFT-5
+label	edge	id_entity-UNITS-7_entity-AIRCRAFT-5_7	0	operates	54.484375	21
+option	edge-label	id_entity-UNITS-7_entity-AIRCRAFT-5_7	0	edgeLabels.inline	true
+option	edge-label	id_entity-UNITS-7_entity-AIRCRAFT-5_7	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	769.3450520833334	1360.5
+place	entity-OPERATIONS-0	root	12.390625	12	161.265625	238.5
+place	entity-MISSIONS-1	root	12	351.5	162.046875	198.75
+place	entity-SORTIES-2	root	94.34375000000004	651.25	197.875	318
+place	entity-FLIGHT_POSITIONS-3	root	386.23567708333337	1070.25	183.84375	278.25
+place	entity-PERSONNEL-4	root	394.01692708333337	710.875	168.28125	198.75
+place	entity-AIRCRAFT-5	root	602.2981770833334	710.875	155.046875	198.75
+place	entity-BASES-6	root	214.04687500000003	351.5	158.984375	198.75
+place	entity-UNITS-7	root	499.52083333333337	351.5	158.9375	198.75
+route	id_entity-OPERATIONS-0_entity-MISSIONS-1_0	root	root
+section	id_entity-OPERATIONS-0_entity-MISSIONS-1_0	id_entity-OPERATIONS-0_entity-MISSIONS-1_0_s0	93.0234375,250.5	93.0234375,351.5		entity-OPERATIONS-0	entity-MISSIONS-1
+place-label	edge	id_entity-OPERATIONS-0_entity-MISSIONS-1_0	0	66.5234375	290.5	52.15625	21
+route	id_entity-MISSIONS-1_entity-SORTIES-2_1	root	root
+section	id_entity-MISSIONS-1_entity-SORTIES-2_1	id_entity-MISSIONS-1_entity-SORTIES-2_1_s0	93.0234375,550.25	163.63541666666669,651.25	93.0234375,631.25 163.63541666666669,631.25	entity-MISSIONS-1	entity-SORTIES-2
+place-label	edge	id_entity-MISSIONS-1_entity-SORTIES-2_1	0	66.5234375	590.25	52.15625	21
+route	id_entity-SORTIES-2_entity-FLIGHT_POSITIONS-3_2	root	root
+section	id_entity-SORTIES-2_entity-FLIGHT_POSITIONS-3_2	id_entity-SORTIES-2_entity-FLIGHT_POSITIONS-3_2_s0	193.28125000000006,969.25	437.19661458333337,1070.25	193.28125000000006,1050.25 437.19661458333337,1050.25	entity-SORTIES-2	entity-FLIGHT_POSITIONS-3
+place-label	edge	id_entity-SORTIES-2_entity-FLIGHT_POSITIONS-3_2	0	181.78125000000006	1009.25	22.578125	21
+route	id_entity-PERSONNEL-4_entity-FLIGHT_POSITIONS-3_3	root	root
+section	id_entity-PERSONNEL-4_entity-FLIGHT_POSITIONS-3_3	id_entity-PERSONNEL-4_entity-FLIGHT_POSITIONS-3_3_s0	478.15755208333337,909.625	478.15755208333337,1070.25		entity-PERSONNEL-4	entity-FLIGHT_POSITIONS-3
+place-label	edge	id_entity-PERSONNEL-4_entity-FLIGHT_POSITIONS-3_3	0	440.15755208333337	1009.25	75.515625	21
+route	id_entity-AIRCRAFT-5_entity-FLIGHT_POSITIONS-3_4	root	root
+section	id_entity-AIRCRAFT-5_entity-FLIGHT_POSITIONS-3_4	id_entity-AIRCRAFT-5_entity-FLIGHT_POSITIONS-3_4_s0	679.8216145833334,909.625	519.1184895833334,1070.25	679.8216145833334,1050.25 519.1184895833334,1050.25	entity-AIRCRAFT-5	entity-FLIGHT_POSITIONS-3
+place-label	edge	id_entity-AIRCRAFT-5_entity-FLIGHT_POSITIONS-3_4	0	641.8216145833334	1009.25	75.515625	21
+route	id_entity-BASES-6_entity-SORTIES-2_5	root	root
+section	id_entity-BASES-6_entity-SORTIES-2_5	id_entity-BASES-6_entity-SORTIES-2_5_s0	293.5390625,550.25	222.92708333333337,651.25	293.5390625,631.25 222.92708333333337,631.25	entity-BASES-6	entity-SORTIES-2
+place-label	edge	id_entity-BASES-6_entity-SORTIES-2_5	0	244.03906250000003	590.25	98.078125	21
+route	id_entity-UNITS-7_entity-PERSONNEL-4_6	root	root
+section	id_entity-UNITS-7_entity-PERSONNEL-4_6	id_entity-UNITS-7_entity-PERSONNEL-4_6_s0	555.8333333333334,550.25	478.15755208333337,710.875	555.8333333333334,570.25 478.15755208333337,570.25	entity-UNITS-7	entity-PERSONNEL-4
+place-label	edge	id_entity-UNITS-7_entity-PERSONNEL-4_6	0	452.15755208333337	590.25	51.375	21
+route	id_entity-UNITS-7_entity-AIRCRAFT-5_7	root	root
+section	id_entity-UNITS-7_entity-AIRCRAFT-5_7	id_entity-UNITS-7_entity-AIRCRAFT-5_7_s0	602.1458333333334,550.25	679.8216145833334,710.875	602.1458333333334,570.25 679.8216145833334,570.25	entity-UNITS-7	entity-AIRCRAFT-5
+place-label	edge	id_entity-UNITS-7_entity-AIRCRAFT-5_7	0	652.3216145833334	590.25	54.484375	21

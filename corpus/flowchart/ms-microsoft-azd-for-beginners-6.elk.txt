@@ -1,0 +1,180 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 7b7463ecaf9ffb85
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	User	root	152	45
+node	Frontend	root	152	66
+node	Router	root	152	87
+node	Customer	root	152	66
+node	Inventory	root	152	66
+node	Chat	root	152	66
+node	Mini	root	152	66
+node	Search	root	152	66
+node	Stock	root	152	66
+node	Index	root	152	66
+node	Blob	root	152	45
+node	Processor	root	152	66
+node	DocAI	root	152	66
+node	Embeddings	root	152	87
+node	Cosmos	root	152	66
+node	Insights	root	152	87
+node	Eval	root	152	66
+node	Grader	root	152	45
+edge	L_User_Frontend_0	root	User	Frontend
+label	edge	L_User_Frontend_0	0		0	0
+option	edge-label	L_User_Frontend_0	0	edgeLabels.inline	true
+option	edge-label	L_User_Frontend_0	0	edgeLabels.placement	CENTER
+edge	L_Frontend_Router_0	root	Frontend	Router
+label	edge	L_Frontend_Router_0	0		0	0
+option	edge-label	L_Frontend_Router_0	0	edgeLabels.inline	true
+option	edge-label	L_Frontend_Router_0	0	edgeLabels.placement	CENTER
+edge	L_Router_Customer_0	root	Router	Customer
+label	edge	L_Router_Customer_0	0		0	0
+option	edge-label	L_Router_Customer_0	0	edgeLabels.inline	true
+option	edge-label	L_Router_Customer_0	0	edgeLabels.placement	CENTER
+edge	L_Router_Inventory_0	root	Router	Inventory
+label	edge	L_Router_Inventory_0	0		0	0
+option	edge-label	L_Router_Inventory_0	0	edgeLabels.inline	true
+option	edge-label	L_Router_Inventory_0	0	edgeLabels.placement	CENTER
+edge	L_Customer_Chat_0	root	Customer	Chat
+label	edge	L_Customer_Chat_0	0		0	0
+option	edge-label	L_Customer_Chat_0	0	edgeLabels.inline	true
+option	edge-label	L_Customer_Chat_0	0	edgeLabels.placement	CENTER
+edge	L_Inventory_Mini_0	root	Inventory	Mini
+label	edge	L_Inventory_Mini_0	0		0	0
+option	edge-label	L_Inventory_Mini_0	0	edgeLabels.inline	true
+option	edge-label	L_Inventory_Mini_0	0	edgeLabels.placement	CENTER
+edge	L_Customer_Search_0	root	Customer	Search
+label	edge	L_Customer_Search_0	0		0	0
+option	edge-label	L_Customer_Search_0	0	edgeLabels.inline	true
+option	edge-label	L_Customer_Search_0	0	edgeLabels.placement	CENTER
+edge	L_Inventory_Stock_0	root	Inventory	Stock
+label	edge	L_Inventory_Stock_0	0		0	0
+option	edge-label	L_Inventory_Stock_0	0	edgeLabels.inline	true
+option	edge-label	L_Inventory_Stock_0	0	edgeLabels.placement	CENTER
+edge	L_Search_Index_0	root	Search	Index
+label	edge	L_Search_Index_0	0		0	0
+option	edge-label	L_Search_Index_0	0	edgeLabels.inline	true
+option	edge-label	L_Search_Index_0	0	edgeLabels.placement	CENTER
+edge	L_Blob_Processor_0	root	Blob	Processor
+label	edge	L_Blob_Processor_0	0		0	0
+option	edge-label	L_Blob_Processor_0	0	edgeLabels.inline	true
+option	edge-label	L_Blob_Processor_0	0	edgeLabels.placement	CENTER
+edge	L_Processor_DocAI_0	root	Processor	DocAI
+label	edge	L_Processor_DocAI_0	0		0	0
+option	edge-label	L_Processor_DocAI_0	0	edgeLabels.inline	true
+option	edge-label	L_Processor_DocAI_0	0	edgeLabels.placement	CENTER
+edge	L_Processor_Embeddings_0	root	Processor	Embeddings
+label	edge	L_Processor_Embeddings_0	0		0	0
+option	edge-label	L_Processor_Embeddings_0	0	edgeLabels.inline	true
+option	edge-label	L_Processor_Embeddings_0	0	edgeLabels.placement	CENTER
+edge	L_Processor_Index_0	root	Processor	Index
+label	edge	L_Processor_Index_0	0		0	0
+option	edge-label	L_Processor_Index_0	0	edgeLabels.inline	true
+option	edge-label	L_Processor_Index_0	0	edgeLabels.placement	CENTER
+edge	L_Router_Cosmos_0	root	Router	Cosmos
+label	edge	L_Router_Cosmos_0	0		0	0
+option	edge-label	L_Router_Cosmos_0	0	edgeLabels.inline	true
+option	edge-label	L_Router_Cosmos_0	0	edgeLabels.placement	CENTER
+edge	L_Router_Insights_0	root	Router	Insights
+label	edge	L_Router_Insights_0	0	instrument	65.359375	21
+option	edge-label	L_Router_Insights_0	0	edgeLabels.inline	true
+option	edge-label	L_Router_Insights_0	0	edgeLabels.placement	CENTER
+edge	L_Customer_Insights_0	root	Customer	Insights
+label	edge	L_Customer_Insights_0	0	instrument	65.359375	21
+option	edge-label	L_Customer_Insights_0	0	edgeLabels.inline	true
+option	edge-label	L_Customer_Insights_0	0	edgeLabels.placement	CENTER
+edge	L_Eval_Grader_0	root	Eval	Grader
+label	edge	L_Eval_Grader_0	0		0	0
+option	edge-label	L_Eval_Grader_0	0	edgeLabels.inline	true
+option	edge-label	L_Eval_Grader_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1284.6796875	722
+place	User	root	415.6796875	33	152	45
+place	Frontend	root	415.6796875	118	152	66
+place	Router	root	415.6796875	224	152	87
+place	Customer	root	80	371	152	66
+place	Inventory	root	571.1796875	371	152	66
+place	Chat	root	117.67968750000006	497	152	66
+place	Mini	root	528.1796875	497	152	66
+place	Search	root	336.17968750000006	497	152	66
+place	Stock	root	720.1796875	497	152	66
+place	Index	root	358.17968750000006	623	152	66
+place	Blob	root	955.1796875	392	152	45
+place	Processor	root	955.1796875	497	152	66
+place	DocAI	root	928.6796875	623	152	66
+place	Embeddings	root	1120.6796875	623	152	87
+place	Cosmos	root	763.1796875	371	152	66
+place	Insights	root	12	623	152	87
+place	Eval	root	607.6796875	12	152	66
+place	Grader	root	607.6796875	118	152	45
+route	L_User_Frontend_0	root	root
+section	L_User_Frontend_0	L_User_Frontend_0_s0	491.6796875,78	491.6796875,118		User	Frontend
+place-label	edge	L_User_Frontend_0	0	0	0	0	0
+route	L_Frontend_Router_0	root	root
+section	L_Frontend_Router_0	L_Frontend_Router_0_s0	491.6796875,184	491.6796875,224		Frontend	Router
+place-label	edge	L_Frontend_Router_0	0	0	0	0	0
+route	L_Router_Customer_0	root	root
+section	L_Router_Customer_0	L_Router_Customer_0_s0	452.0796875,311	156,371	452.0796875,331 156,331	Router	Customer
+place-label	edge	L_Router_Customer_0	0	0	0	0	0
+route	L_Router_Inventory_0	root	root
+section	L_Router_Inventory_0	L_Router_Inventory_0_s0	504.8796875,311	647.1796875,371	504.8796875,351 647.1796875,351	Router	Inventory
+place-label	edge	L_Router_Inventory_0	0	0	0	0	0
+route	L_Customer_Chat_0	root	root
+section	L_Customer_Chat_0	L_Customer_Chat_0_s0	156,437	193.67968750000006,497	156,477 193.67968750000006,477	Customer	Chat
+place-label	edge	L_Customer_Chat_0	0	0	0	0	0
+route	L_Inventory_Mini_0	root	root
+section	L_Inventory_Mini_0	L_Inventory_Mini_0_s0	625.1796875,437	604.1796875,497	625.1796875,457 604.1796875,457	Inventory	Mini
+place-label	edge	L_Inventory_Mini_0	0	0	0	0	0
+route	L_Customer_Search_0	root	root
+section	L_Customer_Search_0	L_Customer_Search_0_s0	189,437	412.17968750000006,497	189,457 412.17968750000006,457	Customer	Search
+place-label	edge	L_Customer_Search_0	0	0	0	0	0
+route	L_Inventory_Stock_0	root	root
+section	L_Inventory_Stock_0	L_Inventory_Stock_0_s0	669.1796875,437	796.1796875,497	669.1796875,457 796.1796875,457	Inventory	Stock
+place-label	edge	L_Inventory_Stock_0	0	0	0	0	0
+route	L_Search_Index_0	root	root
+section	L_Search_Index_0	L_Search_Index_0_s0	412.17968750000006,563	412.17968750000006,623		Search	Index
+place-label	edge	L_Search_Index_0	0	0	0	0	0
+route	L_Blob_Processor_0	root	root
+section	L_Blob_Processor_0	L_Blob_Processor_0_s0	1031.1796875,437	1031.1796875,497		Blob	Processor
+place-label	edge	L_Blob_Processor_0	0	0	0	0	0
+route	L_Processor_DocAI_0	root	root
+section	L_Processor_DocAI_0	L_Processor_DocAI_0_s0	1031.1796875,563	1004.6796875,623	1031.1796875,603 1004.6796875,603	Processor	DocAI
+place-label	edge	L_Processor_DocAI_0	0	0	0	0	0
+route	L_Processor_Embeddings_0	root	root
+section	L_Processor_Embeddings_0	L_Processor_Embeddings_0_s0	1064.1796875,563	1196.6796875,623	1064.1796875,583 1196.6796875,583	Processor	Embeddings
+place-label	edge	L_Processor_Embeddings_0	0	0	0	0	0
+route	L_Processor_Index_0	root	root
+section	L_Processor_Index_0	L_Processor_Index_0_s0	998.1796875,563	456.17968750000006,623	998.1796875,583 456.17968750000006,583	Processor	Index
+place-label	edge	L_Processor_Index_0	0	0	0	0	0
+route	L_Router_Cosmos_0	root	root
+section	L_Router_Cosmos_0	L_Router_Cosmos_0_s0	531.2796875,311	839.1796875,371	531.2796875,331 839.1796875,331	Router	Cosmos
+place-label	edge	L_Router_Cosmos_0	0	0	0	0	0
+route	L_Router_Insights_0	root	root
+section	L_Router_Insights_0	L_Router_Insights_0_s0	478.4796875,311	110,623	478.4796875,351 336.1796875,351 336.1796875,477 289.67968750000006,477 289.67968750000006,530 289.67968750000006,583 110,583	Router	Insights
+place-label	edge	L_Router_Insights_0	0	303.1796875	393.5	65.359375	21
+route	L_Customer_Insights_0	root	root
+section	L_Customer_Insights_0	L_Customer_Insights_0_s0	123,437	66,623	123,457 45.3203125,457 45.3203125,583 66,583	Customer	Insights
+place-label	edge	L_Customer_Insights_0	0	12.3203125	519.5	65.359375	21
+route	L_Eval_Grader_0	root	root
+section	L_Eval_Grader_0	L_Eval_Grader_0_s0	683.6796875,78	683.6796875,118		Eval	Grader
+place-label	edge	L_Eval_Grader_0	0	0	0	0	0

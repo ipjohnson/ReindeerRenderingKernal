@@ -1,0 +1,70 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 54cb4b644b07e5e7
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	S	root	152	87
+node	D	root	152	87
+node	U1	root	152	45
+node	U2	root	152	45
+node	U3	root	152	45
+edge	L_S_D_0	root	S	D
+label	edge	L_S_D_0	0		0	0
+option	edge-label	L_S_D_0	0	edgeLabels.inline	true
+option	edge-label	L_S_D_0	0	edgeLabels.placement	CENTER
+edge	L_D_U1_0	root	D	U1
+label	edge	L_D_U1_0	0		0	0
+option	edge-label	L_D_U1_0	0	edgeLabels.inline	true
+option	edge-label	L_D_U1_0	0	edgeLabels.placement	CENTER
+edge	L_D_U2_0	root	D	U2
+label	edge	L_D_U2_0	0		0	0
+option	edge-label	L_D_U2_0	0	edgeLabels.inline	true
+option	edge-label	L_D_U2_0	0	edgeLabels.placement	CENTER
+edge	L_D_U3_0	root	D	U3
+label	edge	L_D_U3_0	0		0	0
+option	edge-label	L_D_U3_0	0	edgeLabels.inline	true
+option	edge-label	L_D_U3_0	0	edgeLabels.placement	CENTER
+edge	L_U1_S_0	root	U1	S
+label	edge	L_U1_S_0	0	user actions sent back	139.296875	21
+option	edge-label	L_U1_S_0	0	edgeLabels.inline	true
+option	edge-label	L_U1_S_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	580	243.79166666666669
+place	S	root	12	123.25000000000001	152	87
+place	D	root	204	68.45833333333333	152	87
+place	U1	root	416	186.79166666666669	152	45
+place	U2	root	416	12	152	45
+place	U3	root	416	97	152	45
+route	L_S_D_0	root	root
+section	L_S_D_0	L_S_D_0_s0	164,155.58333333333337	204,111.95833333333333	184,155.58333333333337 184,111.95833333333333	S	D
+place-label	edge	L_S_D_0	0	0	0	0	0
+route	L_D_U1_0	root	root
+section	L_D_U1_0	L_D_U1_0_s0	356,128.70833333333331	416,205.125	376,128.70833333333331 376,205.125	D	U1
+place-label	edge	L_D_U1_0	0	0	0	0	0
+route	L_D_U2_0	root	root
+section	L_D_U2_0	L_D_U2_0_s0	356,95.20833333333333	416,34.5	376,95.20833333333333 376,34.5	D	U2
+place-label	edge	L_D_U2_0	0	0	0	0	0
+route	L_D_U3_0	root	root
+section	L_D_U3_0	L_D_U3_0_s0	356,111.95833333333333	416,119.5	396,111.95833333333333 396,119.5	D	U3
+place-label	edge	L_D_U3_0	0	0	0	0	0
+route	L_U1_S_0	root	root
+section	L_U1_S_0	L_U1_S_0_s0	416,213.45833333333337	164,177.91666666666669	184,213.45833333333337 184,177.91666666666669	U1	S
+place-label	edge	L_U1_S_0	0	210.3515625	202.45833333333337	139.296875	21

@@ -1,0 +1,72 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source f4286bfe14a2954f
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	__start__	root	170.17825317382812	40.796875
+node	parse_logs_query	root	150	46.796875
+node	fetch_logs	root	150	46.796875
+node	analyze_logs	root	150	46.796875
+node	format_logs_response	root	168.53125	46.796875
+node	__end__	root	170.17825317382812	40.796875
+edge	L___start___parse_logs_query_0	root	__start__	parse_logs_query
+label	edge	L___start___parse_logs_query_0	0		0	0
+option	edge-label	L___start___parse_logs_query_0	0	edgeLabels.inline	true
+option	edge-label	L___start___parse_logs_query_0	0	edgeLabels.placement	CENTER
+edge	L_analyze_logs_format_logs_response_0	root	analyze_logs	format_logs_response
+label	edge	L_analyze_logs_format_logs_response_0	0		0	0
+option	edge-label	L_analyze_logs_format_logs_response_0	0	edgeLabels.inline	true
+option	edge-label	L_analyze_logs_format_logs_response_0	0	edgeLabels.placement	CENTER
+edge	L_fetch_logs_analyze_logs_0	root	fetch_logs	analyze_logs
+label	edge	L_fetch_logs_analyze_logs_0	0		0	0
+option	edge-label	L_fetch_logs_analyze_logs_0	0	edgeLabels.inline	true
+option	edge-label	L_fetch_logs_analyze_logs_0	0	edgeLabels.placement	CENTER
+edge	L_parse_logs_query_fetch_logs_0	root	parse_logs_query	fetch_logs
+label	edge	L_parse_logs_query_fetch_logs_0	0		0	0
+option	edge-label	L_parse_logs_query_fetch_logs_0	0	edgeLabels.inline	true
+option	edge-label	L_parse_logs_query_fetch_logs_0	0	edgeLabels.placement	CENTER
+edge	L_format_logs_response___end___0	root	format_logs_response	__end__
+label	edge	L_format_logs_response___end___0	0		0	0
+option	edge-label	L_format_logs_response___end___0	0	edgeLabels.inline	true
+option	edge-label	L_format_logs_response___end___0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	194.17825317382812	492.78125
+place	__start__	root	12	12	170.17825317382812	40.796875
+place	parse_logs_query	root	22.089126586914062	92.796875	150	46.796875
+place	fetch_logs	root	22.089126586914062	179.59375	150	46.796875
+place	analyze_logs	root	22.089126586914062	266.390625	150	46.796875
+place	format_logs_response	root	12.823501586914062	353.1875	168.53125	46.796875
+place	__end__	root	12	439.984375	170.17825317382812	40.796875
+route	L___start___parse_logs_query_0	root	root
+section	L___start___parse_logs_query_0	L___start___parse_logs_query_0_s0	97.08912658691406,52.796875	97.08912658691406,92.796875		__start__	parse_logs_query
+place-label	edge	L___start___parse_logs_query_0	0	0	0	0	0
+route	L_analyze_logs_format_logs_response_0	root	root
+section	L_analyze_logs_format_logs_response_0	L_analyze_logs_format_logs_response_0_s0	97.08912658691406,313.1875	97.08912658691406,353.1875		analyze_logs	format_logs_response
+place-label	edge	L_analyze_logs_format_logs_response_0	0	0	0	0	0
+route	L_fetch_logs_analyze_logs_0	root	root
+section	L_fetch_logs_analyze_logs_0	L_fetch_logs_analyze_logs_0_s0	97.08912658691406,226.390625	97.08912658691406,266.390625		fetch_logs	analyze_logs
+place-label	edge	L_fetch_logs_analyze_logs_0	0	0	0	0	0
+route	L_parse_logs_query_fetch_logs_0	root	root
+section	L_parse_logs_query_fetch_logs_0	L_parse_logs_query_fetch_logs_0_s0	97.08912658691406,139.59375	97.08912658691406,179.59375		parse_logs_query	fetch_logs
+place-label	edge	L_parse_logs_query_fetch_logs_0	0	0	0	0	0
+route	L_format_logs_response___end___0	root	root
+section	L_format_logs_response___end___0	L_format_logs_response___end___0_s0	97.08912658691406,399.984375	97.08912658691406,439.984375		format_logs_response	__end__
+place-label	edge	L_format_logs_response___end___0	0	0	0	0	0

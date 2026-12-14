@@ -1,0 +1,86 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 4485f457d3811445
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	C	root	152	45
+node	GLB	root	234	234
+node	R1	root	152	129
+node	R2	root	152	129
+node	COSMOS	root	144	127.148681640625
+node	BE	root	144	127.148681640625
+edge	L_C_GLB_0	root	C	GLB
+label	edge	L_C_GLB_0	0		0	0
+option	edge-label	L_C_GLB_0	0	edgeLabels.inline	true
+option	edge-label	L_C_GLB_0	0	edgeLabels.placement	CENTER
+edge	L_GLB_R1_0	root	GLB	R1
+label	edge	L_GLB_R1_0	0	healthy	45.15625	21
+option	edge-label	L_GLB_R1_0	0	edgeLabels.inline	true
+option	edge-label	L_GLB_R1_0	0	edgeLabels.placement	CENTER
+edge	L_GLB_R2_0	root	GLB	R2
+label	edge	L_GLB_R2_0	0	healthy	45.15625	21
+option	edge-label	L_GLB_R2_0	0	edgeLabels.inline	true
+option	edge-label	L_GLB_R2_0	0	edgeLabels.placement	CENTER
+edge	L_R1_COSMOS_0	root	R1	COSMOS
+label	edge	L_R1_COSMOS_0	0	multi-write replication	131.484375	21
+option	edge-label	L_R1_COSMOS_0	0	edgeLabels.inline	true
+option	edge-label	L_R1_COSMOS_0	0	edgeLabels.placement	CENTER
+edge	L_R2_COSMOS_0	root	R2	COSMOS
+label	edge	L_R2_COSMOS_0	0	multi-write replication	131.484375	21
+option	edge-label	L_R2_COSMOS_0	0	edgeLabels.inline	true
+option	edge-label	L_R2_COSMOS_0	0	edgeLabels.placement	CENTER
+edge	L_R1_BE_0	root	R1	BE
+label	edge	L_R1_BE_0	0	priority: local, failover: remote	182.84375	21
+option	edge-label	L_R1_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_R1_BE_0	0	edgeLabels.placement	CENTER
+edge	L_R2_BE_0	root	R2	BE
+label	edge	L_R2_BE_0	0	priority: local, failover: remote	182.84375	21
+option	edge-label	L_R2_BE_0	0	edgeLabels.inline	true
+option	edge-label	L_R2_BE_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	719.671875	821.148681640625
+place	C	root	271.1640625	12	152	45
+place	GLB	root	230.1640625	97	234	234
+place	R1	root	90.4921875	432	152	129
+place	R2	root	451.8359375	432	152	129
+place	COSMOS	root	183.16406250000003	682	144	127.148681640625
+place	BE	root	367.1640625	682	144	127.148681640625
+route	L_C_GLB_0	root	root
+section	L_C_GLB_0	L_C_GLB_0_s0	347.1640625,57	347.1640625,97		C	GLB
+place-label	edge	L_C_GLB_0	0	0	0	0	0
+route	L_GLB_R1_0	root	root
+section	L_GLB_R1_0	L_GLB_R1_0_s0	311.49739583333337,331	166.4921875,432	311.49739583333337,351 166.4921875,351	GLB	R1
+place-label	edge	L_GLB_R1_0	0	143.4921875	371	45.15625	21
+route	L_GLB_R2_0	root	root
+section	L_GLB_R2_0	L_GLB_R2_0_s0	382.8307291666667,331	527.8359375,432	382.8307291666667,351 527.8359375,351	GLB	R2
+place-label	edge	L_GLB_R2_0	0	504.8359375	371	45.15625	21
+route	L_R1_COSMOS_0	root	root
+section	L_R1_COSMOS_0	L_R1_COSMOS_0_s0	144.4921875,561	234.49739583333337,682	144.4921875,581 78,581 78,642 234.49739583333337,642	R1	COSMOS
+place-label	edge	L_R1_COSMOS_0	0	12	601	131.484375	21
+route	L_R2_COSMOS_0	root	root
+section	L_R2_COSMOS_0	L_R2_COSMOS_0_s0	505.8359375,561	275.8307291666667,682	505.8359375,581 435.8359375,581 435.8359375,642 275.8307291666667,642	R2	COSMOS
+place-label	edge	L_R2_COSMOS_0	0	369.8359375	601	131.484375	21
+route	L_R1_BE_0	root	root
+section	L_R1_BE_0	L_R1_BE_0_s0	188.4921875,561	418.4973958333333,682	188.4921875,581 258.4921875,581 258.4921875,662 418.4973958333333,662	R1	BE
+place-label	edge	L_R1_BE_0	0	166.9921875	601	182.84375	21
+route	L_R2_BE_0	root	root
+section	L_R2_BE_0	L_R2_BE_0_s0	549.8359375,561	459.83072916666663,682	549.8359375,581 616.328125,581 616.328125,642 459.83072916666663,642	R2	BE
+place-label	edge	L_R2_BE_0	0	524.828125	601	182.84375	21

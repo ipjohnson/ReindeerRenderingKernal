@@ -1,0 +1,65 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8e6a55a3b124c37e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	aprlResourceTypeObj	root	327.4921875	219
+node	resourceTypeFactory	root	369.7421875	177
+node	aprlResourceObj	root	242.6796875	408
+node	impactedResourceFactory	root	488.953125	198
+node	validationResourceFactory	root	491.6640625	219
+node	specializedResourceFactory	root	437.96875	198
+edge	id_resourceTypeFactory_aprlResourceTypeObj_1	root	resourceTypeFactory	aprlResourceTypeObj
+label	edge	id_resourceTypeFactory_aprlResourceTypeObj_1	0	creates	45.921875	21
+option	edge-label	id_resourceTypeFactory_aprlResourceTypeObj_1	0	edgeLabels.inline	true
+option	edge-label	id_resourceTypeFactory_aprlResourceTypeObj_1	0	edgeLabels.placement	CENTER
+edge	id_impactedResourceFactory_aprlResourceObj_2	root	impactedResourceFactory	aprlResourceObj
+label	edge	id_impactedResourceFactory_aprlResourceObj_2	0	creates	45.921875	21
+option	edge-label	id_impactedResourceFactory_aprlResourceObj_2	0	edgeLabels.inline	true
+option	edge-label	id_impactedResourceFactory_aprlResourceObj_2	0	edgeLabels.placement	CENTER
+edge	id_validationResourceFactory_aprlResourceObj_3	root	validationResourceFactory	aprlResourceObj
+label	edge	id_validationResourceFactory_aprlResourceObj_3	0	creates	45.921875	21
+option	edge-label	id_validationResourceFactory_aprlResourceObj_3	0	edgeLabels.inline	true
+option	edge-label	id_validationResourceFactory_aprlResourceObj_3	0	edgeLabels.placement	CENTER
+edge	id_specializedResourceFactory_aprlResourceObj_4	root	specializedResourceFactory	aprlResourceObj
+label	edge	id_specializedResourceFactory_aprlResourceObj_4	0	creates	45.921875	21
+option	edge-label	id_specializedResourceFactory_aprlResourceObj_4	0	edgeLabels.inline	true
+option	edge-label	id_specializedResourceFactory_aprlResourceObj_4	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1932.328125	752
+place	aprlResourceTypeObj	root	33.125	332	327.4921875	219
+place	resourceTypeFactory	root	12	54	369.7421875	177
+place	aprlResourceObj	root	1075.1875	332	242.6796875	408
+place	impactedResourceFactory	root	421.7421875	33	488.953125	198
+place	validationResourceFactory	root	950.6953125	12	491.6640625	219
+place	specializedResourceFactory	root	1482.359375	33	437.96875	198
+route	id_resourceTypeFactory_aprlResourceTypeObj_1	root	root
+section	id_resourceTypeFactory_aprlResourceTypeObj_1	id_resourceTypeFactory_aprlResourceTypeObj_1_s0	196.87109375,231	196.87109375,332		resourceTypeFactory	aprlResourceTypeObj
+place-label	edge	id_resourceTypeFactory_aprlResourceTypeObj_1	0	173.87109375	271	45.921875	21
+route	id_impactedResourceFactory_aprlResourceObj_2	root	root
+section	id_impactedResourceFactory_aprlResourceObj_2	id_impactedResourceFactory_aprlResourceObj_2_s0	666.21875,231	1140.857421875,332	666.21875,312 1140.857421875,312	impactedResourceFactory	aprlResourceObj
+place-label	edge	id_impactedResourceFactory_aprlResourceObj_2	0	643.21875	271	45.921875	21
+route	id_validationResourceFactory_aprlResourceObj_3	root	root
+section	id_validationResourceFactory_aprlResourceObj_3	id_validationResourceFactory_aprlResourceObj_3_s0	1196.52734375,231	1196.52734375,332		validationResourceFactory	aprlResourceObj
+place-label	edge	id_validationResourceFactory_aprlResourceObj_3	0	1173.52734375	271	45.921875	21
+route	id_specializedResourceFactory_aprlResourceObj_4	root	root
+section	id_specializedResourceFactory_aprlResourceObj_4	id_specializedResourceFactory_aprlResourceObj_4_s0	1701.34375,231	1252.197265625,332	1701.34375,312 1252.197265625,312	specializedResourceFactory	aprlResourceObj
+place-label	edge	id_specializedResourceFactory_aprlResourceObj_4	0	1678.34375	271	45.921875	21

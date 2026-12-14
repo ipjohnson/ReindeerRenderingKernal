@@ -1,0 +1,115 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 571c83d5bb4acbf5
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Utilisateur	root	303	303
+node	Categorie	root	231.0078125	219
+node	Livre	root	294.046875	429
+node	Exemplaire	root	246.21875	303
+node	Emprunter	root	224.7578125	429
+node	Reservation	root	237.09375	240
+edge	id_Utilisateur_Emprunter_1	root	Utilisateur	Emprunter
+label	edge	id_Utilisateur_Emprunter_1	0	makes	41.234375	21
+option	edge-label	id_Utilisateur_Emprunter_1	0	edgeLabels.inline	true
+option	edge-label	id_Utilisateur_Emprunter_1	0	edgeLabels.placement	CENTER
+label	edge	id_Utilisateur_Emprunter_1	1	1	6.125	16.5
+option	edge-label	id_Utilisateur_Emprunter_1	1	edgeLabels.placement	TAIL
+label	edge	id_Utilisateur_Emprunter_1	2	*	16.28125	28.5
+option	edge-label	id_Utilisateur_Emprunter_1	2	edgeLabels.placement	HEAD
+edge	id_Utilisateur_Reservation_2	root	Utilisateur	Reservation
+label	edge	id_Utilisateur_Reservation_2	0	makes	41.234375	21
+option	edge-label	id_Utilisateur_Reservation_2	0	edgeLabels.inline	true
+option	edge-label	id_Utilisateur_Reservation_2	0	edgeLabels.placement	CENTER
+label	edge	id_Utilisateur_Reservation_2	1	1	6.125	16.5
+option	edge-label	id_Utilisateur_Reservation_2	1	edgeLabels.placement	TAIL
+label	edge	id_Utilisateur_Reservation_2	2	*	16.28125	28.5
+option	edge-label	id_Utilisateur_Reservation_2	2	edgeLabels.placement	HEAD
+edge	id_Livre_Exemplaire_3	root	Livre	Exemplaire
+label	edge	id_Livre_Exemplaire_3	0	has	22.578125	21
+option	edge-label	id_Livre_Exemplaire_3	0	edgeLabels.inline	true
+option	edge-label	id_Livre_Exemplaire_3	0	edgeLabels.placement	CENTER
+label	edge	id_Livre_Exemplaire_3	1	1	6.125	16.5
+option	edge-label	id_Livre_Exemplaire_3	1	edgeLabels.placement	TAIL
+label	edge	id_Livre_Exemplaire_3	2	*	16.28125	28.5
+option	edge-label	id_Livre_Exemplaire_3	2	edgeLabels.placement	HEAD
+edge	id_Livre_Categorie_4	root	Livre	Categorie
+label	edge	id_Livre_Categorie_4	0	belongs to	64.609375	21
+option	edge-label	id_Livre_Categorie_4	0	edgeLabels.inline	true
+option	edge-label	id_Livre_Categorie_4	0	edgeLabels.placement	CENTER
+label	edge	id_Livre_Categorie_4	1	*	4.28125	16.5
+option	edge-label	id_Livre_Categorie_4	1	edgeLabels.placement	TAIL
+label	edge	id_Livre_Categorie_4	2	*	16.28125	28.5
+option	edge-label	id_Livre_Categorie_4	2	edgeLabels.placement	HEAD
+edge	id_Livre_Reservation_5	root	Livre	Reservation
+label	edge	id_Livre_Reservation_5	0	has	22.578125	21
+option	edge-label	id_Livre_Reservation_5	0	edgeLabels.inline	true
+option	edge-label	id_Livre_Reservation_5	0	edgeLabels.placement	CENTER
+label	edge	id_Livre_Reservation_5	1	1	6.125	16.5
+option	edge-label	id_Livre_Reservation_5	1	edgeLabels.placement	TAIL
+label	edge	id_Livre_Reservation_5	2	*	16.28125	28.5
+option	edge-label	id_Livre_Reservation_5	2	edgeLabels.placement	HEAD
+edge	id_Exemplaire_Emprunter_6	root	Exemplaire	Emprunter
+label	edge	id_Exemplaire_Emprunter_6	0	is borrowed as	91.046875	21
+option	edge-label	id_Exemplaire_Emprunter_6	0	edgeLabels.inline	true
+option	edge-label	id_Exemplaire_Emprunter_6	0	edgeLabels.placement	CENTER
+label	edge	id_Exemplaire_Emprunter_6	1	1	6.125	16.5
+option	edge-label	id_Exemplaire_Emprunter_6	1	edgeLabels.placement	TAIL
+label	edge	id_Exemplaire_Emprunter_6	2	1	18.125	28.5
+option	edge-label	id_Exemplaire_Emprunter_6	2	edgeLabels.placement	HEAD
+result
+place	root		0	0	959.1380208333334	1493
+place	Utilisateur	root	644.1380208333334	138	303	303
+place	Categorie	root	298.21875	595	231.0078125	219
+place	Livre	root	266.69921875	12	294.046875	429
+place	Exemplaire	root	12	595	246.21875	303
+place	Emprunter	root	388.83593750000006	1052	224.7578125	429
+place	Reservation	root	569.2265625	595	237.09375	240
+route	id_Utilisateur_Emprunter_1	root	root
+section	id_Utilisateur_Emprunter_1	id_Utilisateur_Emprunter_1_s0	842.8046875,441	535.3411458333334,1052	842.8046875,481.5 867.3203125,481.5 867.3203125,512 867.3203125,969 867.3203125,999.5 535.3411458333334,999.5	Utilisateur	Emprunter
+place-label	edge	id_Utilisateur_Emprunter_1	0	846.3203125	730	41.234375	21
+place-label	edge	id_Utilisateur_Emprunter_1	1	847.8046875	445	6.125	16.5
+place-label	edge	id_Utilisateur_Emprunter_1	2	540.3411458333334	1019.5	16.28125	28.5
+route	id_Utilisateur_Reservation_2	root	root
+section	id_Utilisateur_Reservation_2	id_Utilisateur_Reservation_2_s0	748.4713541666667,441	723.9557291666667,595	748.4713541666667,481.5 723.9557291666667,481.5	Utilisateur	Reservation
+place-label	edge	id_Utilisateur_Reservation_2	0	702.9557291666667	501.5	41.234375	21
+place-label	edge	id_Utilisateur_Reservation_2	1	753.4713541666667	445	6.125	16.5
+place-label	edge	id_Utilisateur_Reservation_2	2	728.9557291666667	562.5	16.28125	28.5
+route	id_Livre_Exemplaire_3	root	root
+section	id_Livre_Exemplaire_3	id_Livre_Exemplaire_3_s0	345.2109375,441	135.109375,595	345.2109375,481.5 135.109375,481.5	Livre	Exemplaire
+place-label	edge	id_Livre_Exemplaire_3	0	123.609375	501.5	22.578125	21
+place-label	edge	id_Livre_Exemplaire_3	1	350.2109375	445	6.125	16.5
+place-label	edge	id_Livre_Exemplaire_3	2	140.109375	562.5	16.28125	28.5
+route	id_Livre_Categorie_4	root	root
+section	id_Livre_Categorie_4	id_Livre_Categorie_4_s0	413.72265625,441	413.72265625,595		Livre	Categorie
+place-label	edge	id_Livre_Categorie_4	0	381.22265625	501.5	64.609375	21
+place-label	edge	id_Livre_Categorie_4	1	418.72265625	445	4.28125	16.5
+place-label	edge	id_Livre_Categorie_4	2	418.72265625	562.5	16.28125	28.5
+route	id_Livre_Reservation_5	root	root
+section	id_Livre_Reservation_5	id_Livre_Reservation_5_s0	482.234375,441	651.5911458333334,595	482.234375,481.5 651.5911458333334,481.5	Livre	Reservation
+place-label	edge	id_Livre_Reservation_5	0	640.0911458333334	501.5	22.578125	21
+place-label	edge	id_Livre_Reservation_5	1	487.234375	445	6.125	16.5
+place-label	edge	id_Livre_Reservation_5	2	656.5911458333334	562.5	16.28125	28.5
+route	id_Exemplaire_Emprunter_6	root	root
+section	id_Exemplaire_Emprunter_6	id_Exemplaire_Emprunter_6_s0	135.109375,898	467.08854166666674,1052	135.109375,999.5 467.08854166666674,999.5	Exemplaire	Emprunter
+place-label	edge	id_Exemplaire_Emprunter_6	0	89.109375	958.5	91.046875	21
+place-label	edge	id_Exemplaire_Emprunter_6	1	140.109375	902	6.125	16.5
+place-label	edge	id_Exemplaire_Emprunter_6	2	472.08854166666674	1019.5	18.125	28.5

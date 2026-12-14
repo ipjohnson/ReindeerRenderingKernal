@@ -1,0 +1,188 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 8504e81ef41583e9
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	flexRegion	root
+option	node	flexRegion		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	flexRegion		nodeSize.minimum	(102.15625, 0)
+option	node	flexRegion		spacing.baseValue	24
+option	node	flexRegion		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	flexRegion		elk.spacing.edgeEdge	20
+option	node	flexRegion		spacing.nodeNode	50
+option	node	flexRegion		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	flexRegion		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	flexRegion		elk.layered.mergeEdges	false
+option	node	flexRegion		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	flexRegion		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	flexRegion		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	flexRegion		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	flexRegion		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	flexRegion		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	flexRegion	0	Flex VM region	94.15625	19
+node	flexVnet	flexRegion
+option	node	flexVnet		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	flexVnet		nodeSize.minimum	(94.359375, 0)
+option	node	flexVnet		spacing.baseValue	24
+option	node	flexVnet		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	flexVnet		elk.spacing.edgeEdge	20
+option	node	flexVnet		spacing.nodeNode	50
+option	node	flexVnet		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	flexVnet		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	flexVnet		elk.layered.mergeEdges	false
+option	node	flexVnet		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	flexVnet		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	flexVnet		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	flexVnet		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	flexVnet		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	flexVnet		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	flexVnet	0	Flex VM VNet	86.359375	19
+node	flexNode	flexVnet	152	45
+option	node	flexNode		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	flexPods	flexVnet	152	66
+option	node	flexPods		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	aksRegion	root
+option	node	aksRegion		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	aksRegion		nodeSize.minimum	(78.828125, 0)
+option	node	aksRegion		spacing.baseValue	24
+option	node	aksRegion		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	aksRegion		elk.spacing.edgeEdge	20
+option	node	aksRegion		spacing.nodeNode	50
+option	node	aksRegion		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	aksRegion		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	aksRegion		elk.layered.mergeEdges	false
+option	node	aksRegion		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	aksRegion		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	aksRegion		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	aksRegion		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	aksRegion		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	aksRegion		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	aksRegion	0	AKS region	70.828125	19
+node	aksVnet	aksRegion
+option	node	aksVnet		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	aksVnet		nodeSize.minimum	(71.03125, 0)
+option	node	aksVnet		spacing.baseValue	24
+option	node	aksVnet		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	aksVnet		elk.spacing.edgeEdge	20
+option	node	aksVnet		spacing.nodeNode	50
+option	node	aksVnet		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	aksVnet		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	aksVnet		elk.layered.mergeEdges	false
+option	node	aksVnet		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	aksVnet		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	aksVnet		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	aksVnet		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	aksVnet		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	aksVnet		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	aksVnet	0	AKS VNet	63.03125	19
+node	aksGwPool	aksVnet
+option	node	aksGwPool		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	aksGwPool		nodeSize.minimum	(197.921875, 0)
+option	node	aksGwPool		spacing.baseValue	24
+option	node	aksGwPool		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	aksGwPool		elk.spacing.edgeEdge	20
+option	node	aksGwPool		spacing.nodeNode	50
+option	node	aksGwPool		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	aksGwPool		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	aksGwPool		elk.layered.mergeEdges	false
+option	node	aksGwPool		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	aksGwPool		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	aksGwPool		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	aksGwPool		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	aksGwPool		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	aksGwPool		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	aksGwPool	0	AKS public gateway node pool	189.921875	19
+node	aksGateway	aksGwPool	152	66
+option	node	aksGateway		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	aksWg	aksGwPool	152	66
+node	aksSystem	aksVnet
+option	node	aksSystem		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	aksSystem		nodeSize.minimum	(149.640625, 0)
+option	node	aksSystem		spacing.baseValue	24
+option	node	aksSystem		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	aksSystem		elk.spacing.edgeEdge	20
+option	node	aksSystem		spacing.nodeNode	50
+option	node	aksSystem		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	aksSystem		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	aksSystem		elk.layered.mergeEdges	false
+option	node	aksSystem		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	aksSystem		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	aksSystem		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	aksSystem		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	aksSystem		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	aksSystem		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	aksSystem	0	AKS system node pool	141.640625	19
+node	aksNode	aksSystem	152	45
+node	aksPods	aksSystem	152	66
+option	node	aksPods		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	unboundedAks	aksSystem	152	66
+node	publicApi	aksRegion	152	66
+option	node	publicApi		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_flexNode_publicApi_0	root	flexNode	publicApi
+label	edge	L_flexNode_publicApi_0	0	kubelet HTTPS 443	122.171875	21
+option	edge-label	L_flexNode_publicApi_0	0	edgeLabels.inline	true
+option	edge-label	L_flexNode_publicApi_0	0	edgeLabels.placement	CENTER
+edge	L_aksPods_aksGateway_0	root	aksPods	aksGateway
+label	edge	L_aksPods_aksGateway_0	0	site gateway route	113.625	21
+option	edge-label	L_aksPods_aksGateway_0	0	edgeLabels.inline	true
+option	edge-label	L_aksPods_aksGateway_0	0	edgeLabels.placement	CENTER
+edge	L_aksGateway_flexNode_0	root	flexNode	aksGateway
+label	edge	L_aksGateway_flexNode_0	0	WireGuard over public internet\nUDP 51820-51899	189.875	42
+option	edge-label	L_aksGateway_flexNode_0	0	edgeLabels.inline	true
+option	edge-label	L_aksGateway_flexNode_0	0	edgeLabels.placement	CENTER
+edge	L_flexPods_aksGateway_0	root	flexPods	aksGateway
+label	edge	L_flexPods_aksGateway_0	0	outbound WireGuard to AKS gateway	200	42
+option	edge-label	L_flexPods_aksGateway_0	0	edgeLabels.inline	true
+option	edge-label	L_flexPods_aksGateway_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1437.625	684.5
+place	flexRegion	root	12	281.75	318	305
+place-label	node	flexRegion	0	111.921875	5	94.15625	19
+place	flexVnet	flexRegion	24	48	260	233
+place-label	node	flexVnet	0	86.8203125	5	86.359375	19
+place	flexNode	flexVnet	24	164	152	45
+place	flexPods	flexVnet	24	48	152	66
+place	aksRegion	root	630	12	795.625	660.5
+place-label	node	aksRegion	0	362.3984375	5	70.828125	19
+place	aksVnet	aksRegion	34	48	737.625	472.5
+place-label	node	aksVnet	0	337.296875	5	63.03125	19
+place	aksGwPool	aksVnet	453.625	194.5	260	254
+place-label	node	aksGwPool	0	35.0390625	5	189.921875	19
+place	aksGateway	aksGwPool	84	164	152	66
+place	aksWg	aksGwPool	84	48	152	66
+place	aksSystem	aksVnet	24	48	200	349
+place-label	node	aksSystem	0	29.1796875	5	141.640625	19
+place	aksNode	aksSystem	24	164	152	45
+place	aksPods	aksSystem	24	259	152	66
+place	unboundedAks	aksSystem	24	48	152	66
+place	publicApi	aksRegion	34	570.5	152	66
+route	L_flexNode_publicApi_0	root	root
+section	L_flexNode_publicApi_0	L_flexNode_publicApi_0_s0	212,520.15	664,615.5	242,520.15 242,522.25 306,522.25 340,522.25 360,522.25 360,579 600,579 600,615.5 620,615.5	flexNode	publicApi
+place-label	edge	L_flexNode_publicApi_0	0	418.9140625	568	122.171875	21
+route	L_aksPods_aksGateway_0	root	aksVnet
+section	L_aksPods_aksGateway_0	L_aksPods_aksGateway_0_s0	200,340	537.625,380.4	234,340 401.625,340 401.625,379.5 443.625,379.5 507.625,379.5 507.625,380.4	aksPods	aksGateway
+place-label	edge	L_aksPods_aksGateway_0	0	258	329	113.625	21
+route	L_aksGateway_flexNode_0	root	root
+section	L_aksGateway_flexNode_0	L_aksGateway_flexNode_0_s0	212,512.35	1201.625,462.6	242,512.35 242,510.25 306,510.25 340,510.25 360,510.25 360,490 620,490 654,490 1077.625,490 1077.625,463.5 1107.625,463.5 1171.625,463.5 1171.625,462.6	flexNode	aksGateway
+place-label	edge	L_aksGateway_flexNode_0	0	385.0625	468.5	189.875	42
+route	L_flexPods_aksGateway_0	root	root
+section	L_flexPods_aksGateway_0	L_flexPods_aksGateway_0_s0	212,410.75	1201.625,451.5	306,410.75 340,410.75 360,410.75 360,427 600,427 600,469 620,469 654,469 1065.625,469 1065.625,451.5 1107.625,451.5	flexPods	aksGateway
+place-label	edge	L_flexPods_aksGateway_0	0	380	405.5	200	42

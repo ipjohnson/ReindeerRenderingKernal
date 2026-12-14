@@ -1,0 +1,63 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 79a74201ceafacac
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_Account	root	80	81
+node	root_AdminUser	root	98.6875	81
+node	root_LegacyAudit	root	123.9765625	120
+node	root_OrderService	root	242.6953125	135
+node	root_PaymentGateway	root	139.953125	81
+node	root_Receipt	root	124.3984375	114
+node	root_User	root	123.2421875	135
+edge	id_root_User_root_AdminUser_1	root	root_User	root_AdminUser
+label	edge	id_root_User_root_AdminUser_1	0		0	0
+option	edge-label	id_root_User_root_AdminUser_1	0	edgeLabels.inline	true
+option	edge-label	id_root_User_root_AdminUser_1	0	edgeLabels.placement	CENTER
+edge	id_root_OrderService_root_PaymentGateway_2	root	root_OrderService	root_PaymentGateway
+label	edge	id_root_OrderService_root_PaymentGateway_2	0	gateway	52.15625	21
+option	edge-label	id_root_OrderService_root_PaymentGateway_2	0	edgeLabels.inline	true
+option	edge-label	id_root_OrderService_root_PaymentGateway_2	0	edgeLabels.placement	CENTER
+label	edge	id_root_OrderService_root_PaymentGateway_2	1	1	6.125	16.5
+option	edge-label	id_root_OrderService_root_PaymentGateway_2	1	edgeLabels.placement	HEAD
+edge	id_root_Account_root_User_3	root	root_Account	root_User
+label	edge	id_root_Account_root_User_3	0		0	0
+option	edge-label	id_root_Account_root_User_3	0	edgeLabels.inline	true
+option	edge-label	id_root_Account_root_User_3	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	736.69140625	475.5
+place	root_Account	root	33.62109375	66	80	81
+place	root_AdminUser	root	24.27734375	382.5	98.6875	81
+place	root_LegacyAudit	root	153.62109375	19.5	123.9765625	120
+place	root_OrderService	root	317.59765625	12	242.6953125	135
+place	root_PaymentGateway	root	368.96875	382.5	139.953125	81
+place	root_Receipt	root	600.29296875	22.5	124.3984375	114
+place	root_User	root	12	187	123.2421875	135
+route	id_root_User_root_AdminUser_1	root	root
+section	id_root_User_root_AdminUser_1	id_root_User_root_AdminUser_1_s0	73.62109375,322	73.62109375,382.5		root_User	root_AdminUser
+place-label	edge	id_root_User_root_AdminUser_1	0	0	0	0	0
+route	id_root_OrderService_root_PaymentGateway_2	root	root
+section	id_root_OrderService_root_PaymentGateway_2	id_root_OrderService_root_PaymentGateway_2_s0	438.9453125,147	438.9453125,382.5		root_OrderService	root_PaymentGateway
+place-label	edge	id_root_OrderService_root_PaymentGateway_2	0	412.4453125	244	52.15625	21
+place-label	edge	id_root_OrderService_root_PaymentGateway_2	1	443.9453125	362	6.125	16.5
+route	id_root_Account_root_User_3	root	root
+section	id_root_Account_root_User_3	id_root_Account_root_User_3_s0	73.62109375,147	73.62109375,187		root_Account	root_User
+place-label	edge	id_root_Account_root_User_3	0	0	0	0	0

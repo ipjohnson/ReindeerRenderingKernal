@@ -1,0 +1,90 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 75532e7930fedc4d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	S	root	152	45
+node	SB	root	152	66
+node	W	root	152	45
+node	StoryWright	root	152	45
+node	GI	root	152	66
+node	VRA	root	152	45
+node	BC	root	152	66
+node	GR	root	152	87
+edge	L_S_SB_0	root	S	SB
+label	edge	L_S_SB_0	0		0	0
+option	edge-label	L_S_SB_0	0	edgeLabels.inline	true
+option	edge-label	L_S_SB_0	0	edgeLabels.placement	CENTER
+edge	L_SB_W_0	root	SB	W
+label	edge	L_SB_W_0	0		0	0
+option	edge-label	L_SB_W_0	0	edgeLabels.inline	true
+option	edge-label	L_SB_W_0	0	edgeLabels.placement	CENTER
+edge	L_StoryWright_W_0	root	StoryWright	W
+label	edge	L_StoryWright_W_0	0		0	0
+option	edge-label	L_StoryWright_W_0	0	edgeLabels.inline	true
+option	edge-label	L_StoryWright_W_0	0	edgeLabels.placement	CENTER
+edge	L_W_GI_0	root	W	GI
+label	edge	L_W_GI_0	0		0	0
+option	edge-label	L_W_GI_0	0	edgeLabels.inline	true
+option	edge-label	L_W_GI_0	0	edgeLabels.placement	CENTER
+edge	L_VRA_GI_0	root	VRA	GI
+label	edge	L_VRA_GI_0	0		0	0
+option	edge-label	L_VRA_GI_0	0	edgeLabels.inline	true
+option	edge-label	L_VRA_GI_0	0	edgeLabels.placement	CENTER
+edge	L_GI_BC_0	root	GI	BC
+label	edge	L_GI_BC_0	0		0	0
+option	edge-label	L_GI_BC_0	0	edgeLabels.inline	true
+option	edge-label	L_GI_BC_0	0	edgeLabels.placement	CENTER
+edge	L_BC_GR_0	root	BC	GR
+label	edge	L_BC_GR_0	0		0	0
+option	edge-label	L_BC_GR_0	0	edgeLabels.inline	true
+option	edge-label	L_BC_GR_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1136	212.25
+place	S	root	12	22.5	152	45
+place	SB	root	204	12	152	66
+place	W	root	396	70.25	152	45
+place	StoryWright	root	204	118	152	45
+place	GI	root	588	102.25	152	66
+place	VRA	root	396	155.25	152	45
+place	BC	root	780	102.25	152	66
+place	GR	root	972	91.75	152	87
+route	L_S_SB_0	root	root
+section	L_S_SB_0	L_S_SB_0_s0	164,45	204,45		S	SB
+place-label	edge	L_S_SB_0	0	0	0	0	0
+route	L_SB_W_0	root	root
+section	L_SB_W_0	L_SB_W_0_s0	356,45	396,88.58333333333333	376,45 376,88.58333333333333	SB	W
+place-label	edge	L_SB_W_0	0	0	0	0	0
+route	L_StoryWright_W_0	root	root
+section	L_StoryWright_W_0	L_StoryWright_W_0_s0	356,140.5	396,96.91666666666666	376,140.5 376,96.91666666666666	StoryWright	W
+place-label	edge	L_StoryWright_W_0	0	0	0	0	0
+route	L_W_GI_0	root	root
+section	L_W_GI_0	L_W_GI_0_s0	548,92.75	588,127.58333333333333	568,92.75 568,127.58333333333333	W	GI
+place-label	edge	L_W_GI_0	0	0	0	0	0
+route	L_VRA_GI_0	root	root
+section	L_VRA_GI_0	L_VRA_GI_0_s0	548,177.75	588,142.91666666666666	568,177.75 568,142.91666666666666	VRA	GI
+place-label	edge	L_VRA_GI_0	0	0	0	0	0
+route	L_GI_BC_0	root	root
+section	L_GI_BC_0	L_GI_BC_0_s0	740,135.25	780,135.25		GI	BC
+place-label	edge	L_GI_BC_0	0	0	0	0	0
+route	L_BC_GR_0	root	root
+section	L_BC_GR_0	L_BC_GR_0_s0	932,135.25	972,135.25		BC	GR
+place-label	edge	L_BC_GR_0	0	0	0	0	0

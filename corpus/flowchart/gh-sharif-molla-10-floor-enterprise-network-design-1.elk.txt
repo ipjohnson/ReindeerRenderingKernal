@@ -1,0 +1,99 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source b292e1ff9ed297db
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	CORE	root	152	45
+node	SW1	root	152	66
+node	SW2	root	152	66
+node	PCs	root	152	45
+node	Phones	root	152	45
+node	APs	root	152	45
+node	Printers	root	152	45
+node	CCTV	root	152	45
+node	Extra	root	152	66
+edge	L_CORE_SW1_0	root	CORE	SW1
+label	edge	L_CORE_SW1_0	0		0	0
+option	edge-label	L_CORE_SW1_0	0	edgeLabels.inline	true
+option	edge-label	L_CORE_SW1_0	0	edgeLabels.placement	CENTER
+edge	L_CORE_SW2_0	root	CORE	SW2
+label	edge	L_CORE_SW2_0	0		0	0
+option	edge-label	L_CORE_SW2_0	0	edgeLabels.inline	true
+option	edge-label	L_CORE_SW2_0	0	edgeLabels.placement	CENTER
+edge	L_SW1_PCs_0	root	SW1	PCs
+label	edge	L_SW1_PCs_0	0		0	0
+option	edge-label	L_SW1_PCs_0	0	edgeLabels.inline	true
+option	edge-label	L_SW1_PCs_0	0	edgeLabels.placement	CENTER
+edge	L_SW1_Phones_0	root	SW1	Phones
+label	edge	L_SW1_Phones_0	0		0	0
+option	edge-label	L_SW1_Phones_0	0	edgeLabels.inline	true
+option	edge-label	L_SW1_Phones_0	0	edgeLabels.placement	CENTER
+edge	L_SW1_APs_0	root	SW1	APs
+label	edge	L_SW1_APs_0	0		0	0
+option	edge-label	L_SW1_APs_0	0	edgeLabels.inline	true
+option	edge-label	L_SW1_APs_0	0	edgeLabels.placement	CENTER
+edge	L_SW2_Printers_0	root	SW2	Printers
+label	edge	L_SW2_Printers_0	0		0	0
+option	edge-label	L_SW2_Printers_0	0	edgeLabels.inline	true
+option	edge-label	L_SW2_Printers_0	0	edgeLabels.placement	CENTER
+edge	L_SW2_CCTV_0	root	SW2	CCTV
+label	edge	L_SW2_CCTV_0	0		0	0
+option	edge-label	L_SW2_CCTV_0	0	edgeLabels.inline	true
+option	edge-label	L_SW2_CCTV_0	0	edgeLabels.placement	CENTER
+edge	L_SW2_Extra_0	root	SW2	Extra
+label	edge	L_SW2_Extra_0	0		0	0
+option	edge-label	L_SW2_Extra_0	0	edgeLabels.inline	true
+option	edge-label	L_SW2_Extra_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	560	515
+place	CORE	root	12	224.5	152	45
+place	SW1	root	204	86.5	152	66
+place	SW2	root	204	341.5	152	66
+place	PCs	root	396	12	152	45
+place	Phones	root	396	97	152	45
+place	APs	root	396	182	152	45
+place	Printers	root	396	267	152	45
+place	CCTV	root	396	352	152	45
+place	Extra	root	396	437	152	66
+route	L_CORE_SW1_0	root	root
+section	L_CORE_SW1_0	L_CORE_SW1_0_s0	164,242.83333333333334	204,119.5	184,242.83333333333334 184,119.5	CORE	SW1
+place-label	edge	L_CORE_SW1_0	0	0	0	0	0
+route	L_CORE_SW2_0	root	root
+section	L_CORE_SW2_0	L_CORE_SW2_0_s0	164,251.16666666666669	204,374.5	184,251.16666666666669 184,374.5	CORE	SW2
+place-label	edge	L_CORE_SW2_0	0	0	0	0	0
+route	L_SW1_PCs_0	root	root
+section	L_SW1_PCs_0	L_SW1_PCs_0_s0	356,108	396,34.5	376,108 376,34.5	SW1	PCs
+place-label	edge	L_SW1_PCs_0	0	0	0	0	0
+route	L_SW1_Phones_0	root	root
+section	L_SW1_Phones_0	L_SW1_Phones_0_s0	356,119.5	396,119.5		SW1	Phones
+place-label	edge	L_SW1_Phones_0	0	0	0	0	0
+route	L_SW1_APs_0	root	root
+section	L_SW1_APs_0	L_SW1_APs_0_s0	356,131	396,204.5	376,131 376,204.5	SW1	APs
+place-label	edge	L_SW1_APs_0	0	0	0	0	0
+route	L_SW2_Printers_0	root	root
+section	L_SW2_Printers_0	L_SW2_Printers_0_s0	356,363	396,289.5	376,363 376,289.5	SW2	Printers
+place-label	edge	L_SW2_Printers_0	0	0	0	0	0
+route	L_SW2_CCTV_0	root	root
+section	L_SW2_CCTV_0	L_SW2_CCTV_0_s0	356,374.5	396,374.5		SW2	CCTV
+place-label	edge	L_SW2_CCTV_0	0	0	0	0	0
+route	L_SW2_Extra_0	root	root
+section	L_SW2_Extra_0	L_SW2_Extra_0_s0	356,386	396,470	376,386 376,470	SW2	Extra
+place-label	edge	L_SW2_Extra_0	0	0	0	0	0

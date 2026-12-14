@@ -1,0 +1,106 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2e810d2f7b5e2bed
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	RAW	root	152	66
+node	GR	root	213	213
+node	FLAG	root	152	87
+node	CLS	root	152	87
+node	HARD	root	152	108
+node	SOFT	root	152	129
+node	EVT	root	152	66
+node	OUT	root	176.46609497070312	66
+node	OUT2	root	176.46609497070312	66
+edge	L_RAW_GR_0	root	RAW	GR
+label	edge	L_RAW_GR_0	0		0	0
+option	edge-label	L_RAW_GR_0	0	edgeLabels.inline	true
+option	edge-label	L_RAW_GR_0	0	edgeLabels.placement	CENTER
+edge	L_GR_FLAG_0	root	GR	FLAG
+label	edge	L_GR_FLAG_0	0	yes	21.796875	21
+option	edge-label	L_GR_FLAG_0	0	edgeLabels.inline	true
+option	edge-label	L_GR_FLAG_0	0	edgeLabels.placement	CENTER
+edge	L_GR_CLS_0	root	GR	CLS
+label	edge	L_GR_CLS_0	0	no	15.578125	21
+option	edge-label	L_GR_CLS_0	0	edgeLabels.inline	true
+option	edge-label	L_GR_CLS_0	0	edgeLabels.placement	CENTER
+edge	L_CLS_HARD_0	root	CLS	HARD
+label	edge	L_CLS_HARD_0	0		0	0
+option	edge-label	L_CLS_HARD_0	0	edgeLabels.inline	true
+option	edge-label	L_CLS_HARD_0	0	edgeLabels.placement	CENTER
+edge	L_CLS_SOFT_0	root	CLS	SOFT
+label	edge	L_CLS_SOFT_0	0		0	0
+option	edge-label	L_CLS_SOFT_0	0	edgeLabels.inline	true
+option	edge-label	L_CLS_SOFT_0	0	edgeLabels.placement	CENTER
+edge	L_HARD_EVT_0	root	HARD	EVT
+label	edge	L_HARD_EVT_0	0		0	0
+option	edge-label	L_HARD_EVT_0	0	edgeLabels.inline	true
+option	edge-label	L_HARD_EVT_0	0	edgeLabels.placement	CENTER
+edge	L_SOFT_EVT_0	root	SOFT	EVT
+label	edge	L_SOFT_EVT_0	0		0	0
+option	edge-label	L_SOFT_EVT_0	0	edgeLabels.inline	true
+option	edge-label	L_SOFT_EVT_0	0	edgeLabels.placement	CENTER
+edge	L_FLAG_OUT_0	root	FLAG	OUT
+label	edge	L_FLAG_OUT_0	0		0	0
+option	edge-label	L_FLAG_OUT_0	0	edgeLabels.inline	true
+option	edge-label	L_FLAG_OUT_0	0	edgeLabels.placement	CENTER
+edge	L_EVT_OUT2_0	root	EVT	OUT2
+label	edge	L_EVT_OUT2_0	0		0	0
+option	edge-label	L_EVT_OUT2_0	0	edgeLabels.inline	true
+option	edge-label	L_EVT_OUT2_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1307.7290649414062	417.5
+place	RAW	root	12	159.66666666666669	152	66
+place	GR	root	204	86.16666666666667	213	213
+place	FLAG	root	518.796875	12	152	87
+place	CLS	root	518.796875	218.25	152	87
+place	HARD	root	723.0299224853516	128.5	152	108
+place	SOFT	root	723.0299224853516	276.5	152	129
+place	EVT	root	927.2629699707031	228.75	152	66
+place	OUT	root	710.796875	22.5	176.46609497070312	66
+place	OUT2	root	1119.2629699707031	228.75	176.46609497070312	66
+route	L_RAW_GR_0	root	root
+section	L_RAW_GR_0	L_RAW_GR_0_s0	164,192.66666666666669	204,192.66666666666669		RAW	GR
+place-label	edge	L_RAW_GR_0	0	0	0	0	0
+route	L_GR_FLAG_0	root	root
+section	L_GR_FLAG_0	L_GR_FLAG_0_s0	417,160.5	518.796875,55.5	437,160.5 437,55.5	GR	FLAG
+place-label	edge	L_GR_FLAG_0	0	457	44.5	21.796875	21
+route	L_GR_CLS_0	root	root
+section	L_GR_CLS_0	L_GR_CLS_0_s0	417,224.83333333333337	518.796875,261.75	437,224.83333333333337 437,261.75	GR	CLS
+place-label	edge	L_GR_CLS_0	0	460.109375	250.75	15.578125	21
+route	L_CLS_HARD_0	root	root
+section	L_CLS_HARD_0	L_CLS_HARD_0_s0	670.796875,250.58333333333334	723.0299224853516,182.5	690.796875,250.58333333333334 690.796875,182.5	CLS	HARD
+place-label	edge	L_CLS_HARD_0	0	0	0	0	0
+route	L_CLS_SOFT_0	root	root
+section	L_CLS_SOFT_0	L_CLS_SOFT_0_s0	670.796875,272.9166666666667	723.0299224853516,341	690.796875,272.9166666666667 690.796875,341	CLS	SOFT
+place-label	edge	L_CLS_SOFT_0	0	0	0	0	0
+route	L_HARD_EVT_0	root	root
+section	L_HARD_EVT_0	L_HARD_EVT_0_s0	875.0299224853516,182.5	927.2629699707031,254.08333333333334	907.2629699707031,182.5 907.2629699707031,254.08333333333334	HARD	EVT
+place-label	edge	L_HARD_EVT_0	0	0	0	0	0
+route	L_SOFT_EVT_0	root	root
+section	L_SOFT_EVT_0	L_SOFT_EVT_0_s0	875.0299224853516,341	927.2629699707031,269.4166666666667	907.2629699707031,341 907.2629699707031,269.4166666666667	SOFT	EVT
+place-label	edge	L_SOFT_EVT_0	0	0	0	0	0
+route	L_FLAG_OUT_0	root	root
+section	L_FLAG_OUT_0	L_FLAG_OUT_0_s0	670.796875,55.5	710.796875,55.5		FLAG	OUT
+place-label	edge	L_FLAG_OUT_0	0	0	0	0	0
+route	L_EVT_OUT2_0	root	root
+section	L_EVT_OUT2_0	L_EVT_OUT2_0_s0	1079.2629699707031,261.75	1119.2629699707031,261.75		EVT	OUT2
+place-label	edge	L_EVT_OUT2_0	0	0	0	0	0

@@ -1,0 +1,81 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source b868e4fe8a765075
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	Tap	root	136	37
+node	Command	root	136	37
+node	Policy	root	136	37
+node	Resolved	root	136	37
+node	Playing	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	Tap
+label	edge	edge0	0	user event	65.375	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	Tap	Command
+label	edge	edge1	0	playSound(role)	98.84375	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	Command	Policy
+label	edge	edge2	0	enabled? volume? motion?	168.125	21
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	Policy	Resolved
+label	edge	edge3	0	theme + overrides	112.453125	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	Resolved	Playing
+label	edge	edge4	0	synthesizer / buffer	118.03125	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	Playing	root_end
+label	edge	edge5	0	stop()	35.796875	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	192.125	843
+place	root_start	root	86.5	12	14	14
+place	Tap	root	28.5	127	136	37
+place	Command	root	28.5	265	136	37
+place	Policy	root	28.5	403	136	37
+place	Resolved	root	28.5	541	136	37
+place	Playing	root	28.5	679	136	37
+place	root_end	root	86.5	817	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	96.5,26	96.5,127		root_start	Tap
+place-label	edge	edge0	0	63.5	66	65.375	21
+route	edge1	root	root
+section	edge1	edge1_s0	96.5,164	96.5,265		Tap	Command
+place-label	edge	edge1	0	47	204	98.84375	21
+route	edge2	root	root
+section	edge2	edge2_s0	96.5,302	96.5,403		Command	Policy
+place-label	edge	edge2	0	12	342	168.125	21
+route	edge3	root	root
+section	edge3	edge3_s0	96.5,440	96.5,541		Policy	Resolved
+place-label	edge	edge3	0	40	480	112.453125	21
+route	edge4	root	root
+section	edge4	edge4_s0	96.5,578	96.5,679		Resolved	Playing
+place-label	edge	edge4	0	37	618	118.03125	21
+route	edge5	root	root
+section	edge5	edge5_s0	96.5,716	96.5,817		Playing	root_end
+place-label	edge	edge5	0	78.5	756	35.796875	21

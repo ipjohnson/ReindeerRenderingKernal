@@ -1,0 +1,161 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source cf8a67ea97b6a7aa
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	CG1	root	152	66
+node	CG2	root	152	66
+node	CH1	root	152	45
+node	CH2	root	152	45
+node	CH3	root	152	45
+node	TR1	root	152	45
+node	EV1	root	152	45
+node	EV2	root	152	45
+node	EV3	root	152	45
+node	OB1	root	152	45
+node	KF1	root	152	45
+node	KF2	root	152	45
+edge	L_CG1_CH1_0	root	CG1	CH1
+label	edge	L_CG1_CH1_0	0	HAS_CHAPTER	103.46875	21
+option	edge-label	L_CG1_CH1_0	0	edgeLabels.inline	true
+option	edge-label	L_CG1_CH1_0	0	edgeLabels.placement	CENTER
+edge	L_CG1_CH2_0	root	CG1	CH2
+label	edge	L_CG1_CH2_0	0	HAS_CHAPTER	103.46875	21
+option	edge-label	L_CG1_CH2_0	0	edgeLabels.inline	true
+option	edge-label	L_CG1_CH2_0	0	edgeLabels.placement	CENTER
+edge	L_CG2_CH3_0	root	CG2	CH3
+label	edge	L_CG2_CH3_0	0	HAS_CHAPTER	103.46875	21
+option	edge-label	L_CG2_CH3_0	0	edgeLabels.inline	true
+option	edge-label	L_CG2_CH3_0	0	edgeLabels.placement	CENTER
+edge	L_CH1_TR1_0	root	CH1	TR1
+label	edge	L_CH1_TR1_0	0	HAS_TRANSCRIPT	126.03125	21
+option	edge-label	L_CH1_TR1_0	0	edgeLabels.inline	true
+option	edge-label	L_CH1_TR1_0	0	edgeLabels.placement	CENTER
+edge	L_CH1_EV1_0	root	CH1	EV1
+label	edge	L_CH1_EV1_0	0	HAS_EVENT	83.25	21
+option	edge-label	L_CH1_EV1_0	0	edgeLabels.inline	true
+option	edge-label	L_CH1_EV1_0	0	edgeLabels.placement	CENTER
+edge	L_CH1_EV2_0	root	CH1	EV2
+label	edge	L_CH1_EV2_0	0	HAS_EVENT	83.25	21
+option	edge-label	L_CH1_EV2_0	0	edgeLabels.inline	true
+option	edge-label	L_CH1_EV2_0	0	edgeLabels.placement	CENTER
+edge	L_CH2_EV3_0	root	CH2	EV3
+label	edge	L_CH2_EV3_0	0	HAS_EVENT	83.25	21
+option	edge-label	L_CH2_EV3_0	0	edgeLabels.inline	true
+option	edge-label	L_CH2_EV3_0	0	edgeLabels.placement	CENTER
+edge	L_CH1_KF1_0	root	CH1	KF1
+label	edge	L_CH1_KF1_0	0	HAS_KEYFRAME	113.59375	21
+option	edge-label	L_CH1_KF1_0	0	edgeLabels.inline	true
+option	edge-label	L_CH1_KF1_0	0	edgeLabels.placement	CENTER
+edge	L_CH1_KF2_0	root	CH1	KF2
+label	edge	L_CH1_KF2_0	0	HAS_KEYFRAME	113.59375	21
+option	edge-label	L_CH1_KF2_0	0	edgeLabels.inline	true
+option	edge-label	L_CH1_KF2_0	0	edgeLabels.placement	CENTER
+edge	L_EV1_OB1_0	root	EV1	OB1
+label	edge	L_EV1_OB1_0	0	CONTAINS	71.3125	21
+option	edge-label	L_EV1_OB1_0	0	edgeLabels.inline	true
+option	edge-label	L_EV1_OB1_0	0	edgeLabels.placement	CENTER
+edge	L_CG1_CG2_0	root	CG1	CG2
+label	edge	L_CG1_CG2_0	0	NEXT_GROUP	96.46875	21
+option	edge-label	L_CG1_CG2_0	0	edgeLabels.inline	true
+option	edge-label	L_CG1_CG2_0	0	edgeLabels.placement	CENTER
+edge	L_CH1_CH2_0	root	CH1	CH2
+label	edge	L_CH1_CH2_0	0	NEXT_CHAPTER	112.03125	21
+option	edge-label	L_CH1_CH2_0	0	edgeLabels.inline	true
+option	edge-label	L_CH1_CH2_0	0	edgeLabels.placement	CENTER
+edge	L_CH2_CH3_0	root	CH2	CH3
+label	edge	L_CH2_CH3_0	0	NEXT_CHAPTER	112.03125	21
+option	edge-label	L_CH2_CH3_0	0	edgeLabels.inline	true
+option	edge-label	L_CH2_CH3_0	0	edgeLabels.placement	CENTER
+edge	L_EV1_EV2_0	root	EV1	EV2
+label	edge	L_EV1_EV2_0	0	NEXT_EVENT	91.8125	21
+option	edge-label	L_EV1_EV2_0	0	edgeLabels.inline	true
+option	edge-label	L_EV1_EV2_0	0	edgeLabels.placement	CENTER
+edge	L_EV1_EV3_0	root	EV1	EV3
+label	edge	L_EV1_EV3_0	0	CAUSES	57.578125	21
+option	edge-label	L_EV1_EV3_0	0	edgeLabels.inline	true
+option	edge-label	L_EV1_EV3_0	0	edgeLabels.placement	CENTER
+edge	L_EV2_EV3_0	root	EV2	EV3
+label	edge	L_EV2_EV3_0	0	SIMILAR_TO	83	21
+option	edge-label	L_EV2_EV3_0	0	edgeLabels.inline	true
+option	edge-label	L_EV2_EV3_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1291.96875	755
+place	CG1	root	960.5	12	152	66
+place	CG2	root	1127.96875	179	152	66
+place	CH1	root	460.109375	197	152	45
+place	CH2	root	922.734375	386	152	45
+place	CH3	root	1079.296875	532	152	45
+place	TR1	root	12	386	152	45
+place	EV1	root	204	386	152	45
+place	EV2	root	348.578125	532	152	45
+place	EV3	root	384.60267857142856	698	152	45
+place	OB1	root	59	532	152	45
+place	KF1	root	538.734375	386	152	45
+place	KF2	root	730.734375	386	152	45
+route	L_CG1_CH1_0	root	root
+section	L_CG1_CH1_0	L_CG1_CH1_0_s0	1003.5,78	536.109375,197	1003.5,98 536.109375,98	CG1	CH1
+place-label	edge	L_CG1_CH1_0	0	484.109375	118	103.46875	21
+route	L_CG1_CH2_0	root	root
+section	L_CG1_CH2_0	L_CG1_CH2_0_s0	1036.5,78	1020.734375,386	1036.5,128.5 1036.5,335.5 1036.5,366 1020.734375,366	CG1	CH2
+place-label	edge	L_CG1_CH2_0	0	984.5	201.5	103.46875	21
+route	L_CG2_CH3_0	root	root
+section	L_CG2_CH3_0	L_CG2_CH3_0_s0	1203.96875,245	1177.296875,532	1203.96875,335.5 1203.96875,481.5 1203.96875,512 1177.296875,512	CG2	CH3
+place-label	edge	L_CG2_CH3_0	0	1151.96875	398	103.46875	21
+route	L_CH1_TR1_0	root	root
+section	L_CH1_TR1_0	L_CH1_TR1_0_s0	488.9665178571429,242	88,386	488.9665178571429,265 88,265	CH1	TR1
+place-label	edge	L_CH1_TR1_0	0	24.5	325	126.03125	21
+route	L_CH1_EV1_0	root	root
+section	L_CH1_EV1_0	L_CH1_EV1_0_s0	507.82366071428567,242	280,386	507.82366071428567,285 280,285	CH1	EV1
+place-label	edge	L_CH1_EV1_0	0	238	325	83.25	21
+route	L_CH1_EV2_0	root	root
+section	L_CH1_EV2_0	L_CH1_EV2_0_s0	526.6808035714286,242	446.578125,532	526.6808035714286,305 457.484375,305 457.484375,335.5 457.484375,481.5 457.484375,512 446.578125,512	CH1	EV2
+place-label	edge	L_CH1_EV2_0	0	415.484375	398	83.25	21
+route	L_CH2_EV3_0	root	root
+section	L_CH2_EV3_0	L_CH2_EV3_0_s0	976.734375,431	493.60267857142856,698	976.734375,451 959.984375,451 959.984375,481.5 959.984375,627.5 959.984375,658 493.60267857142856,658	CH2	EV3
+place-label	edge	L_CH2_EV3_0	0	917.984375	544	83.25	21
+route	L_CH1_KF1_0	root	root
+section	L_CH1_KF1_0	L_CH1_KF1_0_s0	545.5379464285714,242	614.734375,386	545.5379464285714,305 614.734375,305	CH1	KF1
+place-label	edge	L_CH1_KF1_0	0	557.734375	325	113.59375	21
+route	L_CH1_KF2_0	root	root
+section	L_CH1_KF2_0	L_CH1_KF2_0_s0	564.3950892857143,242	806.734375,386	564.3950892857143,285 806.734375,285	CH1	KF2
+place-label	edge	L_CH1_KF2_0	0	749.734375	325	113.59375	21
+route	L_EV1_OB1_0	root	root
+section	L_EV1_OB1_0	L_EV1_OB1_0_s0	247,431	135,532	247,451 135,451	EV1	OB1
+place-label	edge	L_EV1_OB1_0	0	99	471	71.3125	21
+route	L_CG1_CG2_0	root	root
+section	L_CG1_CG2_0	L_CG1_CG2_0_s0	1069.5,78	1203.96875,179	1069.5,98 1203.96875,98	CG1	CG2
+place-label	edge	L_CG1_CG2_0	0	1155.46875	118	96.46875	21
+route	L_CH1_CH2_0	root	root
+section	L_CH1_CH2_0	L_CH1_CH2_0_s0	583.2522321428571,242	976.734375,386	583.2522321428571,265 960.96875,265 960.96875,366 976.734375,366	CH1	CH2
+place-label	edge	L_CH1_CH2_0	0	904.46875	325	112.03125	21
+route	L_CH2_CH3_0	root	root
+section	L_CH2_CH3_0	L_CH2_CH3_0_s0	1020.734375,431	1133.296875,532	1020.734375,451 1066.359375,451 1066.359375,512 1133.296875,512	CH2	CH3
+place-label	edge	L_CH2_CH3_0	0	1009.859375	471	112.03125	21
+route	L_EV1_EV2_0	root	root
+section	L_EV1_EV2_0	L_EV1_EV2_0_s0	313,431	402.578125,532	313,451 391.671875,451 391.671875,512 402.578125,512	EV1	EV2
+place-label	edge	L_EV1_EV2_0	0	345.671875	471	91.8125	21
+route	L_EV1_EV3_0	root	root
+section	L_EV1_EV3_0	L_EV1_EV3_0_s0	280,431	427.60267857142856,698	280,481.5 280,627.5 280,678 427.60267857142856,678	EV1	EV3
+place-label	edge	L_EV1_EV3_0	0	251	544	57.578125	21
+route	L_EV2_EV3_0	root	root
+section	L_EV2_EV3_0	L_EV2_EV3_0_s0	424.578125,577	460.60267857142856,698	424.578125,658 460.60267857142856,658	EV2	EV3
+place-label	edge	L_EV2_EV3_0	0	383.078125	617	83	21

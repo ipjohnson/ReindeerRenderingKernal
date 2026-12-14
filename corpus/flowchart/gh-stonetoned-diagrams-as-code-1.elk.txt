@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source c3b68a6898196d6b
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	user	root	171.2268829345703	45
+node	edge	root	152	45
+node	api	root	152	45
+node	queue	root	144	85.14869689941406
+node	cache	root	144	85.14869689941406
+node	db	root	144	85.14869689941406
+node	worker	root	152	45
+node	search	root	144	85.14869689941406
+edge	L_user_edge_0	root	user	edge
+label	edge	L_user_edge_0	0		0	0
+option	edge-label	L_user_edge_0	0	edgeLabels.inline	true
+option	edge-label	L_user_edge_0	0	edgeLabels.placement	CENTER
+edge	L_edge_api_0	root	edge	api
+label	edge	L_edge_api_0	0		0	0
+option	edge-label	L_edge_api_0	0	edgeLabels.inline	true
+option	edge-label	L_edge_api_0	0	edgeLabels.placement	CENTER
+edge	L_api_queue_0	root	api	queue
+label	edge	L_api_queue_0	0		0	0
+option	edge-label	L_api_queue_0	0	edgeLabels.inline	true
+option	edge-label	L_api_queue_0	0	edgeLabels.placement	CENTER
+edge	L_api_cache_0	root	api	cache
+label	edge	L_api_cache_0	0		0	0
+option	edge-label	L_api_cache_0	0	edgeLabels.inline	true
+option	edge-label	L_api_cache_0	0	edgeLabels.placement	CENTER
+edge	L_api_db_0	root	api	db
+label	edge	L_api_db_0	0		0	0
+option	edge-label	L_api_db_0	0	edgeLabels.inline	true
+option	edge-label	L_api_db_0	0	edgeLabels.placement	CENTER
+edge	L_queue_worker_0	root	queue	worker
+label	edge	L_queue_worker_0	0		0	0
+option	edge-label	L_queue_worker_0	0	edgeLabels.inline	true
+option	edge-label	L_queue_worker_0	0	edgeLabels.placement	CENTER
+edge	L_worker_db_0	root	worker	db
+label	edge	L_worker_db_0	0		0	0
+option	edge-label	L_worker_db_0	0	edgeLabels.inline	true
+option	edge-label	L_worker_db_0	0	edgeLabels.placement	CENTER
+edge	L_worker_search_0	root	worker	search
+label	edge	L_worker_search_0	0		0	0
+option	edge-label	L_worker_search_0	0	edgeLabels.inline	true
+option	edge-label	L_worker_search_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1139.2268829345703	355.27942403157556
+place	user	root	12	157.2230453491211	171.2268829345703	45
+place	edge	root	223.2268829345703	157.2230453491211	152	45
+place	api	root	415.2268829345703	157.2230453491211	152	45
+place	queue	root	607.2268829345703	137.14869689941406	144	85.14869689941406
+place	cache	root	607.2268829345703	12	144	85.14869689941406
+place	db	root	983.2268829345703	258.1307271321615	144	85.14869689941406
+place	worker	root	791.2268829345703	157.2230453491211	152	45
+place	search	root	983.2268829345703	132.9820302327474	144	85.14869689941406
+route	L_user_edge_0	root	root
+section	L_user_edge_0	L_user_edge_0_s0	183.2268829345703,179.7230453491211	223.2268829345703,179.7230453491211		user	edge
+place-label	edge	L_user_edge_0	0	0	0	0	0
+route	L_edge_api_0	root	root
+section	L_edge_api_0	L_edge_api_0_s0	375.2268829345703,179.7230453491211	415.2268829345703,179.7230453491211		edge	api
+place-label	edge	L_edge_api_0	0	0	0	0	0
+route	L_api_queue_0	root	root
+section	L_api_queue_0	L_api_queue_0_s0	567.2268829345703,179.7230453491211	607.2268829345703,179.7230453491211		api	queue
+place-label	edge	L_api_queue_0	0	0	0	0	0
+route	L_api_cache_0	root	root
+section	L_api_cache_0	L_api_cache_0_s0	567.2268829345703,173.4730453491211	607.2268829345703,54.57434844970703	587.2268829345703,173.4730453491211 587.2268829345703,54.57434844970703	api	cache
+place-label	edge	L_api_cache_0	0	0	0	0	0
+route	L_api_db_0	root	root
+section	L_api_db_0	L_api_db_0_s0	567.2268829345703,185.9730453491211	983.2268829345703,311.56319173177087	587.2268829345703,185.9730453491211 587.2268829345703,311.56319173177087 679.2268829345703,311.56319173177087 867.2268829345703,311.56319173177087	api	db
+place-label	edge	L_api_db_0	0	0	0	0	0
+route	L_queue_worker_0	root	root
+section	L_queue_worker_0	L_queue_worker_0_s0	751.2268829345703,179.7230453491211	791.2268829345703,179.7230453491211		queue	worker
+place-label	edge	L_queue_worker_0	0	0	0	0	0
+route	L_worker_db_0	root	root
+section	L_worker_db_0	L_worker_db_0_s0	943.2268829345703,183.88971201578778	983.2268829345703,289.8469594319662	963.2268829345703,183.88971201578778 963.2268829345703,289.8469594319662	worker	db
+place-label	edge	L_worker_db_0	0	0	0	0	0
+route	L_worker_search_0	root	root
+section	L_worker_search_0	L_worker_search_0_s0	943.2268829345703,175.5563786824544	983.2268829345703,175.55637868245446		worker	search
+place-label	edge	L_worker_search_0	0	0	0	0	0

@@ -1,0 +1,89 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 2f4f33fe078c581a
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	lg	root
+option	node	lg		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	lg		nodeSize.minimum	(54.71875, 0)
+option	node	lg		spacing.baseValue	24
+option	node	lg		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	lg		elk.spacing.edgeEdge	20
+option	node	lg		spacing.nodeNode	50
+option	node	lg		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	lg		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	lg		elk.layered.mergeEdges	false
+option	node	lg		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	lg		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	lg		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	lg		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	lg		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+label	node	lg	0	Legend	46.71875	19
+node	lg0	lg	152	45
+node	lg1	lg	152	45
+node	g0	root
+option	node	g0		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	g0		nodeSize.minimum	(116.953125, 0)
+option	node	g0		spacing.baseValue	24
+option	node	g0		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	g0		elk.spacing.edgeEdge	20
+option	node	g0		spacing.nodeNode	50
+option	node	g0		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	g0		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	g0		elk.layered.mergeEdges	false
+option	node	g0		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	g0		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	g0		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	g0		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	g0		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	g0		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	g0	0	Mutual definitions	108.953125	19
+node	n1	g0	152	87
+option	node	n1		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	n2	g0	152	87
+option	node	n2		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	n0	root	150	93
+option	node	n0		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_n0_n1_0	root	n0	n1
+label	edge	L_n0_n1_0	0		0	0
+option	edge-label	L_n0_n1_0	0	edgeLabels.inline	true
+option	edge-label	L_n0_n1_0	0	edgeLabels.placement	CENTER
+edge	L_n0_n2_0	root	n0	n2
+label	edge	L_n0_n2_0	0		0	0
+option	edge-label	L_n0_n2_0	0	edgeLabels.inline	true
+option	edge-label	L_n0_n2_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	662.6666666666666	350
+place	lg	root	12	12	402	117
+place-label	node	lg	0	177.640625	5	46.71875	19
+place	lg0	lg	24	48	152	45
+place	lg1	lg	226	48	152	45
+place	g0	root	248.66666666666663	179	402	159
+place-label	node	g0	0	146.5234375	5	108.953125	19
+place	n1	g0	24	48	152	87
+place	n2	g0	226	48	152	87
+place	n0	root	454	36	150	93
+route	L_n0_n1_0	root	root
+section	L_n0_n1_0	L_n0_n1_0_s0	507.3333333333333,129	348.66666666666663,227	507.3333333333333,149 348.66666666666663,149 348.66666666666663,169	n0	n1
+place-label	edge	L_n0_n1_0	0	0	0	0	0
+route	L_n0_n2_0	root	root
+section	L_n0_n2_0	L_n0_n2_0_s0	550.6666666666666,129	550.6666666666666,227	550.6666666666666,169	n0	n2
+place-label	edge	L_n0_n2_0	0	0	0	0	0

@@ -1,0 +1,117 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 68e70770825d0a67
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	WorkloadTemplateBase	root	181.421875	102
+node	MsiBase	root	89.375	102
+node	SwixProjectBase	root	136.84375	102
+node	MsiPayloadPackageProject	root	205.3125	81
+node	WorkloadManifestMsi	root	167.65625	81
+node	WorkloadPackGroupMsi	root	185.5625	81
+node	WorkloadPackMsi	root	143.5625	81
+node	WorkloadSetMsi	root	132.65625	81
+node	ComponentSwixProject	root	181.140625	81
+node	MsiSwixProject	root	126.703125	81
+node	PackageGroupSwixProject	root	202.1875	81
+edge	id_WorkloadTemplateBase_MsiBase_1	root	WorkloadTemplateBase	MsiBase
+label	edge	id_WorkloadTemplateBase_MsiBase_1	0		0	0
+option	edge-label	id_WorkloadTemplateBase_MsiBase_1	0	edgeLabels.inline	true
+option	edge-label	id_WorkloadTemplateBase_MsiBase_1	0	edgeLabels.placement	CENTER
+edge	id_WorkloadTemplateBase_SwixProjectBase_2	root	WorkloadTemplateBase	SwixProjectBase
+label	edge	id_WorkloadTemplateBase_SwixProjectBase_2	0		0	0
+option	edge-label	id_WorkloadTemplateBase_SwixProjectBase_2	0	edgeLabels.inline	true
+option	edge-label	id_WorkloadTemplateBase_SwixProjectBase_2	0	edgeLabels.placement	CENTER
+edge	id_WorkloadTemplateBase_MsiPayloadPackageProject_3	root	WorkloadTemplateBase	MsiPayloadPackageProject
+label	edge	id_WorkloadTemplateBase_MsiPayloadPackageProject_3	0		0	0
+option	edge-label	id_WorkloadTemplateBase_MsiPayloadPackageProject_3	0	edgeLabels.inline	true
+option	edge-label	id_WorkloadTemplateBase_MsiPayloadPackageProject_3	0	edgeLabels.placement	CENTER
+edge	id_MsiBase_WorkloadManifestMsi_4	root	MsiBase	WorkloadManifestMsi
+label	edge	id_MsiBase_WorkloadManifestMsi_4	0		0	0
+option	edge-label	id_MsiBase_WorkloadManifestMsi_4	0	edgeLabels.inline	true
+option	edge-label	id_MsiBase_WorkloadManifestMsi_4	0	edgeLabels.placement	CENTER
+edge	id_MsiBase_WorkloadPackGroupMsi_5	root	MsiBase	WorkloadPackGroupMsi
+label	edge	id_MsiBase_WorkloadPackGroupMsi_5	0		0	0
+option	edge-label	id_MsiBase_WorkloadPackGroupMsi_5	0	edgeLabels.inline	true
+option	edge-label	id_MsiBase_WorkloadPackGroupMsi_5	0	edgeLabels.placement	CENTER
+edge	id_MsiBase_WorkloadPackMsi_6	root	MsiBase	WorkloadPackMsi
+label	edge	id_MsiBase_WorkloadPackMsi_6	0		0	0
+option	edge-label	id_MsiBase_WorkloadPackMsi_6	0	edgeLabels.inline	true
+option	edge-label	id_MsiBase_WorkloadPackMsi_6	0	edgeLabels.placement	CENTER
+edge	id_MsiBase_WorkloadSetMsi_7	root	MsiBase	WorkloadSetMsi
+label	edge	id_MsiBase_WorkloadSetMsi_7	0		0	0
+option	edge-label	id_MsiBase_WorkloadSetMsi_7	0	edgeLabels.inline	true
+option	edge-label	id_MsiBase_WorkloadSetMsi_7	0	edgeLabels.placement	CENTER
+edge	id_SwixProjectBase_ComponentSwixProject_8	root	SwixProjectBase	ComponentSwixProject
+label	edge	id_SwixProjectBase_ComponentSwixProject_8	0		0	0
+option	edge-label	id_SwixProjectBase_ComponentSwixProject_8	0	edgeLabels.inline	true
+option	edge-label	id_SwixProjectBase_ComponentSwixProject_8	0	edgeLabels.placement	CENTER
+edge	id_SwixProjectBase_MsiSwixProject_9	root	SwixProjectBase	MsiSwixProject
+label	edge	id_SwixProjectBase_MsiSwixProject_9	0		0	0
+option	edge-label	id_SwixProjectBase_MsiSwixProject_9	0	edgeLabels.inline	true
+option	edge-label	id_SwixProjectBase_MsiSwixProject_9	0	edgeLabels.placement	CENTER
+edge	id_SwixProjectBase_PackageGroupSwixProject_10	root	SwixProjectBase	PackageGroupSwixProject
+label	edge	id_SwixProjectBase_PackageGroupSwixProject_10	0		0	0
+option	edge-label	id_SwixProjectBase_PackageGroupSwixProject_10	0	edgeLabels.inline	true
+option	edge-label	id_SwixProjectBase_PackageGroupSwixProject_10	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1407.56640625	409
+place	WorkloadTemplateBase	root	995.21875	12	181.421875	102
+place	MsiBase	root	364.53125	154	89.375	102
+place	SwixProjectBase	root	1013.41015625	154	136.84375	102
+place	MsiPayloadPackageProject	root	1190.25390625	154	205.3125	81
+place	WorkloadManifestMsi	root	12	316	167.65625	81
+place	WorkloadPackGroupMsi	root	219.65625	316	185.5625	81
+place	WorkloadPackMsi	root	445.21875	316	143.5625	81
+place	WorkloadSetMsi	root	628.78125	316	132.65625	81
+place	ComponentSwixProject	root	801.4375	316	181.140625	81
+place	MsiSwixProject	root	1022.578125	316	126.703125	81
+place	PackageGroupSwixProject	root	1189.28125	316	202.1875	81
+route	id_WorkloadTemplateBase_MsiBase_1	root	root
+section	id_WorkloadTemplateBase_MsiBase_1	id_WorkloadTemplateBase_MsiBase_1_s0	1045.57421875,114	409.21875,154	1045.57421875,134 409.21875,134	WorkloadTemplateBase	MsiBase
+place-label	edge	id_WorkloadTemplateBase_MsiBase_1	0	0	0	0	0
+route	id_WorkloadTemplateBase_SwixProjectBase_2	root	root
+section	id_WorkloadTemplateBase_SwixProjectBase_2	id_WorkloadTemplateBase_SwixProjectBase_2_s0	1085.9296875,114	1081.83203125,154	1085.9296875,134 1081.83203125,134	WorkloadTemplateBase	SwixProjectBase
+place-label	edge	id_WorkloadTemplateBase_SwixProjectBase_2	0	0	0	0	0
+route	id_WorkloadTemplateBase_MsiPayloadPackageProject_3	root	root
+section	id_WorkloadTemplateBase_MsiPayloadPackageProject_3	id_WorkloadTemplateBase_MsiPayloadPackageProject_3_s0	1126.28515625,114	1292.91015625,154	1126.28515625,134 1292.91015625,134	WorkloadTemplateBase	MsiPayloadPackageProject
+place-label	edge	id_WorkloadTemplateBase_MsiPayloadPackageProject_3	0	0	0	0	0
+route	id_MsiBase_WorkloadManifestMsi_4	root	root
+section	id_MsiBase_WorkloadManifestMsi_4	id_MsiBase_WorkloadManifestMsi_4_s0	388.40625,256	95.828125,316	388.40625,276 95.828125,276	MsiBase	WorkloadManifestMsi
+place-label	edge	id_MsiBase_WorkloadManifestMsi_4	0	0	0	0	0
+route	id_MsiBase_WorkloadPackGroupMsi_5	root	root
+section	id_MsiBase_WorkloadPackGroupMsi_5	id_MsiBase_WorkloadPackGroupMsi_5_s0	402.28125,256	312.4375,316	402.28125,296 312.4375,296	MsiBase	WorkloadPackGroupMsi
+place-label	edge	id_MsiBase_WorkloadPackGroupMsi_5	0	0	0	0	0
+route	id_MsiBase_WorkloadPackMsi_6	root	root
+section	id_MsiBase_WorkloadPackMsi_6	id_MsiBase_WorkloadPackMsi_6_s0	416.15625,256	517,316	416.15625,296 517,296	MsiBase	WorkloadPackMsi
+place-label	edge	id_MsiBase_WorkloadPackMsi_6	0	0	0	0	0
+route	id_MsiBase_WorkloadSetMsi_7	root	root
+section	id_MsiBase_WorkloadSetMsi_7	id_MsiBase_WorkloadSetMsi_7_s0	430.03125,256	695.109375,316	430.03125,276 695.109375,276	MsiBase	WorkloadSetMsi
+place-label	edge	id_MsiBase_WorkloadSetMsi_7	0	0	0	0	0
+route	id_SwixProjectBase_ComponentSwixProject_8	root	root
+section	id_SwixProjectBase_ComponentSwixProject_8	id_SwixProjectBase_ComponentSwixProject_8_s0	1052.62109375,256	892.0078125,316	1052.62109375,276 892.0078125,276	SwixProjectBase	ComponentSwixProject
+place-label	edge	id_SwixProjectBase_ComponentSwixProject_8	0	0	0	0	0
+route	id_SwixProjectBase_MsiSwixProject_9	root	root
+section	id_SwixProjectBase_MsiSwixProject_9	id_SwixProjectBase_MsiSwixProject_9_s0	1081.83203125,256	1085.9296875,316	1081.83203125,276 1085.9296875,276	SwixProjectBase	MsiSwixProject
+place-label	edge	id_SwixProjectBase_MsiSwixProject_9	0	0	0	0	0
+route	id_SwixProjectBase_PackageGroupSwixProject_10	root	root
+section	id_SwixProjectBase_PackageGroupSwixProject_10	id_SwixProjectBase_PackageGroupSwixProject_10_s0	1111.04296875,256	1290.375,316	1111.04296875,276 1290.375,276	SwixProjectBase	PackageGroupSwixProject
+place-label	edge	id_SwixProjectBase_PackageGroupSwixProject_10	0	0	0	0	0

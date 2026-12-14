@@ -1,0 +1,130 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source feb07289444d3712
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	online	root
+option	node	online		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	online		nodeSize.minimum	(350, 0)
+option	node	online		spacing.baseValue	24
+option	node	online		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	online		elk.spacing.edgeEdge	20
+option	node	online		spacing.nodeNode	50
+option	node	online		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	online		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	online		elk.layered.mergeEdges	false
+option	node	online		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	online		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	online		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	online		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	online		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	online		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	online	0	On demand, deployed (as the agent's instance identity)	342	19
+node	U	online	152	45
+node	A	online	152	66
+node	T	online	152	66
+node	M	online	191.5625	87
+option	node	M		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	offline	root
+option	node	offline		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	offline		nodeSize.minimum	(264.796875, 0)
+option	node	offline		spacing.baseValue	24
+option	node	offline		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	offline		elk.spacing.edgeEdge	20
+option	node	offline		spacing.nodeNode	50
+option	node	offline		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	offline		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	offline		elk.layered.mergeEdges	false
+option	node	offline		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	offline		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	offline		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	offline		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	offline		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	offline		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	offline	0	Once, from your laptop (signed in as you)	256.796875	19
+node	J	offline	152	45
+node	I	offline	144	127.148681640625
+node	KS	offline	152	87
+node	KB	offline	152	87
+option	node	KB		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_J_I_0	root	J	I
+label	edge	L_J_I_0	0	provision_index.py	115.96875	21
+option	edge-label	L_J_I_0	0	edgeLabels.inline	true
+option	edge-label	L_J_I_0	0	edgeLabels.placement	CENTER
+edge	L_I_KS_0	root	I	KS
+label	edge	L_I_KS_0	0	provision_kb.py	97.28125	21
+option	edge-label	L_I_KS_0	0	edgeLabels.inline	true
+option	edge-label	L_I_KS_0	0	edgeLabels.placement	CENTER
+edge	L_KS_KB_0	root	KS	KB
+label	edge	L_KS_KB_0	0		0	0
+option	edge-label	L_KS_KB_0	0	edgeLabels.inline	true
+option	edge-label	L_KS_KB_0	0	edgeLabels.placement	CENTER
+edge	L_U_A_0	root	U	A
+label	edge	L_U_A_0	0		0	0
+option	edge-label	L_U_A_0	0	edgeLabels.inline	true
+option	edge-label	L_U_A_0	0	edgeLabels.placement	CENTER
+edge	L_A_T_0	root	A	T
+label	edge	L_A_T_0	0	MCP tool call	82.21875	21
+option	edge-label	L_A_T_0	0	edgeLabels.inline	true
+option	edge-label	L_A_T_0	0	edgeLabels.placement	CENTER
+edge	L_T_M_0	root	T	M
+label	edge	L_T_M_0	0	agentic-identity connection	165.78125	21
+option	edge-label	L_T_M_0	0	edgeLabels.inline	true
+option	edge-label	L_T_M_0	0	edgeLabels.placement	CENTER
+edge	L_M_KB_0	root	M	KB
+label	edge	L_M_KB_0	0		0	0
+option	edge-label	L_M_KB_0	0	edgeLabels.inline	true
+option	edge-label	L_M_KB_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2164.8125	278.648681640625
+place	online	root	12	107.648681640625	1063.5625	159
+place-label	node	online	0	360.78125	5	342	19
+place	U	online	24	69	152	45
+place	A	online	200	58.5	152	66
+place	T	online	482.21875	58.5	152	66
+place	M	online	848	48	191.5625	87
+place	offline	root	1135.5625	12	1017.25	223.148681640625
+place-label	node	offline	0	380.2265625	5	256.796875	19
+place	J	offline	24	89.0743408203125	152	45
+place	I	offline	339.96875	48	144	127.148681640625
+place	KS	offline	629.25	68.0743408203125	152	87
+place	KB	offline	841.25	105.86151123046875	152	87
+route	L_J_I_0	root	offline
+section	L_J_I_0	L_J_I_0_s0	176,111.5743408203125	339.96875,111.5743408203125		J	I
+place-label	edge	L_J_I_0	0	200	100.5743408203125	115.96875	21
+route	L_I_KS_0	root	offline
+section	L_I_KS_0	L_I_KS_0_s0	483.96875,111.5743408203125	629.25,111.5743408203125		I	KS
+place-label	edge	L_I_KS_0	0	507.96875	100.5743408203125	97.28125	21
+route	L_KS_KB_0	root	offline
+section	L_KS_KB_0	L_KS_KB_0_s0	781.25,111.5743408203125	841.25,138.46151123046877	811.25,111.5743408203125 811.25,138.46151123046877	KS	KB
+place-label	edge	L_KS_KB_0	0	0	0	0	0
+route	L_U_A_0	root	online
+section	L_U_A_0	L_U_A_0_s0	176,91.5	200,91.5		U	A
+place-label	edge	L_U_A_0	0	0	0	0	0
+route	L_A_T_0	root	online
+section	L_A_T_0	L_A_T_0_s0	352,91.5	482.21875,91.5		A	T
+place-label	edge	L_A_T_0	0	376	80.5	82.21875	21
+route	L_T_M_0	root	online
+section	L_T_M_0	L_T_M_0_s0	634.21875,91.5	848,91.5		T	M
+place-label	edge	L_T_M_0	0	658.21875	80.5	165.78125	21
+route	L_M_KB_0	root	root
+section	L_M_KB_0	L_M_KB_0_s0	1051.5625,199.148681640625	1976.8125,172.26151123046876	1085.5625,199.148681640625 1125.5625,199.148681640625 1946.8125,199.148681640625 1946.8125,172.26151123046876	M	KB
+place-label	edge	L_M_KB_0	0	0	0	0	0

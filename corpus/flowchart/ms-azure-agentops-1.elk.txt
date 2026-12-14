@@ -1,0 +1,61 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source ba2834187294f61e
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	M	root	152	66
+node	R	root	152	87
+node	E	root	152	66
+node	P	root	152	66
+edge	L_M_R_0	root	M	R
+label	edge	L_M_R_0	0		0	0
+option	edge-label	L_M_R_0	0	edgeLabels.inline	true
+option	edge-label	L_M_R_0	0	edgeLabels.placement	CENTER
+edge	L_R_E_0	root	R	E
+label	edge	L_R_E_0	0		0	0
+option	edge-label	L_R_E_0	0	edgeLabels.inline	true
+option	edge-label	L_R_E_0	0	edgeLabels.placement	CENTER
+edge	L_E_P_0	root	E	P
+label	edge	L_E_P_0	0		0	0
+option	edge-label	L_E_P_0	0	edgeLabels.inline	true
+option	edge-label	L_E_P_0	0	edgeLabels.placement	CENTER
+edge	L_P_M_0	root	P	M
+label	edge	L_P_M_0	0		0	0
+option	edge-label	L_P_M_0	0	edgeLabels.inline	true
+option	edge-label	L_P_M_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	752	132.25
+place	M	root	12	54.25000000000001	152	66
+place	R	root	204	12	152	87
+place	E	root	396	22.5	152	66
+place	P	root	588	54.25000000000001	152	66
+route	L_M_R_0	root	root
+section	L_M_R_0	L_M_R_0_s0	164,79.58333333333334	204,55.5	184,79.58333333333334 184,55.5	M	R
+place-label	edge	L_M_R_0	0	0	0	0	0
+route	L_R_E_0	root	root
+section	L_R_E_0	L_R_E_0_s0	356,55.5	396,55.5		R	E
+place-label	edge	L_R_E_0	0	0	0	0	0
+route	L_E_P_0	root	root
+section	L_E_P_0	L_E_P_0_s0	548,55.5	588,79.58333333333334	568,55.5 568,79.58333333333334	E	P
+place-label	edge	L_E_P_0	0	0	0	0	0
+route	L_P_M_0	root	root
+section	L_P_M_0	L_P_M_0_s0	588,94.91666666666667	164,94.91666666666667	568,94.91666666666667 568,119 472,119 280,119 184,119 184,94.91666666666667	P	M
+place-label	edge	L_P_M_0	0	0	0	0	0

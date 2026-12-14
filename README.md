@@ -18,6 +18,10 @@ The package `ReindeerRenderingKernel` targets .NET 10 and is AOT compatible. It 
   graph from them.
 - `tools/Transpile`: the transpiler.
 - `tests/ReindeerRenderingKernel.Tests`: the engine's unit tests and the transpiler's tests.
+- `tests/ReindeerRenderingKernel.Conformance`: the conformance tests, which lay out every recorded graph and compare the
+  result with elkjs's, stage by stage and whole.
+- `corpus`: the recordings of each graph mermaid.js gave elkjs and the layout elkjs returned, which
+  [corpus/README.md](corpus/README.md) describes.
 
 `dotnet test ReindeerRenderingKernel.slnx` builds and runs the tests. The transpiler's tests run the TypeScript, Dart
 and Java it writes when `node` 22.6 or later, the Dart SDK and a JDK are installed, and skip a target whose tools are
@@ -28,7 +32,8 @@ missing.
 `EPL-2.0 OR GPL-3.0-or-later`, ELK's licence: the Eclipse Public License 2.0, with GPL-3.0 as a secondary licence.
 [LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md) are ELK's. The files of `src/ReindeerRenderingKernel/Common` and
 `tools/Transpile` are MIT, as their SPDX headers say, under [LICENSE-MIT.md](LICENSE-MIT.md). The package holds all
-three.
+three. The diagrams the recordings in `corpus` are made from are under the licences
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) names.
 
 The engine was written in [SplashTheMusical](https://github.com/ipjohnson/SplashTheMusical), and this repository keeps
 its history.

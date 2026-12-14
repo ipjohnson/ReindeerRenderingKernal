@@ -1,0 +1,132 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 675c167f0c528e04
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	root_start	root	14	14
+node	LoggedIn	root	136	37
+node	NewAccount	root	136	37
+node	AccountDetails	root	136	37
+node	Household	root	136	37
+node	RemovalConfirmation	root	150.609375	37
+node	HouseholdCreation	root	136	37
+node	root_end	root	14.013293266296387	14
+edge	edge0	root	root_start	LoggedIn
+label	edge	edge0	0	Login	34.265625	21
+option	edge-label	edge0	0	edgeLabels.inline	true
+option	edge-label	edge0	0	edgeLabels.placement	CENTER
+edge	edge1	root	root_start	NewAccount
+label	edge	edge1	0	Create New Account	127.625	21
+option	edge-label	edge1	0	edgeLabels.inline	true
+option	edge-label	edge1	0	edgeLabels.placement	CENTER
+edge	edge2	root	NewAccount	LoggedIn
+label	edge	edge2	0		0	0
+option	edge-label	edge2	0	edgeLabels.inline	true
+option	edge-label	edge2	0	edgeLabels.placement	CENTER
+edge	edge3	root	LoggedIn	AccountDetails
+label	edge	edge3	0	Edit Account	77.828125	21
+option	edge-label	edge3	0	edgeLabels.inline	true
+option	edge-label	edge3	0	edgeLabels.placement	CENTER
+edge	edge4	root	AccountDetails	LoggedIn
+label	edge	edge4	0	Back	31.125	21
+option	edge-label	edge4	0	edgeLabels.inline	true
+option	edge-label	edge4	0	edgeLabels.placement	CENTER
+edge	edge5	root	LoggedIn	Household
+label	edge	edge5	0	View Households	107.921875	21
+option	edge-label	edge5	0	edgeLabels.inline	true
+option	edge-label	edge5	0	edgeLabels.placement	CENTER
+edge	edge6	root	LoggedIn	Household
+label	edge	edge6	0	Join New Household	128.40625	21
+option	edge-label	edge6	0	edgeLabels.inline	true
+option	edge-label	edge6	0	edgeLabels.placement	CENTER
+edge	edge7	root	LoggedIn	RemovalConfirmation
+label	edge	edge7	0	Remove Household	122.96875	21
+option	edge-label	edge7	0	edgeLabels.inline	true
+option	edge-label	edge7	0	edgeLabels.placement	CENTER
+edge	edge8	root	RemovalConfirmation	LoggedIn
+label	edge	edge8	0	Household Removed	130.75	21
+option	edge-label	edge8	0	edgeLabels.inline	true
+option	edge-label	edge8	0	edgeLabels.placement	CENTER
+edge	edge9	root	Household	LoggedIn
+label	edge	edge9	0	Back To Account	103.25	21
+option	edge-label	edge9	0	edgeLabels.inline	true
+option	edge-label	edge9	0	edgeLabels.placement	CENTER
+edge	edge10	root	LoggedIn	HouseholdCreation
+label	edge	edge10	0	Create Household	112.859375	21
+option	edge-label	edge10	0	edgeLabels.inline	true
+option	edge-label	edge10	0	edgeLabels.placement	CENTER
+edge	edge11	root	HouseholdCreation	Household
+label	edge	edge11	0	Creation Sucessful	117.515625	21
+option	edge-label	edge11	0	edgeLabels.inline	true
+option	edge-label	edge11	0	edgeLabels.placement	CENTER
+edge	edge12	root	LoggedIn	root_end
+label	edge	edge12	0	Log Out	49.828125	21
+option	edge-label	edge12	0	edgeLabels.inline	true
+option	edge-label	edge12	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1091.8255208333335	649
+place	root_start	root	517.7421875000001	12	14	14
+place	LoggedIn	root	456.7421875	224	136	37
+place	NewAccount	root	507.1250000000001	147	136	37
+place	AccountDetails	root	12.361458333333303	442	136	37
+place	Household	root	380.7364583333333	600	136	37
+place	RemovalConfirmation	root	628.5125	442	150.609375	37
+place	HouseholdCreation	root	868.9973958333335	442	136	37
+place	root_end	root	1044.9973958333335	442	14.013293266296387	14
+route	edge0	root	root
+section	edge0	edge0_s0	525.7421875000001,26	505.40885416666663,224	525.7421875000001,66 474.3593750000001,66 474.3593750000001,165.5 474.3593750000001,204 505.40885416666663,204	root_start	LoggedIn
+place-label	edge	edge0	0	456.8593750000001	86	34.265625	21
+route	edge1	root	root
+section	edge1	edge1_s0	523.7421875000001,26	575.1250000000001,147	523.7421875000001,46 575.1250000000001,46	root_start	NewAccount
+place-label	edge	edge1	0	511.1250000000001	86	127.625	21
+route	edge2	root	root
+section	edge2	edge2_s0	575.1250000000001,184	544.0755208333334,224	575.1250000000001,204 544.0755208333334,204	NewAccount	LoggedIn
+place-label	edge	edge2	0	0	0	0	0
+route	edge3	root	root
+section	edge3	edge3_s0	478.3421875,261	61.02812499999993,442	478.3421875,281 51,281 51,422 61.02812499999993,422	LoggedIn	AccountDetails
+place-label	edge	edge3	0	12	381	77.828125	21
+route	edge4	root	root
+section	edge4	edge4_s0	99.69479166666667,442	489.94218750000005,261	99.69479166666667,422 125.828125,422 125.828125,301 489.94218750000005,301	AccountDetails	LoggedIn
+place-label	edge	edge4	0	109.828125	381	31.125	21
+route	edge5	root	root
+section	edge5	edge5_s0	501.54218749999995,261	413.93645833333335,600	501.54218749999995,321 242.3614583333333,321 242.3614583333333,391.5 242.3614583333333,529.5 242.3614583333333,580 413.93645833333335,580	LoggedIn	Household
+place-label	edge	edge5	0	188.3614583333333	450	107.921875	21
+route	edge6	root	root
+section	edge6	edge6_s0	513.1421875,261	437.1364583333333,600	513.1421875,341 380.7833333333333,341 380.7833333333333,391.5 380.7833333333333,529.5 380.7833333333333,560 437.1364583333333,560	LoggedIn	Household
+place-label	edge	edge6	0	316.2833333333333	450	128.40625	21
+route	edge7	root	root
+section	edge7	edge7_s0	536.3421875,261	682.0489583333333,442	536.3421875,341 638.3854166666667,341 638.3854166666667,422 682.0489583333333,422	LoggedIn	RemovalConfirmation
+place-label	edge	edge7	0	576.8854166666667	381	122.96875	21
+route	edge8	root	root
+section	edge8	edge8_s0	725.5854166666667,442	547.9421875,261	725.5854166666667,422 785.3541666666667,422 785.3541666666667,321 547.9421875,321	RemovalConfirmation	LoggedIn
+place-label	edge	edge8	0	719.8541666666667	381	130.75	21
+route	edge9	root	root
+section	edge9	edge9_s0	460.3364583333333,600	524.7421875,261	460.3364583333333,560 516.6895833333333,560 516.6895833333333,529.5 516.6895833333333,391.5 516.6895833333333,361 524.7421875,361	Household	LoggedIn
+place-label	edge	edge9	0	464.6895833333333	450	103.25	21
+route	edge10	root	root
+section	edge10	edge10_s0	559.5421875,261	936.9973958333335,442	559.5421875,301 936.9973958333335,301	LoggedIn	HouseholdCreation
+place-label	edge	edge10	0	880.4973958333335	381	112.859375	21
+route	edge11	root	root
+section	edge11	edge11_s0	936.9973958333335,479	483.53645833333326,600	936.9973958333335,580 483.53645833333326,580	HouseholdCreation	Household
+place-label	edge	edge11	0	877.9973958333335	519	117.515625	21
+route	edge12	root	root
+section	edge12	edge12_s0	571.1421875,261	1054.9973958333335,442	571.1421875,281 1054.9973958333335,281	LoggedIn	root_end
+place-label	edge	edge12	0	1029.9973958333335	381	49.828125	21

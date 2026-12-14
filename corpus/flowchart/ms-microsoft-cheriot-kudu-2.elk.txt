@@ -1,0 +1,97 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source a0da6b58291f3e71
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	Q	root	152	66
+node	E	root	152	66
+node	SA	root	152	66
+node	ELF	root	152	66
+node	K	root	152	87
+node	RV	root	152	45
+node	CMP	root	192	192
+node	COV	root	144	85.14869689941406
+edge	L_Q_E_0	root	Q	E
+label	edge	L_Q_E_0	0		0	0
+option	edge-label	L_Q_E_0	0	edgeLabels.inline	true
+option	edge-label	L_Q_E_0	0	edgeLabels.placement	CENTER
+edge	L_E_SA_0	root	E	SA
+label	edge	L_E_SA_0	0		0	0
+option	edge-label	L_E_SA_0	0	edgeLabels.inline	true
+option	edge-label	L_E_SA_0	0	edgeLabels.placement	CENTER
+edge	L_SA_ELF_0	root	SA	ELF
+label	edge	L_SA_ELF_0	0		0	0
+option	edge-label	L_SA_ELF_0	0	edgeLabels.inline	true
+option	edge-label	L_SA_ELF_0	0	edgeLabels.placement	CENTER
+edge	L_ELF_K_0	root	ELF	K
+label	edge	L_ELF_K_0	0		0	0
+option	edge-label	L_ELF_K_0	0	edgeLabels.inline	true
+option	edge-label	L_ELF_K_0	0	edgeLabels.placement	CENTER
+edge	L_K_RV_0	root	K	RV
+label	edge	L_K_RV_0	0		0	0
+option	edge-label	L_K_RV_0	0	edgeLabels.inline	true
+option	edge-label	L_K_RV_0	0	edgeLabels.placement	CENTER
+edge	L_RV_CMP_0	root	RV	CMP
+label	edge	L_RV_CMP_0	0		0	0
+option	edge-label	L_RV_CMP_0	0	edgeLabels.inline	true
+option	edge-label	L_RV_CMP_0	0	edgeLabels.placement	CENTER
+edge	L_ELF_CMP_0	root	ELF	CMP
+label	edge	L_ELF_CMP_0	0		0	0
+option	edge-label	L_ELF_CMP_0	0	edgeLabels.inline	true
+option	edge-label	L_ELF_CMP_0	0	edgeLabels.placement	CENTER
+edge	L_K_COV_0	root	K	COV
+label	edge	L_K_COV_0	0		0	0
+option	edge-label	L_K_COV_0	0	edgeLabels.inline	true
+option	edge-label	L_K_COV_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	1368	226.32434844970703
+place	Q	root	12	90.90768178304037	152	66
+place	E	root	204	90.90768178304037	152	66
+place	SA	root	396	90.90768178304037	152	66
+place	ELF	root	588	90.90768178304037	152	66
+place	K	root	780	43.53717422485352	152	87
+place	RV	root	972	12	152	45
+place	CMP	root	1164	22.324348449707017	192	192
+place	COV	root	972	97	144	85.14869689941406
+route	L_Q_E_0	root	root
+section	L_Q_E_0	L_Q_E_0_s0	164,123.90768178304037	204,123.90768178304037		Q	E
+place-label	edge	L_Q_E_0	0	0	0	0	0
+route	L_E_SA_0	root	root
+section	L_E_SA_0	L_E_SA_0_s0	356,123.90768178304037	396,123.90768178304037		E	SA
+place-label	edge	L_E_SA_0	0	0	0	0	0
+route	L_SA_ELF_0	root	root
+section	L_SA_ELF_0	L_SA_ELF_0_s0	548,123.90768178304037	588,123.90768178304037		SA	ELF
+place-label	edge	L_SA_ELF_0	0	0	0	0	0
+route	L_ELF_K_0	root	root
+section	L_ELF_K_0	L_ELF_K_0_s0	740,116.2410151163737	780,87.03717422485352	760,116.2410151163737 760,87.03717422485352	ELF	K
+place-label	edge	L_ELF_K_0	0	0	0	0	0
+route	L_K_RV_0	root	root
+section	L_K_RV_0	L_K_RV_0_s0	932,75.87050755818686	972,34.5	952,75.87050755818686 952,34.5	K	RV
+place-label	edge	L_K_RV_0	0	0	0	0	0
+route	L_RV_CMP_0	root	root
+section	L_RV_CMP_0	L_RV_CMP_0_s0	1124,34.5	1164,89.65768178304036	1144,34.5 1144,89.65768178304036	RV	CMP
+place-label	edge	L_RV_CMP_0	0	0	0	0	0
+route	L_ELF_CMP_0	root	root
+section	L_ELF_CMP_0	L_ELF_CMP_0_s0	740,131.57434844970703	1164,146.99101511637372	760,131.57434844970703 760,202.14869689941406 856,202.14869689941406 1048,202.14869689941406 1144,202.14869689941406 1144,146.99101511637372	ELF	CMP
+place-label	edge	L_ELF_CMP_0	0	0	0	0	0
+route	L_K_COV_0	root	root
+section	L_K_COV_0	L_K_COV_0_s0	932,98.20384089152017	972,139.57434844970703	952,98.20384089152017 952,139.57434844970703	K	COV
+place-label	edge	L_K_COV_0	0	0	0	0	0

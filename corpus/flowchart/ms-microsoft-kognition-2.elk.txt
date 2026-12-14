@@ -1,0 +1,52 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source de3e8f4065ad8586
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	researcher	root	152	45
+node	writer	root	152	45
+node	reviewer	root	152	45
+edge	L_researcher_writer_0	root	researcher	writer
+label	edge	L_researcher_writer_0	0		0	0
+option	edge-label	L_researcher_writer_0	0	edgeLabels.inline	true
+option	edge-label	L_researcher_writer_0	0	edgeLabels.placement	CENTER
+edge	L_writer_reviewer_0	root	writer	reviewer
+label	edge	L_writer_reviewer_0	0		0	0
+option	edge-label	L_writer_reviewer_0	0	edgeLabels.inline	true
+option	edge-label	L_writer_reviewer_0	0	edgeLabels.placement	CENTER
+edge	L_reviewer_writer_0	root	reviewer	writer
+label	edge	L_reviewer_writer_0	0	conditional: revision needed	173.578125	21
+option	edge-label	L_reviewer_writer_0	0	edgeLabels.inline	true
+option	edge-label	L_reviewer_writer_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	773.578125	73.5
+place	researcher	root	12	12	152	45
+place	writer	root	204	12	152	45
+place	reviewer	root	609.578125	12	152	45
+route	L_researcher_writer_0	root	root
+section	L_researcher_writer_0	L_researcher_writer_0_s0	164,34.5	204,34.5		researcher	writer
+place-label	edge	L_researcher_writer_0	0	0	0	0	0
+route	L_writer_reviewer_0	root	root
+section	L_writer_reviewer_0	L_writer_reviewer_0_s0	356,30.333333333333336	609.578125,30.333333333333336	376,30.333333333333336 376,18.500000000000004 482.7890625,18.500000000000004 589.578125,18.500000000000004 589.578125,30.333333333333336	writer	reviewer
+place-label	edge	L_writer_reviewer_0	0	0	0	0	0
+route	L_reviewer_writer_0	root	root
+section	L_reviewer_writer_0	L_reviewer_writer_0_s0	609.578125,38.66666666666667	356,38.66666666666667	589.578125,38.66666666666667 589.578125,50.50000000000001 376,50.50000000000001 376,38.66666666666667	reviewer	writer
+place-label	edge	L_reviewer_writer_0	0	396	39.5	173.578125	21

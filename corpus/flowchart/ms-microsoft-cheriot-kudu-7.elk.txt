@@ -1,0 +1,151 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 00b8854b81bab79d
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	RIGHT
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	ISS	root	152	45
+node	DEC	root	152	87
+node	CX	root	152	66
+node	IF	root	152	66
+node	LSU	root	152	45
+node	MEM	root	144	85.14869689941406
+node	CSR	root	144	85.14869689941406
+node	WB	root	152	45
+node	CMT	root	152	45
+node	WAW	root	152	45
+node	DC	root	152	45
+node	TRVK	root	152	45
+node	TS	root	144	85.14869689941406
+node	RF	root	144	85.14869689941406
+edge	L_ISS_DEC_0	root	ISS	DEC
+label	edge	L_ISS_DEC_0	0	IR slot A or B	80.9375	21
+option	edge-label	L_ISS_DEC_0	0	edgeLabels.inline	true
+option	edge-label	L_ISS_DEC_0	0	edgeLabels.placement	CENTER
+edge	L_CX_DEC_0	root	CX	DEC
+label	edge	L_CX_DEC_0	0		0	0
+option	edge-label	L_CX_DEC_0	0	edgeLabels.inline	true
+option	edge-label	L_CX_DEC_0	0	edgeLabels.placement	CENTER
+edge	L_DEC_IF_0	root	DEC	IF
+label	edge	L_DEC_IF_0	0		0	0
+option	edge-label	L_DEC_IF_0	0	edgeLabels.inline	true
+option	edge-label	L_DEC_IF_0	0	edgeLabels.placement	CENTER
+edge	L_IF_LSU_0	root	IF	LSU
+label	edge	L_IF_LSU_0	0		0	0
+option	edge-label	L_IF_LSU_0	0	edgeLabels.inline	true
+option	edge-label	L_IF_LSU_0	0	edgeLabels.placement	CENTER
+edge	L_LSU_MEM_0	root	LSU	MEM
+label	edge	L_LSU_MEM_0	0	data bus	53.71875	21
+option	edge-label	L_LSU_MEM_0	0	edgeLabels.inline	true
+option	edge-label	L_LSU_MEM_0	0	edgeLabels.placement	CENTER
+edge	L_LSU_CSR_0	root	LSU	CSR
+label	edge	L_LSU_CSR_0	0	CSR port	57.578125	21
+option	edge-label	L_LSU_CSR_0	0	edgeLabels.inline	true
+option	edge-label	L_LSU_CSR_0	0	edgeLabels.placement	CENTER
+edge	L_LSU_WB_0	root	LSU	WB
+label	edge	L_LSU_WB_0	0		0	0
+option	edge-label	L_LSU_WB_0	0	edgeLabels.inline	true
+option	edge-label	L_LSU_WB_0	0	edgeLabels.placement	CENTER
+edge	L_WB_CMT_0	root	WB	CMT
+label	edge	L_WB_CMT_0	0		0	0
+option	edge-label	L_WB_CMT_0	0	edgeLabels.inline	true
+option	edge-label	L_WB_CMT_0	0	edgeLabels.placement	CENTER
+edge	L_WAW_CMT_0	root	WAW	CMT
+label	edge	L_WAW_CMT_0	0	wrsv	28.78125	21
+option	edge-label	L_WAW_CMT_0	0	edgeLabels.inline	true
+option	edge-label	L_WAW_CMT_0	0	edgeLabels.placement	CENTER
+edge	L_DC_LSU_0	root	DC	LSU
+label	edge	L_DC_LSU_0	0	snoops requests and responses	198.46875	21
+option	edge-label	L_DC_LSU_0	0	edgeLabels.inline	true
+option	edge-label	L_DC_LSU_0	0	edgeLabels.placement	CENTER
+edge	L_DC_ISS_0	root	DC	ISS
+label	edge	L_DC_ISS_0	0	forwarding	65.375	21
+option	edge-label	L_DC_ISS_0	0	edgeLabels.inline	true
+option	edge-label	L_DC_ISS_0	0	edgeLabels.placement	CENTER
+edge	L_CMT_TRVK_0	root	CMT	TRVK
+label	edge	L_CMT_TRVK_0	0	committed capability loads	164.1875	21
+option	edge-label	L_CMT_TRVK_0	0	edgeLabels.inline	true
+option	edge-label	L_CMT_TRVK_0	0	edgeLabels.placement	CENTER
+edge	L_TRVK_TS_0	root	TRVK	TS
+label	edge	L_TRVK_TS_0	0	TSMAP port	76	21
+option	edge-label	L_TRVK_TS_0	0	edgeLabels.inline	true
+option	edge-label	L_TRVK_TS_0	0	edgeLabels.placement	CENTER
+edge	L_TRVK_RF_0	root	TRVK	RF
+label	edge	L_TRVK_RF_0	0	clear tag	53.703125	21
+option	edge-label	L_TRVK_RF_0	0	edgeLabels.inline	true
+option	edge-label	L_TRVK_RF_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	2368.03125	420.82558314005536
+place	ISS	root	309.375	119.55637868245441	152	45
+place	DEC	root	739.84375	168.4730453491211	152	87
+place	CX	root	547.84375	193.0563786824544	152	66
+place	IF	root	931.84375	178.9730453491211	152	66
+place	LSU	root	1123.84375	157.2230453491211	152	45
+place	MEM	root	1507.84375	12	144	85.14869689941406
+place	CSR	root	1507.84375	137.14869689941406	144	85.14869689941406
+place	WB	root	1315.84375	244.4268862406413	152	45
+place	CMT	root	1507.84375	281.1768862406413	152	45
+place	WAW	root	1123.84375	317.9268862406413	152	45
+place	DC	root	12	115.38971201578772	152	45
+place	TRVK	root	1904.03125	281.1768862406413	152	45
+place	TS	root	2212.03125	198.52818934122723	144	85.14869689941406
+place	RF	root	2212.03125	323.6768862406413	144	85.14869689941406
+route	L_ISS_DEC_0	root	root
+section	L_ISS_DEC_0	L_ISS_DEC_0_s0	461.375,142.0563786824544	739.84375,200.80637868245444	719.84375,142.0563786824544 719.84375,200.80637868245444	ISS	DEC
+place-label	edge	L_ISS_DEC_0	0	560.140625	131.0563786824544	80.9375	21
+route	L_CX_DEC_0	root	root
+section	L_CX_DEC_0	L_CX_DEC_0_s0	699.84375,226.0563786824544	739.84375,223.13971201578778	719.84375,226.0563786824544 719.84375,223.13971201578778	CX	DEC
+place-label	edge	L_CX_DEC_0	0	0	0	0	0
+route	L_DEC_IF_0	root	root
+section	L_DEC_IF_0	L_DEC_IF_0_s0	891.84375,211.9730453491211	931.84375,211.9730453491211		DEC	IF
+place-label	edge	L_DEC_IF_0	0	0	0	0	0
+route	L_IF_LSU_0	root	root
+section	L_IF_LSU_0	L_IF_LSU_0_s0	1083.84375,211.9730453491211	1123.84375,183.88971201578778	1103.84375,211.9730453491211 1103.84375,183.88971201578778	IF	LSU
+place-label	edge	L_IF_LSU_0	0	0	0	0	0
+route	L_LSU_MEM_0	root	root
+section	L_LSU_MEM_0	L_LSU_MEM_0_s0	1275.84375,173.4730453491211	1507.84375,54.57434844970703	1295.84375,173.4730453491211 1295.84375,54.57434844970703	LSU	MEM
+place-label	edge	L_LSU_MEM_0	0	1364.984375	43.57434844970703	53.71875	21
+route	L_LSU_CSR_0	root	root
+section	L_LSU_CSR_0	L_LSU_CSR_0_s0	1275.84375,179.7230453491211	1507.84375,179.7230453491211		LSU	CSR
+place-label	edge	L_LSU_CSR_0	0	1363.0546875	168.7230453491211	57.578125	21
+route	L_LSU_WB_0	root	root
+section	L_LSU_WB_0	L_LSU_WB_0_s0	1275.84375,185.9730453491211	1315.84375,266.9268862406413	1295.84375,185.9730453491211 1295.84375,266.9268862406413	LSU	WB
+place-label	edge	L_LSU_WB_0	0	0	0	0	0
+route	L_WB_CMT_0	root	root
+section	L_WB_CMT_0	L_WB_CMT_0_s0	1467.84375,266.9268862406413	1507.84375,299.5102195739746	1487.84375,266.9268862406413 1487.84375,299.5102195739746	WB	CMT
+place-label	edge	L_WB_CMT_0	0	0	0	0	0
+route	L_WAW_CMT_0	root	root
+section	L_WAW_CMT_0	L_WAW_CMT_0_s0	1275.84375,340.4268862406413	1507.84375,307.8435529073079	1487.84375,340.4268862406413 1487.84375,307.8435529073079	WAW	CMT
+place-label	edge	L_WAW_CMT_0	0	1377.453125	329.4268862406413	28.78125	21
+route	L_DC_LSU_0	root	root
+section	L_DC_LSU_0	L_DC_LSU_0_s0	164,133.72304534912107	1123.84375,175.55637868245444	184,133.72304534912107 184,98.55637868245441 236.6875,98.55637868245441 385.375,98.55637868245441 815.84375,98.55637868245441 1007.84375,98.55637868245441 1103.84375,98.55637868245441 1103.84375,175.55637868245444	DC	LSU
+place-label	edge	L_DC_LSU_0	0	501.375	87.55637868245441	198.46875	21
+route	L_DC_ISS_0	root	root
+section	L_DC_ISS_0	L_DC_ISS_0_s0	164,142.0563786824544	309.375,142.0563786824544		DC	ISS
+place-label	edge	L_DC_ISS_0	0	204	131.0563786824544	65.375	21
+route	L_CMT_TRVK_0	root	root
+section	L_CMT_TRVK_0	L_CMT_TRVK_0_s0	1659.84375,303.6768862406413	1904.03125,303.6768862406413		CMT	TRVK
+place-label	edge	L_CMT_TRVK_0	0	1699.84375	292.6768862406413	164.1875	21
+route	L_TRVK_TS_0	root	root
+section	L_TRVK_TS_0	L_TRVK_TS_0_s0	2056.03125,299.5102195739746	2212.03125,241.10253779093426	2076.03125,299.5102195739746 2076.03125,241.10253779093426	TRVK	TS
+place-label	edge	L_TRVK_TS_0	0	2096.03125	230.10253779093426	76	21
+route	L_TRVK_RF_0	root	root
+section	L_TRVK_RF_0	L_TRVK_RF_0_s0	2056.03125,307.8435529073079	2212.03125,366.2512346903483	2076.03125,307.8435529073079 2076.03125,366.2512346903483	TRVK	RF
+place-label	edge	L_TRVK_RF_0	0	2107.1796875	355.2512346903483	53.703125	21

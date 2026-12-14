@@ -1,0 +1,135 @@
+# mermaid.js ELK layouts. Refresh with: mise run oracle
+# mermaid 12.3.0
+# source 17ec9e665ef1ebef
+layout	1
+node	root
+option	node	root		elk.hierarchyHandling	INCLUDE_CHILDREN
+option	node	root		elk.algorithm	elk.layered
+option	node	root		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	root		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	root		elk.layered.mergeEdges	false
+option	node	root		elk.direction	DOWN
+option	node	root		spacing.baseValue	40
+option	node	root		elk.layered.crossingMinimization.forceNodeModelOrder	false
+option	node	root		elk.layered.considerModelOrder.strategy	NODES_AND_EDGES
+option	node	root		elk.layered.unnecessaryBendpoints	true
+option	node	root		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	root		elk.layered.layering.strategy	NETWORK_SIMPLEX
+option	node	root		elk.layered.layering.coffmanGraham.layerBound	4
+option	node	root		elk.layered.wrapping.multiEdge.improveCuts	true
+option	node	root		elk.layered.wrapping.multiEdge.improveWrappedEdges	true
+option	node	root		elk.layered.edgeRouting.selfLoopDistribution	EQUALLY
+option	node	root		elk.layered.mergeHierarchyEdges	true
+option	node	root		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+node	APIM	root
+option	node	APIM		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	APIM		nodeSize.minimum	(155.875, 0)
+option	node	APIM		spacing.baseValue	24
+option	node	APIM		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	APIM		elk.spacing.edgeEdge	20
+option	node	APIM		spacing.nodeNode	50
+option	node	APIM		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	APIM		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	APIM		elk.layered.mergeEdges	false
+option	node	APIM		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	APIM		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	APIM		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	APIM		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	APIM		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	APIM		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	APIM	0	Azure API Management	147.875	19
+node	AUTH	APIM	152	108
+option	node	AUTH		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	POLICY	APIM	152	108
+option	node	POLICY		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	AGW	root
+option	node	AGW		nodeSize.constraints	[MINIMUM_SIZE, NODE_LABELS]
+option	node	AGW		nodeSize.minimum	(202, 0)
+option	node	AGW		spacing.baseValue	24
+option	node	AGW		elk.layered.spacing.edgeNodeBetweenLayers	30
+option	node	AGW		elk.spacing.edgeEdge	20
+option	node	AGW		spacing.nodeNode	50
+option	node	AGW		elk.padding	[top=24,left=24,bottom=24,right=24]
+option	node	AGW		nodeLabels.placement	[H_CENTER V_TOP, INSIDE]
+option	node	AGW		elk.layered.mergeEdges	false
+option	node	AGW		elk.layered.nodePlacement.bk.fixedAlignment	BALANCED
+option	node	AGW		elk.layered.nodePlacement.strategy	BRANDES_KOEPF
+option	node	AGW		elk.layered.cycleBreaking.strategy	DEPTH_FIRST
+option	node	AGW		elk.layered.nodePlacement.networkSimplex.nodeFlexibility	PORT_POSITION
+option	node	AGW		elk.spacing.portsSurrounding	[top=12,left=12,bottom=12,right=12]
+option	node	AGW		elk.hierarchyHandling	INCLUDE_CHILDREN
+label	node	AGW	0	Application Gateway (WAF_v2)	194	19
+node	TLS	AGW	152	66
+option	node	TLS		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	WAF	AGW	152	45
+node	HEADER	AGW	152	66
+option	node	HEADER		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	CLIENT	root	152	108
+option	node	CLIENT		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	FOUNDRY	root	152	66
+option	node	FOUNDRY		elk.hierarchyHandling	INCLUDE_CHILDREN
+node	DIRECT	root	152	87
+option	node	DIRECT		elk.hierarchyHandling	INCLUDE_CHILDREN
+edge	L_CLIENT_TLS_0	root	CLIENT	TLS
+label	edge	L_CLIENT_TLS_0	0	HTTPS	45.890625	21
+option	edge-label	L_CLIENT_TLS_0	0	edgeLabels.inline	true
+option	edge-label	L_CLIENT_TLS_0	0	edgeLabels.placement	CENTER
+edge	L_TLS_WAF_0	root	TLS	WAF
+label	edge	L_TLS_WAF_0	0		0	0
+option	edge-label	L_TLS_WAF_0	0	edgeLabels.inline	true
+option	edge-label	L_TLS_WAF_0	0	edgeLabels.placement	CENTER
+edge	L_WAF_HEADER_0	root	WAF	HEADER
+label	edge	L_WAF_HEADER_0	0		0	0
+option	edge-label	L_WAF_HEADER_0	0	edgeLabels.inline	true
+option	edge-label	L_WAF_HEADER_0	0	edgeLabels.placement	CENTER
+edge	L_HEADER_AUTH_0	root	HEADER	AUTH
+label	edge	L_HEADER_AUTH_0	0	HTTPS	45.890625	21
+option	edge-label	L_HEADER_AUTH_0	0	edgeLabels.inline	true
+option	edge-label	L_HEADER_AUTH_0	0	edgeLabels.placement	CENTER
+edge	L_AUTH_POLICY_0	root	AUTH	POLICY
+label	edge	L_AUTH_POLICY_0	0		0	0
+option	edge-label	L_AUTH_POLICY_0	0	edgeLabels.inline	true
+option	edge-label	L_AUTH_POLICY_0	0	edgeLabels.placement	CENTER
+edge	L_POLICY_FOUNDRY_0	root	POLICY	FOUNDRY
+label	edge	L_POLICY_FOUNDRY_0	0	HTTPS + managed identity token	200	42
+option	edge-label	L_POLICY_FOUNDRY_0	0	edgeLabels.inline	true
+option	edge-label	L_POLICY_FOUNDRY_0	0	edgeLabels.placement	CENTER
+edge	L_DIRECT_AUTH_0	root	DIRECT	AUTH
+label	edge	L_DIRECT_AUTH_0	0	403 without valid gateway secret	200	42
+option	edge-label	L_DIRECT_AUTH_0	0	edgeLabels.inline	true
+option	edge-label	L_DIRECT_AUTH_0	0	edgeLabels.placement	CENTER
+result
+place	root		0	0	440	1192
+place	APIM	root	120.00000000000003	670	200	312
+place-label	node	APIM	0	26.0625	5	147.875	19
+place	AUTH	APIM	24	48	152	108
+place	POLICY	APIM	24	180	152	108
+place	AGW	root	12	231	200	297
+place-label	node	AGW	0	3	5	194	19
+place	TLS	AGW	24	48	152	66
+place	WAF	AGW	24	138	152	45
+place	HEADER	AGW	24	207	152	66
+place	CLIENT	root	35.99999999999998	12	152	108
+place	FOUNDRY	root	144	1114	152	66
+place	DIRECT	root	252	441	152	87
+route	L_CLIENT_TLS_0	root	root
+section	L_CLIENT_TLS_0	L_CLIENT_TLS_0_s0	111.99999999999997,120	111.99999999999999,279	111.99999999999999,221	CLIENT	TLS
+place-label	edge	L_CLIENT_TLS_0	0	88.99999999999999	160	45.890625	21
+route	L_TLS_WAF_0	root	AGW
+section	L_TLS_WAF_0	L_TLS_WAF_0_s0	99.99999999999999,114	99.99999999999999,138		TLS	WAF
+place-label	edge	L_TLS_WAF_0	0	0	0	0	0
+route	L_WAF_HEADER_0	root	AGW
+section	L_WAF_HEADER_0	L_WAF_HEADER_0_s0	99.99999999999999,183	99.99999999999999,207		WAF	HEADER
+place-label	edge	L_WAF_HEADER_0	0	0	0	0	0
+route	L_HEADER_AUTH_0	root	root
+section	L_HEADER_AUTH_0	L_HEADER_AUTH_0_s0	111.99999999999999,504	198.26666666666668,718	111.99999999999999,538 111.99999999999999,640 198.26666666666668,640 198.26666666666668,660	HEADER	AUTH
+place-label	edge	L_HEADER_AUTH_0	0	88.99999999999999	588.5	45.890625	21
+route	L_AUTH_POLICY_0	root	APIM
+section	L_AUTH_POLICY_0	L_AUTH_POLICY_0_s0	99.99999999999999,156	99.99999999999999,180		AUTH	POLICY
+place-label	edge	L_AUTH_POLICY_0	0	0	0	0	0
+route	L_POLICY_FOUNDRY_0	root	root
+section	L_POLICY_FOUNDRY_0	L_POLICY_FOUNDRY_0_s0	220,958	220,1114	220,992	POLICY	FOUNDRY
+place-label	edge	L_POLICY_FOUNDRY_0	0	120	1032	200	42
+route	L_DIRECT_AUTH_0	root	root
+section	L_DIRECT_AUTH_0	L_DIRECT_AUTH_0_s0	328,528	241.73333333333335,718	328,640 241.73333333333335,640 241.73333333333335,660	DIRECT	AUTH
+place-label	edge	L_DIRECT_AUTH_0	0	228	578	200	42
