@@ -28,6 +28,9 @@ with its key named. The TypeScript and Dart that `tools/Transpile` writes have t
 - `tools/packages/pack.sh`: builds the NuGet, npm and pub packages into `.artifacts/packages`, each with the `Version` of
   `src/ReindeerRenderingKernel`. It installs each from its file into a scratch project, lays out a recording of `corpus`
   with it, and fails when a package misses a file, states another licence or gives a number other than C#'s.
+- `.github/workflows/release.yml`: on a tag `v<version>`, runs `tools/packages/pack.sh` and publishes the three packages
+  to nuget.org, npm and pub.dev with each registry's trusted publishing. It fails before it publishes anything when the
+  tag is not `v` and the `Version` of `src/ReindeerRenderingKernel`, or when the tag's commit is not on `main`.
 - `tests/ReindeerRenderingKernel.Tests`: the engine's unit tests and the transpiler's tests.
 - `tests/ReindeerRenderingKernel.Conformance`: the conformance tests, which lay out every recorded graph and compare the
   result with elkjs's, stage by stage and whole.
