@@ -12,10 +12,14 @@ internal sealed class TypeScriptEmitter : Emitter
 
 	private const string Written = "// Written by tools/Transpile from C#. Do not edit.";
 
-	/// <summary>A unit's module, <c>ts/&lt;unit&gt;.ts</c>, which exports each type from its file <c>ts/&lt;unit&gt;/&lt;type&gt;.ts</c>.</summary>
-	public static string Index(LoweredUnit unit) => string.Join('\n', [
+	/// <summary>
+	/// A unit's module, <c>ts/&lt;unit&gt;.ts</c>, which exports each type from its file <c>ts/&lt;unit&gt;/&lt;type&gt;.ts</c>
+	/// and everything each hand-written file of <paramref name="platform"/> exports.
+	/// </summary>
+	public static string Index(LoweredUnit unit, IEnumerable<string> platform) => string.Join('\n', [
 		Written,
 		.. unit.Files().Select(file => $"export {(file.Delegates.Count > 0 ? "type " : "")}{{ {file.Identifier} }} from './{unit.Unit}/{file.Identifier}.ts';"),
+		.. platform.Select(name => $"export * from './{unit.Unit}/{name}';"),
 		""]);
 
 	protected override void Header(Module module)

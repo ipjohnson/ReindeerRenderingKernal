@@ -72,7 +72,7 @@ The files of `Common` keep their MIT SPDX headers. The package is under ELK's li
   C# object model of elkjs's graph with `RrkLayout`, which reads its option strings and fills `RrkGraphBuilder` from
   it, because lists, dictionaries and the parsing of strings are not in the subset yet. `RrkGraphBuilder`, the public
   index-based graph with the run loop, is in `Rrk`. The unit `rrk` lists every folder of the project that is in the
-  subset, which is `Rrk` and `Common`.
+  subset, which is `Rrk` and `Common`. `Rrk/Platform` holds `Elk` written by hand in TypeScript and Dart.
 - **The engine is under ELK's licence in every language**, because it is a derived work of ELK, as
   [elk-port.md](../layered-layout/elk-port.md) says of the C#.
 - **A unit takes types only from the units it uses**, and two units do not use each other. The transpiler refuses
@@ -96,8 +96,26 @@ Packages per language are not built yet.
 
 ## What is not transpiled
 
-A folder named `Platform` in a transpiled project is skipped. It is for what has no lowering and is written by hand in
-each language instead, such as the clock. No project has one yet.
+A folder named `Platform` in a unit's folders holds no C# the transpiler reads. It is for what has no lowering and is
+written by hand in each language instead. A file of it is in the folder of its target, and the transpiler writes it in
+its unit's folder of that target, beside the transpiled types, so it imports them as they import each other.
+
+| Hand-written file | Written to | The unit names it |
+|---|---|---|
+| `Platform/ts/<file>.ts` | `ts/<unit>/<file>.ts` | `ts/<unit>.ts` has `export * from './<unit>/<file>.ts';` |
+| `Platform/dart/<file>.dart` | `dart/<unit>/<file>.dart` | `dart/<unit>.dart` has `part '<unit>/<file>.dart';`, and the file starts `part of '../<unit>.dart';` |
+| `Platform/java/<file>` | `java/<unit>/<file>` | Java finds it in the package `<unit>` |
+
+- **A file outside a target's folder is refused**, with the rule `platform`, and so is a file at the path of a type the
+  transpiler writes.
+- **A Dart file adds no import**, because a part takes the library's. It has `dart:core`, `dart:math` and
+  `dart:typed_data`.
+- **The file is not checked against the C#.** Its tests hold it to .NET's results.
+
+`src/ReindeerRenderingKernel/Rrk/Platform` holds RRK's entry for elkjs's graph, `ts/ElkLayout.ts` and
+`dart/elk_layout.dart`, the TypeScript and Dart of the C# folder `Elk`, which [the API](../api.md) gives. The folder
+`Elk` reads strings into options with lists and dictionaries, which the subset does not have yet. Each entry fills the
+transpiled `RrkGraphBuilder`.
 
 `tools/Transpile/Runtime` is the hand-written part of each target today: the empty arrays, the copy
 of a string's UTF-16 units, and the arena that `stackalloc` lowers to.
@@ -343,5 +361,8 @@ dotnet run --project tools/Transpile -- .artifacts/transpile \
   samples:rrk=tests/ReindeerRenderingKernel.Tests/Transpile/Samples \
   probe:rrk,samples=tests/ReindeerRenderingKernel.Tests/Transpile/Probe
 ```
+
+`TranspileTests` also lays out 60 recordings of `corpus` and graphs that RRK lays out or refuses through the TypeScript
+and Dart entries of `Rrk/Platform`, and compares every number and every refusal with C#'s `RrkLayout`.
 
 `TranspileTests` runs each target and skips one whose tools are missing: a `node` of 22.6 or later, the Dart SDK, and a JDK on the path or in `JAVA_HOME`.

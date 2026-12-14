@@ -72,6 +72,69 @@ parent's handling and the root `SeparateChildren`, as ELK does, and a node with 
 parent's direction. `RrkGraphBuilder` assumes depth-first cycle breaking and the other values the tables fix, and does
 not check them. `Clear` empties the builder for the next graph and keeps its arrays.
 
+## TypeScript
+
+The module `ts/rrk.ts` that `tools/Transpile` writes exports the entry of `ts/rrk/ElkLayout.ts`. It takes elkjs's
+graph as JSON gives it and writes the layout into the same objects, as the C# does.
+
+```ts
+import { layout, layoutAsync } from './rrk.ts';
+
+const graph = {
+  id: 'root',
+  layoutOptions: { 'elk.direction': 'DOWN', 'elk.layered.cycleBreaking.strategy': 'DEPTH_FIRST' },
+  children: [{ id: 'a', width: 80, height: 40 }, { id: 'b', width: 80, height: 40 }],
+  edges: [{ id: 'e', sources: ['a'], targets: ['b'] }],
+};
+layout(graph);
+// graph.children[1].y, graph.edges[0].sections[0].bendPoints, ...
+await layoutAsync(graph);
+```
+
+| Export | What it is |
+|---|---|
+| `layout(graph, buffers?)` | Lays out the graph on the caller's thread and returns it |
+| `layoutAsync(graph, buffers?)` | `layout` after the caller's code has run, as a `Promise`, as elkjs's `layout` gives its result |
+| `ElkNode`, `ElkEdge`, `ElkLabel`, `ElkEdgeSection`, `ElkPoint` | elkjs's types, with the fields RRK reads and writes |
+| `RrkBuffers` | The engine's arrays and the graph's index, for a caller that passes its own. Without it, the module's own are used |
+| `RrkException`, `RrkOptionException` | The refusals of C#, as `Error`s with the same messages. `RrkOptionException` has `key` and `value` |
+| `RrkGraphBuilder` | The index-based builder, transpiled from C#, with its methods in camel case |
+
+## Dart
+
+The library `dart/rrk.dart` holds the same entry, `dart/rrk/elk_layout.dart`, over `Map<String, dynamic>`, as
+`jsonDecode` gives the graph. A map of the graph takes a `double`, so a map literal of a child is typed
+`<String, dynamic>{...}`.
+
+```dart
+import 'dart:convert';
+
+import 'rrk.dart';
+
+final graph = jsonDecode(json) as Map<String, dynamic>;
+layout(graph);
+// graph['children'][1]['y'], graph['edges'][0]['sections'][0]['bendPoints'], ...
+await layoutAsync(graph);
+```
+
+`layout(graph, [buffers])`, `layoutAsync(graph, [buffers])`, which gives a `Future`, `RrkBuffers`, `RrkException` and
+`RrkOptionException` with `key` and `value` are the TypeScript's, and `RrkGraphBuilder` is transpiled from C#.
+
+### What TypeScript and Dart read as C# does not
+
+- A field the graph leaves out is what C#'s object model starts with: no children, edges, labels or options, a size of
+  0, and an empty label text.
+- An option value that is a number or a boolean is read as its string. A key whose value is `null` or `undefined` is
+  left out, as ELK never sees it.
+- An id that is not a string is read as its string. `container`, `incomingShape` and `outgoingShape` are written as the
+  graph gives the ids.
+- An edge with no section gets `sections` of none, and an edge with no container has its `container` removed.
+- A size that is not a number is refused as one that is not finite.
+- Neither has the `check` delegate or the cancellation of C#.
+
+`TranspileTests` lays out 60 recordings and graphs that RRK refuses through both entries, and compares every number
+and every refusal with C#'s.
+
 ## What RRK refuses
 
 `RrkException` names what RRK refuses in a graph:

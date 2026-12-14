@@ -17,7 +17,8 @@ foreach (var argument in args.Skip(1))
 	}
 
 	var names = head.Split(':');
-	units.Add(new Unit(names[0], names.Length > 1 ? names[1].Split(',') : [], [.. folders.Split(',').SelectMany(Transpiler.Sources)]));
+	var paths = folders.Split(',');
+	units.Add(new Unit(names[0], names.Length > 1 ? names[1].Split(',') : [], [.. paths.SelectMany(Transpiler.Sources)], [.. paths.SelectMany(Transpiler.Platform)]));
 }
 
 var result = Transpiler.Run(units);

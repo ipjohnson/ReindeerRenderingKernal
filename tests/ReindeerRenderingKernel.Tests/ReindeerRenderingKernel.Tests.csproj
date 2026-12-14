@@ -17,6 +17,7 @@
   </ItemGroup>
   <ItemGroup Condition="'$(PublishAot)' == 'true'">
     <Compile Remove="Transpile/TranspileTests.cs" />
+    <Compile Remove="Transpile/ElkJsonGraphs.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Fixtures/**" CopyToOutputDirectory="PreserveNewest" />
