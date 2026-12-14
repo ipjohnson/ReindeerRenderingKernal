@@ -19,15 +19,19 @@ internal static class LayerTotalPortDistributor
 	{
 		var lists = model.Lists;
 		var ports = model.Ports(node);
+		var nodePortsStart = lists.Start(ports);
+		var nodePortsCount = lists.Count(ports);
+		var nodePorts = lists.Items.AsSpan(nodePortsStart, nodePortsCount);
+		var portIds = model.PortId;
 		switch (type)
 		{
 			case PortType.Input:
 				{
 					var inputCount = 0;
 					var northInputCount = 0;
-					for (var p = 0; p < lists.Count(ports); p++)
+					for (var p = 0; p < nodePorts.Length; p++)
 					{
-						var port = lists.Get(ports, p);
+						var port = nodePorts[p];
 						if (lists.Count(model.Incoming(port)) > 0)
 						{
 							inputCount++;
@@ -38,19 +42,19 @@ internal static class LayerTotalPortDistributor
 
 					var northPos = rankSum + northInputCount;
 					var restPos = rankSum + inputCount;
-					for (var p = 0; p < lists.Count(ports); p++)
+					for (var p = 0; p < nodePorts.Length; p++)
 					{
-						var port = lists.Get(ports, p);
+						var port = nodePorts[p];
 						if (lists.Count(model.Incoming(port)) == 0)
 							continue;
 						if (model.Side(port) == PortSide.North)
 						{
-							portRanks[model.PortId[port]] = northPos;
+							portRanks[portIds[port]] = northPos;
 							northPos--;
 						}
 						else
 						{
-							portRanks[model.PortId[port]] = restPos;
+							portRanks[portIds[port]] = restPos;
 							restPos--;
 						}
 					}
@@ -61,13 +65,13 @@ internal static class LayerTotalPortDistributor
 			case PortType.Output:
 				{
 					var pos = 0;
-					for (var p = 0; p < lists.Count(ports); p++)
+					for (var p = 0; p < nodePorts.Length; p++)
 					{
-						var port = lists.Get(ports, p);
+						var port = nodePorts[p];
 						if (lists.Count(model.Outgoing(port)) == 0)
 							continue;
 						pos++;
-						portRanks[model.PortId[port]] = rankSum + pos;
+						portRanks[portIds[port]] = rankSum + pos;
 					}
 
 					return pos;

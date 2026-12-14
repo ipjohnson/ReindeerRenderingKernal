@@ -182,46 +182,54 @@ internal sealed partial class RrkModel
 	public int PortSideStart(int node, PortSide side)
 	{
 		var ports = _nodePorts[node];
-		var count = Lists.Count(ports);
+		var itemsStart = Lists.Start(ports);
+		var itemsCount = Lists.Count(ports);
+		var items = Lists.Items.AsSpan(itemsStart, itemsCount);
+		var portSides = _portSide;
+		var wanted = (int)side;
 		var start = 0;
 		var first = 0;
-		var current = PortSide.North;
-		for (var i = 0; i < count; i++)
+		var current = (int)PortSide.North;
+		for (var i = 0; i < items.Length; i++)
 		{
-			var portSide = Side(Lists.Get(ports, i));
+			var portSide = portSides[items[i]];
 			if (portSide != current)
 			{
-				if (first != i && current == side)
+				if (first != i && current == wanted)
 					start = first;
 				current = portSide;
 				first = i;
 			}
 		}
 
-		return current == side ? first : start;
+		return current == wanted ? first : start;
 	}
 
 	/// <summary>The index after the last port of the side's view that <see cref="PortSideStart"/> begins.</summary>
 	public int PortSideEnd(int node, PortSide side)
 	{
 		var ports = _nodePorts[node];
-		var count = Lists.Count(ports);
+		var itemsStart = Lists.Start(ports);
+		var itemsCount = Lists.Count(ports);
+		var items = Lists.Items.AsSpan(itemsStart, itemsCount);
+		var portSides = _portSide;
+		var wanted = (int)side;
 		var end = 0;
 		var first = 0;
-		var current = PortSide.North;
-		for (var i = 0; i < count; i++)
+		var current = (int)PortSide.North;
+		for (var i = 0; i < items.Length; i++)
 		{
-			var portSide = Side(Lists.Get(ports, i));
+			var portSide = portSides[items[i]];
 			if (portSide != current)
 			{
-				if (first != i && current == side)
+				if (first != i && current == wanted)
 					end = i;
 				current = portSide;
 				first = i;
 			}
 		}
 
-		return current == side ? count : end;
+		return current == wanted ? items.Length : end;
 	}
 
 	/// <summary>The port's index in its node's port list, or -1, as <c>LPort.getIndex</c>.</summary>

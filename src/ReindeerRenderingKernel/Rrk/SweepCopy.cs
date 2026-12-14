@@ -45,12 +45,16 @@ internal sealed class SweepCopy
 		_layerStart = RrkScratch.GrowInts(_layerStart, layerCount + 1);
 		var nodeCount = 0;
 		var portCount = 0;
+		var items = lists.Items;
 		for (var l = 0; l < layerCount; l++)
 		{
 			var layer = lists.Get(nodeOrder, l);
-			nodeCount += lists.Count(layer);
-			for (var n = 0; n < lists.Count(layer); n++)
-				portCount += lists.Count(model.Ports(lists.Get(layer, n)));
+			var layerNodesStart = lists.Start(layer);
+			var layerNodesCount = lists.Count(layer);
+			var layerNodes = items.AsSpan(layerNodesStart, layerNodesCount);
+			nodeCount += layerNodes.Length;
+			for (var n = 0; n < layerNodes.Length; n++)
+				portCount += lists.Count(model.Ports(layerNodes[n]));
 		}
 
 		_nodes = RrkScratch.GrowInts(_nodes, nodeCount);
@@ -62,18 +66,19 @@ internal sealed class SweepCopy
 		{
 			_layerStart[l] = place;
 			var layer = lists.Get(nodeOrder, l);
-			for (var n = 0; n < lists.Count(layer); n++)
+			var layerNodesStart = lists.Start(layer);
+			var layerNodesCount = lists.Count(layer);
+			var layerNodes = items.AsSpan(layerNodesStart, layerNodesCount);
+			for (var n = 0; n < layerNodes.Length; n++)
 			{
-				var node = lists.Get(layer, n);
+				var node = layerNodes[n];
 				_nodes[place] = node;
 				_portStart[place] = portPlace;
 				var ports = model.Ports(node);
-				for (var p = 0; p < lists.Count(ports); p++)
-				{
-					_ports[portPlace] = lists.Get(ports, p);
-					portPlace++;
-				}
-
+				var portStartOfNode = lists.Start(ports);
+				var portCountOfNode = lists.Count(ports);
+				Array.Copy(items, portStartOfNode, _ports, portPlace, portCountOfNode);
+				portPlace += portCountOfNode;
 				place++;
 			}
 		}

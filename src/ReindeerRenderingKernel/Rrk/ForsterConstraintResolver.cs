@@ -26,6 +26,12 @@ internal sealed class ForsterConstraintResolver
 	private int[] _layerStart = RrkScratch.NoInts;
 	private int _stateCount;
 
+	/// <summary>
+	/// Each node's state by node, which <see cref="InitAtNodeLevel"/> records. A state is read by the node's layer id and
+	/// node id, and nothing sets either between the walk and the end of the sweeps, so the state stays the recorded one.
+	/// </summary>
+	private int[] _nodeState = RrkScratch.NoInts;
+
 	/// <summary>Each state's summed weight, by <see cref="StateOf"/>.</summary>
 	public double[] SummedWeight = RrkScratch.NoDoubles;
 
@@ -69,11 +75,7 @@ internal sealed class ForsterConstraintResolver
 	}
 
 	/// <summary>The index of the node's barycenter state, as <c>stateOf</c>.</summary>
-	public int StateOf(int node)
-	{
-		var model = _model;
-		return _layerStart[model.LayerId[model.Layer(node)]] + model.NodeId[node];
-	}
+	public int StateOf(int node) => _nodeState[node];
 
 	public void InitAtLayerLevel(int l, int nodeOrder)
 	{
@@ -97,6 +99,8 @@ internal sealed class ForsterConstraintResolver
 		var lists = _model.Lists;
 		var node = lists.Get(lists.Get(nodeOrder, l), n);
 		var index = _layerStart[l] + n;
+		_nodeState = RrkScratch.GrowInts(_nodeState, _model.NodeCount);
+		_nodeState[node] = index;
 		_groupNodes[index] = node;
 		_groupNodeStart[index] = index;
 		_groupNodeCount[index] = 1;
@@ -118,6 +122,8 @@ internal sealed class ForsterConstraintResolver
 	/// </summary>
 	public void ProcessConstraints(RrkLists lists, int nodes)
 	{
+		if (!HasConstraints(lists, nodes))
+			return;
 		_groupLists.Reset();
 		_groupCount = _stateCount;
 		_groupNodesUsed = _stateCount;
@@ -143,6 +149,27 @@ internal sealed class ForsterConstraintResolver
 				HasBarycenter[state] = HasBarycenter[first];
 			}
 		}
+	}
+
+	/// <summary>
+	/// Whether a node of the layer has a successor constraint. Without one no constraint is violated, every group keeps its
+	/// one node, and writing the nodes back leaves the layer and the barycenters as they are.
+	/// </summary>
+	private bool HasConstraints(RrkLists lists, int nodes)
+	{
+		var model = _model;
+		var modelLists = model.Lists;
+		var layerNodesStart = lists.Start(nodes);
+		var layerNodesCount = lists.Count(nodes);
+		var layerNodes = lists.Items.AsSpan(layerNodesStart, layerNodesCount);
+		for (var i = 0; i < layerNodes.Length; i++)
+		{
+			var successors = model.InLayerSuccessors(layerNodes[i]);
+			if (successors >= 0 && modelLists.Count(successors) > 0)
+				return true;
+		}
+
+		return false;
 	}
 
 	private void BuildConstraintsGraph(int groups)

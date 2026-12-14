@@ -275,14 +275,19 @@ internal sealed class LayerSweepCrossingMinimizer
 		var nodes = graph.CurrentNodeOrder;
 		var length = lists.Count(nodes);
 		var first = forward ? 0 : length - 1;
+
+		// ChildGraphs holds the nested graph of each node of the order, so without one no node has a graph to sweep into.
+		var hasNestedGraphs = lists.Count(graph.ChildGraphs) > 0;
 		var improved = DistributePortsWhileSweeping(graph, nodes, first, forward);
-		improved |= SweepInHierarchicalNodes(lists.Get(nodes, first), forward, firstSweep);
+		if (hasNestedGraphs)
+			improved |= SweepInHierarchicalNodes(lists.Get(nodes, first), forward, firstSweep);
 		for (var i = forward ? 1 : length - 2; forward ? i < length : i >= 0; i += forward ? 1 : -1)
 		{
 			_scratch.Tick();
 			improved |= MinimizeCrossings(graph, nodes, i, forward, firstSweep && !graph.FirstTryWithInitialOrder);
 			improved |= DistributePortsWhileSweeping(graph, nodes, i, forward);
-			improved |= SweepInHierarchicalNodes(lists.Get(nodes, i), forward, firstSweep);
+			if (hasNestedGraphs)
+				improved |= SweepInHierarchicalNodes(lists.Get(nodes, i), forward, firstSweep);
 		}
 
 		_orderChanged[_holderOfGraph[graph.Graph]] = true;

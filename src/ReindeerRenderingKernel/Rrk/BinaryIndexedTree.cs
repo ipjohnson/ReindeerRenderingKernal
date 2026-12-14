@@ -34,11 +34,12 @@ internal sealed class BinaryIndexedTree
 	{
 		_size++;
 		_numsPerIndex[index]++;
+		var binarySums = _binarySums;
 		var length = _maxNum + 1;
 		var i = index + 1;
 		while (i < length)
 		{
-			_binarySums[i]++;
+			binarySums[i]++;
 			i += i & -i;
 		}
 	}
@@ -46,11 +47,12 @@ internal sealed class BinaryIndexedTree
 	/// <summary>The number of entries before <paramref name="index"/>.</summary>
 	public int Rank(int index)
 	{
+		var binarySums = _binarySums;
 		var i = index;
 		var sum = 0;
 		while (i > 0)
 		{
-			sum += _binarySums[i];
+			sum += binarySums[i];
 			i -= i & -i;
 		}
 
@@ -67,11 +69,12 @@ internal sealed class BinaryIndexedTree
 			return;
 		_numsPerIndex[index] = 0;
 		_size -= numEntries;
+		var binarySums = _binarySums;
 		var length = _maxNum + 1;
 		var i = index + 1;
 		while (i < length)
 		{
-			_binarySums[i] -= numEntries;
+			binarySums[i] -= numEntries;
 			i += i & -i;
 		}
 	}

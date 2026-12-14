@@ -234,19 +234,43 @@ internal sealed class CrossingsCounter
 	private int CountCrossingsOnPorts(Span<int> ports)
 	{
 		var model = _model;
+		var lists = model.Lists;
+		var items = lists.Items;
+		var portIds = model.PortId;
+		var portPositions = _portPositions;
+		var indexTree = _indexTree;
 		var crossings = 0;
 		for (var i = 0; i < ports.Length; i++)
 		{
 			var port = ports[i];
-			var position = PositionOf(port);
-			_indexTree.RemoveAll(position);
-			var degree = model.Degree(port);
-			for (var e = 0; e < degree; e++)
+			var position = portPositions[portIds[port]];
+			indexTree.RemoveAll(position);
+			var incoming = model.Incoming(port);
+			var incomingEdgesStart = lists.Start(incoming);
+			var incomingEdgesCount = lists.Count(incoming);
+			var incomingEdges = items.AsSpan(incomingEdgesStart, incomingEdgesCount);
+			for (var e = 0; e < incomingEdges.Length; e++)
 			{
-				var endPosition = PositionOf(OtherEndOf(model.ConnectedEdge(port, e), port));
+				var edge = incomingEdges[e];
+				var endPosition = portPositions[portIds[port == model.Source(edge) ? model.Target(edge) : model.Source(edge)]];
 				if (endPosition > position)
 				{
-					crossings += _indexTree.Rank(endPosition);
+					crossings += indexTree.Rank(endPosition);
+					PushEnd(endPosition);
+				}
+			}
+
+			var outgoing = model.Outgoing(port);
+			var outgoingEdgesStart = lists.Start(outgoing);
+			var outgoingEdgesCount = lists.Count(outgoing);
+			var outgoingEdges = items.AsSpan(outgoingEdgesStart, outgoingEdgesCount);
+			for (var e = 0; e < outgoingEdges.Length; e++)
+			{
+				var edge = outgoingEdges[e];
+				var endPosition = portPositions[portIds[port == model.Source(edge) ? model.Target(edge) : model.Source(edge)]];
+				if (endPosition > position)
+				{
+					crossings += indexTree.Rank(endPosition);
 					PushEnd(endPosition);
 				}
 			}
@@ -254,7 +278,7 @@ internal sealed class CrossingsCounter
 			while (_endCount > 0)
 			{
 				_endCount--;
-				_indexTree.Add(_ends[_endCount]);
+				indexTree.Add(_ends[_endCount]);
 			}
 		}
 
@@ -318,22 +342,29 @@ internal sealed class CrossingsCounter
 			Array.Clear(_nodeCardinalities, 0, count);
 		}
 
+		var layerNodesStart = lists.Start(nodes);
+		var layerNodes = lists.Items.AsSpan(layerNodesStart, count);
+		var portIds = model.PortId;
+		var portPositions = _portPositions;
+		var forward = side == PortSide.East ? topDown : !topDown;
 		for (var k = 0; k < count; k++)
 		{
-			var node = lists.Get(nodes, topDown ? k : count - 1 - k);
-			var ports = model.Ports(node);
+			var node = layerNodes[topDown ? k : count - 1 - k];
 			var start = model.PortSideStart(node, side);
 			var end = model.PortSideEnd(node, side);
-			var forward = side == PortSide.East ? topDown : !topDown;
 			if (getCardinalities)
 				_nodeCardinalities[model.NodeId[node]] = end - start;
 			_ports = RrkScratch.GrowInts(_ports, _portCount + end - start);
-			for (var i = 0; i < end - start; i++)
+			var outPorts = _ports;
+			var ports = model.Ports(node);
+			var sidePortsStart = lists.Start(ports) + start;
+			var sidePorts = lists.Items.AsSpan(sidePortsStart, end - start);
+			for (var i = 0; i < sidePorts.Length; i++)
 			{
-				var port = lists.Get(ports, forward ? start + i : end - 1 - i);
-				_portPositions[model.PortId[port]] = numPorts;
+				var port = sidePorts[forward ? i : sidePorts.Length - 1 - i];
+				portPositions[portIds[port]] = numPorts;
 				numPorts++;
-				_ports[_portCount] = port;
+				outPorts[_portCount] = port;
 				_portCount++;
 			}
 		}
@@ -356,7 +387,8 @@ internal sealed class CrossingsCounter
 
 	private void PushEnd(int endPosition)
 	{
-		_ends = RrkScratch.GrowInts(_ends, _endCount + 1);
+		if (_endCount == _ends.Length)
+			_ends = RrkScratch.GrowInts(_ends, _endCount + 1);
 		_ends[_endCount] = endPosition;
 		_endCount++;
 	}

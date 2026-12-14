@@ -134,19 +134,21 @@ internal sealed class BarycenterHeuristic
 		var lists = _model.Lists;
 		var resolver = _constraintResolver;
 		var count = lists.Count(layer);
+		var nodesStart = lists.Start(layer);
+		var nodes = lists.Items.AsSpan(nodesStart, count);
 		if (preOrdered)
 		{
 			var lastValue = -1.0;
 			for (var n = 0; n < count; n++)
 			{
-				var state = resolver.StateOf(lists.Get(layer, n));
+				var state = resolver.StateOf(nodes[n]);
 				var value = resolver.Barycenter[state];
 				if (!resolver.HasBarycenter[state])
 				{
 					var nextValue = lastValue + 1;
 					for (var next = n + 1; next < count; next++)
 					{
-						var nextState = resolver.StateOf(lists.Get(layer, next));
+						var nextState = resolver.StateOf(nodes[next]);
 						if (resolver.HasBarycenter[nextState])
 						{
 							nextValue = resolver.Barycenter[nextState];
@@ -169,7 +171,7 @@ internal sealed class BarycenterHeuristic
 			var maxBary = 0.0;
 			for (var n = 0; n < count; n++)
 			{
-				var state = resolver.StateOf(lists.Get(layer, n));
+				var state = resolver.StateOf(nodes[n]);
 				if (resolver.HasBarycenter[state])
 					maxBary = JavaMath.Max(maxBary, resolver.Barycenter[state]);
 			}
@@ -177,7 +179,7 @@ internal sealed class BarycenterHeuristic
 			maxBary += 2;
 			for (var n = 0; n < count; n++)
 			{
-				var state = resolver.StateOf(lists.Get(layer, n));
+				var state = resolver.StateOf(nodes[n]);
 				if (!resolver.HasBarycenter[state])
 				{
 					var value = _random.NextFloat() * maxBary - 1;
@@ -194,10 +196,14 @@ internal sealed class BarycenterHeuristic
 	{
 		var lists = _model.Lists;
 		var resolver = _constraintResolver;
-		for (var n = 0; n < lists.Count(layer); n++)
-			resolver.Visited[resolver.StateOf(lists.Get(layer, n))] = false;
-		for (var n = 0; n < lists.Count(layer); n++)
-			CalculateBarycenter(lists.Get(layer, n), forward);
+		var nodesStart = lists.Start(layer);
+		var nodesCount = lists.Count(layer);
+		var nodes = lists.Items.AsSpan(nodesStart, nodesCount);
+		var visited = resolver.Visited;
+		for (var n = 0; n < nodes.Length; n++)
+			visited[resolver.StateOf(nodes[n])] = false;
+		for (var n = 0; n < nodes.Length; n++)
+			CalculateBarycenter(nodes[n], forward);
 	}
 
 	/// <summary>
@@ -220,13 +226,20 @@ internal sealed class BarycenterHeuristic
 
 		var layer = model.Layer(node);
 		var ports = model.Ports(node);
-		for (var p = 0; p < lists.Count(ports); p++)
+		var items = lists.Items;
+		var nodePortsStart = lists.Start(ports);
+		var nodePortsCount = lists.Count(ports);
+		var nodePorts = items.AsSpan(nodePortsStart, nodePortsCount);
+		for (var p = 0; p < nodePorts.Length; p++)
 		{
-			var freePort = lists.Get(ports, p);
+			var freePort = nodePorts[p];
 			var edges = forward ? model.Incoming(freePort) : model.Outgoing(freePort);
-			for (var e = 0; e < lists.Count(edges); e++)
+			var portEdgesStart = lists.Start(edges);
+			var portEdgesCount = lists.Count(edges);
+			var portEdges = items.AsSpan(portEdgesStart, portEdgesCount);
+			for (var e = 0; e < portEdges.Length; e++)
 			{
-				var edge = lists.Get(edges, e);
+				var edge = portEdges[e];
 				var fixedPort = forward ? model.Source(edge) : model.Target(edge);
 				var fixedNode = model.PortNode(fixedPort);
 				if (model.Layer(fixedNode) == layer)

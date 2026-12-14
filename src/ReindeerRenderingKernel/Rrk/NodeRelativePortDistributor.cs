@@ -19,15 +19,19 @@ internal static class NodeRelativePortDistributor
 	{
 		var lists = model.Lists;
 		var ports = model.Ports(node);
+		var nodePortsStart = lists.Start(ports);
+		var nodePortsCount = lists.Count(ports);
+		var nodePorts = lists.Items.AsSpan(nodePortsStart, nodePortsCount);
+		var portIds = model.PortId;
 		switch (type)
 		{
 			case PortType.Input:
 				{
 					var inputCount = 0;
 					var northInputCount = 0;
-					for (var p = 0; p < lists.Count(ports); p++)
+					for (var p = 0; p < nodePorts.Length; p++)
 					{
-						var port = lists.Get(ports, p);
+						var port = nodePorts[p];
 						if (lists.Count(model.Incoming(port)) > 0)
 						{
 							inputCount++;
@@ -39,19 +43,19 @@ internal static class NodeRelativePortDistributor
 					var incr = 1.0 / (inputCount + 1);
 					var northPos = rankSum + northInputCount * incr;
 					var restPos = rankSum + 1 - incr;
-					for (var p = 0; p < lists.Count(ports); p++)
+					for (var p = 0; p < nodePorts.Length; p++)
 					{
-						var port = lists.Get(ports, p);
+						var port = nodePorts[p];
 						if (lists.Count(model.Incoming(port)) == 0)
 							continue;
 						if (model.Side(port) == PortSide.North)
 						{
-							portRanks[model.PortId[port]] = northPos;
+							portRanks[portIds[port]] = northPos;
 							northPos -= incr;
 						}
 						else
 						{
-							portRanks[model.PortId[port]] = restPos;
+							portRanks[portIds[port]] = restPos;
 							restPos -= incr;
 						}
 					}
@@ -62,20 +66,20 @@ internal static class NodeRelativePortDistributor
 			case PortType.Output:
 				{
 					var outputCount = 0;
-					for (var p = 0; p < lists.Count(ports); p++)
+					for (var p = 0; p < nodePorts.Length; p++)
 					{
-						if (lists.Count(model.Outgoing(lists.Get(ports, p))) > 0)
+						if (lists.Count(model.Outgoing(nodePorts[p])) > 0)
 							outputCount++;
 					}
 
 					var incr = 1.0 / (outputCount + 1);
 					var pos = rankSum + incr;
-					for (var p = 0; p < lists.Count(ports); p++)
+					for (var p = 0; p < nodePorts.Length; p++)
 					{
-						var port = lists.Get(ports, p);
+						var port = nodePorts[p];
 						if (lists.Count(model.Outgoing(port)) == 0)
 							continue;
-						portRanks[model.PortId[port]] = pos;
+						portRanks[portIds[port]] = pos;
 						pos += incr;
 					}
 

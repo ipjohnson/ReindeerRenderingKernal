@@ -37,6 +37,15 @@ internal sealed class AbstractBarycenterPortDistributor
 	private int _inLayerPortCount;
 	private int _nPorts;
 
+	/// <summary>
+	/// The layer and port type of the last <see cref="CalculatePortRanks"/>, or -1. The ranks of a layer depend only on the
+	/// order of its nodes and of their ports, which nothing changes between the heuristic's ranks of the fixed layer and
+	/// <see cref="DistributePortsWhileSweeping"/>, so that call does not compute them again.
+	/// </summary>
+	private int _rankedLayer = -1;
+
+	private PortType _rankedType;
+
 	/// <summary>A distributor for a graph of <paramref name="numLayers"/> layers, with the ranks of one of ELK's subclasses.</summary>
 	public AbstractBarycenterPortDistributor(RrkScratch scratch, int numLayers, bool nodeRelative)
 	{
@@ -57,6 +66,7 @@ internal sealed class AbstractBarycenterPortDistributor
 		_nodePositionCount = 0;
 		_inLayerPortCount = 0;
 		_nPorts = 0;
+		_rankedLayer = -1;
 	}
 
 	/// <summary>Each port's rank by its <see cref="RrkModel.PortId"/>, as <c>getPortRanks</c>.</summary>
@@ -79,7 +89,9 @@ internal sealed class AbstractBarycenterPortDistributor
 		if (IsNotFirstLayer(lists.Count(nodeOrder), currentIndex, isForwardSweep))
 		{
 			var fixedLayer = lists.Get(nodeOrder, isForwardSweep ? currentIndex - 1 : currentIndex + 1);
-			CalculatePortRanks(fixedLayer, PortTypeFor(isForwardSweep));
+			var fixedType = PortTypeFor(isForwardSweep);
+			if (_rankedLayer != fixedLayer || _rankedType != fixedType)
+				CalculatePortRanks(fixedLayer, fixedType);
 			for (var i = 0; i < lists.Count(freeLayer); i++)
 				DistributePorts(lists.Get(freeLayer, i), side);
 			CalculatePortRanks(freeLayer, PortTypeFor(!isForwardSweep));
@@ -97,6 +109,7 @@ internal sealed class AbstractBarycenterPortDistributor
 				DistributePorts(lists.Get(freeLayer, i), side);
 		}
 
+		_rankedLayer = -1;
 		return false;
 	}
 
@@ -107,6 +120,8 @@ internal sealed class AbstractBarycenterPortDistributor
 		var consumedRank = 0.0;
 		for (var nodeIx = 0; nodeIx < lists.Count(layer); nodeIx++)
 			consumedRank += CalculateNodePortRanks(lists.Get(layer, nodeIx), consumedRank, portType);
+		_rankedLayer = layer;
+		_rankedType = portType;
 	}
 
 	/// <summary>The subclass's <c>calculatePortRanks</c> of one node, which returns the rank the node consumes.</summary>
@@ -114,68 +129,81 @@ internal sealed class AbstractBarycenterPortDistributor
 		? NodeRelativePortDistributor.CalculatePortRanks(_model, _portRanks, node, rankSum, type)
 		: LayerTotalPortDistributor.CalculatePortRanks(_model, _portRanks, node, rankSum, type);
 
+	/// <summary>
+	/// ELK's <c>distributePorts</c> of a node: the barycenters of the ports of the side, then those of the south and the
+	/// north side, then the sort. A south or north port without a port dummy gets no barycenter and a port with one is
+	/// refused, so one walk of the ports does all three sides. A node of fewer than two ports keeps its order, as the
+	/// sort would.
+	/// </summary>
 	private void DistributePorts(int node, PortSide side)
 	{
 		if (PortConstraintsPredicates.IsOrderFixed(_model.NodePortConstraints(node)))
 			return;
-		DistributeSidePorts(node, side);
-		DistributeSidePorts(node, PortSide.South);
-		DistributeSidePorts(node, PortSide.North);
-		SortPorts(node);
-	}
-
-	private void DistributeSidePorts(int node, PortSide side)
-	{
 		_inLayerPortCount = 0;
 		IteratePortsAndCollectInLayerPorts(node, side);
 		if (_inLayerPortCount > 0)
 			CalculateInLayerPortsBarycenterValues(node);
+		_minBarycenter = 0.0;
+		_maxBarycenter = 0.0;
+		if (_model.Lists.Count(_model.Ports(node)) > 1)
+			SortPorts(node);
 	}
 
 	/// <summary>
-	/// Gives each port of the side the mean of the ranks it connects to, outgoing edges counted forwards and incoming
-	/// ones backwards, and collects the ports with an in-layer edge instead.
+	/// Gives each port of the side, east or west, the mean of the ranks it connects to, outgoing edges counted forwards
+	/// and incoming ones backwards, and collects the ports with an in-layer edge instead.
 	/// </summary>
 	private void IteratePortsAndCollectInLayerPorts(int node, PortSide side)
 	{
 		var model = _model;
 		var lists = model.Lists;
+		var items = lists.Items;
+		var portIds = model.PortId;
+		var portRanks = _portRanks;
 		_minBarycenter = 0.0;
 		_maxBarycenter = 0.0;
 		var layer = model.Layer(node);
 		var ports = model.Ports(node);
-		for (var p = 0; p < lists.Count(ports); p++)
+		var nodePortsStart = lists.Start(ports);
+		var nodePortsCount = lists.Count(ports);
+		var nodePorts = items.AsSpan(nodePortsStart, nodePortsCount);
+		for (var p = 0; p < nodePorts.Length; p++)
 		{
-			var port = lists.Get(ports, p);
-			if (model.Side(port) != side)
-				continue;
-			if (side == PortSide.North || side == PortSide.South)
+			var port = nodePorts[p];
+			var portSide = model.Side(port);
+			if (portSide != side)
 			{
-				if (model.PortDummy(port) < 0)
-					continue;
-				throw new InvalidOperationException("A north or south port with a port dummy is not ported.");
+				if ((portSide == PortSide.North || portSide == PortSide.South) && model.PortDummy(port) >= 0)
+					throw new InvalidOperationException("A north or south port with a port dummy is not ported.");
+				continue;
 			}
 
 			var sum = 0.0;
 			var inLayer = false;
 			var outgoing = model.Outgoing(port);
-			for (var e = 0; e < lists.Count(outgoing) && !inLayer; e++)
+			var outgoingEdgesStart = lists.Start(outgoing);
+			var outgoingEdgesCount = lists.Count(outgoing);
+			var outgoingEdges = items.AsSpan(outgoingEdgesStart, outgoingEdgesCount);
+			for (var e = 0; e < outgoingEdges.Length && !inLayer; e++)
 			{
-				var connectedPort = model.Target(lists.Get(outgoing, e));
+				var connectedPort = model.Target(outgoingEdges[e]);
 				if (model.Layer(model.PortNode(connectedPort)) == layer)
 					inLayer = true;
 				else
-					sum += _portRanks[model.PortId[connectedPort]];
+					sum += portRanks[portIds[connectedPort]];
 			}
 
 			var incoming = model.Incoming(port);
-			for (var e = 0; e < lists.Count(incoming) && !inLayer; e++)
+			var incomingEdgesStart = lists.Start(incoming);
+			var incomingEdgesCount = lists.Count(incoming);
+			var incomingEdges = items.AsSpan(incomingEdgesStart, incomingEdgesCount);
+			for (var e = 0; e < incomingEdges.Length && !inLayer; e++)
 			{
-				var connectedPort = model.Source(lists.Get(incoming, e));
+				var connectedPort = model.Source(incomingEdges[e]);
 				if (model.Layer(model.PortNode(connectedPort)) == layer)
 					inLayer = true;
 				else
-					sum -= _portRanks[model.PortId[connectedPort]];
+					sum -= portRanks[portIds[connectedPort]];
 			}
 
 			if (inLayer)
@@ -186,7 +214,7 @@ internal sealed class AbstractBarycenterPortDistributor
 				continue;
 			}
 
-			var degree = model.Degree(port);
+			var degree = outgoingEdges.Length + incomingEdges.Length;
 			if (degree > 0)
 			{
 				var id = model.PortId[port];
@@ -259,10 +287,15 @@ internal sealed class AbstractBarycenterPortDistributor
 		var model = _model;
 		var lists = model.Lists;
 		var layer = lists.Get(nodeOrder, currentIndex);
-		for (var i = 0; i < lists.Count(layer); i++)
+		var nodesStart = lists.Start(layer);
+		var nodesCount = lists.Count(layer);
+		var nodes = lists.Items.AsSpan(nodesStart, nodesCount);
+		var layerIds = model.LayerId;
+		var nodeIds = model.NodeId;
+		for (var i = 0; i < nodes.Length; i++)
 		{
-			var node = lists.Get(layer, i);
-			_nodePositions[_layerStart[model.LayerId[model.Layer(node)]] + model.NodeId[node]] = i;
+			var node = nodes[i];
+			_nodePositions[_layerStart[layerIds[model.Layer(node)]] + nodeIds[node]] = i;
 		}
 	}
 
@@ -300,7 +333,6 @@ internal sealed class AbstractBarycenterPortDistributor
 		var length = lists.Count(lists.Get(nodeOrder, l));
 		_layerStart[l] = _nodePositionCount;
 		_nodePositions = RrkScratch.GrowInts(_nodePositions, _nodePositionCount + length);
-		Array.Clear(_nodePositions, _nodePositionCount, length);
 		_nodePositionCount += length;
 	}
 
@@ -327,5 +359,6 @@ internal sealed class AbstractBarycenterPortDistributor
 		_portBarycenter = RrkScratch.GrowDoubles(_portBarycenter, _nPorts);
 		Array.Clear(_portRanks, 0, _nPorts);
 		Array.Clear(_portBarycenter, 0, _nPorts);
+		_rankedLayer = -1;
 	}
 }
