@@ -1,0 +1,22 @@
+{
+  "units": [
+    { "name": "rrk", "folders": ["../../src/ReindeerRenderingKernel/Rrk", "../../src/ReindeerRenderingKernel/Common"] },
+    { "name": "samples", "uses": ["rrk"], "folders": ["Transpile/Samples"] },
+    { "name": "probe", "uses": ["rrk", "samples"], "folders": ["Transpile/Probe"] }
+  ],
+  "targets": {
+    "ts": {
+      "out": "../../.artifacts/transpile-tests/swim/ts",
+      "native": "../../src/ReindeerRenderingKernel/Native/ts",
+      "name": "rrk-transpile-tests",
+      "version": "0.0.0"
+    },
+    "dart": {
+      "out": "../../.artifacts/transpile-tests/swim/dart",
+      "native": "../../src/ReindeerRenderingKernel/Native/dart",
+      "name": "rrk_transpile_tests",
+      "version": "0.0.0"
+    },
+    "java": { "out": "../../.artifacts/transpile-tests/swim/java" }
+  }
+}

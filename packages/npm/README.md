@@ -2,8 +2,8 @@
 
 ReindeerRenderingKernel (RRK) is a layered graph layout engine. It is a port of the layered algorithm of the
 [Eclipse Layout Kernel](https://github.com/eclipse-elk/elk) (ELK) 0.12.1, and it gives elkjs's numbers for the graphs
-mermaid.js gives ELK. This package is RRK's engine transpiled from C# to TypeScript, as ES modules with type
-declarations.
+mermaid.js gives ELK. This package is RRK's engine transpiled from C# to TypeScript by
+[InauguralSwim](https://github.com/ipjohnson/InauguralSwim), as ES modules with type declarations.
 
 ```ts
 import { layout, layoutAsync } from 'reindeer-rendering-kernel';
@@ -26,4 +26,4 @@ gives the options RRK reads and what it refuses.
 ## License
 
 `EPL-2.0 OR GPL-3.0-or-later`, ELK's licence. `LICENSE.md` and `NOTICE.md` are ELK's. The files transpiled from
-`src/ReindeerRenderingKernel/Common` and `stm_runtime` are MIT, under `LICENSE-MIT.md`.
+`src/ReindeerRenderingKernel/Common` and InauguralSwim's runtime under `dist/runtime` are MIT, under `LICENSE-MIT.md`.

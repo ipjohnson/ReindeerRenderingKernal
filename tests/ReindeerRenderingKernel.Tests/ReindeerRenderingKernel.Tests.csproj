@@ -12,11 +12,20 @@
   <ItemGroup>
     <ProjectReference Include="../../src/ReindeerRenderingKernel/ReindeerRenderingKernel.csproj" />
   </ItemGroup>
-  <!-- The transpiler's parser, Roslyn, is not trim safe, so the native AOT publish leaves out the transpiler's tests. -->
-  <ItemGroup Condition="'$(PublishAot)' != 'true'">
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
-    <ProjectReference Include="../../tools/Transpile/ReindeerRenderingKernel.Transpile.csproj" />
+  <!-- swim build of swim.json writes the targets TranspileTests runs, after each build. SwimBuild refuses what swim check
+       would, so the check after compile is off. -->
+  <PropertyGroup>
+    <SwimCheck>false</SwimCheck>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="InauguralSwim.Build" PrivateAssets="all" />
   </ItemGroup>
+  <Target Name="SwimBuildForTests" AfterTargets="Build" DependsOnTargets="RemoveSwimOutput;SwimBuild" Condition="'$(PublishAot)' != 'true'" />
+  <!-- swim build does not delete what an earlier build wrote. -->
+  <Target Name="RemoveSwimOutput">
+    <RemoveDir Directories="$(MSBuildThisFileDirectory)../../.artifacts/transpile-tests/swim" />
+  </Target>
+  <!-- The native AOT publish leaves out the tests that run the targets, which start node, dart and java. -->
   <ItemGroup Condition="'$(PublishAot)' == 'true'">
     <Compile Remove="Transpile/TranspileTests.cs" />
     <Compile Remove="Transpile/ElkJsonGraphs.cs" />

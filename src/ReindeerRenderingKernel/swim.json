@@ -1,0 +1,19 @@
+{
+  "units": [
+    { "name": "rrk", "folders": ["Rrk", "Common"] }
+  ],
+  "targets": {
+    "ts": {
+      "out": "../../.artifacts/swim/ts",
+      "native": "Native/ts",
+      "name": "reindeer-rendering-kernel",
+      "version": "0.0.0"
+    },
+    "dart": {
+      "out": "../../.artifacts/swim/dart",
+      "native": "Native/dart",
+      "name": "reindeer_rendering_kernel",
+      "version": "0.0.0"
+    }
+  }
+}

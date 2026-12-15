@@ -4,11 +4,14 @@
 # Builds RRK's three packages into .artifacts/packages and checks each from its packed form alone:
 #
 #   nuget/ReindeerRenderingKernel.<version>.nupkg       dotnet pack of src/ReindeerRenderingKernel
-#   npm/reindeer-rendering-kernel-<version>.tgz         the transpiled TypeScript, built by tsc into ES modules and .d.ts files
-#   dart/reindeer_rendering_kernel-<version>.tar.gz     the transpiled Dart, as pub would publish it
+#   npm/reindeer-rendering-kernel-<version>.tgz         the TypeScript of swim build, built by tsc into ES modules and .d.ts files
+#   dart/reindeer_rendering_kernel-<version>.tar.gz     the Dart of swim build, as pub would publish it
 #
-# Each takes its version from the Version of src/ReindeerRenderingKernel, and the templates of the npm and pub packages
-# are packages/npm and packages/dart. The script fails when a package misses a file, states another licence than
+# swim build writes the TypeScript and Dart packages of src/ReindeerRenderingKernel/swim.json under .artifacts/swim.
+# packages/npm and packages/dart hold what swim.json has no key for: each package's entry module, its README and the
+# metadata of its manifest. The pubspec.yaml of packages/dart replaces the one swim writes, and the keys of
+# packages/npm/package.json are written over the package.json swim writes. Each package takes its version from the
+# Version of src/ReindeerRenderingKernel. The script fails when a package misses a file, states another licence than
 # EPL-2.0 OR GPL-3.0-or-later, or, installed into a scratch project from its file alone, gives a layout of a recording
 # other than the NuGet package's. The NuGet package is also installed as SplashTheMusical's ELK engine, through
 # AddReindeerRenderingKernel, and must give the same layout. Its dependencies, SplashTheMusical.Layout among them, come
@@ -95,20 +98,28 @@ same "LICENSE.md of $nupkg" "$scratch/nuget/LICENSE.md" LICENSE.md
 same "NOTICE.md of $nupkg" "$scratch/nuget/NOTICE.md" NOTICE.md
 same "LICENSE-MIT.md of $nupkg" "$scratch/nuget/LICENSE-MIT.md" LICENSE-MIT.md
 
-step "Transpile"
-dotnet run --project "$repo/tools/Transpile" -c Release -- "$scratch/transpiled" \
-	"rrk=$repo/src/ReindeerRenderingKernel/Rrk,$repo/src/ReindeerRenderingKernel/Common" > /dev/null
+step "swim build"
+swim=$repo/.artifacts/swim
+# swim build does not delete what an earlier build wrote.
+rm -rf "$swim"
+dotnet build "$repo/src/ReindeerRenderingKernel/ReindeerRenderingKernel.csproj" -c Release -t:SwimBuild -v:q -nologo
+[ -f "$swim/ts/package.json" ] && [ -f "$swim/dart/pubspec.yaml" ] || fail "swim build wrote no package under $swim."
 # src/ReindeerRenderingKernel/Stm, the SplashTheMusical engine, is C# alone.
-if grep -rl "SplashTheMusical" "$scratch/transpiled"; then
+if grep -rl "SplashTheMusical" "$swim"; then
 	fail "The transpiled TypeScript or Dart above names SplashTheMusical."
 fi
 
 step "npm"
 build=$scratch/npm-build
-mkdir "$build"
-cp "$repo/packages/npm/package.json" "$repo/packages/npm/tsconfig.json" "$repo/packages/npm/README.md" "$build/"
-cp "$repo/LICENSE.md" "$repo/NOTICE.md" "$repo/LICENSE-MIT.md" "$build/"
-cp -R "$scratch/transpiled/ts" "$build/src"
+cp -R "$swim/ts" "$build"
+cp -R "$repo/packages/npm/src/." "$build/src/"
+cp "$repo/packages/npm/README.md" "$repo/LICENSE.md" "$repo/NOTICE.md" "$repo/LICENSE-MIT.md" "$build/"
+node -e '
+	const fs = require("node:fs");
+	const [file, template] = process.argv.slice(1);
+	const written = JSON.parse(fs.readFileSync(file, "utf8"));
+	fs.writeFileSync(file, JSON.stringify({ ...written, ...JSON.parse(fs.readFileSync(template, "utf8")) }, null, 2) + "\n");
+' "$build/package.json" "$repo/packages/npm/package.json"
 (
 	cd "$build"
 	npm pkg set "version=$version"
@@ -120,7 +131,8 @@ tgz=$out/npm/reindeer-rendering-kernel-$version.tgz
 [ -f "$tgz" ] || fail "npm pack wrote no $tgz."
 tar -tzf "$tgz" > "$scratch/npm.txt"
 has "$tgz" "$scratch/npm.txt" package/package.json package/README.md package/LICENSE.md package/NOTICE.md package/LICENSE-MIT.md \
-	package/dist/rrk.js package/dist/rrk.d.ts package/dist/rrk/ElkLayout.js package/dist/rrk/ElkLayout.d.ts package/dist/stm_runtime.js
+	package/dist/index.js package/dist/index.d.ts package/dist/rrk.js package/dist/rrk.d.ts package/dist/rrk/ElkLayout.js \
+	package/dist/rrk/ElkLayout.d.ts package/dist/runtime/array_copy.js
 # Each module has its declarations.
 for js in $(grep '^package/dist/.*\.js$' "$scratch/npm.txt"); do
 	has "$tgz" "$scratch/npm.txt" "${js%.js}.d.ts"
@@ -140,8 +152,8 @@ same "LICENSE-MIT.md of $tgz" "$scratch/npm/package/LICENSE-MIT.md" LICENSE-MIT.
 
 step "pub"
 package=$scratch/dart-package
-cp -R "$repo/packages/dart" "$package"
-cp -R "$scratch/transpiled/dart" "$package/lib/src"
+cp -R "$swim/dart" "$package"
+cp -R "$repo/packages/dart/." "$package/"
 cp "$repo/LICENSE.md" "$package/LICENSE"
 cp "$repo/NOTICE.md" "$package/NOTICE"
 cp "$repo/LICENSE-MIT.md" "$package/LICENSE-MIT"
@@ -154,7 +166,7 @@ archive=$out/dart/reindeer_rendering_kernel-$version.tar.gz
 dart pub publish --dry-run --directory "$package"
 tar -tzf "$archive" > "$scratch/dart.txt"
 has "$archive" "$scratch/dart.txt" pubspec.yaml README.md CHANGELOG.md LICENSE NOTICE LICENSE-MIT \
-	lib/reindeer_rendering_kernel.dart lib/src/rrk.dart lib/src/rrk/elk_layout.dart lib/src/stm_runtime.dart
+	lib/reindeer_rendering_kernel.dart lib/rrk.dart lib/src/rrk/elk_layout.dart
 mkdir "$scratch/dart"
 tar -xzf "$archive" -C "$scratch/dart"
 grep -qxF "version: $version" "$scratch/dart/pubspec.yaml" || fail "The pubspec of $archive is not version $version."
@@ -221,7 +233,7 @@ node "$here/layouts.mjs" compare "$scratch/dotnet.jsonl" "$scratch/stm.jsonl" "T
 step "Install the npm package and lay out the recording"
 app=$scratch/npm-app
 mkdir "$app"
-typescript=$(node -p 'require(process.argv[1]).devDependencies.typescript' "$repo/packages/npm/package.json")
+typescript=$(node -p 'require(process.argv[1]).devDependencies.typescript' "$build/package.json")
 cat > "$app/package.json" <<'EOF'
 { "name": "scratch", "private": true, "type": "module" }
 EOF

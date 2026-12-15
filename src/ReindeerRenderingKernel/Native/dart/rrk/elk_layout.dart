@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later
 // RRK's entry for elkjs's graph in Dart, written by hand: what RrkLayout, ElkGraphReader and ElkOptions are in C#.
 // docs/api.md gives what it reads and what it refuses.
-part of '../rrk.dart';
+import '../../rrk.dart';
 
 /// A graph RRK refuses to lay out, with what it refuses in the message.
 class RrkException implements Exception {

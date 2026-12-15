@@ -7,6 +7,8 @@
     <!-- SplashTheMusical's IElkLayoutEngine and ELK graph, which Stm/RrkElkEngine.cs implements. Not STM core. -->
     <PackageReference Include="SplashTheMusical.Layout" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <!-- Runs swim check of swim.json after compile, and swim build on dotnet build -t:SwimBuild. Not in the package. -->
+    <PackageReference Include="InauguralSwim.Build" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="ReindeerRenderingKernel.Conformance" />

@@ -2,4 +2,5 @@
 /// RRK's entry for elkjs's graph: `layout(graph)` and `layoutAsync(graph)` over `Map<String, dynamic>`.
 library;
 
-export 'src/rrk.dart';
+export 'rrk.dart';
+export 'src/rrk/elk_layout.dart';
