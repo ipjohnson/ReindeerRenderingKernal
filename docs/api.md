@@ -72,6 +72,31 @@ parent's handling and the root `SeparateChildren`, as ELK does, and a node with 
 parent's direction. `RrkGraphBuilder` assumes depth-first cycle breaking and the other values the tables fix, and does
 not check them. `Clear` empties the builder for the next graph and keeps its arrays.
 
+### SplashTheMusical
+
+`RrkElkEngine` is SplashTheMusical's `IElkLayoutEngine`, from the package `SplashTheMusical.Layout` 0.3.0-alpha or
+later, so STM lays out its `elk` and `elk.box` diagrams with RRK. A host with a container calls
+`AddReindeerRenderingKernel`, before or after `AddSplashTheMusical`. A second call adds nothing.
+
+```csharp
+services.AddSplashTheMusical();
+services.AddReindeerRenderingKernel();
+```
+
+A host without a container passes the one instance to `Mermaid`:
+
+```csharp
+var mermaid = new Mermaid(elkEngine: RrkElkEngine.Default);
+```
+
+`RrkElkEngine.Layout` copies STM's `ElkNode` into RRK's, lays it out with `RrkLayout.Layout` and its
+`CancellationToken`, and writes the same numbers into STM's graph: each node's and label's `X`, `Y`, `Width` and
+`Height`, and each edge's `Container` and `Sections`. A size or text that STM's graph leaves null is read as 0 or empty.
+A refusal of RRK is an `ElkLayoutException` with RRK's message, whose inner exception is the `RrkException` or
+`RrkOptionException`. STM's graph is unchanged when the layout throws. The engine holds buffers per thread and serves
+calls on several threads at once. It is in `src/ReindeerRenderingKernel/Stm`, which the transpiler does not read, so the
+npm and pub packages do not depend on STM.
+
 ## TypeScript
 
 The module `ts/rrk.ts` that `tools/Transpile` writes exports the entry of `ts/rrk/ElkLayout.ts`. It takes elkjs's

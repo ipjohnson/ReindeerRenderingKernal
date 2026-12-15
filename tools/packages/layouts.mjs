@@ -2,7 +2,10 @@
 // The graphs pack.sh lays out with each package, and the comparison of their layouts with C#'s.
 //
 //   node layouts.mjs graphs <recording.elk.txt>...  writes the input graph of each call, one JSON line each
-//   node layouts.mjs compare <csharp.jsonl> <other.jsonl> <name>  fails on any number that differs from C#'s
+//   node layouts.mjs compare <csharp.jsonl> <other.jsonl> <name> [--no-shapes]  fails on any number that differs from C#'s
+//
+// --no-shapes leaves out the sections' incomingShape and outgoingShape, which SplashTheMusical's ElkEdgeSection does not
+// have.
 //
 // graphs reads a recording as corpus/README.md gives its lines, as ElkJsonGraphs.Calls in the tests does. compare
 // checks the fields ElkJsonGraphs.Differences checks, every number exactly.
@@ -15,10 +18,10 @@ if (command === 'graphs' && args.length > 0) {
 			console.log(JSON.stringify(graph));
 		}
 	}
-} else if (command === 'compare' && args.length === 3) {
-	process.exit(compare(args[0], args[1], args[2]));
+} else if (command === 'compare' && (args.length === 3 || (args.length === 4 && args[3] === '--no-shapes'))) {
+	process.exit(compare(args[0], args[1], args[2], args.length === 4));
 } else {
-	console.error('usage: node layouts.mjs graphs <recording.elk.txt>... | compare <csharp.jsonl> <other.jsonl> <name>');
+	console.error('usage: node layouts.mjs graphs <recording.elk.txt>... | compare <csharp.jsonl> <other.jsonl> <name> [--no-shapes]');
 	process.exit(2);
 }
 
@@ -83,14 +86,14 @@ function unescape(text) {
 	return text.replace(/\\(.)/g, (_, c) => (c === 't' ? '\t' : c === 'n' ? '\n' : c === 'r' ? '\r' : c));
 }
 
-function compare(expectedFile, actualFile, name) {
+function compare(expectedFile, actualFile, name, noShapes) {
 	const expected = jsonLines(expectedFile);
 	const actual = jsonLines(actualFile);
 	const differences = [];
 	if (expected.length === 0) differences.push(`${expectedFile} holds no layout`);
 	if (actual.length !== expected.length) differences.push(`${expected.length} layouts in C# and ${actual.length} in ${name}`);
 	for (let i = 0; i < Math.min(expected.length, actual.length); i++) {
-		node(`${name} call ${i + 1}: node '${expected[i].id}'`, expected[i], actual[i], differences);
+		node(`${name} call ${i + 1}: node '${expected[i].id}'`, expected[i], actual[i], differences, noShapes);
 	}
 	for (const difference of differences.slice(0, 40)) console.error(difference);
 	if (differences.length > 0) {
@@ -105,17 +108,17 @@ function jsonLines(file) {
 	return readFileSync(file, 'utf8').split('\n').filter((line) => line.trim().length > 0).map((line) => JSON.parse(line));
 }
 
-function node(at, expected, actual, differences) {
+function node(at, expected, actual, differences, noShapes) {
 	box(at, expected, actual, differences);
 	pairs(`${at} labels`, expected.labels, actual.labels, differences, (i, e, a) => box(`${at} label ${i}`, e, a, differences));
-	pairs(`${at} children`, expected.children, actual.children, differences, (i, e, a) => node(`${at} > '${e.id}'`, e, a, differences));
-	pairs(`${at} edges`, expected.edges, actual.edges, differences, (i, e, a) => edge(`${at} edge '${e.id}'`, e, a, differences));
+	pairs(`${at} children`, expected.children, actual.children, differences, (i, e, a) => node(`${at} > '${e.id}'`, e, a, differences, noShapes));
+	pairs(`${at} edges`, expected.edges, actual.edges, differences, (i, e, a) => edge(`${at} edge '${e.id}'`, e, a, differences, noShapes));
 }
 
-function edge(at, expected, actual, differences) {
+function edge(at, expected, actual, differences, noShapes) {
 	same(`${at} container`, expected.container ?? null, actual.container ?? null, differences);
 	pairs(`${at} sections`, expected.sections, actual.sections, differences, (i, e, a) => {
-		for (const name of ['id', 'incomingShape', 'outgoingShape']) {
+		for (const name of noShapes ? ['id'] : ['id', 'incomingShape', 'outgoingShape']) {
 			same(`${at} section ${name}`, e[name] ?? null, a[name] ?? null, differences);
 		}
 		point(`${at} start`, e.startPoint, a.startPoint, differences);

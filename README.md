@@ -14,6 +14,10 @@ wants no object graph. [docs/api.md](docs/api.md) gives the types and the option
 with its key named. The TypeScript and Dart that `tools/Transpile` writes have the same entry, `layout(graph)` and
 `layoutAsync(graph)` over elkjs's JSON graph, written by hand in `src/ReindeerRenderingKernel/Rrk/Platform`.
 
+The package is also SplashTheMusical's `elk` layout. A host calls `services.AddReindeerRenderingKernel()` or passes
+`RrkElkEngine.Default` to `new Mermaid(elkEngine: ...)`, and STM lays out `elk` and `elk.box` with RRK.
+[docs/api.md](docs/api.md#splashthemusical) says how. The npm and pub packages do not have it.
+
 ## Layout
 
 - `src/ReindeerRenderingKernel/Rrk`: the engine, ported from ELK's source.
@@ -22,12 +26,16 @@ with its key named. The TypeScript and Dart that `tools/Transpile` writes have t
   options.
 - `src/ReindeerRenderingKernel/Rrk/Platform`: the same entry in TypeScript and Dart, which the transpiler writes beside
   the engine.
+- `src/ReindeerRenderingKernel/Stm`: `RrkElkEngine`, SplashTheMusical's `IElkLayoutEngine` over `RrkLayout`, and
+  `AddReindeerRenderingKernel`. The package references `SplashTheMusical.Layout` for it, and the transpiler does not
+  read it.
 - `tools/Transpile`: the transpiler.
 - `packages/npm`, `packages/dart`: the templates of the npm package `reindeer-rendering-kernel` and the pub package
   `reindeer_rendering_kernel`, which hold the TypeScript and Dart the transpiler writes.
 - `tools/packages/pack.sh`: builds the NuGet, npm and pub packages into `.artifacts/packages`, each with the `Version` of
   `src/ReindeerRenderingKernel`. It installs each from its file into a scratch project, lays out a recording of `corpus`
-  with it, and fails when a package misses a file, states another licence or gives a number other than C#'s.
+  with it, and fails when a package misses a file, states another licence or gives a number other than C#'s. It also
+  lays the recording out through SplashTheMusical's `IElkLayoutEngine` from the NuGet package.
 - `tools/benchmarks/run.sh`: times those packages and elkjs on every recording of `corpus` and writes
   [docs/benchmarks.md](docs/benchmarks.md). CI does not run it.
 - `.github/workflows/release.yml`: on a tag `v<version>`, runs `tools/packages/pack.sh` and publishes the three packages
