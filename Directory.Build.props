@@ -36,6 +36,7 @@
     <!-- ELK's licence. The files under Common and tools/Transpile keep their MIT SPDX headers. -->
     <PackageLicenseExpression>EPL-2.0 OR GPL-3.0-or-later</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>logo.png</PackageIcon>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
@@ -46,6 +47,7 @@
 
   <ItemGroup Condition="$(_RepoRelativeProjectDirectory.StartsWith('src/'))">
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)docs/branding/logo.png" Pack="true" PackagePath="/" />
     <None Include="$(MSBuildThisFileDirectory)LICENSE.md" Pack="true" PackagePath="/" />
     <None Include="$(MSBuildThisFileDirectory)NOTICE.md" Pack="true" PackagePath="/" />
     <None Include="$(MSBuildThisFileDirectory)LICENSE-MIT.md" Pack="true" PackagePath="/" />

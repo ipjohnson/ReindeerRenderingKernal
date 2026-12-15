@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"
+     role="img" aria-label="ReindeerRenderingKernel">
+	<style>
+		svg { color: #102F3A; }
+		.nodes { fill: #009D83; }
+		@media (prefers-color-scheme: dark) {
+			svg { color: #F5FBF9; }
+			.nodes { fill: #43DFBA; }
+		}
+	</style>
+	<g id="antler">
+		<g stroke="currentColor" fill="none" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+			<path d="M51 68V59Q51 46 38 46H27Q10 46 10 29V25"/>
+			<path d="M40 46Q29 42 29 28V10M29 30H37Q49 30 49 18"/>
+		</g>
+		<g class="nodes">
+			<circle cx="10" cy="24" r="7"/>
+			<circle cx="29" cy="10" r="7"/>
+			<circle cx="49" cy="17" r="7"/>
+		</g>
+	</g>
+	<use href="#antler" transform="translate(128 0) scale(-1 1)"/>
+	<path fill="currentColor" fill-rule="evenodd"
+	      d="M64 59Q80 59 88 69Q99 57 119 59Q115 79 91 81L88 91L77 113Q73 123 64 123Q55 123 51 113L40 91L37 81Q13 79 9 59Q29 57 40 69Q48 59 64 59Z
+	         M46 82C46 76 54 77 55 84C56 91 47 91 46 82ZM82 82C82 76 74 77 73 84C72 91 81 91 82 82Z
+	         M64 114Q72 109 72 105Q72 102 64 102Q56 102 56 105Q56 109 64 114Z"/>
+</svg>
