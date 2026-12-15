@@ -1,15 +1,15 @@
 using System.Diagnostics;
 using System.Text.Json.Nodes;
 using ReindeerRenderingKernel.Tests.Transpile.Probe;
-using ReindeerRenderingKernel.Transpile;
 
 namespace ReindeerRenderingKernel.Tests.Transpile;
 
 /// <summary>
-/// Holds the transpiler of docs/transpile/subset.md: the subset's sources lower without a problem, a construct outside
-/// the subset is refused with its line and rule, and the TypeScript, Dart and Java it writes give .NET's results. The
+/// Holds the TypeScript, Dart and Java that InauguralSwim's swim build writes from swim.json to .NET's results. The
 /// sources are three units, one over the other: rrk, the engine and its helpers, and the tests' samples and probe. The
-/// TypeScript and Dart entries of docs/api.md, which rrk's Platform folder holds, give C#'s layout of elkjs's graph.
+/// build of this project runs swim build into .artifacts/transpile-tests/swim, and each test runs a copy of one target.
+/// The TypeScript and Dart entries of docs/api.md, which the native folders of src/ReindeerRenderingKernel hold, give
+/// C#'s layout of elkjs's graph through the entry module of each package, which packages/npm and packages/dart hold.
 /// </summary>
 public sealed class TranspileTests
 {
@@ -20,7 +20,7 @@ public sealed class TranspileTests
 	// wrote into, or the exception.
 	private const string TypeScriptElkMain = """
 		import { readFileSync } from 'node:fs';
-		import { layout, layoutAsync } from './rrk.ts';
+		import { layout, layoutAsync } from './src/index.ts';
 
 		async function main(): Promise<void> {
 			const lines = readFileSync('graphs.jsonl', 'utf8').split('\n').filter((line) => line.length > 0);
@@ -43,7 +43,7 @@ public sealed class TranspileTests
 		import 'dart:convert';
 		import 'dart:io';
 
-		import 'rrk.dart';
+		import 'package:rrk_transpile_tests/reindeer_rendering_kernel.dart';
 
 		Future<void> main() async {
 		  final lines = File('graphs.jsonl').readAsLinesSync().where((line) => line.isNotEmpty).toList();
@@ -63,7 +63,7 @@ public sealed class TranspileTests
 		""";
 
 	private const string TypeScriptMain = """
-		import { TranspileProbe } from './probe.ts';
+		import { TranspileProbe } from './src/probe.ts';
 
 		for (let i = 0; i < TranspileProbe.Count; i++) {
 			console.log(`${i} ${TranspileProbe.run(i)}`);
@@ -72,7 +72,7 @@ public sealed class TranspileTests
 		""";
 
 	private const string DartMain = """
-		import 'probe.dart';
+		import 'package:rrk_transpile_tests/probe.dart';
 
 		void main() {
 		  for (var i = 0; i < TranspileProbe.Count; i++) {
@@ -87,9 +87,9 @@ public sealed class TranspileTests
 	private const string JavaMain = """
 		package main;
 
-		import probe.TranspileProbe;
-		import rrk.JavaLong;
-		import rrk.JavaRandom;
+		import swim.probe.TranspileProbe;
+		import swim.rrk.JavaLong;
+		import swim.rrk.JavaRandom;
 
 		public final class Main {
 			public static void main(String[] args) {
@@ -149,89 +149,25 @@ public sealed class TranspileTests
 
 		""";
 
+	/// <summary>
+	/// swim build wrote each unit in each target, the runtime features they use, and the entries of the native folders
+	/// beside the unit rrk.
+	/// </summary>
 	[VerifyTest]
-	public void TheSubsetSourcesLowerWithoutAProblem()
+	public void SwimBuildWroteEachUnitAndTheEntries()
 	{
-		var result = Subset();
-
-		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-		foreach (var unit in new[] { "rrk", "samples", "probe" })
-		{
-			result.Files.Keys.Should().Contain($"ts/{unit}.ts");
-			result.Files.Keys.Should().Contain($"dart/{unit}.dart");
-		}
-
-		result.Files.Keys.Should().Contain("java/rrk/JavaRandom.java");
-		result.Files.Keys.Should().Contain("java/rrk/StableSort.java");
-		result.Files.Keys.Should().Contain("java/rrk/RrkScratch.java");
-		result.Files.Keys.Should().Contain("java/samples/SpanText.java");
-		result.Files.Keys.Should().Contain("java/probe/TranspileProbe.java");
-		result.Files.Keys.Should().Contain("ts/rrk/RrkScratch.ts");
-		result.Files.Keys.Should().Contain("dart/rrk/rrk_scratch.dart");
-		result.Files.Keys.Should().Contain("ts/rrk/ElkLayout.ts");
-		result.Files.Keys.Should().Contain("dart/rrk/elk_layout.dart");
-	}
-
-	[VerifyTest]
-	public void AUnitsPlatformFilesAreWrittenInItsFolderAndNamedByItsModuleAndLibrary()
-	{
-		var source = new SourceFile("Sample.cs", "internal static class Sample\n{\n\tpublic static int One() => 1;\n}\n");
-		PlatformFile[] platform =
+		var swim = SwimOutput();
+		string[] files =
 		[
-			new("Platform/ts/Entry.ts", "ts", "Entry.ts", "export const two = 2;\n"),
-			new("Platform/dart/entry.dart", "dart", "entry.dart", "part of '../rrk.dart';\n"),
-			new("Platform/java/Entry.java", "java", "Entry.java", "package rrk;\n"),
-			new("Platform/ts/notes.txt", "ts", "notes.txt", "notes"),
+			"ts/package.json", "ts/src/rrk.ts", "ts/src/samples.ts", "ts/src/probe.ts", "ts/src/rrk/RrkScratch.ts", "ts/src/rrk/ElkLayout.ts",
+			"ts/src/runtime/stack_arena.ts",
+			"dart/pubspec.yaml", "dart/lib/rrk.dart", "dart/lib/samples.dart", "dart/lib/probe.dart", "dart/lib/src/rrk/rrk_scratch.dart",
+			"dart/lib/src/rrk/elk_layout.dart", "dart/lib/src/runtime/stack_arena.dart",
+			"java/swim/rrk/JavaRandom.java", "java/swim/rrk/StableSort.java", "java/swim/rrk/RrkScratch.java", "java/swim/samples/SpanText.java",
+			"java/swim/probe/TranspileProbe.java",
 		];
 
-		var result = Transpiler.Run([new Unit("rrk", [], [source], platform)]);
-
-		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-		result.Files["ts/rrk/Entry.ts"].Should().Be("export const two = 2;\n");
-		result.Files["ts/rrk.ts"].Should().Contain("export * from './rrk/Entry.ts';");
-		result.Files["ts/rrk.ts"].Should().NotContain("notes.txt");
-		result.Files["ts/rrk/notes.txt"].Should().Be("notes");
-		result.Files["dart/rrk/entry.dart"].Should().Be("part of '../rrk.dart';\n");
-		result.Files["dart/rrk.dart"].Should().Contain("part 'rrk/entry.dart';");
-		result.Files["java/rrk/Entry.java"].Should().Be("package rrk;\n");
-	}
-
-	[VerifyTest]
-	public void APlatformFileOutsideATargetsFolderOrInTheTranspilersPlaceIsRefused()
-	{
-		var source = new SourceFile("Sample.cs", "internal static class Sample\n{\n}\n");
-
-		var outside = Transpiler.Run([new Unit("rrk", [], [source], [new PlatformFile("Platform/swift/Entry.swift", "swift", "Entry.swift", "")])]);
-		var taken = Transpiler.Run([new Unit("rrk", [], [source], [new PlatformFile("Platform/ts/Sample.ts", "ts", "Sample.ts", "")])]);
-
-		Single(outside.Problems).Should().Be(new Problem("Platform/swift/Entry.swift", 0, "platform", "A file of a Platform folder is in the folder of its target: ts, dart or java."));
-		outside.Files.Should().BeEmpty();
-		Single(taken.Problems).Should().Be(new Problem("Platform/ts/Sample.ts", 0, "platform", "The file ts/rrk/Sample.ts is written by the transpiler and by hand."));
-		taken.Files.Should().BeEmpty();
-	}
-
-	[VerifyTest]
-	public void ThePlatformFilesOfAFolderAreReadByTheirTargetWithoutBuildOutput()
-	{
-		var folder = Path.Combine(Path.GetTempPath(), "rrk-platform-" + Guid.NewGuid().ToString("N"));
-		try
-		{
-			foreach (var (path, text) in new[] { ("Platform/ts/Entry.ts", "ts"), ("Deep/Platform/dart/sub/entry.dart", "dart"), ("Platform/loose.txt", "loose"), ("bin/Platform/ts/Built.ts", "built"), ("Other.cs", "cs") })
-			{
-				var file = Path.Combine(folder, path);
-				Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-				File.WriteAllText(file, text);
-			}
-
-			var found = Transpiler.Platform(folder);
-
-			found.Select(file => (file.Target, file.Name, file.Text)).Should().Equal([("dart", "sub/entry.dart", "dart"), ("", "loose.txt", "loose"), ("ts", "Entry.ts", "ts")]);
-			Transpiler.Sources(folder).Select(file => Path.GetFileName(file.Path)).Should().Equal(["Other.cs"]);
-		}
-		finally
-		{
-			Directory.Delete(folder, recursive: true);
-		}
+		files.Where(file => !File.Exists(Path.Combine(swim, file))).Should().BeEmpty($"swim build wrote no such files under {swim}");
 	}
 
 	/// <summary>
@@ -247,162 +183,6 @@ public sealed class TranspileTests
 		recordings.Count(graph => LaysOut(graph.Json)).Should().BeGreaterThanOrEqualTo(50);
 		ElkJsonGraphs.Accepted().Where(graph => !LaysOut(graph.Json)).Select(graph => graph.Name).Should().BeEmpty();
 		ElkJsonGraphs.Refused().Where(graph => LaysOut(graph.Json)).Select(graph => graph.Name).Should().BeEmpty();
-	}
-
-	[VerifyTest]
-	public void EachTypeIsAFileOfItsOwnWithTheImportsItUses()
-	{
-		var source = new SourceFile(
-			"Sample.cs",
-			"internal delegate int Step(int value);\n\ninternal static class Other\n{\n\tpublic static int One() => 1;\n}\n\ninternal static class Sample\n{\n\tpublic static int Two(Step step) => step(Other.One());\n}\n");
-
-		var result = Transpiler.Run([source]);
-
-		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-		result.Files["ts/rrk.ts"].Should().Contain("export type { Step } from './rrk/Step.ts';");
-		result.Files["ts/rrk.ts"].Should().Contain("export { Sample } from './rrk/Sample.ts';");
-		result.Files["ts/rrk/Sample.ts"].Should().Contain("import { Other } from './Other.ts';");
-		result.Files["ts/rrk/Sample.ts"].Should().Contain("import { type Step } from './Step.ts';");
-		result.Files["ts/rrk/Other.ts"].Should().NotContain("import { Sample }");
-		result.Files["dart/rrk.dart"].Should().Contain("part 'rrk/sample.dart';");
-		result.Files["dart/rrk/sample.dart"].Should().Contain("part of '../rrk.dart';");
-		result.Files["java/rrk/Sample.java"].Should().Contain("package rrk;");
-		result.Files["java/rrk/Sample.java"].Should().NotContain("import rrk.");
-	}
-
-	/// <summary>
-	/// The new engine is written in the subset in place: a file of its folder that the transpiler refuses fails here, with
-	/// its path, line and rule, and nothing is written.
-	/// </summary>
-	[VerifyTest]
-	public void AFileOfTheEngineOutsideTheSubsetIsRefusedWithItsFileLineAndRule()
-	{
-		var path = Path.Combine(EngineFolder(), "Wide.cs");
-		var wide = new SourceFile(
-			path,
-			"// SPDX-License-Identifier: EPL-2.0 OR GPL-3.0-or-later\nnamespace ReindeerRenderingKernel;\n\ninternal static class Wide\n{\n\tpublic static long Twice(long value) => value * 2;\n}\n");
-
-		var result = Transpiler.Run(Units(wide));
-
-		result.Files.Should().BeEmpty();
-		result.Problems.Should().Contain(new Problem(path, 6, "type", "The type long has no lowering."));
-		result.Problems.Where(problem => problem.File != path).Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-	}
-
-	[VerifyTest]
-	public void AUnitTakesTypesOnlyFromTheUnitsItUses()
-	{
-		var below = new SourceFile("Below.cs", "internal static class Below\n{\n\tpublic static int One() => 1;\n}\n");
-		var above = new SourceFile("Above.cs", "internal static class Above\n{\n\tpublic static int Two() => Below.One() + 1;\n}\n");
-
-		var refused = Transpiler.Run([new Unit("below", [], [below]), new Unit("above", [], [above])]);
-		var allowed = Transpiler.Run([new Unit("below", [], [below]), new Unit("above", ["below"], [above])]);
-		var circular = Transpiler.Run([new Unit("below", ["above"], [below]), new Unit("above", ["below"], [above])]);
-
-		Single(refused.Problems).Should().Be(new Problem("Above.cs", 3, "unit", "Below is in the unit below, which the unit above does not use."));
-		allowed.Problems.Should().BeEmpty($"{string.Join('\n', allowed.Problems)}");
-		allowed.Files["ts/above/Above.ts"].Should().Contain("import { Below } from '../below/Below.ts';");
-		allowed.Files["dart/above.dart"].Should().Contain("import 'below.dart';");
-		allowed.Files["java/above/Above.java"].Should().Contain("import below.Below;");
-		circular.Problems.Select(problem => problem.Rule).Should().Equal(["unit", "unit"]);
-		circular.Files.Should().BeEmpty();
-	}
-
-	[VerifyTest]
-	public void ATypeNameIsItsOwnInAllTheUnits()
-	{
-		var first = new SourceFile("First.cs", "namespace One;\n\ninternal static class Twice\n{\n}\n");
-		var second = new SourceFile("Second.cs", "namespace Two;\n\ninternal static class Twice\n{\n}\n");
-
-		var result = Transpiler.Run([new Unit("first", [], [first]), new Unit("second", [], [second])]);
-
-		Single(result.Problems).Rule.Should().Be("type");
-		result.Files.Should().BeEmpty();
-	}
-
-	[VerifyTest]
-	[Row("public static long Twice(long value) => value * 2;", "type", 3)]
-	[Row("public static int Sum(int[] values) => System.Linq.Enumerable.Sum(values);", "call", 3)]
-	[Row("public static double Sine(double value) => Math.Sin(value);", "call", 3)]
-	[Row("public static void Split(int value, out int high) { high = value >> 16; }", "member", 3)]
-	[Row("private static int _calls;", "static-state", 3)]
-	[Row("public static int Twice(int value) => value * 2;\n\tpublic static double Twice(double value) => value * 2.0;", "overload", 3)]
-	[Row("public static string Join(string left, string right) => left + right;", "expression", 3)]
-	[Row("public static int Next(int value) => unchecked(value++);", "expression", 3)]
-	[Row("public static int Pick(int value)\n\t{\n\t\ttry\n\t\t{\n\t\t\treturn value;\n\t\t}\n\t\tfinally\n\t\t{\n\t\t}\n\t}", "statement", 5)]
-	[Row("public static int Pick(string value)\n\t{\n\t\tswitch (value)\n\t\t{\n\t\t\tdefault:\n\t\t\t\treturn 0;\n\t\t}\n\t}", "switch", 5)]
-	[Row("public static int Pick(int value)\n\t{\n\t\tvar result = 0;\n\t\tswitch (value)\n\t\t{\n\t\t\tcase 1:\n\t\t\t\tif (result == 0)\n\t\t\t\t\tbreak;\n\t\t\t\tresult = 2;\n\t\t\t\tbreak;\n\t\t}\n\t\treturn result;\n\t}", "switch", 10)]
-	[Row("public static int Pick(int value)\n\t{\n\t\tswitch (value)\n\t\t{\n\t\t\tcase 1:\n\t\t\t\tvar held = 2;\n\t\t\t\treturn held;\n\t\t\tdefault:\n\t\t\t\theld = 3;\n\t\t\t\treturn held;\n\t\t}\n\t}", "switch", 11)]
-	[Row("public static int Pick(int value) => value switch { 1 => 2, 2 => 3 };", "switch", 3)]
-	[Row("public static int Pick(int value) => value switch { > 1 => 2, _ => 3 };", "switch", 3)]
-	[Row("public static int Pick(int value) => value switch { 1 when value > 0 => 2, _ => 3 };", "switch", 3)]
-	[Row("public static int Pick(int[] values, int at) => values[at++] switch { 1 => 2, _ => 3 };", "switch", 3)]
-	[Row("public static int First() => new[] { 1, 2 }[0];", "expression", 3)]
-	[Row("private static readonly int[] Table = [1, Environment.ProcessorCount];", "expression", 3)]
-	[Row("public static bool Big(int value) => value is > 3;", "expression", 3)]
-	[Row("public static int Count(int[]? values) => values?.Length ?? 0;", "expression", 3)]
-	[Row("public static bool Infinite(double value) => double.IsInfinity(value);", "call", 3)]
-	[Row("public static int Broken() => missing;", "csharp", 3)]
-	[Row("public static int Count(ReadOnlySpan<char> text) => text.Length;\n\tpublic static int Use() => Count(\"abc\");", "span", 4)]
-	[Row("public static int Skip(ReadOnlySpan<char> text, int at)\n\t{\n\t\tvar rest = text.Slice(at++);\n\t\treturn rest.Length;\n\t}", "span", 5)]
-	[Row("public static int Sum(ReadOnlySpan<long> values) => values.Length;", "span", 3)]
-	[Row("public static ReadOnlySpan<char> Pick(ReadOnlySpan<char> left, ReadOnlySpan<char> right, bool first)\n\t{\n\t\tif (first)\n\t\t\treturn left;\n\t\treturn right;\n\t}", "span-return", 3)]
-	[Row("public static ReadOnlySpan<char> Rest(ReadOnlySpan<char> text) => text.Slice(1);\n\tpublic static int Use(ReadOnlySpan<char> text) => Rest(text).Length;", "span-return", 4)]
-	public void AConstructOutsideTheSubsetIsRefusedWithItsLineAndRule(string member, string rule, int line)
-	{
-		var source = "internal static class Sample\n{\n\t" + member + "\n}\n";
-
-		var result = Transpiler.Run([new SourceFile("Sample.cs", source)]);
-
-		result.Files.Should().BeEmpty();
-		result.Problems.Where(problem => problem.Rule == rule && problem.Line == line && problem.File == "Sample.cs")
-			.Should().NotBeEmpty($"{string.Join('\n', result.Problems)}");
-	}
-
-	[VerifyTest]
-	[Row("internal delegate int Step(int value);\n\ninternal static class Sample\n{\n\tpublic static Step Add(int by) => value => value + by;\n}\n", "lambda", 5)]
-	[Row(
-		"internal delegate int Step(int value);\n\ninternal sealed class Counter\n{\n\tpublic int Next(int value) => value + 1;\n\n\tpublic static Counter Make() => new Counter();\n\n\tpublic static Step Stepper() => Make().Next;\n}\n",
-		"expression", 9)]
-	[Row("internal enum Side\n{\n\tNorth,\n}\n\ninternal sealed class Sample\n{\n\tpublic Sample(int value)\n\t{\n\t}\n\n\tpublic Sample(Side side)\n\t{\n\t}\n}\n", "overload", 12)]
-	[Row("internal sealed class Sample\n{\n\tpublic Sample()\n\t\t: this(1)\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n}\n", "overload", 3)]
-	[Row("internal sealed class Sample\n{\n\tpublic Sample()\n\t{\n\t}\n\n\tpublic Sample(int value)\n\t{\n\t}\n\n\tpublic int OfInt() => 1;\n}\n", "overload", 7)]
-	[Row("internal enum Wide : long\n{\n\tOne,\n}\n", "type", 1)]
-	[Row("internal sealed class Other\n{\n}\n\ninternal static class Sample\n{\n\tprivate static readonly Other Shared = new Other();\n}\n", "load", 7)]
-	[Row("internal static partial class Sample\n{\n\tstatic partial void Hook();\n}\n", "member", 3)]
-	[Row("internal ref struct Cursor\n{\n\tpublic int At;\n}\n\ninternal static class Sample\n{\n\tpublic static int Read(Cursor cursor) => cursor.At;\n}\n", "struct-copy", 8)]
-	public void AConstructOutsideTheSubsetIsRefusedInItsFile(string source, string rule, int line)
-	{
-		var result = Transpiler.Run([new SourceFile("Sample.cs", source)]);
-
-		result.Files.Should().BeEmpty();
-		result.Problems.Where(problem => problem.Rule == rule && problem.Line == line && problem.File == "Sample.cs")
-			.Should().NotBeEmpty($"{string.Join('\n', result.Problems)}");
-	}
-
-	[VerifyTest]
-	public void APartialTypeIsMergedFromItsPartsInOneUnit()
-	{
-		var first = new SourceFile("First.cs", "internal static partial class Both\n{\n\tpublic static int One() => 1;\n}\n");
-		var second = new SourceFile("Second.cs", "internal static partial class Both\n{\n\tpublic static int Two() => One() + 1;\n}\n");
-
-		var merged = Transpiler.Run([first, second]);
-		var split = Transpiler.Run([new Unit("below", [], [first]), new Unit("above", ["below"], [second])]);
-
-		merged.Problems.Should().BeEmpty($"{string.Join('\n', merged.Problems)}");
-		merged.Files["ts/rrk/Both.ts"].Split("export class Both").Length.Should().Be(2);
-		merged.Files["dart/rrk/both.dart"].Should().Contain("static int two()");
-		merged.Files["java/rrk/Both.java"].Should().Contain("public static int one()");
-		split.Problems.Where(problem => problem.Rule == "unit").Should().NotBeEmpty($"{string.Join('\n', split.Problems)}");
-		split.Files.Should().BeEmpty();
-	}
-
-	[VerifyTest]
-	public void AStructThatIsNotARefStructIsRefused()
-	{
-		var result = Transpiler.Run([new SourceFile("Point.cs", "internal struct Point\n{\n\tpublic int X;\n}\n")]);
-
-		Single(result.Problems).Rule.Should().Be("type");
 	}
 
 	/// <summary>
@@ -492,9 +272,9 @@ public sealed class TranspileTests
 	public void DartGivesDotNetsResults()
 	{
 		Skip.Unless(Runs("dart", "--version"), "This needs the Dart SDK on the path.");
-		var folder = Emit("dart", "main.dart", DartMain);
+		var folder = Emit("dart", Path.Combine("bin", "main.dart"), DartMain);
 
-		var lines = Run(folder, "dart", "run", "main.dart");
+		var lines = RunDart(folder, "bin/main.dart");
 
 		lines.Should().Equal(Expected());
 	}
@@ -505,6 +285,7 @@ public sealed class TranspileTests
 		Skip.Unless(Runs("node", "--experimental-strip-types", "-e", "0"), "This needs a node that strips types, 22.6 or later.");
 		var graphs = ElkGraphs();
 		var folder = Emit("ts", "elk.ts", TypeScriptElkMain, "ts-elk", graphs);
+		File.Copy(Path.Combine(Repository(), "packages", "npm", "src", "index.ts"), Path.Combine(folder, "src", "index.ts"));
 
 		var lines = Run(folder, "node", "--experimental-strip-types", "--no-warnings", "elk.ts");
 
@@ -516,9 +297,10 @@ public sealed class TranspileTests
 	{
 		Skip.Unless(Runs("dart", "--version"), "This needs the Dart SDK on the path.");
 		var graphs = ElkGraphs();
-		var folder = Emit("dart", "elk.dart", DartElkMain, "dart-elk", graphs);
+		var folder = Emit("dart", Path.Combine("bin", "elk.dart"), DartElkMain, "dart-elk", graphs);
+		File.Copy(Path.Combine(Repository(), "packages", "dart", "lib", "reindeer_rendering_kernel.dart"), Path.Combine(folder, "lib", "reindeer_rendering_kernel.dart"));
 
-		var lines = Run(folder, "dart", "run", "elk.dart");
+		var lines = RunDart(folder, "bin/elk.dart");
 
 		ShouldGiveCSharpsLayouts(graphs, lines);
 	}
@@ -537,8 +319,6 @@ public sealed class TranspileTests
 
 		lines.Should().Equal([.. Expected(), "java.util.Random true"]);
 	}
-
-	private static TranspileResult Subset() => Transpiler.Run(Units());
 
 	private static List<(string Name, string Json)> ElkGraphs() =>
 		[.. ElkJsonGraphs.Recordings(Path.Combine(Repository(), "corpus"), RecordingCount), .. ElkJsonGraphs.Accepted(), .. ElkJsonGraphs.Refused()];
@@ -563,55 +343,42 @@ public sealed class TranspileTests
 		differences.Should().BeEmpty($"{differences.Count} differences\n{string.Join('\n', differences.Take(40))}");
 	}
 
-	/// <summary>
-	/// The unit rrk, the folders <c>Rrk</c> and <c>Common</c> with more sources in the engine's and the entries of
-	/// <c>Rrk/Platform</c>, and the tests' units over it, each over the folders it lists in place.
-	/// </summary>
-	private static Unit[] Units(params SourceFile[] engine)
-	{
-		var repository = Repository();
-		var tests = Path.Combine(repository, "tests", "ReindeerRenderingKernel.Tests", "Transpile");
-		var common = Path.Combine(repository, "src", "ReindeerRenderingKernel", "Common");
-		return
-		[
-			new Unit(
-				"rrk",
-				[],
-				[.. Transpiler.Sources(EngineFolder()), .. Transpiler.Sources(common), .. engine],
-				[.. Transpiler.Platform(EngineFolder()), .. Transpiler.Platform(common)]),
-			new Unit("samples", ["rrk"], Transpiler.Sources(Path.Combine(tests, "Samples"))),
-			new Unit("probe", ["rrk", "samples"], Transpiler.Sources(Path.Combine(tests, "Probe"))),
-		];
-	}
-
-	/// <summary>
-	/// The layered engine's folder, which with <c>Common</c> is the part of its project in the subset. <c>Elk</c>, the
-	/// object model of elkjs's graph, uses lists, dictionaries and the parsing of strings, which the subset does not have
-	/// yet, and <c>Rrk/Platform</c> is that part written by hand in TypeScript and Dart.
-	/// </summary>
-	private static string EngineFolder() => Path.Combine(Repository(), "src", "ReindeerRenderingKernel", "Rrk");
-
 	private static string[] Expected() => [.. Enumerable.Range(0, TranspileProbe.Count).Select(index => $"{index} {TranspileProbe.Run(index)}")];
 
+	/// <summary>The folder swim build of swim.json writes the targets in, one folder each.</summary>
+	private static string SwimOutput() => Path.Combine(Repository(), ".artifacts", "transpile-tests", "swim");
+
 	/// <summary>
-	/// Writes one target's files and its main to a folder of its own under .artifacts, named <paramref name="name"/> or
-	/// the target, with <paramref name="graphs"/> one to a line in <c>graphs.jsonl</c>, and gives the folder.
+	/// Copies one target of swim build to a folder of its own under .artifacts, named <paramref name="name"/> or the
+	/// target, writes its main and <paramref name="graphs"/> one to a line in <c>graphs.jsonl</c>, and gives the folder.
 	/// </summary>
 	private static string Emit(string target, string mainPath, string main, string? name = null, List<(string Name, string Json)>? graphs = null)
 	{
-		var result = Subset();
-		result.Problems.Should().BeEmpty($"{string.Join('\n', result.Problems)}");
-		var root = Path.Combine(Repository(), ".artifacts", "transpile-tests", name ?? target);
-		if (Directory.Exists(root))
-			Directory.Delete(root, recursive: true);
-		Transpiler.Write(result, root);
-		var folder = Path.Combine(root, target);
+		var built = Path.Combine(SwimOutput(), target);
+		Directory.Exists(built).Should().BeTrue($"the build of this project runs swim build into {built}");
+		var folder = Path.Combine(Repository(), ".artifacts", "transpile-tests", name ?? target);
+		if (Directory.Exists(folder))
+			Directory.Delete(folder, recursive: true);
+		foreach (var file in Directory.EnumerateFiles(built, "*", SearchOption.AllDirectories))
+		{
+			var copy = Path.Combine(folder, Path.GetRelativePath(built, file));
+			Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
+			File.Copy(file, copy);
+		}
+
 		var mainFile = Path.Combine(folder, mainPath);
 		Directory.CreateDirectory(Path.GetDirectoryName(mainFile)!);
 		File.WriteAllText(mainFile, main);
 		if (graphs is not null)
 			File.WriteAllLines(Path.Combine(folder, "graphs.jsonl"), graphs.Select(graph => JsonNode.Parse(graph.Json)!.ToJsonString()));
 		return folder;
+	}
+
+	/// <summary>Runs a Dart file of a package, after pub get, which the package's lack of dependencies lets run offline.</summary>
+	private static string[] RunDart(string folder, string file)
+	{
+		Run(folder, "dart", "pub", "get", "--offline");
+		return Run(folder, "dart", "run", file);
 	}
 
 	private static string JavaTool(string name) =>

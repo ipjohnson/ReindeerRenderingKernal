@@ -95,18 +95,18 @@ var mermaid = new Mermaid(elkEngine: RrkElkEngine.Default);
 `Height`, and each edge's `Container` and `Sections`. A size or text that STM's graph leaves null is read as 0 or empty.
 A refusal of RRK is an `ElkLayoutException` with RRK's message, whose inner exception is the `RrkException` or
 `RrkOptionException`. STM's graph is unchanged when the layout throws. The engine holds buffers per thread and serves
-calls on several threads at once. It is in `src/ReindeerRenderingKernel/Stm`, which the transpiler does not read, so the
+calls on several threads at once. It is in `src/ReindeerRenderingKernel/Stm`, which swim.json does not list, so the
 npm and pub packages do not depend on STM.
 
 ## TypeScript
 
-The module `ts/rrk.ts` that `tools/Transpile` writes exports the entry of `ts/rrk/ElkLayout.ts`. It takes elkjs's
-graph as JSON gives it and writes the layout into the same objects, as the C# does.
-The npm package `reindeer-rendering-kernel` is this module built into ES modules with `.d.ts` files, so a caller of
+The entry is `rrk/ElkLayout.ts`, which `swim build` writes beside the module `rrk.ts` of the transpiled engine. It
+takes elkjs's graph as JSON gives it and writes the layout into the same objects, as the C# does. The module `index.ts`
+of the npm package `reindeer-rendering-kernel` exports both, built into ES modules with `.d.ts` files, so a caller of
 the package imports from `'reindeer-rendering-kernel'`.
 
 ```ts
-import { layout, layoutAsync } from './rrk.ts';
+import { layout, layoutAsync } from 'reindeer-rendering-kernel';
 
 const graph = {
   id: 'root',
@@ -130,16 +130,16 @@ await layoutAsync(graph);
 
 ## Dart
 
-The library `dart/rrk.dart` holds the same entry, `dart/rrk/elk_layout.dart`, over `Map<String, dynamic>`, as
-`jsonDecode` gives the graph. A map of the graph takes a `double`, so a map literal of a child is typed
+The library `src/rrk/elk_layout.dart`, beside the library `rrk.dart` of the transpiled engine, holds the same entry
+over `Map<String, dynamic>`, as `jsonDecode` gives the graph. A map of the graph takes a `double`, so a map literal of a child is typed
 `<String, dynamic>{...}`.
-The pub package `reindeer_rendering_kernel` holds the library, and a caller imports
-`package:reindeer_rendering_kernel/reindeer_rendering_kernel.dart`.
+The pub package `reindeer_rendering_kernel` holds both, and a caller imports
+`package:reindeer_rendering_kernel/reindeer_rendering_kernel.dart`, which exports them.
 
 ```dart
 import 'dart:convert';
 
-import 'rrk.dart';
+import 'package:reindeer_rendering_kernel/reindeer_rendering_kernel.dart';
 
 final graph = jsonDecode(json) as Map<String, dynamic>;
 layout(graph);

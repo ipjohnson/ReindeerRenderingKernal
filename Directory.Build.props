@@ -33,7 +33,7 @@
     <RepositoryUrl>https://github.com/ipjohnson/ReindeerRenderingKernal</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <!-- ELK's licence. The files under Common and tools/Transpile keep their MIT SPDX headers. -->
+    <!-- ELK's licence. The files under Common keep their MIT SPDX headers. -->
     <PackageLicenseExpression>EPL-2.0 OR GPL-3.0-or-later</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>logo.png</PackageIcon>

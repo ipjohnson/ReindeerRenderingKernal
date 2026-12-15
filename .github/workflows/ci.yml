@@ -52,6 +52,9 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # InauguralSwim.Build runs swim check of src/ReindeerRenderingKernel/swim.json after the library compiles, and
+      # swim build of tests/ReindeerRenderingKernel.Tests/swim.json after the tests build, which writes the targets the
+      # transpile tests run.
       - name: Build
         run: dotnet build ReindeerRenderingKernel.slnx -c ${{ matrix.configuration }}
 
@@ -113,7 +116,7 @@ jobs:
         with:
           global-json-file: global.json
 
-      # The native AOT publish leaves out TranspileTests, because the transpiler's parser is not trim safe.
+      # The native AOT publish leaves out TranspileTests, which run node, dart and java, and this runner sets none up.
       - name: Test under JIT
         run: dotnet run --project tests/ReindeerRenderingKernel.Tests -c Release -- --filter "FullyQualifiedName!~ReindeerRenderingKernel.Tests.Transpile.TranspileTests." --vg-history .artifacts/results/jit
 

@@ -26,7 +26,7 @@ means that engine, as it stood when the section was written.
   engine keeps ELK's decisions and uses data structures of its own. It covers only the options mermaid sets.
 - **It is about 15,000 lines of C#**, from about 20,400 lines of ELK's Java code that run for mermaid's options. The
   estimate of 8,000 to 12,000 lines is too low by a third. [Size](#size-of-the-new-engine) gives the count.
-- **It is written in the transpiled subset of C#** in the folder `Rrk`, which `TranspileTests` lowers in place as the
+- **It is written in the transpiled subset of C#** in the folder `Rrk`, which InauguralSwim lowers in place as the
   unit `rrk`, with ELK's `java.util.Random`, sort and arithmetic as elkjs runs them, and its arrays reused through a
   scratch object.
 - **Exactness is held to the last bit.** The recordings write each number as JavaScript's `String` writes it, so a new
@@ -494,9 +494,9 @@ The owner decided on 2026-12-10 that the transpiler holds the subset in place. T
 the engine's own, and no code moves to another project to be transpiled.
 
 The new engine is the folder `src/ReindeerRenderingKernel/Rrk`, in the namespace
-`ReindeerRenderingKernel`. `tools/Transpile` lowers that folder with the folder `Common` beside it as the unit `rrk`.
-`TranspileTests` fails on a construct of the folder that the transpiler
-refuses, and names its file, its line and the rule. The project's folders `Layered`, which since the last row of the
+`ReindeerRenderingKernel`. InauguralSwim lowers that folder with the folder `Common` beside it as the unit `rrk` of
+`src/ReindeerRenderingKernel/swim.json`. The project's build runs `swim check` and fails on a construct of the folder
+that the transpiler refuses, and names its file, its line and the rule. The project's folders `Layered`, which since the last row of the
 rollout holds only the public shape, and `Glue` are not in the unit, as they use records, lists and dictionaries. The project builds with `CheckForOverflowUnderflow` outside Release,
 so an `int` that overflows outside `unchecked` throws in the tests.
 
