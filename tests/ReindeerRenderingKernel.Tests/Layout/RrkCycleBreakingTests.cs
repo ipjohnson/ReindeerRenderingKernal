@@ -1,7 +1,8 @@
 namespace ReindeerRenderingKernel.Tests.Layout;
 
 /// <summary>
-/// <see cref="RrkModel.Reverse"/>, <see cref="DepthFirstCycleBreaker"/>, <see cref="EdgeAndLayerConstraintEdgeReverser"/>,
+/// <see cref="RrkModel.Reverse"/>, <see cref="DepthFirstCycleBreaker"/>, <see cref="GreedyCycleBreaker"/>,
+/// <see cref="GraphConfigurator"/>'s choice between them, <see cref="EdgeAndLayerConstraintEdgeReverser"/>,
 /// <see cref="LayerConstraintPreprocessor"/>, <see cref="LayerConstraintPostprocessor"/>, <see cref="ReversedEdgeRestorer"/>
 /// and the driver that runs them, on small graphs whose every list is worked out by hand from ELK's classes.
 /// </summary>
@@ -142,6 +143,153 @@ public sealed class RrkCycleBreakingTests
 
 		breaker.Process(model, graph);
 		Enumerable.Range(0, model.EdgeCount).Count(model.IsReversed).Should().Be(1, "the graph has no cycle left");
+	}
+
+	/// <summary>
+	/// Nodes s, m, t, d with s→m, m→t, s→t and d→d. t and d are sinks, and m becomes one once t is marked, so they take
+	/// the marks 4, 3 and 2 from the right and the source s takes 1. No node is left to draw for and no edge turns.
+	/// </summary>
+	[VerifyTest]
+	public void TheGreedyBreakerMarksSinksAndSourcesWithoutADrawAndKeepsAnAcyclicGraphAndASelfLoop()
+	{
+		var model = new RrkModel();
+		var graph = model.AddGraph(-1);
+		model.NewGraphRandom(graph, 1);
+		var (s, m, t, d) = (AddNode(model, graph), AddNode(model, graph), AddNode(model, graph), AddNode(model, graph));
+		AddEdge(model, s, m);
+		AddEdge(model, m, t);
+		AddEdge(model, s, t);
+		AddEdge(model, d, d);
+
+		new GreedyCycleBreaker().Process(model, graph);
+
+		Enumerable.Range(0, model.EdgeCount).Count(model.IsReversed).Should().Be(0);
+		model.GraphRandom(graph).NextInt().Should().Be(new JavaRandom(1).NextInt(), "the breaker drew nothing");
+	}
+
+	/// <summary>
+	/// Nodes a, b, c with a→b, b→c, c→a and a→c. a's outflow of 1 is the largest, so it takes the mark 1 after a draw
+	/// of <c>nextInt(1)</c>, which ELK makes for one node too. c is then a sink and b a source, so c→a, from the
+	/// highest mark to the lowest, is the one edge that turns.
+	/// </summary>
+	[VerifyTest]
+	public void TheGreedyBreakerPutsTheNodeOfLargestOutflowLeftAndDrawsForItAlone()
+	{
+		var model = new RrkModel();
+		var graph = model.AddGraph(-1);
+		model.NewGraphRandom(graph, 1);
+		var (a, b, c) = (AddNode(model, graph), AddNode(model, graph), AddNode(model, graph));
+		var ab = AddEdge(model, a, b);
+		var bc = AddEdge(model, b, c);
+		var ca = AddEdge(model, c, a);
+		var ac = AddEdge(model, a, c);
+
+		new GreedyCycleBreaker().Process(model, graph);
+
+		model.IsReversed(ca).Should().BeTrue();
+		foreach (var edge in new[] { ab, bc, ac })
+			model.IsReversed(edge).Should().BeFalse();
+		model.PortNode(model.Source(ca)).Should().Be(a);
+		var expected = new JavaRandom(1);
+		expected.NextIntBounded(1);
+		model.GraphRandom(graph).NextInt().Should().Be(expected.NextInt());
+	}
+
+	/// <summary>
+	/// The cycle a→b→c→a, whose nodes all have the outflow 0. The node at <c>nextInt(3)</c> of the graph's random
+	/// source takes the mark 1, its predecessor becomes a sink and its successor a source, so the edge into it turns.
+	/// The seeds tried draw each of the three.
+	/// </summary>
+	[VerifyTest]
+	public void TheGreedyBreakerDrawsAmongTheNodesOfEqualOutflowFromTheGraphsRandomSource()
+	{
+		var drawn = new HashSet<int>();
+		for (var seed = 0; seed < 12; seed++)
+		{
+			var model = new RrkModel();
+			var graph = model.AddGraph(-1);
+			model.NewGraphRandom(graph, seed);
+			var nodes = new[] { AddNode(model, graph), AddNode(model, graph), AddNode(model, graph) };
+			var edges = new[] { AddEdge(model, nodes[0], nodes[1]), AddEdge(model, nodes[1], nodes[2]), AddEdge(model, nodes[2], nodes[0]) };
+
+			new GreedyCycleBreaker().Process(model, graph);
+
+			var expected = new JavaRandom(seed);
+			var pick = expected.NextIntBounded(3);
+			drawn.Add(pick);
+			var into = edges[(pick + 2) % 3];
+			for (var i = 0; i < 3; i++)
+				model.IsReversed(edges[i]).Should().Be(edges[i] == into, $"seed {seed}, edge {i}");
+			model.GraphRandom(graph).NextInt().Should().Be(expected.NextInt(), $"seed {seed}");
+		}
+
+		drawn.Count.Should().Be(3);
+	}
+
+	/// <summary>
+	/// A root that breaks cycles depth first holds a container that leaves them at ELK's default. Each graph gets its own
+	/// breaker in P1 and the same processors round it.
+	/// </summary>
+	[VerifyTest]
+	public void TheConfiguratorPicksEachGraphsOwnCycleBreaker()
+	{
+		var scratch = new RrkScratch();
+		var graph = scratch.Graph;
+		var root = graph.AddNode(-1, 0, 0);
+		graph.SetHierarchy(root, HierarchyHandling.IncludeChildren);
+		graph.SetCycleBreaking(root, CycleBreakingStrategy.DepthFirst);
+		var a = graph.AddNode(root, 10, 10);
+		var container = graph.AddNode(root, 0, 0);
+		graph.SetCycleBreaking(container, CycleBreakingStrategy.Greedy);
+		var b = graph.AddNode(container, 10, 10);
+		var c = graph.AddNode(container, 10, 10);
+		graph.AddEdge(b, c);
+		graph.AddEdge(c, b);
+		graph.AddEdge(a, b);
+		var model = scratch.Model;
+		scratch.Importer.ImportGraph(graph, model, root);
+
+		var configurator = new GraphConfigurator();
+		var breakers = new Dictionary<int, LayoutProcessor>();
+		for (var g = 0; g < model.GraphCount; g++)
+		{
+			configurator.PrepareGraphForLayout(model, g);
+			var processors = Items(model, model.Processors(g)).Select(p => (LayoutProcessor)p).ToArray();
+			breakers[model.GraphOrigin(g)] = processors.Single(p => p is LayoutProcessor.DepthFirstCycleBreaker or LayoutProcessor.GreedyCycleBreaker);
+			processors.Should().Contain(LayoutProcessor.ReversedEdgeRestorer);
+		}
+
+		breakers[root].Should().Be(LayoutProcessor.DepthFirstCycleBreaker);
+		breakers[container].Should().Be(LayoutProcessor.GreedyCycleBreaker);
+	}
+
+	/// <summary>
+	/// A flat run of a and b with a→b and b→a that leaves cycle breaking at <c>GREEDY</c>. Both have the outflow 0, and
+	/// <c>new Random(1).nextInt(2)</c> is 1, so b takes the first mark and the driver turns a→b, where the depth-first
+	/// breaker turns b→a.
+	/// </summary>
+	[VerifyTest]
+	public void TheDriverRunsTheGreedyBreakerWithTheGraphsRandomSource()
+	{
+		foreach (var (strategy, reversedFirst) in new[] { (CycleBreakingStrategy.Greedy, true), (CycleBreakingStrategy.DepthFirst, false) })
+		{
+			var scratch = new RrkScratch();
+			var graph = scratch.Graph;
+			var root = graph.AddNode(-1, 0, 0);
+			graph.SetCycleBreaking(root, strategy);
+			var a = graph.AddNode(root, 10, 10);
+			var b = graph.AddNode(root, 10, 10);
+			var ab = graph.AddEdge(a, b);
+			var ba = graph.AddEdge(b, a);
+			var model = scratch.Model;
+
+			scratch.Layered.StopAfter(LayoutProcessor.NetworkSimplexLayerer);
+			LayeredLayoutProvider.Layout(scratch, root);
+			scratch.Layered.RunToTheEnd();
+
+			var reversed = Enumerable.Range(0, model.EdgeCount).Where(model.IsReversed).Select(model.EdgeOrigin).ToArray();
+			VerifyEquivalent(reversed, new[] { reversedFirst ? ab : ba });
+		}
 	}
 
 	[VerifyTest]

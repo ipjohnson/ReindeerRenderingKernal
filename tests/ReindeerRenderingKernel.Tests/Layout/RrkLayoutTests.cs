@@ -103,7 +103,7 @@ public sealed class RrkLayoutTests
 			("nodeSize.minimum", "(1)", g => g.Children[1].LayoutOptions["nodeSize.minimum"] = "(1)"),
 			("nodeSize.constraints", "[MINIMUM_SIZE]", g => g.Children[1].LayoutOptions["nodeSize.constraints"] = "[MINIMUM_SIZE]"),
 			("nodeLabels.placement", "[H_LEFT V_TOP, INSIDE]", g => g.Children[1].LayoutOptions["nodeLabels.placement"] = "[H_LEFT V_TOP, INSIDE]"),
-			("elk.layered.cycleBreaking.strategy", "GREEDY", g => g.LayoutOptions["elk.layered.cycleBreaking.strategy"] = "GREEDY"),
+			("elk.layered.cycleBreaking.strategy", "INTERACTIVE", g => g.LayoutOptions["elk.layered.cycleBreaking.strategy"] = "INTERACTIVE"),
 			("elk.layered.mergeEdges", "true", g => g.LayoutOptions["elk.layered.mergeEdges"] = "true"),
 			("elk.layered.unnecessaryBendpoints", "yes", g => g.LayoutOptions["elk.layered.unnecessaryBendpoints"] = "yes"),
 			("elk.layered.edgeRouting.selfLoopDistribution", "EQUALLY", g => g.Children[0].LayoutOptions["elk.layered.edgeRouting.selfLoopDistribution"] = "EQUALLY"),
@@ -114,7 +114,6 @@ public sealed class RrkLayoutTests
 			("elk.spacing.edgeLabel", "3", g => g.Edges[0].Labels[0].LayoutOptions["elk.spacing.edgeLabel"] = "3"),
 			("elk.edgeLabels.inline", "true", g => g.Edges[0].LayoutOptions["elk.edgeLabels.inline"] = "true"),
 			("elk.nodeLabels.padding", "4", g => g.Children[1].Labels[0].LayoutOptions["elk.nodeLabels.padding"] = "4"),
-			("elk.layered.cycleBreaking.strategy", null, g => g.Children[1].LayoutOptions.Remove("elk.layered.cycleBreaking.strategy")),
 			("elk.nodeLabels.placement", null, g => g.Children[1].LayoutOptions.Remove("nodeLabels.placement")),
 		];
 		foreach (var (key, value, change) in cases)
@@ -127,6 +126,50 @@ public sealed class RrkLayoutTests
 			(failure.Key, failure.Value).Should().Be((key, value), failure.Message);
 			failure.Message.Should().Contain($"'{key}'");
 		}
+	}
+
+	/// <summary>
+	/// a and b with a→b and b→a laid out down. ELK's greedy breaker draws b with <c>new Random(1).nextInt(2)</c> and
+	/// turns a→b, so b is above a. The depth-first breaker turns b→a and puts a above b.
+	/// </summary>
+	[VerifyTest]
+	public void AGraphThatLeavesCycleBreakingOutBreaksItsCyclesWithElksDefaultGreedy()
+	{
+		static ElkNode Cycle(string? strategy)
+		{
+			var root = new ElkNode
+			{
+				Id = "root",
+				LayoutOptions = { ["elk.direction"] = "DOWN" },
+				Children = { ElkTestGraphs.Leaf("a", 80, 40), ElkTestGraphs.Leaf("b", 80, 40) },
+				Edges = { ElkTestGraphs.Edge("a-b", "a", "b"), ElkTestGraphs.Edge("b-a", "b", "a") },
+			};
+			if (strategy is not null)
+				root.LayoutOptions["elk.layered.cycleBreaking.strategy"] = strategy;
+			return root;
+		}
+
+		var unset = RrkLayout.Layout(Cycle(null));
+		var greedy = RrkLayout.Layout(Cycle("GREEDY"));
+		var depthFirst = RrkLayout.Layout(Cycle("DEPTH_FIRST"));
+
+		ElkTestGraphs.Dump(unset).Should().Be(ElkTestGraphs.Dump(greedy));
+		greedy.Children[1].Y.Should().BeLessThan(greedy.Children[0].Y);
+		depthFirst.Children[0].Y.Should().BeLessThan(depthFirst.Children[1].Y);
+	}
+
+	[VerifyTest]
+	public void AContainerThatLeavesCycleBreakingOutLaysOut()
+	{
+		var graph = Flowchart();
+		graph.LayoutOptions.Remove("elk.layered.cycleBreaking.strategy");
+		graph.Children[1].LayoutOptions.Remove("elk.layered.cycleBreaking.strategy");
+
+		RrkLayout.Layout(graph);
+
+		var (b, c) = (graph.Children[1].Children[0], graph.Children[1].Children[1]);
+		b.Y.Should().BeLessThan(c.Y);
+		graph.Edges[1].Sections.Should().ContainSingle();
 	}
 
 	[VerifyTest]

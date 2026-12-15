@@ -64,10 +64,10 @@ the first engine that refused the graph.
 | Recording | Refused by | Reason |
 |---|---|---|
 | `corpus/agentflow/docs-agentflow-012.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | The node 'tools' sets the option 'elk.algorithm' to 'elk.rectpacking', which RRK does not support. RRK takes layered, elk.layered, org.eclipse.elk.layered, box, elk.box or org.eclipse.elk.box. |
-| `corpus/class/fuzz-123fb30a7756c89b.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | The node '-' has children that ELK Layered lays out, and leaves the option 'elk.layered.cycleBreaking.strategy' at ELK's default GREEDY, which RRK does not have. Set it to DEPTH_FIRST. |
-| `corpus/class/fuzz-19b221aa64829d0f.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | The node '-' has children that ELK Layered lays out, and leaves the option 'elk.layered.cycleBreaking.strategy' at ELK's default GREEDY, which RRK does not have. Set it to DEPTH_FIRST. |
-| `corpus/class/fuzz-47c5685bbbc1348e.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | The node '-' has children that ELK Layered lays out, and leaves the option 'elk.layered.cycleBreaking.strategy' at ELK's default GREEDY, which RRK does not have. Set it to DEPTH_FIRST. |
-| `corpus/class/fuzz-6f220ee96d5de966.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | The node 'A' has children that ELK Layered lays out, and leaves the option 'elk.layered.cycleBreaking.strategy' at ELK's default GREEDY, which RRK does not have. Set it to DEPTH_FIRST. |
+| `corpus/class/fuzz-123fb30a7756c89b.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | Two nodes have the id '-'. |
+| `corpus/class/fuzz-19b221aa64829d0f.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | Two nodes have the id '-'. |
+| `corpus/class/fuzz-47c5685bbbc1348e.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | Two nodes have the id '-'. |
+| `corpus/class/fuzz-6f220ee96d5de966.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | Two nodes have the id 'A'. |
 | `corpus/flowchart/e2e-flowchart-nightly-check-elk-container-algorithms-elk-rectpacking-layout-with-edges.elk.txt` | RRK, .NET JIT; RRK, .NET native AOT; RRK, node; RRK, Dart AOT | The node 'root' sets the option 'elk.algorithm' to 'elk.rectpacking', which RRK does not support. RRK takes layered, elk.layered, org.eclipse.elk.layered, box, elk.box or org.eclipse.elk.box. |
 
 ## How it was measured

@@ -1,3 +1,5 @@
+![Reindeer with graph nodes on its antlers](https://raw.githubusercontent.com/ipjohnson/ReindeerRenderingKernal/main/docs/branding/logo.svg)
+
 # reindeer-rendering-kernel
 
 ReindeerRenderingKernel (RRK) is a layered graph layout engine. It is a port of the layered algorithm of the

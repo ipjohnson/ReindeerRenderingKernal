@@ -2,6 +2,7 @@
 // RRK's entry for elkjs's graph in TypeScript, written by hand: what RrkLayout, ElkGraphReader and ElkOptions are in C#.
 // docs/api.md gives what it reads and what it refuses.
 import { ContentAlignment } from './ContentAlignment.ts';
+import { CycleBreakingStrategy } from './CycleBreakingStrategy.ts';
 import { Direction } from './Direction.ts';
 import { EdgeLabelPlacement } from './EdgeLabelPlacement.ts';
 import { FixedAlignment } from './FixedAlignment.ts';
@@ -317,7 +318,7 @@ function addNode(builder: RrkGraphBuilder, node: ElkNode, parent: number, buffer
 				}
 				break;
 			case Option.CycleBreakingStrategy:
-				depthFirst = oneOf(key, value, owner, 'DEPTH_FIRST') === 'DEPTH_FIRST';
+				depthFirst = oneOf(key, value, owner, 'GREEDY', 'DEPTH_FIRST') === 'DEPTH_FIRST';
 				break;
 			case Option.LayeringStrategy:
 				oneOf(key, value, owner, 'NETWORK_SIMPLEX');
@@ -376,13 +377,7 @@ function addNode(builder: RrkGraphBuilder, node: ElkNode, parent: number, buffer
 	} else if (boxKey !== null) {
 		throw new RrkOptionException(boxKey, boxValue, `The node '${nodeId}' sets the option '${boxKey}', which RRK reads on a node of elk.box alone.`);
 	}
-	if (list(node.children).length > 0 && !box && !depthFirst) {
-		throw new RrkOptionException(
-			CycleBreakingKey,
-			null,
-			`The node '${nodeId}' has children that ELK Layered lays out, and leaves the option '${CycleBreakingKey}' at ELK's default GREEDY, which RRK does not have. Set it to DEPTH_FIRST.`,
-		);
-	}
+	builder.setCycleBreaking(id, depthFirst ? CycleBreakingStrategy.DepthFirst : CycleBreakingStrategy.Greedy);
 
 	if (minimumConstraint) {
 		builder.setMinimumSize(id, minimum[0], minimum[1]);
@@ -594,8 +589,6 @@ class Option {
 	static readonly EdgeLabelsPlacement = 31;
 	static readonly EdgeLabelsInline = 32;
 }
-
-const CycleBreakingKey = 'elk.layered.cycleBreaking.strategy';
 
 const NodeLabelsPlacementKey = 'elk.nodeLabels.placement';
 

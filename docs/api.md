@@ -69,8 +69,9 @@ builder.Layout(null);
 
 A setter of the builder is an option of the tables below. Its `Layout` gives a node of `HierarchyHandling.Inherit` its
 parent's handling and the root `SeparateChildren`, as ELK does, and a node with children of `Direction.Undefined` its
-parent's direction. `RrkGraphBuilder` assumes depth-first cycle breaking and the other values the tables fix, and does
-not check them. `Clear` empties the builder for the next graph and keeps its arrays.
+parent's direction. `RrkGraphBuilder` breaks cycles depth first unless `SetCycleBreaking` sets
+`CycleBreakingStrategy.Greedy`. It assumes the other values the tables fix, and does not check them. `Clear` empties
+the builder for the next graph and keeps its arrays.
 
 ### SplashTheMusical
 
@@ -181,8 +182,6 @@ and every refusal with C#'s.
 
 - a key RRK does not read, on a node, an edge, an edge label or a node label;
 - a value of a key outside those the tables list;
-- a node with children that ELK Layered lays out and that does not set `elk.layered.cycleBreaking.strategy` to
-  `DEPTH_FIRST`, because RRK does not have ELK's default, `GREEDY`;
 - a node with a label that does not set `elk.nodeLabels.placement` to `[H_CENTER V_TOP, INSIDE]`, the one placement RRK
   lays out;
 - `elk.aspectRatio`, `elk.expandNodes` or `elk.contentAlignment` on a node whose algorithm is not `elk.box`.
@@ -218,7 +217,7 @@ elkjs, over all 3,063 recorded calls.
 | `elk.layered.considerModelOrder.strategy` | `NONE`, `NODES_AND_EDGES` | `NODES_AND_EDGES` 3,063 | |
 | `elk.layered.unnecessaryBendpoints` | a boolean | `true` 3,063 | |
 | `elk.layered.nodePlacement.bk.fixedAlignment` | `NONE`, `LEFTUP`, `RIGHTUP`, `LEFTDOWN`, `RIGHTDOWN`, `BALANCED` | `BALANCED` 4,477 | |
-| `elk.layered.cycleBreaking.strategy` | `DEPTH_FIRST` | `DEPTH_FIRST` 4,477 | A node with children that ELK Layered lays out must set it |
+| `elk.layered.cycleBreaking.strategy` | `GREEDY`, `DEPTH_FIRST` | `DEPTH_FIRST` 4,477 | `GREEDY`, ELK's default, draws among nodes of equal outflow from the graph's random source as ELK does |
 | `elk.layered.layering.strategy` | `NETWORK_SIMPLEX` | `NETWORK_SIMPLEX` 3,063 | ELK's default, the one layering RRK has |
 | `elk.layered.nodePlacement.strategy` | `BRANDES_KOEPF` | `BRANDES_KOEPF` 4,477 | ELK's default, the one node placement RRK has |
 | `elk.layered.crossingMinimization.forceNodeModelOrder` | `false` | `false` 3,063 | ELK's default |
