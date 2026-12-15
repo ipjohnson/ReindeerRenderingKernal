@@ -220,7 +220,7 @@ int _addNode(RrkGraphBuilder builder, Map<String, dynamic> node, int parent, Rrk
           throw _unsupported(key, value, owner, 'true');
         }
       case _Option.cycleBreakingStrategy:
-        depthFirst = _oneOf(key, value, owner, ['DEPTH_FIRST']) == 'DEPTH_FIRST';
+        depthFirst = _oneOf(key, value, owner, ['GREEDY', 'DEPTH_FIRST']) == 'DEPTH_FIRST';
       case _Option.layeringStrategy:
         _oneOf(key, value, owner, ['NETWORK_SIMPLEX']);
       case _Option.nodePlacementStrategy:
@@ -268,12 +268,7 @@ int _addNode(RrkGraphBuilder builder, Map<String, dynamic> node, int parent, Rrk
   } else if (boxKey != null) {
     throw RrkOptionException(boxKey, boxValue, "The node '$nodeId' sets the option '$boxKey', which RRK reads on a node of elk.box alone.");
   }
-  if (_list(node['children']).isNotEmpty && !box && !depthFirst) {
-    throw RrkOptionException(
-        _cycleBreakingKey,
-        null,
-        "The node '$nodeId' has children that ELK Layered lays out, and leaves the option '$_cycleBreakingKey' at ELK's default GREEDY, which RRK does not have. Set it to DEPTH_FIRST.");
-  }
+  builder.setCycleBreaking(id, depthFirst ? CycleBreakingStrategy.DepthFirst : CycleBreakingStrategy.Greedy);
 
   if (minimumConstraint) {
     builder.setMinimumSize(id, minimum.$1, minimum.$2);
@@ -487,8 +482,6 @@ abstract final class _Option {
   static const int edgeLabelsPlacement = 31;
   static const int edgeLabelsInline = 32;
 }
-
-const String _cycleBreakingKey = 'elk.layered.cycleBreaking.strategy';
 
 const String _nodeLabelsPlacementKey = 'elk.nodeLabels.placement';
 

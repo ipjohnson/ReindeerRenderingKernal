@@ -9,7 +9,7 @@ namespace ReindeerRenderingKernel.Tests.Transpile.Probe;
 /// </summary>
 internal static class TranspileProbe
 {
-	public const int Count = 42;
+	public const int Count = 43;
 
 	public static int Run(int index) => index switch
 	{
@@ -54,7 +54,8 @@ internal static class TranspileProbe
 		38 => HierarchicalRoutes(),
 		39 => NestedSweep(),
 		40 => GreedySwitch(),
-		_ => BoolAssignments(),
+		41 => BoolAssignments(),
+		_ => GreedyCycles(),
 	};
 
 	private static int Mix(int sum, int value) => unchecked(sum * 31 + value);
@@ -769,6 +770,47 @@ internal static class TranspileProbe
 				sum = Mix(sum, model.Source(edge));
 				sum = Mix(sum, model.Target(edge));
 			}
+		}
+
+		return sum;
+	}
+
+	/// <summary>
+	/// <see cref="GreedyCycleBreaker"/> on random graphs with cycles, self loops, parallel edges and isolated nodes, each
+	/// with a random source of its own seed: every edge's ends and whether it turned, then the source's next draw.
+	/// </summary>
+	private static int GreedyCycles()
+	{
+		var model = new RrkModel();
+		var breaker = new GreedyCycleBreaker();
+		var shapes = new JavaRandom(24);
+		var sum = 0;
+		for (var round = 0; round < 40; round++)
+		{
+			model.Reset();
+			var graph = model.AddGraph(-1);
+			model.NewGraphRandom(graph, round);
+			var nodeCount = 1 + shapes.NextIntBounded(9);
+			var nodes = new int[nodeCount];
+			for (var i = 0; i < nodeCount; i++)
+			{
+				nodes[i] = model.AddNode(graph);
+				model.Lists.Add(model.LayerlessNodes(graph), nodes[i]);
+			}
+
+			var edgeCount = shapes.NextIntBounded(3 * nodeCount);
+			for (var i = 0; i < edgeCount; i++)
+				ProbeEdge(model, nodes[shapes.NextIntBounded(nodeCount)], nodes[shapes.NextIntBounded(nodeCount)], 0, 0);
+
+			breaker.Process(model, graph);
+			for (var edge = 0; edge < model.EdgeCount; edge++)
+			{
+				sum = Mix(sum, model.IsReversed(edge) ? 1 : 0);
+				sum = Mix(sum, model.Source(edge));
+				sum = Mix(sum, model.Target(edge));
+			}
+
+			sum = Mix(sum, model.GraphRandom(graph).NextInt());
 		}
 
 		return sum;

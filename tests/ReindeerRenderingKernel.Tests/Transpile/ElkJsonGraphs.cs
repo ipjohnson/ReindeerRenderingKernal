@@ -33,7 +33,10 @@ internal static class ElkJsonGraphs
 		return graphs;
 	}
 
-	/// <summary>Graphs that take each option in another of the forms <c>docs/api.md</c> allows, and that RRK lays out.</summary>
+	/// <summary>
+	/// Graphs that take each option in another of the forms <c>docs/api.md</c> allows, and graphs with cycles that set
+	/// or leave cycle breaking at <c>GREEDY</c>, that RRK lays out.
+	/// </summary>
 	public static List<(string Name, string Json)> Accepted() =>
 	[
 		("option forms", """
@@ -56,6 +59,19 @@ internal static class ElkJsonGraphs
 			  {"id":"e4","sources":["a"],"targets":["box"]},
 			  {"id":"e5","sources":["c"],"targets":["c"]}]}
 			"""),
+		("greedy cycle breaking", """
+			{"id":"root","layoutOptions":{"elk.layered.cycleBreaking.strategy":"GREEDY"},
+			 "children":[{"id":"a","width":10,"height":10},{"id":"b","width":20,"height":10},{"id":"c","width":10,"height":30},{"id":"d","width":15,"height":15}],
+			 "edges":[{"id":"e1","sources":["a"],"targets":["b"]},{"id":"e2","sources":["b"],"targets":["c"]},{"id":"e3","sources":["c"],"targets":["a"]},
+			  {"id":"e4","sources":["c"],"targets":["d"]},{"id":"e5","sources":["d"],"targets":["b"]},{"id":"e6","sources":["d"],"targets":["d"]}]}
+			"""),
+		("no cycle breaking", """
+			{"id":"root","layoutOptions":{"elk.hierarchyHandling":"INCLUDE_CHILDREN"},
+			 "children":[{"id":"a","width":10,"height":10},
+			  {"id":"g","children":[{"id":"b","width":20,"height":10},{"id":"c","width":10,"height":30},{"id":"d","width":15,"height":15}]}],
+			 "edges":[{"id":"e1","sources":["a"],"targets":["b"]},{"id":"e2","sources":["b"],"targets":["c"]},{"id":"e3","sources":["c"],"targets":["d"]},
+			  {"id":"e4","sources":["d"],"targets":["b"]},{"id":"e5","sources":["c"],"targets":["b"]}]}
+			"""),
 	];
 
 	/// <summary>Graphs RRK refuses, one refusal of <c>docs/api.md</c> each.</summary>
@@ -75,10 +91,8 @@ internal static class ElkJsonGraphs
 		("size constraint alone", Flat("\"elk.nodeSize.constraints\":\"[MINIMUM_SIZE]\"")),
 		("merged edges", Flat("\"elk.layered.mergeEdges\":\"true\"")),
 		("hierarchy edges not merged", Flat("\"elk.layered.mergeHierarchyEdges\":\"false\"")),
-		("greedy cycle breaking", """{"id":"root","layoutOptions":{"elk.layered.cycleBreaking.strategy":"GREEDY"},"children":[{"id":"a","width":10,"height":10}]}"""),
 		("box option on a layered node", Flat("\"elk.aspectRatio\":\"1.6\"")),
 		("rectpacking", Flat("\"elk.algorithm\":\"elk.rectpacking\"")),
-		("no cycle breaking", """{"id":"root","children":[{"id":"a","width":10,"height":10}]}"""),
 		("content alignment twice horizontal", """
 			{"id":"root","layoutOptions":{"elk.algorithm":"elk.box","elk.contentAlignment":"H_CENTER H_LEFT"},"children":[{"id":"a","width":10,"height":10}]}
 			"""),

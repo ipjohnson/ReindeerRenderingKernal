@@ -162,7 +162,7 @@ internal static class ElkGraphReader
 						throw ElkOptions.Unsupported(key, value, owner, "true");
 					break;
 				case RrkOption.CycleBreakingStrategy:
-					depthFirst = ElkOptions.OneOf(key, value, owner, "DEPTH_FIRST") == "DEPTH_FIRST";
+					depthFirst = ElkOptions.OneOf(key, value, owner, "GREEDY", "DEPTH_FIRST") == "DEPTH_FIRST";
 					break;
 				case RrkOption.LayeringStrategy:
 					ElkOptions.OneOf(key, value, owner, "NETWORK_SIMPLEX");
@@ -209,13 +209,7 @@ internal static class ElkGraphReader
 			builder.SetBox(id);
 		else if (boxKey is not null)
 			throw new RrkOptionException(boxKey, node.LayoutOptions[boxKey], $"The node '{node.Id}' sets the option '{boxKey}', which RRK reads on a node of elk.box alone.");
-		if (node.Children.Count > 0 && !box && !depthFirst)
-		{
-			throw new RrkOptionException(
-				ElkOptions.CycleBreakingKey,
-				null,
-				$"The node '{node.Id}' has children that ELK Layered lays out, and leaves the option '{ElkOptions.CycleBreakingKey}' at ELK's default GREEDY, which RRK does not have. Set it to DEPTH_FIRST.");
-		}
+		builder.SetCycleBreaking(id, depthFirst ? CycleBreakingStrategy.DepthFirst : CycleBreakingStrategy.Greedy);
 
 		if (minimumConstraint)
 			builder.SetMinimumSize(id, minimum.Width, minimum.Height);

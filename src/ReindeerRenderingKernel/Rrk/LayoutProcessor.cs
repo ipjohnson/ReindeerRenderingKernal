@@ -5,7 +5,7 @@ namespace ReindeerRenderingKernel;
 /// The processors of ELK's <c>ILayoutProcessor</c> that run for mermaid's options. The intermediate processors come
 /// first, the values of <c>IntermediateProcessorStrategy</c> that mermaid's options reach, in that enum's order, which
 /// <see cref="AlgorithmAssembler"/> sorts a slot by. The five phases follow, as <c>GraphConfigurator</c> picks them for
-/// mermaid's options, and then the two processors <c>ElkLayered.doCompoundLayout</c> runs round the others.
+/// mermaid's options and ELK's default cycle breaking, and then the two processors <c>ElkLayered.doCompoundLayout</c> runs round the others.
 /// </summary>
 internal enum LayoutProcessor
 {
@@ -48,6 +48,9 @@ internal enum LayoutProcessor
 
 	/// <summary><c>p1cycles.DepthFirstCycleBreaker</c>, mermaid's <c>cycleBreaking.strategy</c>.</summary>
 	DepthFirstCycleBreaker,
+
+	/// <summary><c>p1cycles.GreedyCycleBreaker</c>, ELK's default <c>cycleBreaking.strategy</c>.</summary>
+	GreedyCycleBreaker,
 
 	/// <summary><c>p2layers.NetworkSimplexLayerer</c>, ELK's default and mermaid's <c>layering.strategy</c>.</summary>
 	NetworkSimplexLayerer,

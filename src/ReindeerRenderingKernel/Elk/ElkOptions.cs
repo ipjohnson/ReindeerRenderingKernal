@@ -47,8 +47,6 @@ internal enum RrkOption
 /// </summary>
 internal static class ElkOptions
 {
-	public const string CycleBreakingKey = "elk.layered.cycleBreaking.strategy";
-
 	public const string NodeLabelsPlacementKey = "elk.nodeLabels.placement";
 
 	private static readonly (string Id, RrkOption Option)[] NodeOptions =

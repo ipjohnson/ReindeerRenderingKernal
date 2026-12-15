@@ -50,6 +50,7 @@ public sealed class RrkDriverTests
 		[LayoutProcessor.HierarchicalNodeResizer] = "Resize child graph to fit parent.",
 		[LayoutProcessor.DirectionPostprocessor] = "Graph transformation (TO_INTERNAL_LTR)",
 		[LayoutProcessor.DepthFirstCycleBreaker] = "Depth-first cycle removal",
+		[LayoutProcessor.GreedyCycleBreaker] = "Greedy cycle removal",
 		[LayoutProcessor.NetworkSimplexLayerer] = "Network simplex layering",
 		[LayoutProcessor.LayerSweepCrossingMinimizer] = "Minimize Crossings BARYCENTER",
 		[LayoutProcessor.BKNodePlacer] = "Brandes & Koepf node placement",
