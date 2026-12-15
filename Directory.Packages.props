@@ -3,7 +3,14 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
+    <!-- SplashTheMusical's ELK engine interface, which RrkElkEngine implements, and its container registration. -->
+    <PackageVersion Include="SplashTheMusical.Layout" Version="0.3.0-alpha" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Test dependencies -->
+    <PackageVersion Include="SplashTheMusical" Version="0.3.0-alpha" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
     <PackageVersion Include="VerificationGlue.Tests" Version="1.0.0-rc.2" />
     <PackageVersion Include="CsCheck" Version="5.0.2" />
     <PackageVersion Include="VerificationGlue" Version="1.0.0-rc.2" />

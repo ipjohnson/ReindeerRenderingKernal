@@ -10,7 +10,9 @@
 # Each takes its version from the Version of src/ReindeerRenderingKernel, and the templates of the npm and pub packages
 # are packages/npm and packages/dart. The script fails when a package misses a file, states another licence than
 # EPL-2.0 OR GPL-3.0-or-later, or, installed into a scratch project from its file alone, gives a layout of a recording
-# other than the NuGet package's.
+# other than the NuGet package's. The NuGet package is also installed as SplashTheMusical's ELK engine, through
+# AddReindeerRenderingKernel, and must give the same layout. Its dependencies, SplashTheMusical.Layout among them, come
+# from nuget.org. The npm and pub packages must name no SplashTheMusical type.
 #
 # Usage: bash tools/packages/pack.sh [recording.elk.txt ...]
 # It needs the .NET SDK of global.json, node 18 or later with npm, and the Dart SDK. npm fetches typescript and
@@ -86,6 +88,9 @@ unzip -q "$nupkg" ReindeerRenderingKernel.nuspec LICENSE.md NOTICE.md LICENSE-MI
 grep -qF "<license type=\"expression\">$license</license>" "$scratch/nuget/ReindeerRenderingKernel.nuspec" \
 	|| fail "The nuspec of $nupkg does not state $license."
 grep -qF "<version>$version</version>" "$scratch/nuget/ReindeerRenderingKernel.nuspec" || fail "$nupkg is not version $version."
+for dependency in SplashTheMusical.Layout Microsoft.Extensions.DependencyInjection.Abstractions; do
+	grep -qF "<dependency id=\"$dependency\"" "$scratch/nuget/ReindeerRenderingKernel.nuspec" || fail "The nuspec of $nupkg does not depend on $dependency."
+done
 same "LICENSE.md of $nupkg" "$scratch/nuget/LICENSE.md" LICENSE.md
 same "NOTICE.md of $nupkg" "$scratch/nuget/NOTICE.md" NOTICE.md
 same "LICENSE-MIT.md of $nupkg" "$scratch/nuget/LICENSE-MIT.md" LICENSE-MIT.md
@@ -93,6 +98,10 @@ same "LICENSE-MIT.md of $nupkg" "$scratch/nuget/LICENSE-MIT.md" LICENSE-MIT.md
 step "Transpile"
 dotnet run --project "$repo/tools/Transpile" -c Release -- "$scratch/transpiled" \
 	"rrk=$repo/src/ReindeerRenderingKernel/Rrk,$repo/src/ReindeerRenderingKernel/Common" > /dev/null
+# src/ReindeerRenderingKernel/Stm, the SplashTheMusical engine, is C# alone.
+if grep -rl "SplashTheMusical" "$scratch/transpiled"; then
+	fail "The transpiled TypeScript or Dart above names SplashTheMusical."
+fi
 
 step "npm"
 build=$scratch/npm-build
@@ -168,15 +177,26 @@ cat > "$app/Scratch.csproj" <<'EOF'
   </PropertyGroup>
 </Project>
 EOF
-cat > "$app/nuget.config" <<EOF
+# ReindeerRenderingKernel from the package built here alone, and its dependencies from nuget.org.
+cat > "$scratch/nuget.config" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
     <clear />
     <add key="packed" value="$out/nuget" />
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
   </packageSources>
+  <packageSourceMapping>
+    <packageSource key="packed">
+      <package pattern="ReindeerRenderingKernel" />
+    </packageSource>
+    <packageSource key="nuget.org">
+      <package pattern="*" />
+    </packageSource>
+  </packageSourceMapping>
 </configuration>
 EOF
+cp "$scratch/nuget.config" "$app/"
 cp "$here/scratch/Program.cs" "$scratch/graphs.jsonl" "$app/"
 (
 	cd "$app"
@@ -184,6 +204,19 @@ cp "$here/scratch/Program.cs" "$scratch/graphs.jsonl" "$app/"
 	dotnet run -c Release > "$scratch/dotnet.jsonl"
 )
 [ "$(wc -l < "$scratch/dotnet.jsonl")" -eq "$(wc -l < "$scratch/graphs.jsonl")" ] || fail "The NuGet package laid out $(wc -l < "$scratch/dotnet.jsonl") of the graphs."
+
+step "Install the NuGet package as SplashTheMusical's ELK engine and lay out the recording"
+app=$scratch/dotnet-stm-app
+mkdir "$app"
+cp "$scratch/dotnet-app/Scratch.csproj" "$scratch/nuget.config" "$scratch/graphs.jsonl" "$app/"
+cp "$here/scratch/stm/Program.cs" "$app/"
+(
+	cd "$app"
+	dotnet add package ReindeerRenderingKernel --version "$version"
+	dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.0
+	dotnet run -c Release > "$scratch/stm.jsonl"
+)
+node "$here/layouts.mjs" compare "$scratch/dotnet.jsonl" "$scratch/stm.jsonl" "The NuGet package through SplashTheMusical's IElkLayoutEngine" --no-shapes
 
 step "Install the npm package and lay out the recording"
 app=$scratch/npm-app

@@ -6,6 +6,8 @@
     <PackageReference Include="VerificationGlue.Tests" />
     <PackageReference Include="CsCheck" />
     <PackageReference Include="VerificationGlue" />
+    <!-- RrkElkEngineTests resolves the engine AddReindeerRenderingKernel registers. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/ReindeerRenderingKernel/ReindeerRenderingKernel.csproj" />

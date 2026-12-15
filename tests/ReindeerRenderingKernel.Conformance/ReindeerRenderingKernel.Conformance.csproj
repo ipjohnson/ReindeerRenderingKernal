@@ -5,6 +5,9 @@
   <ItemGroup>
     <PackageReference Include="VerificationGlue.Tests" />
     <PackageReference Include="VerificationGlue" />
+    <!-- RrkElkEngineTests renders with STM and registers RRK in a container. -->
+    <PackageReference Include="SplashTheMusical" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/ReindeerRenderingKernel/ReindeerRenderingKernel.csproj" />
