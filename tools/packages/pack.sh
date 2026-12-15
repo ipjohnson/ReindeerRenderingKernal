@@ -81,10 +81,12 @@ dotnet pack "$repo/src/ReindeerRenderingKernel/ReindeerRenderingKernel.csproj" -
 nupkg=$out/nuget/ReindeerRenderingKernel.$version.nupkg
 [ -f "$nupkg" ] || fail "dotnet pack wrote no $nupkg."
 unzip -Z1 "$nupkg" > "$scratch/nuget.txt"
-has "$nupkg" "$scratch/nuget.txt" ReindeerRenderingKernel.nuspec README.md LICENSE.md NOTICE.md LICENSE-MIT.md \
+has "$nupkg" "$scratch/nuget.txt" ReindeerRenderingKernel.nuspec README.md logo.png LICENSE.md NOTICE.md LICENSE-MIT.md \
 	lib/net10.0/ReindeerRenderingKernel.dll
 mkdir "$scratch/nuget"
-unzip -q "$nupkg" ReindeerRenderingKernel.nuspec LICENSE.md NOTICE.md LICENSE-MIT.md -d "$scratch/nuget"
+unzip -q "$nupkg" ReindeerRenderingKernel.nuspec logo.png LICENSE.md NOTICE.md LICENSE-MIT.md -d "$scratch/nuget"
+grep -qF "<icon>logo.png</icon>" "$scratch/nuget/ReindeerRenderingKernel.nuspec" || fail "The nuspec of $nupkg does not name logo.png."
+same "logo.png of $nupkg" "$scratch/nuget/logo.png" docs/branding/logo.png
 grep -qF "<license type=\"expression\">$license</license>" "$scratch/nuget/ReindeerRenderingKernel.nuspec" \
 	|| fail "The nuspec of $nupkg does not state $license."
 grep -qF "<version>$version</version>" "$scratch/nuget/ReindeerRenderingKernel.nuspec" || fail "$nupkg is not version $version."
