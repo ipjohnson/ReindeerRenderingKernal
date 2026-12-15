@@ -286,6 +286,7 @@ internal sealed class ElkGraphImporter
 		model.SetRandomSeed(lgraph, elk.RandomSeed(elkgraph));
 		model.SetThoroughness(lgraph, elk.Thoroughness(elkgraph));
 		model.SetGraphFixedAlignment(lgraph, elk.FixedAlignmentOf(elkgraph));
+		model.SetGraphCycleBreaking(lgraph, elk.CycleBreakingOf(elkgraph));
 		model.SetGraphSizeConstraintBits(lgraph, SizeConstraintBits(elk, elkgraph));
 		model.GraphMinimumWidth[lgraph] = elk.MinimumWidth[elkgraph];
 		model.GraphMinimumHeight[lgraph] = elk.MinimumHeight[elkgraph];

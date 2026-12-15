@@ -69,6 +69,7 @@ internal sealed partial class RrkModel
 	private bool[] _graphConsidersModelOrder = RrkScratch.NoBools;
 	private bool[] _graphUnnecessaryBendpoints = RrkScratch.NoBools;
 	private int[] _graphFixedAlignment = RrkScratch.NoInts;
+	private int[] _graphCycleBreaking = RrkScratch.NoInts;
 	private bool[] _graphFavorStraightEdges = RrkScratch.NoBools;
 	private int[] _graphSizeConstraints = RrkScratch.NoInts;
 	private int[] _graphPortConstraints = RrkScratch.NoInts;
@@ -167,6 +168,7 @@ internal sealed partial class RrkModel
 		_graphConsidersModelOrder[graph] = false;
 		_graphUnnecessaryBendpoints[graph] = false;
 		_graphFixedAlignment[graph] = (int)FixedAlignment.None;
+		_graphCycleBreaking[graph] = (int)CycleBreakingStrategy.DepthFirst;
 		_graphFavorStraightEdges[graph] = false;
 		_graphSizeConstraints[graph] = 0;
 		_graphPortConstraints[graph] = (int)PortConstraints.Undefined;
@@ -301,6 +303,11 @@ internal sealed partial class RrkModel
 
 	public void SetGraphFixedAlignment(int graph, FixedAlignment alignment) => _graphFixedAlignment[graph] = (int)alignment;
 
+	/// <summary>The graph's <c>layered.cycleBreaking.strategy</c>, which <see cref="GraphConfigurator"/> reads.</summary>
+	public CycleBreakingStrategy GraphCycleBreaking(int graph) => (CycleBreakingStrategy)_graphCycleBreaking[graph];
+
+	public void SetGraphCycleBreaking(int graph, CycleBreakingStrategy strategy) => _graphCycleBreaking[graph] = (int)strategy;
+
 	/// <summary>The graph's <c>layered.nodePlacement.favorStraightEdges</c>, which <see cref="GraphConfigurator"/> sets.</summary>
 	public bool FavorStraightEdges(int graph) => _graphFavorStraightEdges[graph];
 
@@ -366,6 +373,7 @@ internal sealed partial class RrkModel
 		_graphConsidersModelOrder[target] = _graphConsidersModelOrder[source];
 		_graphUnnecessaryBendpoints[target] = _graphUnnecessaryBendpoints[source];
 		_graphFixedAlignment[target] = _graphFixedAlignment[source];
+		_graphCycleBreaking[target] = _graphCycleBreaking[source];
 		_graphFavorStraightEdges[target] = _graphFavorStraightEdges[source];
 		_graphSizeConstraints[target] = _graphSizeConstraints[source];
 		_graphPortConstraints[target] = _graphPortConstraints[source];
@@ -466,6 +474,7 @@ internal sealed partial class RrkModel
 		_graphConsidersModelOrder = RrkScratch.GrowBools(_graphConsidersModelOrder, length);
 		_graphUnnecessaryBendpoints = RrkScratch.GrowBools(_graphUnnecessaryBendpoints, length);
 		_graphFixedAlignment = RrkScratch.GrowInts(_graphFixedAlignment, length);
+		_graphCycleBreaking = RrkScratch.GrowInts(_graphCycleBreaking, length);
 		_graphFavorStraightEdges = RrkScratch.GrowBools(_graphFavorStraightEdges, length);
 		_graphSizeConstraints = RrkScratch.GrowInts(_graphSizeConstraints, length);
 		_graphPortConstraints = RrkScratch.GrowInts(_graphPortConstraints, length);

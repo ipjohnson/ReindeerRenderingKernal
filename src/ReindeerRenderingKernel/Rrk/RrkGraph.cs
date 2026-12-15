@@ -47,6 +47,7 @@ internal sealed partial class RrkGraph
 	private bool[] _considerModelOrder = RrkScratch.NoBools;
 	private bool[] _unnecessaryBendpoints = RrkScratch.NoBools;
 	private int[] _fixedAlignment = RrkScratch.NoInts;
+	private int[] _cycleBreaking = RrkScratch.NoInts;
 	private bool[] _hasSpacingBase = RrkScratch.NoBools;
 	private bool[] _spacingSet = RrkScratch.NoBools;
 	private bool[] _minimumSizeConstraint = RrkScratch.NoBools;
@@ -121,6 +122,7 @@ internal sealed partial class RrkGraph
 		_considerModelOrder[node] = false;
 		_unnecessaryBendpoints[node] = false;
 		_fixedAlignment[node] = (int)FixedAlignment.None;
+		_cycleBreaking[node] = (int)CycleBreakingStrategy.DepthFirst;
 		_hasSpacingBase[node] = false;
 		_minimumSizeConstraint[node] = false;
 		_nodeLabelsConstraint[node] = false;
@@ -250,6 +252,11 @@ internal sealed partial class RrkGraph
 	public FixedAlignment FixedAlignmentOf(int node) => (FixedAlignment)_fixedAlignment[node];
 
 	public void SetFixedAlignment(int node, FixedAlignment alignment) => _fixedAlignment[node] = (int)alignment;
+
+	/// <summary>The node's <c>layered.cycleBreaking.strategy</c>, <see cref="CycleBreakingStrategy.DepthFirst"/> unless set.</summary>
+	public CycleBreakingStrategy CycleBreakingOf(int node) => (CycleBreakingStrategy)_cycleBreaking[node];
+
+	public void SetCycleBreaking(int node, CycleBreakingStrategy strategy) => _cycleBreaking[node] = (int)strategy;
 
 	/// <summary>Whether the node sets <c>spacing.baseValue</c>.</summary>
 	public bool HasSpacingBase(int node) => _hasSpacingBase[node];
@@ -433,6 +440,7 @@ internal sealed partial class RrkGraph
 		_considerModelOrder = RrkScratch.GrowBools(_considerModelOrder, length);
 		_unnecessaryBendpoints = RrkScratch.GrowBools(_unnecessaryBendpoints, length);
 		_fixedAlignment = RrkScratch.GrowInts(_fixedAlignment, length);
+		_cycleBreaking = RrkScratch.GrowInts(_cycleBreaking, length);
 		_hasSpacingBase = RrkScratch.GrowBools(_hasSpacingBase, length);
 		_spacingSet = RrkScratch.GrowBools(_spacingSet, _parent.Length * RrkModel.SpacingOptions);
 		_minimumSizeConstraint = RrkScratch.GrowBools(_minimumSizeConstraint, length);

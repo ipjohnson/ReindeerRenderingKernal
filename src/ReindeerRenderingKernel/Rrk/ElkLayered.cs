@@ -13,6 +13,7 @@ internal delegate void ProcessorObserver(int graph, LayoutProcessor processor);
 /// P3, <see cref="LayerSweepCrossingMinimizer"/>, runs once on a run's root for every graph of the run. The greedy switch
 /// of a separate run is a second <see cref="LayerSweepCrossingMinimizer"/>, of the type
 /// <see cref="CrossMinType.TwoSidedGreedySwitch"/>, which runs on each component after P3.
+/// <see cref="GreedyCycleBreaker"/> draws from the graph's <see cref="RrkModel.GraphRandom"/> before them, and
 /// <see cref="SelfLoopRouter"/>, <see cref="OrthogonalEdgeRouter"/> and
 /// <see cref="HierarchicalPortOrthogonalEdgeRouter"/> draw from the graph's <see cref="RrkModel.GraphRandom"/>, after
 /// the draws of the two minimisers.
@@ -34,6 +35,7 @@ internal sealed class ElkLayered
 	private readonly LabelSideSelector _labelSideSelector = new LabelSideSelector();
 	private readonly EdgeAndLayerConstraintEdgeReverser _edgeReverser = new EdgeAndLayerConstraintEdgeReverser();
 	private readonly DepthFirstCycleBreaker _cycleBreaker = new DepthFirstCycleBreaker();
+	private readonly GreedyCycleBreaker _greedyCycleBreaker = new GreedyCycleBreaker();
 	private readonly LabelDummyInserter _labelDummyInserter = new LabelDummyInserter();
 	private readonly LayerConstraintPreprocessor _layerConstraintPreprocessor = new LayerConstraintPreprocessor();
 	private readonly NetworkSimplexLayerer _layerer = new NetworkSimplexLayerer();
@@ -406,6 +408,9 @@ internal sealed class ElkLayered
 				break;
 			case LayoutProcessor.DepthFirstCycleBreaker:
 				_cycleBreaker.Process(model, graph);
+				break;
+			case LayoutProcessor.GreedyCycleBreaker:
+				_greedyCycleBreaker.Process(model, graph);
 				break;
 			case LayoutProcessor.LabelDummyInserter:
 				_labelDummyInserter.Process(model, graph);

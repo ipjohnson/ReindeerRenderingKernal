@@ -153,6 +153,12 @@ public sealed class RrkGraphBuilder
 	public void SetFixedAlignment(int node, FixedAlignment alignment) => Scratch.Graph.SetFixedAlignment(node, alignment);
 
 	/// <summary>
+	/// <c>elk.layered.cycleBreaking.strategy</c> of a node with children. A node that leaves it unset breaks cycles
+	/// depth first, not with ELK's default <see cref="CycleBreakingStrategy.Greedy"/>.
+	/// </summary>
+	public void SetCycleBreaking(int node, CycleBreakingStrategy strategy) => Scratch.Graph.SetCycleBreaking(node, strategy);
+
+	/// <summary>
 	/// Lays out the graph: each layout run in the order of ELK's <c>RecursiveGraphLayoutEngine</c>, a run of
 	/// <c>elk.box</c> by <see cref="BoxLayoutProvider"/> and every other by <see cref="LayeredLayoutProvider"/>. A graph
 	/// is laid out once. Fill it again after <see cref="Clear"/> to lay it out again.

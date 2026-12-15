@@ -7,8 +7,9 @@ namespace ReindeerRenderingKernel;
 /// direction, hierarchy handling, model order and <see cref="GraphProperties"/> ask for.
 /// </summary>
 /// <remarks>
-/// Mermaid sets <c>DEPTH_FIRST</c>, <c>NETWORK_SIMPLEX</c> and <c>BRANDES_KOEPF</c>, and ELK's defaults give
-/// <c>LAYER_SWEEP</c> and <c>ORTHOGONAL</c>, on every graph of the calls this engine takes, so the phases are fixed. Of
+/// Mermaid sets <c>NETWORK_SIMPLEX</c> and <c>BRANDES_KOEPF</c>, and ELK's defaults give <c>LAYER_SWEEP</c> and
+/// <c>ORTHOGONAL</c>, on every graph of the calls this engine takes, so those phases are fixed. P1 is
+/// <see cref="GreedyCycleBreaker"/>, ELK's default, or <see cref="DepthFirstCycleBreaker"/>, which mermaid sets. Of
 /// the options the phase-independent configuration reads, mermaid sets none to other than its default but
 /// <c>considerModelOrder.strategy</c>: no feedback edges, label manager, interactive layout, comments, node promotion,
 /// partitions, compaction, high degree nodes, semi-interactive crossing minimisation, layer unzipping, wrapping or node
@@ -28,13 +29,15 @@ internal sealed class GraphConfigurator
 		ConfigureGraphProperties(model, graph);
 
 		_assembler.Reset();
-		_assembler.SetPhase(LayeredPhases.P1CycleBreaking, LayoutProcessor.DepthFirstCycleBreaker);
+		_assembler.SetPhase(
+			LayeredPhases.P1CycleBreaking,
+			model.GraphCycleBreaking(graph) == CycleBreakingStrategy.Greedy ? LayoutProcessor.GreedyCycleBreaker : LayoutProcessor.DepthFirstCycleBreaker);
 		_assembler.SetPhase(LayeredPhases.P2Layering, LayoutProcessor.NetworkSimplexLayerer);
 		_assembler.SetPhase(LayeredPhases.P3NodeOrdering, LayoutProcessor.LayerSweepCrossingMinimizer);
 		_assembler.SetPhase(LayeredPhases.P4NodePlacement, LayoutProcessor.BKNodePlacer);
 		_assembler.SetPhase(LayeredPhases.P5EdgeRouting, LayoutProcessor.OrthogonalEdgeRouter);
 
-		AddDepthFirstCycleBreakerConfiguration();
+		AddCycleBreakerConfiguration();
 		AddNetworkSimplexLayererConfiguration();
 		AddLayerSweepCrossingMinimizerConfiguration();
 		AddBKNodePlacerConfiguration(model, graph);
@@ -100,8 +103,11 @@ internal sealed class GraphConfigurator
 			CopyPortConstraints(model, nested);
 	}
 
-	/// <summary><c>DepthFirstCycleBreaker.getLayoutProcessorConfiguration</c>.</summary>
-	private void AddDepthFirstCycleBreakerConfiguration() =>
+	/// <summary>
+	/// <c>getLayoutProcessorConfiguration</c> of <c>DepthFirstCycleBreaker</c> and of <c>GreedyCycleBreaker</c>, which
+	/// are the same.
+	/// </summary>
+	private void AddCycleBreakerConfiguration() =>
 		_assembler.AddAfter(LayeredPhases.P5EdgeRouting, LayoutProcessor.ReversedEdgeRestorer);
 
 	/// <summary><c>NetworkSimplexLayerer.getLayoutProcessorConfiguration</c>.</summary>

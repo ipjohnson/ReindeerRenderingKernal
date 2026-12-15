@@ -11,6 +11,30 @@ logs.
 | `elk-seeds/<seed>.txt` | ELK's progress log at `randomSeed` 2 to 9 on the calls whose order changes with the seed |
 | `rrk-exact.txt` | The calls a stage test of the engine does not hold exactly, under the issue of each cause |
 | `elk-order.txt`, `elk-layers-and-bends.txt`, `elk-placement.txt` | The cases where the engine's order, layers, routes or boxes differ from ELK's |
+| `elk-greedy.txt` | elkjs 0.12.1's layouts of 90 graphs with cycles that leave cycle breaking at `GREEDY`, which `RrkGreedyTests` reads |
+| `elk-greedy.mjs` | The script that writes the graphs of `elk-greedy.txt` |
+
+## Greedy cycle breaking
+
+Mermaid sets `DEPTH_FIRST` on every node it gives options. Only four class recordings of the corpus leave a node with
+children at ELK's default `GREEDY`, the namespaces of a class of the same id, and none of them has an edge. So no
+recording holds the greedy breaker's draws. `elk-greedy.mjs` writes 90 seeded graphs in the input lines of an `.elk.txt` file: a
+third flat with `GREEDY` on the root, a third nested with `GREEDY` on the root, and a third nested with mermaid's
+`DEPTH_FIRST` on the root and containers that leave the option out. Its containers get the options mermaid gives a
+flowchart subgraph, and some are `SEPARATE_CHILDREN` with a direction of their own. SplashTheMusical's
+`tools/oracle/elk-probe.mjs` lays them out and writes the file:
+
+```
+node elk-greedy.mjs 24 90 > graphs.txt
+node <SplashTheMusical>/tools/oracle/elk-probe.mjs graphs.txt > elk-greedy.txt
+```
+
+The third comment line of `elk-greedy.txt` names the script and its arguments in place of the probe's path.
+
+RRK gives elkjs's numbers on 88 of the 90 calls. Layouts 60 and 69 have another root size. Each has a
+`SEPARATE_CHILDREN` container holding an `INCLUDE_CHILDREN` container, and self loops, and no other cycle, so the greedy
+breaker turns no edge and draws nothing there. With `DEPTH_FIRST` on every graph they differ from elkjs in the same
+numbers, and without their self loops or without the separate run they do not differ. `RrkGreedyTests` lists them.
 
 Each list starts with comment lines that say which test reads it and how. The issue numbers in them are issues of
 SplashTheMusical.
