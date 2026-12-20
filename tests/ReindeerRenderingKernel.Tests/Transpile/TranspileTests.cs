@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using ReindeerRenderingKernel.Tests.Transpile.Probe;
 
@@ -183,6 +184,26 @@ public sealed class TranspileTests
 		recordings.Count(graph => LaysOut(graph.Json)).Should().BeGreaterThanOrEqualTo(50);
 		ElkJsonGraphs.Accepted().Where(graph => !LaysOut(graph.Json)).Select(graph => graph.Name).Should().BeEmpty();
 		ElkJsonGraphs.Refused().Where(graph => LaysOut(graph.Json)).Select(graph => graph.Name).Should().BeEmpty();
+	}
+
+	/// <summary>A target's line that leaves out an edge, or an edge's label, of C#'s layout differs from it.</summary>
+	[VerifyTest]
+	public void ALayoutWithoutAnEdgeOrAnEdgeLabelDiffersFromCSharps()
+	{
+		const string json = """
+			{"id":"root","layoutOptions":{"elk.layered.cycleBreaking.strategy":"DEPTH_FIRST"},
+			 "children":[{"id":"a","width":10,"height":10},{"id":"b","width":10,"height":10}],
+			 "edges":[{"id":"e","sources":["a"],"targets":["b"],"labels":[{"text":"l","width":20,"height":8}]}]}
+			""";
+		var layout = JsonSerializer.Serialize(RrkLayout.Layout(ElkJsonGraphs.Node(JsonNode.Parse(json)!.AsObject())), JsonSerializerOptions.Web);
+		var withoutEdge = JsonNode.Parse(layout)!.AsObject();
+		withoutEdge["edges"]!.AsArray().RemoveAt(0);
+		var withoutLabel = JsonNode.Parse(layout)!.AsObject();
+		withoutLabel["edges"]![0]!["labels"]!.AsArray().RemoveAt(0);
+
+		ElkJsonGraphs.Differences("whole", json, layout).Should().BeEmpty();
+		ElkJsonGraphs.Differences("no edge", json, withoutEdge.ToJsonString()).Should().Equal(["no edge: node 'root': 1 edges in C# and 0"]);
+		ElkJsonGraphs.Differences("no label", json, withoutLabel.ToJsonString()).Should().Equal(["no label: node 'root' edge 'e': 1 labels in C# and 0"]);
 	}
 
 	/// <summary>

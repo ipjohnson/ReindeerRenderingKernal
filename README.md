@@ -36,14 +36,21 @@ The package is also SplashTheMusical's `elk` layout. A host calls `services.AddR
   `reindeer_rendering_kernel` hold beside the TypeScript and Dart `swim build` writes: the entry module, the README and
   the manifest's metadata.
 - `tools/packages/pack.sh`: builds the NuGet, npm and pub packages into `.artifacts/packages`, each with the `Version` of
-  `src/ReindeerRenderingKernel`. It installs each from its file into a scratch project, lays out a recording of `corpus`
-  with it, and fails when a package misses a file, states another licence or gives a number other than C#'s. It also
-  lays the recording out through SplashTheMusical's `IElkLayoutEngine` from the NuGet package.
+  `src/ReindeerRenderingKernel`. It fails when a package misses a file or states another licence, and runs
+  `tools/packages/compare.sh` on two recordings of `corpus`.
+- `tools/packages/compare.sh`: installs each package from its file into a scratch project, lays out recordings with it,
+  and fails when the npm package, the pub package, the NuGet package through SplashTheMusical's `IElkLayoutEngine` or
+  the NuGet package under native AOT gives a number or a refusal other than the NuGet package's.
 - `tools/benchmarks/run.sh`: times those packages and elkjs on every recording of `corpus` and writes
   [docs/benchmarks.md](docs/benchmarks.md). CI does not run it.
-- `.github/workflows/release.yml`: on a tag `v<version>`, runs `tools/packages/pack.sh` and publishes the three packages
-  to nuget.org, npm and pub.dev with each registry's trusted publishing. It fails before it publishes anything when the
-  tag is not `v` and the `Version` of `src/ReindeerRenderingKernel`, or when the tag's commit is not on `main`.
+- `.github/workflows/ci.yml`: on every pull request and push to `main`, builds and tests in Debug and Release, runs
+  the tests under native AOT, runs `tools/packages/pack.sh`, and runs `corpus.yml` on the packages it builds.
+- `.github/workflows/corpus.yml`: one job for each engine of `tools/packages/compare.sh`, each of which lays out every
+  recording in `corpus` with its package and fails on any layout or refusal other than the NuGet package's.
+- `.github/workflows/release.yml`: on a tag `v<version>`, runs `tools/packages/pack.sh` and `corpus.yml`, and publishes
+  the three packages to nuget.org, npm and pub.dev with each registry's trusted publishing. It fails before it publishes
+  anything when the tag is not `v` and the `Version` of `src/ReindeerRenderingKernel`, when the tag's commit is not on
+  `main`, or when a `corpus.yml` job fails.
 - `tests/ReindeerRenderingKernel.Tests`: the engine's unit tests and the transpile tests, whose units its swim.json
   lists.
 - `tests/ReindeerRenderingKernel.Conformance`: the conformance tests, which lay out every recorded graph and compare the

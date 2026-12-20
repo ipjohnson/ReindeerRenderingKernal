@@ -1,28 +1,51 @@
 // SPDX-License-Identifier: MIT
-// The graphs pack.sh lays out with each package, and the comparison of their layouts with C#'s.
+// The graphs compare.sh lays out with each package, and the comparison of their layouts with C#'s.
 //
-//   node layouts.mjs graphs <recording.elk.txt>...  writes the input graph of each call, one JSON line each
-//   node layouts.mjs compare <csharp.jsonl> <other.jsonl> <name> [--no-shapes]  fails on any number that differs from C#'s
+//   node layouts.mjs graphs [--names <names.txt>] <recording.elk.txt>...
+//     writes the input graph of each call, one JSON line each, and with --names the recording and call of each line
+//   node layouts.mjs compare <csharp.jsonl> <other.jsonl> <name> [--no-shapes] [--names <names.txt>]
+//     fails on any number, field or refusal that differs from C#'s, and with --names says the recording of each
 //
 // --no-shapes leaves out the sections' incomingShape and outgoingShape, which SplashTheMusical's ElkEdgeSection does not
-// have.
+// have. A line of a refused graph is {"error", "key", "message"}.
 //
 // graphs reads a recording as corpus/README.md gives its lines, as ElkJsonGraphs.Calls in the tests does. compare
 // checks the fields ElkJsonGraphs.Differences checks, every number exactly.
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
-const [command, ...args] = process.argv.slice(2);
-if (command === 'graphs' && args.length > 0) {
+const usage =
+	'usage: node layouts.mjs graphs [--names <names.txt>] <recording.elk.txt>... | compare <csharp.jsonl> <other.jsonl> <name> [--no-shapes] [--names <names.txt>]';
+const [command, ...rest] = process.argv.slice(2);
+const { args, noShapes, names } = options(rest);
+if (command === 'graphs' && args.length > 0 && !noShapes) {
+	const lines = [];
+	const called = [];
 	for (const file of args) {
-		for (const graph of calls(readFileSync(file, 'utf8').split('\n'))) {
-			console.log(JSON.stringify(graph));
-		}
+		const graphs = calls(readFileSync(file, 'utf8').split('\n'));
+		graphs.forEach((graph, i) => {
+			lines.push(JSON.stringify(graph));
+			called.push(`${file}#${i + 1}`);
+		});
 	}
-} else if (command === 'compare' && (args.length === 3 || (args.length === 4 && args[3] === '--no-shapes'))) {
-	process.exit(compare(args[0], args[1], args[2], args.length === 4));
+	process.stdout.write(lines.map((line) => line + '\n').join(''));
+	if (names !== null) writeFileSync(names, called.map((line) => line + '\n').join(''));
+} else if (command === 'compare' && args.length === 3) {
+	process.exit(compare(args[0], args[1], args[2], noShapes, names === null ? null : readFileSync(names, 'utf8').split('\n')));
 } else {
-	console.error('usage: node layouts.mjs graphs <recording.elk.txt>... | compare <csharp.jsonl> <other.jsonl> <name> [--no-shapes]');
+	console.error(usage);
 	process.exit(2);
+}
+
+function options(given) {
+	const args = [];
+	let noShapes = false;
+	let names = null;
+	for (let i = 0; i < given.length; i++) {
+		if (given[i] === '--no-shapes') noShapes = true;
+		else if (given[i] === '--names' && i + 1 < given.length) names = given[++i];
+		else args.push(given[i]);
+	}
+	return { args, noShapes, names };
 }
 
 function calls(lines) {
@@ -86,22 +109,37 @@ function unescape(text) {
 	return text.replace(/\\(.)/g, (_, c) => (c === 't' ? '\t' : c === 'n' ? '\n' : c === 'r' ? '\r' : c));
 }
 
-function compare(expectedFile, actualFile, name, noShapes) {
+function compare(expectedFile, actualFile, name, noShapes, names) {
 	const expected = jsonLines(expectedFile);
 	const actual = jsonLines(actualFile);
 	const differences = [];
 	if (expected.length === 0) differences.push(`${expectedFile} holds no layout`);
 	if (actual.length !== expected.length) differences.push(`${expected.length} layouts in C# and ${actual.length} in ${name}`);
+	let refused = 0;
 	for (let i = 0; i < Math.min(expected.length, actual.length); i++) {
-		node(`${name} call ${i + 1}: node '${expected[i].id}'`, expected[i], actual[i], differences, noShapes);
+		const at = `${name} call ${i + 1}${names?.[i] ? ` (${names[i]})` : ''}`;
+		if (expected[i].error !== undefined) {
+			refused++;
+			const e = refusal(expected[i]);
+			const a = refusal(actual[i]);
+			if (e !== a) differences.push(`${at}: C# refuses it with ${e} and ${name} gives ${a ?? JSON.stringify(actual[i]).slice(0, 200)}`);
+		} else if (actual[i].error !== undefined) {
+			differences.push(`${at}: C# lays it out and ${name} refuses it with ${refusal(actual[i])}`);
+		} else {
+			node(`${at}: node '${expected[i].id}'`, expected[i], actual[i], differences, noShapes);
+		}
 	}
 	for (const difference of differences.slice(0, 40)) console.error(difference);
 	if (differences.length > 0) {
-		console.error(`${name} gives ${differences.length} numbers or fields other than C#'s.`);
+		console.error(`${name} gives ${differences.length} numbers, fields or refusals other than C#'s.`);
 		return 1;
 	}
-	console.log(`${name} gives C#'s layout of ${expected.length} graphs.`);
+	console.log(`${name} gives C#'s layout of ${expected.length - refused} graphs and C#'s refusal of ${refused}.`);
 	return 0;
+}
+
+function refusal(line) {
+	return line.error === undefined ? null : JSON.stringify([line.error, line.key ?? null, line.message]);
 }
 
 function jsonLines(file) {
