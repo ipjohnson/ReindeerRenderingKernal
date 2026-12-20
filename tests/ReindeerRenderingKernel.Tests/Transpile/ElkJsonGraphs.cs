@@ -223,6 +223,8 @@ internal static class ElkJsonGraphs
 			Compare($"{at} > '{expected.Children[i].Id}'", expected.Children[i], children[i], differences);
 
 		var edges = Items(actual, "edges").ToList();
+		if (edges.Count != expected.Edges.Count)
+			differences.Add($"{at}: {expected.Edges.Count} edges in C# and {edges.Count}");
 		for (var i = 0; i < Math.Min(edges.Count, expected.Edges.Count); i++)
 			CompareEdge($"{at} edge '{expected.Edges[i].Id}'", expected.Edges[i], edges[i], differences);
 	}
@@ -255,6 +257,8 @@ internal static class ElkJsonGraphs
 		}
 
 		var labels = Items(actual, "labels").ToList();
+		if (labels.Count != expected.Labels.Count)
+			differences.Add($"{at}: {expected.Labels.Count} labels in C# and {labels.Count}");
 		for (var i = 0; i < Math.Min(labels.Count, expected.Labels.Count); i++)
 		{
 			var label = expected.Labels[i];

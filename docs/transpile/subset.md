@@ -94,3 +94,10 @@ entries, and compares every number and every refusal with C#'s `RrkLayout`.
 
 `TranspileTests` runs each target and skips one whose tools are missing: a `node` of 22.6 or later, the Dart SDK, and a
 JDK on the path or in `JAVA_HOME`.
+
+`tools/packages/compare.sh` holds the packed npm and pub packages to the NuGet package on any recordings it is given.
+It installs each package from its file into a scratch project, lays out the recordings, and compares every number and
+every refusal with the NuGet package's. `tools/packages/pack.sh` runs it on two recordings. CI's `corpus` jobs run it on
+every recording in `corpus`, one job for each of the npm package, the pub package, the NuGet package through
+SplashTheMusical's `IElkLayoutEngine` and the NuGet package under native AOT. A release publishes nothing unless each of
+them passes.

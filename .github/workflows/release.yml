@@ -3,8 +3,8 @@ name: Release
 # Pushing a tag v<version> publishes the packages tools/packages/pack.sh builds from that commit, each under
 # EPL-2.0 OR GPL-3.0-or-later: ReindeerRenderingKernel to nuget.org, reindeer-rendering-kernel to npm and
 # reindeer_rendering_kernel to pub.dev. The tag must equal the Version of src/ReindeerRenderingKernel, such as
-# v0.1.0-alpha, and its commit must be on main. Each registry refuses a version it already has, so each release takes a
-# new version.
+# v0.1.0-alpha, and its commit must be on main. Each package must give the NuGet package's layout of every recording in
+# corpus, as corpus.yml checks. Each registry refuses a version it already has, so each release takes a new version.
 on:
   push:
     tags:
@@ -19,7 +19,8 @@ env:
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
 
 jobs:
-  # The publishing jobs need this one, so a tag that is not the Version publishes nothing.
+  # The publishing jobs need this one and corpus, so a tag that is not the Version, or whose packages give another layout
+  # of a recording than the NuGet package's, publishes nothing.
   pack:
     name: pack
     runs-on: ubuntu-latest
@@ -73,9 +74,14 @@ jobs:
           path: .artifacts/packages
           if-no-files-found: error
 
+  corpus:
+    name: corpus
+    needs: pack
+    uses: ./.github/workflows/corpus.yml
+
   nuget:
     name: nuget.org
-    needs: pack
+    needs: [pack, corpus]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -111,7 +117,7 @@ jobs:
 
   npm:
     name: npm
-    needs: pack
+    needs: [pack, corpus]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -147,7 +153,7 @@ jobs:
 
   pub:
     name: pub.dev
-    needs: pack
+    needs: [pack, corpus]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

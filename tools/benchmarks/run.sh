@@ -4,7 +4,7 @@
 # Benchmarks RRK against elkjs on every recording under corpus/ and writes docs/benchmarks.md. CI does not run it.
 #
 # It builds the packages with tools/packages/pack.sh, installs each into a scratch project from its packed file, as
-# pack.sh does, and lays out every graph with:
+# tools/packages/compare.sh does, and lays out every graph with:
 #
 #   RRK, the NuGet package in .NET, JIT        Program.cs, published framework-dependent
 #   RRK, the NuGet package in .NET, native AOT Program.cs, published with PublishAot

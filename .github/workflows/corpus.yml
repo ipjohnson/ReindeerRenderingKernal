@@ -1,0 +1,51 @@
+name: Corpus
+
+# ci.yml and release.yml call this after their job that uploads the packages tools/packages/pack.sh builds as the
+# artifact packages. Each engine installs its package from that artifact's file into a scratch project, lays out every
+# recording in corpus and must give the NuGet package's layout or refusal of each graph. compare.sh's comment names the
+# engines.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+
+jobs:
+  corpus:
+    name: corpus (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [npm, pub, stm, aot]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22.23"
+
+      - if: matrix.engine == 'pub'
+        uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: stable
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: .artifacts/packages
+
+      - name: Lay out every recording in corpus with the ${{ matrix.engine }} engine and compare with the NuGet package
+        run: bash tools/packages/compare.sh .artifacts/packages ${{ matrix.engine }} corpus

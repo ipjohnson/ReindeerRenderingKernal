@@ -71,7 +71,8 @@ jobs:
             exit 1
           fi
 
-  # Each package installs from its packed file alone into a scratch project and gives the NuGet package's layout.
+  # Each package installs from its packed file alone into a scratch project and gives the NuGet package's layout of two
+  # recordings. The corpus job checks the uploaded packages on every recording.
   packages:
     name: packages
     needs: gate
@@ -96,6 +97,20 @@ jobs:
 
       - name: Pack and install the NuGet, npm and pub packages
         run: bash tools/packages/pack.sh
+
+      - name: Upload the packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: .artifacts/packages
+          if-no-files-found: error
+
+  # One check per engine of tools/packages/compare.sh, each of which lays out every recording in corpus with its package
+  # and fails on any layout other than the NuGet package's.
+  corpus:
+    name: corpus
+    needs: packages
+    uses: ./.github/workflows/corpus.yml
 
   # The test project published with native AOT must give each test the outcome the JIT run gives it on the same runner.
   aot:
